@@ -1,0 +1,12 @@
+[package]
+name = "s223-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+[dependencies]
+pid-model = { path = "../pid-model" }
+s223-rdf = { path = "../s223-rdf" }
+serde_json.workspace = true
+s223-wasm = { path = "../s223-wasm" }

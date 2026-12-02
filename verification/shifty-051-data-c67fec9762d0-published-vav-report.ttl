@@ -1,0 +1,101 @@
+_:a614f23b81edad5c60e90ecd0fd11db1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:a614f23b81edad5c60e90ecd0fd11db1 <http://www.w3.org/ns/shacl#sourceShape> _:cb10d8cc9fc01c92a50765e9a004e64b .
+_:a614f23b81edad5c60e90ecd0fd11db1 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#connectedTo> .
+_:a614f23b81edad5c60e90ecd0fd11db1 <http://www.w3.org/ns/shacl#resultMessage> "s223: <urn:pid:reference-vav:entity:coil> should not have a connection to external equipment <urn:pid:reference-vav:entity:chw-pump> because <urn:pid:reference-vav:entity:ahu> contains <urn:pid:reference-vav:entity:coil>." .
+_:a614f23b81edad5c60e90ecd0fd11db1 <http://www.w3.org/ns/shacl#focusNode> <urn:pid:reference-vav:entity:coil> .
+_:a614f23b81edad5c60e90ecd0fd11db1 <http://www.w3.org/ns/shacl#value> <urn:pid:reference-vav:entity:coil> .
+_:a614f23b81edad5c60e90ecd0fd11db1 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:a614f23b81edad5c60e90ecd0fd11db1 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
+_:af91a6d1924809a315ef25824efb4267 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:af91a6d1924809a315ef25824efb4267 <http://www.w3.org/ns/shacl#sourceShape> _:ca8f758055aaf325f60a31b2731a35ec .
+_:af91a6d1924809a315ef25824efb4267 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#mapsTo> .
+_:af91a6d1924809a315ef25824efb4267 <http://www.w3.org/ns/shacl#resultMessage> "s223: <urn:pid:reference-vav:port:outdoor-air-damper:air-out> must have a `mapsTo` an `OutletConnectionPoint` of <urn:pid:reference-vav:entity:ahu> and not an external `Connection` to <urn:pid:reference-vav:entity:mixing-box>." .
+_:af91a6d1924809a315ef25824efb4267 <http://www.w3.org/ns/shacl#focusNode> <urn:pid:reference-vav:port:outdoor-air-damper:air-out> .
+_:af91a6d1924809a315ef25824efb4267 <http://www.w3.org/ns/shacl#value> <urn:pid:reference-vav:port:outdoor-air-damper:air-out> .
+_:af91a6d1924809a315ef25824efb4267 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:af91a6d1924809a315ef25824efb4267 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
+_:b4673ae3ed9a480859ccae4d40d4c0b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:b4673ae3ed9a480859ccae4d40d4c0b0 <http://www.w3.org/ns/shacl#sourceShape> _:e669ca2845cd456e2de02f5a6fc0368f .
+_:b4673ae3ed9a480859ccae4d40d4c0b0 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#connectedFrom> .
+_:b4673ae3ed9a480859ccae4d40d4c0b0 <http://www.w3.org/ns/shacl#resultMessage> "s223: <urn:pid:reference-vav:entity:coil> should not have a connection from external equipment <urn:pid:reference-vav:entity:valve> because <urn:pid:reference-vav:entity:ahu> contains <urn:pid:reference-vav:entity:coil>." .
+_:b4673ae3ed9a480859ccae4d40d4c0b0 <http://www.w3.org/ns/shacl#focusNode> <urn:pid:reference-vav:entity:coil> .
+_:b4673ae3ed9a480859ccae4d40d4c0b0 <http://www.w3.org/ns/shacl#value> <urn:pid:reference-vav:entity:coil> .
+_:b4673ae3ed9a480859ccae4d40d4c0b0 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:b4673ae3ed9a480859ccae4d40d4c0b0 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
+_:bb836bca47d4b3ef1b5336f50f84f38e <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:bb836bca47d4b3ef1b5336f50f84f38e <http://www.w3.org/ns/shacl#sourceShape> _:f33dc0fb49af1754312c0f480ab569d8 .
+_:bb836bca47d4b3ef1b5336f50f84f38e <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#mapsTo> .
+_:bb836bca47d4b3ef1b5336f50f84f38e <http://www.w3.org/ns/shacl#resultMessage> "s223: <urn:pid:reference-vav:port:filter:air-in> must have a `mapsTo` an `InletConnectionPoint` of <urn:pid:reference-vav:entity:ahu> and not an external `Connection` from <urn:pid:reference-vav:entity:mixing-box>." .
+_:bb836bca47d4b3ef1b5336f50f84f38e <http://www.w3.org/ns/shacl#focusNode> <urn:pid:reference-vav:port:filter:air-in> .
+_:bb836bca47d4b3ef1b5336f50f84f38e <http://www.w3.org/ns/shacl#value> <urn:pid:reference-vav:port:filter:air-in> .
+_:bb836bca47d4b3ef1b5336f50f84f38e <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:bb836bca47d4b3ef1b5336f50f84f38e <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
+_:c4430620769708bddd7a81e87d16e033 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c4430620769708bddd7a81e87d16e033 <http://www.w3.org/ns/shacl#sourceShape> _:e669ca2845cd456e2de02f5a6fc0368f .
+_:c4430620769708bddd7a81e87d16e033 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#connectedFrom> .
+_:c4430620769708bddd7a81e87d16e033 <http://www.w3.org/ns/shacl#resultMessage> "s223: <urn:pid:reference-vav:entity:filter> should not have a connection from external equipment <urn:pid:reference-vav:entity:mixing-box> because <urn:pid:reference-vav:entity:ahu> contains <urn:pid:reference-vav:entity:filter>." .
+_:c4430620769708bddd7a81e87d16e033 <http://www.w3.org/ns/shacl#focusNode> <urn:pid:reference-vav:entity:filter> .
+_:c4430620769708bddd7a81e87d16e033 <http://www.w3.org/ns/shacl#value> <urn:pid:reference-vav:entity:filter> .
+_:c4430620769708bddd7a81e87d16e033 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:c4430620769708bddd7a81e87d16e033 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
+_:ce0d2a13251f188e9960d4c4441b04de <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:ce0d2a13251f188e9960d4c4441b04de <http://www.w3.org/ns/shacl#sourceShape> _:ca8f758055aaf325f60a31b2731a35ec .
+_:ce0d2a13251f188e9960d4c4441b04de <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#mapsTo> .
+_:ce0d2a13251f188e9960d4c4441b04de <http://www.w3.org/ns/shacl#resultMessage> "s223: <urn:pid:reference-vav:port:coil:water-out> must have a `mapsTo` an `OutletConnectionPoint` of <urn:pid:reference-vav:entity:ahu> and not an external `Connection` to <urn:pid:reference-vav:entity:chw-pump>." .
+_:ce0d2a13251f188e9960d4c4441b04de <http://www.w3.org/ns/shacl#focusNode> <urn:pid:reference-vav:port:coil:water-out> .
+_:ce0d2a13251f188e9960d4c4441b04de <http://www.w3.org/ns/shacl#value> <urn:pid:reference-vav:port:coil:water-out> .
+_:ce0d2a13251f188e9960d4c4441b04de <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:ce0d2a13251f188e9960d4c4441b04de <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
+_:d20d89657b9d18b64d8afd583b93165c <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> .
+_:d20d89657b9d18b64d8afd583b93165c <http://www.w3.org/ns/shacl#result> _:a614f23b81edad5c60e90ecd0fd11db1 .
+_:d20d89657b9d18b64d8afd583b93165c <http://www.w3.org/ns/shacl#result> _:af91a6d1924809a315ef25824efb4267 .
+_:d20d89657b9d18b64d8afd583b93165c <http://www.w3.org/ns/shacl#result> _:b4673ae3ed9a480859ccae4d40d4c0b0 .
+_:d20d89657b9d18b64d8afd583b93165c <http://www.w3.org/ns/shacl#result> _:bb836bca47d4b3ef1b5336f50f84f38e .
+_:d20d89657b9d18b64d8afd583b93165c <http://www.w3.org/ns/shacl#result> _:c4430620769708bddd7a81e87d16e033 .
+_:d20d89657b9d18b64d8afd583b93165c <http://www.w3.org/ns/shacl#result> _:ce0d2a13251f188e9960d4c4441b04de .
+_:d20d89657b9d18b64d8afd583b93165c <http://www.w3.org/ns/shacl#result> _:d25cb48fbc92a1107d4e3b9845d78182 .
+_:d20d89657b9d18b64d8afd583b93165c <http://www.w3.org/ns/shacl#result> _:d3cafed5327a9919ce4072f23851e100 .
+_:d20d89657b9d18b64d8afd583b93165c <http://www.w3.org/ns/shacl#result> _:d99e4c6a1ec90f46fbfbf1477cd72faa .
+_:d20d89657b9d18b64d8afd583b93165c <http://www.w3.org/ns/shacl#result> _:ef6393d8f35e1040d549096f5823cac5 .
+_:d20d89657b9d18b64d8afd583b93165c <http://www.w3.org/ns/shacl#result> _:fb2989eaaeb578d609e460b05b51c7f7 .
+_:d20d89657b9d18b64d8afd583b93165c <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:d25cb48fbc92a1107d4e3b9845d78182 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:d25cb48fbc92a1107d4e3b9845d78182 <http://www.w3.org/ns/shacl#sourceShape> _:cb10d8cc9fc01c92a50765e9a004e64b .
+_:d25cb48fbc92a1107d4e3b9845d78182 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#connectedTo> .
+_:d25cb48fbc92a1107d4e3b9845d78182 <http://www.w3.org/ns/shacl#resultMessage> "s223: <urn:pid:reference-vav:entity:return-air-damper> should not have a connection to external equipment <urn:pid:reference-vav:entity:mixing-box> because <urn:pid:reference-vav:entity:ahu> contains <urn:pid:reference-vav:entity:return-air-damper>." .
+_:d25cb48fbc92a1107d4e3b9845d78182 <http://www.w3.org/ns/shacl#focusNode> <urn:pid:reference-vav:entity:return-air-damper> .
+_:d25cb48fbc92a1107d4e3b9845d78182 <http://www.w3.org/ns/shacl#value> <urn:pid:reference-vav:entity:return-air-damper> .
+_:d25cb48fbc92a1107d4e3b9845d78182 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:d25cb48fbc92a1107d4e3b9845d78182 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
+_:d3cafed5327a9919ce4072f23851e100 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:d3cafed5327a9919ce4072f23851e100 <http://www.w3.org/ns/shacl#sourceShape> _:cb10d8cc9fc01c92a50765e9a004e64b .
+_:d3cafed5327a9919ce4072f23851e100 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#connectedTo> .
+_:d3cafed5327a9919ce4072f23851e100 <http://www.w3.org/ns/shacl#resultMessage> "s223: <urn:pid:reference-vav:entity:outdoor-air-damper> should not have a connection to external equipment <urn:pid:reference-vav:entity:mixing-box> because <urn:pid:reference-vav:entity:ahu> contains <urn:pid:reference-vav:entity:outdoor-air-damper>." .
+_:d3cafed5327a9919ce4072f23851e100 <http://www.w3.org/ns/shacl#focusNode> <urn:pid:reference-vav:entity:outdoor-air-damper> .
+_:d3cafed5327a9919ce4072f23851e100 <http://www.w3.org/ns/shacl#value> <urn:pid:reference-vav:entity:outdoor-air-damper> .
+_:d3cafed5327a9919ce4072f23851e100 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:d3cafed5327a9919ce4072f23851e100 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
+_:d99e4c6a1ec90f46fbfbf1477cd72faa <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:d99e4c6a1ec90f46fbfbf1477cd72faa <http://www.w3.org/ns/shacl#sourceShape> _:ca8f758055aaf325f60a31b2731a35ec .
+_:d99e4c6a1ec90f46fbfbf1477cd72faa <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#mapsTo> .
+_:d99e4c6a1ec90f46fbfbf1477cd72faa <http://www.w3.org/ns/shacl#resultMessage> "s223: <urn:pid:reference-vav:port:return-air-damper:air-out> must have a `mapsTo` an `OutletConnectionPoint` of <urn:pid:reference-vav:entity:ahu> and not an external `Connection` to <urn:pid:reference-vav:entity:mixing-box>." .
+_:d99e4c6a1ec90f46fbfbf1477cd72faa <http://www.w3.org/ns/shacl#focusNode> <urn:pid:reference-vav:port:return-air-damper:air-out> .
+_:d99e4c6a1ec90f46fbfbf1477cd72faa <http://www.w3.org/ns/shacl#value> <urn:pid:reference-vav:port:return-air-damper:air-out> .
+_:d99e4c6a1ec90f46fbfbf1477cd72faa <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:d99e4c6a1ec90f46fbfbf1477cd72faa <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
+_:ef6393d8f35e1040d549096f5823cac5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:ef6393d8f35e1040d549096f5823cac5 <http://www.w3.org/ns/shacl#sourceShape> _:f33dc0fb49af1754312c0f480ab569d8 .
+_:ef6393d8f35e1040d549096f5823cac5 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#mapsTo> .
+_:ef6393d8f35e1040d549096f5823cac5 <http://www.w3.org/ns/shacl#resultMessage> "s223: <urn:pid:reference-vav:port:coil:water-in> must have a `mapsTo` an `InletConnectionPoint` of <urn:pid:reference-vav:entity:ahu> and not an external `Connection` from <urn:pid:reference-vav:entity:valve>." .
+_:ef6393d8f35e1040d549096f5823cac5 <http://www.w3.org/ns/shacl#focusNode> <urn:pid:reference-vav:port:coil:water-in> .
+_:ef6393d8f35e1040d549096f5823cac5 <http://www.w3.org/ns/shacl#value> <urn:pid:reference-vav:port:coil:water-in> .
+_:ef6393d8f35e1040d549096f5823cac5 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:ef6393d8f35e1040d549096f5823cac5 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
+_:fb2989eaaeb578d609e460b05b51c7f7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:fb2989eaaeb578d609e460b05b51c7f7 <http://www.w3.org/ns/shacl#sourceShape> _:ea96445604a4c637666c0bf4f52dea4d .
+_:fb2989eaaeb578d609e460b05b51c7f7 <http://www.w3.org/ns/shacl#resultPath> _:fb612078727e8c011ea06d1448375732 .
+_:fb2989eaaeb578d609e460b05b51c7f7 <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ActuatableProperty` normally is referred to by `Equipment` using the relation `actuatedByProperty`." .
+_:fb2989eaaeb578d609e460b05b51c7f7 <http://www.w3.org/ns/shacl#focusNode> <urn:pid:reference-vav:entity:cooling-valve-command> .
+_:fb2989eaaeb578d609e460b05b51c7f7 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
+_:fb2989eaaeb578d609e460b05b51c7f7 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:fb612078727e8c011ea06d1448375732 <http://www.w3.org/ns/shacl#inversePath> <http://data.ashrae.org/standard223#actuatedByProperty> .

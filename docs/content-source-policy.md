@@ -1,0 +1,43 @@
+# Learning content source policy
+
+Reviewed 2026-12-02. This policy applies to authored lessons, glossary terms, labs, and quiz references in the portal.
+
+## Evidence categories
+
+- **Normative / primary:** W3C Recommendations, ASHRAE resource pages and ontology files. These support claims about published vocabulary and stated purpose. The licensed text of ASHRAE Standards 223 and 231 was not consulted; do not make clause-level claims or imply licensed-standard review.
+- **Community implementation guidance:** Open223 documentation and Brick documentation. These are useful explanations and examples, but Open223 states that its tools and documentation are not official ASHRAE products and can lag the proposed standard. Pin ontology and shape versions before implementation decisions.
+- **Application behavior:** Claims about the explorer must come from the repository implementation, schemas, and fixtures, not from ontology sources.
+- **Education:** Lessons and lab instructions are original explanatory material. They may simplify concepts but must label editor abstractions and avoid presenting them as ontology terms.
+
+## Reviewed source catalog
+
+The URLs below were opened or returned by the web search tool on the review date. Availability and content can change; recheck before a release that relies on a version-sensitive claim.
+
+| ID | Source | Use |
+| --- | --- | --- |
+| `ashrae-223` | [ASHRAE Standard 223 resource portal](https://data.ashrae.org/standard223/) | Stated purpose, scope, resource distinction |
+| `pinned-ontology` | [Pinned ontology snapshot](https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl) | Exact artifact mirrored at the recorded commit; source/hash in `ontology/PROVENANCE.md` |
+| `open223-modeling` | [Open223 definitions](https://docs.open223.info/definitions/) | Graph terms and top-level concepts |
+| `w3c-rdf` | [RDF 1.1 Concepts](https://www.w3.org/TR/rdf11-concepts/) | RDF graph terminology |
+| `w3c-shacl` | [W3C SHACL](https://www.w3.org/TR/shacl/) | Validation concepts |
+| `brick-schema` | [Brick concepts](https://docs.brickschema.org/brick/concepts) | Brick model concepts |
+| `cdl` | [ASHRAE Standard 231 resources](https://data.ashrae.org/standard231/) | CDL purpose and scope |
+| `qudt-units` | [QUDT project](https://qudt.org/) | Units, quantity kinds and dimensional analysis; coordinator reviewed the primary page |
+| `doe-fdd-overview` | [DOE FEMP EMIS capabilities](https://www.energy.gov/cmei/femp/energy-management-information-system-capabilities) | Primary AFDD overview; coordinator reviewed its AFDD section. Detailed tutorial rule examples are educational reasoning, not a DOE-prescribed algorithm |
+| `lbl-mixing-volumes` | [LBNL Buildings mixing volumes](https://simulationresearch.lbl.gov/modelica/releases/latest/help/Buildings_Fluid_MixingVolumes.html) | Primary model documentation; coordinator reviewed mass/energy storage, balance equations and assumptions. The linked latest release is an explanatory reference, not the portal's pinned simulator dependency |
+| `brick-relationships` | [Brick relationships](https://docs.brickschema.org/brick/relationships.html) | Relationship meanings and usage |
+| `s223-connections` | [Brick connections guide](https://docs.brickschema.org/modeling/connections) | Integration example for detailed topology |
+| `open223-inference` | [Open223 inference guide](https://docs.open223.info/model-inference/) | Example SHACL and inference workflow |
+| `open223-patterns` | [Open223 design patterns](https://docs.open223.info/design-patterns/) | Community modeling examples |
+| `open223-resources` | [Open223 resources](https://docs.open223.info/open223-resources/) | Ontology explorer, examples, and limitations |
+| `obc-cdl` | [LBNL OpenBuildingControl CDL specification](https://obc.lbl.gov/specification/cdl.html) | CDL context; not a substitute for licensed Standard 231 |
+
+## Editorial and technical safeguards
+
+1. Use original prose. Do not copy standards text or reproduce clause numbering from drafts.
+2. Link each lesson to reviewed sources that directly support its subject. Keep source basis concise and state whether the material is normative, community guidance, application behavior, or educational interpretation.
+3. Verify ontology terms against the selected ontology artifact. In particular, the ontology concept is `s223:Function`; `FunctionBlock` is this editor's application-level construct and must not be represented as a fictitious `s223:FunctionBlock`.
+4. Treat RDF/Turtle or JSON export as serialization, not conformance evidence. Validation requires a selected ontology/shapes version and a real SHACL implementation.
+5. Distinguish current editor functions (structural edit, compile to preliminary S223 RDF, Turtle export and JSON import/export, and diagnostic focus) from future semantic compilation, full SHACL validation, generators, CDL execution, FDD, and simulation.
+6. Base sample-specific labs on IDs in `examples/single-duct-vav.json`. Do not claim that the fixture includes live telemetry, validated 223/Brick graphs, executable CDL, or a plant simulation.
+7. When a source or implementation changes, recheck links and assertions, then update this review date. If a required source cannot be reached, disclose that limitation and avoid unsupported claims.

@@ -1,0 +1,57 @@
+    Checking spareval v0.2.7 (/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/spikes/shifty-msrv185/vendor/spareval)
+    Checking oxigraph v0.5.11
+error: `use<...>` precise capturing syntax is currently not allowed in return-position `impl Trait` in traits
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/oxigraph-0.5.11/src/sparql/dataset.rs:51:82
+   |
+51 |     ) -> impl Iterator<Item = Result<InternalQuad<EncodedTerm>, StorageError>> + use<'a> {
+   |                                                                                  ^^^^^^^
+   |
+   = note: currently, return-position `impl Trait` in traits and trait implementations capture all lifetimes in scope
+   = note: see issue #130044 <https://github.com/rust-lang/rust/issues/130044> for more information
+
+error: `use<...>` precise capturing syntax is currently not allowed in return-position `impl Trait` in traits
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/oxigraph-0.5.11/src/sparql/dataset.rs:76:68
+   |
+76 |     ) -> impl Iterator<Item = Result<EncodedTerm, StorageError>> + use<'a> {
+   |                                                                    ^^^^^^^
+   |
+   = note: currently, return-position `impl Trait` in traits and trait implementations capture all lifetimes in scope
+   = note: see issue #130044 <https://github.com/rust-lang/rust/issues/130044> for more information
+
+error[E0053]: method `internal_quads_for_pattern` has an incompatible type for trait
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/oxigraph-0.5.11/src/sparql/dataset.rs:51:10
+   |
+51 |     ) -> impl Iterator<Item = Result<InternalQuad<EncodedTerm>, StorageError>> + use<'a> {
+   |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Box<dyn Iterator<Item = ...>>`, found opaque type
+   |
+   = note: expected signature `fn(&DatasetView<'_>, Option<&EncodedTerm>, Option<&EncodedTerm>, Option<&EncodedTerm>, Option<Option<&EncodedTerm>>) -> Box<(dyn Iterator<Item = Result<InternalQuad<EncodedTerm>, StorageError>> + 'a)>`
+              found signature `fn(&DatasetView<'_>, Option<&EncodedTerm>, Option<&EncodedTerm>, Option<&EncodedTerm>, Option<Option<&EncodedTerm>>) -> impl Iterator<Item = Result<InternalQuad<EncodedTerm>, StorageError>>`
+help: change the output type to match the trait
+   |
+51 |     ) -> Box<(dyn Iterator<Item = Result<InternalQuad<EncodedTerm>, StorageError>> + 'a)> {
+   |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+error[E0053]: method `internal_named_graphs` has an incompatible type for trait
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/oxigraph-0.5.11/src/sparql/dataset.rs:76:10
+   |
+76 |     ) -> impl Iterator<Item = Result<EncodedTerm, StorageError>> + use<'a> {
+   |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Box<dyn Iterator<Item = ...>>`, found opaque type
+   |
+   = note: expected signature `fn(&DatasetView<'_>) -> Box<(dyn Iterator<Item = Result<EncodedTerm, StorageError>> + 'a)>`
+              found signature `fn(&DatasetView<'_>) -> impl Iterator<Item = Result<EncodedTerm, StorageError>>`
+help: change the output type to match the trait
+   |
+76 |     ) -> Box<(dyn Iterator<Item = Result<EncodedTerm, StorageError>> + 'a)> {
+   |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+error[E0658]: use of unstable library feature `unsigned_is_multiple_of`
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/oxigraph-0.5.11/src/storage/memory.rs:821:26
+    |
+821 |             if self.done.is_multiple_of(1_000_000) {
+    |                          ^^^^^^^^^^^^^^
+    |
+    = note: see issue #128101 <https://github.com/rust-lang/rust/issues/128101> for more information
+
+Some errors have detailed explanations: E0053, E0658.
+For more information about an error, try `rustc --explain E0053`.
+error: could not compile `oxigraph` (lib) due to 5 previous errors

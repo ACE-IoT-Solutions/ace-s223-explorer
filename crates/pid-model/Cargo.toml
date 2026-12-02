@@ -1,0 +1,14 @@
+[package]
+name = "pid-model"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+ts-rs.workspace = true
+s223-model = { path = "../s223-model" }
+s223-rdf = { path = "../s223-rdf" }
+

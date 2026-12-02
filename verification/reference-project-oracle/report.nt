@@ -1,0 +1,172 @@
+_:cb0 <http://www.w3.org/ns/shacl#property> _:cb35e9921ff7c7319bfdb7b78ebab457c21d4613e39622d7b984f05271939bf2a9 .
+_:cb14695e0577bc1e4eb0c4706df81db0d6bd94d6dc940c4e4f31c061e4ec55af56b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:cb2eba82d413373c2bed5b3e7e8cedbdce9bf8ea82c412efc3cebd93212725b035 .
+_:cb14695e0577bc1e4eb0c4706df81db0d6bd94d6dc940c4e4f31c061e4ec55af56b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:cb5426e588956d80d1d75206e072ba016550d7cb942ec2689c08de6d531db8d62c .
+_:cb163d6685c3fa55308dc1be1252493005690a7a4c0e6afca87877b86b2132de406 <http://www.w3.org/ns/shacl#class> <http://data.ashrae.org/standard223#InletConnectionPoint> .
+_:cb163d6685c3fa55308dc1be1252493005690a7a4c0e6afca87877b86b2132de406 <http://www.w3.org/ns/shacl#node> _:cb0 .
+_:cb16f3ab9290c9f13f7d1ba62683e51c214e9d2dc8ab2adda25b7093d0078b326c6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:cbdf2445250ae47dea59208f77ca51a4f28168016eb91f9b4d23be84dfc4a1e8f .
+_:cb16f3ab9290c9f13f7d1ba62683e51c214e9d2dc8ab2adda25b7093d0078b326c6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:cb222451c39bd16966db5da4db754bd7aaa03383d829ff57429034aa213675b8b2b <http://www.w3.org/2000/01/rdf-schema#comment> "An `AirHandlingUnit` shall have at least one inlet using the medium `Fluid-Air`." .
+_:cb222451c39bd16966db5da4db754bd7aaa03383d829ff57429034aa213675b8b2b <http://www.w3.org/ns/shacl#message> "s223: An `AirHandlingUnit` shall have at least one inlet using the medium `Fluid-Air`." .
+_:cb222451c39bd16966db5da4db754bd7aaa03383d829ff57429034aa213675b8b2b <http://www.w3.org/ns/shacl#path> <http://data.ashrae.org/standard223#hasConnectionPoint> .
+_:cb222451c39bd16966db5da4db754bd7aaa03383d829ff57429034aa213675b8b2b <http://www.w3.org/ns/shacl#qualifiedMinCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb222451c39bd16966db5da4db754bd7aaa03383d829ff57429034aa213675b8b2b <http://www.w3.org/ns/shacl#qualifiedValueShape> _:cb163d6685c3fa55308dc1be1252493005690a7a4c0e6afca87877b86b2132de406 .
+_:cb284df7e1f6b3380bc5b9b38dcf8cf38d415340252b9d53bff3dc3124f6e37f148 <http://www.w3.org/2000/01/rdf-schema#comment> "A `Sensor` shall be associated with exactly one `Connectable`, `Connection`, or `ConnectionPoint` using the relation `hasObservationLocation`." .
+_:cb284df7e1f6b3380bc5b9b38dcf8cf38d415340252b9d53bff3dc3124f6e37f148 <http://www.w3.org/ns/shacl#maxCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb284df7e1f6b3380bc5b9b38dcf8cf38d415340252b9d53bff3dc3124f6e37f148 <http://www.w3.org/ns/shacl#message> "s223: A `Sensor` shall be associated with exactly one `Connectable`, `Connection`, or `ConnectionPoint` using the relation `hasObservationLocation`." .
+_:cb284df7e1f6b3380bc5b9b38dcf8cf38d415340252b9d53bff3dc3124f6e37f148 <http://www.w3.org/ns/shacl#minCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb284df7e1f6b3380bc5b9b38dcf8cf38d415340252b9d53bff3dc3124f6e37f148 <http://www.w3.org/ns/shacl#path> <http://data.ashrae.org/standard223#hasObservationLocation> .
+_:cb284df7e1f6b3380bc5b9b38dcf8cf38d415340252b9d53bff3dc3124f6e37f148 <http://www.w3.org/ns/shacl#xone> _:cb14695e0577bc1e4eb0c4706df81db0d6bd94d6dc940c4e4f31c061e4ec55af56b .
+_:cb2c491d7c99fc4cf2dc43ae9930651ee08518b6c645d418fa3a507c050133720dd <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#SPARQLConstraint> .
+_:cb2c491d7c99fc4cf2dc43ae9930651ee08518b6c645d418fa3a507c050133720dd <http://www.w3.org/2000/01/rdf-schema#comment> "Every SHACL property shape must have an rdfs:comment." .
+_:cb2c491d7c99fc4cf2dc43ae9930651ee08518b6c645d418fa3a507c050133720dd <http://www.w3.org/ns/shacl#message> "s223: The property shape with path {?path} for Class {$this} must have an rdfs:comment." .
+_:cb2c491d7c99fc4cf2dc43ae9930651ee08518b6c645d418fa3a507c050133720dd <http://www.w3.org/ns/shacl#prefixes> <http://data.ashrae.org/standard223/1.0/model/all> .
+_:cb2c491d7c99fc4cf2dc43ae9930651ee08518b6c645d418fa3a507c050133720dd <http://www.w3.org/ns/shacl#select> "\nSELECT $this ?path\nWHERE {\n$this sh:property ?propshape .\n?propshape sh:path ?path .\nFILTER NOT EXISTS {?propshape rdfs:comment ?comment} .\n}\n" .
+_:cb2eba82d413373c2bed5b3e7e8cedbdce9bf8ea82c412efc3cebd93212725b035 <http://www.w3.org/ns/shacl#class> <http://data.ashrae.org/standard223#Connectable> .
+_:cb2eec8d6d6e6028b93b5971fd53937fbccdcb5cc31d775227699218eae6ef5fd15 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:cb2eec8d6d6e6028b93b5971fd53937fbccdcb5cc31d775227699218eae6ef5fd15 <http://www.w3.org/ns/shacl#focusNode> <urn:pid:reference-vav:c7> .
+_:cb2eec8d6d6e6028b93b5971fd53937fbccdcb5cc31d775227699218eae6ef5fd15 <http://www.w3.org/ns/shacl#resultMessage> "s223: A `Connection` shall be associated with exactly one `Substance-Medium` using the relation `hasMedium`." .
+_:cb2eec8d6d6e6028b93b5971fd53937fbccdcb5cc31d775227699218eae6ef5fd15 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasMedium> .
+_:cb2eec8d6d6e6028b93b5971fd53937fbccdcb5cc31d775227699218eae6ef5fd15 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:cb2eec8d6d6e6028b93b5971fd53937fbccdcb5cc31d775227699218eae6ef5fd15 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:cb2eec8d6d6e6028b93b5971fd53937fbccdcb5cc31d775227699218eae6ef5fd15 <http://www.w3.org/ns/shacl#sourceShape> _:cb60ea561dc9cdd30c5ef1e94bade75a00d582cbce4fed1843e728c8e4258153551 .
+_:cb31b3525b3d13dfcc1df4d64a0150f56808fdcdd169bc99a723c5b78447f629656 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:cb31b3525b3d13dfcc1df4d64a0150f56808fdcdd169bc99a723c5b78447f629656 <http://www.w3.org/ns/shacl#focusNode> <urn:pid:reference-vav:c2> .
+_:cb31b3525b3d13dfcc1df4d64a0150f56808fdcdd169bc99a723c5b78447f629656 <http://www.w3.org/ns/shacl#resultMessage> "s223: A `Connection` shall be associated with exactly one `Substance-Medium` using the relation `hasMedium`." .
+_:cb31b3525b3d13dfcc1df4d64a0150f56808fdcdd169bc99a723c5b78447f629656 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasMedium> .
+_:cb31b3525b3d13dfcc1df4d64a0150f56808fdcdd169bc99a723c5b78447f629656 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:cb31b3525b3d13dfcc1df4d64a0150f56808fdcdd169bc99a723c5b78447f629656 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:cb31b3525b3d13dfcc1df4d64a0150f56808fdcdd169bc99a723c5b78447f629656 <http://www.w3.org/ns/shacl#sourceShape> _:cb60ea561dc9cdd30c5ef1e94bade75a00d582cbce4fed1843e728c8e4258153551 .
+_:cb33aca784ce1f56929fd6c5d5dccb58a810fe9598794c452b535c097a2648d342e <http://www.w3.org/2000/01/rdf-schema#comment> "A `Sensor` shall be associated with exactly one `QuantifiableObservableProperty` or `EnumeratedObservableProperty` using the relation `observes`." .
+_:cb33aca784ce1f56929fd6c5d5dccb58a810fe9598794c452b535c097a2648d342e <http://www.w3.org/ns/shacl#maxCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb33aca784ce1f56929fd6c5d5dccb58a810fe9598794c452b535c097a2648d342e <http://www.w3.org/ns/shacl#message> "s223: A `Sensor` shall be associated with exactly one `QuantifiableObservableProperty` or `EnumeratedObservableProperty` using the relation `observes`." .
+_:cb33aca784ce1f56929fd6c5d5dccb58a810fe9598794c452b535c097a2648d342e <http://www.w3.org/ns/shacl#minCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb33aca784ce1f56929fd6c5d5dccb58a810fe9598794c452b535c097a2648d342e <http://www.w3.org/ns/shacl#path> <http://data.ashrae.org/standard223#observes> .
+_:cb33aca784ce1f56929fd6c5d5dccb58a810fe9598794c452b535c097a2648d342e <http://www.w3.org/ns/shacl#xone> _:cbc64970b0a85e621a002185cf958efbd7324ccc1561669ef77e50367bb218d0a3 .
+_:cb34c36195c373ffd20c8d820a2a605530bf36010b06b495c0f50ddfe285c69e7dd <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:cb34c36195c373ffd20c8d820a2a605530bf36010b06b495c0f50ddfe285c69e7dd <http://www.w3.org/ns/shacl#focusNode> <urn:pid:reference-vav:sensor> .
+_:cb34c36195c373ffd20c8d820a2a605530bf36010b06b495c0f50ddfe285c69e7dd <http://www.w3.org/ns/shacl#resultMessage> "s223: A `Sensor` shall be associated with exactly one `QuantifiableObservableProperty` or `EnumeratedObservableProperty` using the relation `observes`." .
+_:cb34c36195c373ffd20c8d820a2a605530bf36010b06b495c0f50ddfe285c69e7dd <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#observes> .
+_:cb34c36195c373ffd20c8d820a2a605530bf36010b06b495c0f50ddfe285c69e7dd <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:cb34c36195c373ffd20c8d820a2a605530bf36010b06b495c0f50ddfe285c69e7dd <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:cb34c36195c373ffd20c8d820a2a605530bf36010b06b495c0f50ddfe285c69e7dd <http://www.w3.org/ns/shacl#sourceShape> _:cb33aca784ce1f56929fd6c5d5dccb58a810fe9598794c452b535c097a2648d342e .
+_:cb35e9921ff7c7319bfdb7b78ebab457c21d4613e39622d7b984f05271939bf2a9 <http://www.w3.org/ns/shacl#class> <http://data.ashrae.org/standard223#Fluid-Air> .
+_:cb35e9921ff7c7319bfdb7b78ebab457c21d4613e39622d7b984f05271939bf2a9 <http://www.w3.org/ns/shacl#path> <http://data.ashrae.org/standard223#hasMedium> .
+_:cb37c38190ecaccf154161dcc0e4be791b8b0d192e1ddb2615a96de01e5addb02cd <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:cb37c38190ecaccf154161dcc0e4be791b8b0d192e1ddb2615a96de01e5addb02cd <http://www.w3.org/ns/shacl#focusNode> <urn:pid:reference-vav:c5> .
+_:cb37c38190ecaccf154161dcc0e4be791b8b0d192e1ddb2615a96de01e5addb02cd <http://www.w3.org/ns/shacl#resultMessage> "s223: A `Connection` shall be associated with exactly one `Substance-Medium` using the relation `hasMedium`." .
+_:cb37c38190ecaccf154161dcc0e4be791b8b0d192e1ddb2615a96de01e5addb02cd <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasMedium> .
+_:cb37c38190ecaccf154161dcc0e4be791b8b0d192e1ddb2615a96de01e5addb02cd <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:cb37c38190ecaccf154161dcc0e4be791b8b0d192e1ddb2615a96de01e5addb02cd <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:cb37c38190ecaccf154161dcc0e4be791b8b0d192e1ddb2615a96de01e5addb02cd <http://www.w3.org/ns/shacl#sourceShape> _:cb60ea561dc9cdd30c5ef1e94bade75a00d582cbce4fed1843e728c8e4258153551 .
+_:cb38d7f8ed7c0abf4ac46ddfade9adee701b547039d0c34a452c040b00284dc3209 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:cb38d7f8ed7c0abf4ac46ddfade9adee701b547039d0c34a452c040b00284dc3209 <http://www.w3.org/ns/shacl#focusNode> <urn:pid:reference-vav:c6> .
+_:cb38d7f8ed7c0abf4ac46ddfade9adee701b547039d0c34a452c040b00284dc3209 <http://www.w3.org/ns/shacl#resultMessage> "s223: A `Connection` shall be associated with exactly one `Substance-Medium` using the relation `hasMedium`." .
+_:cb38d7f8ed7c0abf4ac46ddfade9adee701b547039d0c34a452c040b00284dc3209 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasMedium> .
+_:cb38d7f8ed7c0abf4ac46ddfade9adee701b547039d0c34a452c040b00284dc3209 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:cb38d7f8ed7c0abf4ac46ddfade9adee701b547039d0c34a452c040b00284dc3209 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:cb38d7f8ed7c0abf4ac46ddfade9adee701b547039d0c34a452c040b00284dc3209 <http://www.w3.org/ns/shacl#sourceShape> _:cb60ea561dc9cdd30c5ef1e94bade75a00d582cbce4fed1843e728c8e4258153551 .
+_:cb39849a4a8645b5baa104c6ec28edc36b8cd2570a3aab2c54dbe7af5edb27be8b5 <http://www.w3.org/2000/01/rdf-schema#comment> "A `SingleDuctTerminal` shall contain at least one `Damper`." .
+_:cb39849a4a8645b5baa104c6ec28edc36b8cd2570a3aab2c54dbe7af5edb27be8b5 <http://www.w3.org/ns/shacl#message> "s223: A `SingleDuctTerminal` shall contain at least one `Damper`." .
+_:cb39849a4a8645b5baa104c6ec28edc36b8cd2570a3aab2c54dbe7af5edb27be8b5 <http://www.w3.org/ns/shacl#path> <http://data.ashrae.org/standard223#contains> .
+_:cb39849a4a8645b5baa104c6ec28edc36b8cd2570a3aab2c54dbe7af5edb27be8b5 <http://www.w3.org/ns/shacl#qualifiedMinCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb39849a4a8645b5baa104c6ec28edc36b8cd2570a3aab2c54dbe7af5edb27be8b5 <http://www.w3.org/ns/shacl#qualifiedValueShape> _:cba78929e4f17ea6602898e118ef738ba86de635aaeed8e6e1a6e2e275241f6817 .
+_:cb3a448e496f3db573b1ebfe278de9eb5b61bfaa8cf3c01fa889fbaafaa8c0534e1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:cb3a448e496f3db573b1ebfe278de9eb5b61bfaa8cf3c01fa889fbaafaa8c0534e1 <http://www.w3.org/ns/shacl#focusNode> <urn:pid:reference-vav:c4> .
+_:cb3a448e496f3db573b1ebfe278de9eb5b61bfaa8cf3c01fa889fbaafaa8c0534e1 <http://www.w3.org/ns/shacl#resultMessage> "s223: A `Connection` shall be associated with exactly one `Substance-Medium` using the relation `hasMedium`." .
+_:cb3a448e496f3db573b1ebfe278de9eb5b61bfaa8cf3c01fa889fbaafaa8c0534e1 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasMedium> .
+_:cb3a448e496f3db573b1ebfe278de9eb5b61bfaa8cf3c01fa889fbaafaa8c0534e1 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:cb3a448e496f3db573b1ebfe278de9eb5b61bfaa8cf3c01fa889fbaafaa8c0534e1 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:cb3a448e496f3db573b1ebfe278de9eb5b61bfaa8cf3c01fa889fbaafaa8c0534e1 <http://www.w3.org/ns/shacl#sourceShape> _:cb60ea561dc9cdd30c5ef1e94bade75a00d582cbce4fed1843e728c8e4258153551 .
+_:cb3c569459a65e74df8a3db1fa5d33530437edc7bad4d77179afe9311136c31b59b <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:cb3c569459a65e74df8a3db1fa5d33530437edc7bad4d77179afe9311136c31b59b <http://www.w3.org/ns/shacl#focusNode> <urn:pid:reference-vav:c1> .
+_:cb3c569459a65e74df8a3db1fa5d33530437edc7bad4d77179afe9311136c31b59b <http://www.w3.org/ns/shacl#resultMessage> "s223: A `Connection` shall be associated with exactly one `Substance-Medium` using the relation `hasMedium`." .
+_:cb3c569459a65e74df8a3db1fa5d33530437edc7bad4d77179afe9311136c31b59b <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasMedium> .
+_:cb3c569459a65e74df8a3db1fa5d33530437edc7bad4d77179afe9311136c31b59b <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:cb3c569459a65e74df8a3db1fa5d33530437edc7bad4d77179afe9311136c31b59b <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:cb3c569459a65e74df8a3db1fa5d33530437edc7bad4d77179afe9311136c31b59b <http://www.w3.org/ns/shacl#sourceShape> _:cb60ea561dc9cdd30c5ef1e94bade75a00d582cbce4fed1843e728c8e4258153551 .
+_:cb3dbcff733b16dd59a5c7a953743de1042bac9c872ccd093de36c0bfced475f0b7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:cb3dbcff733b16dd59a5c7a953743de1042bac9c872ccd093de36c0bfced475f0b7 <http://www.w3.org/ns/shacl#focusNode> <urn:pid:reference-vav:c3> .
+_:cb3dbcff733b16dd59a5c7a953743de1042bac9c872ccd093de36c0bfced475f0b7 <http://www.w3.org/ns/shacl#resultMessage> "s223: A `Connection` shall be associated with exactly one `Substance-Medium` using the relation `hasMedium`." .
+_:cb3dbcff733b16dd59a5c7a953743de1042bac9c872ccd093de36c0bfced475f0b7 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasMedium> .
+_:cb3dbcff733b16dd59a5c7a953743de1042bac9c872ccd093de36c0bfced475f0b7 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:cb3dbcff733b16dd59a5c7a953743de1042bac9c872ccd093de36c0bfced475f0b7 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:cb3dbcff733b16dd59a5c7a953743de1042bac9c872ccd093de36c0bfced475f0b7 <http://www.w3.org/ns/shacl#sourceShape> _:cb60ea561dc9cdd30c5ef1e94bade75a00d582cbce4fed1843e728c8e4258153551 .
+_:cb3e85426c1855d0239f0e72e69dea9d02c3637609824cd8f0aa8131465aa305a9d <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:cb3e85426c1855d0239f0e72e69dea9d02c3637609824cd8f0aa8131465aa305a9d <http://www.w3.org/ns/shacl#focusNode> <urn:pid:reference-vav:coil> .
+_:cb3e85426c1855d0239f0e72e69dea9d02c3637609824cd8f0aa8131465aa305a9d <http://www.w3.org/ns/shacl#resultMessage> "s223: A `Coil` shall fit one of the following patterns of `ConnectionPoint`s: 1: Two inlets and two outlets using the medium `Mix-Fluid`. 2: One inlet and one outlet using the medium `Mix-Fluid`, and one or two bidirectionals using the medium `Mix-Fluid` or `Medium-ThermalContact`. 3: Three bidirectionals using the medium `Mix-Fluid` or `Medium-ThermalContact`." .
+_:cb3e85426c1855d0239f0e72e69dea9d02c3637609824cd8f0aa8131465aa305a9d <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:cb3e85426c1855d0239f0e72e69dea9d02c3637609824cd8f0aa8131465aa305a9d <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#XoneConstraintComponent> .
+_:cb3e85426c1855d0239f0e72e69dea9d02c3637609824cd8f0aa8131465aa305a9d <http://www.w3.org/ns/shacl#sourceShape> <http://data.ashrae.org/standard223#Coil> .
+_:cb3e85426c1855d0239f0e72e69dea9d02c3637609824cd8f0aa8131465aa305a9d <http://www.w3.org/ns/shacl#value> <urn:pid:reference-vav:coil> .
+_:cb48eeeb6ec1c393d4bf127f295f781730506d66a2c1a32d7a82280b5e329320d11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:cb48eeeb6ec1c393d4bf127f295f781730506d66a2c1a32d7a82280b5e329320d11 <http://www.w3.org/ns/shacl#focusNode> <urn:pid:reference-vav:sensor> .
+_:cb48eeeb6ec1c393d4bf127f295f781730506d66a2c1a32d7a82280b5e329320d11 <http://www.w3.org/ns/shacl#resultMessage> "s223: A `Sensor` shall be associated with exactly one `Connectable`, `Connection`, or `ConnectionPoint` using the relation `hasObservationLocation`." .
+_:cb48eeeb6ec1c393d4bf127f295f781730506d66a2c1a32d7a82280b5e329320d11 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasObservationLocation> .
+_:cb48eeeb6ec1c393d4bf127f295f781730506d66a2c1a32d7a82280b5e329320d11 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:cb48eeeb6ec1c393d4bf127f295f781730506d66a2c1a32d7a82280b5e329320d11 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:cb48eeeb6ec1c393d4bf127f295f781730506d66a2c1a32d7a82280b5e329320d11 <http://www.w3.org/ns/shacl#sourceShape> _:cb284df7e1f6b3380bc5b9b38dcf8cf38d415340252b9d53bff3dc3124f6e37f148 .
+_:cb4a1bcdc2e486c827045b3b7ce787d0ab52b8f19ea0bb52dede3672023fc30195f <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:cb4a1bcdc2e486c827045b3b7ce787d0ab52b8f19ea0bb52dede3672023fc30195f <http://www.w3.org/ns/shacl#focusNode> <urn:pid:reference-vav:ahu> .
+_:cb4a1bcdc2e486c827045b3b7ce787d0ab52b8f19ea0bb52dede3672023fc30195f <http://www.w3.org/ns/shacl#resultMessage> "s223: An `AirHandlingUnit` shall have at least one inlet using the medium `Fluid-Air`." .
+_:cb4a1bcdc2e486c827045b3b7ce787d0ab52b8f19ea0bb52dede3672023fc30195f <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasConnectionPoint> .
+_:cb4a1bcdc2e486c827045b3b7ce787d0ab52b8f19ea0bb52dede3672023fc30195f <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:cb4a1bcdc2e486c827045b3b7ce787d0ab52b8f19ea0bb52dede3672023fc30195f <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent> .
+_:cb4a1bcdc2e486c827045b3b7ce787d0ab52b8f19ea0bb52dede3672023fc30195f <http://www.w3.org/ns/shacl#sourceShape> _:cb222451c39bd16966db5da4db754bd7aaa03383d829ff57429034aa213675b8b2b .
+_:cb52d918e8f5b2b005828bcbcf34d72171540be5d608bcff61262da40352afc15c1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:cb52d918e8f5b2b005828bcbcf34d72171540be5d608bcff61262da40352afc15c1 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223#ElectronicDisplay> .
+_:cb52d918e8f5b2b005828bcbcf34d72171540be5d608bcff61262da40352afc15c1 <http://www.w3.org/ns/shacl#resultMessage> "s223: The property shape with path http://data.ashrae.org/standard223#hasConnectionPoint for Class http://data.ashrae.org/standard223#ElectronicDisplay must have an rdfs:comment." .
+_:cb52d918e8f5b2b005828bcbcf34d72171540be5d608bcff61262da40352afc15c1 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasConnectionPoint> .
+_:cb52d918e8f5b2b005828bcbcf34d72171540be5d608bcff61262da40352afc15c1 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
+_:cb52d918e8f5b2b005828bcbcf34d72171540be5d608bcff61262da40352afc15c1 <http://www.w3.org/ns/shacl#sourceConstraint> _:cb2c491d7c99fc4cf2dc43ae9930651ee08518b6c645d418fa3a507c050133720dd .
+_:cb52d918e8f5b2b005828bcbcf34d72171540be5d608bcff61262da40352afc15c1 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
+_:cb52d918e8f5b2b005828bcbcf34d72171540be5d608bcff61262da40352afc15c1 <http://www.w3.org/ns/shacl#sourceShape> <http://data.ashrae.org/standard223#RequiredCommentsShape2> .
+_:cb52d918e8f5b2b005828bcbcf34d72171540be5d608bcff61262da40352afc15c1 <http://www.w3.org/ns/shacl#value> <http://data.ashrae.org/standard223#ElectronicDisplay> .
+_:cb53fe7da3aaa39d63c9077b22267994ec4f80bf926d0033f6bec7abc2270960534 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:cb53fe7da3aaa39d63c9077b22267994ec4f80bf926d0033f6bec7abc2270960534 <http://www.w3.org/ns/shacl#focusNode> <urn:pid:reference-vav:sat-sensor> .
+_:cb53fe7da3aaa39d63c9077b22267994ec4f80bf926d0033f6bec7abc2270960534 <http://www.w3.org/ns/shacl#resultMessage> "s223: A `Sensor` shall be associated with exactly one `QuantifiableObservableProperty` or `EnumeratedObservableProperty` using the relation `observes`." .
+_:cb53fe7da3aaa39d63c9077b22267994ec4f80bf926d0033f6bec7abc2270960534 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#observes> .
+_:cb53fe7da3aaa39d63c9077b22267994ec4f80bf926d0033f6bec7abc2270960534 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:cb53fe7da3aaa39d63c9077b22267994ec4f80bf926d0033f6bec7abc2270960534 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#XoneConstraintComponent> .
+_:cb53fe7da3aaa39d63c9077b22267994ec4f80bf926d0033f6bec7abc2270960534 <http://www.w3.org/ns/shacl#sourceShape> _:cb33aca784ce1f56929fd6c5d5dccb58a810fe9598794c452b535c097a2648d342e .
+_:cb53fe7da3aaa39d63c9077b22267994ec4f80bf926d0033f6bec7abc2270960534 <http://www.w3.org/ns/shacl#value> <urn:pid:reference-vav:supply-temp> .
+_:cb5426e588956d80d1d75206e072ba016550d7cb942ec2689c08de6d531db8d62c <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:cbe884cada44e14a4714ebe12e356c0e9cbf2112d93dc2461d624b08c58c18ec88 .
+_:cb5426e588956d80d1d75206e072ba016550d7cb942ec2689c08de6d531db8d62c <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:cb16f3ab9290c9f13f7d1ba62683e51c214e9d2dc8ab2adda25b7093d0078b326c6 .
+_:cb54442db228e6f52e8ca69f4921b598aec39d7b59cde560d837269e29eeb5ea92a <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:cb54442db228e6f52e8ca69f4921b598aec39d7b59cde560d837269e29eeb5ea92a <http://www.w3.org/ns/shacl#focusNode> <urn:pid:reference-vav:vav> .
+_:cb54442db228e6f52e8ca69f4921b598aec39d7b59cde560d837269e29eeb5ea92a <http://www.w3.org/ns/shacl#resultMessage> "s223: A `SingleDuctTerminal` shall contain at least one `Damper`." .
+_:cb54442db228e6f52e8ca69f4921b598aec39d7b59cde560d837269e29eeb5ea92a <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#contains> .
+_:cb54442db228e6f52e8ca69f4921b598aec39d7b59cde560d837269e29eeb5ea92a <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:cb54442db228e6f52e8ca69f4921b598aec39d7b59cde560d837269e29eeb5ea92a <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent> .
+_:cb54442db228e6f52e8ca69f4921b598aec39d7b59cde560d837269e29eeb5ea92a <http://www.w3.org/ns/shacl#sourceShape> _:cb39849a4a8645b5baa104c6ec28edc36b8cd2570a3aab2c54dbe7af5edb27be8b5 .
+_:cb60ea561dc9cdd30c5ef1e94bade75a00d582cbce4fed1843e728c8e4258153551 <http://www.w3.org/2000/01/rdf-schema#comment> "A `Connection` shall be associated with exactly one `Substance-Medium` using the relation `hasMedium`." .
+_:cb60ea561dc9cdd30c5ef1e94bade75a00d582cbce4fed1843e728c8e4258153551 <http://www.w3.org/ns/shacl#class> <http://data.ashrae.org/standard223#Substance-Medium> .
+_:cb60ea561dc9cdd30c5ef1e94bade75a00d582cbce4fed1843e728c8e4258153551 <http://www.w3.org/ns/shacl#maxCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb60ea561dc9cdd30c5ef1e94bade75a00d582cbce4fed1843e728c8e4258153551 <http://www.w3.org/ns/shacl#message> "s223: A `Connection` shall be associated with exactly one `Substance-Medium` using the relation `hasMedium`." .
+_:cb60ea561dc9cdd30c5ef1e94bade75a00d582cbce4fed1843e728c8e4258153551 <http://www.w3.org/ns/shacl#minCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb60ea561dc9cdd30c5ef1e94bade75a00d582cbce4fed1843e728c8e4258153551 <http://www.w3.org/ns/shacl#name> "Connection medium" .
+_:cb60ea561dc9cdd30c5ef1e94bade75a00d582cbce4fed1843e728c8e4258153551 <http://www.w3.org/ns/shacl#path> <http://data.ashrae.org/standard223#hasMedium> .
+_:cb79f3b3277bf70ace9b0e9401b965ab74ed35065708e90e1758e413dd771c40f53 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> .
+_:cb79f3b3277bf70ace9b0e9401b965ab74ed35065708e90e1758e413dd771c40f53 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:cb79f3b3277bf70ace9b0e9401b965ab74ed35065708e90e1758e413dd771c40f53 <http://www.w3.org/ns/shacl#result> _:cb2eec8d6d6e6028b93b5971fd53937fbccdcb5cc31d775227699218eae6ef5fd15 .
+_:cb79f3b3277bf70ace9b0e9401b965ab74ed35065708e90e1758e413dd771c40f53 <http://www.w3.org/ns/shacl#result> _:cb31b3525b3d13dfcc1df4d64a0150f56808fdcdd169bc99a723c5b78447f629656 .
+_:cb79f3b3277bf70ace9b0e9401b965ab74ed35065708e90e1758e413dd771c40f53 <http://www.w3.org/ns/shacl#result> _:cb34c36195c373ffd20c8d820a2a605530bf36010b06b495c0f50ddfe285c69e7dd .
+_:cb79f3b3277bf70ace9b0e9401b965ab74ed35065708e90e1758e413dd771c40f53 <http://www.w3.org/ns/shacl#result> _:cb37c38190ecaccf154161dcc0e4be791b8b0d192e1ddb2615a96de01e5addb02cd .
+_:cb79f3b3277bf70ace9b0e9401b965ab74ed35065708e90e1758e413dd771c40f53 <http://www.w3.org/ns/shacl#result> _:cb38d7f8ed7c0abf4ac46ddfade9adee701b547039d0c34a452c040b00284dc3209 .
+_:cb79f3b3277bf70ace9b0e9401b965ab74ed35065708e90e1758e413dd771c40f53 <http://www.w3.org/ns/shacl#result> _:cb3a448e496f3db573b1ebfe278de9eb5b61bfaa8cf3c01fa889fbaafaa8c0534e1 .
+_:cb79f3b3277bf70ace9b0e9401b965ab74ed35065708e90e1758e413dd771c40f53 <http://www.w3.org/ns/shacl#result> _:cb3c569459a65e74df8a3db1fa5d33530437edc7bad4d77179afe9311136c31b59b .
+_:cb79f3b3277bf70ace9b0e9401b965ab74ed35065708e90e1758e413dd771c40f53 <http://www.w3.org/ns/shacl#result> _:cb3dbcff733b16dd59a5c7a953743de1042bac9c872ccd093de36c0bfced475f0b7 .
+_:cb79f3b3277bf70ace9b0e9401b965ab74ed35065708e90e1758e413dd771c40f53 <http://www.w3.org/ns/shacl#result> _:cb3e85426c1855d0239f0e72e69dea9d02c3637609824cd8f0aa8131465aa305a9d .
+_:cb79f3b3277bf70ace9b0e9401b965ab74ed35065708e90e1758e413dd771c40f53 <http://www.w3.org/ns/shacl#result> _:cb48eeeb6ec1c393d4bf127f295f781730506d66a2c1a32d7a82280b5e329320d11 .
+_:cb79f3b3277bf70ace9b0e9401b965ab74ed35065708e90e1758e413dd771c40f53 <http://www.w3.org/ns/shacl#result> _:cb4a1bcdc2e486c827045b3b7ce787d0ab52b8f19ea0bb52dede3672023fc30195f .
+_:cb79f3b3277bf70ace9b0e9401b965ab74ed35065708e90e1758e413dd771c40f53 <http://www.w3.org/ns/shacl#result> _:cb52d918e8f5b2b005828bcbcf34d72171540be5d608bcff61262da40352afc15c1 .
+_:cb79f3b3277bf70ace9b0e9401b965ab74ed35065708e90e1758e413dd771c40f53 <http://www.w3.org/ns/shacl#result> _:cb53fe7da3aaa39d63c9077b22267994ec4f80bf926d0033f6bec7abc2270960534 .
+_:cb79f3b3277bf70ace9b0e9401b965ab74ed35065708e90e1758e413dd771c40f53 <http://www.w3.org/ns/shacl#result> _:cb54442db228e6f52e8ca69f4921b598aec39d7b59cde560d837269e29eeb5ea92a .
+_:cb968b073c65a60c7bac361fa9f7f949139a7ac88af489a5c28ca9456572d69ded <http://www.w3.org/ns/shacl#class> <http://data.ashrae.org/standard223#QuantifiableObservableProperty> .
+_:cba78929e4f17ea6602898e118ef738ba86de635aaeed8e6e1a6e2e275241f6817 <http://www.w3.org/ns/shacl#class> <http://data.ashrae.org/standard223#Damper> .
+_:cbad6ec601646b31da34cb6ec949f5830fa6d13c48bc39fc435317457ed6a8c220 <http://www.w3.org/ns/shacl#class> <http://data.ashrae.org/standard223#EnumeratedObservableProperty> .
+_:cbc64970b0a85e621a002185cf958efbd7324ccc1561669ef77e50367bb218d0a3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:cb968b073c65a60c7bac361fa9f7f949139a7ac88af489a5c28ca9456572d69ded .
+_:cbc64970b0a85e621a002185cf958efbd7324ccc1561669ef77e50367bb218d0a3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:cbd7c96744b860be374134b6eeace4a6009e3d5947219e59b3c009836ad1012775 .
+_:cbd7c96744b860be374134b6eeace4a6009e3d5947219e59b3c009836ad1012775 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:cbad6ec601646b31da34cb6ec949f5830fa6d13c48bc39fc435317457ed6a8c220 .
+_:cbd7c96744b860be374134b6eeace4a6009e3d5947219e59b3c009836ad1012775 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:cbdf2445250ae47dea59208f77ca51a4f28168016eb91f9b4d23be84dfc4a1e8f <http://www.w3.org/ns/shacl#class> <http://data.ashrae.org/standard223#ConnectionPoint> .
+_:cbe884cada44e14a4714ebe12e356c0e9cbf2112d93dc2461d624b08c58c18ec88 <http://www.w3.org/ns/shacl#class> <http://data.ashrae.org/standard223#Connection> .

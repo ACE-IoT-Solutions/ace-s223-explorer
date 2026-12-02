@@ -1,0 +1,325 @@
+{
+  "validator": "pySHACL",
+  "version": "0.40.2",
+  "scope": "All root and imported shapes; entry foci from asserted/inferred named model nodes; full ontology readable; nested validation unrestricted",
+  "rules": "Run independently to global fixed point before this command",
+  "imports": [
+    "http://qudt.org/3.4.0/shacl/qudt-all",
+    "http://www.linkedmodel.org/schema/vaem",
+    "http://www.w3.org/2004/02/skos/core",
+    "http://www.w3.org/ns/shacl#"
+  ],
+  "dataSha256": "ac02b2e51c0c6213b64621720f7945860a819c2bb8304ba2154044437c4b626e",
+  "expandedSha256": "05178f36521bf5f7005d25acf96a39e02d29e0ad890709938783d7dde3a9d1b1",
+  "conforms": false,
+  "reportResults": 11,
+  "selectedShapes": [
+    {
+      "shape": "http://data.ashrae.org/standard223#EnumerationKind-Substance",
+      "focusCount": 2
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#SensorShape",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#Medium-Constituent",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#AbstractClassShape",
+      "focusCount": 52
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#ConnectionPointShape",
+      "focusCount": 6
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#ActuatablePropertyShape",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#ClosedWorld223Shape",
+      "focusCount": 42
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#Connection",
+      "focusCount": 4
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#PhysicalSpace",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#EnumerationKind-Role",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#EquipmentShape",
+      "focusCount": 4
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#Constituent-CO2",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#InletConnectionPoint",
+      "focusCount": 3
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#Class",
+      "focusCount": 20
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#RequiredCommentsShape5",
+      "focusCount": 20
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#Substance-Medium",
+      "focusCount": 2
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#RelationWithInverseShape",
+      "focusCount": 42
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#ClosedWorldQUDTShape",
+      "focusCount": 42
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#ObservableProperty",
+      "focusCount": 4
+    },
+    {
+      "shape": "http://qudt.org/schema/qudt/DontReferToDeprecatedConceptConstraint",
+      "focusCount": 8
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#ZoneShape",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#SingleDuctTerminal",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223/1.0/extensions/g36#DamperAnnotation",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#SymmetricRelationShape",
+      "focusCount": 42
+    },
+    {
+      "shape": "http://qudt.org/schema/qudt/Concept",
+      "focusCount": 8
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#QuantifiableProperty",
+      "focusCount": 5
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223/1.0/extensions/g36#TwoPositionDamperAnnotation",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#RequiredConceptShape",
+      "focusCount": 20
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#RequiredNodeShape",
+      "focusCount": 20
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223/1.0/extensions/g36#ZoneGroupAnnotation",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://qudt.org/schema/qudt/Aspect",
+      "focusCount": 8
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#MultipleContainerShape",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#DomainSpaceShape",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#Equipment",
+      "focusCount": 4
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#Mix-Fluid",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#RequiredCommentsShape1",
+      "focusCount": 20
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#RequiredCommentsShape4",
+      "focusCount": 20
+    },
+    {
+      "shape": "http://qudt.org/schema/qudt/DerivedUnit",
+      "focusCount": 2
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#Binary-Position",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#QuantifiableActuatableProperty",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#Duct",
+      "focusCount": 2
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#ConnectionShape",
+      "focusCount": 4
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223/1.0/extensions/g36#Damper",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#EnumerationKind-Binary",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#ConnectableShape",
+      "focusCount": 5
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#Actuator",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#ConnectionCnxShape",
+      "focusCount": 4
+    },
+    {
+      "shape": "http://qudt.org/schema/qudt/AbstractQuantityKind",
+      "focusCount": 4
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#RequiredCommentsShape2",
+      "focusCount": 20
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#Damper",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#QuantifiableObservableProperty",
+      "focusCount": 4
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#Zone",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#Sensor",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#Medium-Mix",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223/1.0/extensions/g36#Zone",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#Domain-HVAC",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#ZoneLoopShape",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223/1.0/extensions/g36#ZoneAnnotation",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#EnumerationKind",
+      "focusCount": 5
+    },
+    {
+      "shape": "http://qudt.org/schema/qudt/QuantityKind",
+      "focusCount": 4
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#RequiredCommentsShape3",
+      "focusCount": 20
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#Property",
+      "focusCount": 5
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#DomainSpace",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#QuantifiablePropertyShape",
+      "focusCount": 5
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#ContainmentLoopShape",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#Role-Discharge",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://qudt.org/schema/qudt/Verifiable",
+      "focusCount": 8
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223/1.0/extensions/g36#DamperOrShape1",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#Concept",
+      "focusCount": 42
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#ConceptShape",
+      "focusCount": 42
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#OutletConnectionPoint",
+      "focusCount": 3
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#ActuatableProperty",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://qudt.org/schema/qudt/Unit",
+      "focusCount": 4
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#Fluid-Air",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#EnumerationKind-Domain",
+      "focusCount": 1
+    },
+    {
+      "shape": "http://data.ashrae.org/standard223#TerminalUnit",
+      "focusCount": 1
+    }
+  ],
+  "warnings": [],
+  "referenceComplete": true,
+  "elapsedSeconds": 16.607924
+}

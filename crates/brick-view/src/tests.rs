@@ -1,0 +1,183 @@
+use super::*;
+#[test]
+fn projects_graph_and_reports_unmapped() {
+    let p = pid_model::parse(include_str!("../../../examples/single-duct-vav.json")).unwrap();
+    let g = pid_model::compile(&p).unwrap();
+    let a = generate(&g, &p).unwrap();
+    assert!(!a.entities.is_empty());
+    assert!(a.entities.iter().all(|e| e.source_id.starts_with("urn:")));
+    assert_eq!(a.source_version, "1.5.0");
+    let ahu = "urn:pid:reference-vav:entity:ahu";
+    let coil = "urn:pid:reference-vav:entity:coil";
+    let fan = "urn:pid:reference-vav:entity:fan";
+    let room = "urn:pid:reference-vav:entity:zone-1";
+    let air_space = "urn:pid:reference-vav:entity:zone-air-space";
+    assert!(a
+        .containers
+        .iter()
+        .any(|container| container.source_id == room
+            && container.class_iri == format!("{REC_NS}Space")
+            && container.members.contains(&air_space.to_string())));
+    let terminal = a
+        .entities
+        .iter()
+        .find(|entity| entity.source_id.ends_with(":vav"))
+        .unwrap();
+    assert_eq!(terminal.class_iri, format!("{BRICK_NS}VAV"));
+    assert!(a
+        .entities
+        .iter()
+        .any(|entity| entity.source_id == air_space
+            && entity.class_iri == format!("{REC_NS}HVACZone")));
+    assert!(a.containers.iter().any(
+        |container| container.source_id == ahu && container.members.contains(&coil.to_string())
+    ));
+    assert!(a
+        .relationships
+        .iter()
+        .any(|relation| relation.source_id == ahu
+            && relation.predicate_iri == format!("{BRICK_NS}hasPart")
+            && relation.target_id == coil));
+    assert!(a
+        .relationships
+        .iter()
+        .any(|relation| relation.source_id == coil
+            && relation.predicate_iri == format!("{BRICK_NS}feeds")
+            && relation.target_id == fan));
+    let vav_damper = "urn:pid:reference-vav:entity:vav-damper";
+    let mapped_flow = a
+        .relationships
+        .iter()
+        .find(|relation| {
+            relation.source_id == fan
+                && relation.predicate_iri == format!("{BRICK_NS}feeds")
+                && relation.target_id == vav_damper
+        })
+        .unwrap();
+    assert!(mapped_flow
+        .source_ids
+        .iter()
+        .any(|id| id.ends_with(":supply-air-out")));
+    assert!(a
+        .relationships
+        .iter()
+        .any(|relation| relation.source_id == air_space
+            && relation.predicate_iri == format!("{BRICK_NS}feeds")
+            && relation.target_id.ends_with(":return-air-damper")));
+    assert!(a
+        .relationships
+        .iter()
+        .any(|relation| relation.source_id == room
+            && relation.target_id == air_space
+            && relation.predicate_iri == format!("{REC_NS}includes")));
+    let brick = s223_rdf::Graph::new().unwrap();
+    brick
+        .load_turtle(include_str!("../../../ontology/brick/Brick-only-1.5.0.ttl"))
+        .unwrap();
+    for (legacy, replacement) in [
+        ("Room", "Room"),
+        ("Space", "Space"),
+        ("HVAC_Zone", "HVACZone"),
+    ] {
+        assert!(matches!(
+            brick
+                .query(&format!(
+                "ASK {{ <{BRICK_NS}{legacy}> <{BRICK_NS}isReplacedBy> <{REC_NS}{replacement}> }}"
+            ))
+                .unwrap(),
+            QueryResults::Boolean(true)
+        ));
+    }
+    for class in a
+        .entities
+        .iter()
+        .map(|entity| entity.class_iri.as_str())
+        .collect::<std::collections::BTreeSet<_>>()
+    {
+        if !class.starts_with(BRICK_NS) {
+            continue;
+        }
+        let result = brick
+            .query(&format!(
+                "ASK {{ <{class}> a <http://www.w3.org/2002/07/owl#Class> }}"
+            ))
+            .unwrap();
+        assert!(
+            matches!(result, QueryResults::Boolean(true)),
+            "{class} must exist in pinned Brick source"
+        );
+    }
+    for predicate in a
+        .relationships
+        .iter()
+        .map(|relation| relation.predicate_iri.as_str())
+        .collect::<std::collections::BTreeSet<_>>()
+    {
+        if predicate == format!("{REC_NS}includes") {
+            continue;
+        }
+        let result = brick
+            .query(&format!(
+                "ASK {{ <{predicate}> a <http://www.w3.org/2002/07/owl#AsymmetricProperty> }}"
+            ))
+            .unwrap();
+        assert!(
+            matches!(result, QueryResults::Boolean(true)),
+            "{predicate} must exist in pinned Brick source"
+        );
+    }
+    let equipment = p.equipment.first().unwrap();
+    g.add_iri(
+        &format!("urn:pid:{}:entity:{}", p.project.id, equipment.id),
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+        "http://data.ashrae.org/standard223#UnsupportedEquipment",
+    )
+    .unwrap();
+    let projected = generate(&g, &p).unwrap();
+    assert!(projected
+        .diagnostics
+        .iter()
+        .any(|d| d.code == "UnsupportedBrickMapping"));
+
+    let mut generic = pid_model::compile(&p).unwrap();
+    generic
+        .store_mut()
+        .update(&format!(
+            "DELETE WHERE {{ <{terminal}> <{APP_NS}equipmentTemplate> ?template }}",
+            terminal = "urn:pid:reference-vav:entity:vav"
+        ))
+        .unwrap();
+    let generic_projection = generate(&generic, &p).unwrap();
+    assert_eq!(
+        generic_projection
+            .entities
+            .iter()
+            .find(|entity| entity.source_id.ends_with(":vav"))
+            .unwrap()
+            .class_iri,
+        format!("{BRICK_NS}Terminal_Unit")
+    );
+
+    let mut unknown_domain = pid_model::compile(&p).unwrap();
+    unknown_domain
+        .store_mut()
+        .update(&format!(
+            "DELETE WHERE {{ <{space}> <{ns}hasDomain> ?domain }}",
+            space = "urn:pid:reference-vav:entity:zone-air-space",
+            ns = s223_rdf::S223_NS
+        ))
+        .unwrap();
+    let unknown_projection = generate(&unknown_domain, &p).unwrap();
+    assert!(!unknown_projection
+        .entities
+        .iter()
+        .any(|entity| entity.source_id.ends_with(":zone-air-space")));
+    assert!(unknown_projection
+        .diagnostics
+        .iter()
+        .any(|diagnostic| diagnostic.code == "UnsupportedBrickMapping"
+            && diagnostic
+                .targets
+                .iter()
+                .any(|target| target.ends_with(":zone-air-space"))));
+}

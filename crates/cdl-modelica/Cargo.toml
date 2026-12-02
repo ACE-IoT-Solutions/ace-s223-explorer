@@ -1,0 +1,10 @@
+[package]
+name = "cdl-modelica"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+[dependencies]
+cdl-model = "=0.1.2"
+[dev-dependencies]
+cxf = { package = "cdl-cxf", version = "=0.1.2" }

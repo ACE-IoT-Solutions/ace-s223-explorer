@@ -1,0 +1,17 @@
+[package]
+name = "s223-plant-sim"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+ts-rs.workspace = true
+pid-model = { path = "../pid-model" }
+s223-cdl = { path = "../s223-cdl" }
+cdl-blocks = "=0.1.2"
+cdl-exec = "=0.1.2"
+cdl-model = "=0.1.2"
+s223-model = { path = "../s223-model" }
+s223-rdf = { path = "../s223-rdf" }

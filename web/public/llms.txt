@@ -1,0 +1,26 @@
+# ACE S223 Explorer
+
+This learning portal and P&ID editor uses a shared Rust/WASM project compiler.
+Routes: #learn, #editor, #generated, #glossary, #quiz.
+
+Current editor project schema: pid-project-v1.
+The reference example is a single-duct VAV system with chilled-water equipment.
+Project JSON is the authoring source; S223 Turtle is compiled output.
+
+Structural project diagnostics, graph-derived Brick projection, P&ID SVG and
+point bindings, educational FDD rule evaluation, CDL/CXF/Modelica exports and
+supported two-stream AHU simulation are available through actual Rust/WASM.
+Simulation assumptions are explicit; the zone return-air temperature is prescribed.
+Unsupported topologies return diagnostics. Full SHACL validation/inference remains
+unavailable in the production portal until the semantic workstream integration passes.
+Read capabilities.json for the current declared availability.
+
+Learning includes ten lessons, fifty glossary terms and four guided labs.
+Quiz rounds draw fifteen questions from all eighty-seven reviewed questions,
+prioritizing unseen material and missed answers. Current-revision progress and
+completed-round history stay in the browser. Optional completed-round delivery
+requires endpoint-specific consent and a matching readable acknowledgement.
+No production results receiver has been verified. Labs clearly distinguish
+available actions from steps awaiting semantic/generated-view integration.
+
+This is an educational tool. It does not certify conformance to ASHRAE Standard 223.

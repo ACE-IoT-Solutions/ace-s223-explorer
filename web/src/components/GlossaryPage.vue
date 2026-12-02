@@ -1,0 +1,11 @@
+<script setup lang="ts">
+import { computed, ref } from "vue";
+import { glossary } from "../data/content";
+const query = ref("");
+const filtered = computed(() => glossary.filter((item) => `${item.term} ${item.definition}`.toLowerCase().includes(query.value.toLowerCase().trim())));
+</script>
+
+<template>
+  <section class="page-intro"><span class="eyebrow">REFERENCE</span><h1>Glossary</h1><p>Search the terms used throughout the learning portal.</p><label class="search-field"><span>Search terms</span><input v-model="query" type="search" placeholder="Try a term or definition" autocomplete="off" /></label></section>
+  <section class="content-section"><div v-if="filtered.length" class="glossary-grid"><article v-for="term in filtered" :key="term.id" class="panel glossary-card"><h2>{{ term.term }}</h2><p>{{ term.definition }}</p><div v-if="term.lessonIds.length" class="term-lessons"><span class="source-label">RELATED LESSONS</span><a v-for="id in term.lessonIds" :key="id" :href="`#learn/${id}`">{{ id }}</a></div></article></div><div v-else class="empty-state panel"><span class="empty-icon">Aa</span><div><span class="eyebrow">{{ glossary.length ? 'NO MATCHES' : 'CONTENT IN PREPARATION' }}</span><h3>{{ glossary.length ? 'No terms found' : 'Glossary terms are being prepared' }}</h3><p>{{ glossary.length ? 'Try a shorter or different search.' : 'The glossary bank is not yet populated. Definitions will be added with their lesson relationships and source basis.' }}</p></div></div></section>
+</template>

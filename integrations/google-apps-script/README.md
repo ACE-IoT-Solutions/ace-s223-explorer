@@ -1,0 +1,48 @@
+# ACE S223 Explorer quiz results receiver
+
+This optional Google Apps Script endpoint records a completed quiz round in a dedicated tab of its bound spreadsheet. It validates the record envelope, requires an email and consent timestamp, stores one row per unique session, and returns a readable JSON acknowledgement. It has no CRM integration and makes no outbound requests.
+
+The portal has a consent-bound delivery adapter. With no configured endpoint,
+practice remains in the browser. Client and receiver behavior are verified with
+mocked requests; no live spreadsheet endpoint has been deployed or tested.
+
+## Configure and deploy
+
+1. Create or select the destination Google Sheet, then open **Extensions → Apps Script** from that Sheet.
+2. Replace `Code.gs` and `appsscript.json` with the files in this directory.
+3. Save, select `setupQuizResults`, and run it. Authorize the current spreadsheet scope. This creates the **S223 Quiz Results** tab and its header row.
+4. Deploy as a **Web app**. Choose the execution identity and access audience that fit the deployment. Copy the deployment URL into the app's quiz-result endpoint setting.
+5. Open the `/exec` URL with GET and confirm the health response has `ok: true`. Submit a test only to a Sheet you control.
+
+Set `VITE_QUIZ_RESULTS_ENDPOINT` in `web/.env.local` for a local build, using
+`web/.env.example` as the template. Use an HTTPS
+`https://script.google.com/macros/s/DEPLOYMENT_ID/exec` URL; editor `/dev` URLs,
+credentials, query parameters and other hosts are rejected. Restart Vite or rebuild
+after changing the URL. The URL is public collection configuration, not a secret.
+The Pages build reads the repository Actions secret `QUIZ_RESULTS_ENDPOINT` and
+passes it to Vite during the build. A static deployment cannot read a later
+environment change without rebuilding.
+
+The browser posts a form field containing the completed result. It reports
+**Results storage confirmed** only after a readable `ok: true` response containing
+the matching session ID. Network failures, HTML login pages, opaque responses,
+and mismatched acknowledgements remain unconfirmed and offer a retry with the
+same session ID. The receiver's lock and deduplication make that retry idempotent.
+
+The consent form explains browser storage and, when configured, completed-round
+submission. Email and consent are remembered separately from practice progress;
+resetting quiz progress retains the participant, while **Change email** clears the
+participant and active round. Enabling or changing collection invalidates prior
+local-only consent and rounds instead of uploading old results. History summaries
+contain scores and bank versions without email. Progress and history are per
+browser, not an authenticated cross-device transcript.
+
+The project must be opened from the target spreadsheet. The manifest requests only `spreadsheets.currentonly`; the code uses the active bound workbook, validates headers, and never uses a spreadsheet ID. Use a dedicated spreadsheet/tab for these records.
+
+## POST protocol
+
+Send a form field named `payload` containing JSON. Version 1 requires `appId: "ace-s223-explorer"`, a unique 8–100 character alphanumeric/hyphen `sessionId`, syntactically valid `email`, ISO 8601 timestamps with an explicit UTC offset for `consentAt`, `startedAt`, and `completedAt` in that order, `privacyNoticeUrl` and `sourceUrl` HTTPS/HTTP URLs, positive `bankVersion`, distinct `questionIds`, matching `questionRevisions`, an answer index from 0 through 3 per question, and consistent score/percentage/missed-question fields. The validated `sourceUrl` is retained in its own Sheet column. Maximum payload size is 50 KB; one round is capped at 100 items. An optional `website` honeypot field must be empty.
+
+The receiver stores the submitted answers and score as provided after validating their structure and internal consistency. It does not have the question bank or answer key and does not independently rescore. It serializes writes under a script lock and deduplicates by session ID. A retry receives `{ok:true, duplicate:true, ...}` and does not add a second row. Successful first receipt returns a readable confirmation. Rejections return `{ok:false,error:string}`.
+
+The email and consent fields make this a personal-data collection endpoint. Add a privacy notice suitable for the deployment and configure its URL in the client. Set spreadsheet sharing and web-app access deliberately. No Apps Script deployment or Sheet has been created from this repository; deployment, access settings, and endpoint configuration remain operator steps.

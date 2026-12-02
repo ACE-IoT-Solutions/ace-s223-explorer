@@ -1,0 +1,76 @@
+<urn:pid:reference-vav:sat-sensor> <http://data.ashrae.org/standard223#hasProperty> <urn:pid:reference-vav:supply-temp> ;
+	<http://data.ashrae.org/standard223#observes> <urn:pid:reference-vav:supply-temp> ;
+	a <http://data.ashrae.org/standard223#Sensor> .
+<urn:pid:reference-vav:supply-temp> <http://www.w3.org/2000/01/rdf-schema#label> "Supply air temperature" .
+<urn:pid:reference-vav:ahu> <http://data.ashrae.org/standard223#hasProperty> <urn:pid:reference-vav:supply-temp> .
+<urn:pid:reference-vav:supply-temp> a <http://data.ashrae.org/standard223#Property> .
+<urn:pid:reference-vav:zone-1> a <http://data.ashrae.org/standard223#PhysicalSpace> .
+<urn:pid:reference-vav:c7> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:reference-vav:coil.port.water-in> , <urn:pid:reference-vav:valve.port.water-out> ;
+	a <http://data.ashrae.org/standard223#Connection> .
+<urn:pid:reference-vav:c6> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:reference-vav:valve.port.water-in> , <urn:pid:reference-vav:chw-pump.port.water-out> ;
+	a <http://data.ashrae.org/standard223#Connection> .
+<urn:pid:reference-vav:c5> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:reference-vav:vav.port.air-in> , <urn:pid:reference-vav:fan.port.air-out> ;
+	a <http://data.ashrae.org/standard223#Connection> .
+<urn:pid:reference-vav:c4> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:reference-vav:fan.port.air-in> , <urn:pid:reference-vav:coil.port.air-out> ;
+	a <http://data.ashrae.org/standard223#Connection> .
+<urn:pid:reference-vav:c3> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:reference-vav:coil.port.air-in> , <urn:pid:reference-vav:filter.port.air-out> ;
+	a <http://data.ashrae.org/standard223#Connection> .
+<urn:pid:reference-vav:c2> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:reference-vav:filter.port.air-in> , <urn:pid:reference-vav:mixing-box.port.air-out> ;
+	a <http://data.ashrae.org/standard223#Connection> .
+<urn:pid:reference-vav:c1> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:reference-vav:mixing-box.port.air-in> , <urn:pid:reference-vav:ahu.port.supply-air-out> ;
+	a <http://data.ashrae.org/standard223#Connection> .
+<urn:pid:reference-vav:sensor> <http://www.w3.org/2000/01/rdf-schema#label> "Supply air temperature sensor" ;
+	a <http://data.ashrae.org/standard223#TemperatureSensor> .
+<urn:pid:reference-vav:vav.port.air-out> a <http://data.ashrae.org/standard223#OutletConnectionPoint> , <http://data.ashrae.org/standard223#ConnectionPoint> .
+<urn:pid:reference-vav:vav> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:reference-vav:vav.port.air-out> .
+<urn:pid:reference-vav:vav.port.air-in> a <http://data.ashrae.org/standard223#InletConnectionPoint> , <http://data.ashrae.org/standard223#ConnectionPoint> .
+<urn:pid:reference-vav:vav> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:reference-vav:vav.port.air-in> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "VAV box" ;
+	a <http://data.ashrae.org/standard223#SingleDuctTerminal> .
+<urn:pid:reference-vav:chw-pump.port.water-out> a <http://data.ashrae.org/standard223#OutletConnectionPoint> , <http://data.ashrae.org/standard223#ConnectionPoint> .
+<urn:pid:reference-vav:chw-pump> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:reference-vav:chw-pump.port.water-out> .
+<urn:pid:reference-vav:chw-pump.port.water-in> a <http://data.ashrae.org/standard223#InletConnectionPoint> , <http://data.ashrae.org/standard223#ConnectionPoint> .
+<urn:pid:reference-vav:chw-pump> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:reference-vav:chw-pump.port.water-in> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "CHW pump" ;
+	a <http://data.ashrae.org/standard223#Pump> .
+<urn:pid:reference-vav:fan.port.air-out> a <http://data.ashrae.org/standard223#OutletConnectionPoint> , <http://data.ashrae.org/standard223#ConnectionPoint> .
+<urn:pid:reference-vav:fan> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:reference-vav:fan.port.air-out> .
+<urn:pid:reference-vav:fan.port.air-in> a <http://data.ashrae.org/standard223#InletConnectionPoint> , <http://data.ashrae.org/standard223#ConnectionPoint> .
+<urn:pid:reference-vav:fan> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:reference-vav:fan.port.air-in> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply fan" ;
+	a <http://data.ashrae.org/standard223#Fan> .
+<urn:pid:reference-vav:valve.port.water-out> a <http://data.ashrae.org/standard223#OutletConnectionPoint> , <http://data.ashrae.org/standard223#ConnectionPoint> .
+<urn:pid:reference-vav:valve> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:reference-vav:valve.port.water-out> .
+<urn:pid:reference-vav:valve.port.water-in> a <http://data.ashrae.org/standard223#InletConnectionPoint> , <http://data.ashrae.org/standard223#ConnectionPoint> .
+<urn:pid:reference-vav:valve> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:reference-vav:valve.port.water-in> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "CHW valve" ;
+	a <http://data.ashrae.org/standard223#TwoWayValve> .
+<urn:pid:reference-vav:coil.port.water-out> a <http://data.ashrae.org/standard223#OutletConnectionPoint> , <http://data.ashrae.org/standard223#ConnectionPoint> .
+<urn:pid:reference-vav:coil> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:reference-vav:coil.port.water-out> .
+<urn:pid:reference-vav:coil.port.water-in> a <http://data.ashrae.org/standard223#InletConnectionPoint> , <http://data.ashrae.org/standard223#ConnectionPoint> .
+<urn:pid:reference-vav:coil> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:reference-vav:coil.port.water-in> .
+<urn:pid:reference-vav:coil.port.air-out> a <http://data.ashrae.org/standard223#OutletConnectionPoint> , <http://data.ashrae.org/standard223#ConnectionPoint> .
+<urn:pid:reference-vav:coil> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:reference-vav:coil.port.air-out> .
+<urn:pid:reference-vav:coil.port.air-in> a <http://data.ashrae.org/standard223#InletConnectionPoint> , <http://data.ashrae.org/standard223#ConnectionPoint> .
+<urn:pid:reference-vav:coil> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:reference-vav:coil.port.air-in> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Chilled water coil" ;
+	a <http://data.ashrae.org/standard223#Coil> .
+<urn:pid:reference-vav:filter.port.air-out> a <http://data.ashrae.org/standard223#OutletConnectionPoint> , <http://data.ashrae.org/standard223#ConnectionPoint> .
+<urn:pid:reference-vav:filter> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:reference-vav:filter.port.air-out> .
+<urn:pid:reference-vav:filter.port.air-in> a <http://data.ashrae.org/standard223#InletConnectionPoint> , <http://data.ashrae.org/standard223#ConnectionPoint> .
+<urn:pid:reference-vav:filter> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:reference-vav:filter.port.air-in> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Filter" ;
+	a <http://data.ashrae.org/standard223#Filter> .
+<urn:pid:reference-vav:mixing-box.port.air-out> a <http://data.ashrae.org/standard223#OutletConnectionPoint> , <http://data.ashrae.org/standard223#ConnectionPoint> .
+<urn:pid:reference-vav:mixing-box> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:reference-vav:mixing-box.port.air-out> .
+<urn:pid:reference-vav:mixing-box.port.air-in> a <http://data.ashrae.org/standard223#InletConnectionPoint> , <http://data.ashrae.org/standard223#ConnectionPoint> .
+<urn:pid:reference-vav:mixing-box> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:reference-vav:mixing-box.port.air-in> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Mixing box damper" ;
+	a <http://data.ashrae.org/standard223#Damper> .
+<urn:pid:reference-vav:ahu.port.supply-air-out> a <http://data.ashrae.org/standard223#OutletConnectionPoint> , <http://data.ashrae.org/standard223#ConnectionPoint> .
+<urn:pid:reference-vav:ahu> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:reference-vav:ahu.port.supply-air-out> .
+<urn:pid:reference-vav:ahu.port.mixed-air-out> a <http://data.ashrae.org/standard223#OutletConnectionPoint> , <http://data.ashrae.org/standard223#ConnectionPoint> .
+<urn:pid:reference-vav:ahu> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:reference-vav:ahu.port.mixed-air-out> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "AHU" ;
+	a <http://data.ashrae.org/standard223#AirHandlingUnit> .
+

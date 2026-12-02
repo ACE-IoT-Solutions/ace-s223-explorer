@@ -1,0 +1,177 @@
+@prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix s223: <http://data.ashrae.org/standard223#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result [ a sh:ValidationResult ;
+            sh:focusNode <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#zone> ;
+            sh:resultMessage "g36: A Zone shall have at least a zone CO2 concentration property using the relation hasProperty, if applicable control is used." ;
+            sh:resultPath s223:hasProperty ;
+            sh:resultSeverity sh:Info ;
+            sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
+            sh:sourceShape [ rdfs:comment "A Zone shall have at least a zone CO2 concentration property using the relation hasProperty, if applicable control is used." ;
+                    sh:message "g36: A Zone shall have at least a zone CO2 concentration property using the relation hasProperty, if applicable control is used." ;
+                    sh:minCount 1 ;
+                    sh:path s223:hasProperty ;
+                    sh:qualifiedMinCount 1 ;
+                    sh:qualifiedValueShape [ sh:class s223:QuantifiableObservableProperty ;
+                            sh:node [ sh:property [ sh:hasValue quantitykind:DimensionlessRatio ;
+                                            sh:maxCount 1 ;
+                                            sh:minCount 1 ;
+                                            sh:path qudt:hasQuantityKind ],
+                                        [ sh:hasValue s223:Constituent-CO2 ;
+                                            sh:maxCount 1 ;
+                                            sh:minCount 1 ;
+                                            sh:path s223:ofConstituent ] ] ] ;
+                    sh:severity sh:Info ] ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#zone> ;
+            sh:resultMessage "g36: A Zone shall have at least one window switch on-off property using the relation hasProperty." ;
+            sh:resultPath s223:hasProperty ;
+            sh:resultSeverity sh:Info ;
+            sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
+            sh:sourceShape [ rdfs:comment "A Zone shall have at least one window switch on-off property using the relation hasProperty." ;
+                    sh:message "g36: A Zone shall have at least one window switch on-off property using the relation hasProperty." ;
+                    sh:minCount 1 ;
+                    sh:path s223:hasProperty ;
+                    sh:qualifiedMinCount 1 ;
+                    sh:qualifiedValueShape [ sh:class s223:EnumeratedObservableProperty ;
+                            sh:node [ sh:property [ rdfs:comment "Property shall be measured at a window." ;
+                                            sh:class s223:Window ;
+                                            sh:path [ sh:alternativePath [ ] ] ],
+                                        [ sh:class s223:Binary-OnOff ;
+                                            sh:maxCount 1 ;
+                                            sh:minCount 1 ;
+                                            sh:path s223:hasEnumerationKind ] ] ] ;
+                    sh:severity sh:Info ] ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#VAVCoolingOnly-duct-before-damper> ;
+            sh:resultMessage "s223: You need either an `InletConnectionPoint` and an `OutletConnectionPoint`, or at least one `BidirectionalConnectionPoint` and another `ConnectionPoint` of any type." ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:OrConstraintComponent ;
+            sh:sourceShape s223:ConnectionCnxShape ;
+            sh:value <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#VAVCoolingOnly-duct-before-damper> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#zone> ;
+            sh:resultMessage "g36: A Zone shall have at least one binary zone occupancy property using the relation hasProperty" ;
+            sh:resultPath s223:hasProperty ;
+            sh:resultSeverity sh:Info ;
+            sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
+            sh:sourceShape [ rdfs:comment "A Zone shall have at least one binary zone occupancy property using the relation hasProperty" ;
+                    sh:message "g36: A Zone shall have at least one binary zone occupancy property using the relation hasProperty" ;
+                    sh:minCount 1 ;
+                    sh:path s223:hasProperty ;
+                    sh:qualifiedMinCount 1 ;
+                    sh:qualifiedValueShape [ sh:class s223:EnumeratedObservableProperty ;
+                            sh:node [ sh:property [ sh:class s223:EnumerationKind-Occupancy ;
+                                            sh:maxCount 1 ;
+                                            sh:minCount 1 ;
+                                            sh:path s223:hasEnumerationKind ] ] ] ;
+                    sh:severity sh:Info ] ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#zone-temp> ;
+            sh:resultMessage "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." ;
+            sh:resultPath _:n332e829f54794c0eb26c6a9c2cb18ac2b930 ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n332e829f54794c0eb26c6a9c2cb18ac2b929 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#VAVCoolingOnly-duct-after-damper> ;
+            sh:resultMessage "s223: You need either an `InletConnectionPoint` and an `OutletConnectionPoint`, or at least one `BidirectionalConnectionPoint` and another `ConnectionPoint` of any type." ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:OrConstraintComponent ;
+            sh:sourceShape s223:ConnectionCnxShape ;
+            sh:value <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#VAVCoolingOnly-duct-after-damper> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#VAVCoolingOnly-duct-after-damper> ;
+            sh:resultMessage "s223: A `Connection` shall be associated with at least two `ConnectionPoint`s using the relation `connectsAt`." ;
+            sh:resultPath s223:connectsAt ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n332e829f54794c0eb26c6a9c2cb18ac2b1180 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#zone> ;
+            sh:resultMessage "g36: A Zone shall have a zone temperature setpoint adjustment property using the relation hasProperty, if applicable." ;
+            sh:resultPath s223:hasProperty ;
+            sh:resultSeverity sh:Info ;
+            sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
+            sh:sourceShape [ rdfs:comment "A Zone shall have a zone temperature setpoint adjustment property using the relation hasProperty, if applicable." ;
+                    sh:message "g36: A Zone shall have a zone temperature setpoint adjustment property using the relation hasProperty, if applicable." ;
+                    sh:minCount 1 ;
+                    sh:path s223:hasProperty ;
+                    sh:qualifiedMinCount 1 ;
+                    sh:qualifiedValueShape [ sh:class s223:QuantifiableObservableProperty ;
+                            sh:node [ sh:property [ sh:hasValue s223:Aspect-Delta ;
+                                            sh:maxCount 1 ;
+                                            sh:minCount 1 ;
+                                            sh:path s223:hasAspect ],
+                                        [ sh:hasValue quantitykind:Temperature ;
+                                            sh:maxCount 1 ;
+                                            sh:minCount 1 ;
+                                            sh:path qudt:hasQuantityKind ] ] ] ;
+                    sh:qualifiedValueShapesDisjoint true ;
+                    sh:severity sh:Info ] ],
+        [ a sh:ValidationResult ;
+            sh:focusNode s223:ElectronicDisplay ;
+            sh:resultMessage "s223: The property shape with path http://data.ashrae.org/standard223#hasConnectionPoint for Class http://data.ashrae.org/standard223#ElectronicDisplay must have an rdfs:comment." ;
+            sh:resultPath s223:hasConnectionPoint ;
+            sh:resultSeverity sh:Info ;
+            sh:sourceConstraint [ a sh:SPARQLConstraint ;
+                    rdfs:comment "Every SHACL property shape must have an rdfs:comment." ;
+                    sh:message "s223: The property shape with path {?path} for Class {$this} must have an rdfs:comment." ;
+                    sh:prefixes <http://data.ashrae.org/standard223/1.0/model/all> ;
+                    sh:select """
+SELECT $this ?path
+WHERE {
+$this sh:property ?propshape .
+?propshape sh:path ?path .
+FILTER NOT EXISTS {?propshape rdfs:comment ?comment} .
+}
+""" ] ;
+            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+            sh:sourceShape s223:RequiredCommentsShape2 ;
+            sh:value s223:ElectronicDisplay ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#zone-co2-concentration> ;
+            sh:resultMessage "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." ;
+            sh:resultPath _:n332e829f54794c0eb26c6a9c2cb18ac2b930 ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n332e829f54794c0eb26c6a9c2cb18ac2b929 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#VAVCoolingOnly-duct-before-damper> ;
+            sh:resultMessage "s223: A `Connection` shall be associated with at least two `ConnectionPoint`s using the relation `connectsAt`." ;
+            sh:resultPath s223:connectsAt ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n332e829f54794c0eb26c6a9c2cb18ac2b1180 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#VAVCoolingOnly-damper-position> ;
+            sh:resultMessage "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." ;
+            sh:resultPath _:n332e829f54794c0eb26c6a9c2cb18ac2b930 ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n332e829f54794c0eb26c6a9c2cb18ac2b929 ] .
+
+_:Nb3041040fdef41d68d0bed688933c723 sh:inversePath s223:observes .
+
+_:n332e829f54794c0eb26c6a9c2cb18ac2b1180 rdfs:comment "A `Connection` shall be associated with at least two `ConnectionPoint`s using the relation `connectsAt`." ;
+    sh:class s223:ConnectionPoint ;
+    sh:message "s223: A `Connection` shall be associated with at least two `ConnectionPoint`s using the relation `connectsAt`." ;
+    sh:minCount 2 ;
+    sh:path s223:connectsAt ;
+    sh:severity sh:Warning .
+
+_:n332e829f54794c0eb26c6a9c2cb18ac2b929 rdfs:comment "An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." ;
+    sh:class s223:Sensor ;
+    sh:message "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." ;
+    sh:minCount 1 ;
+    sh:path _:Nb3041040fdef41d68d0bed688933c723 ;
+    sh:severity sh:Warning .
+
+_:n332e829f54794c0eb26c6a9c2cb18ac2b930 sh:inversePath s223:observes .
+

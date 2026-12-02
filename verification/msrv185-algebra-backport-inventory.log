@@ -1,0 +1,96 @@
+     Locking 1 package to latest compatible version
+      Adding shifty-algebra v0.5.1 (/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/spikes/shifty-msrv185/vendor/shifty-algebra)
+    Checking shifty-algebra v0.5.1 (/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/spikes/shifty-msrv185/vendor/shifty-algebra)
+    Checking sparopt v0.3.7
+    Checking spareval v0.2.7
+error: `use<...>` precise capturing syntax is currently not allowed in return-position `impl Trait` in traits
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/spareval-0.2.7/src/dataset.rs:42:88
+   |
+42 |     ) -> impl Iterator<Item = Result<InternalQuad<Self::InternalTerm>, Self::Error>> + use<'a, Self>;
+   |                                                                                        ^^^^^^^^^^^^^
+   |
+   = note: currently, return-position `impl Trait` in traits and trait implementations capture all lifetimes in scope
+   = note: see issue #130044 <https://github.com/rust-lang/rust/issues/130044> for more information
+
+error: `use<...>` precise capturing syntax is currently not allowed in return-position `impl Trait` in traits
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/spareval-0.2.7/src/dataset.rs:47:74
+   |
+47 |     ) -> impl Iterator<Item = Result<Self::InternalTerm, Self::Error>> + use<'a, Self> {
+   |                                                                          ^^^^^^^^^^^^^
+   |
+   = note: currently, return-position `impl Trait` in traits and trait implementations capture all lifetimes in scope
+   = note: see issue #130044 <https://github.com/rust-lang/rust/issues/130044> for more information
+
+error: `use<...>` precise capturing syntax is currently not allowed in return-position `impl Trait` in traits
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/spareval-0.2.7/src/dataset.rs:125:80
+    |
+125 |     ) -> impl Iterator<Item = Result<InternalQuad<TermCow<'a>>, Infallible>> + use<'a> {
+    |                                                                                ^^^^^^^
+    |
+    = note: currently, return-position `impl Trait` in traits and trait implementations capture all lifetimes in scope
+    = note: see issue #130044 <https://github.com/rust-lang/rust/issues/130044> for more information
+
+    Checking shifty-opt v0.5.1
+    Checking shifty-repair v0.5.1
+    Checking shifty-parse v0.5.1
+error[E0658]: `let` expressions in this position are unstable
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shifty-parse-0.5.1/src/lower.rs:178:20
+    |
+178 |                 && let Term::NamedNode(ty) = triple.object.into_owned()
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shifty-parse-0.5.1/src/lower.rs:665:16
+    |
+665 |             && let NamedOrBlankNode::NamedNode(n) = s
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+    --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shifty-parse-0.5.1/src/lower.rs:1198:16
+     |
+1198 |             if let Some(pn) = term_to_node(&prop)
+     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+    --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shifty-parse-0.5.1/src/lower.rs:1199:20
+     |
+1199 |                 && let Some(Term::NamedNode(n)) = self.g.object(&pn, vocab::SH_PATH)
+     |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shifty-opt-0.5.1/src/normalize.rs:414:20
+    |
+414 |                 if let Some(a) = min
+    |                    ^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shifty-opt-0.5.1/src/normalize.rs:624:12
+    |
+624 |         if let (Some(a), Some(b)) = (min, max)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shifty-opt-0.5.1/src/sparql_native/plan.rs:570:20
+    |
+570 |                 if let NamedNodePattern::Variable(v) = &tp.predicate
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+For more information about this error, try `rustc --explain E0658`.
+error: could not compile `shifty-parse` (lib) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `shifty-opt` (lib) due to 3 previous errors
+error: could not compile `spareval` (lib) due to 3 previous errors

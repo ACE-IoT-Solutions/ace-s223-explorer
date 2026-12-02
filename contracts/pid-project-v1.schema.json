@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pid-project-v1.schema.json",
+  "title": "P&ID project v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "project", "equipment", "connections", "zones", "properties", "sensors", "functionBlocks", "brickContainers"],
+  "properties": {"schema": {"const": "pid-project-v1"}, "project": {"$ref": "#/$defs/project"}, "equipment": {"type": "array", "items": {"$ref": "#/$defs/equipment"}}, "connections": {"type": "array", "items": {"$ref": "#/$defs/connection"}}, "zones": {"type": "array", "items": {"$ref": "#/$defs/named"}}, "properties": {"type": "array", "items": {"$ref": "#/$defs/property"}}, "sensors": {"type": "array", "items": {"$ref": "#/$defs/sensor"}}, "functionBlocks": {"type": "array", "items": {"$ref": "#/$defs/functionBlock"}}, "brickContainers": {"type": "array", "items": {"$ref": "#/$defs/container"}}},
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9._~-]*$"},
+    "project": {"type": "object", "additionalProperties": false, "required": ["id", "name"], "properties": {"id": {"$ref": "#/$defs/id"}, "name": {"type": "string"}}},
+    "point": {"type": "object", "additionalProperties": false, "required": ["x", "y"], "properties": {"x": {"type": "number"}, "y": {"type": "number"}}},
+    "port": {"type": "object", "additionalProperties": false, "required": ["id", "medium", "role"], "properties": {"id": {"$ref": "#/$defs/id"}, "medium": {"type": "string"}, "role": {"enum": ["inlet", "outlet", "bidirectional"]}, "mapsTo": {"anyOf": [{"$ref": "#/$defs/endpoint"}, {"type": "null"}]}, "boundaryRole": {"enum": ["outdoor-air", "return-air", "supply-air", "exhaust-air", null]}}},
+    "equipment": {"type": "object", "additionalProperties": false, "required": ["id", "template", "name", "layout", "brickContainer", "ports"], "properties": {"id": {"$ref": "#/$defs/id"}, "template": {"type": "string"}, "name": {"type": "string"}, "layout": {"$ref": "#/$defs/point"}, "brickContainer": {"type": ["string", "null"]}, "ports": {"type": "array", "items": {"$ref": "#/$defs/port"}}, "containedIn": {"anyOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]}}},
+    "endpoint": {"type": "object", "additionalProperties": false, "required": ["equipment", "port"], "properties": {"equipment": {"$ref": "#/$defs/id"}, "port": {"$ref": "#/$defs/id"}}},
+    "connection": {"type": "object", "additionalProperties": false, "required": ["id", "from", "to", "route"], "properties": {"id": {"$ref": "#/$defs/id"}, "from": {"$ref": "#/$defs/endpoint"}, "to": {"$ref": "#/$defs/endpoint"}, "route": {"type": "array", "items": {"$ref": "#/$defs/point"}}}},
+    "named": {"type": "object", "additionalProperties": false, "required": ["id", "name"], "properties": {"id": {"$ref": "#/$defs/id"}, "name": {"type": "string"}, "airSpace": {"anyOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]}}},
+    "property": {"type": "object", "additionalProperties": false, "required": ["id", "owner", "name", "quantityKind", "unit", "value"], "properties": {"id": {"$ref": "#/$defs/id"}, "owner": {"$ref": "#/$defs/id"}, "name": {"type": "string"}, "quantityKind": {"type": "string", "format": "uri"}, "unit": {"type": "string", "format": "uri"}, "value": {"type": ["string", "null"]}}},
+    "sensor": {"type": "object", "additionalProperties": false, "required": ["id", "equipment", "observes", "property"], "properties": {"id": {"$ref": "#/$defs/id"}, "equipment": {"$ref": "#/$defs/id"}, "observes": {"$ref": "#/$defs/id"}, "property": {"$ref": "#/$defs/id"}}},
+    "binding": {"type": "object", "additionalProperties": false, "required": ["port", "property"], "properties": {"port": {"type": "string"}, "property": {"$ref": "#/$defs/id"}}},
+    "functionBlock": {"type": "object", "additionalProperties": false, "required": ["id", "equipment", "classIri", "bindings"], "properties": {"id": {"$ref": "#/$defs/id"}, "equipment": {"$ref": "#/$defs/id"}, "classIri": {"type": "string", "format": "uri"}, "bindings": {"type": "array", "items": {"$ref": "#/$defs/binding"}}}},
+    "container": {"type": "object", "additionalProperties": false, "required": ["id", "brickClassIri", "name", "members"], "properties": {"id": {"$ref": "#/$defs/id"}, "brickClassIri": {"type": "string", "format": "uri"}, "name": {"type": "string"}, "members": {"type": "array", "items": {"$ref": "#/$defs/id"}}}}
+  }
+}

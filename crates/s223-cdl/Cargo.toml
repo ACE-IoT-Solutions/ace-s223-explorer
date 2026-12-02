@@ -1,0 +1,21 @@
+[package]
+name = "s223-cdl"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+cdl-model = "=0.1.2"
+cxf = { package = "cdl-cxf", version = "=0.1.2" }
+cdl-blocks = "=0.1.2"
+cdl-exec = "=0.1.2"
+pid-model = { path = "../pid-model" }
+s223-model = { path = "../s223-model" }
+s223-rdf = { path = "../s223-rdf" }
+cdl-modelica = { path = "../cdl-modelica" }
+serde.workspace = true
+ts-rs.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

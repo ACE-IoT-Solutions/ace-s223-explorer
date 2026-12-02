@@ -1,0 +1,433 @@
+   Compiling syn v3.0.10
+   Compiling peg v0.8.6
+   Compiling thiserror-impl v2.0.21
+   Compiling serde_derive v1.0.229
+   Compiling thiserror v2.0.21
+   Compiling oxsdatatypes v0.2.3 (/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/spikes/shifty-msrv185/vendor/oxsdatatypes)
+   Compiling serde v1.0.229
+   Compiling oxrdf v0.3.4 (/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/spikes/shifty-msrv185/vendor/oxrdf)
+   Compiling spargebra v0.4.7 (/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/spikes/shifty-msrv185/vendor/spargebra)
+   Compiling shifty-algebra v0.5.1 (/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/spikes/shifty-msrv185/vendor/shifty-algebra)
+   Compiling oxttl v0.2.4 (/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/spikes/shifty-msrv185/vendor/oxttl)
+   Compiling oxjsonld v0.2.6 (/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/spikes/shifty-msrv185/vendor/oxjsonld)
+   Compiling oxrdfxml v0.2.4 (/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/spikes/shifty-msrv185/vendor/oxrdfxml)
+   Compiling sparesults v0.3.4 (/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/spikes/shifty-msrv185/vendor/sparesults)
+   Compiling oxrdfio v0.2.6 (/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/spikes/shifty-msrv185/vendor/oxrdfio)
+   Compiling shifty-repair v0.5.1
+   Compiling sparopt v0.3.7 (/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/spikes/shifty-msrv185/vendor/sparopt)
+   Compiling shifty-parse v0.5.1 (/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/spikes/shifty-msrv185/vendor/shifty-parse)
+   Compiling shifty-opt v0.5.1 (/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/spikes/shifty-msrv185/vendor/shifty-opt)
+   Compiling spareval v0.2.7 (/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/spikes/shifty-msrv185/vendor/spareval)
+   Compiling oxigraph v0.5.11 (/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/spikes/shifty-msrv185/vendor/oxigraph)
+   Compiling shifty-engine v0.5.1 (/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/spikes/shifty-msrv185/vendor/shifty-engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.16s
+     Running unittests src/lib.rs (target/shifty-msrv185/debug/deps/shifty_algebra-01f198e8a47ac93d)
+
+running 49 tests
+test path::tests::star_is_idempotent ... ok
+test path::tests::sugar_expansions ... ok
+test path::tests::inverse_is_involution ... ok
+test prefix::tests::the_most_specific_namespace_wins ... ok
+test path::tests::seq_flattens_and_drops_id ... ok
+test prefix::tests::compacts_against_declared_and_well_known_namespaces ... ok
+test path::tests::seq_units ... ok
+test prefix::tests::merging_documents_keeps_every_vocabulary ... ok
+test prefix::tests::duplicate_namespaces_collapse_to_one_prefix ... ok
+test path::tests::alt_flattens_and_collapses_singleton ... ok
+test prefix::tests::well_known_namespaces_apply_without_any_declarations ... ok
+test render::tests::a_description_that_fits_is_not_broken ... ok
+test prefix::tests::a_local_name_that_would_not_parse_is_left_absolute ... ok
+test render::tests::a_long_description_breaks_at_its_nesting ... ok
+test render::tests::a_negated_negative_is_stated_positively ... ok
+test render::tests::a_plain_count_drops_the_vacuous_qualifier ... ok
+test render::tests::a_typed_literal_compacts_its_datatype ... ok
+test render::tests::class_target_is_detected_and_rendered_with_the_class ... ok
+test render::tests::a_xone_is_named_rather_than_shown_as_its_rewrite ... ok
+test render::tests::describe_negation_inverts_the_common_nnf_forms ... ok
+test render::tests::describe_shape_guards_recursive_shapes ... ok
+test render::tests::describe_shape_inlines_a_node_expression_filter_shape ... ok
+test render::tests::describe_shape_inlines_every_child ... ok
+test render::tests::negated_class_target_shape_recovers_the_class ... ok
+test render::tests::non_class_path_target_resolves_its_qualifier_inline ... ok
+test render::tests::path_precedence_and_compaction ... ok
+test render::tests::describe_shape_never_emits_an_arena_slot_label ... ok
+test shape::tests::and_flattens_and_drops_top ... ok
+test render::tests::schema_dump_renders_cycle ... ok
+test render::tests::sibling_groups_of_a_broken_join_break_alike ... ok
+test shape::tests::debug_assert_finalized_accepts_filled_arena ... ok
+test shape::tests::count_zero_lower_bound_is_top ... ok
+test shape::tests::empty_or_is_bottom ... ok
+test shape::tests::not_is_involution ... ok
+test shape::tests::recursive_shape_via_reserve_set ... ok
+test schema::tests::schema_serde_roundtrip_with_cycle ... ok
+test value_type::tests::and_flattens_and_drops_any ... ok
+test value_type::tests::and_units ... ok
+test value_type::tests::any_normalizes_to_any ... ok
+test value_type::tests::distinct_datatypes_are_unsat ... ok
+test value_type::tests::empty_range_is_unsat ... ok
+test value_type::tests::exclusive_wins_on_tie ... ok
+test value_type::tests::incomparable_bounds_are_kept_not_dropped ... ok
+test value_type::tests::merges_length_bounds_and_unsat ... ok
+test shape::tests::debug_assert_finalized_rejects_pending - should panic ... ok
+test value_type::tests::merges_numeric_ranges ... ok
+test value_type::tests::merges_to_tighter_bounds ... ok
+test value_type::tests::point_range_exclusive_end_is_unsat ... ok
+test render::tests::describe_shape_elides_past_the_size_budget ... ok
+
+test result: ok. 49 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/shifty-msrv185/debug/deps/shifty_engine-a4771a8b951d11ac)
+
+running 215 tests
+test compact::tests::sharing_of_nothing_is_one ... ok
+test compact::tests::dangling_and_forward_references_are_rejected ... ok
+test compact::tests::path_support_is_not_mistaken_for_a_judgment ... ok
+test compact::tests::colliding_values_stay_distinct ... ok
+test compact::tests::interning_gives_one_entry_per_distinct_value ... ok
+test compiled::tests::source_encoding_is_lazy_and_shared_by_clones ... ok
+test compiled::tests::canonical_query_templates_are_parsed_once_and_shared ... ok
+test enumerate::tests::unsatisfiable_when_no_reusable_value_exists ... ok
+test compiled::tests::sessions_share_compilation_and_plan_only_when_validation_uses_it ... ok
+test enumerate::tests::min_count_repaired_by_reusing_an_existing_node ... ok
+test enumerate::tests::datatype_repaired_by_reusing_an_existing_integer ... ok
+test evidence::tests::canonical_interfaces_omit_progress_without_changing_evidence ... ok
+test evidence::tests::a_collapsed_shape_answers_to_every_name_that_reached_it ... ok
+test enumerate::tests::fixpoint_repairs_multiple_violations_to_conformance ... ok
+test evidence::tests::conformance_only_run_agrees_with_evidence_run ... ok
+test evidence::tests::failed_conjunction_progress_retains_successful_siblings ... ok
+test evidence::tests::entry_shape_names_reach_a_shape_that_cse_collapsed_onto_another ... ok
+test compact::tests::the_node_families_partition_and_agree_with_the_typed_walk ... ok
+test evidence::tests::count_evidence_retains_matches_bounds_qualifiers_and_support ... ok
+test compact::tests::a_foreign_version_is_rejected ... ok
+test compact::tests::sharing_counts_the_evidence_the_encoder_interns ... ok
+test compact::tests::compact_is_smaller_than_the_full_run ... ok
+test evidence::tests::find_failures_agrees_with_the_full_run ... ok
+test compact::tests::identical_subtrees_are_stored_once ... ok
+test evidence::tests::explaining_an_unknown_statement_is_empty ... ok
+test evidence::tests::positive_recursion_is_coinductive_and_negative_recursion_is_rejected ... ok
+test evidence::tests::explaining_a_pair_matches_the_full_run ... ok
+test compact::tests::compact_round_trips_exactly ... ok
+test evidence::tests::negation_crosses_to_the_opposite_evidence_polarity ... ok
+test evidence::tests::raw_statements_survive_normalized_deduplication ... ok
+test evidence::tests::qualified_count_low_partitions_matches_and_rejected_candidates ... ok
+test frozen::tests::contains_triple ... ok
+test frozen::tests::empty_named_graph_remains_visible_to_sparql ... ok
+test evidence::tests::selector_matching_nothing_has_empty_statement_row ... ok
+test frozen::tests::extend_triples_updates_indexes_and_statistics ... ok
+test frozen::tests::embedded_source_membership_uses_exclusions_after_deletion ... ok
+test frozen::tests::from_graphs_loads_both_default_and_named ... ok
+test frozen::tests::graph_union_builds_one_deduplicated_default_graph ... ok
+test frozen::tests::intern_round_trips ... ok
+test evidence::tests::scoped_failure_handles_explain_only_the_selected_authored_statement ... ok
+test evidence::tests::selected_pairs_are_partitioned_and_unselected_pairs_are_absent ... ok
+test frozen::tests::internalize_unknown_term_gets_unique_id ... ok
+test frozen::tests::missing_triple_not_found ... ok
+test frozen::tests::named_graph_bound_subject_and_predicate_ranges_preserve_answers ... ok
+test evidence::tests::sequence_path_satisfaction_carries_only_real_graph_edges ... ok
+test frozen::tests::queryable_dataset_default_graph_pattern ... ok
+test frozen::tests::profile_accounts_for_source_index_reused_after_encoding ... ok
+test frozen::tests::range_s_returns_correct_triples ... ok
+test frozen::tests::queryable_dataset_named_graph_empty_when_not_loaded ... ok
+test compact::tests::catalog_can_be_carried_out_of_band ... ok
+test frozen::tests::reverse_index_promotes_on_demand_and_merges_committed_rows ... ok
+test frozen::tests::inferred_predicate_has_an_index_profile_label ... ok
+test frozen::tests::general_directories_obey_budget_and_track_commits ... ok
+test frozen::tests::separate_overlap_has_two_memberships_but_one_union_result ... ok
+test frozen::tests::separately_loaded_blank_node_labels_keep_distinct_identity ... ok
+test frozen::tests::source_ids_and_named_index_are_shared_without_restoring_embedded_deletions ... ok
+test frozen::tests::reverse_index_policies_preserve_all_pattern_answers ... ok
+test native_exec::tests::delta_focus_rejects_non_bgp_plans ... ok
+test gate::tests::collateral_delete_is_caught_as_introduced ... ok
+test evidence::tests::two_full_runs_agree ... ok
+test native_exec::tests::delta_focus_rejects_queries_independent_of_focus ... ok
+test native_exec::tests::batches_keep_foci_separate ... ok
+test evidence::tests::the_catalog_is_the_one_a_full_run_carries ... ok
+test native_exec::tests::delta_join_derives_focus_through_another_scan ... ok
+test gate::tests::sound_repair_fixes_one_and_introduces_none ... ok
+test evidence::tests::outcome_serializes_and_conforms_matches_ordinary_validation ... ok
+test gate::tests::context_gate_discharges_subclass_from_shapes_hierarchy ... ok
+test native_exec::tests::equal_unequal_iris_matches_spareval ... ok
+test native_exec::tests::equal_iri_constant_matches_spareval ... ok
+test native_exec::tests::distinct_matches_spareval ... ok
+test native_exec::tests::equal_variable_to_variable_matches_spareval ... ok
+test frozen::tests::source_index_profile_names_observed_predicate ... ok
+test gate::tests::noop_delta_over_conforming_graph_is_empty ... ok
+test gate::tests::end_to_end_synthesized_repair_passes_the_gate ... ok
+test native_exec::tests::not_exists_filter_matches_spareval ... ok
+test native_exec::tests::nested_closure_in_sequence_matches_spareval ... ok
+test native_exec::tests::focus_seeds_this_variable ... ok
+test native_exec::tests::exists_filter_matches_spareval ... ok
+test native_exec::tests::repeated_variable_is_consistency_checked ... ok
+test native_exec::tests::join_matches_spareval ... ok
+test native_exec::tests::opt_path_matches_spareval ... ok
+test native_exec::tests::safe_filter_matches_spareval ... ok
+test native_exec::tests::inverse_star_path_matches_spareval ... ok
+test native_exec::tests::single_scan_matches_spareval ... ok
+test native_exec::tests::term_ebv_basics ... ok
+test native_exec::tests::star_path_matches_spareval ... ok
+test native_exec::tests::plus_path_matches_spareval ... ok
+test path::tests::frozen_succ_pred_basics ... ok
+test evidence::tests::two_independent_validators_agree ... ok
+test native_exec::tests::sequence_path_preserves_multiset ... ok
+test path::tests::star_is_reflexive_transitive_on_both_backends ... ok
+test path_plan::tests::double_inverse_cancels ... ok
+test native_exec::tests::strstarts_checks_language_compatibility_like_spareval ... ok
+test native_exec::tests::union_matches_spareval ... ok
+test path_plan::tests::apply_closure_reuses_cached_result ... ok
+test path::tests::out_predicates_agree ... ok
+test path_plan::tests::eval_reach_bwd_pred_returns_subjects ... ok
+test path_plan::tests::eval_reach_fwd_pred_returns_objects ... ok
+test native_exec::tests::strstarts_rejects_non_literal_arguments_like_spareval ... ok
+test path_plan::tests::inverse_folds_to_bwd ... ok
+test path_plan::tests::extending_dataset_invalidates_cached_closure ... ok
+test path_plan::tests::plus_closure_excludes_start_unless_cyclic ... ok
+test path_plan::tests::seq_bwd_reverses_and_flips ... ok
+test native_exec::tests::strstarts_over_str_matches_spareval ... ok
+test path_plan::tests::seq_bwd_with_nested_star ... ok
+test profile::tests::aggregates_shape_cache_samples ... ok
+test path_plan::tests::star_closure_is_reflexive_transitive ... ok
+test sharing::tests::sharing_of_nothing_is_one ... ok
+test path::tests::graph_and_frozen_backends_agree ... ok
+test sparql::storage_tests::blank_node_custom_sparql_function_parameters_are_initially_bound ... ok
+test sparql::storage_tests::executor_uses_shared_canonical_query_before_local_parse_cache ... ok
+test sparql::batch_tests::batched_ask_matches_per_focus ... ok
+test sharing::tests::the_fixture_actually_shares ... ok
+test sharing::tests::requests_collapse_authored_records_without_losing_them ... ok
+test sparql::storage_tests::fallback_variable_graph_query_sees_empty_named_shapes_graph ... ok
+test sparql::storage_tests::validation_executor_does_not_allocate_mutable_store ... ok
+test sparql::batch_tests::aggregating_query_is_not_batched_but_still_correct ... ok
+test sharing::tests::the_bracket_is_ordered ... ok
+test synthesize::tests::datatype_value_replace_instantiates_to_delete_plus_add ... ok
+test synthesize::tests::every_retained_repair_node_links_to_its_exact_evidence_occurrence ... ok
+test synthesize::tests::closed_violation_deletes_the_extra_triple ... ok
+test synthesize::tests::class_qualified_min_count_builds_a_type_assertion ... ok
+test synthesize::tests::focus_nodekind_is_blocked ... ok
+test sparql::batch_tests::batched_construct_matches_per_focus ... ok
+test sparql::storage_tests::blank_node_sparql_function_parameters_are_initially_bound ... ok
+test synthesize::tests::direct_node_repair_has_no_authored_statement_origin ... ok
+test sharing::tests::the_typed_pass_agrees_with_the_encoder ... ok
+test sparql::batch_tests::batched_select_matches_per_focus ... ok
+test sparql::batch_tests::blank_node_foci_fall_through_to_per_focus ... ok
+test synthesize::tests::min_count_yields_a_repeat_adding_one_value ... ok
+test synthesize::tests::min_count_with_class_value_constraint_carries_the_class ... ok
+test sparql::storage_tests::indexed_fallback_construct_matches_store_across_commits_and_named_shapes ... ok
+test synthesize::tests::joint_repair_root_links_every_failure_it_groups ... ok
+test tests::absent_sh_message_leaves_author_message_unset ... ok
+test synthesize::tests::qualified_min_count_carries_qualifier_and_sibling_universal ... ok
+test tests::cardinality_and_datatype ... ok
+test tests::custom_component_invalid_sparql_ignored_by_default ... ok
+test tests::empty_graph_conforms ... ok
+test tests::custom_component_not_activated_when_mandatory_param_absent ... ok
+test tests::custom_component_property_validator_complex_path ... ok
+test tests::custom_component_property_validator_inverse_path ... ok
+test tests::datatype_violation ... ok
+test tests::disjoint_on_node_shape_uses_the_focus_node_as_the_value ... ok
+test tests::custom_component_ask_validator ... ok
+test tests::expression_constraint_with_function_is_diagnosed ... ok
+test tests::custom_component_select_node_validator ... ok
+test tests::equals_on_node_shape_uses_the_focus_node_as_the_value ... ok
+test tests::expression_constraint_reports_non_true_values ... ok
+test tests::inference_rules_fire_for_implicit_class_targets ... ok
+test tests::entry_shape_names_limit_top_level_validation_but_keep_dependencies ... ok
+test tests::expression_constraint_with_path_and_filter ... ok
+test tests::inferred_triples_can_create_new_rule_targets ... ok
+test tests::custom_component_select_property_validator_can_project_value ... ok
+test tests::later_order_output_reactivates_an_earlier_rule ... ok
+test tests::non_stratifiable_schema_is_diagnosed ... ok
+test tests::graph_reading_function_policy_gates_loud_failure ... ok
+test tests::nodekind_and_class_target ... ok
+test tests::inference_reaches_a_fixpoint ... ok
+test tests::fallback_construct_sees_next_fixpoint_round_without_store ... ok
+test tests::normalized_class_universal_names_the_required_class ... ok
+test tests::normalized_nodekind_universal_names_the_requirement ... ok
+test tests::messages_never_carry_an_arena_slot_label ... ok
+test tests::reports_specific_failing_constraints ... ok
+test tests::recursion_over_cyclic_data_terminates ... ok
+test tests::rule_object_filter_node_expression ... ok
+test tests::planned_validation_preserves_severity_and_applies_threshold ... ok
+test tests::sparql_rule_can_infer_on_blank_focus_node ... ok
+test tests::qualified_value_shape_disjoint_uses_all_sibling_property_shapes ... ok
+test tests::sparql_function_expression_evaluates ... ok
+test tests::sparql_function_called_from_sparql_constraint ... ok
+test tests::sparql_rule_reuses_blank_nodes_across_fixpoint_passes ... ok
+test tests::rule_object_intersection_node_expression ... ok
+test value::tests::cross_type_incomparable ... ok
+test validate::tests::memoizes_shared_value_checks_across_focus_nodes ... ok
+test tests::rule_object_union_node_expression ... ok
+test validate::tests::does_not_cache_cycle_dependent_results ... ok
+test tests::triple_rule_infers_from_path ... ok
+test value::tests::date_ordering ... ok
+test tests::split_inference_uses_shapes_graph_as_rule_context ... ok
+test value::tests::day_time_duration_ordering ... ok
+test value::tests::decimal_lexical_forms ... ok
+test value::tests::decimal_vs_double_promotes_to_double ... ok
+test value::tests::double_comparisons_still_order_and_handle_nan ... ok
+test value::tests::genuinely_incomparable_durations ... ok
+test value::tests::high_precision_decimal_is_a_valid_lexical_form ... ok
+test value::tests::duration_ordering ... ok
+test value::tests::large_integers_compare_exactly ... ok
+test value::tests::high_precision_decimals_compare_exactly ... ok
+test value::tests::time_ordering ... ok
+test value::tests::valid_lexical_form_date ... ok
+test value::tests::valid_lexical_form_duration ... ok
+test tests::validation_findings_sort_by_severity_then_focus_node ... ok
+test value::tests::year_month_duration_ordering ... ok
+test witness::tests::alternative_path_support_is_one_positive_certificate ... ok
+test tests::sparql_rules_still_reject_fresh_blank_nodes ... ok
+test witness::tests::evidence_kind_is_an_exhaustive_polarity_discriminant ... ok
+test witness::tests::focus_level_nodekind_atom_has_no_support ... ok
+test tests::sparql_rules_can_reuse_input_blank_nodes ... ok
+test witness::tests::conforming_graph_yields_no_witnesses ... ok
+test witness::tests::datatype_violation_is_an_atom_with_support ... ok
+test witness::tests::shared_child_grammar_is_preorder_and_crosses_polarity_at_not ... ok
+test witness::tests::a_deficit_names_the_node_path_and_qualifier_that_would_close_it ... ok
+test witness::tests::cross_property_universals_attach_to_count_low ... ok
+test witness::tests::a_short_count_attributes_its_qualifying_matches_to_its_own_path ... ok
+test witness::tests::non_stratifiable_schema_is_diagnosed ... ok
+test witness::tests::min_count_violation_is_count_low ... ok
+test witness::tests::traversal_certificates_match_per_value_probing ... ok
+test witness::tests::disjoint_or_branch_universal_does_not_attach ... ok
+test witness::tests::satisfaction_groups_matched_values_by_the_path_they_were_counted_along ... ok
+test witness::tests::witness_shape_and_satisfy_shape_scope_to_one_shape ... ok
+test report::sparql_diagnostic_tests::native_sparql_constraint_carries_query_bindings_and_results ... ok
+test report::sparql_diagnostic_tests::custom_component_diagnostic_is_always_opaque ... ok
+test report::sparql_diagnostic_tests::opaque_sparql_constraint_carries_query_bindings_and_results ... ok
+test tests::author_sh_message_is_carried_onto_reasons ... ok
+test tests::custom_component_ask_validator_subquery_count ... ok
+
+test result: ok. 215 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src/lib.rs (target/shifty-msrv185/debug/deps/shifty_opt-0ed57ece739da87b)
+
+running 69 tests
+test normalize::tests::alt_deduplicates_paths ... ok
+test access::tests::paths_record_direction_and_domain ... ok
+test access::tests::closed_shapes_demand_unknown_predicate_subject_scans ... ok
+test access::tests::constant_endpoint_targets_record_the_executed_reverse_direction ... ok
+test access::tests::rule_writes_distinguish_fixed_and_dynamic_predicates ... ok
+test normalize::tests::complement_is_unsat ... ok
+test normalize::tests::bottom_absorbs_conjunction ... ok
+test normalize::tests::converse_pushdown_through_alt_and_star ... ok
+test normalize::tests::conjoined_range_facets_merge ... ok
+test access::tests::construct_templates_record_possible_writes ... ok
+test access::tests::arbitrary_graph_variables_are_conservative_in_both_scopes ... ok
+test access::tests::variable_predicate_reports_bound_endpoint_demand ... ok
+test access::tests::graph_scope_and_unknown_predicate_are_distinct ... ok
+test normalize::tests::empty_alt_path_max_bound_is_top ... ok
+test normalize::tests::converse_pushdown_through_seq ... ok
+test normalize::tests::empty_alt_path_min1_is_bottom ... ok
+test normalize::tests::cse_dedups_identical_subshapes ... ok
+test access::tests::unresolved_function_calls_remain_conservative ... ok
+test normalize::tests::disjoint_node_kinds_in_and_is_unsat ... ok
+test normalize::tests::id_path_max0_is_negation ... ok
+test normalize::tests::id_path_min1_is_qualifier ... ok
+test normalize::tests::id_path_min2_is_bottom ... ok
+test access::tests::function_calls_propagate_reads_through_cycles ... ok
+test access::tests::order_and_aggregate_expressions_contribute_reads ... ok
+test normalize::tests::merged_counts_can_be_unsat ... ok
+test normalize::tests::negkind_iri_becomes_blank_or_literal ... ok
+test normalize::tests::negating_recursive_shape_terminates ... ok
+test normalize::tests::merges_min_and_max_counts ... ok
+test normalize::tests::nnf_flips_count_bound ... ok
+test normalize::tests::nnf_pushes_negation_through_and ... ok
+test normalize::tests::qualifier_bottom_max_bound_is_top ... ok
+test normalize::tests::qualifier_bottom_min1_is_bottom ... ok
+test normalize::tests::recursive_shape_survives_normalization ... ok
+test normalize::tests::selector_haspath_inv_pred_top_becomes_hasin ... ok
+test normalize::tests::selector_haspath_pred_top_becomes_hasout ... ok
+test normalize::tests::seq_merges_adjacent_equal_stars ... ok
+test normalize::tests::star_drops_id_from_alt ... ok
+test normalize::tests::statement_dedup_preserves_raw_to_normalized_mapping ... ok
+test normalize::tests::statement_dedup_removes_identical ... ok
+test normalize::tests::top_absorbs_disjunction ... ok
+test plan::tests::class_target_seeds_from_constant ... ok
+test normalize::tests::unsat_value_type_absorbs_conjunction ... ok
+test plan::tests::reorders_and_cheap_first ... ok
+test plan::tests::simple_selectors_compile ... ok
+test rule_deps::tests::collects_selector_condition_and_head_reads ... ok
+test rule_deps::tests::opaque_and_domain_sensitive_constructs_are_wildcards ... ok
+test rule_deps::tests::sparql_construct_negated_property_set_is_wildcard ... ok
+test rule_deps::tests::sparql_construct_variable_predicate_is_wildcard ... ok
+test sparql_native::plan::tests::arbitrary_length_path_lowers_to_pathscan ... ok
+test rule_deps::tests::sparql_construct_reads_become_precise_dependencies ... ok
+test sparql_native::plan::tests::bgp_reorder_anchors_unknown_inferred_predicates_to_focus ... ok
+test sparql_native::plan::tests::fixed_graph_block_lowers ... ok
+test sparql_native::plan::tests::bgp_reorder_moves_selective_scan_first ... ok
+test sparql_native::plan::tests::join_flattens_three_way_nested ... ok
+test sparql_native::plan::tests::lowers_ask ... ok
+test sparql_native::plan::tests::join_reorders_path_before_bgp_when_cheaper ... ok
+test sparql_native::plan::tests::lowers_simple_bgp_select ... ok
+test sparql_native::plan::tests::lowers_union ... ok
+test sparql_native::plan::tests::negated_property_set_falls_back ... ok
+test sparql_native::plan::tests::lowers_safe_filter ... ok
+test sparql_native::plan::tests::lowers_strstarts_over_str ... ok
+test sparql_native::plan::tests::optional_falls_back ... ok
+test sparql_native::plan::tests::not_exists_filter_lowers ... ok
+test sparql_native::plan::tests::sequence_path_decomposes_to_scans ... ok
+test strata::tests::acyclic_schema_has_no_recursion ... ok
+test sparql_native::plan::tests::value_equality_lowers ... ok
+test sparql_native::plan::tests::unknown_predicate_does_not_look_cheaper_than_known_rare_predicate ... ok
+test strata::tests::negation_recursion_is_not_stratifiable ... ok
+test strata::tests::positive_recursion_is_stratifiable ... ok
+
+test result: ok. 69 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/shifty-msrv185/debug/deps/shifty_parse-1c1ed130036196d3)
+
+running 36 tests
+test graph::tests::sniff_rdfxml_bare_tag ... ok
+test graph::tests::sniff_turtle_at_base ... ok
+test graph::tests::sniff_ntriples_contains_check_uses_first_line_only ... ok
+test graph::tests::sniff_turtle_sparql_base ... ok
+test graph::tests::sniff_rdfxml_xml_declaration ... ok
+test graph::tests::sniff_turtle_at_prefix ... ok
+test graph::tests::sniff_ntriples_first_line ... ok
+test graph::tests::sniff_ntriples_after_comment ... ok
+test graph::tests::sniff_turtle_sparql_prefix ... ok
+test graph::tests::sniff_turtle_after_comment_lines ... ok
+test graph::tests::sniff_returns_none_for_unknown ... ok
+test graph::tests::sniff_only_reads_prefix ... ok
+test graph::tests::sniff_turtle_after_blank_and_comment_lines ... ok
+test graph::tests::sniff_ignores_format_marker_beyond_prefix_window ... ok
+test sparql_path::tests::unknown_prefix_is_an_error ... ok
+test sparql_path::tests::negated_property_set_is_rejected ... ok
+test sparql_path::tests::sequence ... ok
+test sparql_path::tests::grouping_changes_precedence ... ok
+test sparql_path::tests::alternation ... ok
+test sparql_path::tests::single_predicate ... ok
+test sparql_path::tests::one_or_more ... ok
+test sparql_path::tests::trailing_garbage_is_an_error ... ok
+test sparql_path::tests::zero_or_one ... ok
+test sparql_path::tests::inverse ... ok
+test sparql_path::tests::a_keyword_is_rdf_type ... ok
+test sparql_path::tests::inverse_then_sequence ... ok
+test sparql_path::tests::zero_or_more ... ok
+test sparql_path::tests::absolute_iri ... ok
+test tests::auto_loads_rdf_xml_shapes ... ok
+test tests::lowers_triple_rule ... ok
+test tests::lowers_person_shape ... ok
+test tests::lowers_sparql_target ... ok
+test tests::lowers_sparql_rule_opaque ... ok
+test tests::lowers_sparql_constraint ... ok
+test tests::invalid_lowering_diagnostics_are_fatal ... ok
+test tests::sources_provenance_named_and_blank_shapes ... ok
+
+test result: ok. 36 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/shifty-msrv185/debug/deps/spareval-a9d5539c275af8b1)
+
+running 11 tests
+test tests::evaluate_expression_with_unbound_variable_returns_none ... ok
+test tests::evaluate_expression_literal_and_arithmetic ... ok
+test tests::evaluate_expression_arithmetic_with_unbound_variable_is_none ... ok
+test tests::evaluate_expression_with_variable_substitution ... ok
+test tests::evaluate_expression_equality_returns_boolean_literal ... ok
+test tests::evaluate_effective_boolean_value_expression_logic_with_errors ... ok
+test tests::evaluate_effective_boolean_value_expression_boolean_lexical_forms ... ok
+test tests::evaluate_effective_boolean_value_expression_basic ... ok
+test tests::evaluate_effective_boolean_value_expression_exists ... ok
+test tests::evaluate_effective_boolean_value_expression_non_boolean_term ... ok
+test expression::tests::uuid ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

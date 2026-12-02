@@ -1,0 +1,296 @@
+    Updating crates.io index
+     Locking 2 packages to latest compatible versions
+      Adding oxigraph v0.5.11 (/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/spikes/shifty-msrv185/vendor/oxigraph)
+      Adding shifty-engine v0.5.1 (/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/spikes/shifty-msrv185/vendor/shifty-engine)
+    Checking oxigraph v0.5.11 (/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/spikes/shifty-msrv185/vendor/oxigraph)
+    Checking shifty-engine v0.5.1 (/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/spikes/shifty-msrv185/vendor/shifty-engine)
+error[E0658]: `let` expressions in this position are unstable
+   --> vendor/shifty-engine/src/evidence.rs:786:20
+    |
+786 |                 if let Evidence::Failure(failure) = &evidence
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+   --> vendor/shifty-engine/src/frozen.rs:729:20
+    |
+729 |                 && let Some(o) = o
+    |                    ^^^^^^^^^^^^^^^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+   --> vendor/shifty-engine/src/frozen.rs:730:20
+    |
+730 |                 && let Some(reverse) = self.reverse(p, partition)
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+   --> vendor/shifty-engine/src/frozen.rs:753:16
+    |
+753 |             if let Some(s) = s
+    |                ^^^^^^^^^^^^^^^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+   --> vendor/shifty-engine/src/frozen.rs:754:20
+    |
+754 |                 && let Some(directory) = self.subject_directory()
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+   --> vendor/shifty-engine/src/frozen.rs:766:16
+    |
+766 |             if let Some(o) = o
+    |                ^^^^^^^^^^^^^^^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+   --> vendor/shifty-engine/src/frozen.rs:767:20
+    |
+767 |                 && let Some(directory) = self.object_directory()
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+    --> vendor/shifty-engine/src/frozen.rs:1366:20
+     |
+1366 |                 && let Term::NamedNode(node) = self.externalize_id(predicate)
+     |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+   --> vendor/shifty-engine/src/native_exec.rs:551:20
+    |
+551 |                 if let Some(prefix_lang) = prefix_lang
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+   --> vendor/shifty-engine/src/report.rs:675:20
+    |
+675 |                 && let Some(target) = term_to_node(&t.object.into_owned())
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+   --> vendor/shifty-engine/src/report.rs:759:12
+    |
+759 |         if let NamedOrBlankNode::NamedNode(n) = shape
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+   --> vendor/shifty-engine/src/report.rs:845:16
+    |
+845 |             if let Some(min) = self.int(shape, vocab::SH_MIN_COUNT)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+   --> vendor/shifty-engine/src/report.rs:850:16
+    |
+850 |             if let Some(max) = self.int(shape, vocab::SH_MAX_COUNT)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+    --> vendor/shifty-engine/src/report.rs:1620:16
+     |
+1620 |             if let Term::Literal(literal) = value
+     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+    --> vendor/shifty-engine/src/report.rs:1621:20
+     |
+1621 |                 && let Some(language) = literal.language()
+     |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+    --> vendor/shifty-engine/src/report.rs:1670:16
+     |
+1670 |             if let Some(min) = self.int(shape, vocab::SH_QUALIFIED_MIN_COUNT)
+     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+    --> vendor/shifty-engine/src/report.rs:1683:16
+     |
+1683 |             if let Some(max) = self.int(shape, vocab::SH_QUALIFIED_MAX_COUNT)
+     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+   --> vendor/shifty-engine/src/session.rs:294:28
+    |
+294 |                         && let Some(serde_json::Value::String(label)) = object.get_mut("value")
+    |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+   --> vendor/shifty-engine/src/session.rs:295:28
+    |
+295 |                         && let Some(mapped) = labels.get(label)
+    |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+   --> vendor/shifty-engine/src/session.rs:384:24
+    |
+384 |                     && let Some(dataset) = &mut inference_dataset
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+   --> vendor/shifty-engine/src/sparql.rs:402:12
+    |
+402 |         if let Some(batched) = compiled.batched.borrow().as_ref()
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+    --> vendor/shifty-engine/src/sparql.rs:1055:20
+     |
+1055 |                 && let Query::Select { pattern, .. } = &mut query
+     |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+    --> vendor/shifty-engine/src/sparql.rs:1702:20
+     |
+1702 |                 && let Query::Select { pattern, .. } = &mut q
+     |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+    --> vendor/shifty-engine/src/sparql.rs:1779:16
+     |
+1779 |             if let NamedNodePattern::Variable(v) = name
+     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+    --> vendor/shifty-engine/src/sparql.rs:1839:16
+     |
+1839 |             if let NamedNodePattern::Variable(v) = name
+     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+    --> vendor/shifty-engine/src/sparql.rs:1862:8
+     |
+1862 |     if let NamedNodePattern::Variable(v) = &mut triple.predicate
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+    --> vendor/shifty-engine/src/sparql.rs:1871:8
+     |
+1871 |     if let TermPattern::Variable(v) = pattern
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+    --> vendor/shifty-engine/src/sparql.rs:2027:12
+     |
+2027 |         && let Some(replacement) = term_to_term_pattern(value)
+     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+    --> vendor/shifty-engine/src/sparql.rs:2035:12
+     |
+2035 |         && let Term::NamedNode(node) = value
+     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+    --> vendor/shifty-engine/src/validate.rs:1584:8
+     |
+1584 |     if let Some(mx) = max
+     |        ^^^^^^^^^^^^^^^^^^
+     |
+     = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+    --> vendor/shifty-engine/src/validate.rs:1690:8
+     |
+1690 |     if let Some(mn) = min
+     |        ^^^^^^^^^^^^^^^^^^
+     |
+     = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+    --> vendor/shifty-engine/src/validate.rs:1894:12
+     |
+1894 |         if let Term::Literal(l) = term
+     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+    --> vendor/shifty-engine/src/validate.rs:1895:16
+     |
+1895 |             && let Some(lang) = l.language()
+     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+    --> vendor/shifty-engine/src/witness.rs:1345:24
+     |
+1345 |                     if let (Term::Literal(a), Term::Literal(b)) = (lvals[i], lvals[j])
+     |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+    --> vendor/shifty-engine/src/witness.rs:1346:28
+     |
+1346 |                         && let (Some(la), Some(lb)) = (a.language(), b.language())
+     |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+    --> vendor/shifty-engine/src/witness.rs:1670:20
+     |
+1670 |                 && let Shape::Not(inner) = eval.arena().get(qualifier)
+     |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+For more information about this error, try `rustc --explain E0658`.
+error: could not compile `shifty-engine` (lib) due to 36 previous errors

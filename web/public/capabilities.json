@@ -1,0 +1,27 @@
+{
+  "name": "ACE S223 Explorer",
+  "projectSchema": "pid-project-v1",
+  "routes": ["learn", "editor", "generated", "glossary", "quiz"],
+  "domainRuntime": "Rust/WASM worker",
+  "validation": "project-structural",
+  "semanticConformance": "unproven",
+  "shaclValidation": false,
+  "shaclInference": false,
+  "generators": ["brick", "graphics", "fdd", "cdl", "modelica"],
+  "simulation": true,
+  "simulationScope": "two-stream-ahu-with-lumped-air-water-and-prescribed-zone-boundary",
+  "learning": {
+    "lessons": 10,
+    "glossaryTerms": 50,
+    "guidedLabs": 4,
+    "quizQuestions": 87,
+    "quizBankVersion": 1,
+    "roundSize": 15,
+    "wholeBankSelection": true,
+    "revisionAwareProgress": true,
+    "browserHistory": true,
+    "optionalResultDelivery": true,
+    "productionReceiverVerified": false
+  },
+  "productionDeploymentVerified": false
+}

@@ -1,0 +1,14 @@
+[package]
+name = "s223-fdd"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+ts-rs.workspace = true
+pid-model = { path = "../pid-model" }
+s223-rdf = { path = "../s223-rdf" }
+[dev-dependencies]
+oxigraph = { version = "=0.4.11", default-features = false }

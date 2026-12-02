@@ -1,0 +1,23 @@
+[package]
+name = "s223-wasm"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+[lib]
+crate-type = ["cdylib", "rlib"]
+[dependencies]
+pid-model = { path = "../pid-model" }
+s223-rdf = { path = "../s223-rdf" }
+s223-shacl = { path = "../s223-shacl" }
+serde_json.workspace = true
+wasm-bindgen.workspace = true
+serde.workspace = true
+ts-rs.workspace = true
+brick-view = { path = "../brick-view" }
+s223-graphics = { path = "../s223-graphics" }
+s223-fdd = { path = "../s223-fdd" }
+s223-cdl = { path = "../s223-cdl" }
+s223-plant-sim = { path = "../s223-plant-sim" }
+s223-model = { path = "../s223-model" }

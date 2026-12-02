@@ -1,0 +1,12 @@
+@prefix ex: <urn:oracle:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:EquipmentShape a sh:NodeShape ;
+    sh:targetClass ex:Equipment ;
+    sh:property [ sh:path ex:label ; sh:minCount 1 ] ;
+    sh:rule [ a sh:SPARQLRule ;
+        sh:construct """
+            CONSTRUCT { $this <urn:oracle:reaches> ?target }
+            WHERE { $this <urn:oracle:feeds> ?target }
+        """
+    ] .

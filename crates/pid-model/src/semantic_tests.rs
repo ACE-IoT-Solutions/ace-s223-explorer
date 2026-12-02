@@ -1,0 +1,100 @@
+use super::*;
+fn fixture() -> ProjectDocument {
+    parse(include_str!("../../../examples/single-duct-vav.json")).unwrap()
+}
+fn ask(graph: &s223_rdf::Graph, clause: &str) -> bool {
+    matches!(graph.query(&format!("PREFIX s223: <http://data.ashrae.org/standard223#> PREFIX app: <urn:ace:s223-portal:> PREFIX qudt: <http://qudt.org/schema/qudt/> ASK {{ {clause} }}")).unwrap(),s223_rdf::QueryResults::Boolean(true))
+}
+#[test]
+fn control_binding_emits_function_and_application_implementation() {
+    let graph = compile(&fixture()).unwrap();
+    assert!(ask(&graph,"?function a s223:Function; app:implementationClass <urn:ace:s223-cdl:SupplyAirTemperatureControl>; s223:hasInput <urn:pid:reference-vav:entity:supply-temp>; s223:hasOutput <urn:pid:reference-vav:entity:cooling-valve-command>"));
+    assert!(!ask(&graph, "?function a s223:FunctionBlock"));
+    assert!(!ask(
+        &graph,
+        "?function s223:hasImplementation ?implementation"
+    ));
+    assert!(ask(&graph,"?function app:hasBinding ?binding. ?binding app:portName \"y\"; app:direction \"output\"; app:boundProperty <urn:pid:reference-vav:entity:cooling-valve-command>"));
+}
+#[test]
+fn quantitative_properties_preserve_units_quantity_and_typed_value() {
+    let graph = compile(&fixture()).unwrap();
+    assert!(ask(&graph,"<urn:pid:reference-vav:entity:supply-temp> a s223:QuantifiableObservableProperty; qudt:hasUnit <http://qudt.org/vocab/unit/DEG_C>; qudt:hasQuantityKind <http://qudt.org/vocab/quantitykind/Temperature>"));
+    assert!(ask(&graph,"<urn:pid:reference-vav:entity:supply-temp-setpoint> s223:hasValue ?value. FILTER(datatype(?value)=<http://www.w3.org/2001/XMLSchema#double> && ?value=13)"));
+}
+#[test]
+fn unsupported_implementations_missing_ports_and_nonfinite_values_are_errors() {
+    let mut doc = fixture();
+    doc.function_blocks[0].class_iri = "https://example.org/Unsupported".into();
+    assert!(validate(&doc)
+        .iter()
+        .any(|d| d.code == "UnsupportedFunctionImplementation"));
+    let mut doc = fixture();
+    doc.function_blocks[0].bindings.retain(|b| b.port != "y");
+    assert!(validate(&doc)
+        .iter()
+        .any(|d| d.code == "MissingFunctionBinding"));
+    let mut doc = fixture();
+    doc.properties[0].value = Some("NaN".into());
+    assert!(validate(&doc)
+        .iter()
+        .any(|d| d.code == "InvalidNumericValue"));
+}
+
+#[test]
+fn typed_model_reads_compiled_equipment_properties_functions_and_system_members() {
+    let graph = compile(&fixture()).unwrap();
+    let view = s223_model::read_model(&graph).unwrap();
+    assert_eq!(view.equipment.len(), 11);
+    assert_eq!(view.other_connectables.len(), 2);
+    assert_eq!(view.connections.len(), 11);
+    assert_eq!(view.properties.len(), 3);
+    assert_eq!(view.functions.len(), 1);
+    assert_eq!(view.systems.len(), 1);
+    assert_eq!(view.systems[0].equipment.len(), 11);
+}
+
+#[test]
+fn reference_hierarchy_has_real_ahu_inlets_mixer_and_zone_connections() {
+    let graph = compile(&fixture()).unwrap();
+    assert!(ask(&graph,"<urn:pid:reference-vav:entity:ahu> s223:hasConnectionPoint ?outside,?return,?supply. ?outside a s223:InletConnectionPoint; app:airBoundaryRole 'outdoor-air'. ?return a s223:InletConnectionPoint; app:airBoundaryRole 'return-air'. ?supply a s223:OutletConnectionPoint; app:airBoundaryRole 'supply-air'"));
+    assert!(ask(&graph,"<urn:pid:reference-vav:port:outdoor-air-damper:air-in> s223:mapsTo <urn:pid:reference-vav:port:ahu:outdoor-air-in>"));
+    assert!(ask(&graph,"<urn:pid:reference-vav:entity:ahu> s223:contains <urn:pid:reference-vav:entity:fan>. <urn:pid:reference-vav:entity:mixing-box> a s223:Junction. <urn:pid:reference-vav:entity:zone-1> s223:encloses <urn:pid:reference-vav:entity:zone-air-space>"));
+    assert!(!ask(
+        &graph,
+        "?system a s223:System; s223:hasMember <urn:pid:reference-vav:entity:mixing-box>"
+    ));
+}
+
+#[test]
+fn migration_retains_repairable_semantic_errors_but_compilation_does_not() {
+    let mut project = fixture();
+    project.connections[0].from.equipment = "missing".into();
+    let source = stable_json(&project).unwrap();
+    let migrated = migrate_project(&source);
+    assert!(migrated.document.is_some());
+    assert!(migrated
+        .diagnostics
+        .iter()
+        .any(|d| d.code == "MissingEndpoint"));
+    assert!(compile(&project).is_err());
+}
+
+#[test]
+fn observation_descriptor_does_not_duplicate_or_reassign_physical_sensor() {
+    let graph = compile(&fixture()).unwrap();
+    assert!(ask(&graph,"<urn:pid:reference-vav:entity:sensor> a s223:TemperatureSensor; s223:observes <urn:pid:reference-vav:entity:supply-temp>; s223:hasObservationLocation <urn:pid:reference-vav:entity:ahu>"));
+    assert!(ask(&graph,"<urn:pid:reference-vav:entity:sat-sensor> a app:ObservationBinding; app:sensorEquipment <urn:pid:reference-vav:entity:sensor>"));
+    assert!(!ask(
+        &graph,
+        "<urn:pid:reference-vav:entity:sat-sensor> a s223:Sensor"
+    ));
+    assert!(!ask(&graph,"<urn:pid:reference-vav:entity:sensor> s223:hasProperty <urn:pid:reference-vav:entity:supply-temp>"));
+    assert_eq!(s223_model::read_model(&graph).unwrap().sensors.len(), 1);
+}
+
+#[test]
+fn single_duct_terminal_has_actual_internal_damper_and_valid_port_mapping() {
+    let graph = compile(&fixture()).unwrap();
+    assert!(ask(&graph,"<urn:pid:reference-vav:entity:vav> a s223:SingleDuctTerminal; s223:contains <urn:pid:reference-vav:entity:vav-damper>. <urn:pid:reference-vav:entity:vav-damper> a s223:Damper. <urn:pid:reference-vav:port:vav-damper:air-in> s223:mapsTo <urn:pid:reference-vav:port:vav:air-in>"));
+}

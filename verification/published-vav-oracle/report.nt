@@ -1,0 +1,223 @@
+_:cb104b6619de3b4ea012f098d66ad3dcaae7ca4e44608c31caeac7ad1127b7624c7 <http://www.w3.org/ns/shacl#property> _:cb1445fbdf6e59e84b1d4c9ba5205181e707b15b51c1848b51a3a5b9fb6f63be351 .
+_:cb104b6619de3b4ea012f098d66ad3dcaae7ca4e44608c31caeac7ad1127b7624c7 <http://www.w3.org/ns/shacl#property> _:cb1b19c139a3614ffb02baf15c9d354754853c987ad72f8525e7d9af276e625192c .
+_:cb1280734cf6cb9bbade67a445d737c07b364bcb3fa0ffe462d572a29db6d2695ea <http://www.w3.org/ns/shacl#class> <http://data.ashrae.org/standard223#QuantifiableObservableProperty> .
+_:cb1280734cf6cb9bbade67a445d737c07b364bcb3fa0ffe462d572a29db6d2695ea <http://www.w3.org/ns/shacl#node> _:cb18b0c1f4ce71ae6d5e1b543f34483b7566d228ecdb0670a6d54e9616942c7ddbb .
+_:cb1418f2a90e63d632766759cbd9998b2e47e69571263cfb0140f13e9b226d869ea <http://www.w3.org/ns/shacl#inversePath> <http://data.ashrae.org/standard223#observes> .
+_:cb1445fbdf6e59e84b1d4c9ba5205181e707b15b51c1848b51a3a5b9fb6f63be351 <http://www.w3.org/2000/01/rdf-schema#comment> "Property shall be measured at a window." .
+_:cb1445fbdf6e59e84b1d4c9ba5205181e707b15b51c1848b51a3a5b9fb6f63be351 <http://www.w3.org/ns/shacl#class> <http://data.ashrae.org/standard223#Window> .
+_:cb1445fbdf6e59e84b1d4c9ba5205181e707b15b51c1848b51a3a5b9fb6f63be351 <http://www.w3.org/ns/shacl#path> _:cb9503ffb31233cc11f63d81b4bf2e1b3ac9469389b284c4e65c384e839658ca25 .
+_:cb18b0c1f4ce71ae6d5e1b543f34483b7566d228ecdb0670a6d54e9616942c7ddbb <http://www.w3.org/ns/shacl#property> _:cb18c17314307ad2af8de62870fd26082e79e519c8efd8a28abfe214c5070dbe66b .
+_:cb18b0c1f4ce71ae6d5e1b543f34483b7566d228ecdb0670a6d54e9616942c7ddbb <http://www.w3.org/ns/shacl#property> _:cb26772cc6fcddb8c4cf5e0748a241784a4da6a4a5b4afbd97b5bdd667f0e4998a9 .
+_:cb18c17314307ad2af8de62870fd26082e79e519c8efd8a28abfe214c5070dbe66b <http://www.w3.org/ns/shacl#hasValue> <http://data.ashrae.org/standard223#Aspect-Delta> .
+_:cb18c17314307ad2af8de62870fd26082e79e519c8efd8a28abfe214c5070dbe66b <http://www.w3.org/ns/shacl#maxCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb18c17314307ad2af8de62870fd26082e79e519c8efd8a28abfe214c5070dbe66b <http://www.w3.org/ns/shacl#minCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb18c17314307ad2af8de62870fd26082e79e519c8efd8a28abfe214c5070dbe66b <http://www.w3.org/ns/shacl#path> <http://data.ashrae.org/standard223#hasAspect> .
+_:cb1af8a4c63dfbba1cb9c581dcf87a3ad24cabd6783008045593f52aa35178f35cf <http://www.w3.org/ns/shacl#hasValue> <http://data.ashrae.org/standard223#Constituent-CO2> .
+_:cb1af8a4c63dfbba1cb9c581dcf87a3ad24cabd6783008045593f52aa35178f35cf <http://www.w3.org/ns/shacl#maxCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb1af8a4c63dfbba1cb9c581dcf87a3ad24cabd6783008045593f52aa35178f35cf <http://www.w3.org/ns/shacl#minCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb1af8a4c63dfbba1cb9c581dcf87a3ad24cabd6783008045593f52aa35178f35cf <http://www.w3.org/ns/shacl#path> <http://data.ashrae.org/standard223#ofConstituent> .
+_:cb1b19c139a3614ffb02baf15c9d354754853c987ad72f8525e7d9af276e625192c <http://www.w3.org/ns/shacl#class> <http://data.ashrae.org/standard223#Binary-OnOff> .
+_:cb1b19c139a3614ffb02baf15c9d354754853c987ad72f8525e7d9af276e625192c <http://www.w3.org/ns/shacl#maxCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb1b19c139a3614ffb02baf15c9d354754853c987ad72f8525e7d9af276e625192c <http://www.w3.org/ns/shacl#minCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb1b19c139a3614ffb02baf15c9d354754853c987ad72f8525e7d9af276e625192c <http://www.w3.org/ns/shacl#path> <http://data.ashrae.org/standard223#hasEnumerationKind> .
+_:cb1bcbc258a79870846a230c6820ddc7ed058f52dd0e441287de63c7d9f8c7a78b6 <http://www.w3.org/2000/01/rdf-schema#comment> "A `Connection` shall be associated with at least two `ConnectionPoint`s using the relation `connectsAt`." .
+_:cb1bcbc258a79870846a230c6820ddc7ed058f52dd0e441287de63c7d9f8c7a78b6 <http://www.w3.org/ns/shacl#class> <http://data.ashrae.org/standard223#ConnectionPoint> .
+_:cb1bcbc258a79870846a230c6820ddc7ed058f52dd0e441287de63c7d9f8c7a78b6 <http://www.w3.org/ns/shacl#message> "s223: A `Connection` shall be associated with at least two `ConnectionPoint`s using the relation `connectsAt`." .
+_:cb1bcbc258a79870846a230c6820ddc7ed058f52dd0e441287de63c7d9f8c7a78b6 <http://www.w3.org/ns/shacl#minCount> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb1bcbc258a79870846a230c6820ddc7ed058f52dd0e441287de63c7d9f8c7a78b6 <http://www.w3.org/ns/shacl#path> <http://data.ashrae.org/standard223#connectsAt> .
+_:cb1bcbc258a79870846a230c6820ddc7ed058f52dd0e441287de63c7d9f8c7a78b6 <http://www.w3.org/ns/shacl#severity> <http://www.w3.org/ns/shacl#Warning> .
+_:cb234b4ecee0dbb66e71910e00c25628163e129fa4141dcc9ca7aab88bdbc648700 <http://www.w3.org/ns/shacl#class> <http://data.ashrae.org/standard223#EnumerationKind-Occupancy> .
+_:cb234b4ecee0dbb66e71910e00c25628163e129fa4141dcc9ca7aab88bdbc648700 <http://www.w3.org/ns/shacl#maxCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb234b4ecee0dbb66e71910e00c25628163e129fa4141dcc9ca7aab88bdbc648700 <http://www.w3.org/ns/shacl#minCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb234b4ecee0dbb66e71910e00c25628163e129fa4141dcc9ca7aab88bdbc648700 <http://www.w3.org/ns/shacl#path> <http://data.ashrae.org/standard223#hasEnumerationKind> .
+_:cb23b2b378dc9589d787a0521eb7e951eebdb3baa39954c251761aac4594d837780 <http://www.w3.org/2000/01/rdf-schema#comment> "An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." .
+_:cb23b2b378dc9589d787a0521eb7e951eebdb3baa39954c251761aac4594d837780 <http://www.w3.org/ns/shacl#class> <http://data.ashrae.org/standard223#Sensor> .
+_:cb23b2b378dc9589d787a0521eb7e951eebdb3baa39954c251761aac4594d837780 <http://www.w3.org/ns/shacl#message> "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." .
+_:cb23b2b378dc9589d787a0521eb7e951eebdb3baa39954c251761aac4594d837780 <http://www.w3.org/ns/shacl#minCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb23b2b378dc9589d787a0521eb7e951eebdb3baa39954c251761aac4594d837780 <http://www.w3.org/ns/shacl#path> _:cb1418f2a90e63d632766759cbd9998b2e47e69571263cfb0140f13e9b226d869ea .
+_:cb23b2b378dc9589d787a0521eb7e951eebdb3baa39954c251761aac4594d837780 <http://www.w3.org/ns/shacl#severity> <http://www.w3.org/ns/shacl#Warning> .
+_:cb2425afcc1ef62cd71c51d686d2dbe7f7b5ac6eced8f3075247534ec256ebd4437 <http://www.w3.org/ns/shacl#hasValue> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> .
+_:cb2425afcc1ef62cd71c51d686d2dbe7f7b5ac6eced8f3075247534ec256ebd4437 <http://www.w3.org/ns/shacl#maxCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb2425afcc1ef62cd71c51d686d2dbe7f7b5ac6eced8f3075247534ec256ebd4437 <http://www.w3.org/ns/shacl#minCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb2425afcc1ef62cd71c51d686d2dbe7f7b5ac6eced8f3075247534ec256ebd4437 <http://www.w3.org/ns/shacl#path> <http://qudt.org/schema/qudt/hasQuantityKind> .
+_:cb26772cc6fcddb8c4cf5e0748a241784a4da6a4a5b4afbd97b5bdd667f0e4998a9 <http://www.w3.org/ns/shacl#hasValue> <http://qudt.org/vocab/quantitykind/Temperature> .
+_:cb26772cc6fcddb8c4cf5e0748a241784a4da6a4a5b4afbd97b5bdd667f0e4998a9 <http://www.w3.org/ns/shacl#maxCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb26772cc6fcddb8c4cf5e0748a241784a4da6a4a5b4afbd97b5bdd667f0e4998a9 <http://www.w3.org/ns/shacl#minCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb26772cc6fcddb8c4cf5e0748a241784a4da6a4a5b4afbd97b5bdd667f0e4998a9 <http://www.w3.org/ns/shacl#path> <http://qudt.org/schema/qudt/hasQuantityKind> .
+_:cb2a8f6f62773ce6dd4b2e0958ab54178b32781220422ce05ad3aaf43c2d670f200 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#SPARQLConstraint> .
+_:cb2a8f6f62773ce6dd4b2e0958ab54178b32781220422ce05ad3aaf43c2d670f200 <http://www.w3.org/2000/01/rdf-schema#comment> "Every SHACL property shape must have an rdfs:comment." .
+_:cb2a8f6f62773ce6dd4b2e0958ab54178b32781220422ce05ad3aaf43c2d670f200 <http://www.w3.org/ns/shacl#message> "s223: The property shape with path {?path} for Class {$this} must have an rdfs:comment." .
+_:cb2a8f6f62773ce6dd4b2e0958ab54178b32781220422ce05ad3aaf43c2d670f200 <http://www.w3.org/ns/shacl#prefixes> <http://data.ashrae.org/standard223/1.0/model/all> .
+_:cb2a8f6f62773ce6dd4b2e0958ab54178b32781220422ce05ad3aaf43c2d670f200 <http://www.w3.org/ns/shacl#select> "\nSELECT $this ?path\nWHERE {\n$this sh:property ?propshape .\n?propshape sh:path ?path .\nFILTER NOT EXISTS {?propshape rdfs:comment ?comment} .\n}\n" .
+_:cb30a26387ae95715d6c5ec1e08604d7db866f1124708ffca2072ab7b9934ec75c6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:cb30a26387ae95715d6c5ec1e08604d7db866f1124708ffca2072ab7b9934ec75c6 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#vav-supply-to-room-connection> .
+_:cb30a26387ae95715d6c5ec1e08604d7db866f1124708ffca2072ab7b9934ec75c6 <http://www.w3.org/ns/shacl#resultMessage> "s223: A `Connection` shall be associated with at least two `ConnectionPoint`s using the relation `connectsAt`." .
+_:cb30a26387ae95715d6c5ec1e08604d7db866f1124708ffca2072ab7b9934ec75c6 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#connectsAt> .
+_:cb30a26387ae95715d6c5ec1e08604d7db866f1124708ffca2072ab7b9934ec75c6 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
+_:cb30a26387ae95715d6c5ec1e08604d7db866f1124708ffca2072ab7b9934ec75c6 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:cb30a26387ae95715d6c5ec1e08604d7db866f1124708ffca2072ab7b9934ec75c6 <http://www.w3.org/ns/shacl#sourceShape> _:cb1bcbc258a79870846a230c6820ddc7ed058f52dd0e441287de63c7d9f8c7a78b6 .
+_:cb32c168c00405d4fb225596ea8ea245e6627e3180592ade133b8949efb703277af <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:cb32c168c00405d4fb225596ea8ea245e6627e3180592ade133b8949efb703277af <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#VAVCoolingOnly-damper-position> .
+_:cb32c168c00405d4fb225596ea8ea245e6627e3180592ade133b8949efb703277af <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." .
+_:cb32c168c00405d4fb225596ea8ea245e6627e3180592ade133b8949efb703277af <http://www.w3.org/ns/shacl#resultPath> _:cbb37bcd8cb4b43dede21e023530fe952785230e19bbe1fb3bf12854d76e308b7c .
+_:cb32c168c00405d4fb225596ea8ea245e6627e3180592ade133b8949efb703277af <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
+_:cb32c168c00405d4fb225596ea8ea245e6627e3180592ade133b8949efb703277af <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:cb32c168c00405d4fb225596ea8ea245e6627e3180592ade133b8949efb703277af <http://www.w3.org/ns/shacl#sourceShape> _:cb23b2b378dc9589d787a0521eb7e951eebdb3baa39954c251761aac4594d837780 .
+_:cb32cf957debc8d9a574561be016728d1fa2445efe3bb89e940b4d5a4299373b42c <http://www.w3.org/2000/01/rdf-schema#comment> "A Zone shall have at least a zone CO2 concentration property using the relation hasProperty, if applicable control is used." .
+_:cb32cf957debc8d9a574561be016728d1fa2445efe3bb89e940b4d5a4299373b42c <http://www.w3.org/ns/shacl#message> "g36: A Zone shall have at least a zone CO2 concentration property using the relation hasProperty, if applicable control is used." .
+_:cb32cf957debc8d9a574561be016728d1fa2445efe3bb89e940b4d5a4299373b42c <http://www.w3.org/ns/shacl#minCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb32cf957debc8d9a574561be016728d1fa2445efe3bb89e940b4d5a4299373b42c <http://www.w3.org/ns/shacl#path> <http://data.ashrae.org/standard223#hasProperty> .
+_:cb32cf957debc8d9a574561be016728d1fa2445efe3bb89e940b4d5a4299373b42c <http://www.w3.org/ns/shacl#qualifiedMinCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb32cf957debc8d9a574561be016728d1fa2445efe3bb89e940b4d5a4299373b42c <http://www.w3.org/ns/shacl#qualifiedValueShape> _:cb97729416c90df84c28644e6cb6ca77229ed8215f5d401495773666538f26645e .
+_:cb32cf957debc8d9a574561be016728d1fa2445efe3bb89e940b4d5a4299373b42c <http://www.w3.org/ns/shacl#severity> <http://www.w3.org/ns/shacl#Info> .
+_:cb339750fee19be76befac0226b1c698db16b414376a476f2170d0cc173be9809d4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:cb339750fee19be76befac0226b1c698db16b414376a476f2170d0cc173be9809d4 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#room-return-to-vav-connection> .
+_:cb339750fee19be76befac0226b1c698db16b414376a476f2170d0cc173be9809d4 <http://www.w3.org/ns/shacl#resultMessage> "s223: A `Connection` shall be associated with at least two `ConnectionPoint`s using the relation `connectsAt`." .
+_:cb339750fee19be76befac0226b1c698db16b414376a476f2170d0cc173be9809d4 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#connectsAt> .
+_:cb339750fee19be76befac0226b1c698db16b414376a476f2170d0cc173be9809d4 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
+_:cb339750fee19be76befac0226b1c698db16b414376a476f2170d0cc173be9809d4 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:cb339750fee19be76befac0226b1c698db16b414376a476f2170d0cc173be9809d4 <http://www.w3.org/ns/shacl#sourceShape> _:cb1bcbc258a79870846a230c6820ddc7ed058f52dd0e441287de63c7d9f8c7a78b6 .
+_:cb35db00e121a4efa1b67e20d111513af754735ec2d8e84c9e99406028501b6c5e0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:cb35db00e121a4efa1b67e20d111513af754735ec2d8e84c9e99406028501b6c5e0 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#VAVCoolingOnly-duct-after-damper> .
+_:cb35db00e121a4efa1b67e20d111513af754735ec2d8e84c9e99406028501b6c5e0 <http://www.w3.org/ns/shacl#resultMessage> "s223: You need either an `InletConnectionPoint` and an `OutletConnectionPoint`, or at least one `BidirectionalConnectionPoint` and another `ConnectionPoint` of any type." .
+_:cb35db00e121a4efa1b67e20d111513af754735ec2d8e84c9e99406028501b6c5e0 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
+_:cb35db00e121a4efa1b67e20d111513af754735ec2d8e84c9e99406028501b6c5e0 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#OrConstraintComponent> .
+_:cb35db00e121a4efa1b67e20d111513af754735ec2d8e84c9e99406028501b6c5e0 <http://www.w3.org/ns/shacl#sourceShape> <http://data.ashrae.org/standard223#ConnectionCnxShape> .
+_:cb35db00e121a4efa1b67e20d111513af754735ec2d8e84c9e99406028501b6c5e0 <http://www.w3.org/ns/shacl#value> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#VAVCoolingOnly-duct-after-damper> .
+_:cb35e9b42d829dc3f33928e65667b7bf0bb645edd56b7b1ecd05578d54422405dad <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:cb35e9b42d829dc3f33928e65667b7bf0bb645edd56b7b1ecd05578d54422405dad <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#VAVCoolingOnly-duct-after-damper> .
+_:cb35e9b42d829dc3f33928e65667b7bf0bb645edd56b7b1ecd05578d54422405dad <http://www.w3.org/ns/shacl#resultMessage> "s223: A `Connection` shall be associated with at least two `ConnectionPoint`s using the relation `connectsAt`." .
+_:cb35e9b42d829dc3f33928e65667b7bf0bb645edd56b7b1ecd05578d54422405dad <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#connectsAt> .
+_:cb35e9b42d829dc3f33928e65667b7bf0bb645edd56b7b1ecd05578d54422405dad <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
+_:cb35e9b42d829dc3f33928e65667b7bf0bb645edd56b7b1ecd05578d54422405dad <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:cb35e9b42d829dc3f33928e65667b7bf0bb645edd56b7b1ecd05578d54422405dad <http://www.w3.org/ns/shacl#sourceShape> _:cb1bcbc258a79870846a230c6820ddc7ed058f52dd0e441287de63c7d9f8c7a78b6 .
+_:cb37d68644315d8ff1eb0dd5c93f0fd6fbe6c944ff9ae168ac9cfb702fc4aea376b <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:cb37d68644315d8ff1eb0dd5c93f0fd6fbe6c944ff9ae168ac9cfb702fc4aea376b <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#VAVCoolingOnly-duct-before-damper> .
+_:cb37d68644315d8ff1eb0dd5c93f0fd6fbe6c944ff9ae168ac9cfb702fc4aea376b <http://www.w3.org/ns/shacl#resultMessage> "s223: A `Connection` shall be associated with at least two `ConnectionPoint`s using the relation `connectsAt`." .
+_:cb37d68644315d8ff1eb0dd5c93f0fd6fbe6c944ff9ae168ac9cfb702fc4aea376b <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#connectsAt> .
+_:cb37d68644315d8ff1eb0dd5c93f0fd6fbe6c944ff9ae168ac9cfb702fc4aea376b <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
+_:cb37d68644315d8ff1eb0dd5c93f0fd6fbe6c944ff9ae168ac9cfb702fc4aea376b <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:cb37d68644315d8ff1eb0dd5c93f0fd6fbe6c944ff9ae168ac9cfb702fc4aea376b <http://www.w3.org/ns/shacl#sourceShape> _:cb1bcbc258a79870846a230c6820ddc7ed058f52dd0e441287de63c7d9f8c7a78b6 .
+_:cb3877cc2136f50a416fa6cc924e5d1f9df328bac4e9fe8426f00f024508d05b820 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:cb3877cc2136f50a416fa6cc924e5d1f9df328bac4e9fe8426f00f024508d05b820 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#room-return-to-vav-connection> .
+_:cb3877cc2136f50a416fa6cc924e5d1f9df328bac4e9fe8426f00f024508d05b820 <http://www.w3.org/ns/shacl#resultMessage> "s223: You need either an `InletConnectionPoint` and an `OutletConnectionPoint`, or at least one `BidirectionalConnectionPoint` and another `ConnectionPoint` of any type." .
+_:cb3877cc2136f50a416fa6cc924e5d1f9df328bac4e9fe8426f00f024508d05b820 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
+_:cb3877cc2136f50a416fa6cc924e5d1f9df328bac4e9fe8426f00f024508d05b820 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#OrConstraintComponent> .
+_:cb3877cc2136f50a416fa6cc924e5d1f9df328bac4e9fe8426f00f024508d05b820 <http://www.w3.org/ns/shacl#sourceShape> <http://data.ashrae.org/standard223#ConnectionCnxShape> .
+_:cb3877cc2136f50a416fa6cc924e5d1f9df328bac4e9fe8426f00f024508d05b820 <http://www.w3.org/ns/shacl#value> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#room-return-to-vav-connection> .
+_:cb38f4966a21b0824b6679559fe1748c4ce1de02136499a19b2350a84097b738b78 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:cb38f4966a21b0824b6679559fe1748c4ce1de02136499a19b2350a84097b738b78 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#vav-supply-to-room-connection> .
+_:cb38f4966a21b0824b6679559fe1748c4ce1de02136499a19b2350a84097b738b78 <http://www.w3.org/ns/shacl#resultMessage> "s223: You need either an `InletConnectionPoint` and an `OutletConnectionPoint`, or at least one `BidirectionalConnectionPoint` and another `ConnectionPoint` of any type." .
+_:cb38f4966a21b0824b6679559fe1748c4ce1de02136499a19b2350a84097b738b78 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
+_:cb38f4966a21b0824b6679559fe1748c4ce1de02136499a19b2350a84097b738b78 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#OrConstraintComponent> .
+_:cb38f4966a21b0824b6679559fe1748c4ce1de02136499a19b2350a84097b738b78 <http://www.w3.org/ns/shacl#sourceShape> <http://data.ashrae.org/standard223#ConnectionCnxShape> .
+_:cb38f4966a21b0824b6679559fe1748c4ce1de02136499a19b2350a84097b738b78 <http://www.w3.org/ns/shacl#value> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#vav-supply-to-room-connection> .
+_:cb3923b6f510cd61ba496a2e8eeb501400d5a95d105c5e0246cb5fce0237b65f9cd <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:cb3923b6f510cd61ba496a2e8eeb501400d5a95d105c5e0246cb5fce0237b65f9cd <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#zone-co2-concentration> .
+_:cb3923b6f510cd61ba496a2e8eeb501400d5a95d105c5e0246cb5fce0237b65f9cd <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." .
+_:cb3923b6f510cd61ba496a2e8eeb501400d5a95d105c5e0246cb5fce0237b65f9cd <http://www.w3.org/ns/shacl#resultPath> _:cbb37bcd8cb4b43dede21e023530fe952785230e19bbe1fb3bf12854d76e308b7c .
+_:cb3923b6f510cd61ba496a2e8eeb501400d5a95d105c5e0246cb5fce0237b65f9cd <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
+_:cb3923b6f510cd61ba496a2e8eeb501400d5a95d105c5e0246cb5fce0237b65f9cd <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:cb3923b6f510cd61ba496a2e8eeb501400d5a95d105c5e0246cb5fce0237b65f9cd <http://www.w3.org/ns/shacl#sourceShape> _:cb23b2b378dc9589d787a0521eb7e951eebdb3baa39954c251761aac4594d837780 .
+_:cb3ad1561d96ccd70b19b22308a27cb76e26230e054d62de78cd97e7efe9b3c13aa <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:cb3ad1561d96ccd70b19b22308a27cb76e26230e054d62de78cd97e7efe9b3c13aa <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#zone> .
+_:cb3ad1561d96ccd70b19b22308a27cb76e26230e054d62de78cd97e7efe9b3c13aa <http://www.w3.org/ns/shacl#resultMessage> "g36: A Zone shall have at least a zone CO2 concentration property using the relation hasProperty, if applicable control is used." .
+_:cb3ad1561d96ccd70b19b22308a27cb76e26230e054d62de78cd97e7efe9b3c13aa <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasProperty> .
+_:cb3ad1561d96ccd70b19b22308a27cb76e26230e054d62de78cd97e7efe9b3c13aa <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
+_:cb3ad1561d96ccd70b19b22308a27cb76e26230e054d62de78cd97e7efe9b3c13aa <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent> .
+_:cb3ad1561d96ccd70b19b22308a27cb76e26230e054d62de78cd97e7efe9b3c13aa <http://www.w3.org/ns/shacl#sourceShape> _:cb32cf957debc8d9a574561be016728d1fa2445efe3bb89e940b4d5a4299373b42c .
+_:cb3bf3bdb12f5c02db04e7b029ee7010c2dc664571bd07426fe968bf05cbf376a57 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:cb3bf3bdb12f5c02db04e7b029ee7010c2dc664571bd07426fe968bf05cbf376a57 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#zone> .
+_:cb3bf3bdb12f5c02db04e7b029ee7010c2dc664571bd07426fe968bf05cbf376a57 <http://www.w3.org/ns/shacl#resultMessage> "g36: A Zone shall have a zone temperature setpoint adjustment property using the relation hasProperty, if applicable." .
+_:cb3bf3bdb12f5c02db04e7b029ee7010c2dc664571bd07426fe968bf05cbf376a57 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasProperty> .
+_:cb3bf3bdb12f5c02db04e7b029ee7010c2dc664571bd07426fe968bf05cbf376a57 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
+_:cb3bf3bdb12f5c02db04e7b029ee7010c2dc664571bd07426fe968bf05cbf376a57 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent> .
+_:cb3bf3bdb12f5c02db04e7b029ee7010c2dc664571bd07426fe968bf05cbf376a57 <http://www.w3.org/ns/shacl#sourceShape> _:cb3c8229d80c8bde818cee15f94899269a95710b906f509e26acc6937dee9c04a14 .
+_:cb3c8229d80c8bde818cee15f94899269a95710b906f509e26acc6937dee9c04a14 <http://www.w3.org/2000/01/rdf-schema#comment> "A Zone shall have a zone temperature setpoint adjustment property using the relation hasProperty, if applicable." .
+_:cb3c8229d80c8bde818cee15f94899269a95710b906f509e26acc6937dee9c04a14 <http://www.w3.org/ns/shacl#message> "g36: A Zone shall have a zone temperature setpoint adjustment property using the relation hasProperty, if applicable." .
+_:cb3c8229d80c8bde818cee15f94899269a95710b906f509e26acc6937dee9c04a14 <http://www.w3.org/ns/shacl#minCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb3c8229d80c8bde818cee15f94899269a95710b906f509e26acc6937dee9c04a14 <http://www.w3.org/ns/shacl#path> <http://data.ashrae.org/standard223#hasProperty> .
+_:cb3c8229d80c8bde818cee15f94899269a95710b906f509e26acc6937dee9c04a14 <http://www.w3.org/ns/shacl#qualifiedMinCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb3c8229d80c8bde818cee15f94899269a95710b906f509e26acc6937dee9c04a14 <http://www.w3.org/ns/shacl#qualifiedValueShape> _:cb1280734cf6cb9bbade67a445d737c07b364bcb3fa0ffe462d572a29db6d2695ea .
+_:cb3c8229d80c8bde818cee15f94899269a95710b906f509e26acc6937dee9c04a14 <http://www.w3.org/ns/shacl#qualifiedValueShapesDisjoint> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:cb3c8229d80c8bde818cee15f94899269a95710b906f509e26acc6937dee9c04a14 <http://www.w3.org/ns/shacl#severity> <http://www.w3.org/ns/shacl#Info> .
+_:cb3c8beb6f3c6c359617f912ab13e7b4da8556f5c7708aadb58d602561da12e3d85 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:cb3c8beb6f3c6c359617f912ab13e7b4da8556f5c7708aadb58d602561da12e3d85 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#VAVCoolingOnly-duct-before-damper> .
+_:cb3c8beb6f3c6c359617f912ab13e7b4da8556f5c7708aadb58d602561da12e3d85 <http://www.w3.org/ns/shacl#resultMessage> "s223: You need either an `InletConnectionPoint` and an `OutletConnectionPoint`, or at least one `BidirectionalConnectionPoint` and another `ConnectionPoint` of any type." .
+_:cb3c8beb6f3c6c359617f912ab13e7b4da8556f5c7708aadb58d602561da12e3d85 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
+_:cb3c8beb6f3c6c359617f912ab13e7b4da8556f5c7708aadb58d602561da12e3d85 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#OrConstraintComponent> .
+_:cb3c8beb6f3c6c359617f912ab13e7b4da8556f5c7708aadb58d602561da12e3d85 <http://www.w3.org/ns/shacl#sourceShape> <http://data.ashrae.org/standard223#ConnectionCnxShape> .
+_:cb3c8beb6f3c6c359617f912ab13e7b4da8556f5c7708aadb58d602561da12e3d85 <http://www.w3.org/ns/shacl#value> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#VAVCoolingOnly-duct-before-damper> .
+_:cb3cacb18b4ae9995b5b0c6842ad8103486d1b1315320341425503b90b326551813 <http://www.w3.org/2000/01/rdf-schema#comment> "A Zone shall have at least one window switch on-off property using the relation hasProperty." .
+_:cb3cacb18b4ae9995b5b0c6842ad8103486d1b1315320341425503b90b326551813 <http://www.w3.org/ns/shacl#message> "g36: A Zone shall have at least one window switch on-off property using the relation hasProperty." .
+_:cb3cacb18b4ae9995b5b0c6842ad8103486d1b1315320341425503b90b326551813 <http://www.w3.org/ns/shacl#minCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb3cacb18b4ae9995b5b0c6842ad8103486d1b1315320341425503b90b326551813 <http://www.w3.org/ns/shacl#path> <http://data.ashrae.org/standard223#hasProperty> .
+_:cb3cacb18b4ae9995b5b0c6842ad8103486d1b1315320341425503b90b326551813 <http://www.w3.org/ns/shacl#qualifiedMinCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb3cacb18b4ae9995b5b0c6842ad8103486d1b1315320341425503b90b326551813 <http://www.w3.org/ns/shacl#qualifiedValueShape> _:cbbd2e3c8ae10e25f4498655de12703388aa008435042193524124adec989cdcbc .
+_:cb3cacb18b4ae9995b5b0c6842ad8103486d1b1315320341425503b90b326551813 <http://www.w3.org/ns/shacl#severity> <http://www.w3.org/ns/shacl#Info> .
+_:cb3cdd4a6f55ecb3aedcdddc3c11d732796f66221255134fd1446e7707359a4492b <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:cb3cdd4a6f55ecb3aedcdddc3c11d732796f66221255134fd1446e7707359a4492b <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#zone-temp> .
+_:cb3cdd4a6f55ecb3aedcdddc3c11d732796f66221255134fd1446e7707359a4492b <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." .
+_:cb3cdd4a6f55ecb3aedcdddc3c11d732796f66221255134fd1446e7707359a4492b <http://www.w3.org/ns/shacl#resultPath> _:cbb37bcd8cb4b43dede21e023530fe952785230e19bbe1fb3bf12854d76e308b7c .
+_:cb3cdd4a6f55ecb3aedcdddc3c11d732796f66221255134fd1446e7707359a4492b <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
+_:cb3cdd4a6f55ecb3aedcdddc3c11d732796f66221255134fd1446e7707359a4492b <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:cb3cdd4a6f55ecb3aedcdddc3c11d732796f66221255134fd1446e7707359a4492b <http://www.w3.org/ns/shacl#sourceShape> _:cb23b2b378dc9589d787a0521eb7e951eebdb3baa39954c251761aac4594d837780 .
+_:cb3ede9dabde7203cee3c6d8d350606259caa12ea7ae879d05499a3818c9706a501 <http://www.w3.org/2000/01/rdf-schema#comment> "A Zone shall have at least one binary zone occupancy property using the relation hasProperty" .
+_:cb3ede9dabde7203cee3c6d8d350606259caa12ea7ae879d05499a3818c9706a501 <http://www.w3.org/ns/shacl#message> "g36: A Zone shall have at least one binary zone occupancy property using the relation hasProperty" .
+_:cb3ede9dabde7203cee3c6d8d350606259caa12ea7ae879d05499a3818c9706a501 <http://www.w3.org/ns/shacl#minCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb3ede9dabde7203cee3c6d8d350606259caa12ea7ae879d05499a3818c9706a501 <http://www.w3.org/ns/shacl#path> <http://data.ashrae.org/standard223#hasProperty> .
+_:cb3ede9dabde7203cee3c6d8d350606259caa12ea7ae879d05499a3818c9706a501 <http://www.w3.org/ns/shacl#qualifiedMinCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:cb3ede9dabde7203cee3c6d8d350606259caa12ea7ae879d05499a3818c9706a501 <http://www.w3.org/ns/shacl#qualifiedValueShape> _:cbc04df00c3fa503dfbb7194daafdcafec8bdea46433376fe9495a413c45244b8e .
+_:cb3ede9dabde7203cee3c6d8d350606259caa12ea7ae879d05499a3818c9706a501 <http://www.w3.org/ns/shacl#severity> <http://www.w3.org/ns/shacl#Info> .
+_:cb416c29d9b9ce3f6162e66271248297f0d954d132ae00b9ab47eb4937a7bdf5444 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:cb416c29d9b9ce3f6162e66271248297f0d954d132ae00b9ab47eb4937a7bdf5444 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#zone> .
+_:cb416c29d9b9ce3f6162e66271248297f0d954d132ae00b9ab47eb4937a7bdf5444 <http://www.w3.org/ns/shacl#resultMessage> "g36: A Zone shall have at least one window switch on-off property using the relation hasProperty." .
+_:cb416c29d9b9ce3f6162e66271248297f0d954d132ae00b9ab47eb4937a7bdf5444 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasProperty> .
+_:cb416c29d9b9ce3f6162e66271248297f0d954d132ae00b9ab47eb4937a7bdf5444 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
+_:cb416c29d9b9ce3f6162e66271248297f0d954d132ae00b9ab47eb4937a7bdf5444 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent> .
+_:cb416c29d9b9ce3f6162e66271248297f0d954d132ae00b9ab47eb4937a7bdf5444 <http://www.w3.org/ns/shacl#sourceShape> _:cb3cacb18b4ae9995b5b0c6842ad8103486d1b1315320341425503b90b326551813 .
+_:cb42e0181c883091761805b9b4115d47b803a14c1b75f5c6f486e5148e7ef63f81c <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:cb42e0181c883091761805b9b4115d47b803a14c1b75f5c6f486e5148e7ef63f81c <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223#ElectronicDisplay> .
+_:cb42e0181c883091761805b9b4115d47b803a14c1b75f5c6f486e5148e7ef63f81c <http://www.w3.org/ns/shacl#resultMessage> "s223: The property shape with path http://data.ashrae.org/standard223#hasConnectionPoint for Class http://data.ashrae.org/standard223#ElectronicDisplay must have an rdfs:comment." .
+_:cb42e0181c883091761805b9b4115d47b803a14c1b75f5c6f486e5148e7ef63f81c <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasConnectionPoint> .
+_:cb42e0181c883091761805b9b4115d47b803a14c1b75f5c6f486e5148e7ef63f81c <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
+_:cb42e0181c883091761805b9b4115d47b803a14c1b75f5c6f486e5148e7ef63f81c <http://www.w3.org/ns/shacl#sourceConstraint> _:cb2a8f6f62773ce6dd4b2e0958ab54178b32781220422ce05ad3aaf43c2d670f200 .
+_:cb42e0181c883091761805b9b4115d47b803a14c1b75f5c6f486e5148e7ef63f81c <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
+_:cb42e0181c883091761805b9b4115d47b803a14c1b75f5c6f486e5148e7ef63f81c <http://www.w3.org/ns/shacl#sourceShape> <http://data.ashrae.org/standard223#RequiredCommentsShape2> .
+_:cb42e0181c883091761805b9b4115d47b803a14c1b75f5c6f486e5148e7ef63f81c <http://www.w3.org/ns/shacl#value> <http://data.ashrae.org/standard223#ElectronicDisplay> .
+_:cb4e0c8b9c1d076d536eff5983d87a77fcb71430cf35d842d850720c20731f41664 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:cb4e0c8b9c1d076d536eff5983d87a77fcb71430cf35d842d850720c20731f41664 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-1#zone> .
+_:cb4e0c8b9c1d076d536eff5983d87a77fcb71430cf35d842d850720c20731f41664 <http://www.w3.org/ns/shacl#resultMessage> "g36: A Zone shall have at least one binary zone occupancy property using the relation hasProperty" .
+_:cb4e0c8b9c1d076d536eff5983d87a77fcb71430cf35d842d850720c20731f41664 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasProperty> .
+_:cb4e0c8b9c1d076d536eff5983d87a77fcb71430cf35d842d850720c20731f41664 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
+_:cb4e0c8b9c1d076d536eff5983d87a77fcb71430cf35d842d850720c20731f41664 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent> .
+_:cb4e0c8b9c1d076d536eff5983d87a77fcb71430cf35d842d850720c20731f41664 <http://www.w3.org/ns/shacl#sourceShape> _:cb3ede9dabde7203cee3c6d8d350606259caa12ea7ae879d05499a3818c9706a501 .
+_:cb75e78cc3ec620df2417ceabbaf83f517b20519e7f0ab32de4990e658e2421bb3 <http://www.w3.org/ns/shacl#property> _:cb234b4ecee0dbb66e71910e00c25628163e129fa4141dcc9ca7aab88bdbc648700 .
+_:cb9503ffb31233cc11f63d81b4bf2e1b3ac9469389b284c4e65c384e839658ca25 <http://www.w3.org/ns/shacl#alternativePath> _:cb0 .
+_:cb97729416c90df84c28644e6cb6ca77229ed8215f5d401495773666538f26645e <http://www.w3.org/ns/shacl#class> <http://data.ashrae.org/standard223#QuantifiableObservableProperty> .
+_:cb97729416c90df84c28644e6cb6ca77229ed8215f5d401495773666538f26645e <http://www.w3.org/ns/shacl#node> _:cbc96f55cca64a447a95d4ac50f9244179db5c8d85fb25875978bbe18de6771a4e .
+_:cbaffd0a808518ff3bd17becb391a77e53ecb110b21f5427fa8c61511d8fca2744 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> .
+_:cbaffd0a808518ff3bd17becb391a77e53ecb110b21f5427fa8c61511d8fca2744 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:cbaffd0a808518ff3bd17becb391a77e53ecb110b21f5427fa8c61511d8fca2744 <http://www.w3.org/ns/shacl#result> _:cb30a26387ae95715d6c5ec1e08604d7db866f1124708ffca2072ab7b9934ec75c6 .
+_:cbaffd0a808518ff3bd17becb391a77e53ecb110b21f5427fa8c61511d8fca2744 <http://www.w3.org/ns/shacl#result> _:cb32c168c00405d4fb225596ea8ea245e6627e3180592ade133b8949efb703277af .
+_:cbaffd0a808518ff3bd17becb391a77e53ecb110b21f5427fa8c61511d8fca2744 <http://www.w3.org/ns/shacl#result> _:cb339750fee19be76befac0226b1c698db16b414376a476f2170d0cc173be9809d4 .
+_:cbaffd0a808518ff3bd17becb391a77e53ecb110b21f5427fa8c61511d8fca2744 <http://www.w3.org/ns/shacl#result> _:cb35db00e121a4efa1b67e20d111513af754735ec2d8e84c9e99406028501b6c5e0 .
+_:cbaffd0a808518ff3bd17becb391a77e53ecb110b21f5427fa8c61511d8fca2744 <http://www.w3.org/ns/shacl#result> _:cb35e9b42d829dc3f33928e65667b7bf0bb645edd56b7b1ecd05578d54422405dad .
+_:cbaffd0a808518ff3bd17becb391a77e53ecb110b21f5427fa8c61511d8fca2744 <http://www.w3.org/ns/shacl#result> _:cb37d68644315d8ff1eb0dd5c93f0fd6fbe6c944ff9ae168ac9cfb702fc4aea376b .
+_:cbaffd0a808518ff3bd17becb391a77e53ecb110b21f5427fa8c61511d8fca2744 <http://www.w3.org/ns/shacl#result> _:cb3877cc2136f50a416fa6cc924e5d1f9df328bac4e9fe8426f00f024508d05b820 .
+_:cbaffd0a808518ff3bd17becb391a77e53ecb110b21f5427fa8c61511d8fca2744 <http://www.w3.org/ns/shacl#result> _:cb38f4966a21b0824b6679559fe1748c4ce1de02136499a19b2350a84097b738b78 .
+_:cbaffd0a808518ff3bd17becb391a77e53ecb110b21f5427fa8c61511d8fca2744 <http://www.w3.org/ns/shacl#result> _:cb3923b6f510cd61ba496a2e8eeb501400d5a95d105c5e0246cb5fce0237b65f9cd .
+_:cbaffd0a808518ff3bd17becb391a77e53ecb110b21f5427fa8c61511d8fca2744 <http://www.w3.org/ns/shacl#result> _:cb3ad1561d96ccd70b19b22308a27cb76e26230e054d62de78cd97e7efe9b3c13aa .
+_:cbaffd0a808518ff3bd17becb391a77e53ecb110b21f5427fa8c61511d8fca2744 <http://www.w3.org/ns/shacl#result> _:cb3bf3bdb12f5c02db04e7b029ee7010c2dc664571bd07426fe968bf05cbf376a57 .
+_:cbaffd0a808518ff3bd17becb391a77e53ecb110b21f5427fa8c61511d8fca2744 <http://www.w3.org/ns/shacl#result> _:cb3c8beb6f3c6c359617f912ab13e7b4da8556f5c7708aadb58d602561da12e3d85 .
+_:cbaffd0a808518ff3bd17becb391a77e53ecb110b21f5427fa8c61511d8fca2744 <http://www.w3.org/ns/shacl#result> _:cb3cdd4a6f55ecb3aedcdddc3c11d732796f66221255134fd1446e7707359a4492b .
+_:cbaffd0a808518ff3bd17becb391a77e53ecb110b21f5427fa8c61511d8fca2744 <http://www.w3.org/ns/shacl#result> _:cb416c29d9b9ce3f6162e66271248297f0d954d132ae00b9ab47eb4937a7bdf5444 .
+_:cbaffd0a808518ff3bd17becb391a77e53ecb110b21f5427fa8c61511d8fca2744 <http://www.w3.org/ns/shacl#result> _:cb42e0181c883091761805b9b4115d47b803a14c1b75f5c6f486e5148e7ef63f81c .
+_:cbaffd0a808518ff3bd17becb391a77e53ecb110b21f5427fa8c61511d8fca2744 <http://www.w3.org/ns/shacl#result> _:cb4e0c8b9c1d076d536eff5983d87a77fcb71430cf35d842d850720c20731f41664 .
+_:cbb37bcd8cb4b43dede21e023530fe952785230e19bbe1fb3bf12854d76e308b7c <http://www.w3.org/ns/shacl#inversePath> <http://data.ashrae.org/standard223#observes> .
+_:cbbd2e3c8ae10e25f4498655de12703388aa008435042193524124adec989cdcbc <http://www.w3.org/ns/shacl#class> <http://data.ashrae.org/standard223#EnumeratedObservableProperty> .
+_:cbbd2e3c8ae10e25f4498655de12703388aa008435042193524124adec989cdcbc <http://www.w3.org/ns/shacl#node> _:cb104b6619de3b4ea012f098d66ad3dcaae7ca4e44608c31caeac7ad1127b7624c7 .
+_:cbc04df00c3fa503dfbb7194daafdcafec8bdea46433376fe9495a413c45244b8e <http://www.w3.org/ns/shacl#class> <http://data.ashrae.org/standard223#EnumeratedObservableProperty> .
+_:cbc04df00c3fa503dfbb7194daafdcafec8bdea46433376fe9495a413c45244b8e <http://www.w3.org/ns/shacl#node> _:cb75e78cc3ec620df2417ceabbaf83f517b20519e7f0ab32de4990e658e2421bb3 .
+_:cbc96f55cca64a447a95d4ac50f9244179db5c8d85fb25875978bbe18de6771a4e <http://www.w3.org/ns/shacl#property> _:cb1af8a4c63dfbba1cb9c581dcf87a3ad24cabd6783008045593f52aa35178f35cf .
+_:cbc96f55cca64a447a95d4ac50f9244179db5c8d85fb25875978bbe18de6771a4e <http://www.w3.org/ns/shacl#property> _:cb2425afcc1ef62cd71c51d686d2dbe7f7b5ac6eced8f3075247534ec256ebd4437 .

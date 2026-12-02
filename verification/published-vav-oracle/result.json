@@ -1,0 +1,28 @@
+{
+  "validator": "pySHACL",
+  "version": "0.40.2",
+  "rdflibVersion": "7.6.0",
+  "scriptSha256": "1d6ca09225642f5a3599b91027a863c1d5892bd6771451376e7b73467f8f7ce4",
+  "shapesSha256": "08f80bd6e15052f28cdfd354bdf46ff96e5e1afdba36a4dbed5186fc1ea51c41",
+  "dataSha256": "ac02b2e51c0c6213b64621720f7945860a819c2bb8304ba2154044437c4b626e",
+  "imports": [
+    "http://qudt.org/3.4.0/shacl/qudt-all",
+    "http://www.linkedmodel.org/schema/vaem",
+    "http://www.w3.org/2004/02/skos/core",
+    "http://www.w3.org/ns/shacl#"
+  ],
+  "closureTriples": 141913,
+  "semantics": "data union pinned ontology closure; advanced rules to fixed point; no RDFS/OWL pre-inference",
+  "conforms": false,
+  "inputUnionTriples": 142015,
+  "outputTriples": 142037,
+  "resultCount": 16,
+  "warnings": [
+    {
+      "category": "ShapeRecursionWarning",
+      "message": "Warning, A Recursive Shape was detected executing a recursive validation sequence 12 levels deep. Backing out.\n<NodeShape http://qudt.org/schema/qudt/Array>-><PropertyConstraintComponent on <NodeShape http://qudt.org/schema/qudt/Array>>-><PropertyShape http://qudt.org/schema/qudt/DimensionsPropertyShape>-><NodeConstraintComponent on <PropertyShape http://qudt.org/schema/qudt/DimensionsPropertyShape>>-><NodeShape http://qudt.org/schema/qudt/IntegerListShape>-><PropertyConstraintComponent on <NodeShape http://qudt.org/schema/qudt/IntegerListShape>>-><PropertyShape n15ff89df6e184a72a86c27218120abe9b48>-><OrConstraintComponent on <PropertyShape n15ff89df6e184a72a86c27218120abe9b48>>-><NodeShape n15ff89df6e184a72a86c27218120abe9b50>-><NodeConstraintComponent on <NodeShape n15ff89df6e184a72a86c27218120abe9b50>>-><NodeShape http://qudt.org/schema/qudt/IntegerListShape>-><PropertyConstraintComponent on <NodeShape http://qudt.org/schema/qudt/IntegerListShape>>\nFor reference, see https://www.w3.org/TR/shacl/#shapes-recursion"
+    }
+  ],
+  "referenceComplete": false,
+  "elapsedSeconds": 2403.5423
+}

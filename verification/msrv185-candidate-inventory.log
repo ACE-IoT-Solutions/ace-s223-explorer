@@ -1,0 +1,1796 @@
+   Compiling unicode-ident v1.0.27
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling libc v0.2.191
+    Checking cfg-if v1.0.5
+    Checking typenum v1.20.1
+   Compiling getrandom v0.3.4
+   Compiling zerocopy v0.8.66
+    Checking const-oid v0.10.3
+   Compiling serde_core v1.0.229
+   Compiling thiserror v2.0.21
+   Compiling serde v1.0.229
+    Checking memchr v2.8.3
+    Checking oxiri v0.2.11
+    Checking hex v0.4.3
+    Checking oxilangtag v0.1.6
+   Compiling autocfg v1.5.1
+    Checking regex-syntax v0.8.12
+   Compiling peg-runtime v0.8.6
+    Checking aho-corasick v1.1.5
+    Checking quick-xml v0.37.5
+    Checking json-event-parser v0.2.3
+   Compiling wasm-bindgen-shared v0.2.130
+   Compiling num-traits v0.2.19
+    Checking hybrid-array v0.4.15
+   Compiling crossbeam-utils v0.8.23
+   Compiling rustversion v1.0.23
+    Checking ryu-js v1.0.4
+   Compiling parking_lot_core v0.9.12
+    Checking crypto-common v0.2.2
+    Checking block-buffer v0.12.1
+    Checking scopeguard v1.2.0
+    Checking equivalent v1.0.3
+    Checking foldhash v0.1.5
+    Checking regex-automata v0.4.19
+   Compiling libm v0.2.16
+   Compiling syn v3.0.10
+   Compiling peg-macros v0.8.6
+    Checking hashbrown v0.17.2
+   Compiling zmij v1.0.23
+    Checking digest v0.11.3
+    Checking smallvec v1.16.6
+    Checking md-5 v0.11.0
+    Checking indexmap v2.14.2
+    Checking hashbrown v0.15.5
+    Checking regex v1.13.2
+    Checking peg v0.8.6
+    Checking lock_api v0.4.14
+    Checking cpufeatures v0.3.1
+   Compiling bigdecimal v0.4.11
+    Checking sha2 v0.11.3
+    Checking sha1 v0.11.0
+    Checking rand_core v0.9.5
+    Checking num-integer v0.1.47
+    Checking once_cell v1.21.4
+   Compiling serde_json v1.0.154
+error[E0658]: `#[target_feature(..)]` can only be applied to `unsafe` functions
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:9:1
+   |
+9  | #[target_feature(enable = "sha2")]
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+10 | pub(super) fn compress(state: &mut [u32; 8], blocks: &[[u8; 64]]) {
+   | ----------------------------------------------------------------- not an `unsafe` function
+   |
+   = note: see issue #69098 <https://github.com/rust-lang/rust/issues/69098> for more information
+
+error[E0658]: `#[target_feature(..)]` can only be applied to `unsafe` functions
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:87:1
+   |
+87 | #[target_feature(enable = "neon")]
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+88 | fn rk(i: usize) -> uint32x4_t {
+   | ----------------------------- not an `unsafe` function
+   |
+   = note: see issue #69098 <https://github.com/rust-lang/rust/issues/69098> for more information
+
+error[E0658]: `#[target_feature(..)]` can only be applied to `unsafe` functions
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:94:1
+   |
+94 | #[target_feature(enable = "neon")]
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+95 | fn load_block(block: &[u8; 64]) -> [uint32x4_t; 4] {
+   | -------------------------------------------------- not an `unsafe` function
+   |
+   = note: see issue #69098 <https://github.com/rust-lang/rust/issues/69098> for more information
+
+error[E0658]: `#[target_feature(..)]` can only be applied to `unsafe` functions
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:108:1
+    |
+108 | #[target_feature(enable = "neon")]
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+109 | fn load_state(state: &[u32; 8]) -> [uint32x4_t; 2] {
+    | -------------------------------------------------- not an `unsafe` function
+    |
+    = note: see issue #69098 <https://github.com/rust-lang/rust/issues/69098> for more information
+
+error[E0658]: `#[target_feature(..)]` can only be applied to `unsafe` functions
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:117:1
+    |
+117 | #[target_feature(enable = "neon")]
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+118 | fn store_state(state_dst: &mut [u32; 8], [abcd, efgh]: [uint32x4_t; 2]) {
+    | ----------------------------------------------------------------------- not an `unsafe` function
+    |
+    = note: see issue #69098 <https://github.com/rust-lang/rust/issues/69098> for more information
+
+error[E0658]: `#[target_feature(..)]` can only be applied to `unsafe` functions
+ --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:7:1
+  |
+7 | #[target_feature(enable = "sha3")]
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+8 | pub(super) fn compress(state: &mut [u64; 8], blocks: &[[u8; 128]]) {
+  | ------------------------------------------------------------------ not an `unsafe` function
+  |
+  = note: see issue #69098 <https://github.com/rust-lang/rust/issues/69098> for more information
+
+error[E0658]: `#[target_feature(..)]` can only be applied to `unsafe` functions
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:166:1
+    |
+166 | #[target_feature(enable = "neon")]
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+167 | fn rk(i: usize) -> uint64x2_t {
+    | ----------------------------- not an `unsafe` function
+    |
+    = note: see issue #69098 <https://github.com/rust-lang/rust/issues/69098> for more information
+
+error[E0658]: `#[target_feature(..)]` can only be applied to `unsafe` functions
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:173:1
+    |
+173 | #[target_feature(enable = "neon")]
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+174 | fn load_block(block: &[u8; 128]) -> [uint64x2_t; 8] {
+    | --------------------------------------------------- not an `unsafe` function
+    |
+    = note: see issue #69098 <https://github.com/rust-lang/rust/issues/69098> for more information
+
+error[E0658]: `#[target_feature(..)]` can only be applied to `unsafe` functions
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:187:1
+    |
+187 | #[target_feature(enable = "neon")]
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+188 | fn load_state(state: &[u64; 8]) -> [uint64x2_t; 4] {
+    | -------------------------------------------------- not an `unsafe` function
+    |
+    = note: see issue #69098 <https://github.com/rust-lang/rust/issues/69098> for more information
+
+error[E0658]: `#[target_feature(..)]` can only be applied to `unsafe` functions
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:196:1
+    |
+196 | #[target_feature(enable = "neon")]
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+197 | fn store_state(state_dst: &mut [u64; 8], state: [uint64x2_t; 4]) {
+    | ---------------------------------------------------------------- not an `unsafe` function
+    |
+    = note: see issue #69098 <https://github.com/rust-lang/rust/issues/69098> for more information
+
+error[E0658]: use of unstable library feature `slice_as_chunks`
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/block_api.rs:69:34
+   |
+69 |         let (chunks, tail) = out.as_chunks_mut();
+   |                                  ^^^^^^^^^^^^^
+   |
+   = note: see issue #74985 <https://github.com/rust-lang/rust/issues/74985> for more information
+
+error[E0658]: use of unstable library feature `slice_as_chunks`
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/block_api.rs:113:40
+    |
+113 |         let (chunks, tail) = state_dst.as_chunks_mut();
+    |                                        ^^^^^^^^^^^^^
+    |
+    = note: see issue #74985 <https://github.com/rust-lang/rust/issues/74985> for more information
+
+error[E0658]: use of unstable library feature `slice_as_chunks`
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/block_api.rs:129:47
+    |
+129 |         let (chunks, tail) = serialized_state.as_chunks();
+    |                                               ^^^^^^^^^
+    |
+    = note: see issue #74985 <https://github.com/rust-lang/rust/issues/74985> for more information
+
+error[E0658]: use of unstable library feature `slice_as_chunks`
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/block_api.rs:194:34
+    |
+194 |         let (chunks, tail) = out.as_chunks_mut();
+    |                                  ^^^^^^^^^^^^^
+    |
+    = note: see issue #74985 <https://github.com/rust-lang/rust/issues/74985> for more information
+
+error[E0658]: use of unstable library feature `slice_as_chunks`
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/block_api.rs:237:40
+    |
+237 |         let (chunks, tail) = state_dst.as_chunks_mut();
+    |                                        ^^^^^^^^^^^^^
+    |
+    = note: see issue #74985 <https://github.com/rust-lang/rust/issues/74985> for more information
+
+error[E0658]: use of unstable library feature `slice_as_chunks`
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/block_api.rs:253:47
+    |
+253 |         let (chunks, tail) = serialized_state.as_chunks();
+    |                                               ^^^^^^^^^
+    |
+    = note: see issue #74985 <https://github.com/rust-lang/rust/issues/74985> for more information
+
+error[E0658]: use of unstable library feature `slice_as_chunks`
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/soft/unroll.rs:97:23
+   |
+97 |     let chunk = block.as_chunks().0[R];
+   |                       ^^^^^^^^^
+   |
+   = note: see issue #74985 <https://github.com/rust-lang/rust/issues/74985> for more information
+
+error[E0658]: use of unstable library feature `slice_as_chunks`
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:96:32
+   |
+96 |     let (chunks, tail) = block.as_chunks::<16>();
+   |                                ^^^^^^^^^
+   |
+   = note: see issue #74985 <https://github.com/rust-lang/rust/issues/74985> for more information
+
+error[E0658]: use of unstable library feature `slice_as_chunks`
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/soft/unroll.rs:114:23
+    |
+114 |     let chunk = block.as_chunks().0[R];
+    |                       ^^^^^^^^^
+    |
+    = note: see issue #74985 <https://github.com/rust-lang/rust/issues/74985> for more information
+
+error[E0658]: use of unstable library feature `slice_as_chunks`
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:175:32
+    |
+175 |     let (chunks, tail) = block.as_chunks::<16>();
+    |                                ^^^^^^^^^
+    |
+    = note: see issue #74985 <https://github.com/rust-lang/rust/issues/74985> for more information
+
+   Compiling bumpalo v3.20.4
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:24:23
+   |
+24 |         let mut tmp = vaddq_u32(s0, rk(0));
+   |                       ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha256hq_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:26:16
+   |
+26 |         abcd = vsha256hq_u32(abcd_prev, efgh, tmp);
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha256h2q_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:27:16
+   |
+27 |         efgh = vsha256h2q_u32(efgh, abcd_prev, tmp);
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:30:15
+   |
+30 |         tmp = vaddq_u32(s1, rk(4));
+   |               ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha256hq_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:32:16
+   |
+32 |         abcd = vsha256hq_u32(abcd_prev, efgh, tmp);
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha256h2q_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:33:16
+   |
+33 |         efgh = vsha256h2q_u32(efgh, abcd_prev, tmp);
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:36:15
+   |
+36 |         tmp = vaddq_u32(s2, rk(8));
+   |               ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha256hq_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:38:16
+   |
+38 |         abcd = vsha256hq_u32(abcd_prev, efgh, tmp);
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha256h2q_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:39:16
+   |
+39 |         efgh = vsha256h2q_u32(efgh, abcd_prev, tmp);
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:42:15
+   |
+42 |         tmp = vaddq_u32(s3, rk(12));
+   |               ^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha256hq_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:44:16
+   |
+44 |         abcd = vsha256hq_u32(abcd_prev, efgh, tmp);
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha256h2q_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:45:16
+   |
+45 |         efgh = vsha256h2q_u32(efgh, abcd_prev, tmp);
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha256su1q_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:49:18
+   |
+49 |             s0 = vsha256su1q_u32(vsha256su0q_u32(s0, s1), s2, s3);
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha256su0q_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:49:34
+   |
+49 |             s0 = vsha256su1q_u32(vsha256su0q_u32(s0, s1), s2, s3);
+   |                                  ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:50:19
+   |
+50 |             tmp = vaddq_u32(s0, rk(t));
+   |                   ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha256hq_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:52:20
+   |
+52 |             abcd = vsha256hq_u32(abcd_prev, efgh, tmp);
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha256h2q_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:53:20
+   |
+53 |             efgh = vsha256h2q_u32(efgh, abcd_prev, tmp);
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha256su1q_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:56:18
+   |
+56 |             s1 = vsha256su1q_u32(vsha256su0q_u32(s1, s2), s3, s0);
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha256su0q_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:56:34
+   |
+56 |             s1 = vsha256su1q_u32(vsha256su0q_u32(s1, s2), s3, s0);
+   |                                  ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:57:19
+   |
+57 |             tmp = vaddq_u32(s1, rk(t + 4));
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha256hq_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:59:20
+   |
+59 |             abcd = vsha256hq_u32(abcd_prev, efgh, tmp);
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha256h2q_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:60:20
+   |
+60 |             efgh = vsha256h2q_u32(efgh, abcd_prev, tmp);
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha256su1q_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:63:18
+   |
+63 |             s2 = vsha256su1q_u32(vsha256su0q_u32(s2, s3), s0, s1);
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha256su0q_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:63:34
+   |
+63 |             s2 = vsha256su1q_u32(vsha256su0q_u32(s2, s3), s0, s1);
+   |                                  ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:64:19
+   |
+64 |             tmp = vaddq_u32(s2, rk(t + 8));
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha256hq_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:66:20
+   |
+66 |             abcd = vsha256hq_u32(abcd_prev, efgh, tmp);
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha256h2q_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:67:20
+   |
+67 |             efgh = vsha256h2q_u32(efgh, abcd_prev, tmp);
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha256su1q_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:70:18
+   |
+70 |             s3 = vsha256su1q_u32(vsha256su0q_u32(s3, s0), s1, s2);
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha256su0q_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:70:34
+   |
+70 |             s3 = vsha256su1q_u32(vsha256su0q_u32(s3, s0), s1, s2);
+   |                                  ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:71:19
+   |
+71 |             tmp = vaddq_u32(s3, rk(t + 12));
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha256hq_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:73:20
+   |
+73 |             abcd = vsha256hq_u32(abcd_prev, efgh, tmp);
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha256h2q_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:74:20
+   |
+74 |             efgh = vsha256h2q_u32(efgh, abcd_prev, tmp);
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:78:16
+   |
+78 |         abcd = vaddq_u32(abcd, abcd_orig);
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u32` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:79:16
+   |
+79 |         efgh = vaddq_u32(efgh, efgh_orig);
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vrev32q_u8` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:102:17
+    |
+102 |         let c = vrev32q_u8(c);
+    |                 ^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vreinterpretq_u32_u8` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha256/aarch64_sha2.rs:103:9
+    |
+103 |         vreinterpretq_u32_u8(c)
+    |         ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:33:31
+   |
+33 |         let mut initial_sum = vaddq_u64(s0, rk(0));
+   |                               ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:34:23
+   |
+34 |         let mut sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), gh);
+   |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:34:33
+   |
+34 |         let mut sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), gh);
+   |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512hq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:35:28
+   |
+35 |         let mut intermed = vsha512hq_u64(sum, vextq_u64(ef, gh, 1), vextq_u64(cd, ef, 1));
+   |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:35:47
+   |
+35 |         let mut intermed = vsha512hq_u64(sum, vextq_u64(ef, gh, 1), vextq_u64(cd, ef, 1));
+   |                                               ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:35:69
+   |
+35 |         let mut intermed = vsha512hq_u64(sum, vextq_u64(ef, gh, 1), vextq_u64(cd, ef, 1));
+   |                                                                     ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512h2q_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:36:14
+   |
+36 |         gh = vsha512h2q_u64(intermed, cd, ab);
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:37:14
+   |
+37 |         cd = vaddq_u64(cd, intermed);
+   |              ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:40:23
+   |
+40 |         initial_sum = vaddq_u64(s1, rk(2));
+   |                       ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:41:15
+   |
+41 |         sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), ef);
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+    Checking fixedbitset v0.5.9
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:41:25
+   |
+41 |         sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), ef);
+   |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512hq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:42:20
+   |
+42 |         intermed = vsha512hq_u64(sum, vextq_u64(cd, ef, 1), vextq_u64(ab, cd, 1));
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:42:39
+   |
+42 |         intermed = vsha512hq_u64(sum, vextq_u64(cd, ef, 1), vextq_u64(ab, cd, 1));
+   |                                       ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:42:61
+   |
+42 |         intermed = vsha512hq_u64(sum, vextq_u64(cd, ef, 1), vextq_u64(ab, cd, 1));
+   |                                                             ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512h2q_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:43:14
+   |
+43 |         ef = vsha512h2q_u64(intermed, ab, gh);
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:44:14
+   |
+44 |         ab = vaddq_u64(ab, intermed);
+   |              ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:47:23
+   |
+47 |         initial_sum = vaddq_u64(s2, rk(4));
+   |                       ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:48:15
+   |
+48 |         sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), cd);
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:48:25
+   |
+48 |         sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), cd);
+   |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512hq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:49:20
+   |
+49 |         intermed = vsha512hq_u64(sum, vextq_u64(ab, cd, 1), vextq_u64(gh, ab, 1));
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:49:39
+   |
+49 |         intermed = vsha512hq_u64(sum, vextq_u64(ab, cd, 1), vextq_u64(gh, ab, 1));
+   |                                       ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:49:61
+   |
+49 |         intermed = vsha512hq_u64(sum, vextq_u64(ab, cd, 1), vextq_u64(gh, ab, 1));
+   |                                                             ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512h2q_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:50:14
+   |
+50 |         cd = vsha512h2q_u64(intermed, gh, ef);
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:51:14
+   |
+51 |         gh = vaddq_u64(gh, intermed);
+   |              ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:54:23
+   |
+54 |         initial_sum = vaddq_u64(s3, rk(6));
+   |                       ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:55:15
+   |
+55 |         sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), ab);
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:55:25
+   |
+55 |         sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), ab);
+   |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512hq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:56:20
+   |
+56 |         intermed = vsha512hq_u64(sum, vextq_u64(gh, ab, 1), vextq_u64(ef, gh, 1));
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:56:39
+   |
+56 |         intermed = vsha512hq_u64(sum, vextq_u64(gh, ab, 1), vextq_u64(ef, gh, 1));
+   |                                       ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:56:61
+   |
+56 |         intermed = vsha512hq_u64(sum, vextq_u64(gh, ab, 1), vextq_u64(ef, gh, 1));
+   |                                                             ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512h2q_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:57:14
+   |
+57 |         ab = vsha512h2q_u64(intermed, ef, cd);
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:58:14
+   |
+58 |         ef = vaddq_u64(ef, intermed);
+   |              ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:61:23
+   |
+61 |         initial_sum = vaddq_u64(s4, rk(8));
+   |                       ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:62:15
+   |
+62 |         sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), gh);
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:62:25
+   |
+62 |         sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), gh);
+   |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512hq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:63:20
+   |
+63 |         intermed = vsha512hq_u64(sum, vextq_u64(ef, gh, 1), vextq_u64(cd, ef, 1));
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:63:39
+   |
+63 |         intermed = vsha512hq_u64(sum, vextq_u64(ef, gh, 1), vextq_u64(cd, ef, 1));
+   |                                       ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:63:61
+   |
+63 |         intermed = vsha512hq_u64(sum, vextq_u64(ef, gh, 1), vextq_u64(cd, ef, 1));
+   |                                                             ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512h2q_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:64:14
+   |
+64 |         gh = vsha512h2q_u64(intermed, cd, ab);
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:65:14
+   |
+65 |         cd = vaddq_u64(cd, intermed);
+   |              ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:68:23
+   |
+68 |         initial_sum = vaddq_u64(s5, rk(10));
+   |                       ^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:69:15
+   |
+69 |         sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), ef);
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:69:25
+   |
+69 |         sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), ef);
+   |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512hq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:70:20
+   |
+70 |         intermed = vsha512hq_u64(sum, vextq_u64(cd, ef, 1), vextq_u64(ab, cd, 1));
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:70:39
+   |
+70 |         intermed = vsha512hq_u64(sum, vextq_u64(cd, ef, 1), vextq_u64(ab, cd, 1));
+   |                                       ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:70:61
+   |
+70 |         intermed = vsha512hq_u64(sum, vextq_u64(cd, ef, 1), vextq_u64(ab, cd, 1));
+   |                                                             ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512h2q_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:71:14
+   |
+71 |         ef = vsha512h2q_u64(intermed, ab, gh);
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:72:14
+   |
+72 |         ab = vaddq_u64(ab, intermed);
+   |              ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:75:23
+   |
+75 |         initial_sum = vaddq_u64(s6, rk(12));
+   |                       ^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:76:15
+   |
+76 |         sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), cd);
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:76:25
+   |
+76 |         sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), cd);
+   |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512hq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:77:20
+   |
+77 |         intermed = vsha512hq_u64(sum, vextq_u64(ab, cd, 1), vextq_u64(gh, ab, 1));
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:77:39
+   |
+77 |         intermed = vsha512hq_u64(sum, vextq_u64(ab, cd, 1), vextq_u64(gh, ab, 1));
+   |                                       ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:77:61
+   |
+77 |         intermed = vsha512hq_u64(sum, vextq_u64(ab, cd, 1), vextq_u64(gh, ab, 1));
+   |                                                             ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512h2q_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:78:14
+   |
+78 |         cd = vsha512h2q_u64(intermed, gh, ef);
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:79:14
+   |
+79 |         gh = vaddq_u64(gh, intermed);
+   |              ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:82:23
+   |
+82 |         initial_sum = vaddq_u64(s7, rk(14));
+   |                       ^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:83:15
+   |
+83 |         sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), ab);
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:83:25
+   |
+83 |         sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), ab);
+   |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512hq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:84:20
+   |
+84 |         intermed = vsha512hq_u64(sum, vextq_u64(gh, ab, 1), vextq_u64(ef, gh, 1));
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:84:39
+   |
+84 |         intermed = vsha512hq_u64(sum, vextq_u64(gh, ab, 1), vextq_u64(ef, gh, 1));
+   |                                       ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:84:61
+   |
+84 |         intermed = vsha512hq_u64(sum, vextq_u64(gh, ab, 1), vextq_u64(ef, gh, 1));
+   |                                                             ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512h2q_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:85:14
+   |
+85 |         ab = vsha512h2q_u64(intermed, ef, cd);
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:86:14
+   |
+86 |         ef = vaddq_u64(ef, intermed);
+   |              ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512su1q_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:90:18
+   |
+90 |             s0 = vsha512su1q_u64(vsha512su0q_u64(s0, s1), s7, vextq_u64(s4, s5, 1));
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512su0q_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:90:34
+   |
+90 |             s0 = vsha512su1q_u64(vsha512su0q_u64(s0, s1), s7, vextq_u64(s4, s5, 1));
+   |                                  ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:90:63
+   |
+90 |             s0 = vsha512su1q_u64(vsha512su0q_u64(s0, s1), s7, vextq_u64(s4, s5, 1));
+   |                                                               ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:91:27
+   |
+91 |             initial_sum = vaddq_u64(s0, rk(t));
+   |                           ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:92:19
+   |
+92 |             sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), gh);
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:92:29
+   |
+92 |             sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), gh);
+   |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512hq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:93:24
+   |
+93 |             intermed = vsha512hq_u64(sum, vextq_u64(ef, gh, 1), vextq_u64(cd, ef, 1));
+   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:93:43
+   |
+93 |             intermed = vsha512hq_u64(sum, vextq_u64(ef, gh, 1), vextq_u64(cd, ef, 1));
+   |                                           ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:93:65
+   |
+93 |             intermed = vsha512hq_u64(sum, vextq_u64(ef, gh, 1), vextq_u64(cd, ef, 1));
+   |                                                                 ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512h2q_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:94:18
+   |
+94 |             gh = vsha512h2q_u64(intermed, cd, ab);
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:95:18
+   |
+95 |             cd = vaddq_u64(cd, intermed);
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512su1q_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:98:18
+   |
+98 |             s1 = vsha512su1q_u64(vsha512su0q_u64(s1, s2), s0, vextq_u64(s5, s6, 1));
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512su0q_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:98:34
+   |
+98 |             s1 = vsha512su1q_u64(vsha512su0q_u64(s1, s2), s0, vextq_u64(s5, s6, 1));
+   |                                  ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:98:63
+   |
+98 |             s1 = vsha512su1q_u64(vsha512su0q_u64(s1, s2), s0, vextq_u64(s5, s6, 1));
+   |                                                               ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+  --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:99:27
+   |
+99 |             initial_sum = vaddq_u64(s1, rk(t + 2));
+   |                           ^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:100:19
+    |
+100 |             sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), ef);
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:100:29
+    |
+100 |             sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), ef);
+    |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512hq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:101:24
+    |
+101 |             intermed = vsha512hq_u64(sum, vextq_u64(cd, ef, 1), vextq_u64(ab, cd, 1));
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:101:43
+    |
+101 |             intermed = vsha512hq_u64(sum, vextq_u64(cd, ef, 1), vextq_u64(ab, cd, 1));
+    |                                           ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:101:65
+    |
+101 |             intermed = vsha512hq_u64(sum, vextq_u64(cd, ef, 1), vextq_u64(ab, cd, 1));
+    |                                                                 ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512h2q_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:102:18
+    |
+102 |             ef = vsha512h2q_u64(intermed, ab, gh);
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:103:18
+    |
+103 |             ab = vaddq_u64(ab, intermed);
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512su1q_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:106:18
+    |
+106 |             s2 = vsha512su1q_u64(vsha512su0q_u64(s2, s3), s1, vextq_u64(s6, s7, 1));
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512su0q_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:106:34
+    |
+106 |             s2 = vsha512su1q_u64(vsha512su0q_u64(s2, s3), s1, vextq_u64(s6, s7, 1));
+    |                                  ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:106:63
+    |
+106 |             s2 = vsha512su1q_u64(vsha512su0q_u64(s2, s3), s1, vextq_u64(s6, s7, 1));
+    |                                                               ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:107:27
+    |
+107 |             initial_sum = vaddq_u64(s2, rk(t + 4));
+    |                           ^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:108:19
+    |
+108 |             sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), cd);
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:108:29
+    |
+108 |             sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), cd);
+    |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512hq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:109:24
+    |
+109 |             intermed = vsha512hq_u64(sum, vextq_u64(ab, cd, 1), vextq_u64(gh, ab, 1));
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:109:43
+    |
+109 |             intermed = vsha512hq_u64(sum, vextq_u64(ab, cd, 1), vextq_u64(gh, ab, 1));
+    |                                           ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:109:65
+    |
+109 |             intermed = vsha512hq_u64(sum, vextq_u64(ab, cd, 1), vextq_u64(gh, ab, 1));
+    |                                                                 ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512h2q_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:110:18
+    |
+110 |             cd = vsha512h2q_u64(intermed, gh, ef);
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:111:18
+    |
+111 |             gh = vaddq_u64(gh, intermed);
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512su1q_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:114:18
+    |
+114 |             s3 = vsha512su1q_u64(vsha512su0q_u64(s3, s4), s2, vextq_u64(s7, s0, 1));
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512su0q_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:114:34
+    |
+114 |             s3 = vsha512su1q_u64(vsha512su0q_u64(s3, s4), s2, vextq_u64(s7, s0, 1));
+    |                                  ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:114:63
+    |
+114 |             s3 = vsha512su1q_u64(vsha512su0q_u64(s3, s4), s2, vextq_u64(s7, s0, 1));
+    |                                                               ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:115:27
+    |
+115 |             initial_sum = vaddq_u64(s3, rk(t + 6));
+    |                           ^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:116:19
+    |
+116 |             sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), ab);
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:116:29
+    |
+116 |             sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), ab);
+    |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512hq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:117:24
+    |
+117 |             intermed = vsha512hq_u64(sum, vextq_u64(gh, ab, 1), vextq_u64(ef, gh, 1));
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:117:43
+    |
+117 |             intermed = vsha512hq_u64(sum, vextq_u64(gh, ab, 1), vextq_u64(ef, gh, 1));
+    |                                           ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:117:65
+    |
+117 |             intermed = vsha512hq_u64(sum, vextq_u64(gh, ab, 1), vextq_u64(ef, gh, 1));
+    |                                                                 ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512h2q_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:118:18
+    |
+118 |             ab = vsha512h2q_u64(intermed, ef, cd);
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:119:18
+    |
+119 |             ef = vaddq_u64(ef, intermed);
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512su1q_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:122:18
+    |
+122 |             s4 = vsha512su1q_u64(vsha512su0q_u64(s4, s5), s3, vextq_u64(s0, s1, 1));
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512su0q_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:122:34
+    |
+122 |             s4 = vsha512su1q_u64(vsha512su0q_u64(s4, s5), s3, vextq_u64(s0, s1, 1));
+    |                                  ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:122:63
+    |
+122 |             s4 = vsha512su1q_u64(vsha512su0q_u64(s4, s5), s3, vextq_u64(s0, s1, 1));
+    |                                                               ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:123:27
+    |
+123 |             initial_sum = vaddq_u64(s4, rk(t + 8));
+    |                           ^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:124:19
+    |
+124 |             sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), gh);
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:124:29
+    |
+124 |             sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), gh);
+    |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512hq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:125:24
+    |
+125 |             intermed = vsha512hq_u64(sum, vextq_u64(ef, gh, 1), vextq_u64(cd, ef, 1));
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:125:43
+    |
+125 |             intermed = vsha512hq_u64(sum, vextq_u64(ef, gh, 1), vextq_u64(cd, ef, 1));
+    |                                           ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:125:65
+    |
+125 |             intermed = vsha512hq_u64(sum, vextq_u64(ef, gh, 1), vextq_u64(cd, ef, 1));
+    |                                                                 ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512h2q_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:126:18
+    |
+126 |             gh = vsha512h2q_u64(intermed, cd, ab);
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:127:18
+    |
+127 |             cd = vaddq_u64(cd, intermed);
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512su1q_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:130:18
+    |
+130 |             s5 = vsha512su1q_u64(vsha512su0q_u64(s5, s6), s4, vextq_u64(s1, s2, 1));
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512su0q_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:130:34
+    |
+130 |             s5 = vsha512su1q_u64(vsha512su0q_u64(s5, s6), s4, vextq_u64(s1, s2, 1));
+    |                                  ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:130:63
+    |
+130 |             s5 = vsha512su1q_u64(vsha512su0q_u64(s5, s6), s4, vextq_u64(s1, s2, 1));
+    |                                                               ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:131:27
+    |
+131 |             initial_sum = vaddq_u64(s5, rk(t + 10));
+    |                           ^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:132:19
+    |
+132 |             sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), ef);
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:132:29
+    |
+132 |             sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), ef);
+    |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512hq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:133:24
+    |
+133 |             intermed = vsha512hq_u64(sum, vextq_u64(cd, ef, 1), vextq_u64(ab, cd, 1));
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:133:43
+    |
+133 |             intermed = vsha512hq_u64(sum, vextq_u64(cd, ef, 1), vextq_u64(ab, cd, 1));
+    |                                           ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:133:65
+    |
+133 |             intermed = vsha512hq_u64(sum, vextq_u64(cd, ef, 1), vextq_u64(ab, cd, 1));
+    |                                                                 ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512h2q_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:134:18
+    |
+134 |             ef = vsha512h2q_u64(intermed, ab, gh);
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:135:18
+    |
+135 |             ab = vaddq_u64(ab, intermed);
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512su1q_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:138:18
+    |
+138 |             s6 = vsha512su1q_u64(vsha512su0q_u64(s6, s7), s5, vextq_u64(s2, s3, 1));
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512su0q_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:138:34
+    |
+138 |             s6 = vsha512su1q_u64(vsha512su0q_u64(s6, s7), s5, vextq_u64(s2, s3, 1));
+    |                                  ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:138:63
+    |
+138 |             s6 = vsha512su1q_u64(vsha512su0q_u64(s6, s7), s5, vextq_u64(s2, s3, 1));
+    |                                                               ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:139:27
+    |
+139 |             initial_sum = vaddq_u64(s6, rk(t + 12));
+    |                           ^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:140:19
+    |
+140 |             sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), cd);
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:140:29
+    |
+140 |             sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), cd);
+    |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512hq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:141:24
+    |
+141 |             intermed = vsha512hq_u64(sum, vextq_u64(ab, cd, 1), vextq_u64(gh, ab, 1));
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:141:43
+    |
+141 |             intermed = vsha512hq_u64(sum, vextq_u64(ab, cd, 1), vextq_u64(gh, ab, 1));
+    |                                           ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:141:65
+    |
+141 |             intermed = vsha512hq_u64(sum, vextq_u64(ab, cd, 1), vextq_u64(gh, ab, 1));
+    |                                                                 ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512h2q_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:142:18
+    |
+142 |             cd = vsha512h2q_u64(intermed, gh, ef);
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:143:18
+    |
+143 |             gh = vaddq_u64(gh, intermed);
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512su1q_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:146:18
+    |
+146 |             s7 = vsha512su1q_u64(vsha512su0q_u64(s7, s0), s6, vextq_u64(s3, s4, 1));
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512su0q_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:146:34
+    |
+146 |             s7 = vsha512su1q_u64(vsha512su0q_u64(s7, s0), s6, vextq_u64(s3, s4, 1));
+    |                                  ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:146:63
+    |
+146 |             s7 = vsha512su1q_u64(vsha512su0q_u64(s7, s0), s6, vextq_u64(s3, s4, 1));
+    |                                                               ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:147:27
+    |
+147 |             initial_sum = vaddq_u64(s7, rk(t + 14));
+    |                           ^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:148:19
+    |
+148 |             sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), ab);
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:148:29
+    |
+148 |             sum = vaddq_u64(vextq_u64(initial_sum, initial_sum, 1), ab);
+    |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512hq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:149:24
+    |
+149 |             intermed = vsha512hq_u64(sum, vextq_u64(gh, ab, 1), vextq_u64(ef, gh, 1));
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:149:43
+    |
+149 |             intermed = vsha512hq_u64(sum, vextq_u64(gh, ab, 1), vextq_u64(ef, gh, 1));
+    |                                           ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vextq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:149:65
+    |
+149 |             intermed = vsha512hq_u64(sum, vextq_u64(gh, ab, 1), vextq_u64(ef, gh, 1));
+    |                                                                 ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vsha512h2q_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:150:18
+    |
+150 |             ab = vsha512h2q_u64(intermed, ef, cd);
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:151:18
+    |
+151 |             ef = vaddq_u64(ef, intermed);
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:155:14
+    |
+155 |         ab = vaddq_u64(ab, ab_orig);
+    |              ^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:156:14
+    |
+156 |         cd = vaddq_u64(cd, cd_orig);
+    |              ^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:157:14
+    |
+157 |         ef = vaddq_u64(ef, ef_orig);
+    |              ^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vaddq_u64` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:158:14
+    |
+158 |         gh = vaddq_u64(gh, gh_orig);
+    |              ^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vrev64q_u8` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:181:17
+    |
+181 |         let c = vrev64q_u8(c);
+    |                 ^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `core::arch::aarch64::vreinterpretq_u64_u8` is unsafe and requires unsafe function or block
+   --> /Users/acedrew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.3/src/sha512/aarch64_sha3.rs:182:9
+    |
+182 |         vreinterpretq_u64_u8(c)
+    |         ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+    Checking rustc-hash v2.1.3
+    Checking hashbrown v0.14.5
+Some errors have detailed explanations: E0133, E0658.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `sha2` (lib) due to 214 previous errors
+warning: build failed, waiting for other jobs to finish...

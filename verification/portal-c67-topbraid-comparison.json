@@ -1,0 +1,290 @@
+{
+  "actionableFindingsMatch": false,
+  "scope": "focus/path/value/component/severity/message multiplicity; named source-shape identity; anonymous shape identity not compared",
+  "referenceCount": 11,
+  "candidateCount": 11,
+  "referenceOnly": [
+    {
+      "finding": [
+        "<urn:pid:reference-vav:entity:return-air-damper>",
+        "http://data.ashrae.org/standard223#connectedTo",
+        "",
+        "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+        "http://www.w3.org/ns/shacl#Violation",
+        "anonymous",
+        [
+          "s223: Disallow contained equipment from having external outgoing connections."
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "finding": [
+        "<urn:pid:reference-vav:port:coil:water-in>",
+        "http://data.ashrae.org/standard223#mapsTo",
+        "",
+        "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+        "http://www.w3.org/ns/shacl#Violation",
+        "anonymous",
+        [
+          "s223: urn:pid:reference-vav:port:coil:water-in must have a `mapsTo` an `InletConnectionPoint` of urn:pid:reference-vav:entity:ahu and not an external `Connection` from urn:pid:reference-vav:entity:valve."
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "finding": [
+        "<urn:pid:reference-vav:port:coil:water-out>",
+        "http://data.ashrae.org/standard223#mapsTo",
+        "",
+        "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+        "http://www.w3.org/ns/shacl#Violation",
+        "anonymous",
+        [
+          "s223: urn:pid:reference-vav:port:coil:water-out must have a `mapsTo` an `OutletConnectionPoint` of urn:pid:reference-vav:entity:ahu and not an external `Connection` to urn:pid:reference-vav:entity:chw-pump."
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "finding": [
+        "<urn:pid:reference-vav:port:outdoor-air-damper:air-out>",
+        "http://data.ashrae.org/standard223#mapsTo",
+        "",
+        "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+        "http://www.w3.org/ns/shacl#Violation",
+        "anonymous",
+        [
+          "s223: urn:pid:reference-vav:port:outdoor-air-damper:air-out must have a `mapsTo` an `OutletConnectionPoint` of urn:pid:reference-vav:entity:ahu and not an external `Connection` to urn:pid:reference-vav:entity:mixing-box."
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "finding": [
+        "<urn:pid:reference-vav:entity:coil>",
+        "http://data.ashrae.org/standard223#connectedFrom",
+        "",
+        "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+        "http://www.w3.org/ns/shacl#Violation",
+        "anonymous",
+        [
+          "s223: Disallow contained equipment from having external incoming connections."
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "finding": [
+        "<urn:pid:reference-vav:port:return-air-damper:air-out>",
+        "http://data.ashrae.org/standard223#mapsTo",
+        "",
+        "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+        "http://www.w3.org/ns/shacl#Violation",
+        "anonymous",
+        [
+          "s223: urn:pid:reference-vav:port:return-air-damper:air-out must have a `mapsTo` an `OutletConnectionPoint` of urn:pid:reference-vav:entity:ahu and not an external `Connection` to urn:pid:reference-vav:entity:mixing-box."
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "finding": [
+        "<urn:pid:reference-vav:entity:outdoor-air-damper>",
+        "http://data.ashrae.org/standard223#connectedTo",
+        "",
+        "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+        "http://www.w3.org/ns/shacl#Violation",
+        "anonymous",
+        [
+          "s223: Disallow contained equipment from having external outgoing connections."
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "finding": [
+        "<urn:pid:reference-vav:entity:filter>",
+        "http://data.ashrae.org/standard223#connectedFrom",
+        "",
+        "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+        "http://www.w3.org/ns/shacl#Violation",
+        "anonymous",
+        [
+          "s223: Disallow contained equipment from having external incoming connections."
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "finding": [
+        "<urn:pid:reference-vav:entity:coil>",
+        "http://data.ashrae.org/standard223#connectedTo",
+        "",
+        "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+        "http://www.w3.org/ns/shacl#Violation",
+        "anonymous",
+        [
+          "s223: Disallow contained equipment from having external outgoing connections."
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "finding": [
+        "<urn:pid:reference-vav:port:filter:air-in>",
+        "http://data.ashrae.org/standard223#mapsTo",
+        "",
+        "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+        "http://www.w3.org/ns/shacl#Violation",
+        "anonymous",
+        [
+          "s223: urn:pid:reference-vav:port:filter:air-in must have a `mapsTo` an `InletConnectionPoint` of urn:pid:reference-vav:entity:ahu and not an external `Connection` from urn:pid:reference-vav:entity:mixing-box."
+        ]
+      ],
+      "count": 1
+    }
+  ],
+  "candidateOnly": [
+    {
+      "finding": [
+        "<urn:pid:reference-vav:port:filter:air-in>",
+        "http://data.ashrae.org/standard223#mapsTo",
+        "<urn:pid:reference-vav:port:filter:air-in>",
+        "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+        "http://www.w3.org/ns/shacl#Violation",
+        "anonymous",
+        [
+          "s223: urn:pid:reference-vav:port:filter:air-in must have a `mapsTo` an `InletConnectionPoint` of urn:pid:reference-vav:entity:ahu and not an external `Connection` from urn:pid:reference-vav:entity:mixing-box."
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "finding": [
+        "<urn:pid:reference-vav:entity:coil>",
+        "http://data.ashrae.org/standard223#connectedFrom",
+        "<urn:pid:reference-vav:entity:coil>",
+        "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+        "http://www.w3.org/ns/shacl#Violation",
+        "anonymous",
+        [
+          "s223: urn:pid:reference-vav:entity:coil should not have a connection from external equipment urn:pid:reference-vav:entity:valve because urn:pid:reference-vav:entity:ahu contains urn:pid:reference-vav:entity:coil."
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "finding": [
+        "<urn:pid:reference-vav:entity:return-air-damper>",
+        "http://data.ashrae.org/standard223#connectedTo",
+        "<urn:pid:reference-vav:entity:return-air-damper>",
+        "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+        "http://www.w3.org/ns/shacl#Violation",
+        "anonymous",
+        [
+          "s223: urn:pid:reference-vav:entity:return-air-damper should not have a connection to external equipment urn:pid:reference-vav:entity:mixing-box because urn:pid:reference-vav:entity:ahu contains urn:pid:reference-vav:entity:return-air-damper."
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "finding": [
+        "<urn:pid:reference-vav:port:coil:water-out>",
+        "http://data.ashrae.org/standard223#mapsTo",
+        "<urn:pid:reference-vav:port:coil:water-out>",
+        "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+        "http://www.w3.org/ns/shacl#Violation",
+        "anonymous",
+        [
+          "s223: urn:pid:reference-vav:port:coil:water-out must have a `mapsTo` an `OutletConnectionPoint` of urn:pid:reference-vav:entity:ahu and not an external `Connection` to urn:pid:reference-vav:entity:chw-pump."
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "finding": [
+        "<urn:pid:reference-vav:entity:coil>",
+        "http://data.ashrae.org/standard223#connectedTo",
+        "<urn:pid:reference-vav:entity:coil>",
+        "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+        "http://www.w3.org/ns/shacl#Violation",
+        "anonymous",
+        [
+          "s223: urn:pid:reference-vav:entity:coil should not have a connection to external equipment urn:pid:reference-vav:entity:chw-pump because urn:pid:reference-vav:entity:ahu contains urn:pid:reference-vav:entity:coil."
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "finding": [
+        "<urn:pid:reference-vav:port:return-air-damper:air-out>",
+        "http://data.ashrae.org/standard223#mapsTo",
+        "<urn:pid:reference-vav:port:return-air-damper:air-out>",
+        "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+        "http://www.w3.org/ns/shacl#Violation",
+        "anonymous",
+        [
+          "s223: urn:pid:reference-vav:port:return-air-damper:air-out must have a `mapsTo` an `OutletConnectionPoint` of urn:pid:reference-vav:entity:ahu and not an external `Connection` to urn:pid:reference-vav:entity:mixing-box."
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "finding": [
+        "<urn:pid:reference-vav:entity:filter>",
+        "http://data.ashrae.org/standard223#connectedFrom",
+        "<urn:pid:reference-vav:entity:filter>",
+        "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+        "http://www.w3.org/ns/shacl#Violation",
+        "anonymous",
+        [
+          "s223: urn:pid:reference-vav:entity:filter should not have a connection from external equipment urn:pid:reference-vav:entity:mixing-box because urn:pid:reference-vav:entity:ahu contains urn:pid:reference-vav:entity:filter."
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "finding": [
+        "<urn:pid:reference-vav:entity:outdoor-air-damper>",
+        "http://data.ashrae.org/standard223#connectedTo",
+        "<urn:pid:reference-vav:entity:outdoor-air-damper>",
+        "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+        "http://www.w3.org/ns/shacl#Violation",
+        "anonymous",
+        [
+          "s223: urn:pid:reference-vav:entity:outdoor-air-damper should not have a connection to external equipment urn:pid:reference-vav:entity:mixing-box because urn:pid:reference-vav:entity:ahu contains urn:pid:reference-vav:entity:outdoor-air-damper."
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "finding": [
+        "<urn:pid:reference-vav:port:outdoor-air-damper:air-out>",
+        "http://data.ashrae.org/standard223#mapsTo",
+        "<urn:pid:reference-vav:port:outdoor-air-damper:air-out>",
+        "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+        "http://www.w3.org/ns/shacl#Violation",
+        "anonymous",
+        [
+          "s223: urn:pid:reference-vav:port:outdoor-air-damper:air-out must have a `mapsTo` an `OutletConnectionPoint` of urn:pid:reference-vav:entity:ahu and not an external `Connection` to urn:pid:reference-vav:entity:mixing-box."
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "finding": [
+        "<urn:pid:reference-vav:port:coil:water-in>",
+        "http://data.ashrae.org/standard223#mapsTo",
+        "<urn:pid:reference-vav:port:coil:water-in>",
+        "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+        "http://www.w3.org/ns/shacl#Violation",
+        "anonymous",
+        [
+          "s223: urn:pid:reference-vav:port:coil:water-in must have a `mapsTo` an `InletConnectionPoint` of urn:pid:reference-vav:entity:ahu and not an external `Connection` from urn:pid:reference-vav:entity:valve."
+        ]
+      ],
+      "count": 1
+    }
+  ]
+}

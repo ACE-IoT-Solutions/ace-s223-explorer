@@ -1,0 +1,50 @@
+    Updating crates.io index
+     Locking 3 packages to latest compatible versions
+      Adding shifty-opt v0.5.1 (/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/spikes/shifty-msrv185/vendor/shifty-opt)
+      Adding shifty-parse v0.5.1 (/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/spikes/shifty-msrv185/vendor/shifty-parse)
+      Adding spareval v0.2.7 (/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/spikes/shifty-msrv185/vendor/spareval)
+    Checking shifty-opt v0.5.1 (/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/spikes/shifty-msrv185/vendor/shifty-opt)
+    Checking spareval v0.2.7 (/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/spikes/shifty-msrv185/vendor/spareval)
+    Checking shifty-parse v0.5.1 (/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/spikes/shifty-msrv185/vendor/shifty-parse)
+error[E0700]: hidden type for `impl Iterator<Item = Result<InternalQuad<<D as QueryableDataset<'a>>::InternalTerm>, QueryEvaluationError>>` captures lifetime that does not appear in bounds
+   --> vendor/spareval/src/eval.rs:108:9
+    |
+100 |           &self,
+    |           ----- hidden type `std::iter::Map<impl Iterator<Item = Result<InternalQuad<<D as QueryableDataset<'a>>::InternalTerm>, <D as QueryableDataset<'a>>::Error>>, {closure@vendor/spareval/src/eval.rs:110:18: 110:26}>` captures the anonymous lifetime defined here
+...
+105 |       ) -> impl Iterator<Item = Result<InternalQuad<D::InternalTerm>, QueryEvaluationError>> + use<'a, D>
+    |            ---------------------------------------------------------------------------------------------- opaque type defined here
+...
+108 | /         self.dataset
+109 | |             .internal_quads_for_pattern(subject, predicate, object, graph_name)
+110 | |             .map(move |r| {
+111 | |                 cancellation_token.ensure_alive()?;
+112 | |                 r.map_err(|e| QueryEvaluationError::Dataset(Box::new(e)))
+113 | |             })
+    | |______________^
+    |
+help: add `'_` to the `use<...>` bound to explicitly capture it
+    |
+105 |     ) -> impl Iterator<Item = Result<InternalQuad<D::InternalTerm>, QueryEvaluationError>> + use<'a, '_, D>
+    |                                                                                                    ++++
+
+error: lifetime may not live long enough
+   --> vendor/spareval/src/eval.rs:216:9
+    |
+53  |   impl<'a, D: QueryableDataset<'a>> EvalDataset<'a, D> {
+    |        -- lifetime `'a` defined here
+...
+214 |           &self,
+    |           - let's call the lifetime of this reference `'1`
+215 |       ) -> Box<dyn Iterator<Item = Result<D::InternalTerm, QueryEvaluationError>> + 'a> {
+216 | /         if let Some(named_graphs) = &self.specification.named {
+217 | |             Box::new(
+218 | |                 named_graphs
+219 | |                     .iter()
+...   |
+230 | |             }))
+231 | |         }
+    | |_________^ method was supposed to return data with lifetime `'a` but it is returning data with lifetime `'1`
+
+For more information about this error, try `rustc --explain E0700`.
+error: could not compile `spareval` (lib) due to 2 previous errors
