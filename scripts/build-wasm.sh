@@ -11,4 +11,6 @@ if command -v rustup >/dev/null 2>&1; then
   fi
   export RUSTC RUSTDOC PATH
 fi
-wasm-pack build crates/s223-wasm --target web --out-dir ../../web/pkg -- --locked
+# Optimize the browser module as a whole without changing native test profiles.
+CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 \
+  wasm-pack build crates/s223-wasm --target web --out-dir ../../web/pkg -- --locked

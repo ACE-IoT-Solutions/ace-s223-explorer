@@ -1,29 +1,29 @@
-/** ACE S223 Explorer quiz receiver; setup fixes the server-side workbook destination. */
-const RECEIVER_VERSION = '1.1.0';
-const WORKBOOK_PROPERTY = 'S223_RESULTS_SPREADSHEET_ID';
+/**
+ * @OnlyCurrentDoc
+ * ACE S223 Explorer quiz receiver, bound to the destination spreadsheet.
+ */
+const RECEIVER_VERSION = '1.2.0';
 const SHEET_NAME = 'S223 Quiz Results';
 const HEADERS = Object.freeze(['Received At', 'Session ID', 'Email', 'Score', 'Total', 'Percentage', 'Started At', 'Completed At', 'Source URL', 'Bank Version', 'Question IDs', 'Answers', 'Incorrect Question IDs', 'Consent At', 'Privacy Notice URL', 'App ID', 'Question Revisions']);
 
 function setupQuizResults() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  if (!ss) throw new Error('Open Apps Script from the destination Sheet and run setupQuizResults.');
+  const ss = boundWorkbook_();
   ensureSheet_(ss);
-  PropertiesService.getScriptProperties().setProperty(WORKBOOK_PROPERTY, ss.getId());
   return 'Results tab ready: ' + SHEET_NAME;
 }
 
-function configuredWorkbook_() {
-  const id = PropertiesService.getScriptProperties().getProperty(WORKBOOK_PROPERTY);
-  if (!id) throw new Error('Results destination is not configured. Run setupQuizResults from the destination Sheet.');
-  return SpreadsheetApp.openById(id);
+function boundWorkbook_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) throw new Error('No bound workbook is available. Open the destination Sheet, choose Extensions > Apps Script, and run setupQuizResults.');
+  return ss;
 }
 
 function doGet() {
   try {
-    const sheet = configuredWorkbook_().getSheetByName(SHEET_NAME);
+    const sheet = boundWorkbook_().getSheetByName(SHEET_NAME);
     if (!sheet) throw new Error('Results tab is missing. Run setupQuizResults.');
     checkHeaders_(sheet);
-    return json_({ ok: true, service: 'ACE S223 Explorer quiz results', receiverVersion: RECEIVER_VERSION, storage: 'configured_workbook', resultSchemaVersion: 1 });
+    return json_({ ok: true, service: 'ACE S223 Explorer quiz results', receiverVersion: RECEIVER_VERSION, storage: 'bound_workbook', resultSchemaVersion: 1 });
   } catch (error) {
     return json_({ ok: false, service: 'ACE S223 Explorer quiz results', error: String(error.message || error), receiverVersion: RECEIVER_VERSION });
   }
@@ -68,7 +68,7 @@ function appendOnce_(p) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    const sheet = ensureSheet_(configuredWorkbook_());
+    const sheet = ensureSheet_(boundWorkbook_());
     const last = sheet.getLastRow();
     if (last > 1) {
       const found = sheet.getRange(2, 2, last - 1, 1).createTextFinder(p.sessionId).matchEntireCell(true).findNext();
@@ -81,7 +81,7 @@ function appendOnce_(p) {
 }
 
 function ensureSheet_(ss) {
-  if (!ss) throw new Error('Configured workbook is unavailable. Run setupQuizResults from the destination Sheet.');
+  if (!ss) throw new Error('The receiver must remain bound to the results spreadsheet.');
   const sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
   if (sheet.getLastRow() === 0) {
     sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);

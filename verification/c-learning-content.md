@@ -99,8 +99,9 @@ after subsequent backend work.
 
 ## Separate remaining release gates
 
-- Receiver 1.1 setup stores a fixed workbook ID in Script Properties and HTTP
-  runtime uses openById; it no longer relies on an active workbook in web context.
+- Receiver 1.2 uses only the bound workbook with `@OnlyCurrentDoc` and the
+  `spreadsheets.currentonly` scope. A missing binding fails closed; broader file
+  access is never attempted.
   See [the regression evidence](receiver-web-context.md). No live Sheet
   endpoint exists or has received a result. Collection requires separate deployment/
   configuration and direct acknowledgement/storage evidence before production use.

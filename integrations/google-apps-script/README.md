@@ -9,8 +9,8 @@ mocked requests; no live spreadsheet endpoint has been deployed or tested.
 ## Configure and deploy
 
 1. Create or select the destination Google Sheet, then open **Extensions → Apps Script** from that Sheet.
-2. Replace `Code.gs` and `appsscript.json` with the files in this directory.
-3. Save, select `setupQuizResults`, and run it from the Sheet's script editor. Authorize the Sheets scope. This creates the **S223 Quiz Results** tab and its header row, then stores this workbook's ID in server-side Script Properties.
+2. Replace `Code.gs` and `appsscript.json` with the files in this directory. If the manifest is hidden, open **Project Settings** and enable its display in the editor; see [Google's manifest instructions](https://developers.google.com/apps-script/concepts/manifests).
+3. Save, select `setupQuizResults`, and run it from the Sheet's script editor. Authorize access to the current spreadsheet only. This creates the **S223 Quiz Results** tab and its header row in the bound workbook.
 4. Deploy as a **Web app**. For this public portal's unauthenticated form POST, execute as the owner and grant access to the intended learners without an interactive Google sign-in. Copy the deployment URL into the app's quiz-result endpoint setting.
 5. Open the `/exec` URL with GET and confirm the health response has `ok: true`. Submit a test only to a Sheet you control.
 
@@ -39,13 +39,13 @@ local-only consent and rounds instead of uploading old results. History summarie
 contain scores and bank versions without email. Progress and history are per
 browser, not an authenticated cross-device transcript.
 
-Setup runs from the target spreadsheet. Web requests open only the destination ID
-saved by setup; visitors cannot choose a workbook through the request payload.
-The manifest requires `spreadsheets` for `SpreadsheetApp.openById`. Google's
-[bound-script documentation](https://developers.google.com/apps-script/guides/bound#special_methods)
-states that active-document methods are unavailable when a bound script runs as
-a web app, so runtime requests do not use `getActiveSpreadsheet`. This permission
-is broader than the configured destination; use a dedicated results workbook.
+Receiver 1.2.0 follows the family examples: `@OnlyCurrentDoc`, the single
+`spreadsheets.currentonly` scope, and the workbook bound to this script. It never
+opens another file by ID or URL, and request data cannot select a workbook. If
+that binding is unavailable, it returns a setup/binding error; it does not fall
+back to broader permissions. Save both updated files before creating a new
+web-app version; the health response identifies `receiverVersion: "1.2.0"` and
+`storage: "bound_workbook"`.
 
 ## POST protocol
 

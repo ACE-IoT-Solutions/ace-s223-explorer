@@ -2,14 +2,14 @@
 #![deny(missing_docs)]
 
 use oxigraph::io::{RdfFormat, RdfParser};
-use oxrdf::Term;
+use oxrdf::{NamedNodeRef, Term};
 use s223_rdf::Graph;
 use serde::{Deserialize, Serialize};
 use shifty_engine::{
     CompiledShapes, EngineOptions, FindingOptions, SessionData, SessionOptions, UnsupportedPolicy,
     ValidationGraphMode,
 };
-use std::collections::{HashMap, HashSet};
+use std::collections::HashSet;
 use std::sync::Arc;
 use std::sync::OnceLock;
 use ts_rs::TS;
@@ -126,79 +126,7 @@ impl Engine {
             RdfFormat::RdfXml,
         )?;
         let compiled = shifty_engine::CompiledShapes::compile(loaded).map_err(err)?;
-        let mut target_classes = HashSet::new();
-        let mut shape_nodes = HashSet::new();
-        let mut types_by_subject: HashMap<String, Vec<String>> = HashMap::new();
-        let mut superclasses: HashMap<String, Vec<String>> = HashMap::new();
-        for triple in compiled.source().graph.iter() {
-            let predicate = triple.predicate.as_str();
-            let subject = match triple.subject {
-                oxrdf::NamedOrBlankNodeRef::NamedNode(node) => Some(node.as_str().to_owned()),
-                _ => None,
-            };
-            if matches!(
-                predicate,
-                "http://www.w3.org/ns/shacl#path"
-                    | "http://www.w3.org/ns/shacl#sparql"
-                    | "http://www.w3.org/ns/shacl#rule"
-                    | "http://www.w3.org/ns/shacl#targetNode"
-                    | "http://www.w3.org/ns/shacl#targetClass"
-                    | "http://www.w3.org/ns/shacl#targetSubjectsOf"
-                    | "http://www.w3.org/ns/shacl#targetObjectsOf"
-                    | "http://www.w3.org/ns/shacl#target"
-            ) {
-                if let Some(subject) = &subject {
-                    shape_nodes.insert(subject.clone());
-                }
-            }
-            if predicate == "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" {
-                if let (Some(subject), oxrdf::TermRef::NamedNode(ty)) = (&subject, triple.object) {
-                    if matches!(
-                        ty.as_str(),
-                        "http://www.w3.org/ns/shacl#NodeShape"
-                            | "http://www.w3.org/ns/shacl#PropertyShape"
-                    ) {
-                        shape_nodes.insert(subject.clone());
-                    }
-                    types_by_subject
-                        .entry(subject.clone())
-                        .or_default()
-                        .push(ty.as_str().to_owned());
-                }
-            }
-            if predicate == "http://www.w3.org/2000/01/rdf-schema#subClassOf" {
-                if let (Some(subject), oxrdf::TermRef::NamedNode(parent)) =
-                    (&subject, triple.object)
-                {
-                    superclasses
-                        .entry(subject.clone())
-                        .or_default()
-                        .push(parent.as_str().to_owned());
-                }
-            }
-            if predicate == "http://www.w3.org/ns/shacl#targetClass" {
-                if let oxrdf::TermRef::NamedNode(target) = triple.object {
-                    if target.as_str().starts_with(S223) {
-                        target_classes.insert(target.as_str().to_owned());
-                    }
-                }
-            }
-        }
-        for shape in shape_nodes.iter().filter(|shape| shape.starts_with(S223)) {
-            let mut pending = types_by_subject.get(shape).cloned().unwrap_or_default();
-            let mut seen = HashSet::new();
-            while let Some(class) = pending.pop() {
-                if class == "http://www.w3.org/2000/01/rdf-schema#Class"
-                    || class == "http://www.w3.org/2002/07/owl#Class"
-                {
-                    target_classes.insert(shape.clone());
-                    break;
-                }
-                if seen.insert(class.clone()) {
-                    pending.extend(superclasses.get(&class).into_iter().flatten().cloned());
-                }
-            }
-        }
+        let target_classes = applicability_classes(&compiled.source().graph);
         Ok(Self {
             compiled: Arc::new(compiled),
             target_classes: Arc::new(target_classes),
@@ -295,6 +223,80 @@ impl Engine {
                 .into(),
         })
     }
+}
+
+fn applicability_classes(graph: &oxrdf::Graph) -> HashSet<String> {
+    const RDF_TYPE: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
+    const RDFS_SUBCLASS: &str = "http://www.w3.org/2000/01/rdf-schema#subClassOf";
+    const SH_TARGET_CLASS: &str = "http://www.w3.org/ns/shacl#targetClass";
+    const RDFS_CLASS: &str = "http://www.w3.org/2000/01/rdf-schema#Class";
+    const OWL_CLASS: &str = "http://www.w3.org/2002/07/owl#Class";
+    const SHAPE_PREDICATES: &[&str] = &[
+        "http://www.w3.org/ns/shacl#path",
+        "http://www.w3.org/ns/shacl#sparql",
+        "http://www.w3.org/ns/shacl#rule",
+        "http://www.w3.org/ns/shacl#targetNode",
+        SH_TARGET_CLASS,
+        "http://www.w3.org/ns/shacl#targetSubjectsOf",
+        "http://www.w3.org/ns/shacl#targetObjectsOf",
+        "http://www.w3.org/ns/shacl#target",
+    ];
+    let mut shapes = HashSet::new();
+    let mut classes = HashSet::new();
+    for predicate in SHAPE_PREDICATES {
+        for triple in graph.triples_for_predicate(NamedNodeRef::new_unchecked(predicate)) {
+            if let oxrdf::NamedOrBlankNodeRef::NamedNode(subject) = triple.subject {
+                shapes.insert(subject.as_str().to_owned());
+            }
+            if *predicate == SH_TARGET_CLASS {
+                if let oxrdf::TermRef::NamedNode(target) = triple.object {
+                    if target.as_str().starts_with(S223) {
+                        classes.insert(target.as_str().to_owned());
+                    }
+                }
+            }
+        }
+    }
+    for triple in graph.triples_for_predicate(NamedNodeRef::new_unchecked(RDF_TYPE)) {
+        if let (oxrdf::NamedOrBlankNodeRef::NamedNode(subject), oxrdf::TermRef::NamedNode(ty)) =
+            (triple.subject, triple.object)
+        {
+            if matches!(
+                ty.as_str(),
+                "http://www.w3.org/ns/shacl#NodeShape" | "http://www.w3.org/ns/shacl#PropertyShape"
+            ) {
+                shapes.insert(subject.as_str().to_owned());
+            }
+        }
+    }
+    for shape in shapes.iter().filter(|shape| shape.starts_with(S223)) {
+        let subject = oxrdf::NamedNodeRef::new_unchecked(shape);
+        let mut pending = graph
+            .triples_for_subject(subject)
+            .filter(|triple| triple.predicate.as_str() == RDF_TYPE)
+            .filter_map(|triple| match triple.object {
+                oxrdf::TermRef::NamedNode(ty) => Some(ty.as_str().to_owned()),
+                _ => None,
+            })
+            .collect::<Vec<_>>();
+        let mut seen = HashSet::new();
+        while let Some(class) = pending.pop() {
+            if class == RDFS_CLASS || class == OWL_CLASS {
+                classes.insert(shape.clone());
+                break;
+            }
+            if seen.insert(class.clone()) {
+                for triple in graph.triples_for_subject(NamedNodeRef::new_unchecked(&class)) {
+                    if triple.predicate.as_str() == RDFS_SUBCLASS {
+                        if let oxrdf::TermRef::NamedNode(parent) = triple.object {
+                            pending.push(parent.as_str().to_owned());
+                        }
+                    }
+                }
+            }
+        }
+    }
+    classes
 }
 
 fn load_document(

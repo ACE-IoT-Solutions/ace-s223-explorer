@@ -1,18 +1,19 @@
-# Quiz receiver web-app execution context
+# Quiz receiver: current-sheet-only scope
 
-Release 1.1 fixes the previous receiver's reliance on `getActiveSpreadsheet`
-during HTTP requests. Google's [bound-script documentation](https://developers.google.com/apps-script/guides/bound#special_methods)
-limits that convenience method to editor/menu/dialog/sidebar/trigger contexts;
-it is unavailable in web apps. The old always-active mock could not detect this.
+Receiver **1.2.0** restores the user's required family pattern:
+`@OnlyCurrentDoc`, exactly `spreadsheets.currentonly`, and
+`SpreadsheetApp.getActiveSpreadsheet()` for the bound destination workbook.
+No file-ID/URL opening, Drive scope or external-request scope is present.
 
-Setup now records its destination workbook ID in server-side Script Properties.
-GET and POST open that exact configured ID using `SpreadsheetApp.openById`, with
-the required Sheets OAuth scope. A visitor-supplied spreadsheet ID is ignored.
-Payload validation, locking, session deduplication and acknowledgements are intact.
+The earlier 1.1 proposal broadened permissions to use a stored workbook ID.
+That tradeoff conflicted with the user's requirement and has been removed.
+The HMI, CDL and BACnet example receivers use bound-workbook access with the
+narrow scope; this receiver now follows that pattern. If the binding is missing,
+GET/POST fail with a setup diagnostic and write nothing; permissions never expand.
 
-The receiver mock now makes the active spreadsheet null for real-client delivery
-and retry tests, checks health/receipt under that context, verifies the fixed ID,
-and proves missing setup returns an error without writing. All fifteen current
-web unit/client/content/receiver checks pass. This is an execution-context
-regression backed by platform documentation, not a claim of live Google execution.
-No spreadsheet or production endpoint has been deployed or written.
+All 15 web unit/client/content/receiver checks pass, including exact manifest
+scope, annotation, no broader access methods, normal bound-workbook writes,
+missing-binding failure, ignored visitor workbook IDs, real client payloads,
+locking and deduplication. See `receiver-currentonly-tests.log` and `AGENTS.md`.
+These are local mock checks. Live Google Sheets verification awaits the user's
+newly deployed `/exec` URL; no live write is claimed.

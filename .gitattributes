@@ -2,3 +2,5 @@
 docs/question-review.csv whitespace=cr-at-eol
 # Preserve raw compiler/browser diagnostics, including intentional trailing spaces.
 verification/**/*.log -whitespace
+# Unified patches require leading context markers even on blank context lines.
+*.patch -whitespace

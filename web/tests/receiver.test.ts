@@ -24,18 +24,16 @@ function receiver() {
   };
   const spreadsheet = { getId: () => 'fixed-results-workbook', getSheetByName: () => rows.length ? sheet : null, insertSheet: () => sheet };
   let active: typeof spreadsheet | null = spreadsheet;
-  const properties = new Map<string, string>();
   const opened: string[] = [];
   let lockCount = 0;
   const context = vm.createContext({
     console: { log: () => {} },
-    SpreadsheetApp: { getActiveSpreadsheet: () => active, openById: (id: string) => { assert.equal(id, 'fixed-results-workbook'); opened.push(id); return spreadsheet; }, flush: () => {} },
-    PropertiesService: { getScriptProperties: () => ({ getProperty: (key: string) => properties.get(key) ?? null, setProperty: (key: string, value: string) => properties.set(key, value) }) },
+    SpreadsheetApp: { getActiveSpreadsheet: () => active, openById: (id: string) => { opened.push(id); throw new Error('Broader workbook access is forbidden'); }, flush: () => {} },
     LockService: { getScriptLock: () => ({ waitLock: () => lockCount++, releaseLock: () => lockCount-- }) },
     ContentService: { MimeType: { JSON: "json" }, createTextOutput: (text: string) => ({ setMimeType: () => JSON.parse(text) }) },
   });
   vm.runInContext(fs.readFileSync(receiverFile, "utf8"), context);
-  return { context, rows, opened, webAppMode: () => { active = null; }, get lockCount() { return lockCount; } };
+  return { context, rows, opened, unbound: () => { active = null; }, get lockCount() { return lockCount; } };
 }
 
 const validPayload = () => ({
@@ -49,8 +47,7 @@ const validPayload = () => ({
 test("receiver stores one consent-bearing result and deduplicates a retry", () => {
   const app = receiver();
   assert.match(app.context.setupQuizResults(), /S223 Quiz Results/);
-  app.webAppMode();
-  assert.equal(app.context.doGet().storage, 'configured_workbook');
+  assert.equal(app.context.doGet().storage, 'bound_workbook');
   const event = { parameter: { payload: JSON.stringify({ ...validPayload(), spreadsheetId: 'visitor-cannot-choose-a-destination' }) } };
   const first = app.context.doPost(event);
   const second = app.context.doPost(event);
@@ -63,7 +60,7 @@ test("receiver stores one consent-bearing result and deduplicates a retry", () =
   assert.equal(app.rows[1]![8], validPayload().sourceUrl);
   assert.equal(app.rows[1]![13], validPayload().consentAt);
   assert.equal(app.lockCount, 0);
-  assert.deepEqual([...new Set(app.opened)], ['fixed-results-workbook']);
+  assert.deepEqual(app.opened, []);
 });
 
 test("receiver rejects malformed or inconsistent data without writing", () => {
@@ -78,15 +75,18 @@ test("receiver rejects malformed or inconsistent data without writing", () => {
   assert.equal(app.lockCount, 0);
 });
 
-test("receiver uses its configured workbook in web-app context and has no outbound integration", () => {
+test("receiver is current-sheet-only and fails closed when its binding is missing", () => {
   const manifest = JSON.parse(fs.readFileSync(manifestFile, "utf8"));
-  assert.deepEqual(manifest.oauthScopes, ["https://www.googleapis.com/auth/spreadsheets"]);
+  assert.deepEqual(manifest.oauthScopes, ["https://www.googleapis.com/auth/spreadsheets.currentonly"]);
   const code = fs.readFileSync(receiverFile, "utf8");
-  assert.doesNotMatch(code, /@OnlyCurrentDoc|openByUrl|UrlFetchApp|Pipedrive|CRM/);
-  const app = receiver(); app.webAppMode();
+  assert.match(code, /@OnlyCurrentDoc/);
+  assert.doesNotMatch(code, /openById|openByUrl|UrlFetchApp|Pipedrive|CRM/);
+  const app = receiver(); app.unbound();
   assert.equal(app.context.doGet().ok, false);
   assert.equal(app.context.doPost({ parameter: { payload: JSON.stringify(validPayload()) } }).ok, false);
   assert.equal(app.rows.length, 0);
+  assert.deepEqual(app.opened, []);
+  assert.match(app.context.doGet().error, /bound workbook/i);
 });
 
 test('real client payload with fourteen correct answers is accepted and retry stays idempotent', () => {
@@ -100,7 +100,7 @@ test('real client payload with fourteen correct answers is accepted and retry st
   });
   completeRound(progress, bank, '2026-12-02T12:01:00.000Z');
   const payload = resultPayload(progress.round, bank, 'https://example.test/#quiz');
-  const app = receiver(); app.context.setupQuizResults(); app.webAppMode();
+  const app = receiver(); app.context.setupQuizResults();
   const event = { parameter: { payload: JSON.stringify(payload) } };
   assert.equal(app.context.doPost(event).ok, true);
   assert.equal(app.context.doPost(event).duplicate, true);

@@ -1,0 +1,8 @@
+file:///Users/acedrew/aceiot-projects/ace-s223-explorer/scripts/check-wasm.mjs:34
+if (compileMs>=2000 || validateMs>=2000) throw new Error(`Reference validation exceeded 2s (cold compile ${Math.round(compileMs)}ms, warm Turtle ${Math.round(validateMs)}ms)`);
+                                               ^
+
+Error: Reference validation exceeded 2s (cold compile 3251ms, warm Turtle 517ms)
+    at file:///Users/acedrew/aceiot-projects/ace-s223-explorer/scripts/check-wasm.mjs:34:48
+
+Node.js v22.23.5

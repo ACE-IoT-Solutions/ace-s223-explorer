@@ -1,132 +1,132 @@
-_:b47b97fe45b5951d20e6e214be65d77 <http://www.w3.org/ns/shacl#sourceShape> _:fd39c5d22a84a93e909a324dede9a1cb .
-_:b47b97fe45b5951d20e6e214be65d77 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
-_:b47b97fe45b5951d20e6e214be65d77 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
-_:b47b97fe45b5951d20e6e214be65d77 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasProperty> .
-_:b47b97fe45b5951d20e6e214be65d77 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#zone> .
-_:b47b97fe45b5951d20e6e214be65d77 <http://www.w3.org/ns/shacl#resultMessage> "g36: A Zone shall have at least one window switch on-off property using the relation hasProperty." .
-_:b47b97fe45b5951d20e6e214be65d77 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent> .
-_:a6a0900dda5d5498bc3f1912d0019a54 <http://www.w3.org/ns/shacl#sourceShape> _:d9d4ccdb8ae65b12119913dbf4740e6c .
-_:a6a0900dda5d5498bc3f1912d0019a54 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
-_:a6a0900dda5d5498bc3f1912d0019a54 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
-_:a6a0900dda5d5498bc3f1912d0019a54 <http://www.w3.org/ns/shacl#resultPath> _:e4835224d213f221cfd12d2abe4dccc1 .
-_:a6a0900dda5d5498bc3f1912d0019a54 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#zone-temp> .
-_:a6a0900dda5d5498bc3f1912d0019a54 <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." .
-_:a6a0900dda5d5498bc3f1912d0019a54 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
-_:aa71dca44c34d261bf41e199019f8168 <http://www.w3.org/ns/shacl#sourceShape> _:b72da88d2e4fb659dc69f8fd78b6da56 .
-_:aa71dca44c34d261bf41e199019f8168 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
-_:aa71dca44c34d261bf41e199019f8168 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
-_:aa71dca44c34d261bf41e199019f8168 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#connectsThrough> .
-_:aa71dca44c34d261bf41e199019f8168 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-water-out> .
-_:aa71dca44c34d261bf41e199019f8168 <http://www.w3.org/ns/shacl#resultMessage> "s223: `ConnectionPoint` <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-water-out> probably needs an association with a `Connection`, or use of `hasOptionalConnectionPoint` or `hasBoundaryConnectionPoint` qualifiers." .
-_:aa71dca44c34d261bf41e199019f8168 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
-_:b194af11960eba80c5a7beaf4816409b <http://www.w3.org/ns/shacl#sourceShape> _:f71b1bde53c57dfb72501672a19ca9a2 .
-_:b194af11960eba80c5a7beaf4816409b <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
-_:b194af11960eba80c5a7beaf4816409b <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
-_:b194af11960eba80c5a7beaf4816409b <http://www.w3.org/ns/shacl#resultPath> _:cc70050bfc6d07de181b4aa200bb3bd2 .
-_:b194af11960eba80c5a7beaf4816409b <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-supply-fan-speed-cmd> .
-_:b194af11960eba80c5a7beaf4816409b <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ActuatableProperty` normally is referred to by `Equipment` using the relation `actuatedByProperty`." .
-_:b194af11960eba80c5a7beaf4816409b <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
-_:b26025e985e8525867422c0452b2597b <http://www.w3.org/ns/shacl#sourceShape> _:d9d4ccdb8ae65b12119913dbf4740e6c .
-_:b26025e985e8525867422c0452b2597b <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
-_:b26025e985e8525867422c0452b2597b <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
-_:b26025e985e8525867422c0452b2597b <http://www.w3.org/ns/shacl#resultPath> _:e4835224d213f221cfd12d2abe4dccc1 .
-_:b26025e985e8525867422c0452b2597b <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#zone-co2-concentration> .
-_:b26025e985e8525867422c0452b2597b <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." .
-_:b26025e985e8525867422c0452b2597b <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
-_:b2a43f3a414b1e5b969ef6a4274e37d9 <http://www.w3.org/ns/shacl#sourceShape> _:c2ad430decdebe157753c6e2f10c72b3 .
-_:b2a43f3a414b1e5b969ef6a4274e37d9 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
-_:b2a43f3a414b1e5b969ef6a4274e37d9 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
-_:b2a43f3a414b1e5b969ef6a4274e37d9 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasProperty> .
-_:b2a43f3a414b1e5b969ef6a4274e37d9 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#zone> .
-_:b2a43f3a414b1e5b969ef6a4274e37d9 <http://www.w3.org/ns/shacl#resultMessage> "g36: A Zone shall have a zone temperature setpoint adjustment property using the relation hasProperty, if applicable." .
-_:b2a43f3a414b1e5b969ef6a4274e37d9 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent> .
-_:b50206a95c81d50cf95bd329042b0673 <http://www.w3.org/ns/shacl#sourceShape> _:d9d4ccdb8ae65b12119913dbf4740e6c .
-_:b50206a95c81d50cf95bd329042b0673 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
-_:b50206a95c81d50cf95bd329042b0673 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
-_:b50206a95c81d50cf95bd329042b0673 <http://www.w3.org/ns/shacl#resultPath> _:e4835224d213f221cfd12d2abe4dccc1 .
-_:b50206a95c81d50cf95bd329042b0673 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-supply-fan-speed-status> .
-_:b50206a95c81d50cf95bd329042b0673 <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." .
-_:b50206a95c81d50cf95bd329042b0673 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
-_:b6f90854b8df8264abda370a0a0e6e58 <http://www.w3.org/ns/shacl#sourceShape> _:d9d4ccdb8ae65b12119913dbf4740e6c .
-_:b6f90854b8df8264abda370a0a0e6e58 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
-_:b6f90854b8df8264abda370a0a0e6e58 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
-_:b6f90854b8df8264abda370a0a0e6e58 <http://www.w3.org/ns/shacl#resultPath> _:e4835224d213f221cfd12d2abe4dccc1 .
-_:b6f90854b8df8264abda370a0a0e6e58 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-supply-fan-power> .
-_:b6f90854b8df8264abda370a0a0e6e58 <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." .
-_:b6f90854b8df8264abda370a0a0e6e58 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
-_:be28c37d9cb13f709d1ec1d5557250ad <http://www.w3.org/ns/shacl#sourceShape> _:d9d4ccdb8ae65b12119913dbf4740e6c .
-_:be28c37d9cb13f709d1ec1d5557250ad <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
-_:be28c37d9cb13f709d1ec1d5557250ad <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
-_:be28c37d9cb13f709d1ec1d5557250ad <http://www.w3.org/ns/shacl#resultPath> _:e4835224d213f221cfd12d2abe4dccc1 .
-_:be28c37d9cb13f709d1ec1d5557250ad <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-heating-coil-valve-position> .
-_:be28c37d9cb13f709d1ec1d5557250ad <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." .
-_:be28c37d9cb13f709d1ec1d5557250ad <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
-_:ca9474d952990940d97982d6cebf39e7 <http://www.w3.org/ns/shacl#sourceShape> _:b72da88d2e4fb659dc69f8fd78b6da56 .
-_:ca9474d952990940d97982d6cebf39e7 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
-_:ca9474d952990940d97982d6cebf39e7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
-_:ca9474d952990940d97982d6cebf39e7 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#connectsThrough> .
-_:ca9474d952990940d97982d6cebf39e7 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-water-in> .
-_:ca9474d952990940d97982d6cebf39e7 <http://www.w3.org/ns/shacl#resultMessage> "s223: `ConnectionPoint` <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-water-in> probably needs an association with a `Connection`, or use of `hasOptionalConnectionPoint` or `hasBoundaryConnectionPoint` qualifiers." .
-_:ca9474d952990940d97982d6cebf39e7 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
-_:cc70050bfc6d07de181b4aa200bb3bd2 <http://www.w3.org/ns/shacl#inversePath> <http://data.ashrae.org/standard223#actuatedByProperty> .
-_:d32d8d5e164f0096a64f87d82d866859 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:d32d8d5e164f0096a64f87d82d866859 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> .
-_:d32d8d5e164f0096a64f87d82d866859 <http://www.w3.org/ns/shacl#result> _:b47b97fe45b5951d20e6e214be65d77 .
-_:d32d8d5e164f0096a64f87d82d866859 <http://www.w3.org/ns/shacl#result> _:a6a0900dda5d5498bc3f1912d0019a54 .
-_:d32d8d5e164f0096a64f87d82d866859 <http://www.w3.org/ns/shacl#result> _:aa71dca44c34d261bf41e199019f8168 .
-_:d32d8d5e164f0096a64f87d82d866859 <http://www.w3.org/ns/shacl#result> _:b194af11960eba80c5a7beaf4816409b .
-_:d32d8d5e164f0096a64f87d82d866859 <http://www.w3.org/ns/shacl#result> _:b26025e985e8525867422c0452b2597b .
-_:d32d8d5e164f0096a64f87d82d866859 <http://www.w3.org/ns/shacl#result> _:b2a43f3a414b1e5b969ef6a4274e37d9 .
-_:d32d8d5e164f0096a64f87d82d866859 <http://www.w3.org/ns/shacl#result> _:b50206a95c81d50cf95bd329042b0673 .
-_:d32d8d5e164f0096a64f87d82d866859 <http://www.w3.org/ns/shacl#result> _:b6f90854b8df8264abda370a0a0e6e58 .
-_:d32d8d5e164f0096a64f87d82d866859 <http://www.w3.org/ns/shacl#result> _:be28c37d9cb13f709d1ec1d5557250ad .
-_:d32d8d5e164f0096a64f87d82d866859 <http://www.w3.org/ns/shacl#result> _:ca9474d952990940d97982d6cebf39e7 .
-_:d32d8d5e164f0096a64f87d82d866859 <http://www.w3.org/ns/shacl#result> _:e25531b5395984509fa5784b992bf24a .
-_:d32d8d5e164f0096a64f87d82d866859 <http://www.w3.org/ns/shacl#result> _:f00f8b797b04a602146835c6f46f1c50 .
-_:d32d8d5e164f0096a64f87d82d866859 <http://www.w3.org/ns/shacl#result> _:f3b12faf1eb4cbc2399b7f8e9ead6317 .
-_:d32d8d5e164f0096a64f87d82d866859 <http://www.w3.org/ns/shacl#result> _:f888c2fe8d6ab7bee0f4b35cb3679b6b .
-_:d32d8d5e164f0096a64f87d82d866859 <http://www.w3.org/ns/shacl#result> _:fe094f9e2af668d5ec3142935a66bb38 .
-_:d32d8d5e164f0096a64f87d82d866859 <http://www.w3.org/ns/shacl#result> _:fe58a265b9e11b35ec11214dbfd7c193 .
-_:e25531b5395984509fa5784b992bf24a <http://www.w3.org/ns/shacl#sourceShape> _:f71b1bde53c57dfb72501672a19ca9a2 .
-_:e25531b5395984509fa5784b992bf24a <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
-_:e25531b5395984509fa5784b992bf24a <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
-_:e25531b5395984509fa5784b992bf24a <http://www.w3.org/ns/shacl#resultPath> _:cc70050bfc6d07de181b4aa200bb3bd2 .
-_:e25531b5395984509fa5784b992bf24a <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-supply-fan-high-static-reset-cmd> .
-_:e25531b5395984509fa5784b992bf24a <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ActuatableProperty` normally is referred to by `Equipment` using the relation `actuatedByProperty`." .
-_:e25531b5395984509fa5784b992bf24a <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
-_:e4835224d213f221cfd12d2abe4dccc1 <http://www.w3.org/ns/shacl#inversePath> <http://data.ashrae.org/standard223#observes> .
-_:f00f8b797b04a602146835c6f46f1c50 <http://www.w3.org/ns/shacl#sourceShape> _:f71b1bde53c57dfb72501672a19ca9a2 .
-_:f00f8b797b04a602146835c6f46f1c50 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
-_:f00f8b797b04a602146835c6f46f1c50 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
-_:f00f8b797b04a602146835c6f46f1c50 <http://www.w3.org/ns/shacl#resultPath> _:cc70050bfc6d07de181b4aa200bb3bd2 .
-_:f00f8b797b04a602146835c6f46f1c50 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-supply-fan-start-cmd> .
-_:f00f8b797b04a602146835c6f46f1c50 <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ActuatableProperty` normally is referred to by `Equipment` using the relation `actuatedByProperty`." .
-_:f00f8b797b04a602146835c6f46f1c50 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
-_:f3b12faf1eb4cbc2399b7f8e9ead6317 <http://www.w3.org/ns/shacl#sourceShape> _:d9d4ccdb8ae65b12119913dbf4740e6c .
-_:f3b12faf1eb4cbc2399b7f8e9ead6317 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
-_:f3b12faf1eb4cbc2399b7f8e9ead6317 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
-_:f3b12faf1eb4cbc2399b7f8e9ead6317 <http://www.w3.org/ns/shacl#resultPath> _:e4835224d213f221cfd12d2abe4dccc1 .
-_:f3b12faf1eb4cbc2399b7f8e9ead6317 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-supply-duct-static-pressure> .
-_:f3b12faf1eb4cbc2399b7f8e9ead6317 <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." .
-_:f3b12faf1eb4cbc2399b7f8e9ead6317 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
-_:f888c2fe8d6ab7bee0f4b35cb3679b6b <http://www.w3.org/ns/shacl#sourceShape> _:e2340b2378d62855d113ae247a2c3b1f .
-_:f888c2fe8d6ab7bee0f4b35cb3679b6b <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
-_:f888c2fe8d6ab7bee0f4b35cb3679b6b <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
-_:f888c2fe8d6ab7bee0f4b35cb3679b6b <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasProperty> .
-_:f888c2fe8d6ab7bee0f4b35cb3679b6b <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#zone> .
-_:f888c2fe8d6ab7bee0f4b35cb3679b6b <http://www.w3.org/ns/shacl#resultMessage> "g36: A Zone shall have at least one binary zone occupancy property using the relation hasProperty" .
-_:f888c2fe8d6ab7bee0f4b35cb3679b6b <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent> .
-_:fe094f9e2af668d5ec3142935a66bb38 <http://www.w3.org/ns/shacl#sourceShape> _:d9d4ccdb8ae65b12119913dbf4740e6c .
-_:fe094f9e2af668d5ec3142935a66bb38 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
-_:fe094f9e2af668d5ec3142935a66bb38 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
-_:fe094f9e2af668d5ec3142935a66bb38 <http://www.w3.org/ns/shacl#resultPath> _:e4835224d213f221cfd12d2abe4dccc1 .
-_:fe094f9e2af668d5ec3142935a66bb38 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-supply-fan-start-status> .
-_:fe094f9e2af668d5ec3142935a66bb38 <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." .
-_:fe094f9e2af668d5ec3142935a66bb38 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
-_:fe58a265b9e11b35ec11214dbfd7c193 <http://www.w3.org/ns/shacl#sourceShape> _:c3785e548762089faa61d5084003fa0c .
-_:fe58a265b9e11b35ec11214dbfd7c193 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
-_:fe58a265b9e11b35ec11214dbfd7c193 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
-_:fe58a265b9e11b35ec11214dbfd7c193 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasProperty> .
-_:fe58a265b9e11b35ec11214dbfd7c193 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#zone> .
-_:fe58a265b9e11b35ec11214dbfd7c193 <http://www.w3.org/ns/shacl#resultMessage> "g36: A Zone shall have at least a zone CO2 concentration property using the relation hasProperty, if applicable control is used." .
-_:fe58a265b9e11b35ec11214dbfd7c193 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent> .
+_:a359fc7e84731d6113f1ad535b9b706 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
+_:a359fc7e84731d6113f1ad535b9b706 <http://www.w3.org/ns/shacl#sourceShape> _:f9a4ac24753f6e4258ff5553c5a07a97 .
+_:a359fc7e84731d6113f1ad535b9b706 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-water-in> .
+_:a359fc7e84731d6113f1ad535b9b706 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
+_:a359fc7e84731d6113f1ad535b9b706 <http://www.w3.org/ns/shacl#resultMessage> "s223: `ConnectionPoint` <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-water-in> probably needs an association with a `Connection`, or use of `hasOptionalConnectionPoint` or `hasBoundaryConnectionPoint` qualifiers." .
+_:a359fc7e84731d6113f1ad535b9b706 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:a359fc7e84731d6113f1ad535b9b706 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#connectsThrough> .
+_:e05e8f9f6b49421d6a13841ef60b507 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:e05e8f9f6b49421d6a13841ef60b507 <http://www.w3.org/ns/shacl#sourceShape> _:d3c114c9215c4d8f15aa355156ea0d03 .
+_:e05e8f9f6b49421d6a13841ef60b507 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-supply-fan-power> .
+_:e05e8f9f6b49421d6a13841ef60b507 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
+_:e05e8f9f6b49421d6a13841ef60b507 <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." .
+_:e05e8f9f6b49421d6a13841ef60b507 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:e05e8f9f6b49421d6a13841ef60b507 <http://www.w3.org/ns/shacl#resultPath> _:ce5160ceae30d2cd3534da7411dd9a07 .
+_:b0e068e23f84d4ea31ed9408c426b7e1 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:b0e068e23f84d4ea31ed9408c426b7e1 <http://www.w3.org/ns/shacl#sourceShape> _:ff1755ce411c53e2aabd8919bc769e2d .
+_:b0e068e23f84d4ea31ed9408c426b7e1 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-supply-fan-start-cmd> .
+_:b0e068e23f84d4ea31ed9408c426b7e1 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
+_:b0e068e23f84d4ea31ed9408c426b7e1 <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ActuatableProperty` normally is referred to by `Equipment` using the relation `actuatedByProperty`." .
+_:b0e068e23f84d4ea31ed9408c426b7e1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:b0e068e23f84d4ea31ed9408c426b7e1 <http://www.w3.org/ns/shacl#resultPath> _:d3e2da06da5aa7b85f8050402c0aa380 .
+_:b12b512a63da2359ce266d5dbf7f9c87 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:b12b512a63da2359ce266d5dbf7f9c87 <http://www.w3.org/ns/shacl#sourceShape> _:ff1755ce411c53e2aabd8919bc769e2d .
+_:b12b512a63da2359ce266d5dbf7f9c87 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-supply-fan-high-static-reset-cmd> .
+_:b12b512a63da2359ce266d5dbf7f9c87 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
+_:b12b512a63da2359ce266d5dbf7f9c87 <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ActuatableProperty` normally is referred to by `Equipment` using the relation `actuatedByProperty`." .
+_:b12b512a63da2359ce266d5dbf7f9c87 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:b12b512a63da2359ce266d5dbf7f9c87 <http://www.w3.org/ns/shacl#resultPath> _:d3e2da06da5aa7b85f8050402c0aa380 .
+_:b9a508dc64b27ac27e082cd5e5bcf2ee <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:b9a508dc64b27ac27e082cd5e5bcf2ee <http://www.w3.org/ns/shacl#sourceShape> _:d3c114c9215c4d8f15aa355156ea0d03 .
+_:b9a508dc64b27ac27e082cd5e5bcf2ee <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-supply-fan-speed-status> .
+_:b9a508dc64b27ac27e082cd5e5bcf2ee <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
+_:b9a508dc64b27ac27e082cd5e5bcf2ee <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." .
+_:b9a508dc64b27ac27e082cd5e5bcf2ee <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:b9a508dc64b27ac27e082cd5e5bcf2ee <http://www.w3.org/ns/shacl#resultPath> _:ce5160ceae30d2cd3534da7411dd9a07 .
+_:ce5160ceae30d2cd3534da7411dd9a07 <http://www.w3.org/ns/shacl#inversePath> <http://data.ashrae.org/standard223#observes> .
+_:cfe8548c56ffd4c4fa8552a2e32841ba <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:cfe8548c56ffd4c4fa8552a2e32841ba <http://www.w3.org/ns/shacl#sourceShape> _:d3c114c9215c4d8f15aa355156ea0d03 .
+_:cfe8548c56ffd4c4fa8552a2e32841ba <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-supply-fan-start-status> .
+_:cfe8548c56ffd4c4fa8552a2e32841ba <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
+_:cfe8548c56ffd4c4fa8552a2e32841ba <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." .
+_:cfe8548c56ffd4c4fa8552a2e32841ba <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:cfe8548c56ffd4c4fa8552a2e32841ba <http://www.w3.org/ns/shacl#resultPath> _:ce5160ceae30d2cd3534da7411dd9a07 .
+_:d2ad1e25500fe61231a4ddc32ca2ad1a <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
+_:d2ad1e25500fe61231a4ddc32ca2ad1a <http://www.w3.org/ns/shacl#sourceShape> _:f9a4ac24753f6e4258ff5553c5a07a97 .
+_:d2ad1e25500fe61231a4ddc32ca2ad1a <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-water-out> .
+_:d2ad1e25500fe61231a4ddc32ca2ad1a <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
+_:d2ad1e25500fe61231a4ddc32ca2ad1a <http://www.w3.org/ns/shacl#resultMessage> "s223: `ConnectionPoint` <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-water-out> probably needs an association with a `Connection`, or use of `hasOptionalConnectionPoint` or `hasBoundaryConnectionPoint` qualifiers." .
+_:d2ad1e25500fe61231a4ddc32ca2ad1a <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:d2ad1e25500fe61231a4ddc32ca2ad1a <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#connectsThrough> .
+_:d3e2da06da5aa7b85f8050402c0aa380 <http://www.w3.org/ns/shacl#inversePath> <http://data.ashrae.org/standard223#actuatedByProperty> .
+_:d7938d7bfeb3069c7b373bd91e149858 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:d7938d7bfeb3069c7b373bd91e149858 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> .
+_:d7938d7bfeb3069c7b373bd91e149858 <http://www.w3.org/ns/shacl#result> _:a359fc7e84731d6113f1ad535b9b706 .
+_:d7938d7bfeb3069c7b373bd91e149858 <http://www.w3.org/ns/shacl#result> _:e05e8f9f6b49421d6a13841ef60b507 .
+_:d7938d7bfeb3069c7b373bd91e149858 <http://www.w3.org/ns/shacl#result> _:b0e068e23f84d4ea31ed9408c426b7e1 .
+_:d7938d7bfeb3069c7b373bd91e149858 <http://www.w3.org/ns/shacl#result> _:b12b512a63da2359ce266d5dbf7f9c87 .
+_:d7938d7bfeb3069c7b373bd91e149858 <http://www.w3.org/ns/shacl#result> _:b9a508dc64b27ac27e082cd5e5bcf2ee .
+_:d7938d7bfeb3069c7b373bd91e149858 <http://www.w3.org/ns/shacl#result> _:cfe8548c56ffd4c4fa8552a2e32841ba .
+_:d7938d7bfeb3069c7b373bd91e149858 <http://www.w3.org/ns/shacl#result> _:d2ad1e25500fe61231a4ddc32ca2ad1a .
+_:d7938d7bfeb3069c7b373bd91e149858 <http://www.w3.org/ns/shacl#result> _:d8a7e0aa9d4d16a439929d6df8ddfdc0 .
+_:d7938d7bfeb3069c7b373bd91e149858 <http://www.w3.org/ns/shacl#result> _:dd9298531b06f2174e70b6cd7c059d9a .
+_:d7938d7bfeb3069c7b373bd91e149858 <http://www.w3.org/ns/shacl#result> _:de998509072fe9a791d2ccb212b732c7 .
+_:d7938d7bfeb3069c7b373bd91e149858 <http://www.w3.org/ns/shacl#result> _:e4d649444af964ccdd5dd82317490fd4 .
+_:d7938d7bfeb3069c7b373bd91e149858 <http://www.w3.org/ns/shacl#result> _:e783956dc8cbb171c74ce6001dadcaae .
+_:d7938d7bfeb3069c7b373bd91e149858 <http://www.w3.org/ns/shacl#result> _:f448d2485f25bff1d5395aafac1d48a6 .
+_:d7938d7bfeb3069c7b373bd91e149858 <http://www.w3.org/ns/shacl#result> _:f6e7db078d71dd1827e44fc3782b3a4b .
+_:d7938d7bfeb3069c7b373bd91e149858 <http://www.w3.org/ns/shacl#result> _:f81d7bf2d8fc64a6db1689b6987c27df .
+_:d7938d7bfeb3069c7b373bd91e149858 <http://www.w3.org/ns/shacl#result> _:fb6c883bcb40a4eacef3e3329640024b .
+_:d8a7e0aa9d4d16a439929d6df8ddfdc0 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent> .
+_:d8a7e0aa9d4d16a439929d6df8ddfdc0 <http://www.w3.org/ns/shacl#sourceShape> _:cdb321bc5f7d79fa40231ae4474a9118 .
+_:d8a7e0aa9d4d16a439929d6df8ddfdc0 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#zone> .
+_:d8a7e0aa9d4d16a439929d6df8ddfdc0 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
+_:d8a7e0aa9d4d16a439929d6df8ddfdc0 <http://www.w3.org/ns/shacl#resultMessage> "g36: A Zone shall have at least one binary zone occupancy property using the relation hasProperty" .
+_:d8a7e0aa9d4d16a439929d6df8ddfdc0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:d8a7e0aa9d4d16a439929d6df8ddfdc0 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasProperty> .
+_:dd9298531b06f2174e70b6cd7c059d9a <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:dd9298531b06f2174e70b6cd7c059d9a <http://www.w3.org/ns/shacl#sourceShape> _:d3c114c9215c4d8f15aa355156ea0d03 .
+_:dd9298531b06f2174e70b6cd7c059d9a <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-heating-coil-valve-position> .
+_:dd9298531b06f2174e70b6cd7c059d9a <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
+_:dd9298531b06f2174e70b6cd7c059d9a <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." .
+_:dd9298531b06f2174e70b6cd7c059d9a <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:dd9298531b06f2174e70b6cd7c059d9a <http://www.w3.org/ns/shacl#resultPath> _:ce5160ceae30d2cd3534da7411dd9a07 .
+_:de998509072fe9a791d2ccb212b732c7 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent> .
+_:de998509072fe9a791d2ccb212b732c7 <http://www.w3.org/ns/shacl#sourceShape> _:fd95de25fe731fa9af561e8d568d57b1 .
+_:de998509072fe9a791d2ccb212b732c7 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#zone> .
+_:de998509072fe9a791d2ccb212b732c7 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
+_:de998509072fe9a791d2ccb212b732c7 <http://www.w3.org/ns/shacl#resultMessage> "g36: A Zone shall have a zone temperature setpoint adjustment property using the relation hasProperty, if applicable." .
+_:de998509072fe9a791d2ccb212b732c7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:de998509072fe9a791d2ccb212b732c7 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasProperty> .
+_:e4d649444af964ccdd5dd82317490fd4 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:e4d649444af964ccdd5dd82317490fd4 <http://www.w3.org/ns/shacl#sourceShape> _:d3c114c9215c4d8f15aa355156ea0d03 .
+_:e4d649444af964ccdd5dd82317490fd4 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-supply-duct-static-pressure> .
+_:e4d649444af964ccdd5dd82317490fd4 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
+_:e4d649444af964ccdd5dd82317490fd4 <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." .
+_:e4d649444af964ccdd5dd82317490fd4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:e4d649444af964ccdd5dd82317490fd4 <http://www.w3.org/ns/shacl#resultPath> _:ce5160ceae30d2cd3534da7411dd9a07 .
+_:e783956dc8cbb171c74ce6001dadcaae <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:e783956dc8cbb171c74ce6001dadcaae <http://www.w3.org/ns/shacl#sourceShape> _:ff1755ce411c53e2aabd8919bc769e2d .
+_:e783956dc8cbb171c74ce6001dadcaae <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-supply-fan-speed-cmd> .
+_:e783956dc8cbb171c74ce6001dadcaae <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
+_:e783956dc8cbb171c74ce6001dadcaae <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ActuatableProperty` normally is referred to by `Equipment` using the relation `actuatedByProperty`." .
+_:e783956dc8cbb171c74ce6001dadcaae <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:e783956dc8cbb171c74ce6001dadcaae <http://www.w3.org/ns/shacl#resultPath> _:d3e2da06da5aa7b85f8050402c0aa380 .
+_:f448d2485f25bff1d5395aafac1d48a6 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent> .
+_:f448d2485f25bff1d5395aafac1d48a6 <http://www.w3.org/ns/shacl#sourceShape> _:fc46bc0c1ca2b6218560f46c384eabb3 .
+_:f448d2485f25bff1d5395aafac1d48a6 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#zone> .
+_:f448d2485f25bff1d5395aafac1d48a6 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
+_:f448d2485f25bff1d5395aafac1d48a6 <http://www.w3.org/ns/shacl#resultMessage> "g36: A Zone shall have at least one window switch on-off property using the relation hasProperty." .
+_:f448d2485f25bff1d5395aafac1d48a6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:f448d2485f25bff1d5395aafac1d48a6 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasProperty> .
+_:f6e7db078d71dd1827e44fc3782b3a4b <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:f6e7db078d71dd1827e44fc3782b3a4b <http://www.w3.org/ns/shacl#sourceShape> _:d3c114c9215c4d8f15aa355156ea0d03 .
+_:f6e7db078d71dd1827e44fc3782b3a4b <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#zone-co2-concentration> .
+_:f6e7db078d71dd1827e44fc3782b3a4b <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
+_:f6e7db078d71dd1827e44fc3782b3a4b <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." .
+_:f6e7db078d71dd1827e44fc3782b3a4b <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:f6e7db078d71dd1827e44fc3782b3a4b <http://www.w3.org/ns/shacl#resultPath> _:ce5160ceae30d2cd3534da7411dd9a07 .
+_:f81d7bf2d8fc64a6db1689b6987c27df <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:f81d7bf2d8fc64a6db1689b6987c27df <http://www.w3.org/ns/shacl#sourceShape> _:d3c114c9215c4d8f15aa355156ea0d03 .
+_:f81d7bf2d8fc64a6db1689b6987c27df <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#zone-temp> .
+_:f81d7bf2d8fc64a6db1689b6987c27df <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
+_:f81d7bf2d8fc64a6db1689b6987c27df <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." .
+_:f81d7bf2d8fc64a6db1689b6987c27df <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:f81d7bf2d8fc64a6db1689b6987c27df <http://www.w3.org/ns/shacl#resultPath> _:ce5160ceae30d2cd3534da7411dd9a07 .
+_:fb6c883bcb40a4eacef3e3329640024b <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent> .
+_:fb6c883bcb40a4eacef3e3329640024b <http://www.w3.org/ns/shacl#sourceShape> _:b4cfa096223843a643680dead184ec2e .
+_:fb6c883bcb40a4eacef3e3329640024b <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#zone> .
+_:fb6c883bcb40a4eacef3e3329640024b <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
+_:fb6c883bcb40a4eacef3e3329640024b <http://www.w3.org/ns/shacl#resultMessage> "g36: A Zone shall have at least a zone CO2 concentration property using the relation hasProperty, if applicable control is used." .
+_:fb6c883bcb40a4eacef3e3329640024b <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:fb6c883bcb40a4eacef3e3329640024b <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasProperty> .

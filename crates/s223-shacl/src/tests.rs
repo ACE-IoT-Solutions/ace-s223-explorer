@@ -230,3 +230,23 @@ fn finite_inference_above_256_triples_reaches_its_fixpoint() {
     assert!(session.diagnostics().is_empty());
     assert_eq!(session.inferred().len(), 300);
 }
+
+#[test]
+fn applicability_follows_custom_subclass_chain_for_implicit_s223_shape() {
+    let source = shifty_parse::load_turtle(
+        br#"@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+           @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+           @prefix owl: <http://www.w3.org/2002/07/owl#> .
+           @prefix sh: <http://www.w3.org/ns/shacl#> .
+           @prefix s223: <http://data.ashrae.org/standard223#> .
+           @prefix ex: <urn:custom:> .
+           s223:Implicit a sh:NodeShape, ex:Mid .
+           ex:Mid rdfs:subClassOf ex:Parent .
+           ex:Parent rdfs:subClassOf owl:Class .
+        "#,
+        None,
+    )
+    .unwrap();
+    let classes = applicability_classes(&source.graph);
+    assert!(classes.contains("http://data.ashrae.org/standard223#Implicit"));
+}
