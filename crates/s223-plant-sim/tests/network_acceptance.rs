@@ -109,10 +109,35 @@ fn renamed(project: &mut ProjectDocument, request: &mut SimulationRequest) -> Re
         .enumerate()
         .map(|(i, c)| (c.id.clone(), format!("group-{i}")))
         .collect::<BTreeMap<_, _>>();
+    let systems = project
+        .systems
+        .iter()
+        .flatten()
+        .enumerate()
+        .map(|(i, system)| (system.id.clone(), format!("system-{i}")))
+        .collect::<BTreeMap<_, _>>();
     let mut ports = BTreeMap::new();
     for (ei, e) in project.equipment.iter().enumerate() {
         for (pi, p) in e.ports.iter().enumerate() {
             ports.insert((e.id.clone(), p.id.clone()), format!("port-{ei}-{pi}"));
+        }
+    }
+    for system in project.systems.iter_mut().flatten() {
+        let old_id = system.id.clone();
+        system.id = systems[&old_id].clone();
+        for member in &mut system.members {
+            if let Some(mapped) = equipment.get(member).or_else(|| systems.get(member)) {
+                *member = mapped.clone();
+            }
+        }
+        if let Some(assembly) = system.assembly_equipment_id.as_mut() {
+            *assembly = equipment[assembly].clone();
+        }
+        for endpoint in &mut system.boundary_connection_points {
+            let old_equipment = endpoint.equipment.clone();
+            let old_port = endpoint.port.clone();
+            endpoint.equipment = equipment[&old_equipment].clone();
+            endpoint.port = ports[&(old_equipment, old_port)].clone();
         }
     }
     project.project.id = "renamed-project".into();
@@ -154,7 +179,7 @@ fn renamed(project: &mut ProjectDocument, request: &mut SimulationRequest) -> Re
     }
     for p in &mut project.properties {
         p.id = properties[&p.id].clone();
-        if let Some(owner) = equipment.get(&p.owner) {
+        if let Some(owner) = equipment.get(&p.owner).or_else(|| systems.get(&p.owner)) {
             p.owner = owner.clone()
         } else if let Some(owner) = zones.get(&p.owner) {
             p.owner = owner.clone()
@@ -167,7 +192,11 @@ fn renamed(project: &mut ProjectDocument, request: &mut SimulationRequest) -> Re
     }
     for f in &mut project.function_blocks {
         f.id = functions[&f.id].clone();
-        f.equipment = equipment[&f.equipment].clone();
+        f.equipment = equipment
+            .get(&f.equipment)
+            .or_else(|| systems.get(&f.equipment))
+            .cloned()
+            .unwrap_or_else(|| f.equipment.clone());
         for b in &mut f.bindings {
             b.property = properties[&b.property].clone();
         }

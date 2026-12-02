@@ -1,5 +1,12 @@
 use super::*;
 
+fn graph_asks(graph: &Graph, pattern: &str) -> bool {
+    matches!(
+        graph.query(&format!("ASK {{ {pattern} }}")),
+        Ok(s223_rdf::QueryResults::Boolean(true))
+    )
+}
+
 pub(super) struct Prepared {
     pub network: Network,
     pub assumptions: FlowAssumptions,
@@ -142,62 +149,185 @@ pub(super) fn prepare_network(
                 .insert(pump.id.clone(), request.water_mass_flow_kg_s);
         }
     }
-    let mut served_spaces = std::collections::BTreeSet::new();
-    for ahu in project
+    let mut system_boundaries = Vec::<(String, String, String)>::new();
+    if let Some(systems) = project
+        .systems
+        .as_ref()
+        .filter(|systems| !systems.is_empty())
+    {
+        for system in systems {
+            for endpoint in &system.boundary_connection_points {
+                let Some(port) = project
+                    .equipment
+                    .iter()
+                    .find(|equipment| equipment.id == endpoint.equipment)
+                    .and_then(|equipment| {
+                        equipment.ports.iter().find(|port| port.id == endpoint.port)
+                    })
+                else {
+                    continue;
+                };
+                let Some(role) = port.boundary_role.as_ref() else {
+                    continue;
+                };
+                let system_iri = format!("urn:pid:{}:entity:{}", project.project.id, system.id);
+                let point_iri = format!(
+                    "urn:pid:{}:port:{}:{}",
+                    project.project.id, endpoint.equipment, endpoint.port
+                );
+                if !graph_asks(
+                    graph,
+                    &format!(
+                        "<{system_iri}> <http://data.ashrae.org/standard223#hasBoundaryConnectionPoint> <{point_iri}>"
+                    ),
+                ) {
+                    return Err(vec![error(
+                        "SystemBoundaryGraphMismatch",
+                        "Declared System boundary connection point is absent from the supplied S223 graph",
+                        vec![system.id.clone(), endpoint.equipment.clone(), endpoint.port.clone()],
+                    )]);
+                }
+                let node = mapped_component(project, &endpoint.equipment, &endpoint.port)
+                    .ok_or_else(|| {
+                        vec![error(
+                            "AmbiguousSystemBoundary",
+                            "System boundary does not resolve to one physical member port",
+                            vec![
+                                system.id.clone(),
+                                endpoint.equipment.clone(),
+                                endpoint.port.clone(),
+                            ],
+                        )]
+                    })?;
+                system_boundaries.push((system.id.clone(), role.clone(), node));
+            }
+        }
+    }
+    // Preserve the physical-AHU adapter for legacy projects and System sets that do not
+    // already expose an equivalent boundary. Resolved node/role pairs are deduplicated below.
+    for equipment in project
         .equipment
         .iter()
-        .filter(|e| e.template == "air-handling-unit")
+        .filter(|equipment| equipment.template == "air-handling-unit")
     {
-        let supply_port = ahu
+        for port in equipment
             .ports
             .iter()
-            .find(|p| p.boundary_role.as_deref() == Some("supply-air"));
-        let outdoor_port = ahu
-            .ports
+            .filter(|port| port.boundary_role.is_some())
+        {
+            if let Some(node) = mapped_component(project, &equipment.id, &port.id) {
+                system_boundaries.push((
+                    equipment.id.clone(),
+                    port.boundary_role.clone().unwrap(),
+                    node,
+                ));
+            }
+        }
+    }
+    let mut groups = BTreeMap::<String, std::collections::BTreeSet<(String, String)>>::new();
+    for (group, role, node) in system_boundaries {
+        groups.entry(group).or_default().insert((role, node));
+    }
+    let mut handled_boundaries = std::collections::BTreeSet::new();
+    let mut served_spaces = std::collections::BTreeSet::new();
+    for (system, boundaries) in groups {
+        let supplies = boundaries
             .iter()
-            .find(|p| p.boundary_role.as_deref() == Some("outdoor-air"));
-        let mut supply_rate = request.air_mass_flow_kg_s;
-        if let Some(port) = supply_port {
-            if let Some(node) = mapped_component(project, &ahu.id, &port.id) {
-                supply_rate = params
+            .filter(|(role, _)| role == "supply-air")
+            .map(|(_, node)| node.clone())
+            .collect::<Vec<_>>();
+        let outdoors = boundaries
+            .iter()
+            .filter(|(role, _)| role == "outdoor-air")
+            .map(|(_, node)| node.clone())
+            .collect::<Vec<_>>();
+        if supplies.is_empty() {
+            continue;
+        }
+        let signature = (
+            supplies
+                .iter()
+                .cloned()
+                .collect::<std::collections::BTreeSet<_>>(),
+            outdoors
+                .iter()
+                .cloned()
+                .collect::<std::collections::BTreeSet<_>>(),
+        );
+        if !handled_boundaries.insert(signature) {
+            continue;
+        }
+        let explicit_throughflow = |node: &str| {
+            params
+                .node_throughflows_kg_s
+                .get(&qualified(FlowMedium::Air, node))
+                .or_else(|| params.node_throughflows_kg_s.get(node))
+                .copied()
+        };
+        if supplies.len() > 1
+            && supplies
+                .iter()
+                .any(|node| explicit_throughflow(node).is_none())
+        {
+            return Err(vec![error(
+                "AmbiguousSystemBoundary",
+                "Multiple distinct supply boundary nodes require explicit per-node throughflows",
+                std::iter::once(system.clone()).chain(supplies).collect(),
+            )]);
+        }
+        if params.boundary_flows_kg_s.is_empty() && outdoors.len() > 1 {
+            return Err(vec![error(
+                "AmbiguousSystemBoundary",
+                "Multiple outdoor-air boundary nodes require explicit per-node boundary flows",
+                std::iter::once(system.clone()).chain(outdoors).collect(),
+            )]);
+        }
+        if !params.boundary_flows_kg_s.is_empty()
+            && outdoors.len() > 1
+            && outdoors.iter().any(|node| {
+                !params.boundary_flows_kg_s.contains_key(node)
+                    && !params
+                        .boundary_flows_kg_s
+                        .contains_key(&qualified(FlowMedium::Air, node))
+            })
+        {
+            return Err(vec![error(
+                "AmbiguousSystemBoundary",
+                "Explicit boundary flows must cover each distinct outdoor-air boundary node",
+                std::iter::once(system.clone()).chain(outdoors).collect(),
+            )]);
+        }
+        let mut total_supply_rate = 0.0;
+        for node in &supplies {
+            let rate = explicit_throughflow(node).unwrap_or(request.air_mass_flow_kg_s);
+            total_supply_rate += rate;
+            if explicit_throughflow(node).is_none() {
+                assumptions
                     .node_throughflows_kg_s
-                    .get(&qualified(FlowMedium::Air, &node))
-                    .or_else(|| params.node_throughflows_kg_s.get(&node))
-                    .copied()
-                    .unwrap_or(request.air_mass_flow_kg_s);
-                if !params
-                    .node_throughflows_kg_s
-                    .contains_key(&qualified(FlowMedium::Air, &node))
-                {
-                    assumptions
-                        .node_throughflows_kg_s
-                        .entry(node.clone())
-                        .or_insert(supply_rate);
+                    .entry(node.clone())
+                    .or_insert(rate);
+            }
+            if params.boundary_flows_kg_s.is_empty() {
+                let zones = project
+                    .zones
+                    .iter()
+                    .filter_map(|zone| zone.air_space.as_ref())
+                    .filter(|space| reachable_air(&network, node, space))
+                    .collect::<Vec<_>>();
+                if zones.len() != 1 || !served_spaces.insert(zones[0].clone()) {
+                    return Err(vec![error("AmbiguousAirBoundary","Each automatic System flow adapter must reach exactly one unique zone; provide explicit boundary flows for shared or multi-zone systems",std::iter::once(system.clone()).chain(zones.into_iter().cloned()).collect())]);
                 }
-                if params.boundary_flows_kg_s.is_empty() {
-                    let zones = project
-                        .zones
-                        .iter()
-                        .filter_map(|z| z.air_space.as_ref())
-                        .filter(|space| reachable_air(&network, &node, space))
-                        .collect::<Vec<_>>();
-                    if zones.len() != 1 || !served_spaces.insert(zones[0].clone()) {
-                        return Err(vec![error("AmbiguousAirBoundary","Each automatic AHU flow adapter must reach exactly one unique zone; provide explicit boundary flows for shared or multi-zone systems",std::iter::once(ahu.id.clone()).chain(zones.into_iter().cloned()).collect())]);
-                    }
-                    assumptions.boundary_flows_kg_s.insert(
-                        zones[0].clone(),
-                        -supply_rate * request.outdoor_air_fraction,
-                    );
-                }
+                assumptions
+                    .boundary_flows_kg_s
+                    .insert(zones[0].clone(), -rate * request.outdoor_air_fraction);
             }
         }
         if params.boundary_flows_kg_s.is_empty() {
-            if let Some(port) = outdoor_port {
-                if let Some(node) = mapped_component(project, &ahu.id, &port.id) {
-                    assumptions
-                        .boundary_flows_kg_s
-                        .insert(node, supply_rate * request.outdoor_air_fraction);
-                }
+            if let Some(node) = outdoors.first() {
+                assumptions.boundary_flows_kg_s.insert(
+                    node.clone(),
+                    total_supply_rate * request.outdoor_air_fraction,
+                );
             }
         }
     }

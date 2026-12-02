@@ -6,48 +6,14 @@
   },
   "equipment": [
     {
-      "id": "ahu",
-      "template": "air-handling-unit",
-      "name": "AHU",
-      "layout": {"x": 80, "y": 30},
-      "brickContainer": "system",
-      "ports": [
-        {
-          "id": "outdoor-air-in",
-          "medium": "air",
-          "role": "inlet",
-          "boundaryRole": "outdoor-air"
-        },
-        {
-          "id": "return-air-in",
-          "medium": "air",
-          "role": "inlet",
-          "boundaryRole": "return-air"
-        },
-        {
-          "id": "supply-air-out",
-          "medium": "air",
-          "role": "outlet",
-          "boundaryRole": "supply-air"
-        },
-        {
-          "id": "chilled-water-in",
-          "medium": "water",
-          "role": "inlet"
-        },
-        {
-          "id": "chilled-water-out",
-          "medium": "water",
-          "role": "outlet"
-        }
-      ]
-    },
-    {
       "id": "mixing-box",
       "template": "junction",
       "name": "Mixing box junction",
-      "layout": {"x": 300, "y": 240},
-      "brickContainer": "system",
+      "layout": {
+        "x": 350,
+        "y": 240
+      },
+      "brickContainer": null,
       "ports": [
         {
           "id": "outside-in",
@@ -65,14 +31,17 @@
           "role": "outlet"
         }
       ],
-      "containedIn": "ahu"
+      "containedIn": null
     },
     {
       "id": "filter",
       "template": "air-filter",
       "name": "Filter",
-      "layout": {"x": 470, "y": 240},
-      "brickContainer": "system",
+      "layout": {
+        "x": 600,
+        "y": 240
+      },
+      "brickContainer": null,
       "ports": [
         {
           "id": "air-in",
@@ -85,14 +54,17 @@
           "role": "outlet"
         }
       ],
-      "containedIn": "ahu"
+      "containedIn": null
     },
     {
       "id": "coil",
       "template": "water-coil",
       "name": "Chilled water coil",
-      "layout": {"x": 640, "y": 240},
-      "brickContainer": "system",
+      "layout": {
+        "x": 850,
+        "y": 240
+      },
+      "brickContainer": null,
       "ports": [
         {
           "id": "air-in",
@@ -107,24 +79,25 @@
         {
           "id": "water-in",
           "medium": "water",
-          "role": "inlet",
-          "mapsTo": {"equipment": "ahu", "port": "chilled-water-in"}
+          "role": "inlet"
         },
         {
           "id": "water-out",
           "medium": "water",
-          "role": "outlet",
-          "mapsTo": {"equipment": "ahu", "port": "chilled-water-out"}
+          "role": "outlet"
         }
       ],
-      "containedIn": "ahu"
+      "containedIn": null
     },
     {
       "id": "valve",
       "template": "control-valve",
       "name": "CHW valve",
-      "layout": {"x": 640, "y": 500},
-      "brickContainer": "system",
+      "layout": {
+        "x": 850,
+        "y": 700
+      },
+      "brickContainer": null,
       "ports": [
         {
           "id": "water-in",
@@ -142,8 +115,11 @@
       "id": "fan",
       "template": "fan",
       "name": "Supply fan",
-      "layout": {"x": 810, "y": 240},
-      "brickContainer": "system",
+      "layout": {
+        "x": 1100,
+        "y": 240
+      },
+      "brickContainer": null,
       "ports": [
         {
           "id": "air-in",
@@ -154,17 +130,20 @@
           "id": "air-out",
           "medium": "air",
           "role": "outlet",
-          "mapsTo": {"equipment": "ahu", "port": "supply-air-out"}
+          "boundaryRole": "supply-air"
         }
       ],
-      "containedIn": "ahu"
+      "containedIn": null
     },
     {
       "id": "chw-pump",
       "template": "pump",
       "name": "CHW pump",
-      "layout": {"x": 810, "y": 500},
-      "brickContainer": "system",
+      "layout": {
+        "x": 1100,
+        "y": 700
+      },
+      "brickContainer": null,
       "ports": [
         {
           "id": "water-in",
@@ -182,8 +161,11 @@
       "id": "vav",
       "template": "vav-terminal",
       "name": "VAV box",
-      "layout": {"x": 1000, "y": 240},
-      "brickContainer": "system",
+      "layout": {
+        "x": 1430,
+        "y": 240
+      },
+      "brickContainer": null,
       "ports": [
         {
           "id": "air-in",
@@ -201,24 +183,30 @@
       "id": "sensor",
       "template": "temperature-sensor",
       "name": "Supply air temperature sensor",
-      "layout": {"x": 1010, "y": 440},
-      "brickContainer": "system",
+      "layout": {
+        "x": 850,
+        "y": 420
+      },
+      "brickContainer": null,
       "ports": [],
-      "containedIn": "ahu"
+      "containedIn": null
     },
     {
       "id": "outdoor-air-damper",
       "template": "damper",
       "name": "Outdoor air damper",
-      "containedIn": "ahu",
-      "layout": {"x": 80, "y": 180},
-      "brickContainer": "system",
+      "containedIn": null,
+      "layout": {
+        "x": 100,
+        "y": 160
+      },
+      "brickContainer": null,
       "ports": [
         {
           "id": "air-in",
           "medium": "air",
           "role": "inlet",
-          "mapsTo": {"equipment": "ahu", "port": "outdoor-air-in"}
+          "boundaryRole": "outdoor-air"
         },
         {
           "id": "air-out",
@@ -231,15 +219,18 @@
       "id": "return-air-damper",
       "template": "damper",
       "name": "Return air damper",
-      "containedIn": "ahu",
-      "layout": {"x": 80, "y": 340},
-      "brickContainer": "system",
+      "containedIn": null,
+      "layout": {
+        "x": 100,
+        "y": 340
+      },
+      "brickContainer": null,
       "ports": [
         {
           "id": "air-in",
           "medium": "air",
           "role": "inlet",
-          "mapsTo": {"equipment": "ahu", "port": "return-air-in"}
+          "boundaryRole": "return-air"
         },
         {
           "id": "air-out",
@@ -252,7 +243,10 @@
       "id": "zone-air-space",
       "template": "zone-air-space",
       "name": "Office air domain",
-      "layout": {"x": 1200, "y": 240},
+      "layout": {
+        "x": 1690,
+        "y": 240
+      },
       "brickContainer": null,
       "ports": [
         {
@@ -278,20 +272,29 @@
       "template": "damper",
       "name": "VAV internal damper",
       "containedIn": "vav",
-      "layout": {"x": 1000, "y": 350},
-      "brickContainer": "system",
+      "layout": {
+        "x": 1430,
+        "y": 400
+      },
+      "brickContainer": null,
       "ports": [
         {
           "id": "air-in",
           "medium": "air",
           "role": "inlet",
-          "mapsTo": {"equipment": "vav", "port": "air-in"}
+          "mapsTo": {
+            "equipment": "vav",
+            "port": "air-in"
+          }
         },
         {
           "id": "air-out",
           "medium": "air",
           "role": "outlet",
-          "mapsTo": {"equipment": "vav", "port": "air-out"}
+          "mapsTo": {
+            "equipment": "vav",
+            "port": "air-out"
+          }
         }
       ]
     }
@@ -299,69 +302,174 @@
   "connections": [
     {
       "id": "c1",
-      "from": {"equipment": "outdoor-air-damper", "port": "air-out"},
-      "to": {"equipment": "mixing-box", "port": "outside-in"},
+      "from": {
+        "equipment": "outdoor-air-damper",
+        "port": "air-out"
+      },
+      "to": {
+        "equipment": "mixing-box",
+        "port": "outside-in"
+      },
       "route": []
     },
     {
       "id": "c2",
-      "from": {"equipment": "mixing-box", "port": "mixed-out"},
-      "to": {"equipment": "filter", "port": "air-in"},
+      "from": {
+        "equipment": "mixing-box",
+        "port": "mixed-out"
+      },
+      "to": {
+        "equipment": "filter",
+        "port": "air-in"
+      },
       "route": []
     },
     {
       "id": "c3",
-      "from": {"equipment": "filter", "port": "air-out"},
-      "to": {"equipment": "coil", "port": "air-in"},
+      "from": {
+        "equipment": "filter",
+        "port": "air-out"
+      },
+      "to": {
+        "equipment": "coil",
+        "port": "air-in"
+      },
       "route": []
     },
     {
       "id": "c4",
-      "from": {"equipment": "coil", "port": "air-out"},
-      "to": {"equipment": "fan", "port": "air-in"},
+      "from": {
+        "equipment": "coil",
+        "port": "air-out"
+      },
+      "to": {
+        "equipment": "fan",
+        "port": "air-in"
+      },
       "route": []
     },
     {
       "id": "c5",
-      "from": {"equipment": "ahu", "port": "supply-air-out"},
-      "to": {"equipment": "vav", "port": "air-in"},
+      "from": {
+        "equipment": "fan",
+        "port": "air-out"
+      },
+      "to": {
+        "equipment": "vav",
+        "port": "air-in"
+      },
       "route": []
     },
     {
       "id": "c6",
-      "from": {"equipment": "chw-pump", "port": "water-out"},
-      "to": {"equipment": "valve", "port": "water-in"},
+      "from": {
+        "equipment": "chw-pump",
+        "port": "water-out"
+      },
+      "to": {
+        "equipment": "valve",
+        "port": "water-in"
+      },
       "route": []
     },
     {
       "id": "c7",
-      "from": {"equipment": "valve", "port": "water-out"},
-      "to": {"equipment": "ahu", "port": "chilled-water-in"},
-      "route": []
+      "from": {
+        "equipment": "valve",
+        "port": "water-out"
+      },
+      "to": {
+        "equipment": "coil",
+        "port": "water-in"
+      },
+      "route": [
+        {
+          "x": 1100,
+          "y": 850
+        },
+        {
+          "x": 0,
+          "y": 850
+        },
+        {
+          "x": 0,
+          "y": 220
+        }
+      ]
     },
     {
       "id": "c8",
-      "from": {"equipment": "ahu", "port": "chilled-water-out"},
-      "to": {"equipment": "chw-pump", "port": "water-in"},
-      "route": []
+      "from": {
+        "equipment": "coil",
+        "port": "water-out"
+      },
+      "to": {
+        "equipment": "chw-pump",
+        "port": "water-in"
+      },
+      "route": [
+        {
+          "x": 1370,
+          "y": 255
+        },
+        {
+          "x": 1370,
+          "y": 700
+        },
+        {
+          "x": 1000,
+          "y": 700
+        }
+      ]
     },
     {
       "id": "c9",
-      "from": {"equipment": "return-air-damper", "port": "air-out"},
-      "to": {"equipment": "mixing-box", "port": "return-in"},
+      "from": {
+        "equipment": "return-air-damper",
+        "port": "air-out"
+      },
+      "to": {
+        "equipment": "mixing-box",
+        "port": "return-in"
+      },
       "route": []
     },
     {
       "id": "c10",
-      "from": {"equipment": "vav", "port": "air-out"},
-      "to": {"equipment": "zone-air-space", "port": "supply-in"},
+      "from": {
+        "equipment": "vav",
+        "port": "air-out"
+      },
+      "to": {
+        "equipment": "zone-air-space",
+        "port": "supply-in"
+      },
       "route": []
     },
     {
       "id": "c11",
-      "from": {"equipment": "zone-air-space", "port": "return-out"},
-      "to": {"equipment": "ahu", "port": "return-air-in"},
-      "route": []
+      "from": {
+        "equipment": "zone-air-space",
+        "port": "return-out"
+      },
+      "to": {
+        "equipment": "return-air-damper",
+        "port": "air-in"
+      },
+      "route": [
+        {
+          "x": 1950,
+          "y": 90
+        },
+        {
+          "x": 0,
+          "y": 90
+        },
+        {
+          "x": 0,
+          "y": 430
+        }
+      ]
     }
   ],
   "zones": [
@@ -374,7 +482,7 @@
   "properties": [
     {
       "id": "supply-temp",
-      "owner": "ahu",
+      "owner": "fan",
       "name": "Supply air temperature",
       "quantityKind": "http://qudt.org/vocab/quantitykind/Temperature",
       "unit": "http://qudt.org/vocab/unit/DEG_C",
@@ -426,24 +534,41 @@
       ]
     }
   ],
-  "brickContainers": [
+  "brickContainers": [],
+  "systems": [
     {
-      "id": "system",
-      "brickClassIri": "https://brickschema.org/schema/Brick#Air_Handling_Unit",
+      "id": "ahu",
       "name": "Air handling system",
       "members": [
-        "ahu",
         "mixing-box",
         "filter",
         "coil",
-        "valve",
         "fan",
-        "chw-pump",
-        "vav",
         "sensor",
         "outdoor-air-damper",
-        "return-air-damper",
-        "vav-damper"
+        "return-air-damper"
+      ],
+      "boundaryConnectionPoints": [
+        {
+          "equipment": "outdoor-air-damper",
+          "port": "air-in"
+        },
+        {
+          "equipment": "return-air-damper",
+          "port": "air-in"
+        },
+        {
+          "equipment": "fan",
+          "port": "air-out"
+        },
+        {
+          "equipment": "coil",
+          "port": "water-in"
+        },
+        {
+          "equipment": "coil",
+          "port": "water-out"
+        }
       ]
     }
   ]

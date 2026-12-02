@@ -130,9 +130,11 @@ pub(crate) fn emit_semantics(
             &doc.project.name,
         )
         .map_err(error)?;
-    for equipment in doc.equipment.iter().filter(|equipment| {
-        equipment.template != "junction" && equipment.template != "zone-air-space"
-    }) {
+    for equipment in doc
+        .equipment
+        .iter()
+        .filter(|equipment| equipment.template != "zone-air-space")
+    {
         add(
             &system,
             &format!("{ns}hasMember"),

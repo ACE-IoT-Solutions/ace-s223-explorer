@@ -7,8 +7,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 for model in ("reference", "A1", "A2", "A11", "branched"):
     oracle = ROOT / "verification" / (
-        "portal-4beb-topbraid" if model == "reference" else
-        "branched-network-final-topbraid" if model == "branched" else
+        "system-only-reference-topbraid" if model == "reference" else
+        "system-only-branched-topbraid" if model == "branched" else
         "published-vav-topbraid" if model == "A1" else f"published-g36-{model}-topbraid"
     )
     candidate = ROOT / "verification" / (
@@ -28,8 +28,8 @@ for model in ("reference", "A1", "A2", "A11", "branched"):
             check=True, cwd=ROOT,
         )
 for pin, candidate in (
-    ("portal-reference-production-4beb8ae7cbf8", "release-reference"),
-    ("portal-branched-network-fa44cbf27131", "a9-branched"),
+    ("portal-reference-system-only-41616ca291d0", "release-reference"),
+    ("portal-branched-system-only-d1a5f3719c9f", "a9-branched"),
 ):
     subprocess.run(
         [sys.executable, str(ROOT / "scripts/compare_rdf_graphs.py"),

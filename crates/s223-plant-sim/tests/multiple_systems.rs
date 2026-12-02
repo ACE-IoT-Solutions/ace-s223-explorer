@@ -67,6 +67,26 @@ fn prefixed(mut p: ProjectDocument, prefix: &str) -> ProjectDocument {
         .iter()
         .map(|x| (x.id.clone(), format!("{prefix}-{}", x.id)))
         .collect::<BTreeMap<_, _>>();
+    let systems = p
+        .systems
+        .iter()
+        .flatten()
+        .map(|x| (x.id.clone(), format!("{prefix}-{}", x.id)))
+        .collect::<BTreeMap<_, _>>();
+    for system in p.systems.iter_mut().flatten() {
+        system.id = systems[&system.id].clone();
+        for member in &mut system.members {
+            if let Some(id) = ids.get(member).or_else(|| systems.get(member)) {
+                *member = id.clone();
+            }
+        }
+        if let Some(assembly) = system.assembly_equipment_id.as_mut() {
+            *assembly = ids[assembly].clone();
+        }
+        for endpoint in &mut system.boundary_connection_points {
+            endpoint.equipment = ids[&endpoint.equipment].clone();
+        }
+    }
     for e in &mut p.equipment {
         e.id = ids[&e.id].clone();
         if let Some(x) = e.contained_in.as_mut() {
@@ -95,7 +115,7 @@ fn prefixed(mut p: ProjectDocument, prefix: &str) -> ProjectDocument {
     }
     for x in &mut p.properties {
         x.id = props[&x.id].clone();
-        if let Some(id) = ids.get(&x.owner) {
+        if let Some(id) = ids.get(&x.owner).or_else(|| systems.get(&x.owner)) {
             x.owner = id.clone()
         } else if let Some(id) = zones.get(&x.owner) {
             x.owner = id.clone()
@@ -103,13 +123,21 @@ fn prefixed(mut p: ProjectDocument, prefix: &str) -> ProjectDocument {
     }
     for x in &mut p.sensors {
         x.id = format!("{prefix}-{}", x.id);
-        x.equipment = ids[&x.equipment].clone();
+        x.equipment = ids
+            .get(&x.equipment)
+            .or_else(|| systems.get(&x.equipment))
+            .cloned()
+            .unwrap_or_else(|| x.equipment.clone());
         x.observes = props[&x.observes].clone();
         x.property = props[&x.property].clone()
     }
     for x in &mut p.function_blocks {
         x.id = functions[&x.id].clone();
-        x.equipment = ids[&x.equipment].clone();
+        x.equipment = ids
+            .get(&x.equipment)
+            .or_else(|| systems.get(&x.equipment))
+            .cloned()
+            .unwrap_or_else(|| x.equipment.clone());
         for b in &mut x.bindings {
             b.property = props[&b.property].clone()
         }
@@ -120,6 +148,7 @@ fn prefixed(mut p: ProjectDocument, prefix: &str) -> ProjectDocument {
             *m = ids[m].clone()
         }
     }
+    p.project.id = format!("{prefix}-{}", p.project.id);
     p
 }
 fn combine(mut a: ProjectDocument, b: ProjectDocument) -> ProjectDocument {
@@ -130,6 +159,9 @@ fn combine(mut a: ProjectDocument, b: ProjectDocument) -> ProjectDocument {
     a.sensors.extend(b.sensors);
     a.function_blocks.extend(b.function_blocks);
     a.brick_containers.extend(b.brick_containers);
+    a.systems
+        .get_or_insert_with(Vec::new)
+        .extend(b.systems.unwrap_or_default());
     a
 }
 fn combined_request(mut r: SimulationRequest) -> SimulationRequest {

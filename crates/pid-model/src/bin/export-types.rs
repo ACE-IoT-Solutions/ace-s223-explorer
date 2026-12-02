@@ -23,6 +23,7 @@ fn main() {
         pid_model::FunctionBlock::decl(),
         pid_model::Binding::decl(),
         pid_model::BrickContainer::decl(),
+        pid_model::System::decl(),
         s223_model::EquipmentTemplate::decl(),
         s223_model::PortTemplate::decl(),
         s223_model::ControlDirection::decl(),
@@ -35,7 +36,13 @@ fn main() {
     );
     for declaration in declarations {
         output.push_str("export ");
-        output.push_str(&declaration);
+        output.push_str(
+            &declaration
+                .lines()
+                .map(str::trim_end)
+                .collect::<Vec<_>>()
+                .join("\n"),
+        );
         output.push_str("\n\n");
     }
     if check {

@@ -176,10 +176,22 @@ pub fn generate(
             "<{f_iri}> <urn:ace:s223-portal:implementationClass> <{}> .",
             function.class_iri
         );
-        if !graph_asks(graph, &function_type) || !graph_asks(graph, &implementation) {
+        let host_iri = format!(
+            "urn:pid:{}:entity:{}",
+            project.project.id, function.equipment
+        );
+        let host = format!("<{f_iri}> <urn:ace:s223-portal:hostedBy> <{host_iri}> .");
+        let conflicting_host = format!(
+            "<{f_iri}> <urn:ace:s223-portal:hostedBy> ?host . FILTER(?host != <{host_iri}>)"
+        );
+        if !graph_asks(graph, &function_type)
+            || !graph_asks(graph, &implementation)
+            || !graph_asks(graph, &host)
+            || graph_asks(graph, &conflicting_host)
+        {
             diagnostics.push(diagnostic(
                 "FunctionNotInGraph",
-                "Controller identity or implementation does not match compiled S223 Function",
+                "Controller identity, host, or implementation does not match compiled S223 Function",
                 vec![function.id.clone()],
             ));
             continue;

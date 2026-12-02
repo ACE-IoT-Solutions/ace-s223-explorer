@@ -84,6 +84,17 @@ pub fn validate(doc: &ProjectDocument) -> Vec<Diagnostic> {
         .iter()
         .map(|e| e.id.as_str())
         .chain(doc.zones.iter().map(|z| z.id.as_str()))
+        .chain(
+            doc.systems
+                .iter()
+                .flatten()
+                .map(|system| system.id.as_str()),
+        )
+        .collect();
+    let hosts: BTreeSet<&str> = known
+        .iter()
+        .copied()
+        .filter(|id| !doc.zones.iter().any(|zone| zone.id == *id))
         .collect();
     let props: BTreeSet<&str> = doc.properties.iter().map(|p| p.id.as_str()).collect();
     for p in &doc.properties {
@@ -140,11 +151,11 @@ pub fn validate(doc: &ProjectDocument) -> Vec<Diagnostic> {
                 vec![b.id.clone()],
             ));
         }
-        if !eq.contains_key(b.equipment.as_str()) {
+        if !hosts.contains(b.equipment.as_str()) {
             out.push(diag(
                 "MissingFunctionBlockEquipment",
                 Severity::Error,
-                "Function block equipment does not exist".into(),
+                "Function host must identify Equipment or a declared System".into(),
                 vec![b.id.clone(), b.equipment.clone()],
             ));
         }
@@ -248,6 +259,17 @@ pub fn validate(doc: &ProjectDocument) -> Vec<Diagnostic> {
             ));
         }
     }
+    for system in doc.systems.iter().flatten() {
+        if !ids.insert(system.id.clone()) {
+            out.push(diag(
+                "InvalidOrDuplicateId",
+                Severity::Error,
+                format!("Duplicate id {}", system.id),
+                vec![system.id.clone()],
+            ));
+        }
+    }
+    out.extend(crate::systems::validate_systems(doc));
     out.extend(crate::semantic::validate_semantics(doc));
     out.extend(crate::hierarchy::validate(doc));
     out.extend(crate::observation::validate(doc));

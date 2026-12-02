@@ -1,83 +1,83 @@
-_:b45bb7f9ff9372cf018ebbc0c8a6a4c <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
-_:b45bb7f9ff9372cf018ebbc0c8a6a4c <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
-_:b45bb7f9ff9372cf018ebbc0c8a6a4c <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasProperty> .
-_:b45bb7f9ff9372cf018ebbc0c8a6a4c <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent> .
-_:b45bb7f9ff9372cf018ebbc0c8a6a4c <http://www.w3.org/ns/shacl#resultMessage> "g36: A Zone shall have a zone temperature setpoint adjustment property using the relation hasProperty, if applicable." .
-_:b45bb7f9ff9372cf018ebbc0c8a6a4c <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#zone> .
-_:b45bb7f9ff9372cf018ebbc0c8a6a4c <http://www.w3.org/ns/shacl#sourceShape> _:fd95de25fe731fa9af561e8d568d57b1 .
-_:bd4cb66a12313e2a6cf9415cceaa508c <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
-_:bd4cb66a12313e2a6cf9415cceaa508c <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
-_:bd4cb66a12313e2a6cf9415cceaa508c <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasProperty> .
-_:bd4cb66a12313e2a6cf9415cceaa508c <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent> .
-_:bd4cb66a12313e2a6cf9415cceaa508c <http://www.w3.org/ns/shacl#resultMessage> "g36: A Zone shall have at least one binary zone occupancy property using the relation hasProperty" .
-_:bd4cb66a12313e2a6cf9415cceaa508c <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#zone> .
-_:bd4cb66a12313e2a6cf9415cceaa508c <http://www.w3.org/ns/shacl#sourceShape> _:cdb321bc5f7d79fa40231ae4474a9118 .
-_:ce5160ceae30d2cd3534da7411dd9a07 <http://www.w3.org/ns/shacl#inversePath> <http://data.ashrae.org/standard223#observes> .
-_:d12bf98f9ee6b7183f7fb8c990547480 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
-_:d12bf98f9ee6b7183f7fb8c990547480 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
-_:d12bf98f9ee6b7183f7fb8c990547480 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#connectsThrough> .
-_:d12bf98f9ee6b7183f7fb8c990547480 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
-_:d12bf98f9ee6b7183f7fb8c990547480 <http://www.w3.org/ns/shacl#resultMessage> "s223: `ConnectionPoint` <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-hot-water-out> probably needs an association with a `Connection`, or use of `hasOptionalConnectionPoint` or `hasBoundaryConnectionPoint` qualifiers." .
-_:d12bf98f9ee6b7183f7fb8c990547480 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-hot-water-out> .
-_:d12bf98f9ee6b7183f7fb8c990547480 <http://www.w3.org/ns/shacl#sourceShape> _:f9a4ac24753f6e4258ff5553c5a07a97 .
-_:d3398a471c8219870e1aff726331b383 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
-_:d3398a471c8219870e1aff726331b383 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
-_:d3398a471c8219870e1aff726331b383 <http://www.w3.org/ns/shacl#resultPath> _:ce5160ceae30d2cd3534da7411dd9a07 .
-_:d3398a471c8219870e1aff726331b383 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
-_:d3398a471c8219870e1aff726331b383 <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." .
-_:d3398a471c8219870e1aff726331b383 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#zone-co2-concentration> .
-_:d3398a471c8219870e1aff726331b383 <http://www.w3.org/ns/shacl#sourceShape> _:d3c114c9215c4d8f15aa355156ea0d03 .
-_:d52ea422405580a1bb2e54cae90bf5df <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:d52ea422405580a1bb2e54cae90bf5df <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> .
-_:d52ea422405580a1bb2e54cae90bf5df <http://www.w3.org/ns/shacl#result> _:b45bb7f9ff9372cf018ebbc0c8a6a4c .
-_:d52ea422405580a1bb2e54cae90bf5df <http://www.w3.org/ns/shacl#result> _:bd4cb66a12313e2a6cf9415cceaa508c .
-_:d52ea422405580a1bb2e54cae90bf5df <http://www.w3.org/ns/shacl#result> _:d12bf98f9ee6b7183f7fb8c990547480 .
-_:d52ea422405580a1bb2e54cae90bf5df <http://www.w3.org/ns/shacl#result> _:d3398a471c8219870e1aff726331b383 .
-_:d52ea422405580a1bb2e54cae90bf5df <http://www.w3.org/ns/shacl#result> _:d687bafd9c6300b5f1045028e1682c5f .
-_:d52ea422405580a1bb2e54cae90bf5df <http://www.w3.org/ns/shacl#result> _:dd44a8221991d0b496bb810578b66d79 .
-_:d52ea422405580a1bb2e54cae90bf5df <http://www.w3.org/ns/shacl#result> _:e0a30b1d471656d0b0631f95d0d29ffa .
-_:d52ea422405580a1bb2e54cae90bf5df <http://www.w3.org/ns/shacl#result> _:f0ba0b9b4f0520f677b7020c39391ea9 .
-_:d52ea422405580a1bb2e54cae90bf5df <http://www.w3.org/ns/shacl#result> _:f826951e80ed0fa59d267b58d938b142 .
-_:d52ea422405580a1bb2e54cae90bf5df <http://www.w3.org/ns/shacl#result> _:fa37e7d75c5839daf8d0fd798eecab9d .
-_:d687bafd9c6300b5f1045028e1682c5f <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
-_:d687bafd9c6300b5f1045028e1682c5f <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
-_:d687bafd9c6300b5f1045028e1682c5f <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasProperty> .
-_:d687bafd9c6300b5f1045028e1682c5f <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent> .
-_:d687bafd9c6300b5f1045028e1682c5f <http://www.w3.org/ns/shacl#resultMessage> "g36: A Zone shall have at least one window switch on-off property using the relation hasProperty." .
-_:d687bafd9c6300b5f1045028e1682c5f <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#zone> .
-_:d687bafd9c6300b5f1045028e1682c5f <http://www.w3.org/ns/shacl#sourceShape> _:fc46bc0c1ca2b6218560f46c384eabb3 .
-_:dd44a8221991d0b496bb810578b66d79 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
-_:dd44a8221991d0b496bb810578b66d79 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
-_:dd44a8221991d0b496bb810578b66d79 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#connectsThrough> .
-_:dd44a8221991d0b496bb810578b66d79 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
-_:dd44a8221991d0b496bb810578b66d79 <http://www.w3.org/ns/shacl#resultMessage> "s223: `ConnectionPoint` <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-hot-water-in> probably needs an association with a `Connection`, or use of `hasOptionalConnectionPoint` or `hasBoundaryConnectionPoint` qualifiers." .
-_:dd44a8221991d0b496bb810578b66d79 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-hot-water-in> .
-_:dd44a8221991d0b496bb810578b66d79 <http://www.w3.org/ns/shacl#sourceShape> _:f9a4ac24753f6e4258ff5553c5a07a97 .
-_:e0a30b1d471656d0b0631f95d0d29ffa <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
-_:e0a30b1d471656d0b0631f95d0d29ffa <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
-_:e0a30b1d471656d0b0631f95d0d29ffa <http://www.w3.org/ns/shacl#resultPath> _:ce5160ceae30d2cd3534da7411dd9a07 .
-_:e0a30b1d471656d0b0631f95d0d29ffa <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
-_:e0a30b1d471656d0b0631f95d0d29ffa <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." .
-_:e0a30b1d471656d0b0631f95d0d29ffa <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#zone-temp> .
-_:e0a30b1d471656d0b0631f95d0d29ffa <http://www.w3.org/ns/shacl#sourceShape> _:d3c114c9215c4d8f15aa355156ea0d03 .
-_:f0ba0b9b4f0520f677b7020c39391ea9 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
-_:f0ba0b9b4f0520f677b7020c39391ea9 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
-_:f0ba0b9b4f0520f677b7020c39391ea9 <http://www.w3.org/ns/shacl#resultPath> _:ce5160ceae30d2cd3534da7411dd9a07 .
-_:f0ba0b9b4f0520f677b7020c39391ea9 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
-_:f0ba0b9b4f0520f677b7020c39391ea9 <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." .
-_:f0ba0b9b4f0520f677b7020c39391ea9 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-valve-position> .
-_:f0ba0b9b4f0520f677b7020c39391ea9 <http://www.w3.org/ns/shacl#sourceShape> _:d3c114c9215c4d8f15aa355156ea0d03 .
-_:f826951e80ed0fa59d267b58d938b142 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
-_:f826951e80ed0fa59d267b58d938b142 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
-_:f826951e80ed0fa59d267b58d938b142 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasProperty> .
-_:f826951e80ed0fa59d267b58d938b142 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent> .
-_:f826951e80ed0fa59d267b58d938b142 <http://www.w3.org/ns/shacl#resultMessage> "g36: A Zone shall have at least a zone CO2 concentration property using the relation hasProperty, if applicable control is used." .
-_:f826951e80ed0fa59d267b58d938b142 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#zone> .
-_:f826951e80ed0fa59d267b58d938b142 <http://www.w3.org/ns/shacl#sourceShape> _:b4cfa096223843a643680dead184ec2e .
-_:fa37e7d75c5839daf8d0fd798eecab9d <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
-_:fa37e7d75c5839daf8d0fd798eecab9d <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
-_:fa37e7d75c5839daf8d0fd798eecab9d <http://www.w3.org/ns/shacl#resultPath> _:ce5160ceae30d2cd3534da7411dd9a07 .
-_:fa37e7d75c5839daf8d0fd798eecab9d <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
-_:fa37e7d75c5839daf8d0fd798eecab9d <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." .
-_:fa37e7d75c5839daf8d0fd798eecab9d <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-damper-position> .
-_:fa37e7d75c5839daf8d0fd798eecab9d <http://www.w3.org/ns/shacl#sourceShape> _:d3c114c9215c4d8f15aa355156ea0d03 .
+_:a6fb22fa133585ec8b84a8a226a8c02 <http://www.w3.org/ns/shacl#resultMessage> "g36: A Zone shall have at least one window switch on-off property using the relation hasProperty." .
+_:a6fb22fa133585ec8b84a8a226a8c02 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasProperty> .
+_:a6fb22fa133585ec8b84a8a226a8c02 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent> .
+_:a6fb22fa133585ec8b84a8a226a8c02 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:a6fb22fa133585ec8b84a8a226a8c02 <http://www.w3.org/ns/shacl#sourceShape> _:source0c14n54 .
+_:a6fb22fa133585ec8b84a8a226a8c02 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#zone> .
+_:a6fb22fa133585ec8b84a8a226a8c02 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
+_:a4148bd5c9d88f373fc2ad27a9f4ea28 <http://www.w3.org/ns/shacl#resultMessage> "s223: `ConnectionPoint` <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-hot-water-out> probably needs an association with a `Connection`, or use of `hasOptionalConnectionPoint` or `hasBoundaryConnectionPoint` qualifiers." .
+_:a4148bd5c9d88f373fc2ad27a9f4ea28 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#connectsThrough> .
+_:a4148bd5c9d88f373fc2ad27a9f4ea28 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
+_:a4148bd5c9d88f373fc2ad27a9f4ea28 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:a4148bd5c9d88f373fc2ad27a9f4ea28 <http://www.w3.org/ns/shacl#sourceShape> _:source0c14n560 .
+_:a4148bd5c9d88f373fc2ad27a9f4ea28 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-hot-water-out> .
+_:a4148bd5c9d88f373fc2ad27a9f4ea28 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
+_:ac26ff5393a8d332206f4703f55db301 <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." .
+_:ac26ff5393a8d332206f4703f55db301 <http://www.w3.org/ns/shacl#resultPath> _:source0c14n1006 .
+_:ac26ff5393a8d332206f4703f55db301 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:ac26ff5393a8d332206f4703f55db301 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:ac26ff5393a8d332206f4703f55db301 <http://www.w3.org/ns/shacl#sourceShape> _:source0c14n292 .
+_:ac26ff5393a8d332206f4703f55db301 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-reheat-coil-valve-position> .
+_:ac26ff5393a8d332206f4703f55db301 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
+_:b17a942c5d2593468bc287663360cad7 <http://www.w3.org/ns/shacl#result> _:a6fb22fa133585ec8b84a8a226a8c02 .
+_:b17a942c5d2593468bc287663360cad7 <http://www.w3.org/ns/shacl#result> _:a4148bd5c9d88f373fc2ad27a9f4ea28 .
+_:b17a942c5d2593468bc287663360cad7 <http://www.w3.org/ns/shacl#result> _:ac26ff5393a8d332206f4703f55db301 .
+_:b17a942c5d2593468bc287663360cad7 <http://www.w3.org/ns/shacl#result> _:b6922ca5d54468744bc67915eadf5d3b .
+_:b17a942c5d2593468bc287663360cad7 <http://www.w3.org/ns/shacl#result> _:c34f14f16ec684283de780c96401c514 .
+_:b17a942c5d2593468bc287663360cad7 <http://www.w3.org/ns/shacl#result> _:ca64a40cb4ca479f0b04ca2f25bb42c1 .
+_:b17a942c5d2593468bc287663360cad7 <http://www.w3.org/ns/shacl#result> _:e61f73d067311cf7b6ff9dd84a950c17 .
+_:b17a942c5d2593468bc287663360cad7 <http://www.w3.org/ns/shacl#result> _:eeb660702c5efac1ac56065f3432c09d .
+_:b17a942c5d2593468bc287663360cad7 <http://www.w3.org/ns/shacl#result> _:f5fcb53d58fb0b105441de9a3729f1cd .
+_:b17a942c5d2593468bc287663360cad7 <http://www.w3.org/ns/shacl#result> _:f835117c82f5f2570a77bb4655fe0349 .
+_:b17a942c5d2593468bc287663360cad7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> .
+_:b17a942c5d2593468bc287663360cad7 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:b6922ca5d54468744bc67915eadf5d3b <http://www.w3.org/ns/shacl#resultMessage> "g36: A Zone shall have at least a zone CO2 concentration property using the relation hasProperty, if applicable control is used." .
+_:b6922ca5d54468744bc67915eadf5d3b <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasProperty> .
+_:b6922ca5d54468744bc67915eadf5d3b <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent> .
+_:b6922ca5d54468744bc67915eadf5d3b <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:b6922ca5d54468744bc67915eadf5d3b <http://www.w3.org/ns/shacl#sourceShape> _:source0c14n579 .
+_:b6922ca5d54468744bc67915eadf5d3b <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#zone> .
+_:b6922ca5d54468744bc67915eadf5d3b <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
+_:c34f14f16ec684283de780c96401c514 <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." .
+_:c34f14f16ec684283de780c96401c514 <http://www.w3.org/ns/shacl#resultPath> _:source0c14n1006 .
+_:c34f14f16ec684283de780c96401c514 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:c34f14f16ec684283de780c96401c514 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:c34f14f16ec684283de780c96401c514 <http://www.w3.org/ns/shacl#sourceShape> _:source0c14n292 .
+_:c34f14f16ec684283de780c96401c514 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#zone-co2-concentration> .
+_:c34f14f16ec684283de780c96401c514 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
+_:ca64a40cb4ca479f0b04ca2f25bb42c1 <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." .
+_:ca64a40cb4ca479f0b04ca2f25bb42c1 <http://www.w3.org/ns/shacl#resultPath> _:source0c14n1006 .
+_:ca64a40cb4ca479f0b04ca2f25bb42c1 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:ca64a40cb4ca479f0b04ca2f25bb42c1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:ca64a40cb4ca479f0b04ca2f25bb42c1 <http://www.w3.org/ns/shacl#sourceShape> _:source0c14n292 .
+_:ca64a40cb4ca479f0b04ca2f25bb42c1 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#zone-temp> .
+_:ca64a40cb4ca479f0b04ca2f25bb42c1 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
+_:e61f73d067311cf7b6ff9dd84a950c17 <http://www.w3.org/ns/shacl#resultMessage> "s223: `ConnectionPoint` <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-hot-water-in> probably needs an association with a `Connection`, or use of `hasOptionalConnectionPoint` or `hasBoundaryConnectionPoint` qualifiers." .
+_:e61f73d067311cf7b6ff9dd84a950c17 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#connectsThrough> .
+_:e61f73d067311cf7b6ff9dd84a950c17 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
+_:e61f73d067311cf7b6ff9dd84a950c17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:e61f73d067311cf7b6ff9dd84a950c17 <http://www.w3.org/ns/shacl#sourceShape> _:source0c14n560 .
+_:e61f73d067311cf7b6ff9dd84a950c17 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-hot-water-in> .
+_:e61f73d067311cf7b6ff9dd84a950c17 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
+_:eeb660702c5efac1ac56065f3432c09d <http://www.w3.org/ns/shacl#resultMessage> "g36: A Zone shall have a zone temperature setpoint adjustment property using the relation hasProperty, if applicable." .
+_:eeb660702c5efac1ac56065f3432c09d <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasProperty> .
+_:eeb660702c5efac1ac56065f3432c09d <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent> .
+_:eeb660702c5efac1ac56065f3432c09d <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:eeb660702c5efac1ac56065f3432c09d <http://www.w3.org/ns/shacl#sourceShape> _:source0c14n126 .
+_:eeb660702c5efac1ac56065f3432c09d <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#zone> .
+_:eeb660702c5efac1ac56065f3432c09d <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
+_:f5fcb53d58fb0b105441de9a3729f1cd <http://www.w3.org/ns/shacl#resultMessage> "g36: A Zone shall have at least one binary zone occupancy property using the relation hasProperty" .
+_:f5fcb53d58fb0b105441de9a3729f1cd <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasProperty> .
+_:f5fcb53d58fb0b105441de9a3729f1cd <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent> .
+_:f5fcb53d58fb0b105441de9a3729f1cd <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:f5fcb53d58fb0b105441de9a3729f1cd <http://www.w3.org/ns/shacl#sourceShape> _:source0c14n609 .
+_:f5fcb53d58fb0b105441de9a3729f1cd <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#zone> .
+_:f5fcb53d58fb0b105441de9a3729f1cd <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
+_:f835117c82f5f2570a77bb4655fe0349 <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." .
+_:f835117c82f5f2570a77bb4655fe0349 <http://www.w3.org/ns/shacl#resultPath> _:source0c14n1006 .
+_:f835117c82f5f2570a77bb4655fe0349 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:f835117c82f5f2570a77bb4655fe0349 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:f835117c82f5f2570a77bb4655fe0349 <http://www.w3.org/ns/shacl#sourceShape> _:source0c14n292 .
+_:f835117c82f5f2570a77bb4655fe0349 <http://www.w3.org/ns/shacl#focusNode> <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-damper-position> .
+_:f835117c82f5f2570a77bb4655fe0349 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
+_:source0c14n1006 <http://www.w3.org/ns/shacl#inversePath> <http://data.ashrae.org/standard223#observes> .

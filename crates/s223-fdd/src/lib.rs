@@ -319,9 +319,13 @@ pub fn generate(
         }
     };
     let has_coil = ask(&format!("?coil a <{ns}Coil> ."))?;
-    let has_ahu = ask(&format!("?ahu a <{ns}AirHandlingUnit> ."))?;
+    let system = format!("?ahu a <{ns}System>; <{ns}hasBoundaryConnectionPoint> ?supply . ?supply <{app}airBoundaryRole> 'supply-air' . FILTER NOT EXISTS {{ ?ahu <{app}sourceProject> ?source }}", app=pid_model::APP_NS);
+    let handler = format!("{{ ?ahu a <{ns}AirHandlingUnit> }} UNION {{ {system} }}");
+    let has_ahu = ask(&handler)?;
     let link = format!("(<{ns}hasConnectionPoint>/((^<{ns}mapsTo>|<{ns}mapsTo>)*)/^<{ns}connectsAt>/<{ns}connectsAt>/((^<{ns}mapsTo>|<{ns}mapsTo>)*)/^<{ns}hasConnectionPoint>)");
-    let connected_query = format!("ASK {{ ?ahu a <{ns}AirHandlingUnit> ; <{ns}contains>+ ?coil, ?component . ?coil a <{ns}Coil> . ?coil {link}+ ?component . }}");
+    let members = format!("{{ ?ahu a <{ns}AirHandlingUnit>; <{ns}contains>+ ?coil, ?component }} UNION {{ {system} ?ahu <{ns}hasMember>+ ?coil, ?component }}");
+    let connected_query =
+        format!("ASK {{ {{ {members} }} ?coil a <{ns}Coil> . ?coil {link}+ ?component . }}");
     let connected = matches!(
         graph.query(&connected_query),
         Ok(s223_rdf::QueryResults::Boolean(true))
@@ -330,7 +334,7 @@ pub fn generate(
     if !has_ahu {
         diagnostics.push(diag(
             "FddMissingAirHandlingUnit",
-            "Low supply-air temperature template requires an air handling unit".into(),
+            "Template requires an air handling unit or a System with a declared supply-air boundary".into(),
             vec![],
         ));
     }
@@ -344,8 +348,16 @@ pub fn generate(
     if has_ahu && has_coil && !connected {
         diagnostics.push(diag(
             "FddDisconnectedCoil",
-            "Contained coil has no graph connection to another AHU-contained component through mapped ports".into(),
-            project.equipment.iter().filter(|node|node.template=="air-handling-unit"||node.template=="water-coil").map(|node|node.id.clone()).collect(),
+            "Coil has no graph connection to another air-handler member through mapped ports"
+                .into(),
+            project
+                .equipment
+                .iter()
+                .filter(|node| {
+                    node.template == "air-handling-unit" || node.template == "water-coil"
+                })
+                .map(|node| node.id.clone())
+                .collect(),
         ));
     }
     let mut rules = Vec::new();
@@ -361,7 +373,8 @@ pub fn generate(
             }
             let sid = format!("urn:pid:{}:entity:{}", project.project.id, sensor.equipment);
             let pid = format!("urn:pid:{}:entity:{}", project.project.id, property.id);
-            let graph_property = ask(&format!("<{sid}> a <{ns}TemperatureSensor> ; <{ns}observes> <{pid}> ; <{ns}hasObservationLocation> ?ahu . <{pid}> <http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/DEG_C> ; <http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Temperature> . ?ahu a <{ns}AirHandlingUnit> ; <{ns}hasProperty> <{pid}> ; <{ns}contains>+ ?coil . ?coil a <{ns}Coil> ."))?;
+            let observation = format!("<{sid}> a <{ns}TemperatureSensor>; <{ns}observes> <{pid}>; <{ns}hasObservationLocation> ?location . <{pid}> <http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/DEG_C>; <http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Temperature> . ?coil a <{ns}Coil> .");
+            let graph_property = ask(&format!("{observation} {{ ?location a <{ns}AirHandlingUnit>; <{ns}hasProperty> <{pid}>; <{ns}contains>+ ?coil }} UNION {{ {observation} {system} ?ahu <{ns}hasMember>+ ?coil, ?location . ?location <{ns}hasProperty> <{pid}> . ?function <{app}hostedBy> ?ahu; <{app}implementationClass> <urn:ace:s223-cdl:SupplyAirTemperatureControl>; <{app}hasBinding> ?binding . ?binding <{app}portName> 'u_m'; <{app}boundProperty> <{pid}> . ?coil {link}+ ?location }}", app=pid_model::APP_NS))?;
             if graph_property {
                 rules.push(Rule {
                     id: "coil-low-supply-air-temperature".into(),
@@ -380,7 +393,7 @@ pub fn generate(
     if has_ahu && has_coil && connected && rules.is_empty() {
         diagnostics.push(diag(
             "FddMissingTemperatureObservation",
-            "Template requires a physical temperature sensor observing an AHU-owned supply property in degrees Celsius".into(),
+            "Template requires a physical sensor observing an air-handler supply property at its physical measurement location in degrees Celsius".into(),
             project.sensors.iter().flat_map(|sensor|[sensor.equipment.clone(),sensor.observes.clone()]).collect(),
         ));
     }

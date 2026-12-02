@@ -26,11 +26,11 @@ for (const [field, name] of [['assertedTurtle', 'asserted'], ['inferredTurtle', 
   fs.writeFileSync(new URL(`../verification/release-reference-${name}.ttl`, import.meta.url), referenceReport[field]);
 }
 const inferredLines=referenceReport?.inferredTurtle.trim().split('\n').filter(Boolean) ?? [];
-if (!referenceReport?.complete || !referenceReport.applicable || !referenceReport.conforms || referenceReport.issues.length || inferredLines.length!==238) throw new Error(`Reference semantic contract mismatch: ${JSON.stringify({conformance:compiled.semanticConformance,complete:referenceReport?.complete,applicable:referenceReport?.applicable,conforms:referenceReport?.conforms,issues:referenceReport?.issues?.length,inferred:inferredLines.length})}`);
+if (!referenceReport?.complete || !referenceReport.applicable || !referenceReport.conforms || referenceReport.issues.length || inferredLines.length!==223) throw new Error(`Reference semantic contract mismatch: ${JSON.stringify({conformance:compiled.semanticConformance,complete:referenceReport?.complete,applicable:referenceReport?.applicable,conforms:referenceReport?.conforms,issues:referenceReport?.issues?.length,inferred:inferredLines.length})}`);
 const validateStarted=performance.now();
 const validatedTurtle=JSON.parse(validate_turtle(referenceReport.assertedTurtle));
 const validateMs=performance.now()-validateStarted;
-if (!validatedTurtle.semantic?.conforms || !validatedTurtle.semantic.complete || !validatedTurtle.semantic.applicable || validatedTurtle.semantic.issues.length || validatedTurtle.semantic.inferredTurtle.trim().split('\n').filter(Boolean).length!==238) throw new Error('Read-only Turtle validation diverged from project validation');
+if (!validatedTurtle.semantic?.conforms || !validatedTurtle.semantic.complete || !validatedTurtle.semantic.applicable || validatedTurtle.semantic.issues.length || validatedTurtle.semantic.inferredTurtle.trim().split('\n').filter(Boolean).length!==223) throw new Error('Read-only Turtle validation diverged from project validation');
 if (compileMs>=2000 || validateMs>=2000) throw new Error(`Reference validation exceeded 2s (cold compile ${Math.round(compileMs)}ms, warm Turtle ${Math.round(validateMs)}ms)`);
 const native = nativeCargo('run', '--release', '-q', '-p', 's223-cli', '--', 'compile-project', fixturePath.pathname);
 // Turtle order is dataset order; compare parsed nonempty lines to avoid serialization whitespace.

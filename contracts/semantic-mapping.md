@@ -9,22 +9,28 @@ Implementation and connector labels are application metadata under `urn:ace:s223
 | Term | Meaning |
 | --- | --- |
 | `implementationClass` | Function to the application implementation IRI |
-| `hostedBy` | Function to equipment used for editor placement |
+| `hostedBy` | Function to its equipment or logical System host |
 | `hasBinding` | Function to a connector-binding resource |
 | `boundProperty` | Binding resource to the S223 property |
 | `portName` | Binding connector name literal |
 | `direction` | Binding input/output literal |
 
-Binding resources use a disjoint `urn:pid:{projectId}:binding:{blockId}:{portName}` domain. None of these application terms are asserted as official S223 vocabulary. Equipment hosting is not falsely represented as `s223:executes`, which is a relation from a Controller rather than arbitrary AHU equipment.
+Binding resources use a disjoint `urn:pid:{projectId}:binding:{blockId}:{portName}` domain. None of these application terms are asserted as official S223 vocabulary. Hosting is application metadata; `s223:executes` relates a Controller to a Function.
 
 Quantitative properties preserve `qudt:hasQuantityKind`, `qudt:hasUnit` and optional finite typed `xsd:double` `s223:hasValue`. Observed and output properties receive `QuantifiableObservableProperty` / `QuantifiableActuatableProperty` types; other numeric properties use `QuantifiableProperty`. This improves graph fidelity but does not itself prove full SHACL conformance.
 
 The editor document remains authoritative for presentation layout and Brick grouping. Generation must query the compiled RDF graph for domain identity/topology/bindings and may use the project only for presentation hints, source ID correlation and explicit simulation assumptions.
 
-Hierarchy uses official `contains` and child-to-parent CP `mapsTo`; internal Junctions remain
-Connectables, never mislabeled Equipment, while being contained for assembly-boundary validation.
-AHU water ports expose the contained coil to the external water loop. Only actual equipment is
-listed as System equipment membership. PhysicalSpace `encloses` its declared HVAC DomainSpace.
+Logical hierarchy uses `s223:System` and `s223:hasMember` for Equipment, Junctions,
+and nested Systems. `hasBoundaryConnectionPoint` references actual member ports,
+including ports reached through nested membership. A System does not own fabricated
+connection points. Its control Functions may use an application host association,
+and its properties retain the System as their actual owner.
+
+Physical equipment assemblies additionally support `contains` and child-to-parent
+connection-point `mapsTo`. An optional `app:assemblyEquipment` association allows
+such an assembly to share its logical System's presentation frame. Internal
+Junctions remain Connectables. PhysicalSpace `encloses` its declared HVAC DomainSpace.
 The application `airBoundaryRole` records outdoor/return/supply/exhaust boundary assumptions.
 
 The observation descriptor is `app:ObservationBinding` with `sensorEquipment`, `observedProperty`

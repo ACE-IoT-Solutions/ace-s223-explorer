@@ -21,6 +21,42 @@ Equipment records have `id`, `template`, `name`, `layout: {x,y}`, `brickContaine
 Connections have `id`, `from: {equipment, port}`, `to: {equipment, port}`, and an ordered `route` of `{x,y}` waypoints. Zones have `id` and `name`. Properties have `id`, `owner`, `name`, `quantityKind`, `unit`, and optional literal `value`. Sensors have `id`, `equipment`, `observes` property id, and output `property` id. Function blocks have `id`, `equipment`, `classIri`, and `bindings` mapping block ports to property ids. Brick containers have `id`, `brickClassIri`, `name`, and member equipment ids. Template/medium/role identifiers are stable strings from the catalog. The project model is
 the source of truth; S223 is compiled output.
 
+Optional `systems` records have `id`, `name`, `members` (equipment or nested System
+IDs), optional `boundaryConnectionPoints` (equipment/port endpoints), and optional
+`assemblyEquipmentId`. Boundaries must be owned by equipment reachable through one or more membership links;
+membership must be acyclic. An assembly equipment reference must be a direct
+member and can belong to only one rendered assembly frame. Omission preserves
+legacy graph behavior. A System is a logical group, not a Connectable or a
+replacement equipment type. In the AHU examples the physical AirHandlingUnit and
+its components are members of an explicit System. Their physical containment,
+connection points, and `mapsTo` facts remain intact.
+
+The compiler emits official `s223:System`, `s223:hasMember`, and
+`s223:hasBoundaryConnectionPoint` facts. The application predicate
+`urn:ace:s223-portal:assemblyEquipment` links the logical System to the physical
+assembly for presentation; it is not an S223 vocabulary term. Scene `groups`
+exposes graph-derived System frames (`id`, `label`, `members`,
+nullable `assemblySymbolId`, `boundaryAnchors`, `x`, `y`, `width`, `height`).
+Logical Systems render without an aggregate equipment association. The implicit
+project-root System is excluded by its source-project marker. Physical assembly symbols retain
+route geometry and property associations, while renderers replace their
+standalone glyph with the System frame surrounding its component symbols.
+Boundary anchors preserve original `connectionPointId` and `ownerId` IRIs and
+provide shared `x`/`y` frame coordinates for editor and SVG connection geometry.
+`memberPaths` contains presentation-only continuation paths from the original
+physical member ports to their exposed boundary anchors; these are not extra RDF
+connections. Only connections crossing the member closure snap to frame anchors;
+internal member connections retain their physical endpoints. Nested outer frames
+include child-frame footprints, and an edge crossing multiple nested boundaries
+uses the outermost crossed frame.
+
+The legacy field name `FunctionBlock.equipment` accepts an Equipment or logical
+System host, recorded through application `hostedBy`. Property owners can also
+be Systems (`s223:System` is a `s223:Concept` supporting `hasProperty`). Physical
+actuation remains owned by the actual valve. Supply measurements use the actual
+member equipment and observation location, rather than a fabricated aggregate
+equipment resource or a System treated as a thermal cell.
+
 ## Diagnostics
 
 `Diagnostic { code: string, severity: "error"|"warning"|"info", message: string, targets: string[] }`.

@@ -85,6 +85,7 @@ fn equal_advection_and_coil_losses_need_the_sum_for_passive_substeps() {
     project.equipment.retain(|node| {
         ["coil", "chw-pump", "outdoor-air-damper", "zone-air-space"].contains(&node.id.as_str())
     });
+    project.systems = None;
     for node in &mut project.equipment {
         node.contained_in = None;
         node.brick_container = None;

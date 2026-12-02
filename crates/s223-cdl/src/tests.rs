@@ -176,3 +176,31 @@ fn hotter_measurement_increases_cooling_output() {
         matches!((hot_output, cool_output), (cdl_exec::Scalar::Real(hot), cdl_exec::Scalar::Real(cool)) if hot > cool)
     );
 }
+
+#[test]
+fn system_hosts_the_function_without_becoming_physical_equipment() {
+    let project = pid_model::parse(include_str!(
+        "../../../examples/system-only-air-handler.json"
+    ))
+    .unwrap();
+    let graph = pid_model::compile(&project).unwrap();
+    let artifacts = generate(&graph, &project).unwrap();
+    assert!(graph_asks(&graph, "<urn:pid:system-only-ahu:entity:cooling-loop> <urn:ace:s223-portal:hostedBy> <urn:pid:system-only-ahu:entity:ahu>"));
+    assert!(!graph_asks(
+        &graph,
+        "<urn:pid:system-only-ahu:entity:ahu> a <http://data.ashrae.org/standard223#Equipment>"
+    ));
+    assert_eq!(artifacts.bindings.len(), 3);
+
+    graph
+        .add_iri(
+            "urn:pid:system-only-ahu:entity:cooling-loop",
+            "urn:ace:s223-portal:hostedBy",
+            "urn:pid:system-only-ahu:entity:fan",
+        )
+        .unwrap();
+    assert!(generate(&graph, &project)
+        .unwrap_err()
+        .iter()
+        .any(|diagnostic| diagnostic.code == "FunctionNotInGraph"));
+}

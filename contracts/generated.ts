@@ -3,307 +3,333 @@
 
 export type Severity = "error" | "warning" | "info";
 
-export type ImportResult = { 
+export type ImportResult = {
 /**
  * Exact editable source document when its graph can be recovered without dropping semantics.
  */
-project: ProjectDocument | null, 
+project: ProjectDocument | null,
 /**
  * Normalized imported RDF, including all input graph triples; absent on parse failure.
  */
-turtle: string | null, 
+turtle: string | null,
 /**
  * Information about preservation, unsupported editing, or parse failures.
  */
 diagnostics: Array<Diagnostic>, };
 
-export type Diagnostic = { 
+export type Diagnostic = {
 /**
  * Stable machine code.
  */
-code: string, 
+code: string,
 /**
  * Severity.
  */
-severity: Severity, 
+severity: Severity,
 /**
  * Display message.
  */
-message: string, 
+message: string,
 /**
  * Editor ids to focus.
  */
 targets: Array<string>, };
 
-export type ProjectDocument = { 
+export type ProjectDocument = {
 /**
  * Version tag.
  */
-schema: string, 
+schema: string,
 /**
  * Project metadata.
  */
-project: ProjectMeta, 
+project: ProjectMeta,
 /**
  * Equipment instances, ordered by id on export.
  */
-equipment: Array<Equipment>, 
+equipment: Array<Equipment>,
 /**
  * Directed physical connections.
  */
-connections: Array<Connection>, 
+connections: Array<Connection>,
 /**
  * Served zones.
  */
-zones: Array<Zone>, 
+zones: Array<Zone>,
 /**
  * Semantic properties.
  */
-properties: Array<Property>, 
+properties: Array<Property>,
 /**
  * Sensor observation bindings.
  */
-sensors: Array<Sensor>, 
+sensors: Array<Sensor>,
 /**
  * Function blocks and property bindings.
  */
-functionBlocks: Array<FunctionBlock>, 
+functionBlocks: Array<FunctionBlock>,
 /**
  * Brick presentation containers.
  */
-brickContainers: Array<BrickContainer>, };
+brickContainers: Array<BrickContainer>,
+/**
+ * Optional logical S223 systems; omitted to preserve legacy graph behavior.
+ */
+systems?: Array<System>, };
 
-export type ProjectMeta = { 
+export type ProjectMeta = {
 /**
  * URI-safe project id.
  */
-id: string, 
+id: string,
 /**
  * Human readable title.
  */
 name: string, };
 
-export type Equipment = { 
+export type Equipment = {
 /**
  * URI-safe instance id.
  */
-id: string, 
+id: string,
 /**
  * Catalog template id.
  */
-template: string, 
+template: string,
 /**
  * Display name.
  */
-name: string, 
+name: string,
 /**
  * Optional containing equipment for semantic hierarchy.
  */
-containedIn?: string | null, 
+containedIn?: string | null,
 /**
  * Editor location.
  */
-layout: Point, 
+layout: Point,
 /**
  * Brick presentation container id.
  */
-brickContainer: string | null, 
+brickContainer: string | null,
 /**
  * Declared ports.
  */
 ports: Array<Port>, };
 
-export type Port = { 
+export type Port = {
 /**
  * URI-safe local port id.
  */
-id: string, 
+id: string,
 /**
  * Medium key.
  */
-medium: string, 
+medium: string,
 /**
  * inlet, outlet, or bidirectional.
  */
-role: string, 
+role: string,
 /**
  * Explicit physical boundary meaning: outdoor-air, return-air, or supply-air.
  */
-boundaryRole?: string | null, 
+boundaryRole?: string | null,
 /**
  * Corresponding external port of containing equipment.
  */
 mapsTo?: Endpoint | null, };
 
-export type Endpoint = { 
+export type Endpoint = {
 /**
  * Equipment id.
  */
-equipment: string, 
+equipment: string,
 /**
  * Port id.
  */
 port: string, };
 
-export type Connection = { 
+export type Connection = {
 /**
  * URI-safe local id.
  */
-id: string, 
+id: string,
 /**
  * Upstream endpoint.
  */
-from: Endpoint, 
+from: Endpoint,
 /**
  * Downstream endpoint.
  */
-to: Endpoint, 
+to: Endpoint,
 /**
  * Ordered drawing waypoints.
  */
 route: Array<Point>, };
 
-export type Zone = { 
+export type Zone = {
 /**
  * Associated HVAC DomainSpace node, enclosed by this PhysicalSpace.
  */
-airSpace?: string | null, 
+airSpace?: string | null,
 /**
  * URI-safe local id.
  */
-id: string, 
+id: string,
 /**
  * Display name.
  */
 name: string, };
 
-export type Point = { 
+export type Point = {
 /**
  * Horizontal position.
  */
-x: number, 
+x: number,
 /**
  * Vertical position.
  */
 y: number, };
 
-export type Property = { 
+export type Property = {
 /**
  * URI-safe id.
  */
-id: string, 
+id: string,
 /**
- * Equipment or zone id.
+ * Equipment, System, or zone id.
  */
-owner: string, 
+owner: string,
 /**
  * Label.
  */
-name: string, 
+name: string,
 /**
  * QUDT quantity-kind IRI.
  */
-quantityKind: string, 
+quantityKind: string,
 /**
  * QUDT unit IRI.
  */
-unit: string, 
+unit: string,
 /**
  * Optional lexical value.
  */
 value: string | null, };
 
-export type Sensor = { 
+export type Sensor = {
 /**
  * URI-safe id.
  */
-id: string, 
+id: string,
 /**
  * Physical sensor equipment; the descriptor is not another physical sensor.
  */
-equipment: string, 
+equipment: string,
 /**
  * Property observed by sensor.
  */
-observes: string, 
+observes: string,
 /**
  * Sensor output property.
  */
 property: string, };
 
-export type FunctionBlock = { 
+export type FunctionBlock = {
 /**
  * URI-safe id.
  */
-id: string, 
+id: string,
 /**
- * Equipment hosting the block.
+ * Equipment or System hosting the block.
  */
-equipment: string, 
+equipment: string,
 /**
  * Implementation class IRI.
  */
-classIri: string, 
+classIri: string,
 /**
  * Named block ports connected to semantic properties.
  */
 bindings: Array<Binding>, };
 
-export type Binding = { 
+export type Binding = {
 /**
  * Function-block port key.
  */
-port: string, 
+port: string,
 /**
  * Property id.
  */
 property: string, };
 
-export type BrickContainer = { 
+export type BrickContainer = {
 /**
  * URI-safe id.
  */
-id: string, 
+id: string,
 /**
  * Brick class IRI.
  */
-brickClassIri: string, 
+brickClassIri: string,
 /**
  * Label.
  */
-name: string, 
+name: string,
 /**
  * Member equipment ids.
  */
 members: Array<string>, };
 
-export type EquipmentTemplate = { 
+export type System = {
+/**
+ * URI-safe instance id.
+ */
+id: string,
+/**
+ * Human readable label.
+ */
+name: string,
+/**
+ * Direct equipment or nested System ids.
+ */
+members: Array<string>,
+/**
+ * Equipment ports reachable through membership that define this System boundary.
+ */
+boundaryConnectionPoints: Array<Endpoint>,
+/**
+ * Optional physical equipment that owns the rendered assembly frame.
+ */
+assemblyEquipmentId?: string | null, };
+
+export type EquipmentTemplate = {
 /**
  * Stable editor catalog key.
  */
-id: string, 
+id: string,
 /**
  * S223 class local name, verified against the pinned ontology before emission.
  */
-s223_class: string, 
+s223_class: string,
 /**
  * Port templates supported by this equipment.
  */
 ports: Array<PortTemplate>, };
 
-export type PortTemplate = { 
+export type PortTemplate = {
 /**
  * Optional physical air-boundary meaning supplied by this template.
  */
-boundaryRole?: string | null, 
+boundaryRole?: string | null,
 /**
  * Stable port key.
  */
-id: string, 
+id: string,
 /**
  * S223 medium identifier, e.g. air or water.
  */
-medium: string, 
+medium: string,
 /**
  * `inlet`, `outlet`, or `bidirectional`.
  */
@@ -311,49 +337,49 @@ role: string, };
 
 export type ControlDirection = "input" | "output";
 
-export type ControlPortSpec = { 
+export type ControlPortSpec = {
 /**
  * Stable connector name.
  */
-name: string, 
+name: string,
 /**
  * Input or output direction.
  */
-direction: ControlDirection, 
+direction: ControlDirection,
 /**
  * Exact supported QUDT quantity-kind IRI.
  */
-quantityKind: string, 
+quantityKind: string,
 /**
  * Exact supported QUDT unit IRI; no conversion is implicit.
  */
-unit: string, 
+unit: string,
 /**
  * Required physical actuator template for outputs with an explicit actuation purpose.
  */
-actuationTargetTemplate: string | null, 
+actuationTargetTemplate: string | null,
 /**
  * Whether the connector must have a property binding.
  */
 required: boolean, };
 
-export type ControlImplementation = { 
+export type ControlImplementation = {
 /**
  * Application implementation IRI stored in the editor document.
  */
-classIri: string, 
+classIri: string,
 /**
  * Human-facing catalog title.
  */
-label: string, 
+label: string,
 /**
  * Published CDL registry class used by the generator.
  */
-cdlClassIri: string, 
+cdlClassIri: string,
 /**
  * Modelica class with the corresponding non-reset PI interface.
  */
-modelicaClass: string, 
+modelicaClass: string,
 /**
  * Authoritative semantic connector specifications.
  */

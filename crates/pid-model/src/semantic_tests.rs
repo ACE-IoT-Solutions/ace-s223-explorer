@@ -2,6 +2,28 @@ use super::*;
 fn fixture() -> ProjectDocument {
     parse(include_str!("../../../examples/single-duct-vav.json")).unwrap()
 }
+
+#[test]
+fn system_only_ahu_hosts_control_and_owns_a_quantifiable_setpoint() {
+    let project = parse(include_str!(
+        "../../../examples/system-only-air-handler.json"
+    ))
+    .unwrap();
+    assert!(!project
+        .equipment
+        .iter()
+        .any(|equipment| equipment.template == "air-handling-unit"));
+    assert!(validate(&project).is_empty(), "{:?}", validate(&project));
+    let graph = compile(&project).unwrap();
+    assert!(ask(&graph,"<urn:pid:system-only-ahu:entity:ahu> a s223:System; s223:hasProperty <urn:pid:system-only-ahu:entity:supply-temp-setpoint>"));
+    assert!(!ask(
+        &graph,
+        "<urn:pid:system-only-ahu:entity:ahu> app:assemblyEquipment ?aggregate"
+    ));
+    assert!(ask(&graph,"<urn:pid:system-only-ahu:entity:cooling-loop> app:hostedBy <urn:pid:system-only-ahu:entity:ahu>"));
+    assert!(ask(&graph,"<urn:pid:system-only-ahu:entity:supply-temp> a s223:QuantifiableObservableProperty. <urn:pid:system-only-ahu:entity:fan> s223:hasProperty <urn:pid:system-only-ahu:entity:supply-temp>"));
+    assert!(ask(&graph,"<urn:pid:system-only-ahu:entity:ahu> s223:hasBoundaryConnectionPoint <urn:pid:system-only-ahu:port:fan:air-out>, <urn:pid:system-only-ahu:port:coil:water-in>, <urn:pid:system-only-ahu:port:coil:water-out>"));
+}
 fn ask(graph: &s223_rdf::Graph, clause: &str) -> bool {
     matches!(graph.query(&format!("PREFIX s223: <http://data.ashrae.org/standard223#> PREFIX app: <urn:ace:s223-portal:> PREFIX qudt: <http://qudt.org/schema/qudt/> ASK {{ {clause} }}")).unwrap(),s223_rdf::QueryResults::Boolean(true))
 }
@@ -45,24 +67,111 @@ fn unsupported_implementations_missing_ports_and_nonfinite_values_are_errors() {
 fn typed_model_reads_compiled_equipment_properties_functions_and_system_members() {
     let graph = compile(&fixture()).unwrap();
     let view = s223_model::read_model(&graph).unwrap();
-    assert_eq!(view.equipment.len(), 11);
+    assert_eq!(view.equipment.len(), 10);
     assert_eq!(view.other_connectables.len(), 2);
     assert_eq!(view.connections.len(), 11);
     assert_eq!(view.properties.len(), 3);
     assert_eq!(view.functions.len(), 1);
-    assert_eq!(view.systems.len(), 1);
-    assert_eq!(view.systems[0].equipment.len(), 11);
+    assert_eq!(view.systems.len(), 2);
+    assert!(view
+        .systems
+        .iter()
+        .any(|system| system.id.ends_with(":ahu")));
+    assert!(ask(&graph,"<urn:pid:reference-vav:entity:ahu> s223:hasMember <urn:pid:reference-vav:entity:mixing-box>, <urn:pid:reference-vav:entity:coil>, <urn:pid:reference-vav:entity:fan>, <urn:pid:reference-vav:entity:sensor>"));
 }
 
 #[test]
-fn reference_hierarchy_has_real_ahu_inlets_mixer_and_zone_connections() {
-    let graph = compile(&fixture()).unwrap();
+fn physical_aggregate_legacy_fixture_keeps_ahu_inlets_mixer_and_zone_connections() {
+    let project = parse(include_str!(
+        "../../../examples/physical-air-handler-legacy.json"
+    ))
+    .unwrap();
+    let graph = compile(&project).unwrap();
     assert!(ask(&graph,"<urn:pid:reference-vav:entity:ahu> s223:hasConnectionPoint ?outside,?return,?supply. ?outside a s223:InletConnectionPoint; app:airBoundaryRole 'outdoor-air'. ?return a s223:InletConnectionPoint; app:airBoundaryRole 'return-air'. ?supply a s223:OutletConnectionPoint; app:airBoundaryRole 'supply-air'"));
     assert!(ask(&graph,"<urn:pid:reference-vav:port:outdoor-air-damper:air-in> s223:mapsTo <urn:pid:reference-vav:port:ahu:outdoor-air-in>"));
     assert!(ask(&graph,"<urn:pid:reference-vav:entity:ahu> s223:contains <urn:pid:reference-vav:entity:fan>. <urn:pid:reference-vav:entity:mixing-box> a s223:Junction. <urn:pid:reference-vav:entity:zone-1> s223:encloses <urn:pid:reference-vav:entity:zone-air-space>"));
+    assert!(ask(&graph,"<urn:pid:reference-vav:entity:ahu-system> a s223:System; s223:hasMember <urn:pid:reference-vav:entity:mixing-box>, <urn:pid:reference-vav:entity:fan>; s223:hasBoundaryConnectionPoint <urn:pid:reference-vav:port:ahu:outdoor-air-in>; app:assemblyEquipment <urn:pid:reference-vav:entity:ahu>"));
+}
+
+#[test]
+fn systems_reject_unknown_members_cycles_and_nonmember_boundary_ports() {
+    let mut doc = fixture();
+    let system = &mut doc.systems.as_mut().unwrap()[0];
+    system.members.push("missing-member".into());
+    system.boundary_connection_points.push(Endpoint {
+        equipment: "missing".into(),
+        port: "outside-in".into(),
+    });
+    assert!(validate(&doc)
+        .iter()
+        .any(|d| d.code == "MissingSystemMember"));
+    assert!(validate(&doc)
+        .iter()
+        .any(|d| d.code == "InvalidSystemBoundaryConnectionPoint"));
+
+    let mut doc = fixture();
+    doc.systems.as_mut().unwrap()[0]
+        .members
+        .push("zone-air-space".into());
+    assert!(validate(&doc)
+        .iter()
+        .any(|d| d.code == "InvalidSystemMemberType"));
+
+    let mut doc = fixture();
+    doc.systems.as_mut().unwrap()[0].id = "fan".into();
+    assert!(validate(&doc)
+        .iter()
+        .any(|d| d.code == "InvalidOrDuplicateId"));
+
+    let mut doc = fixture();
+    doc.systems.as_mut().unwrap()[0]
+        .members
+        .push("nested".into());
+    doc.systems.as_mut().unwrap().push(System {
+        id: "nested".into(),
+        name: "Nested".into(),
+        members: vec!["ahu".into()],
+        boundary_connection_points: vec![],
+        assembly_equipment_id: None,
+    });
+    assert!(validate(&doc)
+        .iter()
+        .any(|d| d.code == "CyclicSystemMembership"));
+}
+
+#[test]
+fn system_boundary_can_belong_to_a_transitive_equipment_member() {
+    let mut doc = fixture();
+    doc.systems.as_mut().unwrap().push(System {
+        id: "outer-system".into(),
+        name: "Outer system".into(),
+        members: vec!["ahu".into()],
+        boundary_connection_points: vec![Endpoint {
+            equipment: "fan".into(),
+            port: "air-out".into(),
+        }],
+        assembly_equipment_id: None,
+    });
+    assert!(validate(&doc)
+        .iter()
+        .all(|diagnostic| diagnostic.severity != Severity::Error));
+    let graph = compile(&doc).unwrap();
+    assert!(ask(&graph, "<urn:pid:reference-vav:entity:outer-system> s223:hasMember <urn:pid:reference-vav:entity:ahu>; s223:hasBoundaryConnectionPoint <urn:pid:reference-vav:port:fan:air-out>"));
+}
+
+#[test]
+fn omitted_systems_keep_legacy_document_and_graph_behavior() {
+    let mut doc = parse(include_str!(
+        "../../../examples/physical-air-handler-legacy.json"
+    ))
+    .unwrap();
+    doc.systems = None;
+    let json = stable_json(&doc).unwrap();
+    assert!(!json.contains("\"systems\""));
+    let graph = compile(&doc).unwrap();
     assert!(!ask(
         &graph,
-        "?system a s223:System; s223:hasMember <urn:pid:reference-vav:entity:mixing-box>"
+        "<urn:pid:reference-vav:entity:ahu> a s223:System"
     ));
 }
 
@@ -83,7 +192,7 @@ fn migration_retains_repairable_semantic_errors_but_compilation_does_not() {
 #[test]
 fn observation_descriptor_does_not_duplicate_or_reassign_physical_sensor() {
     let graph = compile(&fixture()).unwrap();
-    assert!(ask(&graph,"<urn:pid:reference-vav:entity:sensor> a s223:TemperatureSensor; s223:observes <urn:pid:reference-vav:entity:supply-temp>; s223:hasObservationLocation <urn:pid:reference-vav:entity:ahu>"));
+    assert!(ask(&graph,"<urn:pid:reference-vav:entity:sensor> a s223:TemperatureSensor; s223:observes <urn:pid:reference-vav:entity:supply-temp>; s223:hasObservationLocation <urn:pid:reference-vav:entity:fan>"));
     assert!(ask(&graph,"<urn:pid:reference-vav:entity:sat-sensor> a app:ObservationBinding; app:sensorEquipment <urn:pid:reference-vav:entity:sensor>"));
     assert!(!ask(
         &graph,

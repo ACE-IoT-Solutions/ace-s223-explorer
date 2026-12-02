@@ -56,7 +56,7 @@ export type PointBinding = {
  */
 propertyId: string,
 /**
- *Bound equipment resource.
+ *Bound equipment or logical System resource.
  */
 symbolId: string,
 /**
@@ -68,7 +68,71 @@ label: string,
  */
 unitIri: string, };
 
+export type BoundaryAnchor = {
+/**
+ * Original physical connection-point IRI.
+ */
+connectionPointId: string,
+/**
+ * Equipment resource that owns this connection point.
+ */
+ownerId: string,
+/**
+ * Horizontal coordinate on the frame boundary.
+ */
+x: number,
+/**
+ * Vertical coordinate on the frame boundary.
+ */
+y: number,
+/**
+ * Presentation-only paths from physical member ports to this exposed boundary.
+ */
+memberPaths: Array<Array<Point>>, };
+
+export type SystemFrame = {
+/**
+ * System resource IRI.
+ */
+id: string,
+/**
+ * System label.
+ */
+label: string,
+/**
+ * Direct graph-proven member resource IRIs, including nested systems.
+ */
+members: Array<string>,
+/**
+ * Optional physical assembly whose standalone glyph is replaced by this frame.
+ */
+assemblySymbolId: string | null,
+/**
+ * Original equipment connection points shown at the System boundary.
+ */
+boundaryAnchors: Array<BoundaryAnchor>,
+/**
+ * Left frame coordinate.
+ */
+x: number,
+/**
+ * Top frame coordinate.
+ */
+y: number,
+/**
+ * Frame width.
+ */
+width: number,
+/**
+ * Frame height.
+ */
+height: number, };
+
 export type Scene = {
+/**
+ * Graph-derived logical System assembly frames.
+ */
+groups: Array<SystemFrame>,
 /**
  *Scene width.
  */

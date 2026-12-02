@@ -1,7 +1,10 @@
 use super::*;
 #[test]
 fn inferred_facts_and_superclasses_keep_one_symbol_per_resource() {
-    let project = pid_model::parse(include_str!("../../../examples/single-duct-vav.json")).unwrap();
+    let project = pid_model::parse(include_str!(
+        "../../../examples/physical-air-handler-legacy.json"
+    ))
+    .unwrap();
     let graph = pid_model::compile(&project).unwrap();
     graph
         .load_turtle(include_str!(
@@ -41,8 +44,10 @@ fn inferred_facts_and_superclasses_keep_one_symbol_per_resource() {
 
 #[test]
 fn a_single_waypoint_keeps_endpoints_and_all_geometry_fits() {
-    let mut project =
-        pid_model::parse(include_str!("../../../examples/single-duct-vav.json")).unwrap();
+    let mut project = pid_model::parse(include_str!(
+        "../../../examples/physical-air-handler-legacy.json"
+    ))
+    .unwrap();
     project.connections[0].route = vec![pid_model::Point {
         x: 2400.0,
         y: 1500.0,
@@ -102,16 +107,36 @@ fn a_single_waypoint_keeps_endpoints_and_all_geometry_fits() {
             .all(|pair| pair[0].x == pair[1].x || pair[0].y == pair[1].y));
     }
     project.connections[0].route[0].x = -2400.0;
-    project.equipment[0].layout.y = -200.0;
+    project
+        .equipment
+        .iter_mut()
+        .find(|equipment| equipment.id == "fan")
+        .unwrap()
+        .layout
+        .y = -200.0;
     let graph = pid_model::compile(&project).unwrap();
     let negative = generate(&graph, &project).unwrap();
     let svg = to_svg(&negative);
-    assert!(svg.contains("viewBox=\"-2424 -224 "));
+    let view_box = svg
+        .split("viewBox=\"")
+        .nth(1)
+        .unwrap()
+        .split('"')
+        .next()
+        .unwrap();
+    let extent: Vec<f64> = view_box
+        .split_whitespace()
+        .map(|value| value.parse().unwrap())
+        .collect();
+    assert!(extent[0] <= -2424.0 && extent[1] <= -224.0);
     assert!(negative.width > scene.width + 2400.0);
 }
 #[test]
 fn topology_changes_scene_and_svg_escapes() {
-    let p = pid_model::parse(include_str!("../../../examples/single-duct-vav.json")).unwrap();
+    let p = pid_model::parse(include_str!(
+        "../../../examples/physical-air-handler-legacy.json"
+    ))
+    .unwrap();
     let g = pid_model::compile(&p).unwrap();
     let s = generate(&g, &p).unwrap();
     assert!(!s.symbols.is_empty());
@@ -158,7 +183,10 @@ fn topology_changes_scene_and_svg_escapes() {
 #[test]
 fn graph_mutations_change_edges_and_binding_units_without_project_edits() {
     use oxigraph::model::{GraphName, NamedNode, Quad, Subject, Term};
-    let p = pid_model::parse(include_str!("../../../examples/single-duct-vav.json")).unwrap();
+    let p = pid_model::parse(include_str!(
+        "../../../examples/physical-air-handler-legacy.json"
+    ))
+    .unwrap();
     let mut graph = pid_model::compile(&p).unwrap();
     let before = generate(&graph, &p).unwrap();
     let connection = format!("urn:pid:{}:entity:{}", p.project.id, p.connections[0].id);

@@ -6,54 +6,14 @@
   },
   "equipment": [
     {
-      "id": "ahu",
-      "template": "air-handling-unit",
-      "name": "AHU",
-      "layout": {
-        "x": 80,
-        "y": 30
-      },
-      "brickContainer": "system",
-      "ports": [
-        {
-          "id": "outdoor-air-in",
-          "medium": "air",
-          "role": "inlet",
-          "boundaryRole": "outdoor-air"
-        },
-        {
-          "id": "return-air-in",
-          "medium": "air",
-          "role": "inlet",
-          "boundaryRole": "return-air"
-        },
-        {
-          "id": "supply-air-out",
-          "medium": "air",
-          "role": "outlet",
-          "boundaryRole": "supply-air"
-        },
-        {
-          "id": "chilled-water-in",
-          "medium": "water",
-          "role": "inlet"
-        },
-        {
-          "id": "chilled-water-out",
-          "medium": "water",
-          "role": "outlet"
-        }
-      ]
-    },
-    {
       "id": "mixing-box",
       "template": "junction",
       "name": "Mixing box junction",
       "layout": {
-        "x": 300,
-        "y": 240
+        "x": 350,
+        "y": 380
       },
-      "brickContainer": "system",
+      "brickContainer": null,
       "ports": [
         {
           "id": "outside-in",
@@ -71,17 +31,17 @@
           "role": "outlet"
         }
       ],
-      "containedIn": "ahu"
+      "containedIn": null
     },
     {
       "id": "filter",
       "template": "air-filter",
       "name": "Filter",
       "layout": {
-        "x": 470,
-        "y": 240
+        "x": 600,
+        "y": 380
       },
-      "brickContainer": "system",
+      "brickContainer": null,
       "ports": [
         {
           "id": "air-in",
@@ -94,17 +54,17 @@
           "role": "outlet"
         }
       ],
-      "containedIn": "ahu"
+      "containedIn": null
     },
     {
       "id": "coil",
       "template": "water-coil",
       "name": "Chilled water coil",
       "layout": {
-        "x": 640,
+        "x": 1100,
         "y": 240
       },
-      "brickContainer": "system",
+      "brickContainer": null,
       "ports": [
         {
           "id": "air-in",
@@ -127,17 +87,17 @@
           "role": "outlet"
         }
       ],
-      "containedIn": "ahu"
+      "containedIn": null
     },
     {
       "id": "valve",
       "template": "control-valve",
       "name": "CHW valve",
       "layout": {
-        "x": 640,
-        "y": 500
+        "x": 850,
+        "y": 1000
       },
-      "brickContainer": "system",
+      "brickContainer": null,
       "ports": [
         {
           "id": "water-in",
@@ -150,17 +110,17 @@
           "role": "outlet"
         }
       ],
-      "containedIn": "ahu"
+      "containedIn": null
     },
     {
       "id": "fan",
       "template": "fan",
       "name": "Supply fan",
       "layout": {
-        "x": 810,
+        "x": 1350,
         "y": 240
       },
-      "brickContainer": "system",
+      "brickContainer": null,
       "ports": [
         {
           "id": "air-in",
@@ -173,17 +133,17 @@
           "role": "outlet"
         }
       ],
-      "containedIn": "ahu"
+      "containedIn": null
     },
     {
       "id": "chw-pump",
       "template": "pump",
       "name": "CHW pump",
       "layout": {
-        "x": 810,
-        "y": 500
+        "x": 1100,
+        "y": 1600
       },
-      "brickContainer": "system",
+      "brickContainer": null,
       "ports": [
         {
           "id": "water-in",
@@ -202,10 +162,10 @@
       "template": "vav-terminal",
       "name": "VAV box",
       "layout": {
-        "x": 1000,
-        "y": 240
+        "x": 2250,
+        "y": 380
       },
-      "brickContainer": "system",
+      "brickContainer": null,
       "ports": [
         {
           "id": "air-in",
@@ -224,32 +184,29 @@
       "template": "temperature-sensor",
       "name": "Supply air temperature sensor",
       "layout": {
-        "x": 1010,
-        "y": 440
+        "x": 1350,
+        "y": 100
       },
-      "brickContainer": "system",
+      "brickContainer": null,
       "ports": [],
-      "containedIn": "ahu"
+      "containedIn": null
     },
     {
       "id": "outdoor-air-damper",
       "template": "damper",
       "name": "Outdoor air damper",
-      "containedIn": "ahu",
+      "containedIn": null,
       "layout": {
-        "x": 80,
-        "y": 180
+        "x": 100,
+        "y": 260
       },
-      "brickContainer": "system",
+      "brickContainer": null,
       "ports": [
         {
           "id": "air-in",
           "medium": "air",
           "role": "inlet",
-          "mapsTo": {
-            "equipment": "ahu",
-            "port": "outdoor-air-in"
-          }
+          "boundaryRole": "outdoor-air"
         },
         {
           "id": "air-out",
@@ -262,21 +219,18 @@
       "id": "return-air-damper",
       "template": "damper",
       "name": "Return air damper",
-      "containedIn": "ahu",
+      "containedIn": null,
       "layout": {
-        "x": 80,
-        "y": 340
+        "x": 100,
+        "y": 500
       },
-      "brickContainer": "system",
+      "brickContainer": null,
       "ports": [
         {
           "id": "air-in",
           "medium": "air",
           "role": "inlet",
-          "mapsTo": {
-            "equipment": "ahu",
-            "port": "return-air-in"
-          }
+          "boundaryRole": "return-air"
         },
         {
           "id": "air-out",
@@ -290,8 +244,8 @@
       "template": "zone-air-space",
       "name": "Office air domain",
       "layout": {
-        "x": 1200,
-        "y": 240
+        "x": 2550,
+        "y": 380
       },
       "brickContainer": null,
       "ports": [
@@ -319,10 +273,10 @@
       "name": "VAV internal damper",
       "containedIn": "vav",
       "layout": {
-        "x": 1000,
-        "y": 350
+        "x": 2250,
+        "y": 540
       },
-      "brickContainer": "system",
+      "brickContainer": null,
       "ports": [
         {
           "id": "air-in",
@@ -349,10 +303,10 @@
       "template": "junction",
       "name": "Air branch splitter",
       "layout": {
-        "x": 540,
-        "y": 100
+        "x": 850,
+        "y": 380
       },
-      "brickContainer": "system",
+      "brickContainer": null,
       "ports": [
         {
           "id": "in",
@@ -370,17 +324,17 @@
           "role": "outlet"
         }
       ],
-      "containedIn": "ahu"
+      "containedIn": null
     },
     {
       "id": "air-merge",
       "template": "junction",
       "name": "Air branch merger",
       "layout": {
-        "x": 960,
-        "y": 100
+        "x": 1650,
+        "y": 430
       },
-      "brickContainer": "system",
+      "brickContainer": null,
       "ports": [
         {
           "id": "a",
@@ -396,23 +350,20 @@
           "id": "out",
           "medium": "air",
           "role": "outlet",
-          "mapsTo": {
-            "equipment": "ahu",
-            "port": "supply-air-out"
-          }
+          "boundaryRole": "supply-air"
         }
       ],
-      "containedIn": "ahu"
+      "containedIn": null
     },
     {
       "id": "coil-2",
       "template": "water-coil",
       "name": "Parallel chilled water coil",
       "layout": {
-        "x": 640,
-        "y": 400
+        "x": 1100,
+        "y": 620
       },
-      "brickContainer": "system",
+      "brickContainer": null,
       "ports": [
         {
           "id": "air-in",
@@ -435,17 +386,17 @@
           "role": "outlet"
         }
       ],
-      "containedIn": "ahu"
+      "containedIn": null
     },
     {
       "id": "fan-2",
       "template": "fan",
       "name": "Parallel branch supply fan",
       "layout": {
-        "x": 820,
-        "y": 400
+        "x": 1350,
+        "y": 620
       },
-      "brickContainer": "system",
+      "brickContainer": null,
       "ports": [
         {
           "id": "air-in",
@@ -458,17 +409,17 @@
           "role": "outlet"
         }
       ],
-      "containedIn": "ahu"
+      "containedIn": null
     },
     {
       "id": "valve-2",
       "template": "control-valve",
       "name": "Parallel coil valve",
       "layout": {
-        "x": 640,
-        "y": 700
+        "x": 850,
+        "y": 1200
       },
-      "brickContainer": "system",
+      "brickContainer": null,
       "ports": [
         {
           "id": "water-in",
@@ -481,26 +432,22 @@
           "role": "outlet"
         }
       ],
-      "containedIn": "ahu"
+      "containedIn": null
     },
     {
       "id": "water-split",
       "template": "junction",
       "name": "Water branch splitter",
       "layout": {
-        "x": 940,
-        "y": 560
+        "x": 600,
+        "y": 1000
       },
-      "brickContainer": "system",
+      "brickContainer": null,
       "ports": [
         {
           "id": "in",
           "medium": "water",
-          "role": "inlet",
-          "mapsTo": {
-            "equipment": "ahu",
-            "port": "chilled-water-in"
-          }
+          "role": "inlet"
         },
         {
           "id": "a",
@@ -513,17 +460,17 @@
           "role": "outlet"
         }
       ],
-      "containedIn": "ahu"
+      "containedIn": null
     },
     {
       "id": "water-merge",
       "template": "junction",
       "name": "Water branch merger",
       "layout": {
-        "x": 1140,
-        "y": 560
+        "x": 1650,
+        "y": 1100
       },
-      "brickContainer": "system",
+      "brickContainer": null,
       "ports": [
         {
           "id": "a",
@@ -538,24 +485,20 @@
         {
           "id": "out",
           "medium": "water",
-          "role": "outlet",
-          "mapsTo": {
-            "equipment": "ahu",
-            "port": "chilled-water-out"
-          }
+          "role": "outlet"
         }
       ],
-      "containedIn": "ahu"
+      "containedIn": null
     },
     {
       "id": "sensor-2",
       "template": "temperature-sensor",
       "name": "Parallel branch sensor",
       "layout": {
-        "x": 850,
-        "y": 400
+        "x": 1100,
+        "y": 800
       },
-      "brickContainer": "system",
+      "brickContainer": null,
       "ports": []
     }
   ],
@@ -587,8 +530,8 @@
     {
       "id": "c5",
       "from": {
-        "equipment": "ahu",
-        "port": "supply-air-out"
+        "equipment": "air-merge",
+        "port": "out"
       },
       "to": {
         "equipment": "vav",
@@ -627,10 +570,23 @@
         "port": "return-out"
       },
       "to": {
-        "equipment": "ahu",
-        "port": "return-air-in"
+        "equipment": "return-air-damper",
+        "port": "air-in"
       },
-      "route": []
+      "route": [
+        {
+          "x": 2810,
+          "y": 20
+        },
+        {
+          "x": 0,
+          "y": 20
+        },
+        {
+          "x": 0,
+          "y": 700
+        }
+      ]
     },
     {
       "id": "air-in-split",
@@ -723,10 +679,23 @@
         "port": "water-out"
       },
       "to": {
-        "equipment": "ahu",
-        "port": "chilled-water-in"
+        "equipment": "water-split",
+        "port": "in"
       },
-      "route": []
+      "route": [
+        {
+          "x": 1500,
+          "y": 1750
+        },
+        {
+          "x": 0,
+          "y": 1750
+        },
+        {
+          "x": 0,
+          "y": 1000
+        }
+      ]
     },
     {
       "id": "split-to-valve-a",
@@ -803,14 +772,27 @@
     {
       "id": "ahu-water-out-to-pump",
       "from": {
-        "equipment": "ahu",
-        "port": "chilled-water-out"
+        "equipment": "water-merge",
+        "port": "out"
       },
       "to": {
         "equipment": "chw-pump",
         "port": "water-in"
       },
-      "route": []
+      "route": [
+        {
+          "x": 2100,
+          "y": 1000
+        },
+        {
+          "x": 2100,
+          "y": 1600
+        },
+        {
+          "x": 1000,
+          "y": 1600
+        }
+      ]
     }
   ],
   "zones": [
@@ -924,24 +906,20 @@
       ]
     }
   ],
-  "brickContainers": [
+  "brickContainers": [],
+  "systems": [
     {
-      "id": "system",
-      "brickClassIri": "https://brickschema.org/schema/Brick#Air_Handling_Unit",
+      "id": "ahu",
       "name": "Air handling system",
       "members": [
-        "ahu",
         "mixing-box",
         "filter",
         "coil",
         "valve",
         "fan",
-        "chw-pump",
-        "vav",
         "sensor",
         "outdoor-air-damper",
         "return-air-damper",
-        "vav-damper",
         "air-split",
         "air-merge",
         "coil-2",
@@ -950,6 +928,28 @@
         "water-split",
         "water-merge",
         "sensor-2"
+      ],
+      "boundaryConnectionPoints": [
+        {
+          "equipment": "outdoor-air-damper",
+          "port": "air-in"
+        },
+        {
+          "equipment": "return-air-damper",
+          "port": "air-in"
+        },
+        {
+          "equipment": "air-merge",
+          "port": "out"
+        },
+        {
+          "equipment": "water-split",
+          "port": "in"
+        },
+        {
+          "equipment": "water-merge",
+          "port": "out"
+        }
       ]
     }
   ]

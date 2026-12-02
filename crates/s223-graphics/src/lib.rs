@@ -4,6 +4,8 @@ use pid_model::{Diagnostic, ProjectDocument, Severity};
 use s223_rdf::{Graph, QueryResults, RdfTerm};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
+mod groups;
+pub use groups::{BoundaryAnchor, SystemFrame};
 /// Scene coordinate used by symbols and route vertices.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]
@@ -47,7 +49,7 @@ pub struct Line {
 pub struct PointBinding {
     #[doc = "Property resource."]
     pub property_id: String,
-    #[doc = "Bound equipment resource."]
+    #[doc = "Bound equipment or logical System resource."]
     pub symbol_id: String,
     #[doc = "Display label."]
     pub label: String,
@@ -58,6 +60,8 @@ pub struct PointBinding {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct Scene {
+    /// Graph-derived logical System assembly frames.
+    pub groups: Vec<SystemFrame>,
     #[doc = "Scene width."]
     pub width: f64,
     #[doc = "Scene height."]
@@ -140,6 +144,7 @@ pub fn generate(graph: &Graph, project: &ProjectDocument) -> Result<Scene, Vec<D
             )]);
         }
     }
+    let groups = groups::frames(graph, &symbols)?;
     let mut lines = Vec::new();
     let edge_query = format!("SELECT ?c ?a ?b ?ownerA ?ownerB (EXISTS {{ ?a a <{ns}OutletConnectionPoint> }} AS ?outA) (EXISTS {{ ?b a <{ns}OutletConnectionPoint> }} AS ?outB) WHERE {{ ?c a <{ns}Connection> ; <{ns}connectsAt> ?a, ?b . FILTER(?a != ?b) ?ownerA <{ns}hasConnectionPoint> ?mappedA . ?mappedA <{ns}mapsTo>* ?a . FILTER NOT EXISTS {{ ?deeperA <{ns}mapsTo>+ ?mappedA . ?deeperOwnerA <{ns}hasConnectionPoint> ?deeperA . }} ?ownerB <{ns}hasConnectionPoint> ?mappedB . ?mappedB <{ns}mapsTo>* ?b . FILTER NOT EXISTS {{ ?deeperB <{ns}mapsTo>+ ?mappedB . ?deeperOwnerB <{ns}hasConnectionPoint> ?deeperB . }} FILTER(?ownerA != ?ownerB) }}", ns=s223_rdf::S223_NS);
     let QueryResults::Solutions(edges) = graph
@@ -162,7 +167,8 @@ pub fn generate(graph: &Graph, project: &ProjectDocument) -> Result<Scene, Vec<D
             matches!(row.get("outA"), Some(RdfTerm::Literal(value)) if value.value() == "true");
         let out_b =
             matches!(row.get("outB"), Some(RdfTerm::Literal(value)) if value.value() == "true");
-        let (from, to) = if out_a && !out_b || out_a == out_b && first <= second {
+        let forward = out_a && !out_b || out_a == out_b && first <= second;
+        let (from, to) = if forward {
             (first, second)
         } else {
             (second, first)
@@ -180,14 +186,28 @@ pub fn generate(graph: &Graph, project: &ProjectDocument) -> Result<Scene, Vec<D
             .connections
             .iter()
             .find(|c| id == format!("urn:pid:{}:entity:{}", project.project.id, c.id));
-        let start = Point {
+        let mut start = Point {
             x: a.x + 24.0,
             y: a.y + 16.0,
         };
-        let end = Point {
+        let mut end = Point {
             x: b.x + 24.0,
             y: b.y + 16.0,
         };
+        let (from_cp, to_cp) = if forward {
+            (&row[1], &row[2])
+        } else {
+            (&row[2], &row[1])
+        };
+        groups::snap_boundaries(
+            &groups,
+            &from,
+            &to,
+            &iri(&from_cp.to_string()),
+            &iri(&to_cp.to_string()),
+            &mut start,
+            &mut end,
+        );
         let mut path = vec![start.clone()];
         if let Some(route) = hint.filter(|connection| !connection.route.is_empty()) {
             path.extend(route.route.iter().map(|point| Point {
@@ -234,9 +254,11 @@ pub fn generate(graph: &Graph, project: &ProjectDocument) -> Result<Scene, Vec<D
         let row = property.map_err(|e| vec![d("GraphicsQueryFailed", e.to_string(), vec![])])?;
         let owner = iri(&row[0].to_string());
         let property_id = iri(&row[1].to_string());
-        let Some(symbol) = symbols.iter().find(|s| s.id == owner) else {
+        if !symbols.iter().any(|symbol| symbol.id == owner)
+            && !groups.iter().any(|group| group.id == owner)
+        {
             continue;
-        };
+        }
         let hint = project
             .properties
             .iter()
@@ -250,7 +272,7 @@ pub fn generate(graph: &Graph, project: &ProjectDocument) -> Result<Scene, Vec<D
             .unwrap_or_default();
         bindings.push(PointBinding {
             property_id,
-            symbol_id: symbol.id.clone(),
+            symbol_id: owner,
             label,
             unit_iri,
         });
@@ -294,6 +316,11 @@ pub fn generate(graph: &Graph, project: &ProjectDocument) -> Result<Scene, Vec<D
     // SVG labels use 14px sans-serif; reserve a conservative full em per character.
     let width = symbols
         .iter()
+        .filter(|symbol| {
+            !groups
+                .iter()
+                .any(|group| group.assembly_symbol_id.as_deref() == Some(symbol.id.as_str()))
+        })
         .map(|s| s.x + 14.0 * s.label.chars().count() as f64 + 24.0)
         .chain(
             lines
@@ -303,6 +330,11 @@ pub fn generate(graph: &Graph, project: &ProjectDocument) -> Result<Scene, Vec<D
         .fold(880.0, f64::max);
     let height = symbols
         .iter()
+        .filter(|symbol| {
+            !groups
+                .iter()
+                .any(|group| group.assembly_symbol_id.as_deref() == Some(symbol.id.as_str()))
+        })
         .map(|s| {
             s.y + 100.0 + 18.0 * bindings.iter().filter(|b| b.symbol_id == s.id).count() as f64
         })
@@ -312,8 +344,16 @@ pub fn generate(graph: &Graph, project: &ProjectDocument) -> Result<Scene, Vec<D
                 .flat_map(|line| line.path.iter().map(|point| point.y + 24.0)),
         )
         .fold(680.0, f64::max);
-    let (left, top) = origin(&symbols, &lines);
+    let (mut left, mut top) = origin(&symbols, &lines, &groups);
+    let (mut width, mut height) = (width, height);
+    for group in &groups {
+        left = left.min(group.x - 24.0);
+        top = top.min(group.y - 24.0);
+        width = width.max(group.x + group.width + 24.0);
+        height = height.max(group.y + group.height + 24.0);
+    }
     Ok(Scene {
+        groups,
         width: width - left,
         height: height - top,
         symbols,
@@ -322,9 +362,14 @@ pub fn generate(graph: &Graph, project: &ProjectDocument) -> Result<Scene, Vec<D
         diagnostics: vec![],
     })
 }
-fn origin(symbols: &[Symbol], lines: &[Line]) -> (f64, f64) {
+fn origin(symbols: &[Symbol], lines: &[Line], groups: &[SystemFrame]) -> (f64, f64) {
     let left = symbols
         .iter()
+        .filter(|symbol| {
+            !groups
+                .iter()
+                .any(|group| group.assembly_symbol_id.as_deref() == Some(symbol.id.as_str()))
+        })
         .map(|symbol| symbol.x)
         .chain(
             lines
@@ -334,6 +379,11 @@ fn origin(symbols: &[Symbol], lines: &[Line]) -> (f64, f64) {
         .fold(0.0, f64::min);
     let top = symbols
         .iter()
+        .filter(|symbol| {
+            !groups
+                .iter()
+                .any(|group| group.assembly_symbol_id.as_deref() == Some(symbol.id.as_str()))
+        })
         .map(|symbol| symbol.y)
         .chain(
             lines
@@ -356,11 +406,18 @@ pub fn escape_svg(text: &str) -> String {
 }
 /// Render a scene to a minimal SVG document with escaped content.
 pub fn to_svg(scene: &Scene) -> String {
-    let (left, top) = origin(&scene.symbols, &scene.lines);
+    let (mut left, mut top) = origin(&scene.symbols, &scene.lines, &scene.groups);
+    for group in &scene.groups {
+        left = left.min(group.x - 24.0);
+        top = top.min(group.y - 24.0);
+    }
     let mut out = format!(
         "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"{left} {top} {} {}\">",
         scene.width, scene.height
     );
+    for group in &scene.groups {
+        out.push_str(&groups::frame_svg(group));
+    }
     for l in &scene.lines {
         let points = l
             .path
@@ -375,6 +432,13 @@ pub fn to_svg(scene: &Scene) -> String {
         ));
     }
     for s in &scene.symbols {
+        if scene
+            .groups
+            .iter()
+            .any(|group| group.assembly_symbol_id.as_deref() == Some(s.id.as_str()))
+        {
+            continue;
+        }
         let glyph = match s.kind.as_str() {
             "Fan" => format!("<circle cx=\"{}\" cy=\"{}\" r=\"18\"/><path d=\"M {},{} l 12,-8 M {},{} l -4,14 M {},{} l -8,-10\"/>",s.x+24.0,s.y+18.0,s.x+24.0,s.y+18.0,s.x+24.0,s.y+18.0,s.x+24.0,s.y+18.0),
             "Damper" => format!("<rect x=\"{}\" y=\"{}\" width=\"48\" height=\"32\"/><path d=\"M {},{} l 38,-24\"/>",s.x,s.y,s.x+5.0,s.y+28.0),
@@ -404,5 +468,7 @@ fn d(code: &str, message: String, targets: Vec<String>) -> Diagnostic {
         targets,
     }
 }
+#[cfg(test)]
+mod group_tests;
 #[cfg(test)]
 mod tests;

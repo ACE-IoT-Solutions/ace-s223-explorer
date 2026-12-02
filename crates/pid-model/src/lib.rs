@@ -10,6 +10,7 @@ mod migration;
 mod observation;
 pub use import::{import_turtle, project_from_turtle, ImportResult};
 mod semantic;
+mod systems;
 pub use semantic::APP_NS;
 mod validation;
 pub use compiler::compile;
@@ -67,6 +68,10 @@ pub struct ProjectDocument {
     pub function_blocks: Vec<FunctionBlock>,
     /// Brick presentation containers.
     pub brick_containers: Vec<BrickContainer>,
+    /// Optional logical S223 systems; omitted to preserve legacy graph behavior.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub systems: Option<Vec<System>>,
 }
 
 /// Project metadata.
@@ -168,7 +173,7 @@ pub struct Point {
 pub struct Property {
     /// URI-safe id.
     pub id: String,
-    /// Equipment or zone id.
+    /// Equipment, System, or zone id.
     pub owner: String,
     /// Label.
     pub name: String,
@@ -198,7 +203,7 @@ pub struct Sensor {
 pub struct FunctionBlock {
     /// URI-safe id.
     pub id: String,
-    /// Equipment hosting the block.
+    /// Equipment or System hosting the block.
     pub equipment: String,
     /// Implementation class IRI.
     pub class_iri: String,
@@ -228,6 +233,25 @@ pub struct BrickContainer {
     pub members: Vec<String>,
 }
 
+/// Logical S223 System declaration.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
+#[serde(deny_unknown_fields, rename_all = "camelCase")]
+pub struct System {
+    /// URI-safe instance id.
+    pub id: String,
+    /// Human readable label.
+    pub name: String,
+    /// Direct equipment or nested System ids.
+    pub members: Vec<String>,
+    /// Equipment ports reachable through membership that define this System boundary.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub boundary_connection_points: Vec<Endpoint>,
+    /// Optional physical equipment that owns the rendered assembly frame.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional = nullable)]
+    pub assembly_equipment_id: Option<String>,
+}
+
 /// Return a structured parse error as a diagnostic-bearing error string.
 pub fn parse(json: &str) -> Result<ProjectDocument, String> {
     let doc: ProjectDocument =
@@ -248,6 +272,15 @@ pub fn stable_json(doc: &ProjectDocument) -> Result<String, serde_json::Error> {
     d.sensors.sort_by(|a, b| a.id.cmp(&b.id));
     d.function_blocks.sort_by(|a, b| a.id.cmp(&b.id));
     d.brick_containers.sort_by(|a, b| a.id.cmp(&b.id));
+    if let Some(systems) = &mut d.systems {
+        systems.sort_by(|a, b| a.id.cmp(&b.id));
+        for system in systems {
+            system.members.sort();
+            system
+                .boundary_connection_points
+                .sort_by(|a, b| (&a.equipment, &a.port).cmp(&(&b.equipment, &b.port)));
+        }
+    }
     for block in &mut d.function_blocks {
         block.bindings.sort_by(|a, b| a.port.cmp(&b.port));
     }

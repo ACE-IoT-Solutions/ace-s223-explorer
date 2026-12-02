@@ -284,6 +284,35 @@ pub(super) fn summarize(
         .map(|p| p.id.clone())
         .unwrap_or_default();
     let boundary_leaf = |role: &str| -> String {
+        let declared = project
+            .systems
+            .iter()
+            .flatten()
+            .flat_map(|system| {
+                system
+                    .boundary_connection_points
+                    .iter()
+                    .filter_map(|endpoint| {
+                        let port = project
+                            .equipment
+                            .iter()
+                            .find(|equipment| equipment.id == endpoint.equipment)?
+                            .ports
+                            .iter()
+                            .find(|port| port.id == endpoint.port)?;
+                        (port.boundary_role.as_deref() == Some(role))
+                            .then(|| mapped_component(project, &endpoint.equipment, &endpoint.port))
+                            .flatten()
+                    })
+            })
+            .collect::<std::collections::BTreeSet<_>>();
+        if !declared.is_empty() {
+            return if declared.len() == 1 {
+                declared.into_iter().next().unwrap()
+            } else {
+                String::new()
+            };
+        }
         (if ahus.len() == 1 { ahus.first() } else { None })
             .and_then(|ahu| {
                 ahu.ports

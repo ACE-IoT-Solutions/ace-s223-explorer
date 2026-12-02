@@ -1,11 +1,48 @@
 use super::*;
+#[test]
+fn logical_system_supply_measurement_selects_rule_without_aggregate_equipment() {
+    use oxigraph::model::{GraphName, NamedNode, Quad};
+    let project = pid_model::parse(include_str!(
+        "../../../examples/system-only-air-handler.json"
+    ))
+    .unwrap();
+    let mut graph = pid_model::compile(&project).unwrap();
+    assert!(matches!(
+        graph.query(&format!(
+            "ASK {{ ?equipment a <{}AirHandlingUnit> }}",
+            s223_rdf::S223_NS
+        )),
+        Ok(s223_rdf::QueryResults::Boolean(false))
+    ));
+    let rules = generate(&graph, &project).unwrap();
+    assert_eq!(rules.rules.len(), 1);
+    assert!(rules.diagnostics.is_empty());
+    let system = format!("urn:pid:{}:entity:ahu", project.project.id);
+    graph
+        .store_mut()
+        .remove(&Quad::new(
+            NamedNode::new(system).unwrap(),
+            NamedNode::new(format!("{}hasBoundaryConnectionPoint", s223_rdf::S223_NS)).unwrap(),
+            NamedNode::new(format!("urn:pid:{}:port:fan:air-out", project.project.id)).unwrap(),
+            GraphName::DefaultGraph,
+        ))
+        .unwrap();
+    let unavailable = generate(&graph, &project).unwrap();
+    assert!(unavailable.rules.is_empty());
+    assert!(unavailable
+        .diagnostics
+        .iter()
+        .any(|diagnostic| diagnostic.code == "FddMissingAirHandlingUnit"));
+}
 #[cfg(test)]
 mod generation_tests {
     use super::*;
     #[test]
     fn graph_topology_binds_rule_and_reports_missing_prerequisites() {
-        let project =
-            pid_model::parse(include_str!("../../../examples/single-duct-vav.json")).unwrap();
+        let project = pid_model::parse(include_str!(
+            "../../../examples/physical-air-handler-legacy.json"
+        ))
+        .unwrap();
         let graph = pid_model::compile(&project).unwrap();
         let generated = generate(&graph, &project).unwrap();
         assert_eq!(generated.rules.len(), 1);
@@ -33,8 +70,10 @@ mod negative_topology_tests {
     use oxigraph::model::{GraphName, NamedNode, Quad, Subject, Term};
     #[test]
     fn disconnected_coil_and_graph_unit_mismatch_do_not_generate_rules() {
-        let project =
-            pid_model::parse(include_str!("../../../examples/single-duct-vav.json")).unwrap();
+        let project = pid_model::parse(include_str!(
+            "../../../examples/physical-air-handler-legacy.json"
+        ))
+        .unwrap();
         let mut graph = pid_model::compile(&project).unwrap();
         for connection in &project.connections {
             let id = format!("urn:pid:{}:entity:{}", project.project.id, connection.id);

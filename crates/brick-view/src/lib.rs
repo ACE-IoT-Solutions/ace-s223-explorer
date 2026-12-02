@@ -87,6 +87,12 @@ pub fn generate(
             zone.name.clone(),
         );
     }
+    for system in project.systems.iter().flatten() {
+        labels.insert(
+            format!("urn:pid:{}:entity:{}", project.project.id, system.id),
+            system.name.clone(),
+        );
+    }
     let query=format!("SELECT ?s ?type WHERE {{ ?s <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?type . FILTER(STRSTARTS(STR(?type), \"{}\")) }}",s223_rdf::S223_NS);
     let mut entities = Vec::new();
     let mut diagnostics = Vec::new();
@@ -136,6 +142,7 @@ pub fn generate(
             "Coil" => Some("Heat_Exchanger".into()),
             "Filter" => Some("Filter".into()),
             "AirHandlingUnit" => Some("AHU".into()),
+            "System" => Some("System".into()),
             "Pump" => Some("Pump".into()),
             "PhysicalSpace" => Some(format!("{REC_NS}Space")),
             "DomainSpace" => {
@@ -202,7 +209,7 @@ pub fn generate(
         .collect();
     let mut relationships = Vec::new();
     let contains_query = format!(
-        "SELECT ?parent ?predicate ?child WHERE {{ {{ ?parent <{ns}contains> ?child . BIND(<{ns}contains> AS ?predicate) }} UNION {{ ?parent <{ns}encloses> ?child . BIND(<{ns}encloses> AS ?predicate) }} }}",
+        "SELECT ?parent ?predicate ?child WHERE {{ {{ ?parent <{ns}contains> ?child . BIND(<{ns}contains> AS ?predicate) }} UNION {{ ?parent <{ns}encloses> ?child . BIND(<{ns}encloses> AS ?predicate) }} UNION {{ ?parent <{ns}hasMember> ?child . BIND(<{ns}hasMember> AS ?predicate) }} }}",
         ns = s223_rdf::S223_NS
     );
     let QueryResults::Solutions(contained) = graph
@@ -223,7 +230,9 @@ pub fn generate(
         if classes.contains_key(&parent) && classes.contains_key(&child) {
             relationships.push(Relationship {
                 source_id: parent.clone(),
-                predicate_iri: if predicate.ends_with("encloses") {
+                predicate_iri: if predicate.ends_with("encloses")
+                    || predicate.ends_with("hasMember")
+                {
                     format!("{REC_NS}includes")
                 } else {
                     format!("{BRICK_NS}hasPart")

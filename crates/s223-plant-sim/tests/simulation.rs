@@ -133,9 +133,9 @@ fn topology_changes_segment_equations_and_unsupported_edges_diagnose() {
     let base_result = simulate(&base, request()).unwrap();
     let mut shorter = base.clone();
     shorter.equipment.retain(|e| e.id != "filter");
-    shorter.brick_containers[0]
-        .members
-        .retain(|id| id != "filter");
+    for system in shorter.systems.iter_mut().flatten() {
+        system.members.retain(|id| id != "filter");
+    }
     shorter.connections.retain(|c| c.id != "c2" && c.id != "c3");
     shorter.connections.push(pid_model::Connection {
         id: "c2-rewire".into(),
@@ -233,9 +233,6 @@ fn bound_valve_command_modulates_the_wet_path_flow() {
     spare.ports.clear();
     spare.contained_in = None;
     off_path.equipment.push(spare);
-    off_path.brick_containers[0]
-        .members
-        .push("off-path-valve".into());
     off_path
         .properties
         .iter_mut()
@@ -342,12 +339,12 @@ fn water_volume_and_loop_order_change_water_dynamics() {
         .iter_mut()
         .for_each(|connection| match connection.id.as_str() {
             "c6" => {
-                connection.to.equipment = "ahu".into();
-                connection.to.port = "chilled-water-in".into();
+                connection.to.equipment = "coil".into();
+                connection.to.port = "water-in".into();
             }
             "c7" => {
-                connection.from.equipment = "ahu".into();
-                connection.from.port = "chilled-water-out".into();
+                connection.from.equipment = "coil".into();
+                connection.from.port = "water-out".into();
                 connection.to.equipment = "valve".into();
                 connection.to.port = "water-in".into();
             }
@@ -370,105 +367,5 @@ fn water_volume_and_loop_order_change_water_dynamics() {
     assert!(reordered.water_energy_balance_residual_j.abs() < 1e-4);
 }
 
-#[test]
-fn topology_identity_comes_from_graph_links_not_fixture_ids() {
-    let mut project = fixture();
-    let entity_ids = project
-        .equipment
-        .iter()
-        .map(|e| e.id.clone())
-        .collect::<Vec<_>>();
-    let entity_map = entity_ids
-        .iter()
-        .enumerate()
-        .map(|(i, id)| (id.clone(), format!("renamed-equipment-{i}")))
-        .collect::<std::collections::BTreeMap<_, _>>();
-    let container_map = project
-        .brick_containers
-        .iter()
-        .enumerate()
-        .map(|(i, c)| (c.id.clone(), format!("renamed-container-{i}")))
-        .collect::<std::collections::BTreeMap<_, _>>();
-    let mut port_map = std::collections::BTreeMap::new();
-    for equipment in &mut project.equipment {
-        for (i, port) in equipment.ports.iter_mut().enumerate() {
-            port_map.insert(
-                (equipment.id.clone(), port.id.clone()),
-                format!("renamed-port-{i}"),
-            );
-            port.id = format!("renamed-port-{i}");
-        }
-    }
-    for equipment in &mut project.equipment {
-        let old_id = equipment.id.clone();
-        equipment.id = entity_map[&old_id].clone();
-        equipment.contained_in = equipment
-            .contained_in
-            .as_ref()
-            .map(|id| entity_map[id].clone());
-        equipment.brick_container = equipment
-            .brick_container
-            .as_ref()
-            .map(|id| container_map[id].clone());
-        for port in &mut equipment.ports {
-            if let Some(mapping) = &mut port.maps_to {
-                let old_target = mapping.equipment.clone();
-                let old_port = mapping.port.clone();
-                mapping.equipment = entity_map[&old_target].clone();
-                mapping.port = port_map[&(old_target, old_port)].clone();
-            }
-        }
-    }
-    for connection in &mut project.connections {
-        connection.id = format!("renamed-connection-{}", connection.id);
-        for endpoint in [&mut connection.from, &mut connection.to] {
-            let old_entity = endpoint.equipment.clone();
-            let old_port = endpoint.port.clone();
-            endpoint.equipment = entity_map[&old_entity].clone();
-            endpoint.port = port_map[&(old_entity, old_port)].clone();
-        }
-    }
-    for zone in &mut project.zones {
-        zone.air_space = zone.air_space.as_ref().map(|id| entity_map[id].clone());
-        zone.id = format!("renamed-{}", zone.id);
-    }
-    let property_map = project
-        .properties
-        .iter()
-        .enumerate()
-        .map(|(i, p)| (p.id.clone(), format!("renamed-property-{i}")))
-        .collect::<std::collections::BTreeMap<_, _>>();
-    for property in &mut project.properties {
-        if let Some(owner) = entity_map.get(&property.owner) {
-            property.owner = owner.clone();
-        }
-        property.id = property_map[&property.id].clone();
-    }
-    for (i, sensor) in project.sensors.iter_mut().enumerate() {
-        sensor.id = format!("renamed-sensor-{i}");
-        sensor.equipment = entity_map[&sensor.equipment].clone();
-        sensor.observes = property_map[&sensor.observes].clone();
-        sensor.property = property_map[&sensor.property].clone();
-    }
-    for (i, function) in project.function_blocks.iter_mut().enumerate() {
-        function.id = format!("renamed-function-{i}");
-        function.equipment = entity_map[&function.equipment].clone();
-        for binding in &mut function.bindings {
-            binding.property = property_map[&binding.property].clone();
-        }
-    }
-    for container in &mut project.brick_containers {
-        container.id = container_map[&container.id].clone();
-        for member in &mut container.members {
-            *member = entity_map[member].clone();
-        }
-    }
-    project.project.id = "renamed-project".into();
-    let result = simulate(&project, request()).unwrap();
-    assert!(result
-        .air_path
-        .iter()
-        .all(|id| id.starts_with("renamed-equipment-")));
-    assert!(result.mixer_id.starts_with("renamed-equipment-"));
-    assert!(result.zone_space_id.starts_with("renamed-equipment-"));
-}
+#[path = "support/identity.rs"]
+mod identity;

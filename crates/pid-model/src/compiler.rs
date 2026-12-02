@@ -120,5 +120,6 @@ pub fn compile(doc: &ProjectDocument) -> Result<s223_rdf::Graph, Vec<Diagnostic>
     crate::observation::emit(doc, &g)?;
     crate::semantic::emit_semantics(doc, &g)?;
     crate::hierarchy::emit(doc, &g)?;
+    crate::systems::emit(doc, &g)?;
     Ok(g)
 }

@@ -1,428 +1,415 @@
-<urn:pid:branched-air-water:port:coil:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:coil:air out" .
-<urn:pid:branched-air-water:entity:split-to-valve-a> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:split to valve a" .
-<urn:pid:branched-air-water:port:valve:water-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:valve-a-to-coil> .
-<urn:pid:branched-air-water:port:outdoor-air-damper:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:outdoor-air-damper> .
-<urn:pid:branched-air-water:port:chw-pump:water-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:chw pump:water out" .
-<urn:pid:branched-air-water:port:filter:air-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:c2> .
-<urn:pid:branched-air-water:entity:air-to-coil-a> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:air to coil a" .
-<urn:pid:branched-air-water:port:water-split:a> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:water split:a" .
-<urn:pid:branched-air-water:port:chw-pump:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:chw-pump> .
-<urn:pid:branched-air-water:port:chw-pump:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:pump-to-ahu-water-in> .
-<urn:pid:branched-air-water:port:valve:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:valve-a-to-coil> .
-<urn:pid:branched-air-water:port:air-split:in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:air-split> .
-<urn:pid:branched-air-water:port:vav:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:vav:air in" .
-<urn:pid:branched-air-water:port:chw-pump:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:ahu-water-out-to-pump> .
-<urn:pid:branched-air-water:port:water-merge:a> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil-a-to-water-merge> .
-<urn:pid:branched-air-water:port:outdoor-air-damper:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:outdoor air damper:air out" .
-<urn:pid:branched-air-water:port:zone-air-space:supply-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:zone-air-space> .
-<urn:pid:branched-air-water:port:water-split:a> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:split-to-valve-a> .
-<urn:pid:branched-air-water:entity:c1> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:c1" .
-<urn:pid:branched-air-water:port:return-air-damper:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:return-air-damper> .
-<urn:pid:branched-air-water:port:valve:water-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:valve:water out" .
-<urn:pid:branched-air-water:port:valve-2:water-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:valve 2:water in" .
-<urn:pid:branched-air-water:port:chw-pump:water-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:pump-to-ahu-water-in> .
-<urn:pid:branched-air-water:port:fan-2:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:fan-2> .
-<urn:pid:branched-air-water:port:mixing-box:return-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:mixing-box> .
-<urn:pid:branched-air-water:port:coil-2:water-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:valve-b-to-coil> .
-<urn:pid:branched-air-water:port:fan:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:fan> .
-<urn:pid:branched-air-water:port:mixing-box:return-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:mixing box:return in" .
-<urn:pid:branched-air-water:port:ahu:chilled-water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:ahu> .
-<urn:pid:branched-air-water:port:zone-air-space:supply-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:c10> .
-<urn:pid:branched-air-water:port:zone-air-space:supply-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:zone air space:supply in" .
-<urn:pid:branched-air-water:port:return-air-damper:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:return air damper:air out" .
-<urn:pid:branched-air-water:entity:air-in-split> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:air in split" .
-<urn:pid:branched-air-water:port:vav-damper:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:vav-damper> .
-<urn:pid:branched-air-water:port:water-split:b> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:split-to-valve-b> .
-<urn:pid:branched-air-water:port:fan-2:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:fan-2> .
-<urn:pid:branched-air-water:port:valve:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:split-to-valve-a> .
-<urn:pid:branched-air-water:port:zone-air-space:return-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:zone air space:return out" .
-<urn:pid:branched-air-water:port:ahu:chilled-water-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:pump-to-ahu-water-in> .
-<urn:pid:branched-air-water:port:ahu:return-air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:ahu:return air in" .
-<urn:pid:branched-air-water:port:mixing-box:outside-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:mixing box:outside in" .
-<urn:pid:branched-air-water:port:air-merge:a> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:air-merge> .
-<urn:pid:branched-air-water:port:ahu:supply-air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:c5> .
-<urn:pid:branched-air-water:entity:ahu-water-out-to-pump> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:ahu water out to pump" .
-<urn:pid:branched-air-water:port:valve:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:valve> .
-<urn:pid:branched-air-water:port:water-split:in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:water-split> .
-<urn:pid:branched-air-water:port:valve-2:water-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:valve-b-to-coil> .
-<urn:pid:branched-air-water:port:coil-2:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil-2> .
-<urn:pid:branched-air-water:port:ahu:chilled-water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:ahu> .
-<urn:pid:branched-air-water:port:vav:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:vav> .
-<urn:pid:branched-air-water:port:coil-2:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:coil 2:air out" .
-<urn:pid:branched-air-water:port:mixing-box:outside-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:c1> .
-<urn:pid:branched-air-water:port:fan-2:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:fan 2:air in" .
-<urn:pid:branched-air-water:port:ahu:supply-air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:ahu:supply air out" .
-<urn:pid:branched-air-water:port:coil:water-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:valve-a-to-coil> .
-<urn:pid:branched-air-water:port:water-merge:out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:water-merge> .
-<urn:pid:branched-air-water:port:zone-air-space:return-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:zone-air-space> .
-<urn:pid:branched-air-water:port:zone-air-space:exhaust-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:zone air space:exhaust out" .
-<urn:pid:branched-air-water:port:valve-2:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:split-to-valve-b> .
-<urn:pid:branched-air-water:entity:split-to-valve-b> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:split to valve b" .
-<urn:pid:branched-air-water:port:ahu:chilled-water-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:ahu:chilled water in" .
-<urn:pid:branched-air-water:port:filter:air-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:air-in-split> .
-<urn:pid:branched-air-water:port:coil-2:water-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:coil-2> .
-<urn:pid:branched-air-water:port:fan-2:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil-b-to-fan> .
-<urn:pid:branched-air-water:port:chw-pump:water-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:chw pump:water in" .
-<urn:pid:branched-air-water:port:water-merge:a> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:water-merge> .
-<urn:pid:branched-air-water:port:air-split:a> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:air split:a" .
-<urn:pid:branched-air-water:port:coil:water-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:coil> .
-<urn:pid:branched-air-water:port:air-merge:a> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:fan-a-to-merge> .
-<urn:pid:branched-air-water:port:vav:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:vav:air out" .
-<urn:pid:branched-air-water:port:water-merge:b> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil-b-to-water-merge> .
-<urn:pid:branched-air-water:port:coil:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:coil:air in" .
-<urn:pid:branched-air-water:port:vav:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:vav> .
-<urn:pid:branched-air-water:port:outdoor-air-damper:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:outdoor-air-damper> .
-<urn:pid:branched-air-water:port:chw-pump:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:chw-pump> .
-<urn:pid:branched-air-water:entity:c11> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:c11" .
-<urn:pid:branched-air-water:port:coil:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil> .
-<urn:pid:branched-air-water:port:coil-2:water-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:coil-b-to-water-merge> .
-<urn:pid:branched-air-water:port:coil:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil> .
-<urn:pid:branched-air-water:port:outdoor-air-damper:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:c1> .
-<urn:pid:branched-air-water:port:mixing-box:return-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:mixing-box> .
-<urn:pid:branched-air-water:port:coil-2:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil-2> .
-<urn:pid:branched-air-water:port:air-merge:b> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:fan-b-to-merge> .
-<urn:pid:branched-air-water:port:outdoor-air-damper:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:outdoor-air-damper> .
-<urn:pid:branched-air-water:port:valve:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:valve> .
-<urn:pid:branched-air-water:port:air-merge:out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:air-merge> .
-<urn:pid:branched-air-water:port:mixing-box:mixed-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:c2> .
-<urn:pid:branched-air-water:port:coil-2:water-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:coil 2:water out" .
-<urn:pid:branched-air-water:port:ahu:chilled-water-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:ahu> .
-<urn:pid:branched-air-water:port:water-merge:out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:water merge:out" .
-<urn:pid:branched-air-water:entity:cooling-loop> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:cooling loop" .
-<urn:pid:branched-air-water:port:coil-2:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:valve-b-to-coil> .
-<urn:pid:branched-air-water:port:coil-2:air-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:air-to-coil-b> .
-<urn:pid:branched-air-water:port:ahu:chilled-water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:ahu-water-out-to-pump> .
-<urn:pid:branched-air-water:port:water-merge:b> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:coil-b-to-water-merge> .
-<urn:pid:branched-air-water:entity:coil-a-to-fan> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:coil a to fan" .
-<urn:pid:branched-air-water:port:air-split:a> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:air-to-coil-a> .
-<urn:pid:branched-air-water:port:ahu:supply-air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:ahu> .
-<urn:pid:branched-air-water:port:fan-2:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:fan 2:air out" .
-<urn:pid:branched-air-water:port:filter:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:filter:air in" .
-<urn:pid:branched-air-water:port:outdoor-air-damper:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:outdoor air damper:air in" .
-<urn:pid:branched-air-water:port:outdoor-air-damper:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:outdoor-air-damper> .
-<urn:pid:branched-air-water:port:mixing-box:mixed-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:mixing-box> .
-<urn:pid:branched-air-water:port:fan-2:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:fan-2> .
-<urn:pid:branched-air-water:port:coil-2:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil-b-to-fan> .
-<urn:pid:branched-air-water:port:chw-pump:water-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:chw-pump> .
-<urn:pid:branched-air-water:entity:c2> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:c2" .
-<urn:pid:branched-air-water:port:vav-damper:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:vav-damper> .
-<urn:pid:branched-air-water:port:vav:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:vav> .
-<urn:pid:branched-air-water:port:vav:air-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:c10> .
-<urn:pid:branched-air-water:port:coil:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil> .
-<urn:pid:branched-air-water:port:water-split:a> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:water-split> .
-<urn:pid:branched-air-water:port:coil:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil-a-to-fan> .
-<urn:pid:branched-air-water:port:valve-2:water-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:valve-2> .
-<urn:pid:branched-air-water:entity:valve-b-to-coil> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:valve b to coil" .
-<urn:pid:branched-air-water:port:filter:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:c2> .
-<urn:pid:branched-air-water:port:ahu:chilled-water-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:ahu-water-out-to-pump> .
-<urn:pid:branched-air-water:port:air-merge:b> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:air-merge> .
-<urn:pid:branched-air-water:port:vav:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:c5> .
-<urn:pid:branched-air-water:port:mixing-box:mixed-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:mixing box:mixed out" .
-<urn:pid:branched-air-water:port:ahu:chilled-water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:pump-to-ahu-water-in> .
-<urn:pid:branched-air-water:port:air-split:b> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:air-to-coil-b> .
-<urn:pid:branched-air-water:port:filter:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:filter> .
-<urn:pid:branched-air-water:port:mixing-box:outside-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:c1> .
-<urn:pid:branched-air-water:entity:coil-b-to-water-merge> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:coil b to water merge" .
-<urn:pid:branched-air-water:port:mixing-box:return-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:c9> .
-<urn:pid:branched-air-water:port:water-merge:b> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:water-merge> .
-<urn:pid:branched-air-water:port:water-split:a> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:water-split> .
-<urn:pid:branched-air-water:port:valve-2:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:valve-2> .
-<urn:pid:branched-air-water:port:air-split:in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:air-in-split> .
-<urn:pid:branched-air-water:port:air-merge:out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:air-merge> .
+<urn:pid:branched-air-water:port:air-split:in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:air split:in" .
 <urn:pid:branched-air-water:port:water-merge:a> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:water-merge> .
-<urn:pid:branched-air-water:port:coil:water-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:coil-a-to-water-merge> .
-<urn:pid:branched-air-water:port:fan:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:fan> .
-<urn:pid:branched-air-water:port:fan:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:fan-a-to-merge> .
-<urn:pid:branched-air-water:port:air-split:b> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:air split:b" .
-<urn:pid:branched-air-water:port:air-merge:b> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:air merge:b" .
-<urn:pid:branched-air-water:port:coil:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:air-to-coil-a> .
-<urn:pid:branched-air-water:port:coil-2:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil-b-to-water-merge> .
-<urn:pid:branched-air-water:port:zone-air-space:return-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:c11> .
-<urn:pid:branched-air-water:port:coil:water-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:coil:water in" .
-<urn:pid:branched-air-water:port:coil:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:coil> .
-<urn:pid:branched-air-water:port:coil:air-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:coil-a-to-fan> .
-<urn:pid:branched-air-water:port:coil-2:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:coil-2> .
-<urn:pid:branched-air-water:port:coil-2:water-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:coil-2> .
-<urn:pid:branched-air-water:port:fan:air-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:fan-a-to-merge> .
-<urn:pid:branched-air-water:port:coil:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil> .
-<urn:pid:branched-air-water:port:ahu:return-air-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:c11> .
 <urn:pid:branched-air-water:port:vav-damper:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:vav damper:air out" .
-<urn:pid:branched-air-water:port:valve-2:water-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:split-to-valve-b> .
-<urn:pid:branched-air-water:port:air-merge:a> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:fan-a-to-merge> .
-<urn:pid:branched-air-water:port:fan:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:fan:air in" .
-<urn:pid:branched-air-water:port:air-split:a> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:air-split> .
-<urn:pid:branched-air-water:port:vav-damper:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:vav-damper> .
-<urn:pid:branched-air-water:port:vav:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:c10> .
-<urn:pid:branched-air-water:port:air-split:b> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:air-to-coil-b> .
-<urn:pid:branched-air-water:port:water-merge:b> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:water-merge> .
-<urn:pid:branched-air-water:entity:coil-a-to-water-merge> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:coil a to water merge" .
-<urn:pid:branched-air-water:port:air-merge:out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:air merge:out" .
-<urn:pid:branched-air-water:port:chw-pump:water-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:chw-pump> .
-<urn:pid:branched-air-water:port:mixing-box:outside-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:mixing-box> .
-<urn:pid:branched-air-water:port:air-split:in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:air-in-split> .
-<urn:pid:branched-air-water:port:mixing-box:mixed-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:mixing-box> .
-<urn:pid:branched-air-water:port:coil-2:air-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:coil-b-to-fan> .
-<urn:pid:branched-air-water:port:valve-2:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:valve-b-to-coil> .
-<urn:pid:branched-air-water:port:mixing-box:mixed-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:c2> .
-<urn:pid:branched-air-water:port:ahu:outdoor-air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:ahu:outdoor air in" .
-<urn:pid:branched-air-water:entity:fan-a-to-merge> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:fan a to merge" .
-<urn:pid:branched-air-water:entity:c5> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:c5" .
-<urn:pid:branched-air-water:port:coil:water-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:coil:water out" .
-<urn:pid:branched-air-water:port:valve:water-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:valve:water in" .
-<urn:pid:branched-air-water:port:water-merge:a> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:water merge:a" .
-<urn:pid:branched-air-water:port:water-split:b> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:water-split> .
-<urn:pid:branched-air-water:port:ahu:return-air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:c11> .
-<urn:pid:branched-air-water:port:filter:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:filter> .
-<urn:pid:branched-air-water:port:fan:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil-a-to-fan> .
-<urn:pid:branched-air-water:entity:air-to-coil-b> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:air to coil b" .
-<urn:pid:branched-air-water:port:coil-2:water-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:coil 2:water in" .
-<urn:pid:branched-air-water:port:vav:air-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:c5> .
-<urn:pid:branched-air-water:port:ahu:return-air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:ahu> .
-<urn:pid:branched-air-water:port:ahu:outdoor-air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:ahu> .
-<urn:pid:branched-air-water:entity:c9> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:c9" .
-<urn:pid:branched-air-water:port:zone-air-space:supply-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:c10> .
-<urn:pid:branched-air-water:port:fan:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:fan:air out" .
-<urn:pid:branched-air-water:entity:fan-b-to-merge> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:fan b to merge" .
-<urn:pid:branched-air-water:port:fan-2:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:fan-2> .
-<urn:pid:branched-air-water:port:valve-2:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:valve-2> .
-<urn:pid:branched-air-water:port:water-split:in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:water split:in" .
-<urn:pid:branched-air-water:entity:coil-b-to-fan> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:coil b to fan" .
 <urn:pid:branched-air-water:entity:valve-a-to-coil> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:valve a to coil" .
-<urn:pid:branched-air-water:port:coil-2:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil-2> .
-<urn:pid:branched-air-water:port:valve-2:water-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:valve 2:water out" .
-<urn:pid:branched-air-water:port:return-air-damper:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:return-air-damper> .
-<urn:pid:branched-air-water:port:chw-pump:water-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:ahu-water-out-to-pump> .
-<urn:pid:branched-air-water:port:water-split:b> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:water-split> .
-<urn:pid:branched-air-water:port:coil-2:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:air-to-coil-b> .
-<urn:pid:branched-air-water:entity:coil-2> <http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-HeatTransfer> .
-<urn:pid:branched-air-water:port:fan:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:fan> .
-<urn:pid:branched-air-water:port:coil:air-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:air-to-coil-a> .
-<urn:pid:branched-air-water:port:air-split:a> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:air-split> .
-<urn:pid:branched-air-water:port:water-merge:out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:water-merge> .
-<urn:pid:branched-air-water:port:ahu:return-air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:ahu> .
-<urn:pid:branched-air-water:port:air-split:b> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:air-split> .
-<urn:pid:branched-air-water:port:air-merge:a> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:air-merge> .
-<urn:pid:branched-air-water:entity:coil> <http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-HeatTransfer> .
-<urn:pid:branched-air-water:port:water-merge:b> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:water merge:b" .
-<urn:pid:branched-air-water:port:mixing-box:outside-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:mixing-box> .
-<urn:pid:branched-air-water:port:valve:water-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:valve> .
 <urn:pid:branched-air-water:port:water-split:b> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:split-to-valve-b> .
 <urn:pid:branched-air-water:port:valve-2:water-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:valve-2> .
-<urn:pid:branched-air-water:port:vav:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:vav> .
-<urn:pid:branched-air-water:port:ahu:supply-air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:ahu> .
-<urn:pid:branched-air-water:port:vav-damper:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:vav-damper> .
-<urn:pid:branched-air-water:port:valve:water-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:split-to-valve-a> .
-<urn:pid:branched-air-water:port:filter:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:filter> .
-<urn:pid:branched-air-water:port:coil:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:valve-a-to-coil> .
-<urn:pid:branched-air-water:port:zone-air-space:exhaust-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:zone-air-space> .
-<urn:pid:branched-air-water:port:air-split:a> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:air-to-coil-a> .
-<urn:pid:branched-air-water:port:air-split:in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:air split:in" .
-<urn:pid:branched-air-water:port:coil-2:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil-2> .
-<urn:pid:branched-air-water:port:zone-air-space:return-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:c11> .
-<urn:pid:branched-air-water:port:coil-2:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:coil 2:air in" .
-<urn:pid:branched-air-water:port:ahu:chilled-water-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:ahu:chilled water out" .
-<urn:pid:branched-air-water:port:air-merge:b> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:fan-b-to-merge> .
-<urn:pid:branched-air-water:port:return-air-damper:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:c9> .
-<urn:pid:branched-air-water:port:zone-air-space:exhaust-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:zone-air-space> .
-<urn:pid:branched-air-water:port:ahu:chilled-water-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:ahu> .
-<urn:pid:branched-air-water:port:air-split:b> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:air-split> .
-<urn:pid:branched-air-water:port:air-split:in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:air-split> .
-<urn:pid:branched-air-water:port:zone-air-space:supply-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:zone-air-space> .
-<urn:pid:branched-air-water:port:return-air-damper:air-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:c9> .
-<urn:pid:branched-air-water:port:coil:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:coil> .
-<urn:pid:branched-air-water:port:fan:air-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:coil-a-to-fan> .
-<urn:pid:branched-air-water:entity:pump-to-ahu-water-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:pump to ahu water in" .
-<urn:pid:branched-air-water:entity:c10> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:c10" .
-<urn:pid:branched-air-water:port:coil-2:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:coil-2> .
-<urn:pid:branched-air-water:port:return-air-damper:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:return air damper:air in" .
+<urn:pid:branched-air-water:port:fan:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:fan> .
+<urn:pid:branched-air-water:port:air-merge:a> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:fan-a-to-merge> .
 <urn:pid:branched-air-water:port:coil:water-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:coil> .
-<urn:pid:branched-air-water:port:fan-2:air-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:fan-b-to-merge> .
+<urn:pid:branched-air-water:port:water-merge:a> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:water-merge> .
+<urn:pid:branched-air-water:port:return-air-damper:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:c11> .
 <urn:pid:branched-air-water:port:air-merge:a> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:air merge:a" .
-<urn:pid:branched-air-water:port:filter:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:filter> .
-<urn:pid:branched-air-water:port:fan-2:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:fan-b-to-merge> .
-<urn:pid:branched-air-water:port:fan:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:fan> .
-<urn:pid:branched-air-water:port:water-split:a> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:split-to-valve-a> .
-<urn:pid:branched-air-water:port:water-split:b> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:water split:b" .
-<urn:pid:branched-air-water:port:return-air-damper:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:return-air-damper> .
-<urn:pid:branched-air-water:port:fan-2:air-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:coil-b-to-fan> .
-<urn:pid:branched-air-water:port:filter:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:air-in-split> .
-<urn:pid:branched-air-water:port:coil:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil-a-to-water-merge> .
-<urn:pid:branched-air-water:port:air-merge:b> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:air-merge> .
-<urn:pid:branched-air-water:port:water-split:in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:water-split> .
-<urn:pid:branched-air-water:port:zone-air-space:return-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:zone-air-space> .
-<urn:pid:branched-air-water:port:water-merge:a> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:coil-a-to-water-merge> .
-<urn:pid:branched-air-water:port:valve:water-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:valve> .
-<urn:pid:branched-air-water:port:ahu:supply-air-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:c5> .
-<urn:pid:branched-air-water:port:mixing-box:return-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:c9> .
+<urn:pid:branched-air-water:port:air-split:b> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:air-to-coil-b> .
+<urn:pid:branched-air-water:port:coil-2:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:coil 2:air in" .
+<urn:pid:branched-air-water:port:water-split:in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:pump-to-ahu-water-in> .
+<urn:pid:branched-air-water:port:fan:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:fan:air in" .
+<urn:pid:branched-air-water:port:chw-pump:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:ahu-water-out-to-pump> .
+<urn:pid:branched-air-water:entity:air-to-coil-a> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:air to coil a" .
+<urn:pid:branched-air-water:port:air-split:in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:air-in-split> .
+<urn:pid:branched-air-water:port:valve-2:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:valve-2> .
+<urn:pid:branched-air-water:port:fan:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:fan:air out" .
+<urn:pid:branched-air-water:port:coil-2:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:air-to-coil-b> .
+<urn:pid:branched-air-water:port:air-split:b> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:air-split> .
+<urn:pid:branched-air-water:entity:c11> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:c11" .
+<urn:pid:branched-air-water:port:zone-air-space:supply-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:zone-air-space> .
+<urn:pid:branched-air-water:entity:split-to-valve-b> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:split to valve b" .
+<urn:pid:branched-air-water:port:air-split:b> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:air-to-coil-b> .
+<urn:pid:branched-air-water:port:valve:water-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:valve-a-to-coil> .
+<urn:pid:branched-air-water:port:filter:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:filter> .
+<urn:pid:branched-air-water:port:valve:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:valve-a-to-coil> .
+<urn:pid:branched-air-water:port:coil:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil> .
+<urn:pid:branched-air-water:port:air-merge:out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:air-merge> .
+<urn:pid:branched-air-water:entity:coil-a-to-fan> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:coil a to fan" .
+<urn:pid:branched-air-water:port:return-air-damper:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:return air damper:air in" .
+<urn:pid:branched-air-water:port:vav:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:vav> .
+<urn:pid:branched-air-water:port:vav-damper:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:vav-damper> .
+<urn:pid:branched-air-water:port:coil-2:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil-b-to-water-merge> .
+<urn:pid:branched-air-water:entity:ahu-water-out-to-pump> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:ahu water out to pump" .
 <urn:pid:branched-air-water:entity:cooling-loop-2> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:cooling loop 2" .
-<urn:pid:branched-air-water:port:vav-damper:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:vav damper:air in" .
-<urn:pid:branched-air-water:port:ahu:outdoor-air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:ahu> .
+<urn:pid:branched-air-water:port:return-air-damper:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:return-air-damper> .
+<urn:pid:branched-air-water:port:return-air-damper:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:return-air-damper> .
+<urn:pid:branched-air-water:port:vav:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:c10> .
+<urn:pid:branched-air-water:port:air-split:in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:air-in-split> .
+<urn:pid:branched-air-water:port:coil-2:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil-2> .
+<urn:pid:branched-air-water:port:return-air-damper:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:c9> .
+<urn:pid:branched-air-water:port:water-split:in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:water-split> .
+<urn:pid:branched-air-water:port:fan-2:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:fan-2> .
+<urn:pid:branched-air-water:port:zone-air-space:return-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:zone-air-space> .
+<urn:pid:branched-air-water:entity:coil> <http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-HeatTransfer> .
+<urn:pid:branched-air-water:port:mixing-box:mixed-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:c2> .
+<urn:pid:branched-air-water:port:air-split:a> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:air-to-coil-a> .
+<urn:pid:branched-air-water:port:coil-2:water-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:coil 2:water out" .
+<urn:pid:branched-air-water:port:coil:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:coil:air in" .
+<urn:pid:branched-air-water:entity:coil-b-to-water-merge> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:coil b to water merge" .
+<urn:pid:branched-air-water:entity:pump-to-ahu-water-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:pump to ahu water in" .
+<urn:pid:branched-air-water:port:coil:water-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:coil-a-to-water-merge> .
+<urn:pid:branched-air-water:port:mixing-box:return-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:mixing-box> .
+<urn:pid:branched-air-water:entity:coil-b-to-fan> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:coil b to fan" .
+<urn:pid:branched-air-water:port:coil-2:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:coil-2> .
+<urn:pid:branched-air-water:port:fan-2:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:fan-b-to-merge> .
+<urn:pid:branched-air-water:port:coil-2:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil-2> .
+<urn:pid:branched-air-water:port:air-merge:b> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:air-merge> .
+<urn:pid:branched-air-water:port:coil:water-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:coil> .
+<urn:pid:branched-air-water:port:air-split:in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:air-split> .
+<urn:pid:branched-air-water:port:coil-2:water-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:coil-2> .
+<urn:pid:branched-air-water:port:valve:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:valve> .
 <urn:pid:branched-air-water:port:outdoor-air-damper:air-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:c1> .
-<urn:pid:branched-air-water:port:return-air-damper:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:return-air-damper> .
+<urn:pid:branched-air-water:port:valve:water-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:valve:water out" .
+<urn:pid:branched-air-water:port:coil:water-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:coil:water in" .
+<urn:pid:branched-air-water:port:vav:air-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:c10> .
+<urn:pid:branched-air-water:port:water-split:in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:water split:in" .
+<urn:pid:branched-air-water:port:air-split:b> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:air split:b" .
+<urn:pid:branched-air-water:port:filter:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:filter:air in" .
+<urn:pid:branched-air-water:port:water-split:in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:water-split> .
+<urn:pid:branched-air-water:port:water-split:b> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:water-split> .
+<urn:pid:branched-air-water:port:coil-2:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil-2> .
+<urn:pid:branched-air-water:port:air-merge:b> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:fan-b-to-merge> .
+<urn:pid:branched-air-water:port:valve-2:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:valve-2> .
+<urn:pid:branched-air-water:port:outdoor-air-damper:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:outdoor air damper:air in" .
+<urn:pid:branched-air-water:port:fan:air-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:coil-a-to-fan> .
+<urn:pid:branched-air-water:port:filter:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:filter> .
+<urn:pid:branched-air-water:port:vav-damper:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:vav-damper> .
+<urn:pid:branched-air-water:port:valve:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:valve> .
+<urn:pid:branched-air-water:port:fan-2:air-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:coil-b-to-fan> .
+<urn:pid:branched-air-water:port:water-merge:b> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:water-merge> .
+<urn:pid:branched-air-water:port:water-merge:a> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:water merge:a" .
+<urn:pid:branched-air-water:port:zone-air-space:return-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:zone air space:return out" .
+<urn:pid:branched-air-water:port:water-split:a> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:water-split> .
+<urn:pid:branched-air-water:port:air-merge:b> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:air-merge> .
+<urn:pid:branched-air-water:port:mixing-box:mixed-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:mixing box:mixed out" .
+<urn:pid:branched-air-water:port:water-split:b> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:split-to-valve-b> .
+<urn:pid:branched-air-water:port:coil-2:water-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:coil 2:water in" .
+<urn:pid:branched-air-water:port:valve:water-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:split-to-valve-a> .
+<urn:pid:branched-air-water:port:water-split:in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:pump-to-ahu-water-in> .
+<urn:pid:branched-air-water:port:vav:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:vav:air out" .
+<urn:pid:branched-air-water:port:water-split:b> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:water split:b" .
+<urn:pid:branched-air-water:entity:fan-b-to-merge> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:fan b to merge" .
+<urn:pid:branched-air-water:port:zone-air-space:exhaust-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:zone-air-space> .
+<urn:pid:branched-air-water:port:coil-2:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil-2> .
+<urn:pid:branched-air-water:port:coil-2:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:valve-b-to-coil> .
+<urn:pid:branched-air-water:port:air-merge:a> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:fan-a-to-merge> .
+<urn:pid:branched-air-water:port:air-merge:b> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:air merge:b" .
+<urn:pid:branched-air-water:port:chw-pump:water-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:pump-to-ahu-water-in> .
+<urn:pid:branched-air-water:port:coil:water-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:valve-a-to-coil> .
+<urn:pid:branched-air-water:port:water-split:a> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:water-split> .
+<urn:pid:branched-air-water:port:valve:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:split-to-valve-a> .
+<urn:pid:branched-air-water:port:zone-air-space:supply-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:c10> .
+<urn:pid:branched-air-water:port:valve:water-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:valve> .
+<urn:pid:branched-air-water:port:mixing-box:return-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:mixing box:return in" .
+<urn:pid:branched-air-water:port:zone-air-space:exhaust-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:zone air space:exhaust out" .
+<urn:pid:branched-air-water:port:coil-2:water-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:valve-b-to-coil> .
+<urn:pid:branched-air-water:port:chw-pump:water-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:chw pump:water in" .
+<urn:pid:branched-air-water:port:mixing-box:outside-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:mixing-box> .
+<urn:pid:branched-air-water:port:outdoor-air-damper:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:outdoor-air-damper> .
+<urn:pid:branched-air-water:port:vav-damper:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:vav-damper> .
+<urn:pid:branched-air-water:port:outdoor-air-damper:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:outdoor-air-damper> .
+<urn:pid:branched-air-water:port:filter:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:air-in-split> .
+<urn:pid:branched-air-water:entity:coil-a-to-water-merge> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:coil a to water merge" .
+<urn:pid:branched-air-water:port:water-merge:b> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil-b-to-water-merge> .
+<urn:pid:branched-air-water:entity:c5> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:c5" .
+<urn:pid:branched-air-water:port:return-air-damper:air-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:c11> .
+<urn:pid:branched-air-water:port:coil:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil> .
+<urn:pid:branched-air-water:entity:valve-b-to-coil> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:valve b to coil" .
+<urn:pid:branched-air-water:port:mixing-box:mixed-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:mixing-box> .
+<urn:pid:branched-air-water:port:water-split:a> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:water split:a" .
+<urn:pid:branched-air-water:port:mixing-box:outside-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:c1> .
+<urn:pid:branched-air-water:port:coil-2:air-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:air-to-coil-b> .
+<urn:pid:branched-air-water:port:coil-2:air-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:coil-b-to-fan> .
+<urn:pid:branched-air-water:port:valve-2:water-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:valve 2:water in" .
+<urn:pid:branched-air-water:port:mixing-box:return-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:c9> .
+<urn:pid:branched-air-water:port:air-merge:out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:air merge:out" .
+<urn:pid:branched-air-water:port:air-split:in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:air-split> .
+<urn:pid:branched-air-water:entity:c9> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:c9" .
+<urn:pid:branched-air-water:port:fan-2:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil-b-to-fan> .
+<urn:pid:branched-air-water:entity:coil-2> <http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-HeatTransfer> .
+<urn:pid:branched-air-water:port:air-split:a> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:air-split> .
+<urn:pid:branched-air-water:entity:split-to-valve-a> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:split to valve a" .
 <urn:pid:branched-air-water:port:filter:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:filter:air out" .
-<urn:pid:branched-air-water:entity:valve-b-to-coil> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:coil-2> .
-<urn:pid:branched-air-water:entity:zone-air-space> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:c10> .
-<urn:pid:branched-air-water:entity:fan-b-to-merge> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:air-merge> .
-<urn:pid:branched-air-water:entity:fan-2> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:coil-b-to-fan> .
-<urn:pid:branched-air-water:entity:outdoor-air-damper> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:c1> .
-<urn:pid:branched-air-water:entity:fan> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:fan-a-to-merge> .
-<urn:pid:branched-air-water:entity:coil> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:valve-a-to-coil> .
-<urn:pid:branched-air-water:entity:split-to-valve-b> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:valve-2> .
-<urn:pid:branched-air-water:entity:coil> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:air-to-coil-a> .
-<urn:pid:branched-air-water:entity:fan> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:coil-a-to-fan> .
-<urn:pid:branched-air-water:entity:filter> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:air-in-split> .
-<urn:pid:branched-air-water:entity:coil-b-to-fan> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:coil-2> .
-<urn:pid:branched-air-water:entity:coil-2> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:valve-b-to-coil> .
-<urn:pid:branched-air-water:entity:water-merge> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:coil-a-to-water-merge> .
-<urn:pid:branched-air-water:entity:pump-to-ahu-water-in> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:chw-pump> .
-<urn:pid:branched-air-water:entity:coil-b-to-water-merge> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:water-merge> .
-<urn:pid:branched-air-water:entity:air-to-coil-a> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:air-split> .
-<urn:pid:branched-air-water:entity:mixing-box> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:c1> .
-<urn:pid:branched-air-water:entity:ahu> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:pump-to-ahu-water-in> .
-<urn:pid:branched-air-water:entity:coil-b-to-fan> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:fan-2> .
-<urn:pid:branched-air-water:entity:coil-a-to-water-merge> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:coil> .
-<urn:pid:branched-air-water:entity:valve-2> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:valve-b-to-coil> .
-<urn:pid:branched-air-water:entity:fan-a-to-merge> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:air-merge> .
-<urn:pid:branched-air-water:entity:coil> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:coil-a-to-water-merge> .
-<urn:pid:branched-air-water:entity:split-to-valve-a> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:valve> .
-<urn:pid:branched-air-water:entity:ahu-water-out-to-pump> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:ahu> .
-<urn:pid:branched-air-water:entity:air-to-coil-b> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:air-split> .
-<urn:pid:branched-air-water:entity:mixing-box> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:c9> .
-<urn:pid:branched-air-water:entity:c1> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:mixing-box> .
-<urn:pid:branched-air-water:entity:mixing-box> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:c2> .
-<urn:pid:branched-air-water:entity:chw-pump> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:pump-to-ahu-water-in> .
-<urn:pid:branched-air-water:entity:vav> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:c5> .
-<urn:pid:branched-air-water:entity:valve-a-to-coil> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:coil> .
-<urn:pid:branched-air-water:entity:valve> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:split-to-valve-a> .
-<urn:pid:branched-air-water:entity:ahu> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:ahu-water-out-to-pump> .
-<urn:pid:branched-air-water:entity:c2> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:filter> .
-<urn:pid:branched-air-water:entity:return-air-damper> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:c9> .
-<urn:pid:branched-air-water:entity:fan-b-to-merge> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:fan-2> .
-<urn:pid:branched-air-water:entity:chw-pump> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:ahu-water-out-to-pump> .
-<urn:pid:branched-air-water:entity:c9> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:return-air-damper> .
-<urn:pid:branched-air-water:entity:valve-b-to-coil> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:valve-2> .
-<urn:pid:branched-air-water:entity:ahu> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:c5> .
-<urn:pid:branched-air-water:entity:valve-a-to-coil> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:valve> .
-<urn:pid:branched-air-water:entity:c11> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:ahu> .
-<urn:pid:branched-air-water:entity:ahu> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:c11> .
-<urn:pid:branched-air-water:entity:air-merge> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:fan-b-to-merge> .
-<urn:pid:branched-air-water:entity:ahu-water-out-to-pump> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:chw-pump> .
-<urn:pid:branched-air-water:entity:filter> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:c2> .
-<urn:pid:branched-air-water:entity:valve> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:valve-a-to-coil> .
-<urn:pid:branched-air-water:entity:c5> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:ahu> .
-<urn:pid:branched-air-water:entity:valve-2> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:split-to-valve-b> .
-<urn:pid:branched-air-water:entity:fan-a-to-merge> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:fan> .
-<urn:pid:branched-air-water:entity:air-split> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:air-to-coil-a> .
-<urn:pid:branched-air-water:entity:split-to-valve-b> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:water-split> .
-<urn:pid:branched-air-water:entity:water-merge> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:coil-b-to-water-merge> .
-<urn:pid:branched-air-water:entity:c10> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:vav> .
-<urn:pid:branched-air-water:entity:air-in-split> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:filter> .
-<urn:pid:branched-air-water:entity:c2> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:mixing-box> .
-<urn:pid:branched-air-water:entity:air-split> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:air-to-coil-b> .
-<urn:pid:branched-air-water:entity:c1> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:outdoor-air-damper> .
-<urn:pid:branched-air-water:entity:c10> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:zone-air-space> .
-<urn:pid:branched-air-water:entity:coil-a-to-fan> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:coil> .
-<urn:pid:branched-air-water:entity:air-to-coil-a> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:coil> .
-<urn:pid:branched-air-water:entity:c9> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:mixing-box> .
-<urn:pid:branched-air-water:entity:c5> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:vav> .
-<urn:pid:branched-air-water:entity:coil-2> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:coil-b-to-fan> .
-<urn:pid:branched-air-water:entity:coil-a-to-fan> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:fan> .
-<urn:pid:branched-air-water:entity:air-split> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:air-in-split> .
-<urn:pid:branched-air-water:entity:fan-2> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:fan-b-to-merge> .
-<urn:pid:branched-air-water:entity:zone-air-space> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:c11> .
-<urn:pid:branched-air-water:entity:air-in-split> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:air-split> .
-<urn:pid:branched-air-water:entity:split-to-valve-a> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:water-split> .
-<urn:pid:branched-air-water:entity:c11> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:zone-air-space> .
-<urn:pid:branched-air-water:entity:coil-b-to-water-merge> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:coil-2> .
+<urn:pid:branched-air-water:port:coil-2:water-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:coil-b-to-water-merge> .
+<urn:pid:branched-air-water:port:air-split:a> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:air split:a" .
+<urn:pid:branched-air-water:port:coil-2:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:coil-2> .
+<urn:pid:branched-air-water:port:return-air-damper:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:return-air-damper> .
+<urn:pid:branched-air-water:port:air-merge:b> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:fan-b-to-merge> .
+<urn:pid:branched-air-water:port:vav:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:vav> .
+<urn:pid:branched-air-water:port:coil:air-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:air-to-coil-a> .
+<urn:pid:branched-air-water:entity:air-to-coil-b> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:air to coil b" .
+<urn:pid:branched-air-water:port:outdoor-air-damper:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:outdoor-air-damper> .
+<urn:pid:branched-air-water:port:zone-air-space:exhaust-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:zone-air-space> .
+<urn:pid:branched-air-water:port:water-merge:a> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:coil-a-to-water-merge> .
+<urn:pid:branched-air-water:port:coil-2:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil-b-to-fan> .
+<urn:pid:branched-air-water:port:fan:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:fan-a-to-merge> .
+<urn:pid:branched-air-water:port:air-merge:out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:c5> .
+<urn:pid:branched-air-water:port:chw-pump:water-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:chw-pump> .
+<urn:pid:branched-air-water:port:outdoor-air-damper:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:c1> .
+<urn:pid:branched-air-water:port:filter:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:filter> .
+<urn:pid:branched-air-water:port:valve-2:water-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:valve-b-to-coil> .
+<urn:pid:branched-air-water:port:valve-2:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:split-to-valve-b> .
+<urn:pid:branched-air-water:port:coil:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil> .
+<urn:pid:branched-air-water:port:water-merge:b> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:water merge:b" .
+<urn:pid:branched-air-water:port:chw-pump:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:pump-to-ahu-water-in> .
+<urn:pid:branched-air-water:entity:c10> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:c10" .
+<urn:pid:branched-air-water:port:valve-2:water-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:valve 2:water out" .
+<urn:pid:branched-air-water:port:water-merge:out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:water merge:out" .
+<urn:pid:branched-air-water:port:coil:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil-a-to-water-merge> .
+<urn:pid:branched-air-water:port:air-split:a> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:air-split> .
+<urn:pid:branched-air-water:port:coil:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:coil:air out" .
+<urn:pid:branched-air-water:port:coil-2:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:coil 2:air out" .
+<urn:pid:branched-air-water:port:fan-2:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:fan-2> .
+<urn:pid:branched-air-water:entity:c2> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:c2" .
+<urn:pid:branched-air-water:port:valve:water-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:valve:water in" .
+<urn:pid:branched-air-water:port:outdoor-air-damper:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:outdoor air damper:air out" .
+<urn:pid:branched-air-water:port:mixing-box:outside-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:mixing box:outside in" .
+<urn:pid:branched-air-water:port:fan-2:air-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:fan-b-to-merge> .
+<urn:pid:branched-air-water:entity:cooling-loop> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:cooling loop" .
+<urn:pid:branched-air-water:port:vav-damper:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:vav damper:air in" .
+<urn:pid:branched-air-water:port:water-merge:out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:ahu-water-out-to-pump> .
+<urn:pid:branched-air-water:port:fan:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:fan> .
+<urn:pid:branched-air-water:port:zone-air-space:supply-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:c10> .
+<urn:pid:branched-air-water:port:water-merge:out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:water-merge> .
+<urn:pid:branched-air-water:port:air-split:a> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:air-to-coil-a> .
+<urn:pid:branched-air-water:port:coil:air-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:coil-a-to-fan> .
+<urn:pid:branched-air-water:port:mixing-box:outside-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:mixing-box> .
+<urn:pid:branched-air-water:port:chw-pump:water-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:chw pump:water out" .
+<urn:pid:branched-air-water:port:zone-air-space:supply-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:zone air space:supply in" .
+<urn:pid:branched-air-water:port:fan:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil-a-to-fan> .
+<urn:pid:branched-air-water:port:coil:water-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:coil:water out" .
+<urn:pid:branched-air-water:port:fan-2:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:fan 2:air in" .
+<urn:pid:branched-air-water:port:water-split:a> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:split-to-valve-a> .
+<urn:pid:branched-air-water:port:air-merge:out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:c5> .
+<urn:pid:branched-air-water:port:valve-2:water-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:split-to-valve-b> .
+<urn:pid:branched-air-water:port:filter:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:filter> .
+<urn:pid:branched-air-water:port:fan-2:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:fan 2:air out" .
+<urn:pid:branched-air-water:port:return-air-damper:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:return air damper:air out" .
+<urn:pid:branched-air-water:port:zone-air-space:return-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:c11> .
+<urn:pid:branched-air-water:port:vav:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:c5> .
+<urn:pid:branched-air-water:port:mixing-box:return-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:c9> .
+<urn:pid:branched-air-water:port:filter:air-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:air-in-split> .
+<urn:pid:branched-air-water:port:vav-damper:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:vav-damper> .
+<urn:pid:branched-air-water:port:chw-pump:water-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:ahu-water-out-to-pump> .
+<urn:pid:branched-air-water:entity:c1> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:c1" .
+<urn:pid:branched-air-water:port:coil:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil> .
+<urn:pid:branched-air-water:port:coil:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil-a-to-fan> .
+<urn:pid:branched-air-water:port:fan-2:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:fan-2> .
+<urn:pid:branched-air-water:port:water-split:a> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:split-to-valve-a> .
+<urn:pid:branched-air-water:port:fan:air-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:fan-a-to-merge> .
+<urn:pid:branched-air-water:port:chw-pump:water-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:chw-pump> .
+<urn:pid:branched-air-water:port:mixing-box:mixed-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:c2> .
+<urn:pid:branched-air-water:port:zone-air-space:return-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:zone-air-space> .
+<urn:pid:branched-air-water:port:vav:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:vav> .
+<urn:pid:branched-air-water:port:coil:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:coil> .
+<urn:pid:branched-air-water:port:mixing-box:outside-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:c1> .
+<urn:pid:branched-air-water:port:valve:water-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:valve> .
+<urn:pid:branched-air-water:port:water-merge:out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:water-merge> .
+<urn:pid:branched-air-water:port:air-merge:out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:air-merge> .
+<urn:pid:branched-air-water:port:chw-pump:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:chw-pump> .
+<urn:pid:branched-air-water:port:chw-pump:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:chw-pump> .
+<urn:pid:branched-air-water:port:coil-2:water-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:coil-2> .
+<urn:pid:branched-air-water:entity:fan-a-to-merge> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:fan a to merge" .
+<urn:pid:branched-air-water:port:mixing-box:mixed-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:mixing-box> .
+<urn:pid:branched-air-water:port:zone-air-space:supply-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:zone-air-space> .
+<urn:pid:branched-air-water:port:mixing-box:return-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:mixing-box> .
+<urn:pid:branched-air-water:port:coil:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:valve-a-to-coil> .
+<urn:pid:branched-air-water:port:valve-2:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:valve-b-to-coil> .
+<urn:pid:branched-air-water:port:air-merge:a> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:air-merge> .
+<urn:pid:branched-air-water:port:water-merge:a> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:coil-a-to-water-merge> .
+<urn:pid:branched-air-water:port:water-merge:out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:ahu-water-out-to-pump> .
+<urn:pid:branched-air-water:port:air-merge:a> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:air-merge> .
+<urn:pid:branched-air-water:port:vav:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:vav> .
+<urn:pid:branched-air-water:port:zone-air-space:return-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:c11> .
+<urn:pid:branched-air-water:port:coil:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:coil> .
+<urn:pid:branched-air-water:port:air-split:b> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:air-split> .
+<urn:pid:branched-air-water:port:filter:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:c2> .
+<urn:pid:branched-air-water:port:water-split:b> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:water-split> .
+<urn:pid:branched-air-water:port:return-air-damper:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:return-air-damper> .
+<urn:pid:branched-air-water:port:vav:air-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:c5> .
+<urn:pid:branched-air-water:port:outdoor-air-damper:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:outdoor-air-damper> .
+<urn:pid:branched-air-water:port:filter:air-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:c2> .
+<urn:pid:branched-air-water:port:return-air-damper:air-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:c9> .
+<urn:pid:branched-air-water:port:water-merge:b> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:water-merge> .
+<urn:pid:branched-air-water:port:coil:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:air-to-coil-a> .
+<urn:pid:branched-air-water:port:valve-2:water-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:valve-2> .
+<urn:pid:branched-air-water:port:fan:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:branched-air-water:entity:fan> .
+<urn:pid:branched-air-water:port:fan-2:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:fan-2> .
+<urn:pid:branched-air-water:port:vav:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:port:vav:air in" .
+<urn:pid:branched-air-water:port:water-merge:b> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:branched-air-water:entity:coil-b-to-water-merge> .
+<urn:pid:branched-air-water:entity:air-in-split> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:branched air water:entity:air in split" .
+<urn:pid:branched-air-water:port:fan:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:branched-air-water:entity:fan> .
 <urn:pid:branched-air-water:entity:vav> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:c10> .
-<urn:pid:branched-air-water:entity:coil-2> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:air-to-coil-b> .
-<urn:pid:branched-air-water:entity:coil-a-to-water-merge> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:water-merge> .
-<urn:pid:branched-air-water:entity:water-split> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:split-to-valve-a> .
-<urn:pid:branched-air-water:entity:air-merge> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:fan-a-to-merge> .
+<urn:pid:branched-air-water:entity:valve> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:valve-a-to-coil> .
+<urn:pid:branched-air-water:entity:coil-a-to-water-merge> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:coil> .
+<urn:pid:branched-air-water:entity:fan-b-to-merge> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:air-merge> .
 <urn:pid:branched-air-water:entity:coil-2> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:coil-b-to-water-merge> .
+<urn:pid:branched-air-water:entity:air-merge> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:c5> .
+<urn:pid:branched-air-water:entity:air-split> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:air-to-coil-a> .
+<urn:pid:branched-air-water:entity:filter> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:air-in-split> .
+<urn:pid:branched-air-water:entity:split-to-valve-a> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:valve> .
 <urn:pid:branched-air-water:entity:air-to-coil-b> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:coil-2> .
-<urn:pid:branched-air-water:entity:pump-to-ahu-water-in> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:ahu> .
-<urn:pid:branched-air-water:entity:coil> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:coil-a-to-fan> .
+<urn:pid:branched-air-water:entity:mixing-box> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:c2> .
+<urn:pid:branched-air-water:entity:c10> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:zone-air-space> .
+<urn:pid:branched-air-water:entity:fan-a-to-merge> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:fan> .
 <urn:pid:branched-air-water:entity:water-split> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:split-to-valve-b> .
-<urn:pid:branched-air-water:entity:ahu> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:zone-air-space> .
-<urn:pid:branched-air-water:entity:ahu> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:vav> .
-<urn:pid:branched-air-water:entity:coil-2> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:valve-2> .
-<urn:pid:branched-air-water:entity:vav> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:zone-air-space> .
-<urn:pid:branched-air-water:entity:air-split> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:coil> .
-<urn:pid:branched-air-water:entity:chw-pump> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:ahu> .
-<urn:pid:branched-air-water:entity:air-split> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:coil> .
-<urn:pid:branched-air-water:entity:coil-2> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:air-split> .
-<urn:pid:branched-air-water:entity:air-merge> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:fan> .
-<urn:pid:branched-air-water:entity:coil> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:water-merge> .
-<urn:pid:branched-air-water:entity:chw-pump> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:ahu> .
-<urn:pid:branched-air-water:entity:ahu> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:vav> .
-<urn:pid:branched-air-water:entity:mixing-box> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:outdoor-air-damper> .
-<urn:pid:branched-air-water:entity:water-split> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:valve> .
-<urn:pid:branched-air-water:entity:return-air-damper> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:mixing-box> .
-<urn:pid:branched-air-water:entity:fan> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:air-merge> .
-<urn:pid:branched-air-water:entity:air-split> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:filter> .
-<urn:pid:branched-air-water:entity:valve> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:coil> .
-<urn:pid:branched-air-water:entity:filter> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:air-split> .
+<urn:pid:branched-air-water:entity:c9> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:mixing-box> .
+<urn:pid:branched-air-water:entity:valve-a-to-coil> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:coil> .
+<urn:pid:branched-air-water:entity:coil-b-to-fan> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:coil-2> .
+<urn:pid:branched-air-water:entity:c5> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:air-merge> .
+<urn:pid:branched-air-water:entity:water-merge> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:coil-b-to-water-merge> .
+<urn:pid:branched-air-water:entity:fan> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:coil-a-to-fan> .
+<urn:pid:branched-air-water:entity:air-split> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:air-to-coil-b> .
+<urn:pid:branched-air-water:entity:return-air-damper> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:c11> .
+<urn:pid:branched-air-water:entity:c11> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:return-air-damper> .
+<urn:pid:branched-air-water:entity:c1> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:outdoor-air-damper> .
+<urn:pid:branched-air-water:entity:coil> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:air-to-coil-a> .
+<urn:pid:branched-air-water:entity:c5> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:vav> .
+<urn:pid:branched-air-water:entity:water-merge> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:ahu-water-out-to-pump> .
+<urn:pid:branched-air-water:entity:air-split> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:air-in-split> .
+<urn:pid:branched-air-water:entity:chw-pump> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:ahu-water-out-to-pump> .
+<urn:pid:branched-air-water:entity:valve-2> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:split-to-valve-b> .
+<urn:pid:branched-air-water:entity:mixing-box> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:c9> .
+<urn:pid:branched-air-water:entity:air-merge> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:fan-a-to-merge> .
+<urn:pid:branched-air-water:entity:air-merge> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:fan-b-to-merge> .
+<urn:pid:branched-air-water:entity:air-to-coil-b> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:air-split> .
+<urn:pid:branched-air-water:entity:zone-air-space> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:c10> .
+<urn:pid:branched-air-water:entity:c9> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:return-air-damper> .
+<urn:pid:branched-air-water:entity:vav> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:c5> .
+<urn:pid:branched-air-water:entity:coil-a-to-fan> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:fan> .
+<urn:pid:branched-air-water:entity:valve-b-to-coil> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:coil-2> .
+<urn:pid:branched-air-water:entity:coil> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:coil-a-to-water-merge> .
+<urn:pid:branched-air-water:entity:valve-a-to-coil> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:valve> .
+<urn:pid:branched-air-water:entity:fan-b-to-merge> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:fan-2> .
+<urn:pid:branched-air-water:entity:zone-air-space> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:c11> .
+<urn:pid:branched-air-water:entity:fan-a-to-merge> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:air-merge> .
+<urn:pid:branched-air-water:entity:air-to-coil-a> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:air-split> .
+<urn:pid:branched-air-water:entity:return-air-damper> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:c9> .
+<urn:pid:branched-air-water:entity:c1> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:mixing-box> .
+<urn:pid:branched-air-water:entity:air-to-coil-a> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:coil> .
+<urn:pid:branched-air-water:entity:split-to-valve-b> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:water-split> .
+<urn:pid:branched-air-water:entity:c2> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:filter> .
+<urn:pid:branched-air-water:entity:coil-2> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:air-to-coil-b> .
+<urn:pid:branched-air-water:entity:coil-2> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:valve-b-to-coil> .
+<urn:pid:branched-air-water:entity:air-in-split> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:filter> .
+<urn:pid:branched-air-water:entity:ahu-water-out-to-pump> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:water-merge> .
+<urn:pid:branched-air-water:entity:water-split> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:split-to-valve-a> .
+<urn:pid:branched-air-water:entity:coil> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:coil-a-to-fan> .
+<urn:pid:branched-air-water:entity:filter> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:c2> .
+<urn:pid:branched-air-water:entity:c10> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:vav> .
+<urn:pid:branched-air-water:entity:c2> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:mixing-box> .
+<urn:pid:branched-air-water:entity:outdoor-air-damper> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:c1> .
+<urn:pid:branched-air-water:entity:mixing-box> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:c1> .
+<urn:pid:branched-air-water:entity:valve> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:split-to-valve-a> .
+<urn:pid:branched-air-water:entity:split-to-valve-a> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:water-split> .
+<urn:pid:branched-air-water:entity:pump-to-ahu-water-in> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:chw-pump> .
+<urn:pid:branched-air-water:entity:coil-b-to-water-merge> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:coil-2> .
+<urn:pid:branched-air-water:entity:valve-b-to-coil> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:valve-2> .
+<urn:pid:branched-air-water:entity:coil-2> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:coil-b-to-fan> .
+<urn:pid:branched-air-water:entity:air-in-split> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:air-split> .
+<urn:pid:branched-air-water:entity:coil-a-to-fan> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:coil> .
+<urn:pid:branched-air-water:entity:split-to-valve-b> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:valve-2> .
+<urn:pid:branched-air-water:entity:valve-2> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:valve-b-to-coil> .
+<urn:pid:branched-air-water:entity:fan> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:fan-a-to-merge> .
+<urn:pid:branched-air-water:entity:water-merge> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:coil-a-to-water-merge> .
+<urn:pid:branched-air-water:entity:coil-b-to-fan> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:fan-2> .
+<urn:pid:branched-air-water:entity:c11> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:branched-air-water:entity:zone-air-space> .
+<urn:pid:branched-air-water:entity:pump-to-ahu-water-in> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:water-split> .
+<urn:pid:branched-air-water:entity:fan-2> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:coil-b-to-fan> .
+<urn:pid:branched-air-water:entity:coil-b-to-water-merge> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:water-merge> .
+<urn:pid:branched-air-water:entity:water-split> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:pump-to-ahu-water-in> .
+<urn:pid:branched-air-water:entity:chw-pump> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:pump-to-ahu-water-in> .
+<urn:pid:branched-air-water:entity:ahu-water-out-to-pump> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:chw-pump> .
+<urn:pid:branched-air-water:entity:coil-a-to-water-merge> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:branched-air-water:entity:water-merge> .
+<urn:pid:branched-air-water:entity:fan-2> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:fan-b-to-merge> .
+<urn:pid:branched-air-water:entity:coil> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:branched-air-water:entity:valve-a-to-coil> .
+<urn:pid:branched-air-water:entity:fan> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:coil> .
 <urn:pid:branched-air-water:entity:mixing-box> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:return-air-damper> .
-<urn:pid:branched-air-water:entity:coil> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:air-split> .
-<urn:pid:branched-air-water:entity:outdoor-air-damper> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:mixing-box> .
-<urn:pid:branched-air-water:entity:mixing-box> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:filter> .
+<urn:pid:branched-air-water:entity:valve-2> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:coil-2> .
+<urn:pid:branched-air-water:entity:water-merge> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:coil-2> .
+<urn:pid:branched-air-water:entity:water-merge> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:coil> .
+<urn:pid:branched-air-water:entity:chw-pump> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:water-merge> .
+<urn:pid:branched-air-water:entity:vav> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:zone-air-space> .
+<urn:pid:branched-air-water:entity:fan> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:coil> .
+<urn:pid:branched-air-water:entity:air-split> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:coil> .
+<urn:pid:branched-air-water:entity:coil-2> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:water-merge> .
+<urn:pid:branched-air-water:entity:chw-pump> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:water-split> .
+<urn:pid:branched-air-water:entity:filter> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:air-split> .
+<urn:pid:branched-air-water:entity:zone-air-space> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:vav> .
+<urn:pid:branched-air-water:entity:air-merge> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:vav> .
+<urn:pid:branched-air-water:entity:fan> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:air-merge> .
+<urn:pid:branched-air-water:entity:zone-air-space> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:return-air-damper> .
+<urn:pid:branched-air-water:entity:water-split> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:valve-2> .
+<urn:pid:branched-air-water:entity:chw-pump> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:water-split> .
+<urn:pid:branched-air-water:entity:valve> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:coil> .
+<urn:pid:branched-air-water:entity:air-split> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:coil-2> .
+<urn:pid:branched-air-water:entity:air-split> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:coil> .
 <urn:pid:branched-air-water:entity:coil-2> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:valve-2> .
-<urn:pid:branched-air-water:entity:valve-2> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:water-split> .
-<urn:pid:branched-air-water:entity:coil> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:water-merge> .
-<urn:pid:branched-air-water:entity:air-merge> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:fan> .
-<urn:pid:branched-air-water:entity:coil> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:valve> .
+<urn:pid:branched-air-water:entity:vav> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:zone-air-space> .
+<urn:pid:branched-air-water:entity:return-air-damper> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:mixing-box> .
+<urn:pid:branched-air-water:entity:water-split> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:valve> .
+<urn:pid:branched-air-water:entity:coil-2> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:water-merge> .
+<urn:pid:branched-air-water:entity:return-air-damper> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:zone-air-space> .
+<urn:pid:branched-air-water:entity:water-split> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:valve-2> .
+<urn:pid:branched-air-water:entity:water-split> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:valve> .
+<urn:pid:branched-air-water:entity:water-split> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:chw-pump> .
+<urn:pid:branched-air-water:entity:coil> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:valve> .
+<urn:pid:branched-air-water:entity:air-split> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:filter> .
+<urn:pid:branched-air-water:entity:mixing-box> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:outdoor-air-damper> .
+<urn:pid:branched-air-water:entity:water-split> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:chw-pump> .
+<urn:pid:branched-air-water:entity:mixing-box> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:return-air-damper> .
+<urn:pid:branched-air-water:entity:coil> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:water-merge> .
+<urn:pid:branched-air-water:entity:fan-2> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:coil-2> .
 <urn:pid:branched-air-water:entity:coil> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:air-split> .
 <urn:pid:branched-air-water:entity:filter> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:air-split> .
-<urn:pid:branched-air-water:entity:coil> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:valve> .
-<urn:pid:branched-air-water:entity:water-merge> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:coil> .
-<urn:pid:branched-air-water:entity:coil-2> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:water-merge> .
-<urn:pid:branched-air-water:entity:ahu> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:chw-pump> .
-<urn:pid:branched-air-water:entity:water-split> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:valve-2> .
-<urn:pid:branched-air-water:entity:fan-2> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:air-merge> .
-<urn:pid:branched-air-water:entity:coil-2> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:fan-2> .
-<urn:pid:branched-air-water:entity:air-split> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:filter> .
-<urn:pid:branched-air-water:entity:water-split> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:valve-2> .
-<urn:pid:branched-air-water:entity:water-merge> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:coil-2> .
-<urn:pid:branched-air-water:entity:filter> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:mixing-box> .
-<urn:pid:branched-air-water:entity:water-merge> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:coil-2> .
-<urn:pid:branched-air-water:entity:ahu> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:chw-pump> .
-<urn:pid:branched-air-water:entity:air-merge> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:fan-2> .
-<urn:pid:branched-air-water:entity:fan-2> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:coil-2> .
 <urn:pid:branched-air-water:entity:air-split> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:coil-2> .
-<urn:pid:branched-air-water:entity:chw-pump> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:ahu> .
-<urn:pid:branched-air-water:entity:zone-air-space> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:ahu> .
-<urn:pid:branched-air-water:entity:coil-2> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:water-merge> .
-<urn:pid:branched-air-water:entity:vav> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:ahu> .
-<urn:pid:branched-air-water:entity:zone-air-space> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:vav> .
-<urn:pid:branched-air-water:entity:outdoor-air-damper> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:mixing-box> .
-<urn:pid:branched-air-water:entity:water-split> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:valve> .
-<urn:pid:branched-air-water:entity:ahu> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:zone-air-space> .
+<urn:pid:branched-air-water:entity:valve> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:coil> .
+<urn:pid:branched-air-water:entity:water-merge> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:coil-2> .
+<urn:pid:branched-air-water:entity:valve-2> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:water-split> .
+<urn:pid:branched-air-water:entity:outdoor-air-damper> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:mixing-box> .
+<urn:pid:branched-air-water:entity:mixing-box> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:outdoor-air-damper> .
+<urn:pid:branched-air-water:entity:air-merge> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:vav> .
+<urn:pid:branched-air-water:entity:valve> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:water-split> .
+<urn:pid:branched-air-water:entity:filter> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:mixing-box> .
 <urn:pid:branched-air-water:entity:valve> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:water-split> .
-<urn:pid:branched-air-water:entity:fan> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:air-merge> .
+<urn:pid:branched-air-water:entity:coil-2> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:air-split> .
+<urn:pid:branched-air-water:entity:water-merge> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:chw-pump> .
+<urn:pid:branched-air-water:entity:air-merge> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:fan> .
+<urn:pid:branched-air-water:entity:mixing-box> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:filter> .
+<urn:pid:branched-air-water:entity:coil> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:valve> .
+<urn:pid:branched-air-water:entity:vav> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:air-merge> .
+<urn:pid:branched-air-water:entity:air-merge> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:fan-2> .
 <urn:pid:branched-air-water:entity:coil> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:fan> .
 <urn:pid:branched-air-water:entity:water-merge> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:coil> .
-<urn:pid:branched-air-water:entity:valve-2> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:coil-2> .
-<urn:pid:branched-air-water:entity:zone-air-space> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:vav> .
-<urn:pid:branched-air-water:entity:fan-2> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:coil-2> .
-<urn:pid:branched-air-water:entity:coil-2> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:air-split> .
-<urn:pid:branched-air-water:entity:fan> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:coil> .
-<urn:pid:branched-air-water:entity:filter> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:mixing-box> .
-<urn:pid:branched-air-water:entity:air-split> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:coil-2> .
-<urn:pid:branched-air-water:entity:valve> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:water-split> .
-<urn:pid:branched-air-water:entity:vav> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:zone-air-space> .
-<urn:pid:branched-air-water:entity:zone-air-space> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:ahu> .
-<urn:pid:branched-air-water:entity:mixing-box> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:outdoor-air-damper> .
-<urn:pid:branched-air-water:entity:mixing-box> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:return-air-damper> .
-<urn:pid:branched-air-water:entity:return-air-damper> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:mixing-box> .
-<urn:pid:branched-air-water:entity:air-merge> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:fan-2> .
-<urn:pid:branched-air-water:entity:coil-2> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:fan-2> .
-<urn:pid:branched-air-water:entity:valve> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:coil> .
+<urn:pid:branched-air-water:entity:coil> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:air-split> .
 <urn:pid:branched-air-water:entity:coil> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:fan> .
-<urn:pid:branched-air-water:entity:valve-2> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:water-split> .
-<urn:pid:branched-air-water:entity:valve-2> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:coil-2> .
-<urn:pid:branched-air-water:entity:vav> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:ahu> .
-<urn:pid:branched-air-water:entity:mixing-box> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:filter> .
+<urn:pid:branched-air-water:entity:air-split> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:filter> .
 <urn:pid:branched-air-water:entity:fan-2> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:air-merge> .
-<urn:pid:branched-air-water:entity:ahu> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:chw-pump> .
-<urn:pid:branched-air-water:entity:fan> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:coil> .
+<urn:pid:branched-air-water:entity:coil-2> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:fan-2> .
+<urn:pid:branched-air-water:entity:coil-2> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:air-split> .
+<urn:pid:branched-air-water:entity:coil-2> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:fan-2> .
+<urn:pid:branched-air-water:entity:valve-2> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:coil-2> .
+<urn:pid:branched-air-water:entity:coil> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:water-merge> .
+<urn:pid:branched-air-water:entity:water-merge> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:chw-pump> .
+<urn:pid:branched-air-water:entity:zone-air-space> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:vav> .
+<urn:pid:branched-air-water:entity:fan-2> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:coil-2> .
+<urn:pid:branched-air-water:entity:air-merge> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:fan> .
+<urn:pid:branched-air-water:entity:mixing-box> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:filter> .
+<urn:pid:branched-air-water:entity:outdoor-air-damper> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:mixing-box> .
+<urn:pid:branched-air-water:entity:coil-2> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:valve-2> .
+<urn:pid:branched-air-water:entity:air-merge> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:fan-2> .
+<urn:pid:branched-air-water:entity:fan-2> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:air-merge> .
+<urn:pid:branched-air-water:entity:filter> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:mixing-box> .
+<urn:pid:branched-air-water:entity:chw-pump> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:water-merge> .
+<urn:pid:branched-air-water:entity:valve-2> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:water-split> .
+<urn:pid:branched-air-water:entity:fan> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:air-merge> .
+<urn:pid:branched-air-water:entity:vav> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:branched-air-water:entity:air-merge> .
+<urn:pid:branched-air-water:entity:return-air-damper> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:mixing-box> .
+<urn:pid:branched-air-water:entity:return-air-damper> <http://data.ashrae.org/standard223#connected> <urn:pid:branched-air-water:entity:zone-air-space> .
+<urn:pid:branched-air-water:entity:zone-air-space> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:branched-air-water:entity:return-air-damper> .

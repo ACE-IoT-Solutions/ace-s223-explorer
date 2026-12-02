@@ -1,7 +1,57 @@
 use super::*;
 #[test]
+fn logical_system_projects_as_collection_with_graph_membership() {
+    let project = pid_model::parse(include_str!(
+        "../../../examples/system-only-air-handler.json"
+    ))
+    .unwrap();
+    let mut graph = pid_model::compile(&project).unwrap();
+    let artifact = generate(&graph, &project).unwrap();
+    let system = format!("urn:pid:{}:entity:ahu", project.project.id);
+    let fan = format!("urn:pid:{}:entity:fan", project.project.id);
+    let container = artifact
+        .containers
+        .iter()
+        .find(|container| container.source_id == system)
+        .unwrap();
+    assert_eq!(container.class_iri, format!("{BRICK_NS}System"));
+    assert!(container.members.contains(&fan));
+    assert!(!artifact
+        .entities
+        .iter()
+        .any(|entity| entity.class_iri == format!("{BRICK_NS}AHU")));
+    assert!(artifact
+        .relationships
+        .iter()
+        .any(|relation| relation.source_id == system
+            && relation.target_id == fan
+            && relation.predicate_iri == format!("{REC_NS}includes")));
+    let membership = graph
+        .store()
+        .iter()
+        .map(Result::unwrap)
+        .find(|quad| {
+            quad.subject.to_string() == format!("<{system}>")
+                && quad.predicate.as_str() == format!("{}hasMember", s223_rdf::S223_NS)
+                && quad.object.to_string() == format!("<{fan}>")
+        })
+        .unwrap();
+    graph.store_mut().remove(&membership).unwrap();
+    let changed = generate(&graph, &project).unwrap();
+    assert!(!changed
+        .containers
+        .iter()
+        .find(|container| container.source_id == system)
+        .unwrap()
+        .members
+        .contains(&fan));
+}
+#[test]
 fn projects_graph_and_reports_unmapped() {
-    let p = pid_model::parse(include_str!("../../../examples/single-duct-vav.json")).unwrap();
+    let p = pid_model::parse(include_str!(
+        "../../../examples/physical-air-handler-legacy.json"
+    ))
+    .unwrap();
     let g = pid_model::compile(&p).unwrap();
     let a = generate(&g, &p).unwrap();
     assert!(!a.entities.is_empty());
@@ -179,7 +229,10 @@ fn projects_graph_and_reports_unmapped() {
 
 #[test]
 fn multiple_types_never_choose_arbitrary_presentation_identity() {
-    let project = pid_model::parse(include_str!("../../../examples/single-duct-vav.json")).unwrap();
+    let project = pid_model::parse(include_str!(
+        "../../../examples/physical-air-handler-legacy.json"
+    ))
+    .unwrap();
     let graph = pid_model::compile(&project).unwrap();
     let source = "urn:pid:reference-vav:entity:fan";
     let rdf_type = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
