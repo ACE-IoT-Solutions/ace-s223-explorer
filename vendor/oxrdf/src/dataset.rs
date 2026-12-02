@@ -113,6 +113,40 @@ impl Dataset {
         Self::default()
     }
 
+    /// Creates a dataset from quads, building all indexes in bulk.
+    pub fn from_quads_bulk<'a>(quads: impl IntoIterator<Item = QuadRef<'a>>) -> Self {
+        let mut dataset = Self::default();
+        let mut encoded = Vec::new();
+        for quad in quads {
+            encoded.push(dataset.encode_quad(quad));
+        }
+        dataset.gspo = encoded
+            .iter()
+            .map(|(s, p, o, g)| (*g, *s, *p, o.clone()))
+            .collect();
+        dataset.gpos = encoded
+            .iter()
+            .map(|(s, p, o, g)| (*g, *p, o.clone(), *s))
+            .collect();
+        dataset.gosp = encoded
+            .iter()
+            .map(|(s, p, o, g)| (*g, o.clone(), *s, *p))
+            .collect();
+        dataset.spog = encoded
+            .iter()
+            .map(|(s, p, o, g)| (*s, *p, o.clone(), *g))
+            .collect();
+        dataset.posg = encoded
+            .iter()
+            .map(|(s, p, o, g)| (*p, o.clone(), *s, *g))
+            .collect();
+        dataset.ospg = encoded
+            .iter()
+            .map(|(s, p, o, g)| (o.clone(), *s, *p, *g))
+            .collect();
+        dataset
+    }
+
     /// Provides a read-only view on an [RDF graph](https://www.w3.org/TR/rdf11-concepts/#dfn-rdf-graph) contained in this dataset.
     ///
     /// ```
@@ -2072,5 +2106,82 @@ mod tests {
         expected.insert(QuadRef::new(&c14n2, &p, &c14n1, GraphNameRef::DefaultGraph));
         expected.insert(QuadRef::new(&c14n3, &p, &c14n0, GraphNameRef::DefaultGraph));
         assert_eq!(dataset, expected);
+    }
+}
+
+#[cfg(test)]
+mod bulk_build_tests {
+    use super::*;
+
+    #[test]
+    fn bulk_indexes_match_incremental_for_all_quad_shapes() {
+        let s = NamedNodeRef::new_unchecked("urn:s");
+        let p = NamedNodeRef::new_unchecked("urn:p");
+        let other_p = NamedNodeRef::new_unchecked("urn:q");
+        let object = NamedNodeRef::new_unchecked("urn:o");
+        let named_graph = NamedNodeRef::new_unchecked("urn:g");
+        let blank = BlankNodeRef::new_unchecked("b1");
+        let integer = NamedNodeRef::new_unchecked("http://www.w3.org/2001/XMLSchema#integer");
+        let lexical_01 = LiteralRef::new_typed_literal("01", integer);
+        let lexical_1 = LiteralRef::new_typed_literal("1", integer);
+        let input = [
+            QuadRef::new(s, p, object, GraphNameRef::DefaultGraph),
+            QuadRef::new(blank, p, lexical_01, GraphNameRef::NamedNode(named_graph)),
+            QuadRef::new(s, other_p, lexical_1, GraphNameRef::NamedNode(named_graph)),
+            QuadRef::new(s, p, object, GraphNameRef::DefaultGraph),
+        ];
+        let mut incremental = Dataset::new();
+        for quad in input {
+            incremental.insert(quad);
+        }
+        let bulk = Dataset::from_quads_bulk(input);
+        assert_eq!(bulk.len(), incremental.len());
+        let render_dataset = |dataset: &Dataset| {
+            let mut lines = dataset
+                .to_string()
+                .lines()
+                .map(str::to_owned)
+                .collect::<Vec<_>>();
+            lines.sort();
+            lines
+        };
+        assert_eq!(render_dataset(&bulk), render_dataset(&incremental));
+        let subjects = [
+            None,
+            Some(NamedOrBlankNodeRef::NamedNode(s)),
+            Some(NamedOrBlankNodeRef::BlankNode(blank)),
+        ];
+        let predicates = [None, Some(p), Some(other_p)];
+        let objects = [
+            None,
+            Some(TermRef::NamedNode(object)),
+            Some(TermRef::Literal(lexical_01)),
+            Some(TermRef::Literal(lexical_1)),
+        ];
+        let graphs = [
+            None,
+            Some(GraphNameRef::DefaultGraph),
+            Some(GraphNameRef::NamedNode(named_graph)),
+        ];
+        for subject in subjects {
+            for predicate in predicates {
+                for object in objects {
+                    for graph_name in graphs {
+                        let render = |dataset: &Dataset| {
+                            let mut quads = dataset
+                                .quads_for_pattern(subject, predicate, object, graph_name)
+                                .map(|quad| quad.to_string())
+                                .collect::<Vec<_>>();
+                            quads.sort();
+                            quads
+                        };
+                        assert_eq!(render(&bulk), render(&incremental));
+                    }
+                }
+            }
+        }
+        let empty = Dataset::from_quads_bulk(std::iter::empty());
+        assert!(empty.is_empty());
+        assert_eq!(empty.len(), 0);
     }
 }

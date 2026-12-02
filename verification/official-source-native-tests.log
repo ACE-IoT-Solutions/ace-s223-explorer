@@ -1,0 +1,50 @@
+   Compiling thiserror v2.0.21
+   Compiling serde v1.0.229
+   Compiling oxrdf v0.3.4 (/Users/acedrew/aceiot-projects/ace-s223-explorer/vendor/oxrdf)
+   Compiling oxsdatatypes v0.2.3 (/Users/acedrew/aceiot-projects/ace-s223-explorer/vendor/oxsdatatypes)
+   Compiling spargebra v0.4.7 (/Users/acedrew/aceiot-projects/ace-s223-explorer/vendor/spargebra)
+   Compiling oxrdfxml v0.2.4 (/Users/acedrew/aceiot-projects/ace-s223-explorer/vendor/oxrdfxml)
+   Compiling oxttl v0.2.4 (/Users/acedrew/aceiot-projects/ace-s223-explorer/vendor/oxttl)
+   Compiling oxjsonld v0.2.6 (/Users/acedrew/aceiot-projects/ace-s223-explorer/vendor/oxjsonld)
+   Compiling sparesults v0.3.4 (/Users/acedrew/aceiot-projects/ace-s223-explorer/vendor/sparesults)
+   Compiling shifty-algebra v0.5.1 (/Users/acedrew/aceiot-projects/ace-s223-explorer/vendor/shifty-algebra)
+   Compiling oxrdfio v0.2.6 (/Users/acedrew/aceiot-projects/ace-s223-explorer/vendor/oxrdfio)
+   Compiling shifty-repair v0.5.1
+   Compiling sparopt v0.3.7 (/Users/acedrew/aceiot-projects/ace-s223-explorer/vendor/sparopt)
+   Compiling spareval v0.2.7 (/Users/acedrew/aceiot-projects/ace-s223-explorer/vendor/spareval)
+   Compiling shifty-parse v0.5.1 (/Users/acedrew/aceiot-projects/ace-s223-explorer/vendor/shifty-parse)
+   Compiling shifty-opt v0.5.1 (/Users/acedrew/aceiot-projects/ace-s223-explorer/vendor/shifty-opt)
+   Compiling oxigraph v0.5.11 (/Users/acedrew/aceiot-projects/ace-s223-explorer/vendor/oxigraph)
+   Compiling s223-rdf v0.1.0 (/Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-rdf)
+   Compiling shifty-engine v0.5.1 (/Users/acedrew/aceiot-projects/ace-s223-explorer/vendor/shifty-engine)
+   Compiling s223-shacl v0.1.0 (/Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-shacl)
+    Finished `release` profile [optimized] target(s) in 15.52s
+     Running unittests src/lib.rs (target/release/build/s223-shacl/824dccebc89f0436/out/s223_shacl-824dccebc89f0436)
+
+running 11 tests
+test official_source::tests::decoder_rejects_truncated_artifacts ... ok
+test official_source::tests::decoder_preserves_distinct_numeric_lexical_forms ... ok
+test tests::applicability_follows_custom_subclass_chain_for_implicit_s223_shape ... ok
+test tests::unsupported_custom_targets_are_rejected_under_strict_policy ... ok
+test tests::warning_findings_remain_visible_and_fail_all_severity_conformance ... ok
+test tests::sparql_property_reports_do_not_fabricate_missing_value_nodes ... ok
+test tests::finite_inference_above_256_triples_reaches_its_fixpoint ... ok
+test tests::iri_generating_rules_fail_instead_of_returning_a_partial_fixpoint ... ok
+test tests::named_graph_models_are_rejected_explicitly ... ok
+test tests::official_shape_closure_compiles_and_no_model_is_not_applicable ... ok
+test tests::implicit_s223_class_shape_is_applicable_and_reports_missing_ports ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+     Running unittests src/bin/export-shapes.rs (target/release/build/s223-shacl/7ea19185a62f425d/out/export_shapes-7ea19185a62f425d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests s223_shacl
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

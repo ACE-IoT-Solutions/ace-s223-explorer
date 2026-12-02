@@ -18,6 +18,12 @@ sha1 = "=0.10.6"
 sha2 = "=0.10.9"
 md-5 = "=0.10.6"
 
+[build-dependencies]
+oxigraph = { version = "=0.5.11", default-features = false }
+oxrdf = { workspace = true, features = ["rdfc-10"] }
+sha2 = "=0.10.9"
+shifty-parse = { workspace = true }
+
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 oxigraph = { version = "=0.5.11", default-features = false, features = ["js"] }
 

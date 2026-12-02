@@ -1,7 +1,6 @@
 //! Production SHACL validation and SHACL-AF inference for ASHRAE 223.
 #![deny(missing_docs)]
 
-use oxigraph::io::{RdfFormat, RdfParser};
 use oxrdf::{NamedNodeRef, Term};
 use s223_rdf::Graph;
 use serde::{Deserialize, Serialize};
@@ -13,6 +12,8 @@ use std::collections::HashSet;
 use std::sync::Arc;
 use std::sync::OnceLock;
 use ts_rs::TS;
+
+mod official_source;
 
 const S223: &str = "http://data.ashrae.org/standard223#";
 
@@ -102,29 +103,7 @@ impl Engine {
     }
 
     fn load_official() -> Result<Self, EngineError> {
-        let mut loaded =
-            shifty_parse::load_turtle(include_str!("../../../ontology/223p.ttl").as_bytes(), None)
-                .map_err(err)?;
-        load_document(
-            &mut loaded.graph,
-            include_str!("../../../ontology/imports/qudt-all-3.4.0.ttl"),
-            RdfFormat::Turtle,
-        )?;
-        load_document(
-            &mut loaded.graph,
-            include_str!("../../../ontology/imports/shacl-2017.ttl"),
-            RdfFormat::Turtle,
-        )?;
-        load_document(
-            &mut loaded.graph,
-            include_str!("../../../ontology/imports/vaem.rdf"),
-            RdfFormat::RdfXml,
-        )?;
-        load_document(
-            &mut loaded.graph,
-            include_str!("../../../ontology/imports/skos.rdf"),
-            RdfFormat::RdfXml,
-        )?;
+        let loaded = official_source::load().map_err(EngineError)?;
         let compiled = shifty_engine::CompiledShapes::compile(loaded).map_err(err)?;
         let target_classes = applicability_classes(&compiled.source().graph);
         Ok(Self {
@@ -297,28 +276,6 @@ fn applicability_classes(graph: &oxrdf::Graph) -> HashSet<String> {
         }
     }
     classes
-}
-
-fn load_document(
-    graph: &mut oxrdf::Graph,
-    content: &str,
-    format: RdfFormat,
-) -> Result<(), EngineError> {
-    let quads = RdfParser::from_format(format)
-        .rename_blank_nodes()
-        .for_reader(content.as_bytes())
-        .collect::<Result<Vec<_>, _>>()
-        .map_err(err)?;
-    for quad in quads {
-        if !quad.graph_name.is_default_graph() {
-            return Err(EngineError(
-                "Official ontology imports must be RDF graphs, not datasets".into(),
-            ));
-        }
-        let triple = oxrdf::Triple::new(quad.subject, quad.predicate, quad.object);
-        graph.insert(&triple);
-    }
-    Ok(())
 }
 
 fn report_turtle(report: &shifty_engine::ValidationReport, compiled: &CompiledShapes) -> String {

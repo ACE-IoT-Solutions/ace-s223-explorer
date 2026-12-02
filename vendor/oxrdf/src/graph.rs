@@ -64,6 +64,20 @@ impl Graph {
         Self::default()
     }
 
+    /// Creates a graph from triples, building all indexes in bulk.
+    pub fn from_triples_bulk<'a>(triples: impl IntoIterator<Item = TripleRef<'a>>) -> Self {
+        Self {
+            dataset: Dataset::from_quads_bulk(triples.into_iter().map(|triple| {
+                QuadRef::new(
+                    triple.subject,
+                    triple.predicate,
+                    triple.object,
+                    GraphNameRef::DefaultGraph,
+                )
+            })),
+        }
+    }
+
     fn graph(&self) -> GraphView<'_> {
         self.dataset.graph(GraphNameRef::DefaultGraph)
     }
