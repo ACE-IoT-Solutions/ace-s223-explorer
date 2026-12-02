@@ -1,5 +1,8 @@
 import { computed, ref } from 'vue';
 import reference from '../../../examples/single-duct-vav.json';
+import branched from '../../../examples/branched-air-water.json';
+import referenceRequest from '../../../examples/simulation-request.json';
+import branchedRequest from '../../../examples/branched-simulation-request.json';
 import type { CompileResult, Diagnostic, EngineCapabilities, ProjectDocument, EquipmentTemplate, ControlImplementation } from '../types/project';
 import type { GeneratedArtifacts, SimulationEnvelope, SimulationRequest, Evaluation, PointSeries } from '../types/artifacts';
 import { compileProject, migrateProject, readCapabilities, readEquipmentCatalog, readControlCatalog, generateProjectArtifacts, evaluateFaults, simulateProject, stopSimulationWorker, importTurtle, validateTurtle } from './wasm';
@@ -19,6 +22,7 @@ export const controlCatalog = ref<ControlImplementation[]>([]);
 export const artifacts = ref<GeneratedArtifacts | null>(null);
 export const artifactState = ref('No generated views');
 export const simulation = ref<SimulationEnvelope | null>(null);
+export const simulationPreset = ref<SimulationRequest>(clone(referenceRequest));
 export const simulationState = ref('No simulation run');
 export const fddEvaluation = ref<Evaluation | null>(null);
 export const fddState = ref('No evaluation');
@@ -58,6 +62,7 @@ function persist() {
 
 export function updateProject(next: ProjectDocument) {
   if (JSON.stringify(next) === JSON.stringify(project.value)) return;
+  if (next.project.id !== project.value.project.id) simulationPreset.value = clone(referenceRequest);
   past.value = [...past.value.slice(-49), clone(project.value)];
   future.value = [];
   project.value = clone(next);
@@ -219,7 +224,8 @@ export async function runFdd(series: PointSeries[]) {
     if (token === fddGeneration) { fddEvaluation.value = { results: [], diagnostics: [{ code: 'EvaluationFailed', severity: 'error', message: String(error), targets: [] }] }; fddState.value = 'Evaluation failed'; }
   }
 }
-export function loadReference() { updateProject(clone(reference)); }
+export function loadReference() { updateProject(clone(reference)); simulationPreset.value = clone(referenceRequest); }
+export function loadBranched() { updateProject(clone(branched)); simulationPreset.value = clone(branchedRequest); }
 export function resetProject() {
   updateProject({ schema: 'pid-project-v1', project: { id: 'untitled', name: 'Untitled project' }, equipment: [], connections: [], zones: [], properties: [], sensors: [], functionBlocks: [], brickContainers: [] });
 }

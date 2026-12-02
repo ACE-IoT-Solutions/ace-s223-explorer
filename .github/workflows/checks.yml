@@ -13,6 +13,7 @@ jobs:
         with:
           toolchain: 1.85.0
           components: rustfmt
+      - uses: Swatinem/rust-cache@v2
       - name: Native tests at the declared minimum Rust version
         run: cargo test --workspace --release --locked
       - name: Check generated browser types
@@ -31,6 +32,7 @@ jobs:
         with:
           toolchain: 1.85.0
           targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
       - name: Check production workspace for WASM
         run: cargo check --workspace --target wasm32-unknown-unknown --locked
       - uses: actions/setup-node@v4

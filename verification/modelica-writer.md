@@ -1,5 +1,9 @@
 # Modelica writer verification
 
+This records the initial standalone writer stage. The later integrated
+[production handoff](a4-production.md) and [syntax check](a4-modelica.log)
+supersede its original integration gate.
+
 `crates/cdl-modelica` uses the published `cdl-model = 0.1.2` contract.
 
 Verified:
@@ -10,4 +14,8 @@ Supported: scalar Real/Integer/Boolean connectors, scalar literal parameters, na
 
 Explicitly rejected: unsupported arrays, expressions, enumeration values, extension classes, instance interface overrides, root parameter assignments, duplicate lowered class names and invalid identifiers.
 
-Not proven: OpenModelica parsing/simulation (no `omc` executable available), full Modelica semantics, generated S223/CDL integration. Consequently A8 remains incomplete.
+At this initial stage, generated S223/CDL integration was unverified and A8 was
+incomplete. The later production pipeline verifies graph-derived bindings,
+published CDL execution, CXF round-trip, and Modelica syntax with pymoca 0.9.3.
+OpenModelica simulation, full Modelica semantics, and external Buildings-library
+resolution/execution remain outside the evidence; no `omc` executable is present.

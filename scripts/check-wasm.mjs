@@ -22,6 +22,9 @@ const compiled = JSON.parse(compile_project(fixture));
 const compileMs=performance.now()-compileStarted;
 if (typeof compiled.turtle !== 'string') throw new Error(JSON.stringify(compiled));
 const referenceReport=compiled.semantic;
+for (const [field, name] of [['assertedTurtle', 'asserted'], ['inferredTurtle', 'inferred'], ['reportTurtle', 'report']]) {
+  fs.writeFileSync(new URL(`../verification/release-reference-${name}.ttl`, import.meta.url), referenceReport[field]);
+}
 const inferredLines=referenceReport?.inferredTurtle.trim().split('\n').filter(Boolean) ?? [];
 if (!referenceReport?.complete || !referenceReport.applicable || !referenceReport.conforms || referenceReport.issues.length || inferredLines.length!==238) throw new Error(`Reference semantic contract mismatch: ${JSON.stringify({conformance:compiled.semanticConformance,complete:referenceReport?.complete,applicable:referenceReport?.applicable,conforms:referenceReport?.conforms,issues:referenceReport?.issues?.length,inferred:inferredLines.length})}`);
 const validateStarted=performance.now();

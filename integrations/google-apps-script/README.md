@@ -10,8 +10,8 @@ mocked requests; no live spreadsheet endpoint has been deployed or tested.
 
 1. Create or select the destination Google Sheet, then open **Extensions → Apps Script** from that Sheet.
 2. Replace `Code.gs` and `appsscript.json` with the files in this directory.
-3. Save, select `setupQuizResults`, and run it. Authorize the current spreadsheet scope. This creates the **S223 Quiz Results** tab and its header row.
-4. Deploy as a **Web app**. Choose the execution identity and access audience that fit the deployment. Copy the deployment URL into the app's quiz-result endpoint setting.
+3. Save, select `setupQuizResults`, and run it from the Sheet's script editor. Authorize the Sheets scope. This creates the **S223 Quiz Results** tab and its header row, then stores this workbook's ID in server-side Script Properties.
+4. Deploy as a **Web app**. For this public portal's unauthenticated form POST, execute as the owner and grant access to the intended learners without an interactive Google sign-in. Copy the deployment URL into the app's quiz-result endpoint setting.
 5. Open the `/exec` URL with GET and confirm the health response has `ok: true`. Submit a test only to a Sheet you control.
 
 Set `VITE_QUIZ_RESULTS_ENDPOINT` in `web/.env.local` for a local build, using
@@ -19,9 +19,11 @@ Set `VITE_QUIZ_RESULTS_ENDPOINT` in `web/.env.local` for a local build, using
 `https://script.google.com/macros/s/DEPLOYMENT_ID/exec` URL; editor `/dev` URLs,
 credentials, query parameters and other hosts are rejected. Restart Vite or rebuild
 after changing the URL. The URL is public collection configuration, not a secret.
-The Pages build reads the repository Actions secret `QUIZ_RESULTS_ENDPOINT` and
-passes it to Vite during the build. A static deployment cannot read a later
-environment change without rebuilding.
+The Pages build uses the repository Actions secret `QUIZ_RESULTS_ENDPOINT` only
+when the repository variable `QUIZ_RESULTS_MODE` is explicitly set to `remote`.
+Otherwise it builds browser-local practice, including when an organization has
+an endpoint secret. Set both values after deploying and verifying this receiver.
+A static deployment cannot read a later environment change without rebuilding.
 
 The browser posts a form field containing the completed result. It reports
 **Results storage confirmed** only after a readable `ok: true` response containing
@@ -37,7 +39,13 @@ local-only consent and rounds instead of uploading old results. History summarie
 contain scores and bank versions without email. Progress and history are per
 browser, not an authenticated cross-device transcript.
 
-The project must be opened from the target spreadsheet. The manifest requests only `spreadsheets.currentonly`; the code uses the active bound workbook, validates headers, and never uses a spreadsheet ID. Use a dedicated spreadsheet/tab for these records.
+Setup runs from the target spreadsheet. Web requests open only the destination ID
+saved by setup; visitors cannot choose a workbook through the request payload.
+The manifest requires `spreadsheets` for `SpreadsheetApp.openById`. Google's
+[bound-script documentation](https://developers.google.com/apps-script/guides/bound#special_methods)
+states that active-document methods are unavailable when a bound script runs as
+a web app, so runtime requests do not use `getActiveSpreadsheet`. This permission
+is broader than the configured destination; use a dedicated results workbook.
 
 ## POST protocol
 

@@ -39,11 +39,25 @@ The published Open223 example yields 44 inferred triples, exactly isomorphic,
 and 11 findings from each engine. Counts are supplementary evidence; the graph
 comparison checks actual RDF terms modulo blank-node identity.
 
-The old failing model's strict report comparison intentionally remains failing:
-TopBraid omits unbound SPARQL `sh:value` and sometimes emits a generic outer
-shape message; Shifty emits the focus value and the nested interpolated SPARQL
-message. The independent Python report comparison on the published example
-matches Shifty's actionable fields. These report representation differences
-are recorded rather than silently discarded. The message priority rules are
-specified in [SHACL section 5.3.2](https://www.w3.org/TR/shacl/#sparql-constraints-results).
+Historical c67 candidate reports retain their original strict comparison failure.
+That candidate fabricated a focus `sh:value` for property-shape SPARQL results
+with no bound value. Production now omits that value, preserving the node-shape
+fallback and explicit `?value` bindings; see `shacl-report-value-regression.log`
+and `vendor/production-report-values.patch`. The A2/A11 native comparisons retain
+all actionable fields and match TopBraid's 10 and 16 findings respectively.
+Historical candidate artifacts are not rewritten to appear current.
+
+TopBraid sometimes emits a generic outer-shape message where the candidate emits
+the nested interpolated SPARQL message. The independent Python report comparison
+on the published A1 example matches the candidate's actionable fields. The
+message priority rules are specified in
+[SHACL section 5.3.2](https://www.w3.org/TR/shacl/#sparql-constraints-results).
 This corpus evidence does not establish universal SHACL conformance.
+
+The complete source closure is independently compared with Jena's direct parse
+of all five pinned documents in
+`production-closure-jena-native-comparison.json`: all 141,904 RDF 1.1 triples are
+isomorphic. The older RDFLib inventory of 141,913 counted nine plain/string-typed
+label pairs separately; `closure-rdf11-count-audit.json` records the correction.
+Export the current compiled source with `cargo run --release -p s223-shacl --bin
+export-shapes` and compare using `spikes/topbraid/ReferenceGraphComparison.java`.

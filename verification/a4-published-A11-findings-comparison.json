@@ -1,66 +1,8 @@
 {
-  "actionableFindingsMatch": false,
-  "scope": "focus/path/value/component/severity/message multiplicity; named source-shape identity; anonymous shape identity not compared",
+  "actionableFindingsMatch": true,
+  "scope": "focus/path/value/component/severity/message multiplicity; declared QName and angle-bracket URI display normalized; named source-shape identity; anonymous shape identity not compared",
   "referenceCount": 16,
   "candidateCount": 16,
-  "referenceOnly": [
-    {
-      "finding": [
-        "<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-water-out>",
-        "http://data.ashrae.org/standard223#connectsThrough",
-        "",
-        "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
-        "http://www.w3.org/ns/shacl#Info",
-        "anonymous",
-        [
-          "s223: `ConnectionPoint` mysystem:DualFanDualDuctHeatingAirHandlingUnit-water-out probably needs an association with a `Connection`, or use of `hasOptionalConnectionPoint` or `hasBoundaryConnectionPoint` qualifiers."
-        ]
-      ],
-      "count": 1
-    },
-    {
-      "finding": [
-        "<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-water-in>",
-        "http://data.ashrae.org/standard223#connectsThrough",
-        "",
-        "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
-        "http://www.w3.org/ns/shacl#Info",
-        "anonymous",
-        [
-          "s223: `ConnectionPoint` mysystem:DualFanDualDuctHeatingAirHandlingUnit-water-in probably needs an association with a `Connection`, or use of `hasOptionalConnectionPoint` or `hasBoundaryConnectionPoint` qualifiers."
-        ]
-      ],
-      "count": 1
-    }
-  ],
-  "candidateOnly": [
-    {
-      "finding": [
-        "<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-water-in>",
-        "http://data.ashrae.org/standard223#connectsThrough",
-        "<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-water-in>",
-        "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
-        "http://www.w3.org/ns/shacl#Info",
-        "anonymous",
-        [
-          "s223: `ConnectionPoint` http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-water-in probably needs an association with a `Connection`, or use of `hasOptionalConnectionPoint` or `hasBoundaryConnectionPoint` qualifiers."
-        ]
-      ],
-      "count": 1
-    },
-    {
-      "finding": [
-        "<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-water-out>",
-        "http://data.ashrae.org/standard223#connectsThrough",
-        "<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-water-out>",
-        "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
-        "http://www.w3.org/ns/shacl#Info",
-        "anonymous",
-        [
-          "s223: `ConnectionPoint` http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-water-out probably needs an association with a `Connection`, or use of `hasOptionalConnectionPoint` or `hasBoundaryConnectionPoint` qualifiers."
-        ]
-      ],
-      "count": 1
-    }
-  ]
+  "referenceOnly": [],
+  "candidateOnly": []
 }

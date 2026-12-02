@@ -1,6 +1,6 @@
 # Workstream A — Rust semantic and generation engine
 
-This is the executable workplan derived from [source plan](source-plan.md). A package is complete only when its acceptance evidence is recorded in `verification/`; a crate existing is insufficient. The production A4 integration is verified in [A0 feasibility](../../verification/a0-feasibility.md) and [A4 handoff](../../verification/a4-production.md). A9 general network support and release-wide acceptance remain explicit open items.
+This is the executable workplan derived from [source plan](source-plan.md). A package is complete only when its acceptance evidence is recorded in `verification/`; a crate existing is insufficient. The production A4 integration is verified in [A0 feasibility](../../verification/a0-feasibility.md) and [A4 handoff](../../verification/a4-production.md). A9 general-network native/WASM/browser acceptance is complete. Hosted release-wide CI remains a root-owned gate.
 
 ## A0 — Foundation and feasibility
 **Depends on:** none. **Size:** L. **Milestone:** M0.
@@ -66,8 +66,9 @@ Acceptance: generated CXF round-trips, `cdl-exec` compiles, Modelica syntax/bind
 **Depends on:** A3, A8. **Size:** XL. **Milestone:** M4.
 Goal: `s223-plant-sim` derives supported lumped mass/energy models and closes the CDL loop.
 - [x] Define supported equipment/topologies, units, timestep bounds and conservation checks.
-- [ ] Generalize supported equipment into arbitrary branching/multiple-system networks; the current solver accepts one two-stream AHU and one CHW ring and rejects unsupported branches with diagnostics. This original general-composability requirement is not complete.
-Evidence: [physics handoff](../../verification/a-generator-handoff.md), conservation and topology-mutation tests, and [actual inferred-pipeline runtime](../../verification/a4-wasm-runtime.json).
+- [x] Generalize supported components into branched/multiple-system air/water networks with explicit flow/thermal assumptions; native cases prove actual parallel coils, separate controls, multiple AHUs/zones/pumps, signed upwind flow and local/global conservation.
+- [x] Record actual branched WASM/native parity, complete browser/390px/a11y proof and independent two-controller Modelica syntax gates.
+Evidence: [general-network handoff](../../verification/a9-network-handoff.md), [strict parameter regressions](../../verification/parameter-targets.md), [actual native/WASM branch parity](../../verification/a9-wasm-parity.json), [production browser checks](../../verification/release-browser-production.log), and [Modelica syntax](../../verification/release-modelica.log).
 Acceptance: topology changes alter equations; mass/energy tests and controller response pass; unsupported topology produces diagnostics. Risks: stiffness and overclaiming physical fidelity.
 
 ## A10 — Browser boundary
@@ -87,6 +88,6 @@ Acceptance: clean checkout builds, CLI/browser outputs agree on reference fixtur
 
 - A0/A4: [production verdict](../../verification/a0-feasibility.md), [semantic profile](../../contracts/semantic-validation.md), actual packaged WASM and independent graph/report comparisons.
 - A1: [exact RDF audit](../../verification/rdf-lexical-audit.md), seven native interchange/query regressions and actual WASM lexical/cardinality regression. The dataset facade preserves RDF terms, named graphs and blank-node scopes.
-- A2/A3: [semantic mappings](../../contracts/semantic-mapping.md), immutable production reference corpus, nineteen compiler/migration tests and inferred export/import regression. Editor FunctionBlock maps to official Function with declared application metadata.
+- A2/A3: [semantic mappings](../../contracts/semantic-mapping.md), immutable production reference corpus, twenty compiler/migration tests and inferred export/import regression. Editor FunctionBlock maps to official Function with declared application metadata.
 - A5–A9: [generator/physical-model evidence](../../verification/a-generator-handoff.md), [graphics final audit](../../verification/graphics-final-review.json), full inferred-model pipeline, meaningful class/topology/numerical mutation tests, and published CDL execution. Modelica has independent syntax validation; external Buildings-library resolution/execution is not claimed.
-- A10/A11: generated TypeScript drift, twelve-package dependency boundary, 71 workspace tests under explicit Rust 1.85, actual native/WASM parity, 18 development and 14 production browser flows. [A4 handoff](../../verification/a4-production.md) records exact commands and metrics.
+- A10/A11: generated TypeScript drift, twelve-package dependency boundary, 104 workspace tests under explicit Rust 1.85, actual reference/branched native/WASM parity, 25 development and 24 production browser flows. [Local release evidence](../../verification/release-local.json) records current metrics; the [A4 handoff](../../verification/a4-production.md) preserves the earlier semantic integration stage.

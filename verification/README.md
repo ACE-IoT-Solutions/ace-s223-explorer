@@ -1,0 +1,26 @@
+# Verification evidence
+
+Evidence is tied to the inputs and engine build identified in each artifact.
+Historical spikes remain available for reproducibility; they do not replace a
+final release gate. A completed narrow test does not establish complete support
+for Standard 223 or commissioned building operation.
+
+| Area | Evidence and scope |
+| --- | --- |
+| Official source closure | [Complete Jena isomorphism](production-closure-jena-native-comparison.json): all 141,904 RDF 1.1 triples from the five pinned root/import documents match the production source graph. [Count audit](closure-rdf11-count-audit.json) explains the earlier RDFLib count. |
+| SHACL Core/SPARQL/AF | [Production profile and gates](a4-production.md), [feasibility verdict](a0-feasibility.md), [independent oracle reproduction](topbraid-reference.md). All root/imported shapes and severity levels participate; entry foci are the model's subjects and objects. |
+| RDF term preservation | [Lexical audit](rdf-lexical-audit.md), [native tests](rdf-lossless-tests.log), [actual WASM regression](rdf-lexical-runtime.json): lexical forms, cardinality, blank-node scope, named graphs, and atomic failures. |
+| Published models | [Immutable corpus](corpus), [actual packaged WASM measurements](published-models-wasm.json), and A1/A2/A11 inference/finding comparison JSON files. `scripts/check-reference-equivalence.py` requires exact inference graphs and actionable finding fields, including values and messages. |
+| Branched model semantics | [Independent TopBraid result](branched-network-final-topbraid/result.json): final immutable `fa44cbf27131` branched air/water model, 428 inferred triples, zero findings. Numerical behavior is a separate acceptance gate; the earlier `9bef` oracle remains historical. |
+| Toolchain | [Rust 1.85 backport](msrv185-backport.md), [upstream library tests](msrv185-upstream-lib-tests.log), exact source provenance and compatibility patches under `vendor/`. |
+| Graphics, FDD, CDL | [Generator handoff](a-generator-handoff.md), [graphics review](graphics-final-review.json), [Modelica evidence](modelica-writer.md). Modelica syntax and bindings were checked independently; external Buildings-library execution is not claimed. |
+| Portal authoring | [Browser handoff](b2-portal-handoff.md): editing, persistence, exchange, diagnostics, derived views, exports, worker behavior, keyboard/mobile interaction, and accessibility. |
+| Learning | [Content QA](c-learning-content.md), [five reproduced labs](c-labs-reproduction.md), generated quiz reviews, and content consistency tests. |
+| Quiz receiver | [Quiz behavior](b8-quiz.md), [web-context correction](receiver-web-context.md), and mocked validation/deduplication/storage tests. Live Google Sheets collection is not configured or claimed. |
+
+A9 numerical and browser acceptance is complete; see the
+[general-network handoff](a9-network-handoff.md), [strict parameter checks](parameter-targets.md),
+and [local release manifest](release-local.json). Hosted acceptance remains tracked
+in the [release record](release.md), which identifies the committed checkout,
+packaged WASM, native/browser results, and actual Pages deployment. Local build artifacts, browser traces, downloaded oracle jars,
+and expanded inference working files are intentionally ignored by Git.

@@ -48,3 +48,50 @@ CLI `validate-project` exits nonzero when exact SHACL conformance is false, even
 results. CLI `compile-project`, generation, and simulation use the graph usability policy
 (complete, applicable, and no violation), matching the WASM export gate; this preserves the report's
 exact `conforms` value without blocking warning-only models.
+
+## Composable plant inputs and traces
+
+`SimulationRequest.network` optionally supplies local `boundaryFlowsKgS`,
+`nodeThroughflowsKgS`, `splitWeights`, `nodeVolumesM3`, `coilConductanceRatios`,
+`pumpRatedFlowsKgS`, `edgeResistances` and `pumpHeads`; all types come from Rust.
+Boundary flows are signed injections/extractions. An explicit boundary map supplies
+that complete set; otherwise the legacy AHU adapter derives outdoor/exhaust rates
+from each resolved supply throughflow and `outdoorAirFraction`. Recirculating air
+needs a throughflow anchor. Split weights express prescribed air-flow ratios.
+Water uses relative linear conductances and ideal constant heads, calibrated to
+all-open pump ratings or explicitly supplied for multiple drivers. Valve commands
+change conductance, including exact closure. These are declared teaching
+assumptions, not hydraulic calibration inferred from S223.
+
+Network targets are validated before medium scoping. `splitWeights` accepts known
+air connections; `edgeResistances` accepts known water connections; pump heads and
+ratings accept water pump nodes; throughflow drivers accept air nodes. Boundary
+rates may identify either fluid, with only `air:`/`water:` qualifiers. Unknown IDs,
+wrong target kinds/media, invalid qualifiers and duplicate node aliases return
+targeted diagnostics. They are not silently ignored or overwritten.
+
+Qualify dual-medium node IDs as `air:ID` or `water:ID`. Per-node volume overrides
+apply to dynamic fluid volumes; prescribed DomainSpaces and ideal water reservoirs
+have no thermal storage and reject positive volume overrides. Their actual balancing
+energy and circulating mass are retained in named `boundaryExchanges`.
+
+Every `Sample` contains `propertyValues`, `nodeTemperaturesC`, `edgeMassFlowsKgS`
+and `controllerCommands`. The WASM point-series envelope maps each actual property
+value, with its unit and identity, rather than copying aggregate supply/command
+values across bindings. `nodeBalances` retains independently accumulated storage,
+advection, coupling, boundary energy and residuals. Signed flow uses its actual
+upstream state; thermal substeps include the sum of outgoing capacity rates and
+all coupled UA terms.
+
+Legacy `airPath`/`waterPath` fields are sorted node inventories, not traversal paths.
+Singular legacy IDs are empty for ambiguous multiple-system cases. Temperature and
+command scalar summaries have explicit `airSummaryLabel`, `waterSummaryLabel` and
+`controlSummaryLabel` metadata; a null label means the quantity is not applicable.
+Unmarked flat networks use labelled actual node means, not initial-input stand-ins.
+Per-property sparks display their individual scale, numeric range and time extent.
+
+The built-in `branched-air-water.json` plus `branched-simulation-request.json` runs
+parallel air and water coils with two separately bound controllers. The same general
+engine also accepts legacy requests and multiple independently anchored systems.
+A missing/conflicting driver condition is a targeted input diagnostic; unknown
+components remain unsupported explicitly.

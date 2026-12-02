@@ -9,21 +9,24 @@ const write = (path, text) => fs.writeFileSync(new URL(path, import.meta.url), t
 const bytes = fs.readFileSync(new URL('../web/pkg/s223_wasm_bg.wasm', import.meta.url));
 await init({ module_or_path: bytes });
 const results = [];
-for (const id of ['A2', 'A11']) {
+for (const id of ['A1', 'A2', 'A11']) {
   const name = id.replace('A', 'A-');
   const input = read(`../verification/corpus/open223-g36-${name}.ttl`);
   const pin = JSON.parse(read(`../verification/corpus/open223-g36-${name}.json`));
   const hash = createHash('sha256').update(input).digest('hex');
   if (hash !== pin.sha256) throw new Error(`${id}: published fixture checksum mismatch`);
-  const oracle = JSON.parse(read(`../verification/published-g36-${id}-topbraid/result.json`));
+  const oracleDirectory = id === 'A1' ? 'published-vav-topbraid' : `published-g36-${id}-topbraid`;
+  const outputPrefix = id === 'A1' ? 'a4-published' : `a4-published-${id}`;
+  const oracle = JSON.parse(read(`../verification/${oracleDirectory}/result.json`));
   if (oracle.dataSha256 !== hash) throw new Error(`${id}: oracle used a different input`);
+  if (oracle.validationRun !== true || oracle.globalSchedule !== true) throw new Error(`${id}: oracle did not run complete fixed-point inference and validation`);
   const start = performance.now();
   const output = JSON.parse(validate_turtle(input));
   const elapsedMs = Math.round(performance.now() - start);
   const report = output.semantic;
   if (!report?.complete || !report.applicable) throw new Error(`${id}: incomplete or inapplicable result: ${JSON.stringify(output)}`);
-  write(`../verification/a4-published-${id}-inferred.ttl`, report.inferredTurtle);
-  write(`../verification/a4-published-${id}-report.ttl`, report.reportTurtle);
+  write(`../verification/${outputPrefix}-inferred.ttl`, report.inferredTurtle);
+  write(`../verification/${outputPrefix}-report.ttl`, report.reportTurtle);
   const result = { model: pin.source, inputSha256: hash, elapsedMs, complete: report.complete,
     conforms: report.conforms, findings: report.issues.length,
     referenceConforms: oracle.conforms, referenceFindings: oracle.reportResults,

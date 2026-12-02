@@ -3,6 +3,21 @@ use super::*;
 pub(crate) fn validate(doc: &ProjectDocument) -> Vec<Diagnostic> {
     let mut diagnostics = Vec::new();
     for node in &doc.equipment {
+        if node.template == "junction" {
+            let media = node
+                .ports
+                .iter()
+                .map(|port| port.medium.as_str())
+                .collect::<std::collections::BTreeSet<_>>();
+            if media.len() != 1 {
+                diagnostics.push(diag(
+                    "InvalidJunctionMedium",
+                    Severity::Error,
+                    "A Junction must have one declared fluid medium shared by all its ports".into(),
+                    vec![node.id.clone()],
+                ));
+            }
+        }
         if let Some(parent) = &node.contained_in {
             if parent == &node.id
                 || !doc.equipment.iter().any(|candidate| {
@@ -153,7 +168,14 @@ pub(crate) fn emit(doc: &ProjectDocument, graph: &s223_rdf::Graph) -> Result<(),
                 .add_iri(
                     &format!("{base}{}", node.id),
                     &format!("{ns}hasMedium"),
-                    &format!("{ns}Fluid-Air"),
+                    &format!(
+                        "{ns}{}",
+                        if node.ports[0].medium == "water" {
+                            "Fluid-Water"
+                        } else {
+                            "Fluid-Air"
+                        }
+                    ),
                 )
                 .map_err(error)?;
         }

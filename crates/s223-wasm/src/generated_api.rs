@@ -444,44 +444,34 @@ fn trace_series(
     document: &ProjectDocument,
     result: &s223_plant_sim::SimulationResult,
 ) -> Vec<s223_fdd::PointSeries> {
-    let Some(function) = document.function_blocks.first() else {
-        return vec![];
-    };
-    let mut series = Vec::new();
-    for binding in &function.bindings {
-        let Some(property) = document
-            .properties
-            .iter()
-            .find(|property| property.id == binding.property)
-        else {
-            continue;
-        };
-        let setpoint = property
-            .value
-            .as_deref()
-            .and_then(|value| value.parse::<f64>().ok());
-        let samples = result
-            .samples
-            .iter()
-            .filter_map(|sample| {
-                let value = match binding.port.as_str() {
-                    "u_m" => Some(sample.supply_air_c),
-                    "y" => Some(sample.cooling_command),
-                    "u_s" => setpoint,
-                    _ => None,
-                }?;
-                Some(s223_fdd::Sample {
-                    timestamp: sample.time_seconds.round() as i64,
-                    value,
+    let mut series = result
+        .property_metadata
+        .iter()
+        .map(|property| {
+            let samples = result
+                .samples
+                .iter()
+                .filter_map(|sample| {
+                    sample
+                        .property_values
+                        .get(&property.property_id)
+                        .map(|value| s223_fdd::Sample {
+                            timestamp: sample.time_seconds.round() as i64,
+                            value: *value,
+                        })
                 })
-            })
-            .collect();
-        series.push(s223_fdd::PointSeries {
-            property_id: format!("urn:pid:{}:entity:{}", document.project.id, property.id),
-            unit_iri: property.unit.clone(),
-            samples,
-        });
-    }
+                .collect();
+            s223_fdd::PointSeries {
+                property_id: format!(
+                    "urn:pid:{}:entity:{}",
+                    document.project.id, property.property_id
+                ),
+                unit_iri: property.unit.clone(),
+                samples,
+            }
+        })
+        .collect::<Vec<_>>();
     series.sort_by(|a, b| a.property_id.cmp(&b.property_id));
+    series.dedup_by(|a, b| a.property_id == b.property_id);
     series
 }

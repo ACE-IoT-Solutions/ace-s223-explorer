@@ -1,0 +1,52 @@
+{
+  "runtime": "Node WebAssembly",
+  "wasmSha256": "4849587c6a7cc248fc788e25f8976bd77cfc23a078f37f40dc78b65e3c9ff062",
+  "projectSha256": "9711b29d2730c62595a141761b492d7ae833ec86d9958e8cbc59c3dd8c9a5f3b",
+  "requestSha256": "cd3e67e2cb681ae063a09a6a82e66ae8274569c1b3defbed1f42321e119c34cf",
+  "initializeMs": 20,
+  "compileMs": 1118,
+  "validateTurtleMs": 324,
+  "generationMs": 341,
+  "simulationMs": 352,
+  "bytes": 15903642,
+  "gzipBytes": 3410898,
+  "elapsedMs": 6768,
+  "turtleBytes": 72404,
+  "semantic": {
+    "conforms": true,
+    "complete": true,
+    "applicable": true,
+    "issues": 0,
+    "inferredTriples": 238
+  },
+  "nativeParity": true,
+  "invalidInputGuard": true,
+  "generatedArtifacts": true,
+  "closedLoopSimulation": true,
+  "simulationSamples": 61,
+  "energyBalanceResidualJ": 2.7939677238464355e-9,
+  "waterEnergyBalanceResidualJ": -9.313225746154785e-10,
+  "combinedEnergyBalanceResidualJ": 1.862645149230957e-9,
+  "mixedAirC": 25.2,
+  "actuatedValveId": "valve",
+  "capabilities": {
+    "generators": [
+      "brick",
+      "graphics",
+      "fdd",
+      "cdl",
+      "modelica"
+    ],
+    "schema": "pid-project-v1",
+    "semanticConformance": "reported-per-graph",
+    "shaclSupported": [
+      "SHACL Core",
+      "SHACL-SPARQL",
+      "SHACL-AF rules"
+    ],
+    "shaclUnsupported": [],
+    "simulation": true,
+    "simulationScope": "graph-derived-branched-air-water-networks-with-explicit-flow-and-thermal-boundaries",
+    "validation": "official-shacl-core-sparql-shacl-af"
+  }
+}

@@ -183,7 +183,7 @@ pub fn control_catalog() -> String {
 #[wasm_bindgen]
 pub fn capabilities() -> String {
     let coverage = s223_shacl::coverage();
-    serde_json::json!({"schema":"pid-project-v1","validation":"official-shacl-core-sparql-shacl-af","semanticConformance":"reported-per-graph","shaclSupported":coverage.supported,"shaclUnsupported":coverage.unsupported,"generators":["brick","graphics","fdd","cdl","modelica"],"simulation":true,"simulationScope":"two-stream-ahu-with-lumped-air-water-and-prescribed-zone-boundary"}).to_string()
+    serde_json::json!({"schema":"pid-project-v1","validation":"official-shacl-core-sparql-shacl-af","semanticConformance":"reported-per-graph","shaclSupported":coverage.supported,"shaclUnsupported":coverage.unsupported,"generators":["brick","graphics","fdd","cdl","modelica"],"simulation":true,"simulationScope":"graph-derived-branched-air-water-networks-with-explicit-flow-and-thermal-boundaries"}).to_string()
 }
 
 #[cfg(test)]

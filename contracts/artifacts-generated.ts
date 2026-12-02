@@ -5,93 +5,93 @@ import type { Scene } from './scene-generated';
 import type { RuleSet, PointSeries } from './fdd-generated';
 import type { SimulationResult } from './simulation-generated';
 import type { SemanticReport } from './semantic-generated';
-export type PropertyBinding = { 
+export type PropertyBinding = {
 /**
  * Source Function identifier, disambiguating multiple control loops.
  */
-functionId: string, 
+functionId: string,
 /**
  * Exact root CDL connector name.
  */
-cdlPort: string, 
+cdlPort: string,
 /**
  * Stable editor property identifier.
  */
-propertyId: string, 
+propertyId: string,
 /**
  * Function connector key such as `u_m` or `y`.
  */
-portName: string, 
+portName: string,
 /**
  * Input or output direction relative to the Function.
  */
 direction: string, };
 
-export type CdlArtifact = { 
+export type CdlArtifact = {
 /**
  * Compacted CXF JSON-LD text.
  */
-cxfJson: string, 
+cxfJson: string,
 /**
  * Modelica block source text.
  */
-modelica: string, 
+modelica: string,
 /**
  * Source property mappings to control connectors.
  */
 bindings: Array<PropertyBinding>, };
 
-export type GeneratedArtifacts = { 
+export type GeneratedArtifacts = {
 /**
  * Failures; successful artifacts may also contain prerequisite diagnostics.
  */
-diagnostics: Array<Diagnostic>, 
+diagnostics: Array<Diagnostic>,
 /**
  * Full official semantic validation and inference report.
  */
-semantic: SemanticReport | null, 
+semantic: SemanticReport | null,
 /**
  * Honest conformance profile for this generated graph.
  */
-semanticConformance: string, 
+semanticConformance: string,
 /**
  * Derived Brick class projection.
  */
-brick: BrickArtifact | null, 
+brick: BrickArtifact | null,
 /**
  * Generated scene and point bindings.
  */
-scene: Scene | null, 
+scene: Scene | null,
 /**
  * Safely escaped SVG rendering.
  */
-svg: string | null, 
+svg: string | null,
 /**
  * Bound fault-rule templates.
  */
-fdd: RuleSet | null, 
+fdd: RuleSet | null,
 /**
  * Executable control exports.
  */
 cdl: CdlArtifact | null, };
 
-export type SimulationEnvelope = { 
+export type SimulationEnvelope = {
 /**
  * Property-bound trace data ready for generated graphics and FDD evaluation.
  */
-series: Array<PointSeries>, 
+series: Array<PointSeries>,
 /**
  * Physical trace, absent on invalid topology/input.
  */
-result: SimulationResult | null, 
+result: SimulationResult | null,
 /**
  * Focusable failures.
  */
-diagnostics: Array<Diagnostic>, 
+diagnostics: Array<Diagnostic>,
 /**
  * Full official semantic validation and inference report when validation ran.
  */
-semantic: SemanticReport | null, 
+semantic: SemanticReport | null,
 /**
  * Honest conformance profile for the project graph.
  */

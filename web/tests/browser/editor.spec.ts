@@ -11,7 +11,7 @@ async function documentFromEditor(page: Page) {
 test('author topology with actual Rust worker, export, undo, and restore', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
-  await page.goto('/#editor');
+  await page.goto('./#editor');
   await expect(page.getByText('Compiler ready', { exact: true }).first()).toBeVisible();
   await page.screenshot({ path: '../verification/b-reference-editor.png', fullPage: true });
   await page.getByRole('button', { name: 'New project', exact: true }).click();
@@ -53,7 +53,7 @@ test('author topology with actual Rust worker, export, undo, and restore', async
 });
 
 test('bad imports preserve current project; Rust diagnostics focus a broken connection', async ({ page }) => {
-  await page.goto('/#editor');
+  await page.goto('./#editor');
   await expect(page.getByText('Compiler ready', { exact: true }).first()).toBeVisible();
   const before = await documentFromEditor(page);
   await page.getByRole('button', { name: 'Project JSON', exact: true }).click();
@@ -79,7 +79,7 @@ test('all portal routes work on a narrow screen without horizontal page overflow
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   for (const route of ['learn', 'editor', 'generated', 'glossary', 'quiz']) {
-    await page.goto(`/#${route}`);
+    await page.goto(`./#${route}`);
     await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible();
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   }
@@ -87,7 +87,7 @@ test('all portal routes work on a narrow screen without horizontal page overflow
 });
 
 test('editor dialogs keep keyboard focus inside and restore the trigger on Escape', async ({ page }) => {
-  await page.goto('/#editor');
+  await page.goto('./#editor');
   await expect(page.getByText('Compiler ready', { exact: true }).first()).toBeVisible();
   const trigger = page.getByRole('button', { name: 'Project JSON', exact: true });
   await trigger.click();

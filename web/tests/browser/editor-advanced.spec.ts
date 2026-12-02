@@ -9,7 +9,7 @@ async function readProject(page: Page) {
 }
 
 test('author properties, control bindings, zones, routes, drag and undo', async ({ page }) => {
-  await page.goto('/#editor')
+  await page.goto('./#editor')
   await expect(page.getByText('Compiler ready', { exact: true }).first()).toBeVisible()
   await page.getByRole('button', { name: 'New project', exact: true }).click()
   await page.locator('.catalog-item').filter({ hasText: 'Fan' }).first().click()
@@ -80,7 +80,7 @@ test('author properties, control bindings, zones, routes, drag and undo', async 
 })
 
 test('uneditable Turtle remains visible and downloadable as a read-only graph', async ({ page }) => {
-  await page.goto('/#editor')
+  await page.goto('./#editor')
   await expect(page.getByText('Compiler ready', { exact: true }).first()).toBeVisible()
   await page.getByRole('button', { name: 'Import Turtle', exact: true }).click()
   const turtle = '@prefix ex: <urn:example:> .\nex:opaque ex:customPredicate "keep this graph" .\n'
@@ -108,7 +108,7 @@ test('uneditable Turtle remains visible and downloadable as a read-only graph', 
 
 
 test('compiled Turtle reimports as the editable project model', async ({ page }) => {
-  await page.goto('/#editor')
+  await page.goto('./#editor')
   await expect(page.getByText('Compiler ready', { exact: true }).first()).toBeVisible()
   await page.getByRole('button', { name: 'View output', exact: true }).click()
   const turtle = await page.locator('.output-modal pre').textContent()
@@ -136,7 +136,7 @@ test('compiled Turtle reimports as the editable project model', async ({ page })
 
 
 test('readonly RDF runs official semantic constraints and exports the report', async ({ page }) => {
-  await page.goto('/#editor')
+  await page.goto('./#editor')
   await expect(page.getByText('Compiler ready', { exact: true }).first()).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Conforms to checked shapes', exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Import Turtle', exact: true }).click()

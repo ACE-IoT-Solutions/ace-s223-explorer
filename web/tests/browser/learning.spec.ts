@@ -8,7 +8,7 @@ const questions: QuizQuestion[] = JSON.parse(readFileSync(new URL('../../src/dat
 
 test('all authored lessons render, deep links select the lesson, and completion persists', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/#learn/lesson-10');
+  await page.goto('./#learn/lesson-10');
   await expect(page.locator('.lesson-article h3')).toHaveText(lessons[9].title);
   for (const lesson of lessons) {
     await page.locator('.lesson-choice').filter({ hasText: lesson.title }).click();
@@ -33,7 +33,7 @@ test('all authored lessons render, deep links select the lesson, and completion 
 
 test('glossary search and related lesson links lead to the authored explanation', async ({ page }) => {
   const term = glossary.find(item => item.lessonIds.includes('lesson-6')) ?? glossary[0];
-  await page.goto('/#glossary');
+  await page.goto('./#glossary');
   await page.getByRole('searchbox', { name: 'Search terms' }).fill(term.term);
   const card = page.locator('.glossary-card').filter({ has: page.getByRole('heading', { name: term.term, exact: true }) });
   await expect(card).toBeVisible();
@@ -50,7 +50,7 @@ test('glossary search and related lesson links lead to the authored explanation'
 test('consent gate, sourced answer review and a persisted fifteen-question round work locally', async ({ page }) => {
   const posts: string[] = [];
   page.on('request', request => { if (request.method() === 'POST') posts.push(request.url()); });
-  await page.goto('/#quiz');
+  await page.goto('./#quiz');
   await expect(page.getByRole('button', { name: 'Start quiz', exact: true })).toBeDisabled();
   await page.getByRole('textbox', { name: 'Email address' }).fill('learner@example.invalid');
   await expect(page.getByRole('button', { name: 'Start quiz', exact: true })).toBeDisabled();
@@ -91,7 +91,7 @@ test('consent gate, sourced answer review and a persisted fifteen-question round
 });
 
 test('completed remote-mode rounds require a matching acknowledgement and retry the same session', async ({ page, baseURL }) => {
-  test.skip(baseURL === 'http://127.0.0.1:4183', 'The production preview is intentionally built without a collection endpoint; mocked remote delivery runs on the development fixture server.');
+  test.skip(baseURL !== 'http://127.0.0.1:4173', 'Mocked remote delivery runs only on the development fixture server.');
   const records: { sessionId: string; score: number; percentage: number; consentAt: string; startedAt: string }[] = [];
   await page.route('https://script.google.com/macros/s/test-s223-receiver/exec', async route => {
     const payload = JSON.parse(new URLSearchParams(route.request().postData()!).get('payload')!);

@@ -1,0 +1,145 @@
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, rename = "boundaryRole", skip_serializing_if =
+"Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+   Compiling s223-plant-sim v0.1.0 (/Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-plant-sim)
+warning: failed to parse serde attribute
+warning: failed to parse serde attribute
+  | 
+  | 
+  | #[serde(alias = "coilEffectiveness")]
+  | #[serde(alias = "coilEffectiveness")]
+  | 
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: unused variable: `pump_mass_by_id`
+  --> crates/s223-plant-sim/src/network_runtime/result.rs:54:9
+   |
+54 |         pump_mass_by_id,
+   |         ^^^^^^^^^^^^^^^ help: try ignoring the field: `pump_mass_by_id: _`
+   |
+   = note: `#[warn(unused_variables)]` on by default
+
+warning: `s223-plant-sim` (lib test) generated 1 warning (1 duplicate)
+warning: `s223-plant-sim` (lib) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 3.15s
+     Running unittests src/lib.rs (target/release/build/s223-plant-sim/787df9716877e35c/out/s223_plant_sim-787df9716877e35c)
+
+running 10 tests
+test topology::network::tests::network_flow_tests::signed_explicit_pump_head_preserves_reverse_edge_flow ... ok
+test topology::network::tests::network_flow_tests::independent_pump_loops_keep_finite_rated_flows ... ok
+test topology::network::tests::network_flow_tests::inconsistent_boundaries_and_unanchored_cycle_are_diagnosed ... ok
+test topology::network::tests::network_flow_tests::split_merge_conserves_and_valves_redistribute_branch_flow ... ok
+test topology::network::tests::network_flow_tests::constant_head_pump_modulates_total_and_parallel_branch_flow ... ok
+test topology::network::tests::graph_extraction_tests::graph_only_extra_endpoint_or_connection_is_rejected ... ok
+test topology::network::tests::observation_resolution_tests::dual_medium_component_owner_without_connectionpoint_is_rejected ... ok
+test topology::network::tests::observation_resolution_tests::ahu_supply_measurement_resolves_the_declared_fan_outlet_leaf ... ok
+test topology::network::tests::graph_extraction_tests::extracts_verified_air_and_water_edges_from_compiled_graph ... ok
+test topology::network::tests::observation_resolution_tests::direct_junction_and_connectionpoint_observations_resolve_unambiguously ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/boundary_policy.rs (target/release/build/s223-plant-sim/fc8c43a3401277af/out/boundary_policy-fc8c43a3401277af)
+
+running 4 tests
+test equal_advection_and_coil_losses_need_the_sum_for_passive_substeps ... ok
+test unknown_coil_override_is_a_targeted_error ... ok
+test prescribed_zone_is_held_and_named_even_without_net_boundary_mass ... ok
+test automatic_outdoor_fraction_uses_actual_overridden_supply_rate ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/multiple_systems.rs (target/release/build/s223-plant-sim/e69515332c394f3d/out/multiple_systems-e69515332c394f3d)
+
+running 2 tests
+test missing_second_pump_anchor_is_a_specific_diagnostic ... ok
+test two_independent_ahu_zone_pump_circuits_match_isolated_trajectories ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/network_acceptance.rs (target/release/build/s223-plant-sim/e2a6b742f395ebe5/out/network_acceptance-e2a6b742f395ebe5)
+
+running 7 tests
+test zero_ua_at_equal_boundary_temperatures_has_zero_exchange_and_storage_drift ... ok
+test supply_measurement_tracks_ahu_supply_node_and_not_downstream_terminal ... ok
+test branched_run_closes_local_global_and_boundary_ledgers ... ok
+test warm_water_reversal_is_passive_and_stiff_small_volumes_remain_bounded ... ok
+test bound_controller_properties_drive_their_own_parallel_valve_branches ... ok
+test local_branch_volume_changes_its_temperature_response_and_keeps_ledger_closed ... ok
+test renamed_and_permuted_project_keeps_physical_traces_and_ledgers ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/reverse_flow_thermal.rs (target/release/build/s223-plant-sim/357cf119c47056be/out/reverse_flow_thermal-357cf119c47056be)
+
+running 1 test
+test reversed_water_edge_uses_upwind_temperature_and_preserves_bounds_and_ledgers ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/simulation.rs (target/release/build/s223-plant-sim/35b8b243db20ea8d/out/simulation-35b8b243db20ea8d)
+
+running 11 tests
+test topology_identity_comes_from_graph_links_not_fixture_ids ... ok
+test reference_loop_runs_cdl_and_balances_energy_and_mass ... ok
+test signed_coil_transfer_is_passive_for_hot_water_and_small_volume ... ok
+test extreme_finite_inputs_and_nonfinite_setpoint_are_diagnosed ... ok
+test branched_edges_run_and_duplicate_actuation_is_diagnosed ... ok
+test branched_project_runs_independent_controllers_and_emits_local_traces ... ok
+test explicit_volume_changes_dynamic_equations_without_changing_mass_flow ... ok
+test topology_changes_segment_equations_and_unsupported_edges_diagnose ... ok
+test bound_valve_command_modulates_the_wet_path_flow ... ok
+test water_volume_and_loop_order_change_water_dynamics ... ok
+test end_member_mixing_fractions_conserve_mass_and_enthalpy ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+   Doc-tests s223_plant_sim
+warning: failed to parse serde attribute
+  | 
+  | #[serde(alias = "coilEffectiveness")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

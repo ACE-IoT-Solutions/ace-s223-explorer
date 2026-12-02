@@ -1,4 +1,31 @@
-# C learning labs: Chromium reproduction record
+# C learning labs: baseline reproduction and A9 update
+
+## A9 rebuilt runtime acceptance
+
+The course still contains five labs. Its simulation lab now uses **Load branched
+example**, **Air and water network run**, the bound-property traces, local
+conservation ledgers and named boundary exchange. It changes `air-to-coil-a` from
+weight 1 to 2 while retaining `air-to-coil-b` at 1 and compares the returned flows.
+The current `labs.spec.ts` retains the reference regression and adds this branched
+flow, controller-property trace and ledger check. Root executed all six lab
+regressions against the rebuilt Rust module in both complete browser suites:
+25 development checks pass and 24 production checks pass (the separate mocked
+remote-delivery check is skipped in production). See
+[`release-browser-dev.log`](release-browser-dev.log) and
+[`release-browser-production.log`](release-browser-production.log).
+Both controllers provide 61 actual property samples; the air split changes from
+1:1 to 2:1, with finite local residuals and named boundary exchanges. The separate
+[`a9-wasm-parity.json`](a9-wasm-parity.json) also verifies native/WASM agreement
+for every node, connection, controller and property trace plus a volume mutation.
+
+All numeric observations below belong to the **pre-A9 reference-only solver**.
+They are historical evidence, not fixed expected values for the new generic
+network equations. The updated model supports its declared branch/multiple-circuit
+component set with explicit flow/head/volume assumptions. Unsupported or
+underspecified inputs diagnose; zone return and water reservoirs remain prescribed
+boundaries. The prior blanket branch rejection no longer describes current scope.
+
+## Historical pre-A9 browser observations
 
 Verified on 2026-12-02 against development and built-production Chromium. The five flows in
 [`labs.spec.ts`](../web/tests/browser/labs.spec.ts) use the visible Editor **Load reference** action,
@@ -43,7 +70,8 @@ The simulation values use the explicit example request: outdoor air 30 °C, pres
 24 °C, initial supply 30 °C, chilled-water reservoir 6 °C, 0.2 kg/s water flow, 1 kg/s air flow,
 and coil conductance ratio 0.8. The 24 °C return temperature is a prescribed boundary, not a zone
 prediction. The ratio is UA/Cmin, not heat-exchanger effectiveness. The solver's tested scope is
-the supported two-stream AHU and one closed water ring; branching or multiple circuits are rejected.
+the then-supported two-stream AHU and one closed water ring. Its former branch rejection
+is superseded by the A9 implementation described above.
 These observations are implementation results for this declared reference request, not site
 calibration or operational evidence. See [`cdl-simulation.md`](cdl-simulation.md) for solver scope
 and physical assumptions.

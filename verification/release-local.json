@@ -1,0 +1,147 @@
+{
+  "recordedAt": "2026-12-02T21:49:49.382273+00:00",
+  "scope": "Local release acceptance; actual hosting recorded separately in release.md",
+  "native": {
+    "rust": "1.85.0",
+    "tests": 104,
+    "proof": "parameter-rust.log",
+    "formatTypesDependenciesAndWasmTarget": true
+  },
+  "wasm": {
+    "runtime": "Node WebAssembly",
+    "wasmSha256": "4849587c6a7cc248fc788e25f8976bd77cfc23a078f37f40dc78b65e3c9ff062",
+    "projectSha256": "9711b29d2730c62595a141761b492d7ae833ec86d9958e8cbc59c3dd8c9a5f3b",
+    "requestSha256": "cd3e67e2cb681ae063a09a6a82e66ae8274569c1b3defbed1f42321e119c34cf",
+    "initializeMs": 20,
+    "compileMs": 1118,
+    "validateTurtleMs": 324,
+    "generationMs": 341,
+    "simulationMs": 352,
+    "bytes": 15903642,
+    "gzipBytes": 3410898,
+    "elapsedMs": 6768,
+    "turtleBytes": 72404,
+    "semantic": {
+      "conforms": true,
+      "complete": true,
+      "applicable": true,
+      "issues": 0,
+      "inferredTriples": 238
+    },
+    "nativeParity": true,
+    "invalidInputGuard": true,
+    "generatedArtifacts": true,
+    "closedLoopSimulation": true,
+    "simulationSamples": 61,
+    "energyBalanceResidualJ": 2.7939677238464355e-09,
+    "waterEnergyBalanceResidualJ": -9.313225746154785e-10,
+    "combinedEnergyBalanceResidualJ": 1.862645149230957e-09,
+    "mixedAirC": 25.2,
+    "actuatedValveId": "valve",
+    "capabilities": {
+      "generators": [
+        "brick",
+        "graphics",
+        "fdd",
+        "cdl",
+        "modelica"
+      ],
+      "schema": "pid-project-v1",
+      "semanticConformance": "reported-per-graph",
+      "shaclSupported": [
+        "SHACL Core",
+        "SHACL-SPARQL",
+        "SHACL-AF rules"
+      ],
+      "shaclUnsupported": [],
+      "simulation": true,
+      "simulationScope": "graph-derived-branched-air-water-networks-with-explicit-flow-and-thermal-boundaries",
+      "validation": "official-shacl-core-sparql-shacl-af"
+    }
+  },
+  "browserWorker": {
+    "runtime": "Chromium production browser worker",
+    "browserVersion": "159.0.8154.6",
+    "samples": [
+      {
+        "operation": "compile_project",
+        "elapsedMs": 1072,
+        "conforms": true,
+        "complete": true,
+        "findings": 0
+      },
+      {
+        "operation": "compile_project",
+        "elapsedMs": 313,
+        "conforms": true,
+        "complete": true,
+        "findings": 0
+      }
+    ]
+  },
+  "branchedNetwork": {
+    "runtime": "Actual Rust1.85 native + WASM branched network",
+    "wasmSha256": "4849587c6a7cc248fc788e25f8976bd77cfc23a078f37f40dc78b65e3c9ff062",
+    "projectSha256": "9771ae5a4e74a681b5c2ba4f4900fd4e026ac1def43478019359f4ffb622717e",
+    "requestSha256": "992700990add950a68612996d93712c3ec05ce22005b8c27e948d429afb702f0",
+    "inferredTriples": 428,
+    "findings": 0,
+    "controllerCount": 2,
+    "propertySeries": 6,
+    "samples": 61,
+    "nodeBalances": 19,
+    "boundaryExchanges": 3,
+    "nativeParity": true,
+    "volumeMutation": true,
+    "combinedEnergyResidualJ": 5.587935447692871e-09
+  },
+  "independentComparisons": [
+    "release-reference-inference-comparison.json",
+    "release-reference-findings-comparison.json",
+    "a4-published-inference-comparison.json",
+    "a4-published-findings-comparison.json",
+    "a4-published-A2-inference-comparison.json",
+    "a4-published-A2-findings-comparison.json",
+    "a4-published-A11-inference-comparison.json",
+    "a4-published-A11-findings-comparison.json",
+    "a9-branched-inference-comparison.json",
+    "a9-branched-findings-comparison.json",
+    "release-reference-assertions-comparison.json",
+    "a9-branched-assertions-comparison.json"
+  ],
+  "ontologyClosure": "production-closure-jena-native-comparison.json",
+  "web": {
+    "unitChecks": 15,
+    "developmentBrowserChecks": 25,
+    "productionBrowserChecks": 24,
+    "productionSkipped": 1,
+    "skipReason": "Remote acknowledgement fixture is development-only; production uses browser-local storage"
+  },
+  "learning": {
+    "lessons": 10,
+    "glossaryTerms": 61,
+    "guidedLabs": 5,
+    "quizQuestions": 93,
+    "quizBankVersion": 3,
+    "roundSize": 15,
+    "wholeBankSelection": true,
+    "revisionAwareProgress": true,
+    "browserHistory": true,
+    "optionalResultDelivery": true,
+    "productionReceiverVerified": false
+  },
+  "receiver": {
+    "version": "1.1.0",
+    "mode": "browser-local",
+    "productionStorageVerified": false
+  },
+  "modelica": {
+    "independentParser": "pymoca 0.9.3",
+    "controllerInstances": [
+      1,
+      2
+    ],
+    "proof": "release-modelica.log",
+    "externalBuildingsExecutionClaimed": false
+  }
+}

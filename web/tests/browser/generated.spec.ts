@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 const reference = JSON.parse(readFileSync(new URL('../../../examples/single-duct-vav.json', import.meta.url), 'utf8'));
 
 async function generated(page: Page) {
-  await page.goto('/#generated');
+  await page.goto('./#generated');
   await expect(page.locator('.engine-banner')).toContainText('Generated views ready');
 }
 async function downloaded(page: Page, button: string) {
@@ -15,7 +15,7 @@ async function downloaded(page: Page, button: string) {
 test('learning loads without WASM and direct generated startup restores the saved model first', async ({ page }) => {
   const wasmRequests: string[] = [];
   page.on('request', request => { if (/\.wasm(?:\?|$)/.test(request.url())) wasmRequests.push(request.url()); });
-  await page.goto('/#learn');
+  await page.goto('./#learn');
   await expect(page.getByRole('heading', { name: /Make building systems/ })).toBeVisible();
   expect(wasmRequests).toHaveLength(0);
   const saved = JSON.parse(JSON.stringify(reference));
@@ -90,7 +90,7 @@ test('actual simulation drives trends and point bindings; FDD explains three sta
 });
 
 test('unsupported water topology reports diagnostics instead of a fabricated trend', async ({ page }) => {
-  await page.goto('/#editor');
+  await page.goto('./#editor');
   await expect(page.getByText('Compiler ready', { exact: true }).first()).toBeVisible();
   const project = JSON.parse(JSON.stringify(reference));
   const waterConnection = project.connections.findIndex((item: { from: { equipment: string } }) => item.from.equipment === 'chw-pump');

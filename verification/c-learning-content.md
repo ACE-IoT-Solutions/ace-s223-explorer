@@ -1,9 +1,11 @@
 # Workstream C — current learning delivery and verification
 
 Reviewed 2026-12-02 against the actual portal and pinned production semantic engine.
-This supersedes the initial empty-engine/content handoff. Local C0–C6 behavior is
-delivered for the verified reference profile. Hosted publication, optional live
-collection and general-network simulation are separate release gates.
+This supersedes the initial empty-engine/content handoff. The authored bank and
+course are aligned with the A9 branched-network implementation. The previous C
+browser baseline was verified against the reference-only engine; the updated
+branched lab awaits the root-owned rebuilt-module runtime gate. Hosting and
+optional live collection remain separate release gates.
 
 ## Authored material and source review
 
@@ -13,11 +15,13 @@ collection and general-network simulation are separate release gates.
 - Five repeatable labs use Load reference and actual Editor/Generated controls:
   layout/topology separation, authored/inferred/report downloads, graph-derived
   views, a physical input perturbation, and editable inferred-model Turtle recovery
-  versus arbitrary RDF preservation/read-only validation.
-- Bank release 2 has 93 varied four-choice questions. Correct positions are
+  versus arbitrary RDF preservation/read-only validation. The simulation lab now
+  uses Load branched example and changes air-to-coil-a weight from 1 to 2.
+- Bank release 3 has 93 varied four-choice questions. Correct positions are
   25/28/21/19, with at least six linked questions per lesson. Three existing
-  questions changed meaning and incremented to revision 2; six applied checks were
-  added. Existing revision-aware attempts and history semantics remain intact.
+  questions changed meaning in release 2; release 3 changes the branch-diagnostic
+  question to revision 3 and the initial-temperature/node-volume questions to
+  revision 2. Existing revision-aware attempts and history semantics remain intact.
 - The source policy, catalog and packaged model-basis.html distinguish primary
   ontology/specification sources, community explanation and application equations/
   policies. No licensed clause text or invented repository URL is used as a citation.
@@ -46,7 +50,7 @@ Seven completed rounds reach all 93 questions without repeating a question insid
 one round. Remote-mode results remain unconfirmed until a readable acknowledgement
 matches the original session; retry is idempotent. Remote test traffic is intercepted.
 
-## Current reproducible C gate
+## Current source gate and browser baseline
 
 From web/, after building the actual Rust module:
 
@@ -56,10 +60,15 @@ From web/, after building the actual Rust module:
     npx playwright test tests/browser/learning.spec.ts tests/browser/labs.spec.ts tests/browser/accessibility.spec.ts
     npx playwright test --config playwright.production.config.ts tests/browser/learning.spec.ts tests/browser/labs.spec.ts tests/browser/accessibility.spec.ts
 
-The final coherent run passes:
+The current release-3 source gate passes all 15 unit/client/receiver/content
+checks and the review drift check for all 93 items. This includes public content
+metadata consistency, revision-aware full-bank progression and the receiver web-app
+execution-context regression. No browser commands were run during the A9 audit.
+
+The last coherent pre-A9 browser baseline passed:
 
 - Vue type checking and production Vite build.
-- All 14 unit/client/receiver/content checks, including full-bank coverage and
+- The then-current 14 unit/client/receiver/content checks, including full-bank coverage and
   revision-aware progression, valid source references and readable receiver replies.
 - Deterministic HTML/CSV review drift checking for all 93 questions.
 - All 10 development Chromium flows: learning, local quiz, mocked acknowledgement/
@@ -69,11 +78,14 @@ The final coherent run passes:
   acknowledgement/retry path passes on the development fixture server.
 - The lesson flow checks every lesson at 390px, direct links, term navigation,
   valid restored completion, persisted scoring/history and the source citations.
-- Current emitted assets: about 274.95 kB JS / 87.96 kB gzip, 46.76 kB CSS /
+- Pre-A9 emitted assets: about 274.95 kB JS / 87.96 kB gzip, 46.76 kB CSS /
   9.44 kB gzip, and 15,657.78 kB WASM / 3,327.02 kB gzip. Learning pages stay lazy
   with respect to the Rust engine.
 
-The [lab record](c-labs-reproduction.md) captures measured default/perturbed trends.
+The [lab record](c-labs-reproduction.md) retains historical measured reference trends
+and records the completed A9 branch reproduction. The new labs.spec.ts
+case checks both controller property traces, a 1:1 to 2:1 air-flow split, local
+mass/energy ledgers and named boundary exchange after the actual module rebuild.
 The current learning capture is c-learning-portal.png. Runtime lab checks prove
 zero reference findings, exactly 238 inferred statements, three RDF downloads,
 unknown empty-series FDD, actual control bindings, 61 returned simulation samples,
@@ -87,13 +99,20 @@ after subsequent backend work.
 
 ## Separate remaining release gates
 
-- The optional Apps Script receiver is implemented and mock-tested. No live Sheet
+- Receiver 1.1 setup stores a fixed workbook ID in Script Properties and HTTP
+  runtime uses openById; it no longer relies on an active workbook in web context.
+  See [the regression evidence](receiver-web-context.md). No live Sheet
   endpoint exists or has received a result. Collection requires separate deployment/
   configuration and direct acknowledgement/storage evidence before production use.
 - Hosting is root-owned and is not proven by these local C checks.
-- A9 general branching/multiple-circuit simulation remains backend work. Current
-  teaching explicitly describes the verified reference profile. Re-review those
-  scope statements when A9 changes.
+- The A9 implementation supports selected split/merge/parallel/multi-circuit graphs
+  with explicit air drivers and relative linear constant-head water assumptions.
+  The zone return remains prescribed; reservoir exchange is an explicit boundary.
+  Unsupported components or inconsistent/underspecified inputs diagnose. The rebuilt
+  runtime gate is now complete: 104 native tests, actual reference/branch WASM parity,
+  25 development browser checks and 24 production checks pass. All six lab regression
+  cases pass in both browser modes; see the `release-browser-*.log` evidence and
+  [actual branch parity](a9-wasm-parity.json).
 - Modelica syntax evidence does not assert resolved external Buildings-library
   compilation or numerical equivalence. Educational controls do not claim G36
   commissioning.

@@ -11,4 +11,4 @@ if command -v rustup >/dev/null 2>&1; then
   fi
   export RUSTC RUSTDOC PATH
 fi
-wasm-pack build crates/s223-wasm --target web --out-dir ../../web/pkg
+wasm-pack build crates/s223-wasm --target web --out-dir ../../web/pkg -- --locked

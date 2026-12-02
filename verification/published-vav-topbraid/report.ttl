@@ -77,7 +77,7 @@ PREFIX xsd:          <http://www.w3.org/2001/XMLSchema#>
                ];
   sh:result    [ rdf:type                      sh:ValidationResult;
                  sh:focusNode                  mysystem:zone;
-                 sh:resultMessage              "g36: A Zone shall have a zone temperature setpoint adjustment property using the relation hasProperty, if applicable.";
+                 sh:resultMessage              "g36: A Zone shall have at least one window switch on-off property using the relation hasProperty.";
                  sh:resultPath                 s223:hasProperty;
                  sh:resultSeverity             sh:Info;
                  sh:sourceConstraintComponent  sh:QualifiedMinCountConstraintComponent;
@@ -93,7 +93,7 @@ PREFIX xsd:          <http://www.w3.org/2001/XMLSchema#>
                ];
   sh:result    [ rdf:type                      sh:ValidationResult;
                  sh:focusNode                  mysystem:zone;
-                 sh:resultMessage              "g36: A Zone shall have at least one window switch on-off property using the relation hasProperty.";
+                 sh:resultMessage              "g36: A Zone shall have a zone temperature setpoint adjustment property using the relation hasProperty, if applicable.";
                  sh:resultPath                 s223:hasProperty;
                  sh:resultSeverity             sh:Info;
                  sh:sourceConstraintComponent  sh:QualifiedMinCountConstraintComponent;

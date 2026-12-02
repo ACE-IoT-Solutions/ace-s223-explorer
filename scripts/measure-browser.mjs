@@ -26,7 +26,8 @@ try {
       }
     };
   });
-  await page.goto(`${process.argv[2] ?? 'http://127.0.0.1:4185'}/#editor`);
+  const base = process.argv[2] ?? 'http://127.0.0.1:4185/';
+  await page.goto(new URL('#editor', base.endsWith('/') ? base : `${base}/`).href);
   await page.getByRole('heading', { name: 'Conforms to checked shapes', exact: true }).waitFor();
   await page.getByRole('button', { name: 'Compile model', exact: true }).click();
   await page.waitForFunction(() => window.__engineTimings.filter(item => item.operation === 'compile_project').length === 2);

@@ -98,3 +98,41 @@ fn single_duct_terminal_has_actual_internal_damper_and_valid_port_mapping() {
     let graph = compile(&fixture()).unwrap();
     assert!(ask(&graph,"<urn:pid:reference-vav:entity:vav> a s223:SingleDuctTerminal; s223:contains <urn:pid:reference-vav:entity:vav-damper>. <urn:pid:reference-vav:entity:vav-damper> a s223:Damper. <urn:pid:reference-vav:port:vav-damper:air-in> s223:mapsTo <urn:pid:reference-vav:port:vav:air-in>"));
 }
+
+#[test]
+fn junction_medium_follows_ports_and_rejects_cross_fluid_mix() {
+    let mut project = fixture();
+    project
+        .connections
+        .retain(|edge| edge.from.equipment != "mixing-box" && edge.to.equipment != "mixing-box");
+    let junction = project
+        .equipment
+        .iter_mut()
+        .find(|node| node.id == "mixing-box")
+        .unwrap();
+    for port in &mut junction.ports {
+        port.medium = "water".into();
+    }
+    let graph = compile(&project).unwrap();
+    assert!(ask(
+        &graph,
+        "<urn:pid:reference-vav:entity:mixing-box> s223:hasMedium s223:Fluid-Water"
+    ));
+    assert!(!ask(
+        &graph,
+        "<urn:pid:reference-vav:entity:mixing-box> s223:hasMedium s223:Fluid-Air"
+    ));
+    project
+        .equipment
+        .iter_mut()
+        .find(|node| node.id == "mixing-box")
+        .unwrap()
+        .ports[0]
+        .medium = "air".into();
+    assert!(compile(&project)
+        .err()
+        .unwrap()
+        .iter()
+        .any(|diagnostic| diagnostic.code == "InvalidJunctionMedium"
+            && diagnostic.targets == vec!["mixing-box".to_owned()]));
+}

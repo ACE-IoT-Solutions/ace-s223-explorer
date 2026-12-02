@@ -39,7 +39,7 @@ Risks: storage denied or migration failures must not silently discard work.
 Goal: focusable semantic problems and inspectable equipment/property metadata.
 - [x] Render diagnostic code/severity/message and focus `targets[]` on canvas.
 - [x] Inspector edits names, ports, properties and existing bindings through the project document.
-- [ ] Present structural and SHACL results with their actual coverage.
+- [x] Present structural and SHACL results with their actual coverage.
 Acceptance: a deliberately broken endpoint produces a Rust diagnostic whose target
 focuses the corresponding object; official SHACL results require A0/A4 to pass.
 Risks: structural diagnostics alone do not satisfy full semantic validation.
@@ -100,5 +100,7 @@ and reachable deployed portal all pass. Risks: a workflow file alone is not depl
 
 The first batch is recorded in `verification/b-web-foundation.md`; the full
 generated/editor browser batch supersedes its remaining-feature inventory in
-`verification/b2-portal-handoff.md`. B3 remains gated on production SHACL integration;
-B9 remains gated on the actual production deployment and final cross-workstream audit.
+`verification/b2-portal-handoff.md`. Production SHACL integration and semantic
+report/export browser checks are recorded in `verification/a4-production.md`;
+the earlier B3 gate is satisfied. B9 remains gated on the actual production
+deployment and final cross-workstream audit.

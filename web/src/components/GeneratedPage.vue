@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted } from 'vue';
-import { artifacts, artifactState, capabilities, compileResult, diagnostics, focusTarget, generateArtifacts, project, runCompile, simulation, simulationState, runSimulation, stopSimulation, resetSimulation, fddEvaluation, fddState, runFdd, readOnlyGraph } from '../lib/project';
+import { artifacts, artifactState, capabilities, compileResult, diagnostics, focusTarget, generateArtifacts, project, runCompile, simulation, simulationState, runSimulation, simulationPreset, loadBranched, stopSimulation, resetSimulation, fddEvaluation, fddState, runFdd, readOnlyGraph } from '../lib/project';
 import type { PointSeries, SimulationRequest } from '../types/artifacts';
 import BrickView from './generated/BrickView.vue';
 import GraphicsView from './generated/GraphicsView.vue';
@@ -32,7 +32,7 @@ function copyTurtle() { if (compileResult.value?.turtle) void navigator.clipboar
     <span class="eyebrow">MODEL VIEWS</span>
     <h1>Generated views</h1>
     <p>Inspect views derived from the current model. Mappings and outputs keep their source identifiers so you can trace them back to the editor.</p>
-    <div class="actions"><button class="button primary" :disabled="artifactState === 'Generating model views' || Boolean(readOnlyGraph)" @click="generateArtifacts">{{ artifactState === 'Generating model views' ? 'Compiling…' : 'Compile model' }}</button><button class="button secondary" :disabled="Boolean(readOnlyGraph)" @click="runCompile">Model checks</button><a class="button secondary" href="#editor">Return to editor</a></div>
+    <div class="actions"><button class="button primary" :disabled="artifactState === 'Generating model views' || Boolean(readOnlyGraph)" @click="generateArtifacts">{{ artifactState === 'Generating model views' ? 'Compiling…' : 'Compile model' }}</button><button class="button secondary" :disabled="Boolean(readOnlyGraph)" @click="runCompile">Model checks</button><button class="button secondary" @click="loadBranched">Load branched example</button><a class="button secondary" href="#editor">Return to editor</a></div>
   </section>
 
   <section class="content-section generated-content">
@@ -45,7 +45,7 @@ function copyTurtle() { if (compileResult.value?.turtle) void navigator.clipboar
       <GraphicsView v-if="generated.scene" :scene="generated.scene" :svg="generated.svg" :series="simulation?.series ?? []" />
       <FddView v-if="generated.fdd" :fdd="generated.fdd" :evaluation="fddEvaluation" :status="fddState" :series="simulation?.series ?? []" @evaluate="evaluate" />
       <CdlView v-if="generated.cdl" :cdl="generated.cdl" />
-      <SimulationView :simulation="simulation" :status="simulationState" @run="run" @stop="stopSimulation" @reset="resetSimulation" />
+      <SimulationView :preset="simulationPreset" :simulation="simulation" :status="simulationState" @run="run" @stop="stopSimulation" @reset="resetSimulation" />
       <article v-if="compileResult?.turtle" class="panel output-panel artifact-panel turtle-panel"><div class="panel-heading"><div><span class="eyebrow">S223 GRAPH</span><h2>Generated Turtle</h2></div><button class="button small secondary" @click="copyTurtle">Copy</button></div><pre class="code-output" tabindex="0" aria-label="Compiled Turtle graph"><code>{{ compileResult.turtle }}</code></pre></article>
     </div>
     <div v-else-if="!readOnlyGraph" class="empty-state panel"><span class="empty-icon">{ }</span><div><span class="eyebrow">NO GENERATED VIEWS YET</span><h2>Compile to inspect available views</h2><p>Views are shown only after the supported model passes its required semantic checks and each generator’s prerequisites. Inspect the validation report for the declared shape scope.</p></div></div>

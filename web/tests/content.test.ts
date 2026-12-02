@@ -1,13 +1,22 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { existsSync } from 'node:fs';
-import { glossary, labs, lessons, questions, contentStatus } from '../src/data/content';
+import { existsSync, readFileSync } from 'node:fs';
+import { glossary, labs, lessons, questions, contentStatus, questionBankVersion } from '../src/data/content';
 import { sourceCatalog } from '../src/data/sources';
 
 function uniqueIds(items: { id: string }[], kind: string) {
   assert.equal(new Set(items.map(item => item.id)).size, items.length, `${kind} IDs must be unique`);
   assert.ok(items.every(item => /^[a-z][a-z0-9-]+$/.test(item.id)), `${kind} IDs must be stable URL-safe keys`);
 }
+
+test('public learning capabilities describe the actual published content bank', () => {
+  const declared = JSON.parse(readFileSync(new URL('../public/capabilities.json', import.meta.url), 'utf8')).learning;
+  assert.equal(declared.lessons, lessons.length);
+  assert.equal(declared.glossaryTerms, glossary.length);
+  assert.equal(declared.guidedLabs, labs.length);
+  assert.equal(declared.quizQuestions, questions.length);
+  assert.equal(declared.quizBankVersion, questionBankVersion);
+});
 function sourceUrl(url: string) {
   if (url.startsWith('./')) {
     const publicRoot = new URL('../public/', import.meta.url);

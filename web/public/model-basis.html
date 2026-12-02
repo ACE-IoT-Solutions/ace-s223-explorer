@@ -35,17 +35,29 @@
       no violation; it does not hide warnings or rewrite conformance.</li>
   </ul>
 
-  <h2>The reference physical model</h2>
-  <p>The demonstration resolves the AHU's outdoor/return mixing, serial supply
-    path, zone boundaries and closed chilled-water path from the graph. Air and
-    water volumes provide finite thermal storage. Flow rates, total volumes,
-    temperatures, integration timing and coil conductance are explicit inputs,
-    not dimensions guessed from a symbol.</p>
-  <p>The return-air temperature is prescribed; the zone is not a dynamic room
-    thermal model. The pump inlet is an ideal fixed-temperature water reservoir.
-    Their energy exchanges are reported as boundaries, separately from changes
-    in stored air and water energy. The reference profile does not estimate
-    humidity, pressure losses, fan heat, zone loads or commissioned sequence behavior.</p>
+  <h2>Air and water networks</h2>
+  <p>The simulation derives physical nodes and connections from the validated
+    S223 graph, following assembly connection-point mappings. Supported components
+    can form splits, merges, parallel paths and multiple circuits. The reference
+    and built-in branched example use the same network equations. Per-node air and
+    water volumes provide lumped thermal storage; the displayed rates, volumes,
+    boundary temperatures and coil ratios are explicit teaching inputs.</p>
+  <p>Air uses prescribed source/sink mass rates and throughflow drivers, with
+    declared relative split weights. The solver enforces mass continuity at each
+    node. A recirculation loop needs a flow anchor; insufficient or inconsistent
+    conditions produce diagnostics rather than an arbitrary circulation rate.</p>
+  <p>Water uses a linear constant-head conductance model:
+    <code>q = g × (p_from − p_to + head)</code>. Relative connection resistance
+    determines conductance, and a physical valve's command reduces its incident
+    conductances to exactly zero when closed. The ideal pump head is calibrated
+    from all-open rated circulation, or supplied explicitly for multiple pumps.
+    Closing a parallel branch can redistribute flow while reducing total flow.
+    These relative coefficients are not measured pressure-loss or pump-curve data.</p>
+  <p>Prescribed zone return temperatures and ideal water reservoir temperatures
+    are boundary conditions, not dynamic room or chiller models. Their named
+    energy exchanges are reported separately from stored air and water energy.
+    Prescribed zones and water reservoirs have no finite-volume storage. Reverse connection flow uses its actual upstream temperature. The model does
+    not estimate humidity, fan/pump mechanical heat, room loads or commissioned sequence behavior.</p>
 
   <h2>Coil coupling and the control loop</h2>
   <p><code>coilConductanceRatio = UA / min(Cdot_air, Cdot_water)</code> is a
@@ -55,16 +67,19 @@
     <code>Q = UA × (T_air_bulk − T_water_bulk)</code>: positive heat leaves air
     for water; negative heat warms air from warmer water. Both balances use the
     same exchange with opposite signs.</p>
-  <p>The controller consumes the declared setpoint and measured-property
-    bindings and drives the declared physical valve's command property. Its
+  <p>Each controller consumes its declared setpoint and measured-property
+    bindings and drives its own physical valve's command property. Measurement
+    locations follow graph observation and assembly-boundary facts; AHU supply
+    is not silently replaced with downstream terminal temperature. Its
     educational implementation is a composite built from published CDL blocks;
     naming a Function alone would not supply this executable behavior.</p>
 
   <h2>Interpreting results</h2>
   <p>Inspect the parameters, supported topology, controller bindings and mass/energy
     residuals alongside any plotted temperatures. Unsupported components or
-    arrangements produce diagnostics rather than invented trajectories. Branching
-    and multiple-circuit simulation are outside this reviewed reference profile.
+    arrangements or inconsistent boundary inputs produce diagnostics rather than
+    invented trajectories. Inspect each bound property trace, connection flow,
+    local conservation balance and named boundary exchange when comparing branches.
     Passing graph constraints does not establish physical calibration or design-grade prediction.</p>
   <p>For independent background, see the
     <a href="https://www.w3.org/TR/shacl/">W3C SHACL specification</a> and

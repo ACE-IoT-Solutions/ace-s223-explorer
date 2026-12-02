@@ -2,8 +2,9 @@
 
 This implementation plan follows [the source plan](source-plan.md) and the
 [shared roadmap](README.md). Content is original explanation, not standard text.
-Local C0–C6 delivery is implemented for the verified reference profile; production
-hosting and optional live collection are separate joint launch gates.
+C0–C6 authored material is aligned with the A9 network scope. The new branched
+lab runtime gate awaits the rebuilt module; the previous reference browser
+baseline remains recorded. Hosting and optional live collection are separate gates.
 Passing a content schema check is not proof that its technical claims are right.
 
 ## C0 — Curriculum, sources and reference model
@@ -53,6 +54,8 @@ Goal: connect S223 Functions/property bindings to CDL artifacts and a physical l
 - [x] Name actual reference equipment/property IDs and expected observations.
 - [x] Reproduce topology, RDF exchange, SHACL artifacts, graph-derived outputs
   and perturbed closed-loop reference simulation in actual Chromium workers.
+- [x] Complete the joint A9/C rebuilt-module browser gate for the revised branched
+  lab: explicit air split perturbation, property traces, local ledgers and boundaries.
 Acceptance: labs are repeatable in the portal, distinguish model/controller/plant,
 and identify unsupported topologies. Risks: suggesting current functionality that
 has not passed its actual runtime gate.
@@ -67,7 +70,7 @@ Goal: provide 60+ varied reviewed questions and durable consent-gated results.
   validation, consent checks, deduplication and readable acknowledgement.
 - [x] Mock-test receiver success/failure/deduplication without remote writes.
 Acceptance: 15-question rounds exercise all 93 questions; revised meaning has
-individual revision updates and bank release 2. Mocked remote delivery requires a
+individual revision updates and bank release 3. Mocked remote delivery requires a
 matching readable reply. Browser-local use is the default. Optional live collection
 requires a separately configured/deployed endpoint and actual storage evidence
 before its production use may be claimed.

@@ -9,18 +9,26 @@ Project JSON is the authoring source; S223 Turtle is compiled output.
 
 Structural project diagnostics, graph-derived Brick projection, P&ID SVG and
 point bindings, educational FDD rule evaluation, CDL/CXF/Modelica exports and
-supported two-stream AHU simulation are available through actual Rust/WASM.
-Simulation assumptions are explicit; the zone return-air temperature is prescribed.
-Unsupported topologies return diagnostics. Full SHACL validation/inference remains
-unavailable in the production portal until the semantic workstream integration passes.
+graph-derived air/water network simulation are available through actual Rust/WASM.
+Supported components can form splits, merges, parallel paths and multiple circuits,
+with per-property control traces and local mass/energy balances. Air flows use
+prescribed boundaries, throughflow anchors and split weights; water uses relative
+constant-head conductance assumptions. Zone return-air and water reservoir
+temperatures are prescribed boundaries. Unsupported components, underdetermined
+flows and inconsistent inputs produce diagnostics. Official pinned SHACL Core/SPARQL checks
+and fixed-point AF inference run in Rust/WASM with all severities retained. Reports
+separate completion, S223 model applicability and conformance. The full ontology and
+offline imports remain readable while entry targets come from model nodes; this
+profile does not certify an installed building or universal SHACL support.
 Read capabilities.json for the current declared availability.
 
-Learning includes ten lessons, fifty glossary terms and four guided labs.
-Quiz rounds draw fifteen questions from all eighty-seven reviewed questions,
+Learning includes ten lessons, sixty-one glossary terms and five reproduced labs.
+Quiz rounds draw fifteen questions from all ninety-three reviewed questions (bank release 3),
 prioritizing unseen material and missed answers. Current-revision progress and
 completed-round history stay in the browser. Optional completed-round delivery
 requires endpoint-specific consent and a matching readable acknowledgement.
-No production results receiver has been verified. Labs clearly distinguish
-available actions from steps awaiting semantic/generated-view integration.
+No production results receiver has been verified. Labs exercise the actual compiler,
+inferred Turtle recovery, read-only graph preservation, exports and reference simulation.
+model-basis.html records application-specific equations, assumptions and source policy.
 
 This is an educational tool. It does not certify conformance to ASHRAE Standard 223.

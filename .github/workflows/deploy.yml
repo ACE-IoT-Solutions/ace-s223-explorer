@@ -15,30 +15,48 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.85.0
+          components: rustfmt
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: web/package-lock.json
-      - name: Prepare Rust WASM target
-        run: rustup target add wasm32-unknown-unknown
-      - name: Install wasm-pack
-        run: cargo install wasm-pack --version 0.15.1 --locked
+      - name: Install pinned WASM packaging tool with its host compiler
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup run stable cargo install wasm-pack --version 0.15.1 --locked
       - name: Build actual Rust browser module
-        run: sh scripts/build-wasm.sh
+        run: RUSTUP_TOOLCHAIN=1.85.0 scripts/build-wasm.sh
       - name: Verify native and browser contract
         run: |
-          cargo test --workspace
-          cargo run -p pid-model --bin export-types -- --check
+          RUSTUP_TOOLCHAIN=1.85.0 scripts/check-rust.sh
           node scripts/check-wasm.mjs
+          node scripts/check-published-models.mjs
+          node scripts/check-branched-wasm.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare complete published-model inference and SHACL findings
+        run: |
+          python3 -m pip install rdflib==7.6.0 pyoxigraph==0.5.13 pymoca==0.9.3
+          python3 scripts/check-reference-equivalence.py
+          python3 scripts/check-modelica.py
+          python3 scripts/check-modelica.py examples/branched-air-water.json
       - name: Install web dependencies
         run: npm ci --prefix web
       - name: Build static portal
         run: npm run build --prefix web
         env:
-          VITE_QUIZ_RESULTS_ENDPOINT: ${{ secrets.QUIZ_RESULTS_ENDPOINT }}
+          VITE_QUIZ_RESULTS_ENDPOINT: ${{ vars.QUIZ_RESULTS_MODE == 'remote' && secrets.QUIZ_RESULTS_ENDPOINT || '' }}
       - name: Verify editor operations
-        run: npm test --prefix web
+        run: |
+          npm test --prefix web
+          npm run quiz:review:check --prefix web
       - name: Install browser for flow checks
         working-directory: web
         run: npx playwright install --with-deps chromium
