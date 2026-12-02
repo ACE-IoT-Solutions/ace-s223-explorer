@@ -174,8 +174,28 @@ pub fn generate(
             ));
         }
     }
-    entities.sort_by(|a, b| a.source_id.cmp(&b.source_id));
-    entities.dedup_by(|a, b| a.source_id == b.source_id);
+    // A source may have superclass assertions as well as its rendering class.
+    // Never choose between incompatible verified mappings by query row order.
+    entities.sort_by(|a, b| {
+        a.source_id
+            .cmp(&b.source_id)
+            .then(a.class_iri.cmp(&b.class_iri))
+    });
+    entities.dedup_by(|a, b| a.source_id == b.source_id && a.class_iri == b.class_iri);
+    let mut ambiguous = std::collections::BTreeSet::new();
+    for pair in entities.windows(2) {
+        if pair[0].source_id == pair[1].source_id {
+            ambiguous.insert(pair[0].source_id.clone());
+        }
+    }
+    for source in &ambiguous {
+        diagnostics.push(diag(
+            "AmbiguousBrickMapping",
+            "Multiple graph-supported Brick classes require an explicit mapping decision".into(),
+            vec![source.clone()],
+        ));
+    }
+    entities.retain(|entity| !ambiguous.contains(&entity.source_id));
     let classes: std::collections::HashMap<_, _> = entities
         .iter()
         .map(|e| (e.source_id.clone(), e.class_iri.clone()))

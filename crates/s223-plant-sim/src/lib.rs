@@ -2,6 +2,7 @@
 #![deny(missing_docs)]
 
 use pid_model::{Diagnostic, ProjectDocument};
+use s223_rdf::Graph;
 mod diagnostic;
 mod topology;
 use diagnostic::error;
@@ -23,6 +24,21 @@ pub fn simulate(
     project: &ProjectDocument,
     request: SimulationRequest,
 ) -> Result<SimulationResult, Vec<Diagnostic>> {
+    let graph = pid_model::compile(project).map_err(|mut d| {
+        d.push(error("ProjectCompile", "Project failed validation", vec![]));
+        d
+    })?;
+    simulate_validated(project, &graph, request)
+}
+
+/// Run the supported plant from a graph already validated and inferred by the official engine.
+/// The caller owns the semantic policy decision; this function uses the supplied closure for all
+/// topology and control graph queries instead of recompiling asserted-only RDF.
+pub fn simulate_validated(
+    project: &ProjectDocument,
+    graph: &Graph,
+    request: SimulationRequest,
+) -> Result<SimulationResult, Vec<Diagnostic>> {
     if project.function_blocks.len() != 1 {
         return Err(vec![error(
             "UnsupportedControllerTopology",
@@ -34,11 +50,7 @@ pub fn simulate(
                 .collect(),
         )]);
     }
-    let graph = pid_model::compile(project).map_err(|mut d| {
-        d.push(error("ProjectCompile", "Project failed validation", vec![]));
-        d
-    })?;
-    let topology = derive_topology(project, &graph)?;
+    let topology = derive_topology(project, graph)?;
     let air_path = topology.air_path.clone();
     let water_path = topology.water_path.clone();
     let numbers = [
@@ -75,7 +87,7 @@ pub fn simulate(
     {
         return Err(vec![error("InvalidSimulationParameters", "Use finite values, 15–300 second steps, positive duration/flows/volume, outdoor fraction and coil nonnegative UA/Cmin conductance ratio", vec![])]);
     }
-    let artifacts = s223_cdl::generate(&graph, project)?;
+    let artifacts = s223_cdl::generate(graph, project)?;
     let registry = cdl_blocks::Registry::new(artifacts.document.library.clone());
     let program = cdl_exec::Program::compile(&artifacts.document, &registry)
         .map_err(|e| vec![error("CdlCompile", e.to_string(), vec![])])?;
@@ -105,7 +117,7 @@ pub fn simulate(
             )]
         })?;
     let actuated_valve_id =
-        topology::resolve_actuated_valve(project, &graph, &water_path, function)?;
+        topology::resolve_actuated_valve(project, graph, &water_path, function)?;
     let port_name = |port: &str| {
         format!(
             "{}_{}",

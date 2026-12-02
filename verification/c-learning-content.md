@@ -1,85 +1,101 @@
-# Workstream C — authored content and local learning verification
+# Workstream C — current learning delivery and verification
 
-Verified 2026-12-02. This is a first-batch handoff, not completion of all joint
-milestones or production launch.
+Reviewed 2026-12-02 against the actual portal and pinned production semantic engine.
+This supersedes the initial empty-engine/content handoff. Local C0–C6 behavior is
+delivered for the verified reference profile. Hosted publication, optional live
+collection and general-network simulation are separate release gates.
 
-## Delivered source
+## Authored material and source review
 
-- `web/src/data/lessons.ts`: ten original lessons covering RDF, equipment/ports,
-  topology/media, SHACL, properties/sensors, Brick, graphics, FDD, CDL and simulation.
-- `web/src/data/glossary.ts`: 50 stable terms linked to lessons.
-- `web/src/data/labs.ts`: four guided exercises tied to the actual VAV fixture.
-- `web/src/data/sources.ts` and `docs/content-source-policy.md`: reviewed source
-  catalog, source-basis distinctions and the exact pinned ontology link.
-- `web/src/data/questions.json`: 87 revisioned four-choice questions, each with
-  rationale, source IDs and lesson IDs. Correct positions are 24/21/21/21; every
-  lesson has at least six linked questions. Overall bank release is
-  `questionBankVersion = 1` in the shared content module.
-- `scripts/quiz-review.mjs`: deterministic HTML/CSV review output and `--check`.
-  Web scripts `quiz:review` and `quiz:review:check` call it.
-- `integrations/google-apps-script/`: dedicated Sheet receiver, current-workbook
-  scope, consent-bearing envelope validation, locked session deduplication and
-  readable acknowledgement. It stores source URL and requires ordered ISO
-  timestamps. There are no external calls or embedded production credentials.
+- Ten original lessons cover identity, interfaces, topology/mapsTo, report scope,
+  sensors/properties, qualified Brick/REC projection, graphics, FDD, Functions/CDL
+  and physical assumptions. Sixty-one glossary terms have stable IDs.
+- Five repeatable labs use Load reference and actual Editor/Generated controls:
+  layout/topology separation, authored/inferred/report downloads, graph-derived
+  views, a physical input perturbation, and editable inferred-model Turtle recovery
+  versus arbitrary RDF preservation/read-only validation.
+- Bank release 2 has 93 varied four-choice questions. Correct positions are
+  25/28/21/19, with at least six linked questions per lesson. Three existing
+  questions changed meaning and incremented to revision 2; six applied checks were
+  added. Existing revision-aware attempts and history semantics remain intact.
+- The source policy, catalog and packaged model-basis.html distinguish primary
+  ontology/specification sources, community explanation and application equations/
+  policies. No licensed clause text or invented repository URL is used as a citation.
+- Review corrected stale no-engine claims, observation versus property ownership,
+  source grouping versus generated Brick AHU, exact qualified REC targets, and
+  UA/Cmin versus effectiveness. The reference uses prescribed return-air and ideal
+  water-reservoir boundaries with signed shared coil heat, not a dynamic room model.
+- SHACL completion, applicability and all-severity conformance remain distinct from
+  generator usability. Missing data is not presented as a healthy FDD result.
 
-The coordinator delegated lessons/glossary/labs/sources and quiz/review/receiver
-to two parallel `gpt-6-luna` workers. Coordinator integration added cross-reference
-checks, browser flows, source links, lesson deep links and independent review.
+The coordinator ran two parallel gpt-6-luna workers: lessons/glossary/labs with
+browser reproduction, and quiz/source review with revisioned artifacts. Coordinator
+review corrected observed gaps and exercised the final supported workflows.
 
-## Review corrections
+## Learning interaction
 
-The first bank had almost all correct answers in position A and no substantive
-graphics/FDD coverage. It was expanded and rebalanced before acceptance. The
-coordinator inspected all prompts, correct answers and explanations; added primary
-DOE AFDD and LBNL model documentation; corrected an inaccurate claim that the
-compiler emitted no connection/port individuals; and clarified Turtle export
-versus JSON import/export. Source policy distinguishes the editor's FunctionBlock
-concept from verified `s223:Function`.
+Lesson and glossary deep links work in both directions and focus the requested term.
+Source links resolve to reviewed external pages or packaged local methodology.
+Inline code/control labels render as text/code/strong nodes without evaluating raw
+HTML. Restored completion removes duplicate/unknown IDs. All ten lessons are checked
+at 390px width. Observed lab-grid overflow was fixed with zero-minimum grid tracks,
+wrapping card content and wrapping inline code.
 
-Two Brick questions explicitly say v1.5 because primary Brick relationship docs
-identify `hosts` and `controls` as new in that version. Their revisions were
-incremented and review artifacts regenerated. The eventual pinned Brick runtime
-must remain consistent with those qualified teaching claims.
+Quiz rounds draw from the complete bank and persist revision-aware attempts/history.
+Seven completed rounds reach all 93 questions without repeating a question inside
+one round. Remote-mode results remain unconfirmed until a readable acknowledgement
+matches the original session; retry is idempotent. Remote test traffic is intercepted.
 
-The coordinator also found and fixed related-lesson links that previously opened
-Learn without selecting the requested lesson. Quiz answer review now renders
-actual source links and basis labels instead of displaying bare source IDs.
+## Current reproducible C gate
 
-## Checks
+From web/, after building the actual Rust module:
 
-- `npm run build --prefix web`: passes Vue type checking and Vite production build.
-  Current learning-enabled bundle is about 212 kB JavaScript / 70 kB gzip; the
-  current structural Rust WASM asset is about 611 kB / 221 kB gzip.
-- `npm test --prefix web`: all eight tests pass. Content tests check IDs, all
-  lesson/term/source references, complete bank fields, meaningful lesson coverage
-  and answer-key balance. Receiver tests use mocked Sheets/locks/ContentService,
-  verify one write plus retry deduplication, source URL retention, invalid records,
-  consent ordering, strict timestamps and current-workbook scope.
-- `npm run quiz:review:check --prefix web`: passes for all 87 items.
-- `npx playwright test` in `web/`: all six Chromium flows pass, including all ten
-  lessons, lesson deep links, persisted completion, glossary search/related links,
-  consent gate, sourced answer review, resumed scoring and a complete local
-  fifteen-question round. The existing editor/mobile flows also pass with content.
-  No quiz POST occurs in the current local-only round.
-- `verification/c-learning-portal.png`: current populated learning route; visually
-  inspected. A focused rerun refreshed this screenshot from scroll position zero.
-- All authored C source, receiver and workplan files are under 500 lines.
+    npm run build
+    npm test
+    npm run quiz:review:check
+    npx playwright test tests/browser/learning.spec.ts tests/browser/labs.spec.ts tests/browser/accessibility.spec.ts
+    npx playwright test --config playwright.production.config.ts tests/browser/learning.spec.ts tests/browser/labs.spec.ts tests/browser/accessibility.spec.ts
 
-An initial Playwright setup failed because Node required JSON import attributes
-when importing the content aggregator. The test now reads the bank with Node's
-file API and imports authored lesson modules directly; the complete suite passed
-after the correction. Production Vite imports were unaffected.
+The final coherent run passes:
 
-## Open acceptance
+- Vue type checking and production Vite build.
+- All 14 unit/client/receiver/content checks, including full-bank coverage and
+  revision-aware progression, valid source references and readable receiver replies.
+- Deterministic HTML/CSV review drift checking for all 93 questions.
+- All 10 development Chromium flows: learning, local quiz, mocked acknowledgement/
+  retry, five actual labs and automated WCAG A/AA scans with no rule exclusions.
+- Nine built-production Chromium flows pass; the one mocked remote-mode flow is
+  explicitly skipped because this preview has no collection endpoint. Its complete
+  acknowledgement/retry path passes on the development fixture server.
+- The lesson flow checks every lesson at 390px, direct links, term navigation,
+  valid restored completion, persisted scoring/history and the source citations.
+- Current emitted assets: about 274.95 kB JS / 87.96 kB gzip, 46.76 kB CSS /
+  9.44 kB gzip, and 15,657.78 kB WASM / 3,327.02 kB gzip. Learning pages stay lazy
+  with respect to the Rust engine.
 
-- C4: generated graphics, FDD, CDL and closed-loop lab steps remain gated on real
-  A/B implementations. The present labs state those limits; they do not substitute
-  for required final runtime exercises. Update and rerun them once APIs arrive.
-- C5/B8: the quiz currently uses the first 15 questions. Broad bank selection,
-  mastery/history and the browser receiver adapter remain required B work.
-- The Apps Script receiver has not been deployed and no production Sheet or
-  endpoint has been configured or tested. Mock checks do not prove remote storage.
-  The client must only report confirmed storage after a matching readable reply.
-- C6/M5: final source/runtime alignment, full portal accessibility, deployed
-  learning flows and joint launch evidence remain open. No workstream or goal
-  completion is claimed by this handoff.
+The [lab record](c-labs-reproduction.md) captures measured default/perturbed trends.
+The current learning capture is c-learning-portal.png. Runtime lab checks prove
+zero reference findings, exactly 238 inferred statements, three RDF downloads,
+unknown empty-series FDD, actual control bindings, 61 returned simulation samples,
+changed output after an outdoor-air fraction change, editable model recovery and
+preserved arbitrary statements after download/reload. These are model-specific
+observations, not claims about an installed building.
+
+All authored C data, plans, receiver and methodology files are under 500 lines.
+The source index was refreshed after the worker edits; root may refresh again
+after subsequent backend work.
+
+## Separate remaining release gates
+
+- The optional Apps Script receiver is implemented and mock-tested. No live Sheet
+  endpoint exists or has received a result. Collection requires separate deployment/
+  configuration and direct acknowledgement/storage evidence before production use.
+- Hosting is root-owned and is not proven by these local C checks.
+- A9 general branching/multiple-circuit simulation remains backend work. Current
+  teaching explicitly describes the verified reference profile. Re-review those
+  scope statements when A9 changes.
+- Modelica syntax evidence does not assert resolved external Buildings-library
+  compilation or numerical equivalence. Educational controls do not claim G36
+  commissioning.
+
+No external records, deployment, commit or push were created by this C batch.

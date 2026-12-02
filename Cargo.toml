@@ -1,5 +1,6 @@
 [workspace]
 members = ["crates/*"]
+exclude = ["vendor/*"]
 resolver = "2"
 
 [workspace.package]
@@ -13,3 +14,22 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 wasm-bindgen = "0.2"
 ts-rs = { version = "10", features = ["serde-compat"] }
+shifty-engine = { version = "=0.5.1" }
+shifty-parse = { version = "=0.5.1" }
+oxrdf = { version = "=0.3.4" }
+[patch.crates-io]
+shifty-algebra = { path = "vendor/shifty-algebra" }
+shifty-parse = { path = "vendor/shifty-parse" }
+shifty-opt = { path = "vendor/shifty-opt" }
+spareval = { path = "vendor/spareval" }
+oxigraph = { path = "vendor/oxigraph" }
+shifty-engine = { path = "vendor/shifty-engine" }
+oxjsonld = { path = "vendor/oxjsonld" }
+oxrdf = { path = "vendor/oxrdf" }
+oxrdfio = { path = "vendor/oxrdfio" }
+oxrdfxml = { path = "vendor/oxrdfxml" }
+oxsdatatypes = { path = "vendor/oxsdatatypes" }
+oxttl = { path = "vendor/oxttl" }
+sparesults = { path = "vendor/sparesults" }
+spargebra = { path = "vendor/spargebra" }
+sparopt = { path = "vendor/sparopt" }

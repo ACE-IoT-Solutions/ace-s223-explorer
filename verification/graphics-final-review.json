@@ -1,0 +1,19 @@
+{
+  "baseCommit": "07cf53c",
+  "compiler": "Rust 1.85.0",
+  "rdfDependency": "Oxigraph 0.4.11 baseline",
+  "isolation": "Detached worktree with reviewed graphics source copied in; removed after checks",
+  "passedTests": 4,
+  "behavior": [
+    "Single route waypoint retains both equipment endpoints",
+    "Default routes are orthogonal",
+    "Connection orientation follows graph outlet roles rather than alphabetic IDs",
+    "Long labels and remote waypoints fit exported SVG bounds",
+    "Negative layout positions and waypoints fit the SVG viewBox",
+    "Official inferred facts and superclass types do not duplicate symbols",
+    "Ambiguous supported classes are diagnosed",
+    "Topology and unit graph mutations alter generated results"
+  ],
+  "log": "verification/graphics-final-review-tests.log",
+  "productionIntegration": "Must rerun in the final Oxigraph 0.5/SHACL workspace"
+}

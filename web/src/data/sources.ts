@@ -1,5 +1,6 @@
 /** Reviewed public references. Standards pages describe purpose; licensed text was not consulted. */
 export const sourceCatalog: Record<string, { title: string; url: string; basis: string }> = {
+  "portal-model-basis": { title: "Explorer validation and reference-model basis", url: "./model-basis.html", basis: "Application implementation and declared assumptions; distinguishes report policy, physical boundaries and coil equations from standard requirements" },
   "ashrae-223": { title: "ASHRAE Standard 223 resources", url: "https://data.ashrae.org/standard223/", basis: "ASHRAE resource portal; purpose and scope, not clause text" },
   "pinned-ontology": { title: "Pinned S223 ontology snapshot", url: "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl", basis: "Pinned ASHRAE ontology artifact from a commit mirror; provenance and checksum are recorded in this repository" },
   "open223-modeling": { title: "Open223 definitions and modeling guides", url: "https://docs.open223.info/definitions/", basis: "Community explanatory documentation, not the licensed standard" },
@@ -10,7 +11,7 @@ export const sourceCatalog: Record<string, { title: string; url: string; basis: 
   "qudt-units": { title: "QUDT units and quantity kinds", url: "https://qudt.org/", basis: "QUDT project documentation; units, quantity kinds, dimensional analysis and compatible conversions" },
   "doe-fdd-overview": { title: "DOE EMIS capabilities: automated fault detection", url: "https://www.energy.gov/cmei/femp/energy-management-information-system-capabilities", basis: "DOE FEMP primary guidance; AFDD, operating context and rule-based analytics. Tutorial examples are educational applications" },
   "lbl-mixing-volumes": { title: "LBNL Buildings mixing-volume models", url: "https://simulationresearch.lbl.gov/modelica/releases/latest/help/Buildings_Fluid_MixingVolumes.html", basis: "Buildings library model documentation; mass/energy storage and explicitly stated modeling assumptions, not this portal's implementation" },
-  "brick-relationships": { title: "Brick relationships", url: "https://docs.brickschema.org/brick/relationships.html", basis: "Brick project guidance on entity relationships" },
+  "brick-relationships": { title: "Brick relationships", url: "https://docs.brickschema.org/brick/relationships", basis: "Brick project guidance on composition, location, topology, telemetry, controls, hosts, and inverse relationships" },
   "s223-connections": { title: "Connections in Brick and ASHRAE 223", url: "https://docs.brickschema.org/modeling/connections", basis: "Brick documentation showing integration patterns with s223" },
   "open223-inference": { title: "Open223 model inference", url: "https://docs.open223.info/model-inference/", basis: "Community walkthrough of SHACL rules and inference" },
   "open223-patterns": { title: "Open223 modeling design patterns", url: "https://docs.open223.info/design-patterns/", basis: "Community examples of modeling patterns" },

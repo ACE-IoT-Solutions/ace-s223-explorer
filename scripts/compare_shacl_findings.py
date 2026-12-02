@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 
 from rdflib import BNode, Graph, RDF, SH, URIRef
+from rdf_terms import load_graph
 
 
 def path_text(graph, node, visited=None):
@@ -49,7 +50,16 @@ def path_text(graph, node, visited=None):
 
 
 def findings(path):
-    graph = Graph().parse(path, format="turtle")
+    graph = load_graph(path)
+    namespaces = dict(graph.namespaces())
+    named_terms = {str(term) for triple in graph for term in triple if isinstance(term, URIRef)}
+    def message_text(message):
+        def expand(match):
+            prefix, local = match.group(1), match.group(2)
+            iri = str(namespaces[prefix]) + local if prefix in namespaces else None
+            return iri if iri in named_terms else match.group(0)
+        text = re.sub(r"(?<![A-Za-z0-9_:/#])([A-Za-z_][A-Za-z0-9_.-]*):([A-Za-z_][A-Za-z0-9_.~-]*)", expand, str(message))
+        return re.sub(r"<((?:https?://|urn:)[^<>]+)>", r"\1", text)
     roots = set(graph.subjects(RDF.type, SH.ValidationReport))
     typed = set(graph.subjects(RDF.type, SH.ValidationResult))
     linked = {result for root in roots for result in graph.objects(root, SH.result)}
@@ -61,8 +71,7 @@ def findings(path):
         component = graph.value(node, SH.sourceConstraintComponent)
         if focus is None or component is None:
             raise ValueError("Finding lacks required focus/component")
-        messages = tuple(sorted(re.sub(r"<((?:https?://|urn:)[^<>]+)>", r"\1", str(message))
-                                for message in graph.objects(node, SH.resultMessage)))
+        messages = tuple(sorted(message_text(message) for message in graph.objects(node, SH.resultMessage)))
         value = graph.value(node, SH.value)
         source = graph.value(node, SH.sourceShape)
         result[(focus.n3(), path_text(graph, graph.value(node, SH.resultPath)),
@@ -80,7 +89,7 @@ def main():
     args = parser.parse_args()
     reference, candidate = findings(args.reference), findings(args.candidate)
     result = {"actionableFindingsMatch": reference == candidate,
-              "scope": "focus/path/value/component/severity/message multiplicity; named source-shape identity; anonymous shape identity not compared",
+              "scope": "focus/path/value/component/severity/message multiplicity; declared QName and angle-bracket URI display normalized; named source-shape identity; anonymous shape identity not compared",
               "referenceCount": sum(reference.values()), "candidateCount": sum(candidate.values()),
               "referenceOnly": [{"finding": row, "count": count} for row, count in (reference - candidate).items()],
               "candidateOnly": [{"finding": row, "count": count} for row, count in (candidate - reference).items()]}

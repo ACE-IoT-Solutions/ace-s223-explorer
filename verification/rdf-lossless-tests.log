@@ -1,0 +1,21 @@
+   Compiling s223-rdf v0.1.0 (/Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-rdf)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.53s
+     Running unittests src/lib.rs (target/rdf-lossless/debug/deps/s223_rdf-b1a30c5279b89895)
+
+running 7 tests
+test tests::separate_documents_do_not_alias_blank_node_labels ... ok
+test tests::turtle_jsonld_and_sparql_smoke ... ok
+test interchange_tests::malformed_input_never_partially_mutates_dataset ... ok
+test interchange_tests::owned_query_results_and_clones_are_independent_snapshots ... ok
+test interchange_tests::blank_nodes_language_tags_datatypes_and_named_graphs_survive_jsonld ... ok
+test interchange_tests::numeric_value_equality_does_not_collapse_distinct_rdf_terms ... ok
+test tests::pinned_ashrae_ontology_parses_with_af_rules ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+   Doc-tests s223_rdf
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

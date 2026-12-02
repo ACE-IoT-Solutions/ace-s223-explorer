@@ -2,7 +2,7 @@ import { computed, ref } from 'vue';
 import reference from '../../../examples/single-duct-vav.json';
 import type { CompileResult, Diagnostic, EngineCapabilities, ProjectDocument, EquipmentTemplate, ControlImplementation } from '../types/project';
 import type { GeneratedArtifacts, SimulationEnvelope, SimulationRequest, Evaluation, PointSeries } from '../types/artifacts';
-import { compileProject, migrateProject, readCapabilities, readEquipmentCatalog, readControlCatalog, generateProjectArtifacts, evaluateFaults, simulateProject, stopSimulationWorker, importTurtle } from './wasm';
+import { compileProject, migrateProject, readCapabilities, readEquipmentCatalog, readControlCatalog, generateProjectArtifacts, evaluateFaults, simulateProject, stopSimulationWorker, importTurtle, validateTurtle } from './wasm';
 
 const STORAGE_KEY = 'ace-s223-project-v1';
 const READONLY_STORAGE_KEY = 'ace-s223-readonly-graph-v1';
@@ -23,6 +23,8 @@ export const simulationState = ref('No simulation run');
 export const fddEvaluation = ref<Evaluation | null>(null);
 export const fddState = ref('No evaluation');
 export const readOnlyGraph = ref<string | null>(null);
+export const graphValidation = ref<CompileResult | null>(null);
+export const graphValidationState = ref('Not validated');
 export const importDiagnostics = ref<Diagnostic[]>([]);
 export const modelRevision = ref(0);
 const past = ref<ProjectDocument[]>([]);
@@ -118,6 +120,8 @@ export async function importTurtleProject(text: string): Promise<'editable' | 'r
     importDiagnostics.value = result.diagnostics;
     if (result.project) { updateProject(result.project); return 'editable'; }
     if (result.turtle !== null) {
+      graphValidation.value = null;
+      graphValidationState.value = 'Not validated';
       readOnlyGraph.value = result.turtle;
       try { localStorage.setItem(READONLY_STORAGE_KEY, result.turtle); }
       catch { importDiagnostics.value.push({ code: 'GraphStorageUnavailable', severity: 'warning', message: 'This graph is preserved for this visit. Download it before leaving; browser storage is unavailable.', targets: [] }); }
@@ -131,7 +135,25 @@ export async function importTurtleProject(text: string): Promise<'editable' | 'r
 }
 export function exitReadOnlyGraph() {
   readOnlyGraph.value = null;
+  graphValidation.value = null;
+  graphValidationState.value = 'Not validated';
   try { localStorage.removeItem(READONLY_STORAGE_KEY); } catch { /* An exported graph is still available for backup. */ }
+}
+
+export async function validateReadOnlyGraph() {
+  const source = readOnlyGraph.value;
+  if (source === null) return;
+  graphValidationState.value = 'Validating RDF';
+  try {
+    const result = await validateTurtle(source);
+    if (source !== readOnlyGraph.value) return;
+    graphValidation.value = result;
+    graphValidationState.value = 'Validation finished';
+  } catch (error) {
+    if (source !== readOnlyGraph.value) return;
+    graphValidation.value = { diagnostics: [{ code: 'EngineUnavailable', severity: 'error', message: String(error), targets: [] }], turtle: null, semanticConformance: 'incomplete', semantic: null };
+    graphValidationState.value = 'Validation failed';
+  }
 }
 
 export async function generateArtifacts() {

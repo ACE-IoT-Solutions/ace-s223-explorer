@@ -65,4 +65,4 @@ export const content: ContentBank = {
 export const { lessons, glossary, labs, questions } = content;
 export const contentStatus = content.status;
 /** Overall bank release; individual question revisions identify changed material. */
-export const questionBankVersion = 1;
+export const questionBankVersion = 2;

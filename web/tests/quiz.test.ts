@@ -26,7 +26,7 @@ function finish(progress: QuizProgress, number: number, wrongFirst = false) {
   return chosen;
 }
 
-test('six rounds reach the whole bank with no repeated question inside a round', () => {
+test('successive rounds reach the whole bank with no repeated question inside a round', () => {
   const progress = emptyProgress(), seen = new Set<string>();
   for (let index = 0; index < Math.ceil(bank.length / 15); index++) {
     const chosen = finish(progress, index);
@@ -35,7 +35,7 @@ test('six rounds reach the whole bank with no repeated question inside a round',
   }
   assert.equal(seen.size, bank.length);
   assert.equal(Object.keys(progress.attempts).length, bank.length);
-  assert.equal(progress.history.length, 6);
+  assert.equal(progress.history.length, Math.ceil(bank.length / 15));
 });
 
 test('resume is revision-safe, recomputes scores, and cannot move consent to a new endpoint', () => {

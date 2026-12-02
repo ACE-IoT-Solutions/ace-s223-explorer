@@ -46,32 +46,49 @@ pub fn import_turtle(input: &str) -> ImportResult {
             }
         }
     };
-    let candidates = graph.query(&format!(
-        "SELECT ?source WHERE {{ ?s <{APP_NS}sourceProject> ?source }}"
-    ));
-    let mut sources = Vec::new();
-    if let Ok(s223_rdf::QueryResults::Solutions(rows)) = candidates {
-        for row in rows.flatten() {
-            if let Some(s223_rdf::RdfTerm::Literal(source)) = row.get(0) {
-                sources.push(source.value().to_owned());
-            }
-        }
-    }
-    if sources.len() == 1 {
-        if let Ok(project) = parse(&sources[0]) {
-            if let Ok(compiled) = compile(&project) {
-                if compiled.to_turtle().ok().as_deref() == Some(turtle.as_str()) {
-                    return ImportResult {
-                        project: Some(project),
-                        turtle: Some(turtle),
-                        diagnostics: vec![],
-                    };
-                }
+    if let Some(project) = source_project_from_graph(&graph) {
+        if let Ok(compiled) = compile(&project) {
+            if compiled.to_turtle().ok().as_deref() == Some(turtle.as_str()) {
+                return ImportResult {
+                    project: Some(project),
+                    turtle: Some(turtle),
+                    diagnostics: vec![],
+                };
             }
         }
         return ImportResult{project:None,turtle:Some(turtle),diagnostics:vec![diag("NonLosslessProjectImport",Severity::Warning,"Source metadata does not reproduce the complete imported graph; all RDF is preserved for read-only inspection".into(),vec![])]};
     }
     ImportResult{project:None,turtle:Some(turtle),diagnostics:vec![diag("RdfGraphPreserved",Severity::Info,"Imported RDF has no unique lossless editor source; all triples are preserved for read-only inspection".into(),vec![])]}
+}
+
+/// Recover a project document carried in source metadata without claiming RDF losslessness.
+/// Callers that use this candidate must verify the complete asserted/inferred projection separately.
+pub fn project_from_turtle(input: &str) -> Option<ProjectDocument> {
+    let graph = s223_rdf::Graph::new().ok()?;
+    graph.load_turtle(input).ok()?;
+    source_project_from_graph(&graph)
+}
+
+fn source_project_from_graph(graph: &s223_rdf::Graph) -> Option<ProjectDocument> {
+    let candidates = graph
+        .query(&format!(
+            "SELECT ?source WHERE {{ ?s <{APP_NS}sourceProject> ?source }}"
+        ))
+        .ok()?;
+    let s223_rdf::QueryResults::Solutions(rows) = candidates else {
+        return None;
+    };
+    let mut sources = rows
+        .filter_map(Result::ok)
+        .filter_map(|row| match row.get(0) {
+            Some(s223_rdf::RdfTerm::Literal(source)) => Some(source.value().to_owned()),
+            _ => None,
+        });
+    let source = sources.next()?;
+    if sources.next().is_some() {
+        return None;
+    }
+    parse(&source).ok()
 }
 
 #[cfg(test)]

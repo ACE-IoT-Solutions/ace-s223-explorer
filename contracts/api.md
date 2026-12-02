@@ -30,10 +30,15 @@ may return diagnostics but must not return a partial graph.
 
 ## WASM JSON functions
 
-- `validate_project(json: string) -> string`: JSON array of diagnostics; malformed JSON returns a
-  structured `InvalidJson` diagnostic.
-- `compile_project(json: string) -> string`: JSON object `{ "diagnostics": [...], "turtle": string|null }`.
-  `turtle` is null if any error exists. Serialization is deterministic for equal input.
+- `validate_project(json: string) -> string`: JSON array of structural and semantic diagnostics;
+  malformed JSON returns a structured `InvalidJson` diagnostic.
+- `compile_project(json: string) -> string`: JSON object `{ "diagnostics": [...], "turtle": string|null,
+  "semanticConformance": string, "semantic": SemanticReport|null }`. `turtle` is the compact
+  validated asserted-plus-inferred model and is null when the graph cannot be used. The semantic
+  report preserves asserted, inferred, model, and full SHACL report graphs separately.
+- `validate_turtle(turtle: string) -> string`: read-only validation envelope with diagnostics,
+  semantic conformance profile, full report, and the original normalized Turtle retained even when
+  semantic violations prevent use for generation.
 - `migrate_project(json: string) -> string`: JSON envelope `{ "document": object|null, "diagnostics": [...] }`.
 
 The Rust model types and these signatures define the contract. Frontend may persist and round-trip
@@ -48,3 +53,8 @@ types and all port media are explicit. Connections are directed from upstream ou
 inlet. The example is intentionally small and does not claim to encode a complete control sequence.
 
 Generated graphics, Brick, FDD, control and simulation functions are defined in [runtime-api.md](runtime-api.md). Official Function versus editor FunctionBlock mapping is documented in [semantic-mapping.md](semantic-mapping.md).
+
+Semantic diagnostics retain the complete report's focus, result path, value, and component. For
+project graphs, targets are additionally mapped to editor-local entity or equipment IDs. Semantic
+usability requires a completed run, applicable S223 shapes, and no violation; `conforms` remains the
+SHACL engine's exact conformance result and is exposed separately.

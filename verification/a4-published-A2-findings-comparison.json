@@ -1,0 +1,66 @@
+{
+  "actionableFindingsMatch": false,
+  "scope": "focus/path/value/component/severity/message multiplicity; named source-shape identity; anonymous shape identity not compared",
+  "referenceCount": 10,
+  "candidateCount": 10,
+  "referenceOnly": [
+    {
+      "finding": [
+        "<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-hot-water-in>",
+        "http://data.ashrae.org/standard223#connectsThrough",
+        "",
+        "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+        "http://www.w3.org/ns/shacl#Info",
+        "anonymous",
+        [
+          "s223: `ConnectionPoint` mysystem:VAVWithReheat-hot-water-in probably needs an association with a `Connection`, or use of `hasOptionalConnectionPoint` or `hasBoundaryConnectionPoint` qualifiers."
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "finding": [
+        "<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-hot-water-out>",
+        "http://data.ashrae.org/standard223#connectsThrough",
+        "",
+        "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+        "http://www.w3.org/ns/shacl#Info",
+        "anonymous",
+        [
+          "s223: `ConnectionPoint` mysystem:VAVWithReheat-hot-water-out probably needs an association with a `Connection`, or use of `hasOptionalConnectionPoint` or `hasBoundaryConnectionPoint` qualifiers."
+        ]
+      ],
+      "count": 1
+    }
+  ],
+  "candidateOnly": [
+    {
+      "finding": [
+        "<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-hot-water-out>",
+        "http://data.ashrae.org/standard223#connectsThrough",
+        "<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-hot-water-out>",
+        "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+        "http://www.w3.org/ns/shacl#Info",
+        "anonymous",
+        [
+          "s223: `ConnectionPoint` http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-hot-water-out probably needs an association with a `Connection`, or use of `hasOptionalConnectionPoint` or `hasBoundaryConnectionPoint` qualifiers."
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "finding": [
+        "<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-hot-water-in>",
+        "http://data.ashrae.org/standard223#connectsThrough",
+        "<http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-hot-water-in>",
+        "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+        "http://www.w3.org/ns/shacl#Info",
+        "anonymous",
+        [
+          "s223: `ConnectionPoint` http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-2#VAVWithReheat-hot-water-in probably needs an association with a `Connection`, or use of `hasOptionalConnectionPoint` or `hasBoundaryConnectionPoint` qualifiers."
+        ]
+      ],
+      "count": 1
+    }
+  ]
+}

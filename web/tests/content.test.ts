@@ -1,11 +1,20 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { existsSync } from 'node:fs';
 import { glossary, labs, lessons, questions, contentStatus } from '../src/data/content';
 import { sourceCatalog } from '../src/data/sources';
 
 function uniqueIds(items: { id: string }[], kind: string) {
   assert.equal(new Set(items.map(item => item.id)).size, items.length, `${kind} IDs must be unique`);
   assert.ok(items.every(item => /^[a-z][a-z0-9-]+$/.test(item.id)), `${kind} IDs must be stable URL-safe keys`);
+}
+function sourceUrl(url: string) {
+  if (url.startsWith('./')) {
+    const publicRoot = new URL('../public/', import.meta.url);
+    const packaged = new URL(url, publicRoot);
+    assert.ok(packaged.pathname.startsWith(publicRoot.pathname), `Source escapes packaged public files: ${url}`);
+    assert.ok(existsSync(packaged), `Missing packaged source ${url}`);
+  } else assert.equal(new URL(url).protocol, 'https:');
 }
 
 test('curriculum, glossary and guided labs have complete cross-references', () => {
@@ -20,7 +29,7 @@ test('curriculum, glossary and guided labs have complete cross-references', () =
     assert.ok(lesson.title.trim() && lesson.summary.trim());
     assert.ok(lesson.sections.length >= 3, `${lesson.id} needs a substantive progression`);
     assert.ok(lesson.sources.length, `${lesson.id} needs an explicit source basis`);
-    for (const source of lesson.sources) assert.equal(new URL(source.url).protocol, 'https:');
+    for (const source of lesson.sources) sourceUrl(source.url);
     for (const section of lesson.sections) {
       assert.ok(section.heading.trim() && section.body.length);
       assert.ok(section.body.every(paragraph => paragraph.trim().length >= 30));
@@ -45,6 +54,10 @@ test('revisioned practice bank has resolvable sources, explanations and distinct
   const answerPositions = new Set<number>();
   const answerCounts = [0, 0, 0, 0];
   const lessonCoverage = new Map(lessons.map(lesson => [lesson.id, 0]));
+  for (const source of Object.values(sourceCatalog)) {
+    assert.ok(source.title.trim() && source.basis.trim());
+    sourceUrl(source.url);
+  }
   for (const question of questions) {
     const normalized = question.prompt.trim().toLowerCase().replace(/\s+/g, ' ');
     assert.ok(!normalizedPrompts.has(normalized), `Repeated question: ${question.id}`);

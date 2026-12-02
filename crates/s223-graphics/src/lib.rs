@@ -1,7 +1,7 @@
 //! Graph-derived P&ID scene artifact and safe SVG serialization.
 #![deny(missing_docs)]
 use pid_model::{Diagnostic, ProjectDocument, Severity};
-use s223_rdf::{Graph, QueryResults};
+use s223_rdf::{Graph, QueryResults, RdfTerm};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 /// Scene coordinate used by symbols and route vertices.
@@ -95,6 +95,22 @@ pub fn generate(graph: &Graph, project: &ProjectDocument) -> Result<Scene, Vec<D
             .strip_prefix(s223_rdf::S223_NS)
             .unwrap_or("Unknown")
             .to_string();
+        if !matches!(
+            kind.as_str(),
+            "AirHandlingUnit"
+                | "Fan"
+                | "Damper"
+                | "Coil"
+                | "TwoWayValve"
+                | "Filter"
+                | "Pump"
+                | "SingleDuctTerminal"
+                | "Junction"
+                | "DomainSpace"
+                | "TemperatureSensor"
+        ) {
+            continue;
+        }
         if let Some(e) = project
             .equipment
             .iter()
@@ -110,8 +126,22 @@ pub fn generate(graph: &Graph, project: &ProjectDocument) -> Result<Scene, Vec<D
         }
     }
     symbols.sort_by(|a, b| a.id.cmp(&b.id));
+    for equipment in &project.equipment {
+        let id = format!("urn:pid:{}:entity:{}", project.project.id, equipment.id);
+        let count = symbols.iter().filter(|symbol| symbol.id == id).count();
+        if count != 1 {
+            return Err(vec![d(
+                "GraphicsSymbolClass",
+                format!(
+                    "{} has {count} supported symbol classes; exactly one is required",
+                    equipment.id
+                ),
+                vec![id],
+            )]);
+        }
+    }
     let mut lines = Vec::new();
-    let edge_query = format!("SELECT ?c ?a ?b ?ownerA ?ownerB WHERE {{ ?c a <{ns}Connection> ; <{ns}connectsAt> ?a, ?b . FILTER(?a != ?b) ?ownerA <{ns}hasConnectionPoint> ?mappedA . ?mappedA <{ns}mapsTo>* ?a . FILTER NOT EXISTS {{ ?deeperA <{ns}mapsTo>+ ?mappedA . ?deeperOwnerA <{ns}hasConnectionPoint> ?deeperA . }} ?ownerB <{ns}hasConnectionPoint> ?mappedB . ?mappedB <{ns}mapsTo>* ?b . FILTER NOT EXISTS {{ ?deeperB <{ns}mapsTo>+ ?mappedB . ?deeperOwnerB <{ns}hasConnectionPoint> ?deeperB . }} FILTER(?ownerA != ?ownerB) }}", ns=s223_rdf::S223_NS);
+    let edge_query = format!("SELECT ?c ?a ?b ?ownerA ?ownerB (EXISTS {{ ?a a <{ns}OutletConnectionPoint> }} AS ?outA) (EXISTS {{ ?b a <{ns}OutletConnectionPoint> }} AS ?outB) WHERE {{ ?c a <{ns}Connection> ; <{ns}connectsAt> ?a, ?b . FILTER(?a != ?b) ?ownerA <{ns}hasConnectionPoint> ?mappedA . ?mappedA <{ns}mapsTo>* ?a . FILTER NOT EXISTS {{ ?deeperA <{ns}mapsTo>+ ?mappedA . ?deeperOwnerA <{ns}hasConnectionPoint> ?deeperA . }} ?ownerB <{ns}hasConnectionPoint> ?mappedB . ?mappedB <{ns}mapsTo>* ?b . FILTER NOT EXISTS {{ ?deeperB <{ns}mapsTo>+ ?mappedB . ?deeperOwnerB <{ns}hasConnectionPoint> ?deeperB . }} FILTER(?ownerA != ?ownerB) }}", ns=s223_rdf::S223_NS);
     let QueryResults::Solutions(edges) = graph
         .query(&edge_query)
         .map_err(|e| vec![d("GraphicsQueryFailed", e.to_string(), vec![])])?
@@ -128,7 +158,11 @@ pub fn generate(graph: &Graph, project: &ProjectDocument) -> Result<Scene, Vec<D
         let id = iri(&row[0].to_string());
         let first = iri(&row[3].to_string());
         let second = iri(&row[4].to_string());
-        let (from, to) = if first <= second {
+        let out_a =
+            matches!(row.get("outA"), Some(RdfTerm::Literal(value)) if value.value() == "true");
+        let out_b =
+            matches!(row.get("outB"), Some(RdfTerm::Literal(value)) if value.value() == "true");
+        let (from, to) = if out_a && !out_b || out_a == out_b && first <= second {
             (first, second)
         } else {
             (second, first)
@@ -146,10 +180,34 @@ pub fn generate(graph: &Graph, project: &ProjectDocument) -> Result<Scene, Vec<D
             .connections
             .iter()
             .find(|c| id == format!("urn:pid:{}:entity:{}", project.project.id, c.id));
-        let path = hint
-            .filter(|c| !c.route.is_empty())
-            .map(|c| c.route.iter().map(|p| Point { x: p.x, y: p.y }).collect())
-            .unwrap_or_else(|| vec![Point { x: a.x, y: a.y }, Point { x: b.x, y: b.y }]);
+        let start = Point {
+            x: a.x + 24.0,
+            y: a.y + 16.0,
+        };
+        let end = Point {
+            x: b.x + 24.0,
+            y: b.y + 16.0,
+        };
+        let mut path = vec![start.clone()];
+        if let Some(route) = hint.filter(|connection| !connection.route.is_empty()) {
+            path.extend(route.route.iter().map(|point| Point {
+                x: point.x,
+                y: point.y,
+            }));
+        } else {
+            let middle = (start.x + end.x) / 2.0;
+            path.extend([
+                Point {
+                    x: middle,
+                    y: start.y,
+                },
+                Point {
+                    x: middle,
+                    y: end.y,
+                },
+            ]);
+        }
+        path.push(end);
         lines.push(Line { id, from, to, path });
     }
     lines.sort_by(|a, b| {
@@ -233,16 +291,60 @@ pub fn generate(graph: &Graph, project: &ProjectDocument) -> Result<Scene, Vec<D
             .cmp(&b.property_id)
             .then(a.symbol_id.cmp(&b.symbol_id))
     });
-    let width = symbols.iter().map(|s| s.x).fold(800.0, f64::max) + 80.0;
-    let height = symbols.iter().map(|s| s.y).fold(600.0, f64::max) + 80.0;
+    // SVG labels use 14px sans-serif; reserve a conservative full em per character.
+    let width = symbols
+        .iter()
+        .map(|s| s.x + 14.0 * s.label.chars().count() as f64 + 24.0)
+        .chain(
+            lines
+                .iter()
+                .flat_map(|line| line.path.iter().map(|point| point.x + 24.0)),
+        )
+        .fold(880.0, f64::max);
+    let height = symbols
+        .iter()
+        .map(|s| {
+            s.y + 100.0 + 18.0 * bindings.iter().filter(|b| b.symbol_id == s.id).count() as f64
+        })
+        .chain(
+            lines
+                .iter()
+                .flat_map(|line| line.path.iter().map(|point| point.y + 24.0)),
+        )
+        .fold(680.0, f64::max);
+    let (left, top) = origin(&symbols, &lines);
     Ok(Scene {
-        width,
-        height,
+        width: width - left,
+        height: height - top,
         symbols,
         lines,
         bindings,
         diagnostics: vec![],
     })
+}
+fn origin(symbols: &[Symbol], lines: &[Line]) -> (f64, f64) {
+    let left = symbols
+        .iter()
+        .map(|symbol| symbol.x)
+        .chain(
+            lines
+                .iter()
+                .flat_map(|line| line.path.iter().map(|point| point.x)),
+        )
+        .fold(0.0, f64::min);
+    let top = symbols
+        .iter()
+        .map(|symbol| symbol.y)
+        .chain(
+            lines
+                .iter()
+                .flat_map(|line| line.path.iter().map(|point| point.y)),
+        )
+        .fold(0.0, f64::min);
+    (
+        if left < 0.0 { left - 24.0 } else { 0.0 },
+        if top < 0.0 { top - 24.0 } else { 0.0 },
+    )
 }
 /// Escape text for a safe SVG text node.
 pub fn escape_svg(text: &str) -> String {
@@ -254,8 +356,9 @@ pub fn escape_svg(text: &str) -> String {
 }
 /// Render a scene to a minimal SVG document with escaped content.
 pub fn to_svg(scene: &Scene) -> String {
+    let (left, top) = origin(&scene.symbols, &scene.lines);
     let mut out = format!(
-        "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 {} {}\">",
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"{left} {top} {} {}\">",
         scene.width, scene.height
     );
     for l in &scene.lines {
@@ -285,7 +388,7 @@ pub fn to_svg(scene: &Scene) -> String {
             "TemperatureSensor" => format!("<circle cx=\"{}\" cy=\"{}\" r=\"10\"/><path d=\"M {},{} v -18\"/>",s.x+24.0,s.y+20.0,s.x+24.0,s.y+20.0),
             _ => format!("<rect x=\"{}\" y=\"{}\" width=\"48\" height=\"32\"/>",s.x,s.y),
         };
-        out.push_str(&format!("<g id=\"{}\" class=\"{}\" fill=\"none\" stroke=\"#222\">{}<text x=\"{}\" y=\"{}\" fill=\"#111\">{}</text></g>",escape_svg(&s.id),escape_svg(&s.kind),glyph,s.x,s.y+50.0,escape_svg(&s.label)));
+        out.push_str(&format!("<g id=\"{}\" class=\"{}\" fill=\"none\" stroke=\"#222\">{}<text x=\"{}\" y=\"{}\" fill=\"#111\" stroke=\"none\" font-family=\"sans-serif\" font-size=\"14\">{}</text></g>",escape_svg(&s.id),escape_svg(&s.kind),glyph,s.x,s.y+50.0,escape_svg(&s.label)));
     }
     out.push_str("</svg>");
     out
@@ -302,99 +405,4 @@ fn d(code: &str, message: String, targets: Vec<String>) -> Diagnostic {
     }
 }
 #[cfg(test)]
-mod tests {
-    use super::*;
-    #[test]
-    fn topology_changes_scene_and_svg_escapes() {
-        let p = pid_model::parse(include_str!("../../../examples/single-duct-vav.json")).unwrap();
-        let g = pid_model::compile(&p).unwrap();
-        let s = generate(&g, &p).unwrap();
-        assert!(!s.symbols.is_empty());
-        assert_eq!(s.lines.len(), p.connections.len());
-        assert!(s.symbols.iter().any(|symbol| symbol.kind == "Junction"));
-        assert!(s.symbols.iter().any(|symbol| symbol.kind == "DomainSpace"));
-        let sensor_id = "urn:pid:reference-vav:entity:sensor";
-        let observed_id = "urn:pid:reference-vav:entity:supply-temp";
-        assert!(s
-            .bindings
-            .iter()
-            .any(|binding| binding.symbol_id == sensor_id && binding.property_id == observed_id));
-        assert!(
-            matches!(
-                g.query(&format!(
-                    "ASK {{ <{sensor_id}> <{}hasProperty> <{observed_id}> }}",
-                    s223_rdf::S223_NS
-                )),
-                Ok(QueryResults::Boolean(false))
-            ),
-            "sensor observation is an observes binding, not hasProperty"
-        );
-        let line_c5 = s
-            .lines
-            .iter()
-            .find(|line| line.id.ends_with(":c5"))
-            .unwrap();
-        assert!(line_c5.from.ends_with(":fan") || line_c5.to.ends_with(":fan"));
-        assert!(line_c5.from.ends_with(":vav-damper") || line_c5.to.ends_with(":vav-damper"));
-        let line_c11 = s
-            .lines
-            .iter()
-            .find(|line| line.id.ends_with(":c11"))
-            .unwrap();
-        assert!(
-            line_c11.from.ends_with(":return-air-damper")
-                || line_c11.to.ends_with(":return-air-damper")
-        );
-        assert!(to_svg(&s).contains("class=\"Junction\""));
-        assert!(to_svg(&s).contains("class=\"DomainSpace\""));
-        assert!(to_svg(&s).contains("polyline"));
-        assert_eq!(escape_svg("<&\"'"), "&lt;&amp;&quot;&#39;");
-    }
-    #[test]
-    fn graph_mutations_change_edges_and_binding_units_without_project_edits() {
-        use oxigraph::model::{GraphName, NamedNode, Quad, Subject, Term};
-        let p = pid_model::parse(include_str!("../../../examples/single-duct-vav.json")).unwrap();
-        let mut graph = pid_model::compile(&p).unwrap();
-        let before = generate(&graph, &p).unwrap();
-        let connection = format!("urn:pid:{}:entity:{}", p.project.id, p.connections[0].id);
-        graph
-            .store_mut()
-            .remove(&Quad::new(
-                Subject::NamedNode(NamedNode::new(&connection).unwrap()),
-                NamedNode::new("http://www.w3.org/1999/02/22-rdf-syntax-ns#type").unwrap(),
-                Term::NamedNode(
-                    NamedNode::new(format!("{}Connection", s223_rdf::S223_NS)).unwrap(),
-                ),
-                GraphName::DefaultGraph,
-            ))
-            .unwrap();
-        let property = "urn:pid:reference-vav:entity:supply-temp";
-        graph
-            .store_mut()
-            .remove(&Quad::new(
-                Subject::NamedNode(NamedNode::new(property).unwrap()),
-                NamedNode::new("http://qudt.org/schema/qudt/hasUnit").unwrap(),
-                Term::NamedNode(NamedNode::new("http://qudt.org/vocab/unit/DEG_C").unwrap()),
-                GraphName::DefaultGraph,
-            ))
-            .unwrap();
-        graph
-            .add_iri(
-                property,
-                "http://qudt.org/schema/qudt/hasUnit",
-                "http://qudt.org/vocab/unit/DEG_F",
-            )
-            .unwrap();
-        let after = generate(&graph, &p).unwrap();
-        assert!(after.lines.len() < before.lines.len());
-        assert_eq!(
-            after
-                .bindings
-                .iter()
-                .find(|b| b.property_id == property)
-                .unwrap()
-                .unit_iri,
-            "http://qudt.org/vocab/unit/DEG_F"
-        );
-    }
-}
+mod tests;

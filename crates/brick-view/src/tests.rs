@@ -139,14 +139,12 @@ fn projects_graph_and_reports_unmapped() {
         .iter()
         .any(|d| d.code == "UnsupportedBrickMapping"));
 
-    let mut generic = pid_model::compile(&p).unwrap();
-    generic
-        .store_mut()
-        .update(&format!(
-            "DELETE WHERE {{ <{terminal}> <{APP_NS}equipmentTemplate> ?template }}",
-            terminal = "urn:pid:reference-vav:entity:vav"
-        ))
-        .unwrap();
+    let generic = pid_model::compile(&p).unwrap();
+    remove_predicate(
+        &generic,
+        "urn:pid:reference-vav:entity:vav",
+        &format!("{APP_NS}equipmentTemplate"),
+    );
     let generic_projection = generate(&generic, &p).unwrap();
     assert_eq!(
         generic_projection
@@ -158,15 +156,12 @@ fn projects_graph_and_reports_unmapped() {
         format!("{BRICK_NS}Terminal_Unit")
     );
 
-    let mut unknown_domain = pid_model::compile(&p).unwrap();
-    unknown_domain
-        .store_mut()
-        .update(&format!(
-            "DELETE WHERE {{ <{space}> <{ns}hasDomain> ?domain }}",
-            space = "urn:pid:reference-vav:entity:zone-air-space",
-            ns = s223_rdf::S223_NS
-        ))
-        .unwrap();
+    let unknown_domain = pid_model::compile(&p).unwrap();
+    remove_predicate(
+        &unknown_domain,
+        "urn:pid:reference-vav:entity:zone-air-space",
+        &format!("{}hasDomain", s223_rdf::S223_NS),
+    );
     let unknown_projection = generate(&unknown_domain, &p).unwrap();
     assert!(!unknown_projection
         .entities
@@ -180,4 +175,47 @@ fn projects_graph_and_reports_unmapped() {
                 .targets
                 .iter()
                 .any(|target| target.ends_with(":zone-air-space"))));
+}
+
+#[test]
+fn multiple_types_never_choose_arbitrary_presentation_identity() {
+    let project = pid_model::parse(include_str!("../../../examples/single-duct-vav.json")).unwrap();
+    let graph = pid_model::compile(&project).unwrap();
+    let source = "urn:pid:reference-vav:entity:fan";
+    let rdf_type = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
+    graph
+        .add_iri(source, rdf_type, &format!("{}Equipment", s223_rdf::S223_NS))
+        .unwrap();
+    let projection = generate(&graph, &project).unwrap();
+    let matches: Vec<_> = projection
+        .entities
+        .iter()
+        .filter(|e| e.source_id == source)
+        .collect();
+    assert_eq!(matches.len(), 1);
+    assert_eq!(matches[0].class_iri, format!("{BRICK_NS}Fan"));
+    graph
+        .add_iri(source, rdf_type, &format!("{}Pump", s223_rdf::S223_NS))
+        .unwrap();
+    let projection = generate(&graph, &project).unwrap();
+    assert!(!projection.entities.iter().any(|e| e.source_id == source));
+    assert!(projection
+        .diagnostics
+        .iter()
+        .any(|d| d.code == "AmbiguousBrickMapping" && d.targets == vec![source.to_string()]));
+    assert!(!projection
+        .relationships
+        .iter()
+        .any(|r| r.source_id == source || r.target_id == source));
+}
+
+fn remove_predicate(graph: &Graph, subject: &str, predicate: &str) {
+    for quad in graph.store().iter() {
+        let quad = quad.unwrap();
+        if quad.subject.to_string() == format!("<{subject}>")
+            && quad.predicate.as_str() == predicate
+        {
+            graph.store().remove(&quad).unwrap();
+        }
+    }
 }

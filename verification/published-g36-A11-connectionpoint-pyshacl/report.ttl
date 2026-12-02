@@ -1,0 +1,61 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix s223: <http://data.ashrae.org/standard223#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result [ a sh:ValidationResult ;
+            sh:focusNode <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-water-in> ;
+            sh:resultMessage "s223: `ConnectionPoint` http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-water-in probably needs an association with a `Connection`, or use of `hasOptionalConnectionPoint` or `hasBoundaryConnectionPoint` qualifiers." ;
+            sh:resultPath s223:connectsThrough ;
+            sh:resultSeverity sh:Info ;
+            sh:sourceConstraint _:nf5ca88a9157949f9ad93b1ea7defe2e4b1227 ;
+            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+            sh:sourceShape _:nf5ca88a9157949f9ad93b1ea7defe2e4b1226 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-water-out> ;
+            sh:resultMessage "s223: `ConnectionPoint` http://data.ashrae.org/standard223/1.0/data/guideline36-2021-A-11#DualFanDualDuctHeatingAirHandlingUnit-water-out probably needs an association with a `Connection`, or use of `hasOptionalConnectionPoint` or `hasBoundaryConnectionPoint` qualifiers." ;
+            sh:resultPath s223:connectsThrough ;
+            sh:resultSeverity sh:Info ;
+            sh:sourceConstraint _:nf5ca88a9157949f9ad93b1ea7defe2e4b1227 ;
+            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+            sh:sourceShape _:nf5ca88a9157949f9ad93b1ea7defe2e4b1226 ] .
+
+_:N39873efc4b5541cfbfa270ab89ea225c a sh:SPARQLConstraint ;
+    rdfs:comment "If a `ConnectionPoint` lacks a `connectsThrough` and `mapsTo` relation, and is not associated with a `Junction` or `Equipment` that is contained by an `Equipment`, then suggest that the `ConnectionPoint` probably needs an association with a `Connection`." ;
+    sh:message "s223: `ConnectionPoint` {$this} probably needs an association with a `Connection`, or use of `hasOptionalConnectionPoint` or `hasBoundaryConnectionPoint` qualifiers." ;
+    sh:prefixes <http://data.ashrae.org/standard223/1.0/model/all> ;
+    sh:select """
+    SELECT $this
+    WHERE {
+        FILTER NOT EXISTS {?sys1 s223:hasBoundaryConnectionPoint $this} .
+        FILTER NOT EXISTS {?sys2 s223:hasOptionalConnectionPoint $this} .
+        FILTER NOT EXISTS {$this s223:connectsThrough ?anything1} .
+        FILTER NOT EXISTS {$this s223:mapsTo ?anything2} .
+        $this s223:isConnectionPointOf ?equipment .
+        FILTER NOT EXISTS {?containerEquipment s223:contains ?equipment} .
+        }
+        """ .
+
+_:nf5ca88a9157949f9ad93b1ea7defe2e4b1226 rdfs:comment "If a `ConnectionPoint` lacks a `connectsThrough` and `mapsTo` relation, and is not associated with a `Junction` or `Equipment` that is contained by an `Equipment`, then suggest that the `ConnectionPoint` probably needs an association with a `Connection`." ;
+    sh:path s223:connectsThrough ;
+    sh:severity sh:Info ;
+    sh:sparql _:N39873efc4b5541cfbfa270ab89ea225c .
+
+_:nf5ca88a9157949f9ad93b1ea7defe2e4b1227 a sh:SPARQLConstraint ;
+    rdfs:comment "If a `ConnectionPoint` lacks a `connectsThrough` and `mapsTo` relation, and is not associated with a `Junction` or `Equipment` that is contained by an `Equipment`, then suggest that the `ConnectionPoint` probably needs an association with a `Connection`." ;
+    sh:message "s223: `ConnectionPoint` {$this} probably needs an association with a `Connection`, or use of `hasOptionalConnectionPoint` or `hasBoundaryConnectionPoint` qualifiers." ;
+    sh:prefixes <http://data.ashrae.org/standard223/1.0/model/all> ;
+    sh:select """
+    SELECT $this
+    WHERE {
+        FILTER NOT EXISTS {?sys1 s223:hasBoundaryConnectionPoint $this} .
+        FILTER NOT EXISTS {?sys2 s223:hasOptionalConnectionPoint $this} .
+        FILTER NOT EXISTS {$this s223:connectsThrough ?anything1} .
+        FILTER NOT EXISTS {$this s223:mapsTo ?anything2} .
+        $this s223:isConnectionPointOf ?equipment .
+        FILTER NOT EXISTS {?containerEquipment s223:contains ?equipment} .
+        }
+        """ .
+

@@ -7,9 +7,17 @@ license.workspace = true
 
 [dependencies]
 s223-rdf = { path = "../s223-rdf" }
-oxigraph = { version = "=0.4.11", default-features = false }
+oxigraph = { version = "=0.5.11", default-features = false }
 serde = { workspace = true }
+serde_json = { workspace = true }
+ts-rs = { workspace = true }
+shifty-engine = { workspace = true }
+shifty-parse = { workspace = true }
+oxrdf = { workspace = true }
+sha1 = "=0.10.6"
+sha2 = "=0.10.9"
+md-5 = "=0.10.6"
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
-oxigraph = { version = "=0.4.11", default-features = false, features = ["js"] }
+oxigraph = { version = "=0.5.11", default-features = false, features = ["js"] }
 

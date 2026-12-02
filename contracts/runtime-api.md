@@ -13,12 +13,20 @@ reimplement graph compilation, template selection, fault evaluation, controls or
   [`fdd-generated.ts`](fdd-generated.ts). Missing/insufficient data yields `unknown`; unit mismatch
   prevents evaluation. Series and rule timestamps/windows are JSON numbers in seconds.
 - `simulate_project(projectJson, requestJson)`: returns `SimulationEnvelope` from
-  [`artifacts-generated.ts`](artifacts-generated.ts), with nullable result and diagnostics.
+  [`artifacts-generated.ts`](artifacts-generated.ts), with nullable result, diagnostics, semantic
+  report, and the conformance profile used to authorize the run.
   [`simulation-generated.ts`](simulation-generated.ts) defines all physical input assumptions and
   reported traces. [`../examples/simulation-request.json`](../examples/simulation-request.json) is a
   runnable educational request; it is not a hidden equipment calibration.
 - `capabilities()`: declares implemented generator IDs and simulation scope, separately from
   semantic conformance. Structural success must never be displayed as official SHACL conformance.
+
+Generation and simulation run the same cached official semantic engine used by `validate_project`.
+They consume the compact validated inferred graph. A completed, applicable report with no violation
+permits use; warning and info findings remain visible. `conforms`, `complete`, and `applicable` are
+reported as independent facts. `validate_turtle` is read-only and preserves arbitrary RDF, including
+graphs with semantic violations.
+See [semantic-validation.md](semantic-validation.md) for the exact profile and failure behavior.
 
 The original `validate_project`, `compile_project` and `migrate_project` APIs remain in
 [`api.md`](api.md). v0 migration is deliberately frozen in `examples/legacy-v0.json`; it upgrades
@@ -32,5 +40,11 @@ syntax parsed with pymoca 0.9.3; an external Buildings-library simulation compar
 Run `cargo run -p s223-wasm --bin export-artifact-types` to regenerate the TypeScript response
 contracts; add `-- --check` to verify drift. Type declarations are grouped to avoid collisions between
 scene points, FDD samples, and simulation samples. The CLI `generate-project` and `simulate-project`
-commands exercise the same Rust pipeline; `scripts/check-wasm.mjs` compares actual WASM outputs to
+commands exercise the same Rust pipeline; `validate-turtle` performs read-only semantic validation.
+`scripts/check-wasm.mjs` compares actual WASM outputs to
 native results and checks invalid-input guards.
+
+CLI `validate-project` exits nonzero when exact SHACL conformance is false, even for warning or info
+results. CLI `compile-project`, generation, and simulation use the graph usability policy
+(complete, applicable, and no violation), matching the WASM export gate; this preserves the report's
+exact `conforms` value without blocking warning-only models.

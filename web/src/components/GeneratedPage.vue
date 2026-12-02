@@ -7,6 +7,7 @@ import GraphicsView from './generated/GraphicsView.vue';
 import FddView from './generated/FddView.vue';
 import SimulationView from './generated/SimulationView.vue';
 import CdlView from './generated/CdlView.vue';
+import SemanticReportView from './SemanticReportView.vue';
 
 const generated = artifacts;
 onMounted(() => { if (!artifacts.value && !readOnlyGraph.value) void generateArtifacts(); });
@@ -37,6 +38,7 @@ function copyTurtle() { if (compileResult.value?.turtle) void navigator.clipboar
   <section class="content-section generated-content">
     <div v-if="readOnlyGraph" class="empty-state panel"><span class="empty-icon">RDF</span><div><span class="eyebrow">READ-ONLY GRAPH</span><h2>Imported graph is read-only</h2><p>Generated model views require an editable project. Return to the editor to download the imported graph or continue with an editable project.</p></div></div>
     <div v-else class="engine-banner"><div><strong>Compiler status · {{ artifactState || 'Starting' }}</strong><p>{{ artifactState === 'Generated views ready' ? 'Generated views reflect the latest successful compilation.' : artifactState === 'Generating model views' ? 'Compiling the current model and preparing available views.' : 'Compile the model to inspect available views and diagnostics.' }}</p></div><span class="project-name">{{ project.project.name || 'Untitled project' }}</span></div>
+    <SemanticReportView v-if="!readOnlyGraph" :result="compileResult" />
     <div v-if="!readOnlyGraph && combinedDiagnostics.length" class="panel diagnostics-panel"><div class="panel-heading"><div><span class="eyebrow">MODEL CHECKS</span><h2>Diagnostics <span class="count-badge">{{ combinedDiagnostics.length }}</span></h2></div></div><ul class="diagnostic-list"><li v-for="(item, index) in combinedDiagnostics" :key="`${item.code}-${index}`" :class="`severity-${item.severity}`"><span class="severity-label">{{ item.severity }}</span><div><strong>{{ item.code }}</strong><p>{{ item.message }}</p><button v-if="item.targets.length" class="text-link diagnostic-focus" type="button" @click="focus(item.targets)">Focus {{ item.targets[0] }}</button></div></li></ul></div>
     <div v-if="!readOnlyGraph && generated" class="artifact-grid">
       <BrickView v-if="generated.brick" :brick="generated.brick" />
@@ -46,7 +48,7 @@ function copyTurtle() { if (compileResult.value?.turtle) void navigator.clipboar
       <SimulationView :simulation="simulation" :status="simulationState" @run="run" @stop="stopSimulation" @reset="resetSimulation" />
       <article v-if="compileResult?.turtle" class="panel output-panel artifact-panel turtle-panel"><div class="panel-heading"><div><span class="eyebrow">S223 GRAPH</span><h2>Generated Turtle</h2></div><button class="button small secondary" @click="copyTurtle">Copy</button></div><pre class="code-output" tabindex="0" aria-label="Compiled Turtle graph"><code>{{ compileResult.turtle }}</code></pre></article>
     </div>
-    <div v-else-if="!readOnlyGraph" class="empty-state panel"><span class="empty-icon">{ }</span><div><span class="eyebrow">NO GENERATED VIEWS YET</span><h2>Compile to inspect available views</h2><p>Views are shown only when their generation prerequisites are met. Structural checks do not establish semantic or SHACL conformance.</p></div></div>
+    <div v-else-if="!readOnlyGraph" class="empty-state panel"><span class="empty-icon">{ }</span><div><span class="eyebrow">NO GENERATED VIEWS YET</span><h2>Compile to inspect available views</h2><p>Views are shown only after the supported model passes its required semantic checks and each generator’s prerequisites. Inspect the validation report for the declared shape scope.</p></div></div>
     <p v-if="capabilities" class="capabilities-row"><span>Validation scope: {{ capabilities.validation }}</span><span>Available generators: {{ capabilities.generators.join(', ') || 'none reported' }}</span></p>
   </section>
 </template>

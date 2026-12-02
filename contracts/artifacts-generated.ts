@@ -4,6 +4,7 @@ import type { BrickArtifact } from './brick-generated';
 import type { Scene } from './scene-generated';
 import type { RuleSet, PointSeries } from './fdd-generated';
 import type { SimulationResult } from './simulation-generated';
+import type { SemanticReport } from './semantic-generated';
 export type PropertyBinding = { 
 /**
  * Source Function identifier, disambiguating multiple control loops.
@@ -46,6 +47,14 @@ export type GeneratedArtifacts = {
  */
 diagnostics: Array<Diagnostic>, 
 /**
+ * Full official semantic validation and inference report.
+ */
+semantic: SemanticReport | null, 
+/**
+ * Honest conformance profile for this generated graph.
+ */
+semanticConformance: string, 
+/**
  * Derived Brick class projection.
  */
 brick: BrickArtifact | null, 
@@ -78,5 +87,13 @@ result: SimulationResult | null,
 /**
  * Focusable failures.
  */
-diagnostics: Array<Diagnostic>, };
+diagnostics: Array<Diagnostic>, 
+/**
+ * Full official semantic validation and inference report when validation ran.
+ */
+semantic: SemanticReport | null, 
+/**
+ * Honest conformance profile for the project graph.
+ */
+semanticConformance: string, };
 

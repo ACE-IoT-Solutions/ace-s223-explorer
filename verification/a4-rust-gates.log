@@ -1,0 +1,469 @@
+Core dependency boundary passed for 12 workspace packages
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, rename = "boundaryRole", skip_serializing_if =
+"Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, rename = "boundaryRole", skip_serializing_if =
+"Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: use of deprecated type alias `oxigraph::model::Subject`: Use `NamedOrBlankNode` instead
+  --> crates/s223-fdd/src/topology_tests.rs:33:55
+   |
+33 |     use oxigraph::model::{GraphName, NamedNode, Quad, Subject, Term};
+   |                                                       ^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated type alias `oxigraph::model::Subject`: Use `NamedOrBlankNode` instead
+  --> crates/s223-fdd/src/topology_tests.rs:44:21
+   |
+44 |                     Subject::NamedNode(NamedNode::new(&id).unwrap()),
+   |                     ^^^^^^^
+
+warning: use of deprecated type alias `oxigraph::model::Subject`: Use `NamedOrBlankNode` instead
+  --> crates/s223-fdd/src/topology_tests.rs:60:25
+   |
+60 |                         Subject::NamedNode(NamedNode::new(&id).unwrap()),
+   |                         ^^^^^^^
+
+warning: use of deprecated type alias `oxigraph::model::Subject`: Use `NamedOrBlankNode` instead
+  --> crates/s223-fdd/src/topology_tests.rs:80:17
+   |
+80 |                 Subject::NamedNode(property.clone()),
+   |                 ^^^^^^^
+
+warning: use of deprecated type alias `oxigraph::model::Subject`: Use `NamedOrBlankNode` instead
+   --> crates/s223-graphics/src/tests.rs:168:13
+    |
+168 |             Subject::NamedNode(NamedNode::new(&connection).unwrap()),
+    |             ^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated type alias `oxigraph::model::Subject`: Use `NamedOrBlankNode` instead
+   --> crates/s223-graphics/src/tests.rs:178:13
+    |
+178 |             Subject::NamedNode(NamedNode::new(property).unwrap()),
+    |             ^^^^^^^
+
+warning: use of deprecated type alias `oxigraph::model::Subject`: Use `NamedOrBlankNode` instead
+   --> crates/s223-graphics/src/tests.rs:160:55
+    |
+160 |     use oxigraph::model::{GraphName, NamedNode, Quad, Subject, Term};
+    |                                                       ^^^^^^^
+
+warning: `s223-fdd` (lib test) generated 4 warnings
+warning: `s223-graphics` (lib test) generated 3 warnings
+warning: failed to parse serde attribute
+  | 
+  | #[serde(alias = "coilEffectiveness")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(alias = "coilEffectiveness")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+   Compiling s223-wasm v0.1.0 (/Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-wasm)
+   Compiling s223-cli v0.1.0 (/Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-cli)
+    Finished `release` profile [optimized] target(s) in 1.51s
+     Running unittests src/lib.rs (target/release/deps/brick_view-544f3fda640e13ab)
+
+running 2 tests
+test tests::multiple_types_never_choose_arbitrary_presentation_identity ... ok
+test tests::projects_graph_and_reports_unmapped ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running unittests src/lib.rs (target/release/deps/cdl_modelica-d6fdbfbf991a4004)
+
+running 2 tests
+test tests::rejects_injection_and_unsupported_literals ... ok
+test tests::emits_connected_composite ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/release/deps/pid_model-d6884fcb8e10308b)
+
+running 19 tests
+test migration::tests::migration_does_not_drop_unknown_fields_or_invalid_references ... ok
+test migration::tests::frozen_v0_upgrades_and_roundtrips ... ok
+test import::tests::malformed_turtle_returns_structured_failure ... ok
+test tests::rejects_unknown_fields_and_future_versions_and_migration_wraps_error ... ok
+test semantic_tests::migration_retains_repairable_semantic_errors_but_compilation_does_not ... ok
+test semantic_tests::unsupported_implementations_missing_ports_and_nonfinite_values_are_errors ... ok
+test tests::reports_bad_connection_and_unsafe_id ... ok
+test tests::reports_medium_mismatch_and_missing_equipment ... ok
+test semantic_tests::control_binding_emits_function_and_application_implementation ... ok
+test semantic_tests::single_duct_terminal_has_actual_internal_damper_and_valid_port_mapping ... ok
+test tests::entity_ids_cannot_alias_generated_ports ... ok
+test semantic_tests::reference_hierarchy_has_real_ahu_inlets_mixer_and_zone_connections ... ok
+test tests::physical_media_survive_compilation_and_unknown_media_are_rejected ... ok
+test semantic_tests::quantitative_properties_preserve_units_quantity_and_typed_value ... ok
+test semantic_tests::typed_model_reads_compiled_equipment_properties_functions_and_system_members ... ok
+test semantic_tests::observation_descriptor_does_not_duplicate_or_reassign_physical_sensor ... ok
+test tests::reference_project_validates_compiles_and_exports_stably ... ok
+test import::tests::compiled_project_recovers_layout_and_semantics_losslessly ... ok
+test import::tests::arbitrary_or_modified_rdf_is_preserved_instead_of_silently_lost ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/bin/export-types.rs (target/release/deps/export_types-64f20908c19bda5b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/release/deps/s223_cdl-984102b51878bf43)
+
+running 4 tests
+test tests::graph_binding_drift_is_rejected ... ok
+test tests::incompatible_binding_units_are_rejected_even_when_graph_is_authoritative ... ok
+test tests::hotter_measurement_increases_cooling_output ... ok
+test tests::generated_document_roundtrips_and_lowers_to_supported_modelica ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/main.rs (target/release/deps/s223_cli-31e6ab91520dbe74)
+
+running 1 test
+test tests::jsonld_named_graph_conversion_rejects_dataset_loss ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/release/deps/s223_fdd-d1042694e4c2caba)
+
+running 5 tests
+test edge_tests::extreme_timestamps_do_not_overflow_window_calculation ... ok
+test tests::windows_and_units_are_checked ... ok
+test tests::distinguishes_healthy_fault_and_missing ... ok
+test topology_tests::generation_tests::graph_topology_binds_rule_and_reports_missing_prerequisites ... ok
+test topology_tests::negative_topology_tests::disconnected_coil_and_graph_unit_mismatch_do_not_generate_rules ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/release/deps/s223_graphics-2bb227e1b46b8444)
+
+running 4 tests
+test tests::topology_changes_scene_and_svg_escapes ... ok
+test tests::inferred_facts_and_superclasses_keep_one_symbol_per_resource ... ok
+test tests::graph_mutations_change_edges_and_binding_units_without_project_edits ... ok
+test tests::a_single_waypoint_keeps_endpoints_and_all_geometry_fits ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/release/deps/s223_model-80e1e1155636b7e3)
+
+running 2 tests
+test functions::tests::punctuation_escapes_preserve_distinct_valid_identifiers ... ok
+test graph_views::tests::typed_equipment_roundtrips_graph_media_and_escaped_labels ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/release/deps/s223_plant_sim-6746bc323a61f412)
+
+running 1 test
+test topology::tests::conflicting_compiled_boundary_role_is_rejected ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/simulation.rs (target/release/deps/simulation-073b266e1e2680df)
+
+running 10 tests
+test branches_and_extra_controller_are_explicitly_unsupported ... ok
+test topology_identity_comes_from_graph_links_not_fixture_ids ... ok
+test reference_loop_runs_cdl_and_balances_energy_and_mass ... ok
+test signed_coil_transfer_is_passive_for_hot_water_and_small_volume ... ok
+test extreme_finite_inputs_and_nonfinite_setpoint_are_diagnosed ... ok
+test explicit_volume_changes_dynamic_equations_without_changing_mass_flow ... ok
+test topology_changes_segment_equations_and_unsupported_edges_diagnose ... ok
+test water_volume_and_loop_order_change_water_dynamics ... ok
+test end_member_mixing_fractions_conserve_mass_and_enthalpy ... ok
+test bound_valve_command_modulates_the_wet_path_flow ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src/lib.rs (target/release/deps/s223_rdf-cf1139e22855ea9c)
+
+running 7 tests
+test tests::separate_documents_do_not_alias_blank_node_labels ... ok
+test interchange_tests::malformed_input_never_partially_mutates_dataset ... ok
+test tests::turtle_jsonld_and_sparql_smoke ... ok
+test interchange_tests::owned_query_results_and_clones_are_independent_snapshots ... ok
+test interchange_tests::blank_nodes_language_tags_datatypes_and_named_graphs_survive_jsonld ... ok
+test interchange_tests::numeric_value_equality_does_not_collapse_distinct_rdf_terms ... ok
+test tests::pinned_ashrae_ontology_parses_with_af_rules ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/lib.rs (target/release/deps/s223_shacl-5bbb96c57513df1f)
+
+running 7 tests
+test tests::unsupported_custom_targets_are_rejected_under_strict_policy ... ok
+test tests::warning_findings_remain_visible_and_fail_all_severity_conformance ... ok
+test tests::finite_inference_above_256_triples_reaches_its_fixpoint ... ok
+test tests::iri_generating_rules_fail_instead_of_returning_a_partial_fixpoint ... ok
+test tests::named_graph_models_are_rejected_explicitly ... ok
+test tests::official_shape_closure_compiles_and_no_model_is_not_applicable ... ok
+test tests::implicit_s223_class_shape_is_applicable_and_reports_missing_ports ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+
+     Running unittests src/lib.rs (target/release/deps/s223_wasm-9eabccde7cc80d42)
+
+running 7 tests
+test tests::warning_only_reports_are_usable_without_rewriting_exact_conformance ... ok
+test generated_tests::invalid_project_never_emits_any_generated_artifact ... ok
+test tests::malformed_input_returns_diagnostic ... ok
+test tests::malformed_turtle_validation_is_read_only_and_structured ... ok
+test tests::reference_compiles_and_invalid_endpoints_never_return_partial_graph ... ok
+test generated_tests::reference_generates_artifacts_and_fdd_evaluation_without_domain_logic_in_js ... ok
+test generated_tests::inferred_project_export_recovers_only_after_full_closure_match ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.08s
+
+     Running unittests src/bin/export-artifact-types.rs (target/release/deps/export_artifact_types-1d07ca38b9a6f177)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests brick_view
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests cdl_modelica
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests pid_model
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests s223_cdl
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests s223_fdd
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests s223_graphics
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests s223_model
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, rename = "boundaryRole", skip_serializing_if =
+"Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests s223_plant_sim
+warning: failed to parse serde attribute
+  | 
+  | #[serde(alias = "coilEffectiveness")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests s223_rdf
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests s223_shacl
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests s223_wasm
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, rename = "boundaryRole", skip_serializing_if =
+"Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+    Finished `release` profile [optimized] target(s) in 0.04s
+     Running `target/release/export-types --check`
+Generated TypeScript contract is current
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, rename = "boundaryRole", skip_serializing_if =
+"Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(alias = "coilEffectiveness")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+   Compiling s223-wasm v0.1.0 (/Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-wasm)
+    Finished `release` profile [optimized] target(s) in 0.21s
+     Running `target/release/export-artifact-types --check`
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, rename = "boundaryRole", skip_serializing_if =
+"Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(alias = "coilEffectiveness")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+    Checking s223-wasm v0.1.0 (/Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-wasm)
+    Checking s223-cli v0.1.0 (/Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.37s

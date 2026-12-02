@@ -3,18 +3,19 @@
 import argparse
 import json
 from pathlib import Path
-from rdflib import Graph
 from rdflib.compare import isomorphic
+from rdf_terms import load_graph
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("reference", type=Path)
 parser.add_argument("candidate", type=Path)
 parser.add_argument("--output", type=Path, required=True)
 args = parser.parse_args()
-reference = Graph().parse(args.reference, format="turtle")
-candidate = Graph().parse(args.candidate, format="turtle")
+reference = load_graph(args.reference)
+candidate = load_graph(args.candidate)
 result = {"reference": str(args.reference), "candidate": str(args.candidate),
           "referenceTriples": len(reference), "candidateTriples": len(candidate),
+          "comparison": "Exact RDF 1.1 terms modulo blank-node names; numeric lexical forms retained",
           "isomorphic": isomorphic(reference, candidate)}
 args.output.write_text(json.dumps(result, indent=2) + "\n")
 print(json.dumps(result))

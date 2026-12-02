@@ -7,6 +7,7 @@ import type { QuizQuestion } from '../../src/data/content';
 const questions: QuizQuestion[] = JSON.parse(readFileSync(new URL('../../src/data/questions.json', import.meta.url), 'utf8'));
 
 test('all authored lessons render, deep links select the lesson, and completion persists', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/#learn/lesson-10');
   await expect(page.locator('.lesson-article h3')).toHaveText(lessons[9].title);
   for (const lesson of lessons) {
@@ -14,11 +15,17 @@ test('all authored lessons render, deep links select the lesson, and completion 
     await expect(page.locator('.lesson-article h3')).toHaveText(lesson.title);
     await expect(page.locator('.lesson-article .lesson-block')).toHaveCount(lesson.sections.length);
     await expect(page.locator('.lesson-article .source-list a').first()).toHaveAttribute('href', /^https:\/\//);
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), {
+      message: `Lesson ${lesson.id} must fit the narrow viewport`,
+    }).toBe(true);
   }
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.getByRole('button', { name: 'Mark lesson complete', exact: true }).click();
+  await page.evaluate(() => localStorage.setItem('ace-s223-progress-v1', JSON.stringify(['lesson-10', 'lesson-10', 'obsolete-lesson', 42])));
   await page.reload();
   await expect(page.locator('.lesson-article h3')).toHaveText(lessons[9].title);
   await expect(page.getByRole('button', { name: 'Mark incomplete', exact: true })).toBeVisible();
+  await expect(page.locator('.learning-section .progress-chip')).toHaveText('1 / 10 complete');
   await expect(page.locator('.lab-card')).toHaveCount(labs.length);
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({ path: '../verification/c-learning-portal.png', fullPage: true });
@@ -32,6 +39,12 @@ test('glossary search and related lesson links lead to the authored explanation'
   await expect(card).toBeVisible();
   await card.getByRole('link', { name: term.lessonIds[0], exact: true }).click();
   await expect(page.locator('.lesson-article h3')).toHaveText(lessons.find(item => item.id === term.lessonIds[0])!.title);
+  const relatedTerm = page.locator('.lesson-article .term-lessons a').first();
+  const termName = await relatedTerm.innerText();
+  await relatedTerm.click();
+  await expect(page.getByRole('searchbox', { name: 'Search terms' })).toHaveValue(termName);
+  const targetTerm = glossary.find(item => item.term === termName)!;
+  await expect(page.locator(`#term-${targetTerm.id}`)).toBeFocused();
 });
 
 test('consent gate, sourced answer review and a persisted fifteen-question round work locally', async ({ page }) => {
@@ -77,7 +90,8 @@ test('consent gate, sourced answer review and a persisted fifteen-question round
   expect(posts).toEqual([]);
 });
 
-test('completed remote-mode rounds require a matching acknowledgement and retry the same session', async ({ page }) => {
+test('completed remote-mode rounds require a matching acknowledgement and retry the same session', async ({ page, baseURL }) => {
+  test.skip(baseURL === 'http://127.0.0.1:4183', 'The production preview is intentionally built without a collection endpoint; mocked remote delivery runs on the development fixture server.');
   const records: { sessionId: string; score: number; percentage: number; consentAt: string; startedAt: string }[] = [];
   await page.route('https://script.google.com/macros/s/test-s223-receiver/exec', async route => {
     const payload = JSON.parse(new URLSearchParams(route.request().postData()!).get('payload')!);

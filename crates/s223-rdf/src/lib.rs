@@ -4,10 +4,11 @@
 use oxigraph::io::{RdfFormat, RdfParser, RdfSerializer};
 /// Owned RDF value returned by typed graph queries.
 pub use oxigraph::model::Term as RdfTerm;
-use oxigraph::model::{GraphName, Literal, NamedNode, Quad, Subject, Term};
+use oxigraph::model::{Dataset, GraphName, Literal, NamedNode, NamedOrBlankNode, Quad, Term};
 /// SPARQL query result variants exposed by the RDF boundary.
 pub use oxigraph::sparql::QueryResults;
-use oxigraph::store::Store;
+use oxigraph::sparql::{QuerySolutionIter, QueryTripleIter, SparqlEvaluator};
+use std::cell::RefCell;
 use std::io::Cursor;
 
 /// Namespace used by the published ASHRAE Standard 223 ontology.
@@ -29,25 +30,50 @@ impl std::fmt::Display for RdfError {
 }
 impl std::error::Error for RdfError {}
 
+/// Exact RDF dataset storage. Numeric lexical forms remain distinct RDF terms.
+#[derive(Clone, Default)]
+pub struct DatasetStore {
+    data: RefCell<Dataset>,
+}
+impl DatasetStore {
+    /// Inserts an exact quad, returning whether the dataset changed.
+    pub fn insert(&self, quad: &Quad) -> Result<bool, RdfError> {
+        Ok(self.data.borrow_mut().insert(quad))
+    }
+    /// Removes an exact quad, returning whether the dataset changed.
+    pub fn remove(&self, quad: &Quad) -> Result<bool, RdfError> {
+        Ok(self.data.borrow_mut().remove(quad))
+    }
+    /// Iterates an owned snapshot without holding a dataset borrow.
+    pub fn iter(&self) -> std::vec::IntoIter<Result<Quad, RdfError>> {
+        self.data
+            .borrow()
+            .iter()
+            .map(|quad| Ok(quad.into_owned()))
+            .collect::<Vec<_>>()
+            .into_iter()
+    }
+}
+
 /// In-memory RDF dataset with Turtle, JSON-LD, and SPARQL support.
 #[derive(Clone)]
 pub struct Graph {
-    store: Store,
+    store: DatasetStore,
 }
 
 impl Graph {
     /// Creates an empty in-memory graph.
     pub fn new() -> Result<Self, RdfError> {
         Ok(Self {
-            store: Store::new().map_err(op)?,
+            store: DatasetStore::default(),
         })
     }
-    /// Returns the underlying Oxigraph store.
-    pub fn store(&self) -> &Store {
+    /// Returns the exact RDF dataset facade.
+    pub fn store(&self) -> &DatasetStore {
         &self.store
     }
-    /// Returns the underlying Oxigraph store mutably.
-    pub fn store_mut(&mut self) -> &mut Store {
+    /// Returns the exact RDF dataset facade mutably.
+    pub fn store_mut(&mut self) -> &mut DatasetStore {
         &mut self.store
     }
     /// Inserts a quad into the default graph.
@@ -57,7 +83,7 @@ impl Graph {
     /// Adds an IRI object triple to the default graph.
     pub fn add_iri(&self, subject: &str, predicate: &str, object: &str) -> Result<(), RdfError> {
         self.insert(Quad::new(
-            Subject::NamedNode(nn(subject)?),
+            NamedOrBlankNode::NamedNode(nn(subject)?),
             nn(predicate)?,
             Term::NamedNode(nn(object)?),
             GraphName::DefaultGraph,
@@ -66,7 +92,7 @@ impl Graph {
     /// Adds a plain string literal triple to the default graph.
     pub fn add_literal(&self, subject: &str, predicate: &str, value: &str) -> Result<(), RdfError> {
         self.insert(Quad::new(
-            Subject::NamedNode(nn(subject)?),
+            NamedOrBlankNode::NamedNode(nn(subject)?),
             nn(predicate)?,
             Literal::new_simple_literal(value),
             GraphName::DefaultGraph,
@@ -81,7 +107,7 @@ impl Graph {
         datatype: &str,
     ) -> Result<(), RdfError> {
         self.insert(Quad::new(
-            Subject::NamedNode(nn(subject)?),
+            NamedOrBlankNode::NamedNode(nn(subject)?),
             nn(predicate)?,
             Literal::new_typed_literal(value, nn(datatype)?),
             GraphName::DefaultGraph,
@@ -95,6 +121,10 @@ impl Graph {
     pub fn load_trig(&self, trig: &str) -> Result<(), RdfError> {
         self.load(trig, RdfFormat::TriG)
     }
+    /// Parses RDF/XML into the default graph.
+    pub fn load_rdfxml(&self, rdfxml: &str) -> Result<(), RdfError> {
+        self.load(rdfxml, RdfFormat::RdfXml)
+    }
     /// Parses JSON-LD, preserving named graphs when present.
     pub fn load_jsonld(&self, jsonld: &str) -> Result<(), RdfError> {
         self.load(
@@ -105,10 +135,14 @@ impl Graph {
         )
     }
     fn load(&self, input: &str, format: RdfFormat) -> Result<(), RdfError> {
-        let parser = RdfParser::from_format(format);
+        // Each load is a distinct RDF document. Renaming prevents same-label
+        // blank nodes from separate documents from being merged accidentally.
+        let parser = RdfParser::from_format(format).rename_blank_nodes();
         let quads: Result<Vec<_>, _> = parser.for_reader(Cursor::new(input.as_bytes())).collect();
-        for quad in quads.map_err(op)? {
-            self.store.insert(&quad).map_err(op)?;
+        let quads = quads.map_err(op)?;
+        let mut data = self.store.data.borrow_mut();
+        for quad in quads {
+            data.insert(&quad);
         }
         Ok(())
     }
@@ -144,9 +178,24 @@ impl Graph {
         writer.finish().map_err(op)?;
         String::from_utf8(out).map_err(op)
     }
-    /// Evaluates a SPARQL query against the dataset.
-    pub fn query(&self, query: &str) -> Result<QueryResults, RdfError> {
-        self.store.query(query).map_err(op)
+    /// Evaluates SPARQL over exact RDF terms, returning an owned result snapshot.
+    pub fn query(&self, query: &str) -> Result<QueryResults<'static>, RdfError> {
+        let data = self.store.data.borrow();
+        let prepared = SparqlEvaluator::new().parse_query(query).map_err(op)?;
+        let result = prepared
+            .on_queryable_dataset(&*data)
+            .execute()
+            .map_err(op)?;
+        Ok(match result {
+            QueryResults::Boolean(value) => QueryResults::Boolean(value),
+            QueryResults::Solutions(rows) => {
+                let variables = std::sync::Arc::from(rows.variables());
+                QueryResults::Solutions(QuerySolutionIter::new(variables, rows.collect::<Vec<_>>()))
+            }
+            QueryResults::Graph(rows) => {
+                QueryResults::Graph(QueryTripleIter::new(rows.collect::<Vec<_>>().into_iter()))
+            }
+        })
     }
 }
 
@@ -178,6 +227,24 @@ mod tests {
         let second = Graph::new().unwrap();
         second.load_jsonld(&jsonld).unwrap();
         assert!(second.to_turtle().unwrap().contains("unit"));
+    }
+
+    #[test]
+    fn separate_documents_do_not_alias_blank_node_labels() {
+        let graph = Graph::new().unwrap();
+        graph.load_turtle("<urn:a> <urn:p> _:same .").unwrap();
+        graph.load_turtle("<urn:b> <urn:p> _:same .").unwrap();
+        let turtle = graph.to_turtle().unwrap();
+        let reparsed = Graph::new().unwrap();
+        reparsed.load_turtle(&turtle).unwrap();
+        let quads = reparsed
+            .store()
+            .iter()
+            .collect::<Result<Vec<_>, _>>()
+            .unwrap();
+        let objects: std::collections::HashSet<_> =
+            quads.iter().map(|q| q.object.to_string()).collect();
+        assert_eq!(objects.len(), 2);
     }
 
     #[test]

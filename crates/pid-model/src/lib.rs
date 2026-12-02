@@ -8,7 +8,7 @@ mod hierarchy;
 mod import;
 mod migration;
 mod observation;
-pub use import::{import_turtle, ImportResult};
+pub use import::{import_turtle, project_from_turtle, ImportResult};
 mod semantic;
 pub use semantic::APP_NS;
 mod validation;

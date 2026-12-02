@@ -22,7 +22,8 @@ fn main() {
         ("scene-generated.ts",module("import type { Diagnostic } from './generated';",vec![s223_graphics::Point::decl(),s223_graphics::Symbol::decl(),s223_graphics::Line::decl(),s223_graphics::PointBinding::decl(),s223_graphics::Scene::decl()])),
         ("fdd-generated.ts",module("import type { Diagnostic } from './generated';",vec![s223_fdd::Sample::decl(),s223_fdd::PointSeries::decl(),s223_fdd::Comparison::decl(),s223_fdd::Rule::decl(),s223_fdd::State::decl(),s223_fdd::RuleResult::decl(),s223_fdd::Evaluation::decl(),s223_fdd::RuleSet::decl()])),
         ("simulation-generated.ts",module("",vec![s223_plant_sim::SimulationRequest::decl(),s223_plant_sim::AirBoundaryFlows::decl(),s223_plant_sim::Sample::decl(),s223_plant_sim::SimulationResult::decl()])),
-        ("artifacts-generated.ts",module("import type { Diagnostic } from './generated';\nimport type { BrickArtifact } from './brick-generated';\nimport type { Scene } from './scene-generated';\nimport type { RuleSet, PointSeries } from './fdd-generated';\nimport type { SimulationResult } from './simulation-generated';",vec![s223_cdl::PropertyBinding::decl(),s223_wasm::CdlArtifact::decl(),s223_wasm::GeneratedArtifacts::decl(),s223_wasm::SimulationEnvelope::decl()])),
+        ("semantic-generated.ts",module("",vec![s223_shacl::SemanticIssue::decl(),s223_shacl::SemanticReport::decl()])),
+        ("artifacts-generated.ts",module("import type { Diagnostic } from './generated';\nimport type { BrickArtifact } from './brick-generated';\nimport type { Scene } from './scene-generated';\nimport type { RuleSet, PointSeries } from './fdd-generated';\nimport type { SimulationResult } from './simulation-generated';\nimport type { SemanticReport } from './semantic-generated';",vec![s223_cdl::PropertyBinding::decl(),s223_wasm::CdlArtifact::decl(),s223_wasm::GeneratedArtifacts::decl(),s223_wasm::SimulationEnvelope::decl()])),
     ];
     let mut failed = false;
     for (name, text) in files {

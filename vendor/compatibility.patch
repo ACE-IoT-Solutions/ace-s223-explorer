@@ -1,0 +1,866 @@
+--- a/vendor/oxigraph/Cargo.toml
++++ b/vendor/oxigraph/Cargo.toml
+@@ -11,7 +11,7 @@
+ 
+ [package]
+ edition = "2024"
+-rust-version = "1.87"
++rust-version = "1.85"
+ name = "oxigraph"
+ version = "0.5.11"
+ authors = ["Tpt <thomas@pellissier-tanon.fr>"]
+--- a/vendor/oxigraph/src/sparql/dataset.rs
++++ b/vendor/oxigraph/src/sparql/dataset.rs
+@@ -48,8 +48,8 @@
+         predicate: Option<&EncodedTerm>,
+         object: Option<&EncodedTerm>,
+         graph_name: Option<Option<&EncodedTerm>>,
+-    ) -> impl Iterator<Item = Result<InternalQuad<EncodedTerm>, StorageError>> + use<'a> {
+-        self.reader
++    ) -> Box<dyn Iterator<Item = Result<InternalQuad<EncodedTerm>, StorageError>> + 'a> {
++        Box::new(self.reader
+             .quads_for_pattern(
+                 subject,
+                 predicate,
+@@ -68,13 +68,13 @@
+                         Some(quad.graph_name)
+                     },
+                 })
+-            })
++            }))
+     }
+ 
+     fn internal_named_graphs(
+         &self,
+-    ) -> impl Iterator<Item = Result<EncodedTerm, StorageError>> + use<'a> {
+-        self.reader.named_graphs()
++    ) -> Box<dyn Iterator<Item = Result<EncodedTerm, StorageError>> + 'a> {
++        Box::new(self.reader.named_graphs())
+     }
+ 
+     fn contains_internal_graph_name(&self, graph_name: &EncodedTerm) -> Result<bool, StorageError> {
+--- a/vendor/oxigraph/src/storage/memory.rs
++++ b/vendor/oxigraph/src/storage/memory.rs
+@@ -818,7 +818,7 @@
+         for quad in new_quads {
+             self.transaction.insert(quad.as_ref());
+             self.done += 1;
+-            if self.done.is_multiple_of(1_000_000) {
++            if self.done % 1_000_000 == 0 {
+                 for hook in &self.hooks {
+                     hook(self.done);
+                 }
+--- a/vendor/oxjsonld/Cargo.toml
++++ b/vendor/oxjsonld/Cargo.toml
+@@ -11,7 +11,7 @@
+ 
+ [package]
+ edition = "2024"
+-rust-version = "1.87"
++rust-version = "1.85"
+ name = "oxjsonld"
+ version = "0.2.6"
+ authors = ["Tpt <thomas@pellissier-tanon.fr>"]
+--- a/vendor/oxrdf/Cargo.toml
++++ b/vendor/oxrdf/Cargo.toml
+@@ -11,7 +11,7 @@
+ 
+ [package]
+ edition = "2024"
+-rust-version = "1.87"
++rust-version = "1.85"
+ name = "oxrdf"
+ version = "0.3.4"
+ authors = ["Tpt <thomas@pellissier-tanon.fr>"]
+--- a/vendor/oxrdfio/Cargo.toml
++++ b/vendor/oxrdfio/Cargo.toml
+@@ -11,7 +11,7 @@
+ 
+ [package]
+ edition = "2024"
+-rust-version = "1.87"
++rust-version = "1.85"
+ name = "oxrdfio"
+ version = "0.2.6"
+ authors = ["Tpt <thomas@pellissier-tanon.fr>"]
+--- a/vendor/oxrdfxml/Cargo.toml
++++ b/vendor/oxrdfxml/Cargo.toml
+@@ -11,7 +11,7 @@
+ 
+ [package]
+ edition = "2024"
+-rust-version = "1.87"
++rust-version = "1.85"
+ name = "oxrdfxml"
+ version = "0.2.4"
+ authors = ["Tpt <thomas@pellissier-tanon.fr>"]
+--- a/vendor/oxsdatatypes/Cargo.toml
++++ b/vendor/oxsdatatypes/Cargo.toml
+@@ -11,7 +11,7 @@
+ 
+ [package]
+ edition = "2024"
+-rust-version = "1.87"
++rust-version = "1.85"
+ name = "oxsdatatypes"
+ version = "0.2.3"
+ authors = ["Tpt <thomas@pellissier-tanon.fr>"]
+--- a/vendor/oxttl/Cargo.toml
++++ b/vendor/oxttl/Cargo.toml
+@@ -11,7 +11,7 @@
+ 
+ [package]
+ edition = "2024"
+-rust-version = "1.87"
++rust-version = "1.85"
+ name = "oxttl"
+ version = "0.2.4"
+ authors = ["Tpt <thomas@pellissier-tanon.fr>"]
+--- a/vendor/shifty-algebra/src/render.rs
++++ b/vendor/shifty-algebra/src/render.rs
+@@ -615,10 +615,10 @@
+                 qualifier,
+             } => self.within(id, |me| {
+                 let mut alts = Vec::new();
+-                if let Some(lo) = min
+-                    && *lo > 0
+-                {
+-                    alts.push(me.count(path, None, Some(lo - 1), *qualifier));
++                if let Some(lo) = min {
++                    if *lo > 0 {
++                        alts.push(me.count(path, None, Some(lo - 1), *qualifier));
++                    }
+                 }
+                 if let Some(hi) = max {
+                     alts.push(me.count(path, Some(hi + 1), None, *qualifier));
+--- a/vendor/shifty-algebra/src/value_type.rs
++++ b/vendor/shifty-algebra/src/value_type.rs
+@@ -114,10 +114,10 @@
+         if range_is_empty(&lo, &hi) {
+             return None;
+         }
+-        if let (Some(mn), Some(mx)) = (len_min, len_max)
+-            && mn > mx
+-        {
+-            return None;
++        if let (Some(mn), Some(mx)) = (len_min, len_max) {
++            if mn > mx {
++                return None;
++            }
+         }
+         // Cross-facet unsat: a known non-numeric datatype with numeric range
+         // bounds, or a language-tagged literal (LangIn) with numeric range bounds.
+--- a/vendor/shifty-engine/src/evidence.rs
++++ b/vendor/shifty-engine/src/evidence.rs
+@@ -783,15 +783,16 @@
+                         crate::profile::evidence_visits().saturating_sub(visits_before),
+                     );
+                 }
+-                if let Evidence::Failure(failure) = &evidence
+-                    && failure_meets_threshold(
++                if let Evidence::Failure(failure) = &evidence {
++                    if failure_meets_threshold(
+                         &self.schema.arena,
+                         statement.shape,
+                         failure,
+                         &options.minimum_severity,
+                     )
+                 {
+-                    conforms = false;
++                        conforms = false;
++                    }
+                 }
+ 
+                 for &raw_statement in &self.raw_by_normalized[statement_id] {
+--- a/vendor/shifty-engine/src/frozen.rs
++++ b/vendor/shifty-engine/src/frozen.rs
+@@ -725,14 +725,15 @@
+                 record(0);
+                 return Box::new(std::iter::empty());
+             };
+-            if s.is_none()
+-                && let Some(o) = o
+-                && let Some(reverse) = self.reverse(p, partition)
+-            {
++            if s.is_none() {
++              if let Some(o) = o {
++                if let Some(reverse) = self.reverse(p, partition) {
+                 let lo = reverse.partition_point(|row| row[0] < o);
+                 let hi = reverse.partition_point(|row| row[0] <= o);
+                 record(hi - lo);
+-                return Box::new(reverse[lo..hi].iter().map(move |&[o, s]| [s, p, o]));
++                    return Box::new(reverse[lo..hi].iter().map(move |&[o, s]| [s, p, o]));
++                }
++              }
+             }
+             let pairs = &partition.pairs;
+             let pairs = if let Some(s) = s {
+@@ -750,9 +751,8 @@
+                     .map(move |&[s, o]| [s, p, o]),
+             )
+         } else {
+-            if let Some(s) = s
+-                && let Some(directory) = self.subject_directory()
+-            {
++            if let Some(s) = s {
++              if let Some(directory) = self.subject_directory() {
+                 let lo = directory.partition_point(|row| row[0] < s);
+                 let hi = directory.partition_point(|row| row[0] <= s);
+                 record(hi - lo);
+@@ -762,10 +762,10 @@
+                         .filter(move |row| o.is_none_or(|o| row[2] == o))
+                         .copied(),
+                 );
++              }
+             }
+-            if let Some(o) = o
+-                && let Some(directory) = self.object_directory()
+-            {
++            if let Some(o) = o {
++              if let Some(directory) = self.object_directory() {
+                 let lo = directory.partition_point(|row| row[0] < o);
+                 let hi = directory.partition_point(|row| row[0] <= o);
+                 record(hi - lo);
+@@ -775,6 +775,7 @@
+                         .filter(move |row| s.is_none_or(|s| row[2] == s))
+                         .map(|&[o, p, s]| [s, p, o]),
+                 );
++              }
+             }
+             record(self.len);
+             Box::new(self.rows().filter(move |&[subject, _, object]| {
+@@ -1362,12 +1363,12 @@
+         let committed = encoded.len();
+         self.stats.extend(&encoded);
+         for &[_, predicate, _] in &encoded {
+-            if !self.default_graph.predicate_labels.contains_key(&predicate)
+-                && let Term::NamedNode(node) = self.externalize_id(predicate)
+-            {
++            if !self.default_graph.predicate_labels.contains_key(&predicate) {
++              if let Term::NamedNode(node) = self.externalize_id(predicate) {
+                 self.default_graph
+                     .predicate_labels
+                     .insert(predicate, node.as_str().to_owned());
++              }
+             }
+         }
+         self.default_graph.extend(encoded);
+@@ -1516,7 +1517,7 @@
+         predicate: Option<&TermId>,
+         object: Option<&TermId>,
+         graph_name: Option<Option<&TermId>>,
+-    ) -> QuadIter<'a> {
++    ) -> Box<dyn Iterator<Item = Result<InternalQuad<TermId>, Infallible>> + 'a> {
+         // Dereference once to get &'a FrozenIndexedDataset, preserving the full
+         // 'a lifetime instead of the shorter borrow lifetime of &self. (Not an
+         // auto-deref: the explicit `*` is what keeps the `'a` lifetime.)
+@@ -1525,20 +1526,20 @@
+         let s = subject.copied();
+         let p = predicate.copied();
+         let o = object.copied();
+-        match graph_name {
++        Box::new(match graph_name {
+             Some(None) => default_graph_quads(ds, s, p, o),
+             Some(Some(&g)) => named_graph_quads(ds, g, s, p, o),
+             None => all_named_quads(ds, s, p, o),
+-        }
+-    }
+-
+-    fn internal_named_graphs(&self) -> impl Iterator<Item = Result<TermId, Infallible>> + use<'a> {
+-        self.named_graphs
++        })
++    }
++
++    fn internal_named_graphs(&self) -> Box<dyn Iterator<Item = Result<TermId, Infallible>> + 'a> {
++        Box::new(self.named_graphs
+             .keys()
+             .copied()
+             .map(Ok)
+             .collect::<Vec<_>>()
+-            .into_iter()
++            .into_iter())
+     }
+ 
+     fn contains_internal_graph_name(&self, graph_name: &TermId) -> Result<bool, Infallible> {
+--- a/vendor/shifty-engine/src/native_exec.rs
++++ b/vendor/shifty-engine/src/native_exec.rs
+@@ -548,10 +548,10 @@
+             ExprPlan::StrStarts(text, prefix) => {
+                 let (text, text_lang) = self.eval_string_literal(text, sol)?;
+                 let (prefix, prefix_lang) = self.eval_string_literal(prefix, sol)?;
+-                if let Some(prefix_lang) = prefix_lang
+-                    && text_lang.as_deref() != Some(prefix_lang.as_str())
+-                {
+-                    return None;
++                if let Some(prefix_lang) = prefix_lang {
++                    if text_lang.as_deref() != Some(prefix_lang.as_str()) {
++                        return None;
++                    }
+                 }
+                 Some(text.starts_with(&prefix))
+             }
+--- a/vendor/shifty-engine/src/report.rs
++++ b/vendor/shifty-engine/src/report.rs
+@@ -671,11 +671,12 @@
+                 found.insert(t.subject.into_owned());
+             }
+             // SPARQL-based target: sh:target [ sh:select "…" ]
+-            if p == vocab::SH_TARGET
+-                && let Some(target) = term_to_node(&t.object.into_owned())
+-                && self.shapes.object(&target, vocab::SH_SELECT).is_some()
+-            {
+-                found.insert(t.subject.into_owned());
++            if p == vocab::SH_TARGET {
++                if let Some(target) = term_to_node(&t.object.into_owned()) {
++                    if self.shapes.object(&target, vocab::SH_SELECT).is_some() {
++                        found.insert(t.subject.into_owned());
++                    }
++                }
+             }
+             // implicit class target: a shape that is also an rdfs:Class / owl:Class
+             if p == vocab::RDF_TYPE {
+@@ -756,13 +757,13 @@
+             }
+         }
+         // implicit class target: instances of the shape (which is also a class)
+-        if let NamedOrBlankNode::NamedNode(n) = shape
+-            && self.is_class(shape)
+-        {
++        if let NamedOrBlankNode::NamedNode(n) = shape {
++          if self.is_class(shape) {
+             let class = Term::NamedNode(n.clone());
+             if let Some(instances) = self.class_index.get(&class) {
+                 nodes.extend(instances.iter().cloned());
+             }
++          }
+         }
+         let mut seen = HashSet::new();
+         nodes.retain(|t| seen.insert(t.clone()));
+@@ -842,15 +843,15 @@
+ 
+         // cardinality (only meaningful with a path)
+         if parsed.is_some() {
+-            if let Some(min) = self.int(shape, vocab::SH_MIN_COUNT)
+-                && (value_nodes.len() as u64) < min
+-            {
+-                push(out, None, vocab::SH_CC_MIN_COUNT.into_owned());
+-            }
+-            if let Some(max) = self.int(shape, vocab::SH_MAX_COUNT)
+-                && (value_nodes.len() as u64) > max
+-            {
+-                push(out, None, vocab::SH_CC_MAX_COUNT.into_owned());
++            if let Some(min) = self.int(shape, vocab::SH_MIN_COUNT) {
++                if (value_nodes.len() as u64) < min {
++                    push(out, None, vocab::SH_CC_MIN_COUNT.into_owned());
++                }
++            }
++            if let Some(max) = self.int(shape, vocab::SH_MAX_COUNT) {
++                if (value_nodes.len() as u64) > max {
++                    push(out, None, vocab::SH_CC_MAX_COUNT.into_owned());
++                }
+             }
+         }
+ 
+@@ -1617,12 +1618,12 @@
+         }
+         let mut counts = HashMap::new();
+         for value in value_nodes {
+-            if let Term::Literal(literal) = value
+-                && let Some(language) = literal.language()
+-            {
++            if let Term::Literal(literal) = value {
++              if let Some(language) = literal.language() {
+                 *counts
+                     .entry(language.to_ascii_lowercase())
+                     .or_insert(0usize) += 1;
++              }
+             }
+         }
+         for _ in counts.values().filter(|count| **count > 1) {
+@@ -1667,9 +1668,8 @@
+                             .all(|sibling| !self.conforms(sibling, value, visited))
+                 })
+                 .count() as u64;
+-            if let Some(min) = self.int(shape, vocab::SH_QUALIFIED_MIN_COUNT)
+-                && count < min
+-            {
++            if let Some(min) = self.int(shape, vocab::SH_QUALIFIED_MIN_COUNT) {
++              if count < min {
+                 self.push(
+                     out,
+                     shape,
+@@ -1679,10 +1679,10 @@
+                     vocab::SH_CC_QUALIFIED_MIN_COUNT,
+                     inherited,
+                 );
+-            }
+-            if let Some(max) = self.int(shape, vocab::SH_QUALIFIED_MAX_COUNT)
+-                && count > max
+-            {
++              }
++            }
++            if let Some(max) = self.int(shape, vocab::SH_QUALIFIED_MAX_COUNT) {
++              if count > max {
+                 self.push(
+                     out,
+                     shape,
+@@ -1692,6 +1692,7 @@
+                     vocab::SH_CC_QUALIFIED_MAX_COUNT,
+                     inherited,
+                 );
++              }
+             }
+         }
+     }
+--- a/vendor/shifty-engine/src/session.rs
++++ b/vendor/shifty-engine/src/session.rs
+@@ -290,12 +290,13 @@
+         fn rewrite(value: &mut serde_json::Value, labels: &HashMap<String, String>) {
+             match value {
+                 serde_json::Value::Object(object) => {
+-                    if object.get("type").and_then(serde_json::Value::as_str) == Some("bnode")
+-                        && let Some(serde_json::Value::String(label)) = object.get_mut("value")
+-                        && let Some(mapped) = labels.get(label)
+-                    {
+-                        *label = mapped.clone();
+-                        return;
++                    if object.get("type").and_then(serde_json::Value::as_str) == Some("bnode") {
++                        if let Some(serde_json::Value::String(label)) = object.get_mut("value") {
++                            if let Some(mapped) = labels.get(label) {
++                                *label = mapped.clone();
++                                return;
++                            }
++                        }
+                     }
+                     for child in object.values_mut() {
+                         rewrite(child, labels);
+@@ -379,11 +380,10 @@
+                 }
+                 let public_identity = Some(PublicIdentity::from_dataset(&run.dataset));
+                 let mut inference_dataset = Some(run.dataset);
+-                if separate
+-                    && options.graph_mode == ValidationGraphMode::Data
+-                    && let Some(dataset) = &mut inference_dataset
+-                {
+-                    dataset.select_data_view();
++                if separate && options.graph_mode == ValidationGraphMode::Data {
++                    if let Some(dataset) = &mut inference_dataset {
++                        dataset.select_data_view();
++                    }
+                 }
+                 (
+                     None,
+--- a/vendor/shifty-engine/src/sparql.rs
++++ b/vendor/shifty-engine/src/sparql.rs
+@@ -399,9 +399,8 @@
+         // A prior `prefetch_constraint` may have evaluated this focus in one
+         // batched fallback run (doc §189). Serve from that map when the focus is
+         // covered; uncovered foci (e.g. blank nodes) fall through to live exec.
+-        if let Some(batched) = compiled.batched.borrow().as_ref()
+-            && batched.covered.contains(focus)
+-        {
++        if let Some(batched) = compiled.batched.borrow().as_ref() {
++          if batched.covered.contains(focus) {
+             let violations = batched.map.get(focus).cloned().unwrap_or_default();
+             profile::record(
+                 &fp,
+@@ -409,6 +408,7 @@
+                 profile::ExecutorKind::Fallback { reason: None },
+             );
+             return Ok(violations);
++          }
+         }
+ 
+         if let Some(plan) = &compiled.plan {
+@@ -1051,14 +1051,14 @@
+         let mut substitutions = Vec::with_capacity(params.len());
+         for (name, value) in params {
+             let var = Variable::new(name).map_err(err)?;
+-            if matches!(value, Term::BlankNode(_))
+-                && let Query::Select { pattern, .. } = &mut query
+-            {
+-                project_variable(pattern, &var);
+-                substitutions.push((var, value.clone()));
+-            } else {
+-                substitute_query(&mut query, &var, value);
+-            }
++            if matches!(value, Term::BlankNode(_)) {
++                if let Query::Select { pattern, .. } = &mut query {
++                    project_variable(pattern, &var);
++                    substitutions.push((var, value.clone()));
++                    continue;
++                }
++            }
++            substitute_query(&mut query, &var, value);
+         }
+         let mut prepared = SparqlEvaluator::new().for_query(query);
+         for (var, value) in substitutions {
+@@ -1698,14 +1698,14 @@
+     let mut substitutions = Vec::with_capacity(params.len());
+     for (name, value) in params.iter().zip(args) {
+         if let Ok(var) = Variable::new(name) {
+-            if matches!(value, Term::BlankNode(_))
+-                && let Query::Select { pattern, .. } = &mut q
+-            {
+-                project_variable(pattern, &var);
+-                substitutions.push((var, value.clone()));
+-            } else {
+-                substitute_query(&mut q, &var, value);
+-            }
++            if matches!(value, Term::BlankNode(_)) {
++                if let Query::Select { pattern, .. } = &mut q {
++                    project_variable(pattern, &var);
++                    substitutions.push((var, value.clone()));
++                    continue;
++                }
++            }
++            substitute_query(&mut q, &var, value);
+         }
+     }
+     let store = Store::new().ok()?;
+@@ -1776,10 +1776,10 @@
+             rename_var_pattern(inner, from, to);
+         }
+         GraphPattern::Graph { name, inner } => {
+-            if let NamedNodePattern::Variable(v) = name
+-                && v == from
+-            {
+-                *name = NamedNodePattern::Variable(to.clone());
++            if let NamedNodePattern::Variable(v) = name {
++                if v == from {
++                    *name = NamedNodePattern::Variable(to.clone());
++                }
+             }
+             rename_var_pattern(inner, from, to);
+         }
+@@ -1836,10 +1836,10 @@
+             }
+         }
+         GraphPattern::Service { name, inner, .. } => {
+-            if let NamedNodePattern::Variable(v) = name
+-                && v == from
+-            {
+-                *name = NamedNodePattern::Variable(to.clone());
++            if let NamedNodePattern::Variable(v) = name {
++                if v == from {
++                    *name = NamedNodePattern::Variable(to.clone());
++                }
+             }
+             rename_var_pattern(inner, from, to);
+         }
+@@ -1859,19 +1859,19 @@
+ 
+ fn rename_var_triple(triple: &mut TriplePattern, from: &Variable, to: &Variable) {
+     rename_var_term_pattern(&mut triple.subject, from, to);
+-    if let NamedNodePattern::Variable(v) = &mut triple.predicate
+-        && v == from
+-    {
+-        triple.predicate = NamedNodePattern::Variable(to.clone());
++    if let NamedNodePattern::Variable(v) = &mut triple.predicate {
++        if v == from {
++            triple.predicate = NamedNodePattern::Variable(to.clone());
++        }
+     }
+     rename_var_term_pattern(&mut triple.object, from, to);
+ }
+ 
+ fn rename_var_term_pattern(pattern: &mut TermPattern, from: &Variable, to: &Variable) {
+-    if let TermPattern::Variable(v) = pattern
+-        && v == from
+-    {
+-        *pattern = TermPattern::Variable(to.clone());
++    if let TermPattern::Variable(v) = pattern {
++        if v == from {
++            *pattern = TermPattern::Variable(to.clone());
++        }
+     }
+ }
+ 
+@@ -2023,18 +2023,18 @@
+ }
+ 
+ fn substitute_term_pattern(pattern: &mut TermPattern, var: &Variable, value: &Term) {
+-    if matches!(pattern, TermPattern::Variable(v) if v == var)
+-        && let Some(replacement) = term_to_term_pattern(value)
+-    {
+-        *pattern = replacement;
++    if matches!(pattern, TermPattern::Variable(v) if v == var) {
++        if let Some(replacement) = term_to_term_pattern(value) {
++            *pattern = replacement;
++        }
+     }
+ }
+ 
+ fn substitute_named_node_pattern(pattern: &mut NamedNodePattern, var: &Variable, value: &Term) {
+-    if matches!(pattern, NamedNodePattern::Variable(v) if v == var)
+-        && let Term::NamedNode(node) = value
+-    {
+-        *pattern = NamedNodePattern::NamedNode(node.clone());
++    if matches!(pattern, NamedNodePattern::Variable(v) if v == var) {
++        if let Term::NamedNode(node) = value {
++            *pattern = NamedNodePattern::NamedNode(node.clone());
++        }
+     }
+ }
+ 
+--- a/vendor/shifty-engine/src/validate.rs
++++ b/vendor/shifty-engine/src/validate.rs
+@@ -1581,9 +1581,8 @@
+         ),
+     };
+ 
+-    if let Some(mx) = max
+-        && n > mx
+-    {
++    if let Some(mx) = max {
++      if n > mx {
+         // A universal `∀path.φ` is lowered to `∃≤0 path.¬φ`; more generally, when
+         // a `∃≤0` (max 0) count over a non-trivial qualifier `ψ` fails, every
+         // offending value satisfies `ψ` but must satisfy `¬ψ`. Drill into each
+@@ -1687,9 +1686,9 @@
+         }
+     }
+ 
+-    if let Some(mn) = min
+-        && n < mn
+-    {
++      }
++    if let Some(mn) = min {
++      if n < mn {
+         reasons.push(with_observed(
+             reason(
+                 evaluator.arena,
+@@ -1704,6 +1703,7 @@
+             ),
+             n,
+         ));
++      }
+     }
+ 
+     reasons
+@@ -1891,11 +1891,12 @@
+ fn unique_lang(values: &HashSet<Term>) -> bool {
+     let mut seen = HashSet::new();
+     for term in values {
+-        if let Term::Literal(l) = term
+-            && let Some(lang) = l.language()
+-            && !seen.insert(lang.to_ascii_lowercase())
+-        {
+-            return false;
++        if let Term::Literal(l) = term {
++            if let Some(lang) = l.language() {
++                if !seen.insert(lang.to_ascii_lowercase()) {
++                    return false;
++                }
++            }
+         }
+     }
+     true
+--- a/vendor/shifty-engine/src/witness.rs
++++ b/vendor/shifty-engine/src/witness.rs
+@@ -1342,11 +1342,12 @@
+             let mut bad = Vec::new();
+             for i in 0..lvals.len() {
+                 for j in (i + 1)..lvals.len() {
+-                    if let (Term::Literal(a), Term::Literal(b)) = (lvals[i], lvals[j])
+-                        && let (Some(la), Some(lb)) = (a.language(), b.language())
+-                        && la.eq_ignore_ascii_case(lb)
+-                    {
+-                        bad.push((lvals[i].clone(), lvals[j].clone()));
++                    if let (Term::Literal(a), Term::Literal(b)) = (lvals[i], lvals[j]) {
++                        if let (Some(la), Some(lb)) = (a.language(), b.language()) {
++                            if la.eq_ignore_ascii_case(lb) {
++                                bad.push((lvals[i].clone(), lvals[j].clone()));
++                            }
++                        }
+                     }
+                 }
+             }
+@@ -1665,10 +1666,12 @@
+                     excess_values,
+                     per_value,
+                 })
+-            } else if min.is_none()
+-                && max == Some(0)
+-                && let Shape::Not(inner) = eval.arena().get(qualifier)
+-            {
++            } else if let Some(inner) = (min.is_none() && max == Some(0)).then(|| {
++                match eval.arena().get(qualifier) {
++                    Shape::Not(inner) => Some(inner),
++                    _ => None,
++                }
++            }).flatten() {
+                 let values = rejected
+                     .into_iter()
+                     .filter_map(|candidate| match candidate.failure.as_ref() {
+--- a/vendor/shifty-opt/src/normalize.rs
++++ b/vendor/shifty-opt/src/normalize.rs
+@@ -411,10 +411,10 @@
+                 qualifier,
+             } => {
+                 let mut alts = Vec::new();
+-                if let Some(a) = min
+-                    && a > 0
+-                {
+-                    alts.push(self.mk_count(path.clone(), None, Some(a - 1), qualifier));
++                if let Some(a) = min {
++                    if a > 0 {
++                        alts.push(self.mk_count(path.clone(), None, Some(a - 1), qualifier));
++                    }
+                 }
+                 if let Some(b) = max {
+                     alts.push(self.mk_count(path, Some(b + 1), None, qualifier));
+@@ -621,10 +621,10 @@
+         if max.is_none() && matches!(min, None | Some(0)) {
+             return self.top(); // ∃≥0 = ⊤
+         }
+-        if let (Some(a), Some(b)) = (min, max)
+-            && a > b
+-        {
+-            return self.bottom(); // unsatisfiable bounds
++        if let (Some(a), Some(b)) = (min, max) {
++            if a > b {
++                return self.bottom(); // unsatisfiable bounds
++            }
+         }
+         // Empty-Alt path: Alt([]) matches no neighbors, so count is always 0
+         if matches!(&path, Path::Alt(v) if v.is_empty()) {
+--- a/vendor/shifty-opt/src/sparql_native/plan.rs
++++ b/vendor/shifty-opt/src/sparql_native/plan.rs
+@@ -567,10 +567,10 @@
+                     }
+                     _ => {}
+                 }
+-                if let NamedNodePattern::Variable(v) = &tp.predicate
+-                    && !bound.contains(v.as_str())
+-                {
+-                    vars.insert(v.as_str().to_string());
++                if let NamedNodePattern::Variable(v) = &tp.predicate {
++                    if !bound.contains(v.as_str()) {
++                        vars.insert(v.as_str().to_string());
++                    }
+                 }
+                 match &tp.object {
+                     TermPattern::Variable(v) if !bound.contains(v.as_str()) => {
+--- a/vendor/shifty-parse/src/lower.rs
++++ b/vendor/shifty-parse/src/lower.rs
+@@ -174,11 +174,12 @@
+             if p == vocab::SH_PATH || p == vocab::SH_SPARQL || p == vocab::SH_RULE || is_target {
+                 found.insert(triple.subject.into_owned());
+             }
+-            if p == vocab::RDF_TYPE
+-                && let Term::NamedNode(ty) = triple.object.into_owned()
+-                && (ty.as_ref() == vocab::SH_NODE_SHAPE || ty.as_ref() == vocab::SH_PROPERTY_SHAPE)
+-            {
+-                found.insert(triple.subject.into_owned());
++            if p == vocab::RDF_TYPE {
++                if let Term::NamedNode(ty) = triple.object.into_owned() {
++                    if ty.as_ref() == vocab::SH_NODE_SHAPE || ty.as_ref() == vocab::SH_PROPERTY_SHAPE {
++                        found.insert(triple.subject.into_owned());
++                    }
++                }
+             }
+         }
+         let mut shapes: Vec<NamedOrBlankNode> = found.into_iter().collect();
+@@ -660,11 +661,12 @@
+         }
+ 
+         // implicit class target: a shape that is also an rdfs:Class / owl:Class
+-        if (self.g.is_instance_of(s, vocab::RDFS_CLASS)
+-            || self.g.is_instance_of(s, vocab::OWL_CLASS))
+-            && let NamedOrBlankNode::NamedNode(n) = s
++        if self.g.is_instance_of(s, vocab::RDFS_CLASS)
++            || self.g.is_instance_of(s, vocab::OWL_CLASS)
+         {
+-            sels.push(self.class_selector(Term::NamedNode(n.clone())));
++            if let NamedOrBlankNode::NamedNode(n) = s {
++                sels.push(self.class_selector(Term::NamedNode(n.clone())));
++            }
+         }
+ 
+         for target_term in self.g.objects(s, vocab::SH_TARGET) {
+@@ -1195,10 +1197,10 @@
+     fn closed_allowed(&self, s: &NamedOrBlankNode) -> BTreeSet<oxrdf::NamedNode> {
+         let mut q = BTreeSet::new();
+         for prop in self.g.objects(s, vocab::SH_PROPERTY) {
+-            if let Some(pn) = term_to_node(&prop)
+-                && let Some(Term::NamedNode(n)) = self.g.object(&pn, vocab::SH_PATH)
+-            {
+-                q.insert(n);
++            if let Some(pn) = term_to_node(&prop) {
++                if let Some(Term::NamedNode(n)) = self.g.object(&pn, vocab::SH_PATH) {
++                    q.insert(n);
++                }
+             }
+         }
+         for ip in self.g.objects(s, vocab::SH_IGNORED_PROPERTIES) {
+--- a/vendor/sparesults/Cargo.toml
++++ b/vendor/sparesults/Cargo.toml
+@@ -11,7 +11,7 @@
+ 
+ [package]
+ edition = "2024"
+-rust-version = "1.87"
++rust-version = "1.85"
+ name = "sparesults"
+ version = "0.3.4"
+ authors = ["Tpt <thomas@pellissier-tanon.fr>"]
+--- a/vendor/spareval/Cargo.toml
++++ b/vendor/spareval/Cargo.toml
+@@ -11,7 +11,7 @@
+ 
+ [package]
+ edition = "2024"
+-rust-version = "1.87"
++rust-version = "1.85"
+ name = "spareval"
+ version = "0.2.7"
+ authors = ["Tpt <thomas@pellissier-tanon.fr>"]
+--- a/vendor/spareval/src/dataset.rs
++++ b/vendor/spareval/src/dataset.rs
+@@ -39,12 +39,12 @@
+         predicate: Option<&Self::InternalTerm>,
+         object: Option<&Self::InternalTerm>,
+         graph_name: Option<Option<&Self::InternalTerm>>,
+-    ) -> impl Iterator<Item = Result<InternalQuad<Self::InternalTerm>, Self::Error>> + use<'a, Self>;
++    ) -> Box<dyn Iterator<Item = Result<InternalQuad<Self::InternalTerm>, Self::Error>> + 'a>;
+ 
+     /// Fetches the list of dataset named graphs
+     fn internal_named_graphs(
+         &self,
+-    ) -> impl Iterator<Item = Result<Self::InternalTerm, Self::Error>> + use<'a, Self> {
++    ) -> Box<dyn Iterator<Item = Result<Self::InternalTerm, Self::Error>> + 'a> {
+         let mut error = None;
+         let graph_names = self
+             .internal_quads_for_pattern(None, None, None, None)
+@@ -122,7 +122,7 @@
+         predicate: Option<&TermCow<'a>>,
+         object: Option<&TermCow<'a>>,
+         graph_name: Option<Option<&TermCow<'a>>>,
+-    ) -> impl Iterator<Item = Result<InternalQuad<TermCow<'a>>, Infallible>> + use<'a> {
++    ) -> Box<dyn Iterator<Item = Result<InternalQuad<TermCow<'a>>, Infallible>> + 'a> {
+         #[expect(clippy::unnecessary_wraps)]
+         fn quad_to_result(quad: QuadRef<'_>) -> Result<InternalQuad<TermCow<'_>>, Infallible> {
+             Ok(InternalQuad {
+--- a/vendor/spargebra/Cargo.toml
++++ b/vendor/spargebra/Cargo.toml
+@@ -11,7 +11,7 @@
+ 
+ [package]
+ edition = "2024"
+-rust-version = "1.87"
++rust-version = "1.85"
+ name = "spargebra"
+ version = "0.4.7"
+ authors = ["Tpt <thomas@pellissier-tanon.fr>"]
+--- a/vendor/sparopt/Cargo.toml
++++ b/vendor/sparopt/Cargo.toml
+@@ -11,7 +11,7 @@
+ 
+ [package]
+ edition = "2024"
+-rust-version = "1.87"
++rust-version = "1.85"
+ name = "sparopt"
+ version = "0.3.7"
+ authors = ["Tpt <thomas@pellissier-tanon.fr>"]

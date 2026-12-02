@@ -1,0 +1,16 @@
+{
+  "stage": "B2 baseline before A4",
+  "wasmSha256": "1531cd7f0fda921d2b544a9eb6e167a2e1d0a9fecf4bfcab54537ac33b667a4d",
+  "input": "<urn:s> <urn:p> \"01\"^^<http://www.w3.org/2001/XMLSchema#integer> .\n<urn:s> <urn:p> \"1\"^^<http://www.w3.org/2001/XMLSchema#integer> .\n",
+  "outputTurtle": "<urn:s> <urn:p> 1 .\n",
+  "diagnostics": [
+    {
+      "code": "RdfGraphPreserved",
+      "severity": "info",
+      "message": "Imported RDF has no unique lossless editor source; all triples are preserved for read-only inspection",
+      "targets": []
+    }
+  ],
+  "lossless": false,
+  "reason": "Two distinct RDF literal terms collapse to a single canonicalized term"
+}

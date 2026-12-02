@@ -1,0 +1,52 @@
+{
+  "runtime": "Node WebAssembly",
+  "wasmSha256": "e75604f10cd1ae2c17c437b482853ece45eb9fb8acce8322d11bf75adeeea2e3",
+  "projectSha256": "9711b29d2730c62595a141761b492d7ae833ec86d9958e8cbc59c3dd8c9a5f3b",
+  "requestSha256": "cd3e67e2cb681ae063a09a6a82e66ae8274569c1b3defbed1f42321e119c34cf",
+  "initializeMs": 17,
+  "compileMs": 1030,
+  "validateTurtleMs": 311,
+  "generationMs": 336,
+  "simulationMs": 324,
+  "bytes": 15657782,
+  "gzipBytes": 3327018,
+  "elapsedMs": 6822,
+  "turtleBytes": 72404,
+  "semantic": {
+    "conforms": true,
+    "complete": true,
+    "applicable": true,
+    "issues": 0,
+    "inferredTriples": 238
+  },
+  "nativeParity": true,
+  "invalidInputGuard": true,
+  "generatedArtifacts": true,
+  "closedLoopSimulation": true,
+  "simulationSamples": 61,
+  "energyBalanceResidualJ": -9.313225746154785e-10,
+  "waterEnergyBalanceResidualJ": 9.313225746154785e-10,
+  "combinedEnergyBalanceResidualJ": 9.313225746154785e-10,
+  "mixedAirC": 25.200000000000003,
+  "actuatedValveId": "valve",
+  "capabilities": {
+    "generators": [
+      "brick",
+      "graphics",
+      "fdd",
+      "cdl",
+      "modelica"
+    ],
+    "schema": "pid-project-v1",
+    "semanticConformance": "reported-per-graph",
+    "shaclSupported": [
+      "SHACL Core",
+      "SHACL-SPARQL",
+      "SHACL-AF rules"
+    ],
+    "shaclUnsupported": [],
+    "simulation": true,
+    "simulationScope": "two-stream-ahu-with-lumped-air-water-and-prescribed-zone-boundary",
+    "validation": "official-shacl-core-sparql-shacl-af"
+  }
+}

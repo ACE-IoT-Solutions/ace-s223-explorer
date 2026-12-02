@@ -1,8 +1,8 @@
 /// <reference lib="webworker" />
-import init, { capabilities, compile_project, migrate_project, validate_project, equipment_catalog, control_catalog, import_turtle, generate_artifacts, evaluate_fdd, simulate_project } from '../../pkg/s223_wasm.js';
+import init, { capabilities, compile_project, migrate_project, validate_project, validate_turtle, equipment_catalog, control_catalog, import_turtle, generate_artifacts, evaluate_fdd, simulate_project } from '../../pkg/s223_wasm.js';
 
 const ready = init({ module_or_path: new URL('../../pkg/s223_wasm_bg.wasm', import.meta.url) });
-const operations = { capabilities, compile_project, migrate_project, validate_project, equipment_catalog, control_catalog, import_turtle, generate_artifacts, evaluate_fdd, simulate_project };
+const operations = { capabilities, compile_project, migrate_project, validate_project, validate_turtle, equipment_catalog, control_catalog, import_turtle, generate_artifacts, evaluate_fdd, simulate_project };
 self.onmessage = async (event: MessageEvent<{ id: number; operation: keyof typeof operations; args: string[] }>) => {
   const { id, operation, args } = event.data;
   try {

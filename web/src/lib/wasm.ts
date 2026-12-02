@@ -1,7 +1,7 @@
 import type { CompileResult, Diagnostic, EngineCapabilities, MigrationResult, EquipmentTemplate, ControlImplementation, ImportResult } from '../types/project';
 import type { GeneratedArtifacts, SimulationEnvelope, SimulationRequest, Evaluation, PointSeries, Rule } from '../types/artifacts';
 
-type Operation = 'capabilities' | 'compile_project' | 'migrate_project' | 'validate_project' | 'equipment_catalog' | 'control_catalog' | 'import_turtle' | 'generate_artifacts' | 'evaluate_fdd' | 'simulate_project';
+type Operation = 'capabilities' | 'compile_project' | 'migrate_project' | 'validate_project' | 'validate_turtle' | 'equipment_catalog' | 'control_catalog' | 'import_turtle' | 'generate_artifacts' | 'evaluate_fdd' | 'simulate_project';
 type Pending = { resolve(value: unknown): void; reject(reason: Error): void; timer: ReturnType<typeof setTimeout> };
 
 function createChannel(timeoutMs: number) {
@@ -43,6 +43,7 @@ export const readEquipmentCatalog = () => model.invoke<EquipmentTemplate[]>('equ
 export const readControlCatalog = () => model.invoke<ControlImplementation[]>('control_catalog');
 export const compileProject = (json: string) => model.invoke<CompileResult>('compile_project', [json]);
 export const validateProject = (json: string) => model.invoke<Diagnostic[]>('validate_project', [json]);
+export const validateTurtle = (turtle: string) => model.invoke<CompileResult>('validate_turtle', [turtle]);
 export const migrateProject = (json: string) => model.invoke<MigrationResult>('migrate_project', [json]);
 export const importTurtle = (turtle: string) => model.invoke<ImportResult>('import_turtle', [turtle]);
 export const generateProjectArtifacts = (json: string) => model.invoke<GeneratedArtifacts>('generate_artifacts', [json]);

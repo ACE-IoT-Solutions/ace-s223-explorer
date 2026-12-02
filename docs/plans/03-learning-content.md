@@ -2,6 +2,8 @@
 
 This implementation plan follows [the source plan](source-plan.md) and the
 [shared roadmap](README.md). Content is original explanation, not standard text.
+Local C0–C6 delivery is implemented for the verified reference profile; production
+hosting and optional live collection are separate joint launch gates.
 Passing a content schema check is not proof that its technical claims are right.
 
 ## C0 — Curriculum, sources and reference model
@@ -32,14 +34,14 @@ quantity kinds and units, and derived Brick presentation.
 - [x] Author lessons 4–6 and complete the core glossary.
 - [x] Cross-link lesson term IDs and glossary lesson IDs.
 Acceptance: readers distinguish assertion/inference, failed checks/incomplete
-checks, property/sensor, and S223 source versus Brick view. Risks: teaching an
-unimplemented engine as if it were a passing production validator.
+checks, property/sensor, and S223 source versus Brick view. Risks: mistaking an empty or inapplicable report for a validated building model.
 
 ## C3 — Generated graphics, FDD and initial practice
 **Depends on:** C2; live generation requires A6/A7/B5/B6. **Size:** M. **Milestone:** M3.
 Goal: teach point bindings, topology-bound rules, prerequisites and missing data.
 - [x] Author lessons 7–8 and at least 30 reviewed revisioned questions.
-- [x] Clearly separate implemented editor operations from future generated views.
+- [x] Trace implemented generated views to graph evidence and distinguish
+  supported mappings, unknown analytics and field-operation claims.
 Acceptance: explanations trace a graphic/rule back to graph resources and
 recognize missing-data outcomes instead of labeling them healthy. Risks: turning
 an educational rule into an unsupported commissioning claim.
@@ -47,10 +49,10 @@ an educational rule into an unsupported commissioning claim.
 ## C4 — CDL, physical simulation and guided labs
 **Depends on:** C3; complete live labs require A8/A9/B7. **Size:** L. **Milestone:** M4.
 Goal: connect S223 Functions/property bindings to CDL artifacts and a physical loop.
-- [x] Author lessons 9–10 and at least four guided labs in `web/src/data/labs.ts`.
+- [x] Author lessons 9–10 and five guided labs in `web/src/data/labs.ts`.
 - [x] Name actual reference equipment/property IDs and expected observations.
-- [ ] Verify generated-artifact/closed-loop steps against implemented Rust APIs
-  once A/B supply them; retain an explicit unavailable status until then.
+- [x] Reproduce topology, RDF exchange, SHACL artifacts, graph-derived outputs
+  and perturbed closed-loop reference simulation in actual Chromium workers.
 Acceptance: labs are repeatable in the portal, distinguish model/controller/plant,
 and identify unsupported topologies. Risks: suggesting current functionality that
 has not passed its actual runtime gate.
@@ -64,9 +66,11 @@ Goal: provide 60+ varied reviewed questions and durable consent-gated results.
 - [x] Implement dedicated `integrations/google-apps-script/` receiver with payload
   validation, consent checks, deduplication and readable acknowledgement.
 - [x] Mock-test receiver success/failure/deduplication without remote writes.
-Acceptance: 15-question rounds exercise the complete bank; meaning changes require
-revision updates; remote delivery is confirmed only by matching readable replies.
-Production endpoint configuration and deployment need actual external evidence.
+Acceptance: 15-question rounds exercise all 93 questions; revised meaning has
+individual revision updates and bank release 2. Mocked remote delivery requires a
+matching readable reply. Browser-local use is the default. Optional live collection
+requires a separately configured/deployed endpoint and actual storage evidence
+before its production use may be claimed.
 Risks: duplicate submissions, misleading storage confirmations, stale revisions.
 
 ## C6 — Content QA and launch evidence
@@ -78,5 +82,5 @@ Goal: verify the learning portal as a reader sees it.
 - [x] Record verification and exact remaining external/runtime gates in
   `verification/c-learning-content.md`.
 Acceptance: all lesson/term/source links resolve, quiz reviews match the bank,
-no empty content routes, runtime workflows match the teaching, and all required
-launch evidence is current. Risks: a green schema test hiding factual mistakes.
+no empty content routes, runtime workflows match the teaching, and local C evidence is current. Hosted launch and optional live collection
+remain separately unverified until their external gates pass. Risks: a green schema test hiding factual mistakes.

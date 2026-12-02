@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model basis · ACE S223 Explorer</title>
+  <style>
+    body { margin: 0; background: #11151d; color: #ecf0f6; font: 1rem/1.65 system-ui, sans-serif; }
+    main { max-width: 54rem; margin: auto; padding: 2rem 1.25rem 4rem; }
+    a { color: #a5efea; } h1, h2 { line-height: 1.2; } h2 { margin-top: 2.25rem; }
+    code { font-size: 1em; overflow-wrap: anywhere; } li { margin-bottom: .6rem; }
+    .basis { padding: 1rem; border-left: .25rem solid #c6da00; background: #1b2230; }
+  </style>
+</head>
+<body><main>
+  <a href="./#learn/lesson-10">Return to the learning portal</a>
+  <h1>How the reference model is evaluated</h1>
+  <p class="basis">Application model basis, reviewed 2026-12-02. These are the
+    explorer's declared methods and limits, not requirements quoted from an
+    ASHRAE standard. The portal's Rust engine computes the results; the reference
+    simulation is educational and is not an installed-building measurement.</p>
+
+  <h2>Validation and inference</h2>
+  <p>The engine reads the pinned S223 ontology and its offline import closure.
+    Model nodes are selected for validation; ontology metadata is not treated as
+    user equipment. The report keeps authored assertions, inferred additions and
+    validation findings distinct. It retains findings at every severity.</p>
+  <ul>
+    <li><code>complete</code> records whether evaluation completed. Parse errors,
+      unsupported operations or exhausted inference limits do not become a passing report.</li>
+    <li><code>applicable</code> identifies a model suitable for this S223 profile.
+      An opaque graph with no relevant model is not certified by an empty report.</li>
+    <li><code>conforms</code> preserves the exact all-severity report result.
+      A separate generation policy requires complete, applicable evaluation with
+      no violation; it does not hide warnings or rewrite conformance.</li>
+  </ul>
+
+  <h2>The reference physical model</h2>
+  <p>The demonstration resolves the AHU's outdoor/return mixing, serial supply
+    path, zone boundaries and closed chilled-water path from the graph. Air and
+    water volumes provide finite thermal storage. Flow rates, total volumes,
+    temperatures, integration timing and coil conductance are explicit inputs,
+    not dimensions guessed from a symbol.</p>
+  <p>The return-air temperature is prescribed; the zone is not a dynamic room
+    thermal model. The pump inlet is an ideal fixed-temperature water reservoir.
+    Their energy exchanges are reported as boundaries, separately from changes
+    in stored air and water energy. The reference profile does not estimate
+    humidity, pressure losses, fan heat, zone loads or commissioned sequence behavior.</p>
+
+  <h2>Coil coupling and the control loop</h2>
+  <p><code>coilConductanceRatio = UA / min(Cdot_air, Cdot_water)</code> is a
+    dimensionless conductance ratio, not heat-exchanger effectiveness.
+    Each heat-capacity rate is mass flow multiplied by specific heat capacity.
+    The model uses the shared signed exchange
+    <code>Q = UA × (T_air_bulk − T_water_bulk)</code>: positive heat leaves air
+    for water; negative heat warms air from warmer water. Both balances use the
+    same exchange with opposite signs.</p>
+  <p>The controller consumes the declared setpoint and measured-property
+    bindings and drives the declared physical valve's command property. Its
+    educational implementation is a composite built from published CDL blocks;
+    naming a Function alone would not supply this executable behavior.</p>
+
+  <h2>Interpreting results</h2>
+  <p>Inspect the parameters, supported topology, controller bindings and mass/energy
+    residuals alongside any plotted temperatures. Unsupported components or
+    arrangements produce diagnostics rather than invented trajectories. Branching
+    and multiple-circuit simulation are outside this reviewed reference profile.
+    Passing graph constraints does not establish physical calibration or design-grade prediction.</p>
+  <p>For independent background, see the
+    <a href="https://www.w3.org/TR/shacl/">W3C SHACL specification</a> and
+    <a href="https://simulationresearch.lbl.gov/modelica/releases/latest/help/Buildings_Fluid_MixingVolumes.html">LBNL Buildings mixing-volume documentation</a>.
+    The explorer is not executing those Buildings models; those documents explain related concepts.</p>
+</main></body>
+</html>

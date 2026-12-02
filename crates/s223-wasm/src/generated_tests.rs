@@ -40,3 +40,25 @@ fn invalid_project_never_emits_any_generated_artifact() {
     }
     assert!(!result["diagnostics"].as_array().unwrap().is_empty());
 }
+
+#[test]
+fn inferred_project_export_recovers_only_after_full_closure_match() {
+    let source = pid_model::parse(include_str!("../../../examples/single-duct-vav.json")).unwrap();
+    let asserted = pid_model::compile(&source).unwrap();
+    let report = s223_shacl::Engine::official()
+        .unwrap()
+        .validate_infer(&asserted)
+        .unwrap();
+    assert!(report.complete && report.applicable);
+    let imported: serde_json::Value =
+        serde_json::from_str(&super::import_turtle(&report.model_turtle)).unwrap();
+    assert!(imported["project"].is_object(), "{imported}");
+    assert!(
+        imported["diagnostics"].as_array().unwrap().is_empty(),
+        "{imported}"
+    );
+    assert!(super::same_rdf_graph(
+        imported["semantic"]["modelTurtle"].as_str().unwrap(),
+        &report.model_turtle
+    ));
+}

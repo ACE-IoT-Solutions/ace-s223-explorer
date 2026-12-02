@@ -1,5 +1,9 @@
 # A0 RDF / SHACL feasibility verdict
 
+Historical first-spike result. Superseded by the verified
+[production feasibility verdict](a0-feasibility.md); the text below records the
+earlier implementation state.
+
 **Verdict: NO-GO for claiming complete ASHRAE 223 SHACL validation or inference in WASM.**
 The RDF and SPARQL foundation is viable; the required SHACL feature set has not passed.
 

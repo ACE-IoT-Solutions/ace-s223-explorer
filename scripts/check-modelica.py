@@ -11,7 +11,7 @@ import pymoca.parser
 
 root = pathlib.Path(__file__).resolve().parents[1]
 source = json.loads(subprocess.check_output([
-    "cargo", "run", "-q", "-p", "s223-cli", "--", "generate-project",
+    "cargo", "run", "--release", "-q", "-p", "s223-cli", "--", "generate-project",
     str(root / "examples/single-duct-vav.json"),
 ], cwd=root))["cdl"]["modelica"]
 ast = pymoca.parser.parse(source)

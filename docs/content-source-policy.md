@@ -1,6 +1,6 @@
 # Learning content source policy
 
-Reviewed 2026-12-02. This policy applies to authored lessons, glossary terms, labs, and quiz references in the portal.
+Reviewed 2026-12-02. This policy applies to authored lessons, glossary terms, labs, and quiz references in the portal. Runtime capability statements are checked against the implemented contracts and verification records, not frozen roadmap descriptions.
 
 ## Evidence categories
 
@@ -15,6 +15,7 @@ The URLs below were opened or returned by the web search tool on the review date
 
 | ID | Source | Use |
 | --- | --- | --- |
+| `portal-model-basis` | [Packaged reference-method page](../web/public/model-basis.html) | Application-specific validation policy and physical equations checked against current contracts and implementation; not attributed to the external background sources |
 | `ashrae-223` | [ASHRAE Standard 223 resource portal](https://data.ashrae.org/standard223/) | Stated purpose, scope, resource distinction |
 | `pinned-ontology` | [Pinned ontology snapshot](https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl) | Exact artifact mirrored at the recorded commit; source/hash in `ontology/PROVENANCE.md` |
 | `open223-modeling` | [Open223 definitions](https://docs.open223.info/definitions/) | Graph terms and top-level concepts |
@@ -38,6 +39,7 @@ The URLs below were opened or returned by the web search tool on the review date
 2. Link each lesson to reviewed sources that directly support its subject. Keep source basis concise and state whether the material is normative, community guidance, application behavior, or educational interpretation.
 3. Verify ontology terms against the selected ontology artifact. In particular, the ontology concept is `s223:Function`; `FunctionBlock` is this editor's application-level construct and must not be represented as a fictitious `s223:FunctionBlock`.
 4. Treat RDF/Turtle or JSON export as serialization, not conformance evidence. Validation requires a selected ontology/shapes version and a real SHACL implementation.
-5. Distinguish current editor functions (structural edit, compile to preliminary S223 RDF, Turtle export and JSON import/export, and diagnostic focus) from future semantic compilation, full SHACL validation, generators, CDL execution, FDD, and simulation.
-6. Base sample-specific labs on IDs in `examples/single-duct-vav.json`. Do not claim that the fixture includes live telemetry, validated 223/Brick graphs, executable CDL, or a plant simulation.
-7. When a source or implementation changes, recheck links and assertions, then update this review date. If a required source cannot be reached, disclose that limitation and avoid unsupported claims.
+5. Describe current implementation precisely. The portal runs the pinned production SHACL/AF profile offline, preserves complete/applicable/conforms and all-severity findings separately, and preserves arbitrary RDF read-only. Generator usability is a separate completed/applicable/no-violation policy. Generated Brick, P&ID, FDD, CDL/CXF/Modelica, and the supported single-path closed-loop simulation are implemented; they do not establish building commissioning or universal topology support.
+6. Describe the simulator as a finite-volume air/water AHU plus one closed chilled-water loop. Its 13 assumptions include prescribed return-air and ideal reservoir boundaries; the zone itself is not dynamic. Coil `conductanceRatio` means UA/Cmin, signed coil exchange is shared across both fluids, and branches/multiple circuits remain unsupported. Do not call this ratio heat-exchanger effectiveness or treat boundary energy as stored fluid energy.
+7. Base sample-specific labs on IDs in `examples/single-duct-vav.json` and the visible Load reference control. The fixture supplies parameters and bindings from which the portal validates, generates control artifacts and simulates the supported model. Those generated results are not live building telemetry or commissioning evidence.
+8. When a source or implementation changes, recheck links and assertions, then update this review date. If a required source cannot be reached, disclose that limitation and avoid unsupported claims.

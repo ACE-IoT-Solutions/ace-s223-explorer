@@ -1,0 +1,11 @@
+{
+  "runtime": "Actual production Rust1.85 WebAssembly",
+  "wasmSha256": "cc204f94bd4ed37b451d5872ddcb9de7b8689778c8f933fc5962781874541527",
+  "input": "<urn:s> <urn:p> \"01\"^^<http://www.w3.org/2001/XMLSchema#integer> .\n<urn:s> <urn:p> \"1\"^^<http://www.w3.org/2001/XMLSchema#integer> .\n",
+  "outputTurtle": "<urn:s> <urn:p> 01 , 1 .\n",
+  "twoTermsPreserved": true,
+  "roundtripStable": true,
+  "verification": "Independent Jena parsing followed by exact NTriples term comparison (Turtle comma lists are not statement counts)",
+  "expectedTriples": 2,
+  "actualTriples": 2
+}

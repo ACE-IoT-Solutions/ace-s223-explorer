@@ -6,8 +6,8 @@ rust-version.workspace = true
 license.workspace = true
 
 [dependencies]
-oxigraph = { version = "=0.4.11", default-features = false }
+oxigraph = { version = "=0.5.11", default-features = false }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
-oxigraph = { version = "=0.4.11", default-features = false, features = ["js"] }
+oxigraph = { version = "=0.5.11", default-features = false, features = ["js"] }
 

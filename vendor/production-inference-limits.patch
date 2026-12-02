@@ -1,0 +1,49 @@
+--- verification/spikes/shifty-msrv185/vendor/shifty-engine/src/infer.rs	2026-12-02 12:50:41
++++ vendor/shifty-engine/src/infer.rs	2026-12-02 13:49:09
+@@ -41,6 +41,10 @@
+ use std::collections::{BTreeSet, HashMap, HashSet};
+ use std::sync::Arc;
+ 
++// Production guard for rules that generate an unbounded sequence of new IRIs.
++const MAX_INFERRED_TRIPLES: usize = 100_000;
++const MAX_INFERENCE_PASSES: usize = 128;
++
+ pub(crate) struct InferenceRun {
+     pub inferred: Vec<Triple>,
+     pub diagnostics: Vec<String>,
+@@ -100,7 +104,13 @@
+     // `delta_start` avoids cloning RDF terms into separate delta buffers.
+     let mut delta_start = 0;
+     let mut first_pass = true;
++    let mut pass_count = 0usize;
+     loop {
++        pass_count += 1;
++        if pass_count > MAX_INFERENCE_PASSES {
++            diags.insert(format!("Inference exceeded {MAX_INFERENCE_PASSES} passes; result is incomplete"));
++            break;
++        }
+         let mut changed_predicates = HashSet::new();
+         let mut added = false;
+         let mut start = 0;
+@@ -209,14 +219,21 @@
+                 changed_predicates.insert(t.predicate.clone());
+                 inferred.push(t);
+                 added = true;
++                if inferred.len() > MAX_INFERRED_TRIPLES {
++                    diags.insert(format!("Inference exceeded {MAX_INFERRED_TRIPLES} new triples; result is incomplete"));
++                    break;
++                }
+             }
+ 
++            if inferred.len() > MAX_INFERRED_TRIPLES { break; }
++
+             start = end;
+         }
+ 
+         if !added {
+             break;
+         }
++        if inferred.len() > MAX_INFERRED_TRIPLES { break; }
+ 
+         delta_start = pass_start;
+         first_pass = false;
