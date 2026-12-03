@@ -72,6 +72,13 @@ test('only a completed round yields a receiver-compatible score and stable retry
 
 test('delivery requires readable matching acknowledgement and never trusts opaque or failed responses', async () => {
   const payload = { sessionId: 'session-confirmation' };
+  const workspaceEndpoint = 'https://script.google.com/a/macros/example.test/s/test-deployment/exec';
+  assert.equal(resultEndpoint(workspaceEndpoint), workspaceEndpoint);
+  const workspaceDelivery = await deliverResult(workspaceEndpoint, payload, (async url => {
+    assert.equal(url, workspaceEndpoint);
+    return new Response(JSON.stringify({ ok: true, sessionId: payload.sessionId }));
+  }) as typeof fetch);
+  assert.equal(workspaceDelivery.status, 'confirmed');
   let request: RequestInit | undefined;
   const confirmed = await deliverResult(endpoint, payload, (async (_url, options) => {
     request = options; return new Response(JSON.stringify({ ok: true, duplicate: true, sessionId: payload.sessionId }));
@@ -89,7 +96,7 @@ test('delivery requires readable matching acknowledgement and never trusts opaqu
     options?.signal?.addEventListener('abort', () => reject(new Error('aborted')));
   })) as typeof fetch, 5);
   assert.equal(timedOut.status, 'unconfirmed');
-  for (const url of ['https://evil.test/exec', endpoint + '?token=x', endpoint.replace('/exec', '/dev'), 'https://name@script.google.com/macros/s/x/exec']) {
+  for (const url of ['https://evil.test/exec', endpoint + '?token=x', endpoint.replace('/exec', '/dev'), 'https://name@script.google.com/macros/s/x/exec', workspaceEndpoint + '?token=x', workspaceEndpoint.replace('/exec', '/dev')]) {
     assert.equal(resultEndpoint(url), null);
     assert.equal((await deliverResult(url, payload, (async () => { throw new Error('Must not send'); }) as typeof fetch)).status, 'unconfirmed');
   }

@@ -1,32 +1,32 @@
 # Workstream C — current learning delivery and verification
 
-Reviewed 2026-12-02 against the actual portal and pinned production semantic engine.
-This supersedes the initial empty-engine/content handoff. The authored bank and
-course are aligned with the A9 branched-network implementation. The previous C
-browser baseline was verified against the reference-only engine; the updated
-branched lab awaits the root-owned rebuilt-module runtime gate. Hosting and
-optional live collection remain separate release gates.
+Reviewed 2026-12-02 against the final System-only reference and branched source
+fixtures, pinned ontology and graph-derived generators. This supersedes earlier
+empty-engine and aggregate-AHU descriptions. Final rebuilt System browser evidence
+is owned by B/root; source gates below do not substitute for that runtime gate.
 
 ## Authored material and source review
 
 - Ten original lessons cover identity, interfaces, topology/mapsTo, report scope,
   sensors/properties, qualified Brick/REC projection, graphics, FDD, Functions/CDL
-  and physical assumptions. Sixty-one glossary terms have stable IDs.
+  and physical assumptions. Sixty-three glossary terms have stable IDs.
 - Five repeatable labs use Load reference and actual Editor/Generated controls:
   layout/topology separation, authored/inferred/report downloads, graph-derived
   views, a physical input perturbation, and editable inferred-model Turtle recovery
   versus arbitrary RDF preservation/read-only validation. The simulation lab now
   uses Load branched example and changes air-to-coil-a weight from 1 to 2.
-- Bank release 3 has 93 varied four-choice questions. Correct positions are
+- Bank release 4 has 93 varied four-choice questions. Correct positions are
   25/28/21/19, with at least six linked questions per lesson. Three existing
   questions changed meaning in release 2; release 3 changes the branch-diagnostic
   question to revision 3 and the initial-temperature/node-volume questions to
-  revision 2. Existing revision-aware attempts and history semantics remain intact.
+  revision 2. Release 4 changes only `editor-construct-boundary` to revision 2,
+  teaching logical System/hasMember rather than treating the visible frame as
+  physical containment. Existing revision-aware attempts and history remain intact.
 - The source policy, catalog and packaged model-basis.html distinguish primary
   ontology/specification sources, community explanation and application equations/
   policies. No licensed clause text or invented repository URL is used as a citation.
 - Review corrected stale no-engine claims, observation versus property ownership,
-  source grouping versus generated Brick AHU, exact qualified REC targets, and
+  logical System membership versus physical containment and graph-derived Brick System, exact qualified REC targets, and
   UA/Cmin versus effectiveness. The reference uses prescribed return-air and ideal
   water-reservoir boundaries with signed shared coil heat, not a dynamic room model.
 - SHACL completion, applicability and all-severity conformance remain distinct from
@@ -60,10 +60,11 @@ From web/, after building the actual Rust module:
     npx playwright test tests/browser/learning.spec.ts tests/browser/labs.spec.ts tests/browser/accessibility.spec.ts
     npx playwright test --config playwright.production.config.ts tests/browser/learning.spec.ts tests/browser/labs.spec.ts tests/browser/accessibility.spec.ts
 
-The current release-3 source gate passes all 15 unit/client/receiver/content
-checks and the review drift check for all 93 items. This includes public content
-metadata consistency, revision-aware full-bank progression and the receiver web-app
-execution-context regression. No browser commands were run during the A9 audit.
+The bank-4 source gate passes all 24 unit/client/receiver/content/System checks
+and the review drift check for all 93 items. It includes public count/version
+consistency, revision-aware full-bank progression, exact current-sheet-only receiver
+guards and System authoring/layout contracts. No new browser commands were run by
+C during this final alignment; B/root owns the rebuilt System runtime gate.
 
 The last coherent pre-A9 browser baseline passed:
 
@@ -87,7 +88,7 @@ and records the completed A9 branch reproduction. The new labs.spec.ts
 case checks both controller property traces, a 1:1 to 2:1 air-flow split, local
 mass/energy ledgers and named boundary exchange after the actual module rebuild.
 The current learning capture is c-learning-portal.png. Runtime lab checks prove
-zero reference findings, exactly 238 inferred statements, three RDF downloads,
+zero reference findings and the then-current 238 inferred statements, three RDF downloads,
 unknown empty-series FDD, actual control bindings, 61 returned simulation samples,
 changed output after an outdoor-air fraction change, editable model recovery and
 preserved arbitrary statements after download/reload. These are model-specific
@@ -102,9 +103,9 @@ after subsequent backend work.
 - Receiver 1.2 uses only the bound workbook with `@OnlyCurrentDoc` and the
   `spreadsheets.currentonly` scope. A missing binding fails closed; broader file
   access is never attempted.
-  See [the regression evidence](receiver-web-context.md). No live Sheet
-  endpoint exists or has received a result. Collection requires separate deployment/
-  configuration and direct acknowledgement/storage evidence before production use.
+  See [the regression evidence](receiver-web-context.md). The user-deployed receiver now passes real browser receipt and duplicate retry;
+  see [live delivery](receiver-live-delivery.json). Current-sheet-only scope remains
+  enforced; final hosted-portal integration is part of the release gate.
 - Hosting is root-owned and is not proven by these local C checks.
 - The A9 implementation supports selected split/merge/parallel/multi-circuit graphs
   with explicit air drivers and relative linear constant-head water assumptions.
@@ -119,3 +120,36 @@ after subsequent backend work.
   commissioning.
 
 No external records, deployment, commit or push were created by this C batch.
+
+## Final System source freeze
+
+- The reference `ahu` is an S223 System with seven Equipment/Junction members;
+  the branched System has sixteen. Neither default adds a physical aggregate
+  AirHandlingUnit or a DomainSpace member. The official AirHandlingUnit class
+  remains Equipment and is not described as a subclass of System.
+- `hasMember` and `hasBoundaryConnectionPoint` represent logical organization and
+  references to actual member interfaces. The physical VAV/damper still demonstrates
+  `contains` and `mapsTo`. Water flows directly through coil/valve/pump endpoints.
+- The fan owns the observed supply-temperature property (fan-2 for the second
+  branch); System ahu owns setpoints and hosts Functions. Physical sensor
+  `observes`/`hasObservationLocation` remains distinct from application bindings.
+- Brick System and REC includes derive from System graph facts. Default projects
+  have no manually authored Brick containers. FDD follows System membership and
+  its supply boundary; the optional physical AHU/contained-coil pattern remains valid.
+- Independent pinned-profile source oracle results supplied by root: reference
+  **223 inferred / zero findings**, branched **415 inferred / zero findings**.
+  Earlier 238/428 results belong to superseded aggregate-AHU fixtures.
+- Ten lessons, 63 glossary terms, five labs and bank 4's 93 questions are the
+  current source counts. Root owns synchronized public metadata and release proof.
+- Final System runtime/browser reproduction follows the rebuilt module and is
+  recorded by B/root. Historical browser numbers above remain labeled by stage.
+
+Final domain runtime evidence supplied by root: actual rebuilt System WASM matches
+reference 223 and branched 415 inferred triples, exact graph/field comparisons and
+native parity. The remaining System gate is browser/hosted integration, not missing
+semantic-engine runtime evidence.
+
+Final rebuilt System browser reproduction also passed: 34 development and
+33 receiver-configured production checks, with the one development-only retry
+fixture skipped in production. All six lab regressions and the System authoring/
+simulation binding flows pass. Hosted acceptance is recorded separately by root.

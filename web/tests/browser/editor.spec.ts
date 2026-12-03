@@ -18,8 +18,8 @@ test('author topology with actual Rust worker, export, undo, and restore', async
   await expect.poll(async () => (await documentFromEditor(page)).equipment.length).toBe(0);
   await page.locator('.catalog-item').filter({ has: page.getByText('Fan', { exact: true }) }).click();
   await page.locator('.catalog-item').filter({ has: page.getByText('Damper', { exact: true }) }).click();
-  await page.getByRole('button', { name: 'Fan air-out, air outlet', exact: true }).click();
-  await page.getByRole('button', { name: 'Damper air-in, air inlet', exact: true }).click();
+  await page.getByRole('button', { name: 'Fan air-out, air outlet', exact: true }).locator('circle').first().click();
+  await page.getByRole('button', { name: 'Damper air-in, air inlet', exact: true }).locator('circle').first().click();
   const connected = await documentFromEditor(page);
   expect(connected.equipment).toHaveLength(2);
   expect(connected.connections).toHaveLength(1);

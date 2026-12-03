@@ -1,0 +1,296 @@
+Core dependency boundary passed for 12 workspace packages
+Diff in /Users/acedrew/aceiot-projects/ace-s223-explorer/crates/pid-model/src/bin/export-types.rs:36:
+     );
+     for declaration in declarations {
+         output.push_str("export ");
+[31m-        output.push_str(&declaration.lines().map(str::trim_end).collect::<Vec<_>>().join("\n"));
+(B[m[32m+        output.push_str(
+(B[m[32m+            &declaration
+(B[m[32m+                .lines()
+(B[m[32m+                .map(str::trim_end)
+(B[m[32m+                .collect::<Vec<_>>()
+(B[m[32m+                .join("\n"),
+(B[m[32m+        );
+(B[m         output.push_str("\n\n");
+     }
+     if check {
+Diff in /Users/acedrew/aceiot-projects/ace-s223-explorer/crates/pid-model/src/semantic_tests.rs:5:
+ 
+ #[test]
+ fn system_only_ahu_hosts_control_and_owns_a_quantifiable_setpoint() {
+[31m-    let project = parse(include_str!("../../../examples/system-only-air-handler.json")).unwrap();
+(B[m[31m-    assert!(!project.equipment.iter().any(|equipment| equipment.template == "air-handling-unit"));
+(B[m[32m+    let project = parse(include_str!(
+(B[m[32m+        "../../../examples/system-only-air-handler.json"
+(B[m[32m+    ))
+(B[m[32m+    .unwrap();
+(B[m[32m+    assert!(!project
+(B[m[32m+        .equipment
+(B[m[32m+        .iter()
+(B[m[32m+        .any(|equipment| equipment.template == "air-handling-unit"));
+(B[m     assert!(validate(&project).is_empty(), "{:?}", validate(&project));
+     let graph = compile(&project).unwrap();
+     assert!(ask(&graph,"<urn:pid:system-only-ahu:entity:ahu> a s223:System; s223:hasProperty <urn:pid:system-only-ahu:entity:supply-temp-setpoint>"));
+Diff in /Users/acedrew/aceiot-projects/ace-s223-explorer/crates/pid-model/src/semantic_tests.rs:13:
+[31m-    assert!(!ask(&graph,"<urn:pid:system-only-ahu:entity:ahu> app:assemblyEquipment ?aggregate"));
+(B[m[32m+    assert!(!ask(
+(B[m[32m+        &graph,
+(B[m[32m+        "<urn:pid:system-only-ahu:entity:ahu> app:assemblyEquipment ?aggregate"
+(B[m[32m+    ));
+(B[m     assert!(ask(&graph,"<urn:pid:system-only-ahu:entity:cooling-loop> app:hostedBy <urn:pid:system-only-ahu:entity:ahu>"));
+     assert!(ask(&graph,"<urn:pid:system-only-ahu:entity:supply-temp> a s223:QuantifiableObservableProperty. <urn:pid:system-only-ahu:entity:fan> s223:hasProperty <urn:pid:system-only-ahu:entity:supply-temp>"));
+     assert!(ask(&graph,"<urn:pid:system-only-ahu:entity:ahu> s223:hasBoundaryConnectionPoint <urn:pid:system-only-ahu:port:fan:air-out>, <urn:pid:system-only-ahu:port:coil:water-in>, <urn:pid:system-only-ahu:port:coil:water-out>"));
+Diff in /Users/acedrew/aceiot-projects/ace-s223-explorer/crates/pid-model/src/semantic_tests.rs:73:
+ 
+ #[test]
+ fn physical_aggregate_legacy_fixture_keeps_ahu_inlets_mixer_and_zone_connections() {
+[31m-    let project = parse(include_str!("../../../examples/physical-air-handler-legacy.json")).unwrap();
+(B[m[32m+    let project = parse(include_str!(
+(B[m[32m+        "../../../examples/physical-air-handler-legacy.json"
+(B[m[32m+    ))
+(B[m[32m+    .unwrap();
+(B[m     let graph = compile(&project).unwrap();
+     assert!(ask(&graph,"<urn:pid:reference-vav:entity:ahu> s223:hasConnectionPoint ?outside,?return,?supply. ?outside a s223:InletConnectionPoint; app:airBoundaryRole 'outdoor-air'. ?return a s223:InletConnectionPoint; app:airBoundaryRole 'return-air'. ?supply a s223:OutletConnectionPoint; app:airBoundaryRole 'supply-air'"));
+     assert!(ask(&graph,"<urn:pid:reference-vav:port:outdoor-air-damper:air-in> s223:mapsTo <urn:pid:reference-vav:port:ahu:outdoor-air-in>"));
+Diff in /Users/acedrew/aceiot-projects/ace-s223-explorer/crates/pid-model/src/semantic_tests.rs:149:
+ 
+ #[test]
+ fn omitted_systems_keep_legacy_document_and_graph_behavior() {
+[31m-    let mut doc = parse(include_str!("../../../examples/physical-air-handler-legacy.json")).unwrap();
+(B[m[32m+    let mut doc = parse(include_str!(
+(B[m[32m+        "../../../examples/physical-air-handler-legacy.json"
+(B[m[32m+    ))
+(B[m[32m+    .unwrap();
+(B[m     doc.systems = None;
+     let json = stable_json(&doc).unwrap();
+     assert!(!json.contains("\"systems\""));
+Diff in /Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-cdl/src/lib.rs:176:
+             "<{f_iri}> <urn:ace:s223-portal:implementationClass> <{}> .",
+             function.class_iri
+         );
+[31m-        let host_iri = format!("urn:pid:{}:entity:{}", project.project.id, function.equipment);
+(B[m[32m+        let host_iri = format!(
+(B[m[32m+            "urn:pid:{}:entity:{}",
+(B[m[32m+            project.project.id, function.equipment
+(B[m[32m+        );
+(B[m         let host = format!("<{f_iri}> <urn:ace:s223-portal:hostedBy> <{host_iri}> .");
+         let conflicting_host = format!(
+             "<{f_iri}> <urn:ace:s223-portal:hostedBy> ?host . FILTER(?host != <{host_iri}>)"
+Diff in /Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-cdl/src/tests.rs:186:
+     let graph = pid_model::compile(&project).unwrap();
+     let artifacts = generate(&graph, &project).unwrap();
+     assert!(graph_asks(&graph, "<urn:pid:system-only-ahu:entity:cooling-loop> <urn:ace:s223-portal:hostedBy> <urn:pid:system-only-ahu:entity:ahu>"));
+[31m-    assert!(!graph_asks(&graph, "<urn:pid:system-only-ahu:entity:ahu> a <http://data.ashrae.org/standard223#Equipment>"));
+(B[m[32m+    assert!(!graph_asks(
+(B[m[32m+        &graph,
+(B[m[32m+        "<urn:pid:system-only-ahu:entity:ahu> a <http://data.ashrae.org/standard223#Equipment>"
+(B[m[32m+    ));
+(B[m     assert_eq!(artifacts.bindings.len(), 3);
+ 
+     graph
+Diff in /Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-plant-sim/src/network_runtime/prepare.rs:150:
+         }
+     }
+     let mut system_boundaries = Vec::<(String, String, String)>::new();
+[31m-    if let Some(systems) = project.systems.as_ref().filter(|systems| !systems.is_empty()) {
+(B[m[32m+    if let Some(systems) = project
+(B[m[32m+        .systems
+(B[m[32m+        .as_ref()
+(B[m[32m+        .filter(|systems| !systems.is_empty())
+(B[m[32m+    {
+(B[m         for system in systems {
+             for endpoint in &system.boundary_connection_points {
+                 let Some(port) = project
+Diff in /Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-plant-sim/src/network_runtime/prepare.rs:157:
+                     .equipment
+                     .iter()
+                     .find(|equipment| equipment.id == endpoint.equipment)
+[31m-                    .and_then(|equipment| equipment.ports.iter().find(|port| port.id == endpoint.port))
+(B[m[32m+                    .and_then(|equipment| {
+(B[m[32m+                        equipment.ports.iter().find(|port| port.id == endpoint.port)
+(B[m[32m+                    })
+(B[m                 else {
+                     continue;
+                 };
+Diff in /Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-plant-sim/src/network_runtime/prepare.rs:182:
+                     )]);
+                 }
+                 let node = mapped_component(project, &endpoint.equipment, &endpoint.port)
+[31m-                    .ok_or_else(|| vec![error(
+(B[m[31m-                        "AmbiguousSystemBoundary",
+(B[m[31m-                        "System boundary does not resolve to one physical member port",
+(B[m[31m-                        vec![system.id.clone(), endpoint.equipment.clone(), endpoint.port.clone()],
+(B[m[31m-                    )])?;
+(B[m[32m+                    .ok_or_else(|| {
+(B[m[32m+                        vec![error(
+(B[m[32m+                            "AmbiguousSystemBoundary",
+(B[m[32m+                            "System boundary does not resolve to one physical member port",
+(B[m[32m+                            vec![
+(B[m[32m+                                system.id.clone(),
+(B[m[32m+                                endpoint.equipment.clone(),
+(B[m[32m+                                endpoint.port.clone(),
+(B[m[32m+                            ],
+(B[m[32m+                        )]
+(B[m[32m+                    })?;
+(B[m                 system_boundaries.push((system.id.clone(), role.clone(), node));
+             }
+         }
+Diff in /Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-plant-sim/src/network_runtime/prepare.rs:198:
+         .iter()
+         .filter(|equipment| equipment.template == "air-handling-unit")
+     {
+[31m-        for port in equipment.ports.iter().filter(|port| port.boundary_role.is_some()) {
+(B[m[32m+        for port in equipment
+(B[m[32m+            .ports
+(B[m[32m+            .iter()
+(B[m[32m+            .filter(|port| port.boundary_role.is_some())
+(B[m[32m+        {
+(B[m             if let Some(node) = mapped_component(project, &equipment.id, &port.id) {
+                 system_boundaries.push((
+                     equipment.id.clone(),
+Diff in /Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-plant-sim/src/network_runtime/prepare.rs:229:
+             continue;
+         }
+         let signature = (
+[31m-            supplies.iter().cloned().collect::<std::collections::BTreeSet<_>>(),
+(B[m[31m-            outdoors.iter().cloned().collect::<std::collections::BTreeSet<_>>(),
+(B[m[32m+            supplies
+(B[m[32m+                .iter()
+(B[m[32m+                .cloned()
+(B[m[32m+                .collect::<std::collections::BTreeSet<_>>(),
+(B[m[32m+            outdoors
+(B[m[32m+                .iter()
+(B[m[32m+                .cloned()
+(B[m[32m+                .collect::<std::collections::BTreeSet<_>>(),
+(B[m         );
+         if !handled_boundaries.insert(signature) {
+             continue;
+Diff in /Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-plant-sim/src/network_runtime/prepare.rs:242:
+                 .or_else(|| params.node_throughflows_kg_s.get(node))
+                 .copied()
+         };
+[31m-        if supplies.len() > 1 && supplies.iter().any(|node| explicit_throughflow(node).is_none()) {
+(B[m[32m+        if supplies.len() > 1
+(B[m[32m+            && supplies
+(B[m[32m+                .iter()
+(B[m[32m+                .any(|node| explicit_throughflow(node).is_none())
+(B[m[32m+        {
+(B[m             return Err(vec![error(
+                 "AmbiguousSystemBoundary",
+                 "Multiple distinct supply boundary nodes require explicit per-node throughflows",
+Diff in /Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-plant-sim/src/network_runtime/prepare.rs:291:
+                 if zones.len() != 1 || !served_spaces.insert(zones[0].clone()) {
+                     return Err(vec![error("AmbiguousAirBoundary","Each automatic System flow adapter must reach exactly one unique zone; provide explicit boundary flows for shared or multi-zone systems",std::iter::once(system.clone()).chain(zones.into_iter().cloned()).collect())]);
+                 }
+[31m-                assumptions.boundary_flows_kg_s.insert(
+(B[m[31m-                    zones[0].clone(),
+(B[m[31m-                    -rate * request.outdoor_air_fraction,
+(B[m[31m-                );
+(B[m[32m+                assumptions
+(B[m[32m+                    .boundary_flows_kg_s
+(B[m[32m+                    .insert(zones[0].clone(), -rate * request.outdoor_air_fraction);
+(B[m             }
+         }
+         if params.boundary_flows_kg_s.is_empty() {
+Diff in /Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-plant-sim/src/network_runtime/prepare.rs:301:
+             if let Some(node) = outdoors.first() {
+[31m-                assumptions
+(B[m[31m-                    .boundary_flows_kg_s
+(B[m[31m-                    .insert(node.clone(), total_supply_rate * request.outdoor_air_fraction);
+(B[m[32m+                assumptions.boundary_flows_kg_s.insert(
+(B[m[32m+                    node.clone(),
+(B[m[32m+                    total_supply_rate * request.outdoor_air_fraction,
+(B[m[32m+                );
+(B[m             }
+         }
+     }
+Diff in /Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-plant-sim/tests/multiple_systems.rs:159:
+     a.sensors.extend(b.sensors);
+     a.function_blocks.extend(b.function_blocks);
+     a.brick_containers.extend(b.brick_containers);
+[31m-    a.systems.get_or_insert_with(Vec::new).extend(b.systems.unwrap_or_default());
+(B[m[32m+    a.systems
+(B[m[32m+        .get_or_insert_with(Vec::new)
+(B[m[32m+        .extend(b.systems.unwrap_or_default());
+(B[m     a
+ }
+ fn combined_request(mut r: SimulationRequest) -> SimulationRequest {
+Diff in /Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-plant-sim/tests/simulation.rs:460:
+         .map(|(i, p)| (p.id.clone(), format!("renamed-property-{i}")))
+         .collect::<std::collections::BTreeMap<_, _>>();
+     for property in &mut project.properties {
+[31m-        if let Some(owner) = entity_map.get(&property.owner).or_else(|| system_map.get(&property.owner)) {
+(B[m[32m+        if let Some(owner) = entity_map
+(B[m[32m+            .get(&property.owner)
+(B[m[32m+            .or_else(|| system_map.get(&property.owner))
+(B[m[32m+        {
+(B[m             property.owner = owner.clone();
+         }
+         property.id = property_map[&property.id].clone();
+Diff in /Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-plant-sim/tests/system_only.rs:2:
+ use s223_plant_sim::{simulate, NetworkParameters, SimulationRequest};
+ 
+ fn fixture() -> ProjectDocument {
+[31m-    pid_model::parse(include_str!("../../../examples/system-only-air-handler.json")).unwrap()
+(B[m[32m+    pid_model::parse(include_str!(
+(B[m[32m+        "../../../examples/system-only-air-handler.json"
+(B[m[32m+    ))
+(B[m[32m+    .unwrap()
+(B[m }
+ 
+ fn request() -> SimulationRequest {
+Diff in /Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-plant-sim/tests/system_only.rs:9:
+     SimulationRequest {
+[31m-            duration_seconds: 900.0,
+(B[m[31m-            timestep_seconds: 15.0,
+(B[m[31m-            outdoor_air_c: 28.0,
+(B[m[31m-            outdoor_air_fraction: 0.25,
+(B[m[31m-            return_air_c: 22.0,
+(B[m[31m-            initial_supply_air_c: 24.0,
+(B[m[31m-            chilled_water_c: 7.0,
+(B[m[31m-            initial_water_c: 12.0,
+(B[m[31m-            air_mass_flow_kg_s: 1.0,
+(B[m[31m-            air_volume_m3: 20.0,
+(B[m[31m-            water_mass_flow_kg_s: 0.3,
+(B[m[31m-            water_volume_m3: 0.08,
+(B[m[31m-            coil_conductance_ratio: 0.7,
+(B[m[32m+        duration_seconds: 900.0,
+(B[m[32m+        timestep_seconds: 15.0,
+(B[m[32m+        outdoor_air_c: 28.0,
+(B[m[32m+        outdoor_air_fraction: 0.25,
+(B[m[32m+        return_air_c: 22.0,
+(B[m[32m+        initial_supply_air_c: 24.0,
+(B[m[32m+        chilled_water_c: 7.0,
+(B[m[32m+        initial_water_c: 12.0,
+(B[m[32m+        air_mass_flow_kg_s: 1.0,
+(B[m[32m+        air_volume_m3: 20.0,
+(B[m[32m+        water_mass_flow_kg_s: 0.3,
+(B[m[32m+        water_volume_m3: 0.08,
+(B[m[32m+        coil_conductance_ratio: 0.7,
+(B[m         network: None,
+     }
+ }
+Diff in /Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-plant-sim/tests/system_only.rs:27:
+ #[test]
+ fn system_boundaries_drive_a_no_aggregate_ahu_controlled_run() {
+     let project = fixture();
+[31m-    assert!(!project.equipment.iter().any(|equipment| equipment.template == "air-handling-unit"));
+(B[m[32m+    assert!(!project
+(B[m[32m+        .equipment
+(B[m[32m+        .iter()
+(B[m[32m+        .any(|equipment| equipment.template == "air-handling-unit"));
+(B[m     let result = simulate(&project, request()).unwrap();
+     for physical_component in [
+         "outdoor-air-damper",
+Diff in /Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-plant-sim/tests/system_only.rs:47:
+     assert_eq!(result.outdoor_damper_id, "outdoor-air-damper");
+     assert_eq!(result.return_damper_id, "return-air-damper");
+     assert!((result.total_air_mass_kg - 900.0).abs() < 1e-8);
+[31m-    assert!(result.samples.iter().any(|sample| sample.cooling_command > 0.0));
+(B[m[32m+    assert!(result
+(B[m[32m+        .samples
+(B[m[32m+        .iter()
+(B[m[32m+        .any(|sample| sample.cooling_command > 0.0));
+(B[m     assert!(result.total_cooling_energy_j > 0.0);
+     assert!(result.energy_balance_residual_j.abs() < 1e-5);
+ }

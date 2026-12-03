@@ -6,6 +6,9 @@ Rust engine as the native CLI for RDF, SHACL validation and inference, Brick
 presentation, graphics, fault detection, CDL/Modelica exports, and plant simulation.
 
 The editor document compiles to S223 RDF. Brick is a derived presentation layer.
+The default AHU is an S223 System with Equipment/Junction members, rendered as
+a container around its components. Boundary interfaces retain their actual
+member-port identities. Physical equipment assemblies remain supported separately.
 Editor function blocks use the official `s223:Function` class with documented
 application metadata; the pinned ontology defines no `s223:FunctionBlock` class.
 The portal is educational software, with explicit equipment, equation, and source
@@ -73,3 +76,6 @@ collection uses a separately deployed Apps Script receiver; follow its
 repository variable to `remote` before building. Builds default to browser-local
 storage. A readable response
 with the matching session ID is required before the portal confirms storage.
+The configured receiver uses version 1.2.0, the bound workbook, and only
+`spreadsheets.currentonly`; [actual delivery evidence](verification/receiver-live-delivery.json)
+records a readable acknowledgement and deduplicated retry.

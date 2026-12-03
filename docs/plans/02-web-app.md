@@ -104,3 +104,8 @@ generated/editor browser batch supersedes its remaining-feature inventory in
 report/export browser checks are recorded in `verification/a4-production.md`;
 the earlier B3 gate is satisfied. B9 remains gated on the actual production
 deployment and final cross-workstream audit.
+
+The System-only AHU frame, membership/boundary inspector, atomic group movement,
+and System-owned generated point bindings are recorded in
+`verification/b-system-ui.md`. The final development browser suite passes all
+34 flows, including the earlier drag/grid regressions.

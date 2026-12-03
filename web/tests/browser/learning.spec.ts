@@ -47,10 +47,16 @@ test('glossary search and related lesson links lead to the authored explanation'
   await expect(page.locator(`#term-${targetTerm.id}`)).toBeFocused();
 });
 
-test('consent gate, sourced answer review and a persisted fifteen-question round work locally', async ({ page }) => {
+test('consent gate, sourced answer review and a persisted fifteen-question round respect collection mode', async ({ page }) => {
   const posts: string[] = [];
   page.on('request', request => { if (request.method() === 'POST') posts.push(request.url()); });
+  await page.route(/^https:\/\/script\.google\.com\/(?:macros\/s|a\/macros\/[^/]+\/s)\/[^/]+\/exec$/, async route => {
+    const payload = JSON.parse(new URLSearchParams(route.request().postData()!).get('payload')!);
+    await route.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' },
+      body: JSON.stringify({ ok: true, sessionId: payload.sessionId }) });
+  });
   await page.goto('./#quiz');
+  const collectsResults = await page.getByText('The completed result will be sent to the quiz results service.', { exact: false }).count() > 0;
   await expect(page.getByRole('button', { name: 'Start quiz', exact: true })).toBeDisabled();
   await page.getByRole('textbox', { name: 'Email address' }).fill('learner@example.invalid');
   await expect(page.getByRole('button', { name: 'Start quiz', exact: true })).toBeDisabled();
@@ -58,6 +64,7 @@ test('consent gate, sourced answer review and a persisted fifteen-question round
   await page.getByRole('button', { name: 'Start quiz', exact: true }).click();
   const seen = new Set<string>();
   for (let index = 0; index < 15; index += 1) {
+    expect(posts).toEqual([]);
     const prompt = await page.locator('.question-card h2').innerText();
     const question = questions.find(question => question.prompt === prompt)!;
     expect(question).toBeTruthy(); expect(seen.has(question.id)).toBe(false); seen.add(question.id);
@@ -73,6 +80,7 @@ test('consent gate, sourced answer review and a persisted fifteen-question round
     await page.getByRole('button', { name: index === 14 ? 'Finish round' : 'Next question', exact: true }).click();
   }
   await expect(page.getByRole('heading', { name: 'You scored 15 / 15', exact: true })).toBeVisible();
+  if (collectsResults) await expect(page.getByText('Results storage confirmed.', { exact: true })).toBeVisible();
   await page.reload();
   await expect(page.getByRole('heading', { name: 'You scored 15 / 15', exact: true })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Round history' }).locator('li')).toHaveCount(1);
@@ -87,13 +95,13 @@ test('consent gate, sourced answer review and a persisted fifteen-question round
   await expect(page.getByRole('region', { name: 'Round history' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Change email', exact: true }).click();
   await expect(page.getByRole('textbox', { name: 'Email address' })).toHaveValue('');
-  expect(posts).toEqual([]);
+  expect(posts).toHaveLength(collectsResults ? 1 : 0);
 });
 
 test('completed remote-mode rounds require a matching acknowledgement and retry the same session', async ({ page, baseURL }) => {
   test.skip(baseURL !== 'http://127.0.0.1:4173', 'Mocked remote delivery runs only on the development fixture server.');
   const records: { sessionId: string; score: number; percentage: number; consentAt: string; startedAt: string }[] = [];
-  await page.route('https://script.google.com/macros/s/test-s223-receiver/exec', async route => {
+  await page.route('https://script.google.com/a/macros/example.test/s/test-s223-receiver/exec', async route => {
     const payload = JSON.parse(new URLSearchParams(route.request().postData()!).get('payload')!);
     records.push(payload);
     await route.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' },

@@ -69,10 +69,14 @@
     same exchange with opposite signs.</p>
   <p>Each controller consumes its declared setpoint and measured-property
     bindings and drives its own physical valve's command property. Measurement
-    locations follow graph observation and assembly-boundary facts; AHU supply
+    locations follow graph observation, System member boundaries, and supported
+    physical assembly mappings; AHU supply
     is not silently replaced with downstream terminal temperature. Its
     educational implementation is a composite built from published CDL blocks;
     naming a Function alone would not supply this executable behavior.</p>
+  <p>The default AHU is a logical S223 System whose members are the actual
+    equipment and Junction components. Its boundary points reference member
+    ports. This organization adds no extra air or water storage compartment.</p>
 
   <h2>Interpreting results</h2>
   <p>Inspect the parameters, supported topology, controller bindings and mass/energy

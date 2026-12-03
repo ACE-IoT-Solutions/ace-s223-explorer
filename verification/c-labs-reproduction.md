@@ -1,4 +1,21 @@
-# C learning labs: baseline reproduction and A9 update
+# C learning labs: System source alignment and runtime history
+
+## Final System source expectations
+
+The current labs use the bundled **Load reference** and **Load branched example**
+actions. Reference `ahu` is a logical System with seven Equipment/Junction members;
+branched `ahu` has sixteen. System boundaries reference actual member ports rather
+than creating AHU-owned physical aliases. The VAV's contained damper remains the
+physical `contains`/`mapsTo` example. The reference coil water-out connects directly
+to the pump. The fan owns `supply-temp`; System ahu owns its setpoint and hosts its
+Function. Brick maps this logical group to System and REC includes, without manual
+Brick containers or a second physical AHU card.
+
+Independent pinned-profile source oracles supplied by root establish **223 inferred
+triples / zero findings** for reference and **415 / zero** for branched. The current
+lab instructions use 223. B/root owns the final rebuilt System browser gate and
+updates existing lab assertions for this graph and Brick System presentation.
+These source expectations do not claim that pending browser gate has run.
 
 ## A9 rebuilt runtime acceptance
 
@@ -82,3 +99,8 @@ The final scoped development and built-production runs passed all **5 lab tests*
 separation, three RDF downloads and inferred statement count, generated Brick/graphic/FDD/control
 views, a simulation input perturbation and lossless RDF exchange. Actual emitted worker/WASM
 assets were exercised in production preview. No external result service was used.
+
+Final domain runtime evidence supplied by root: actual rebuilt System WASM matches
+reference 223 and branched 415 inferred triples, exact graph/field comparisons and
+native parity. The remaining System gate is browser/hosted integration, not missing
+semantic-engine runtime evidence.

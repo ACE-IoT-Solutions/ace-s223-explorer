@@ -1,0 +1,61 @@
+{
+  "commit": "4254e71719dbef0d7cdc594c0df80df0de5acfb2",
+  "runId": 46992568900,
+  "jobId": 143863232845,
+  "url": "https://github.com/ACE-IoT-Solutions/ace-s223-explorer/actions/runs/46992568900",
+  "scope": "Performance-only candidate on legacy reference; final System fixtures and hosted origin require separate verification",
+  "nativeJob": "success",
+  "wasmJob": "success",
+  "runtime": {
+    "runtime": "Node WebAssembly",
+    "wasmSha256": "39aedf5d7b0a6969c77442842a38f961662de69f697a3fba75a054db5bf6a882",
+    "projectSha256": "9711b29d2730c62595a141761b492d7ae833ec86d9958e8cbc59c3dd8c9a5f3b",
+    "requestSha256": "cd3e67e2cb681ae063a09a6a82e66ae8274569c1b3defbed1f42321e119c34cf",
+    "initializeMs": 37,
+    "compileMs": 1374,
+    "validateTurtleMs": 393,
+    "generationMs": 403,
+    "simulationMs": 417,
+    "bytes": 13789666,
+    "gzipBytes": 3573143,
+    "elapsedMs": 97871,
+    "turtleBytes": 72404,
+    "semantic": {
+      "conforms": true,
+      "complete": true,
+      "applicable": true,
+      "issues": 0,
+      "inferredTriples": 238
+    },
+    "nativeParity": true,
+    "invalidInputGuard": true,
+    "generatedArtifacts": true,
+    "closedLoopSimulation": true,
+    "simulationSamples": 61,
+    "energyBalanceResidualJ": 2.7939677238464355e-9,
+    "waterEnergyBalanceResidualJ": -9.313225746154785e-10,
+    "combinedEnergyBalanceResidualJ": 1.862645149230957e-9,
+    "mixedAirC": 25.2,
+    "actuatedValveId": "valve",
+    "capabilities": {
+      "generators": [
+        "brick",
+        "graphics",
+        "fdd",
+        "cdl",
+        "modelica"
+      ],
+      "schema": "pid-project-v1",
+      "semanticConformance": "reported-per-graph",
+      "shaclSupported": [
+        "SHACL Core",
+        "SHACL-SPARQL",
+        "SHACL-AF rules"
+      ],
+      "shaclUnsupported": [],
+      "simulation": true,
+      "simulationScope": "graph-derived-branched-air-water-networks-with-explicit-flow-and-thermal-boundaries",
+      "validation": "official-shacl-core-sparql-shacl-af"
+    }
+  }
+}

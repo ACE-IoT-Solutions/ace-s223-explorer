@@ -1,32 +1,33 @@
 {
-  "recordedAt": "2026-12-02T21:49:49.382273+00:00",
-  "scope": "Local release acceptance; actual hosting recorded separately in release.md",
+  "recordedAt": "2026-12-03T00:03:48.614061+00:00",
+  "scope": "Final System-only local acceptance; deployed origin and release commit are recorded separately in release-live.json",
+  "backendCommit": "fc266765e5e7297e78c46b2e34682eb452f44600",
   "native": {
     "rust": "1.85.0",
-    "tests": 104,
-    "proof": "parameter-rust.log",
+    "tests": 123,
+    "proof": "system-release-rust.log",
     "formatTypesDependenciesAndWasmTarget": true
   },
   "wasm": {
     "runtime": "Node WebAssembly",
-    "wasmSha256": "4849587c6a7cc248fc788e25f8976bd77cfc23a078f37f40dc78b65e3c9ff062",
-    "projectSha256": "9711b29d2730c62595a141761b492d7ae833ec86d9958e8cbc59c3dd8c9a5f3b",
+    "wasmSha256": "cd3cbf8d393830b26fcbd06584090e80b73b2ac94fb9188f7ac9dd0b106d4509",
+    "projectSha256": "ec12a5ac138c23f3050e762ddf8c0b3fba01e901e458b0ea6c1d97049f4b6562",
     "requestSha256": "cd3e67e2cb681ae063a09a6a82e66ae8274569c1b3defbed1f42321e119c34cf",
-    "initializeMs": 20,
-    "compileMs": 1118,
-    "validateTurtleMs": 324,
-    "generationMs": 341,
-    "simulationMs": 352,
-    "bytes": 15903642,
-    "gzipBytes": 3410898,
-    "elapsedMs": 6768,
-    "turtleBytes": 72404,
+    "initializeMs": 28,
+    "compileMs": 1030,
+    "validateTurtleMs": 312,
+    "generationMs": 327,
+    "simulationMs": 330,
+    "bytes": 13959360,
+    "gzipBytes": 3626511,
+    "elapsedMs": 5716,
+    "turtleBytes": 67527,
     "semantic": {
       "conforms": true,
       "complete": true,
       "applicable": true,
       "issues": 0,
-      "inferredTriples": 238
+      "inferredTriples": 223
     },
     "nativeParity": true,
     "invalidInputGuard": true,
@@ -65,14 +66,14 @@
     "samples": [
       {
         "operation": "compile_project",
-        "elapsedMs": 1072,
+        "elapsedMs": 870,
         "conforms": true,
         "complete": true,
         "findings": 0
       },
       {
         "operation": "compile_project",
-        "elapsedMs": 313,
+        "elapsedMs": 287,
         "conforms": true,
         "complete": true,
         "findings": 0
@@ -81,10 +82,10 @@
   },
   "branchedNetwork": {
     "runtime": "Actual Rust1.85 native + WASM branched network",
-    "wasmSha256": "4849587c6a7cc248fc788e25f8976bd77cfc23a078f37f40dc78b65e3c9ff062",
-    "projectSha256": "9771ae5a4e74a681b5c2ba4f4900fd4e026ac1def43478019359f4ffb622717e",
+    "wasmSha256": "cd3cbf8d393830b26fcbd06584090e80b73b2ac94fb9188f7ac9dd0b106d4509",
+    "projectSha256": "629acbadd3c589c8541152f318ec7bbf495cf51c2df0cc8e24fe35237efbb67b",
     "requestSha256": "992700990add950a68612996d93712c3ec05ce22005b8c27e948d429afb702f0",
-    "inferredTriples": 428,
+    "inferredTriples": 415,
     "findings": 0,
     "controllerCount": 2,
     "propertySeries": 6,
@@ -109,31 +110,39 @@
     "release-reference-assertions-comparison.json",
     "a9-branched-assertions-comparison.json"
   ],
-  "ontologyClosure": "production-closure-jena-native-comparison.json",
+  "ontologyClosure": "bulk-closure-jena.json",
+  "cloudBackend": "ci-system-runtime.json",
   "web": {
-    "unitChecks": 15,
-    "developmentBrowserChecks": 25,
-    "productionBrowserChecks": 24,
+    "unitChecks": 24,
+    "developmentBrowserChecks": 34,
+    "productionBrowserChecks": 33,
     "productionSkipped": 1,
-    "skipReason": "Remote acknowledgement fixture is development-only; production uses browser-local storage"
+    "developmentProof": "system-web-development.log",
+    "productionProof": "system-web-production.log",
+    "skipReason": "Wrong-acknowledgement/retry fixture runs on a development-only server; configured remote completion is mocked in production to avoid Sheet test writes."
   },
   "learning": {
     "lessons": 10,
-    "glossaryTerms": 61,
+    "glossaryTerms": 63,
     "guidedLabs": 5,
     "quizQuestions": 93,
-    "quizBankVersion": 3,
+    "quizBankVersion": 4,
     "roundSize": 15,
     "wholeBankSelection": true,
     "revisionAwareProgress": true,
     "browserHistory": true,
     "optionalResultDelivery": true,
-    "productionReceiverVerified": false
+    "productionReceiverVerified": true,
+    "receiverScope": "spreadsheets.currentonly"
   },
   "receiver": {
-    "version": "1.1.0",
-    "mode": "browser-local",
-    "productionStorageVerified": false
+    "version": "1.2.0",
+    "mode": "remote-consent-gated",
+    "scope": "spreadsheets.currentonly",
+    "storage": "bound_workbook",
+    "productionStorageVerified": true,
+    "proof": "receiver-live-delivery.json",
+    "hostedOriginVerification": "pending"
   },
   "modelica": {
     "independentParser": "pymoca 0.9.3",
@@ -141,7 +150,10 @@
       1,
       2
     ],
-    "proof": "release-modelica.log",
+    "proof": [
+      "system-modelica-reference.log",
+      "system-modelica-branched.log"
+    ],
     "externalBuildingsExecutionClaimed": false
   }
 }

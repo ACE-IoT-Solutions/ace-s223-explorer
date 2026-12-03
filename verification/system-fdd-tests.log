@@ -1,0 +1,77 @@
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, rename = "boundaryRole", skip_serializing_if =
+"Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Vec::is_empty")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: use of deprecated type alias `oxigraph::model::Subject`: Use `NamedOrBlankNode` instead
+  --> crates/s223-fdd/src/topology_tests.rs:70:55
+   |
+70 |     use oxigraph::model::{GraphName, NamedNode, Quad, Subject, Term};
+   |                                                       ^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated type alias `oxigraph::model::Subject`: Use `NamedOrBlankNode` instead
+  --> crates/s223-fdd/src/topology_tests.rs:83:21
+   |
+83 |                     Subject::NamedNode(NamedNode::new(&id).unwrap()),
+   |                     ^^^^^^^
+
+warning: use of deprecated type alias `oxigraph::model::Subject`: Use `NamedOrBlankNode` instead
+  --> crates/s223-fdd/src/topology_tests.rs:99:25
+   |
+99 |                         Subject::NamedNode(NamedNode::new(&id).unwrap()),
+   |                         ^^^^^^^
+
+warning: use of deprecated type alias `oxigraph::model::Subject`: Use `NamedOrBlankNode` instead
+   --> crates/s223-fdd/src/topology_tests.rs:119:17
+    |
+119 |                 Subject::NamedNode(property.clone()),
+    |                 ^^^^^^^
+
+
+running 6 tests
+......
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

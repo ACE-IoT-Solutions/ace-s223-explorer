@@ -1,13 +1,19 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
-import type { Connection, Equipment, ProjectDocument, Point } from '../types/project'
+import type { Connection, Endpoint, Equipment, ProjectDocument, Point } from '../types/project'
 import { artifacts, canRedo, canUndo, compileResult, controlCatalog, diagnostics, engineState, equipmentCatalog, exitReadOnlyGraph, focusTarget, generateArtifacts, graphValidation, graphValidationState, validateReadOnlyGraph, importDiagnostics, importProject, importTurtleProject, loadReference, loadBranched, project, readOnlyGraph, redo, resetProject, runCompile, saveStatus, undo, updateProject } from '../lib/project'
 import { equipmentLabel, equipmentPorts, makeLocalId, moveEquipment, replaceRoutePoint } from '../lib/editor'
 import DraftInput from './editor/DraftInput.vue'
 import SemanticReportView from './SemanticReportView.vue'
+import CanvasGrid from './editor/CanvasGrid.vue'
+import { cardPortOffset, translateSystem, draftSystemFrames } from '../lib/systemGeometry'
+import { useSystemCanvas } from '../lib/useSystemCanvas'
+import SystemFrame from './editor/SystemFrame.vue'
+import SystemInspector from './editor/SystemInspector.vue'
 
 const selectedId = ref<string | null>(null)
-const selectedKind = ref<'equipment' | 'connection' | 'zone' | 'container'>('equipment')
+const creatingSystem = ref(false)
+const selectedKind = ref<'equipment' | 'connection' | 'zone' | 'container' | 'system'>('equipment')
 const brickView = ref(false)
 const zoom = ref(1)
 const pan = ref({ x: 0, y: 0 })
@@ -29,30 +35,38 @@ const jsonTextarea = ref<HTMLTextAreaElement | null>(null)
 const modalTrigger = ref<HTMLElement | null>(null)
 const outputOpen = ref(false)
 const outputTrigger = ref<HTMLElement | null>(null)
-const dragging = ref<{ id: string; dx: number; dy: number; x: number; y: number } | null>(null)
 const cloneDocument = (): ProjectDocument => JSON.parse(JSON.stringify(project.value))
-function layoutOf(item: Equipment): Point { return dragging.value?.id === item.id ? { x: dragging.value.x, y: dragging.value.y } : item.layout }
 const panning = ref<{ x: number; y: number; startX: number; startY: number } | null>(null)
 const fileInput = ref<HTMLInputElement | null>(null)
 const selectedEquipment = computed(() => selectedKind.value === 'equipment' ? project.value.equipment.find(item => item.id === selectedId.value) ?? null : null)
 const selectedConnection = computed(() => selectedKind.value === 'connection' ? project.value.connections.find(item => item.id === selectedId.value) ?? null : null)
 const selectedZone = computed(() => selectedKind.value === 'zone' ? project.value.zones.find(item => item.id === selectedId.value) ?? null : null)
 const selectedContainer = computed(() => selectedKind.value === 'container' ? project.value.brickContainers.find(item => item.id === selectedId.value) ?? null : null)
+const selectedSystem = computed(() => selectedKind.value === 'system' ? project.value.systems?.find(item => item.id === selectedId.value) ?? null : null)
 const ownedProperties = computed(() => selectedEquipment.value ? project.value.properties.filter(item => item.owner === selectedEquipment.value!.id) : [])
 const hostedBlocks = computed(() => selectedEquipment.value ? project.value.functionBlocks.filter(item => item.equipment === selectedEquipment.value!.id) : [])
 const hostedSensors = computed(() => selectedEquipment.value ? project.value.sensors.filter(item => item.equipment === selectedEquipment.value!.id) : [])
 const outputCount = computed(() => project.value.equipment.length + project.value.connections.length)
+const canvas = useSystemCanvas(project, updateProject, screenPoint, id => choose('equipment', id), id => choose('system', id))
+const systemFrames = canvas.frames, visibleEquipment = canvas.equipment, layoutOf = canvas.layoutOf
 const diagramViewBox = computed(() => {
-  const points = project.value.equipment.map(item => item.layout)
+  const frames = draftSystemFrames(project.value)
+  const hidden = new Set(frames.flatMap(frame => frame.assemblyEquipmentId ? [frame.assemblyEquipmentId] : []))
+  const points = [...project.value.equipment.filter(item => !hidden.has(item.id)).map(item => item.layout), ...project.value.connections.flatMap(item => item.route)]
   const minX = Math.min(0, ...points.map(point => point.x - 50))
   const minY = Math.min(0, ...points.map(point => point.y - 50))
   const maxX = Math.max(1120, ...points.map(point => point.x + 220))
   const maxY = Math.max(720, ...points.map(point => point.y + 150))
-  return `${minX} ${minY} ${maxX - minX} ${maxY - minY}`
+  const left = Math.min(minX, ...frames.map(frame => frame.x - 220)), top = Math.min(minY, ...frames.map(frame => frame.y - 50))
+  const right = Math.max(maxX, ...frames.map(frame => frame.x + frame.width + 220)), bottom = Math.max(maxY, ...frames.map(frame => frame.y + frame.height + 50))
+  return `${left} ${top} ${right - left} ${bottom - top}`
 })
 
 function patch(fn: (doc: ProjectDocument) => ProjectDocument) { updateProject(fn(cloneDocument())) }
-function choose(kind: typeof selectedKind.value, id: string) { selectedKind.value = kind; selectedId.value = id }
+function choose(kind: typeof selectedKind.value, id: string) { creatingSystem.value = false; selectedKind.value = kind; selectedId.value = id }
+function chooseEntity(id: string) { choose(project.value.systems?.some(item => item.id === id) ? 'system' : 'equipment', id) }
+function addSystem() { creatingSystem.value = true; selectedKind.value = 'system'; selectedId.value = null }
+function closeSystem() { creatingSystem.value = false; selectedId.value = null }
 function addEquipment(template: string) {
   const entry = equipmentCatalog.value.find(item => item.id === template)
   if (!entry) return
@@ -62,21 +76,17 @@ function addEquipment(template: string) {
   doc.equipment.push({ id, template, name, layout: { x: 160 + (doc.equipment.length % 4) * 190, y: 110 + Math.floor(doc.equipment.length / 4) * 140 }, brickContainer: null, ports: equipmentPorts(entry) })
   updateProject(doc); choose('equipment', id)
 }
-function portPosition(item: Equipment, portId: string): Point {
-  const layout = layoutOf(item)
-  const index = item.ports.findIndex(port => port.id === portId)
-  const count = Math.max(item.ports.length, 1)
-  return { x: layout.x + (item.ports[index]?.role === 'outlet' ? 154 : 0), y: layout.y + 42 + (index + 1) * (68 / (count + 1)) }
+function portLocalPosition(item: Equipment, portId: string): Point {
+  return cardPortOffset(item, portId)
 }
 function connectionMedium(connection: Connection): string {
   return project.value.equipment.find(item => item.id === connection.from.equipment)?.ports.find(port => port.id === connection.from.port)?.medium ?? 'unknown'
 }
 function connectionPath(connection: Connection): string {
-  const from = project.value.equipment.find(item => item.id === connection.from.equipment)
-  const to = project.value.equipment.find(item => item.id === connection.to.equipment)
-  if (!from || !to) return ''
-  const a = portPosition(from, connection.from.port); const b = portPosition(to, connection.to.port)
-  const points = [a, ...connection.route, b]
+  const effective = canvas.draft.value.connections.find(item => item.id === connection.id) ?? connection
+  const a = canvas.endpointPosition(effective.from, effective.to), b = canvas.endpointPosition(effective.to, effective.from)
+  if (!a || !b) return ''
+  const points = [a, ...effective.route, b]
   return points.map((point, index) => `${index ? 'L' : 'M'} ${point.x} ${point.y}`).join(' ')
 }
 function endpointClick(equipment: Equipment, port: string) {
@@ -88,32 +98,25 @@ function endpointClick(equipment: Equipment, port: string) {
   doc.connections.push({ id, from: linking.value, to: endpoint, route: [] })
   updateProject(doc); choose('connection', id); linking.value = null; notice.value = 'Connection added. Rust validation reports any incompatible endpoints.'
 }
+function connectBoundary(endpoint: Endpoint) { const equipment = project.value.equipment.find(item => item.id === endpoint.equipment); if (equipment) endpointClick(equipment, endpoint.port) }
 function screenPoint(event: PointerEvent): Point {
   const point = svg.value!.createSVGPoint(); point.x = event.clientX; point.y = event.clientY
   const matrix = svg.value!.getScreenCTM()?.inverse()
   const local = matrix ? point.matrixTransform(matrix) : point
   return { x: (local.x - pan.value.x) / zoom.value, y: (local.y - pan.value.y) / zoom.value }
 }
-function beginDrag(event: PointerEvent, item: Equipment) {
-  if ((event.target as Element).closest('.port-hit')) return
-  event.stopPropagation(); choose('equipment', item.id)
-  const p = screenPoint(event); dragging.value = { id: item.id, dx: p.x - item.layout.x, dy: p.y - item.layout.y, x: item.layout.x, y: item.layout.y }
-  ;(event.currentTarget as Element).setPointerCapture(event.pointerId)
-}
 function pointerMove(event: PointerEvent) {
-  if (dragging.value) {
-    const p = screenPoint(event); const { dx, dy } = dragging.value
-    dragging.value = { ...dragging.value, x: Math.round((p.x - dx) / 10) * 10, y: Math.round((p.y - dy) / 10) * 10 }
-  } else if (panning.value) {
+  if (canvas.move(event)) return
+  if (panning.value) {
     pan.value = { x: panning.value.x + event.clientX - panning.value.startX, y: panning.value.y + event.clientY - panning.value.startY }
   }
 }
 function pointerUp() {
-  if (dragging.value) { const { id, x, y } = dragging.value; dragging.value = null; patch(doc => moveEquipment(doc, id, x, y)) }
+  canvas.finish()
   panning.value = null
 }
 function beginPan(event: PointerEvent) {
-  if ((event.target as Element).closest('.equipment-card, .port-hit')) return
+  if ((event.target as Element).closest('.equipment-card, .port-hit, .system-frame-handle, .system-boundary-port, .assembly-inspect')) return
   panning.value = { ...pan.value, startX: event.clientX, startY: event.clientY }
   ;(event.currentTarget as Element).setPointerCapture(event.pointerId)
 }
@@ -130,6 +133,7 @@ function removeEquipment(id: string) {
     return {
       ...doc,
       equipment: doc.equipment.filter(e => e.id !== id),
+      systems: doc.systems?.map(system => ({ ...system, members: system.members.filter(member => member !== id), boundaryConnectionPoints: system.boundaryConnectionPoints.filter(point => point.equipment !== id), assemblyEquipmentId: system.assemblyEquipmentId === id ? null : system.assemblyEquipmentId })),
       connections: doc.connections.filter(c => c.from.equipment !== id && c.to.equipment !== id),
       properties: doc.properties.filter(item => item.owner !== id && !propertyIds.has(item.id)),
       sensors: doc.sensors.filter(item => !removedSensors.some(removed => removed.id === item.id)),
@@ -165,11 +169,12 @@ function focusTargetId(target: string) {
     ?? target
   const equipment = project.value.equipment.find(item => item.id === owner || item.ports.some(port => port.id === target))
   if (equipment) { choose('equipment', equipment.id); return }
+  if (project.value.systems?.some(item => item.id === owner)) { choose('system', owner); return }
   if (project.value.connections.some(item => item.id === owner)) choose('connection', owner)
   else if (project.value.zones.some(item => item.id === owner)) choose('zone', owner)
   else if (project.value.brickContainers.some(item => item.id === owner)) choose('container', owner)
 }
-watch(focusTarget, target => { if (target) { focusTargetId(target); nextTick(() => document.querySelector(`[data-target="${CSS.escape(target)}"]`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' })) } })
+watch(focusTarget, target => { if (target) { focusTargetId(target); nextTick(() => document.querySelector(`[data-target="${CSS.escape(target)}"]`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' })) } }, { immediate: true })
 function addPort() {
   const item = selectedEquipment.value; if (!item) return
   const portId = makeLocalId('port', new Set(item.ports.map(port => port.id)))
@@ -255,7 +260,9 @@ function equipmentForSource(sourceId: string) {
 function focusBrickSource(sourceId: string) {
   brickSourceFocus.value = sourceId
   const equipment = equipmentForSource(sourceId)
-  if (equipment) { brickView.value = false; choose('equipment', equipment.id) }
+  if (equipment) { brickView.value = false; choose('equipment', equipment.id); return }
+  const system = project.value.systems?.find(item => sourceId === item.id || sourceId === `urn:pid:${project.value.project.id}:entity:${item.id}`)
+  if (system) { brickView.value = false; choose('system', system.id) }
 }
 function openBrickView() { brickView.value = true; if (!artifacts.value?.brick) void generateArtifacts() }
 function artifactMembers(container: { members: string[] }) {
@@ -276,7 +283,7 @@ async function applyTurtle() {
 }
 function openJson(event?: MouseEvent) { modalTrigger.value = event?.currentTarget as HTMLElement ?? null; jsonText.value = JSON.stringify(project.value, null, 2); jsonOpen.value = true; nextTick(() => jsonTextarea.value?.focus()) }
 function closeJson() { jsonOpen.value = false; nextTick(() => modalTrigger.value?.focus()) }
-function moveSelectedBy(dx: number, dy: number) { const item = selectedEquipment.value; if (item) patch(doc => moveEquipment(doc, item.id, item.layout.x + dx, item.layout.y + dy)) }
+function moveSelectedBy(dx: number, dy: number) { if (selectedSystem.value) { updateProject(translateSystem(project.value, selectedSystem.value.id, { x: dx, y: dy })); return }; const item = selectedEquipment.value; if (item) patch(doc => moveEquipment(doc, item.id, item.layout.x + dx, item.layout.y + dy)) }
 function changeProperty(propertyId: string, field: 'name' | 'value' | 'quantityKind' | 'unit', value: string) { patch(doc => ({ ...doc, properties: doc.properties.map(item => item.id === propertyId ? { ...item, [field]: value || (field === 'value' ? null : value) } : item) })) }
 function removeProperty(propertyId: string) {
   patch(doc => ({
@@ -318,7 +325,7 @@ function keydown(event: KeyboardEvent) {
     return
   }
   if (event.key === 'Delete' && selectedEquipment.value) removeEquipment(selectedEquipment.value.id)
-  if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key) && selectedEquipment.value) { event.preventDefault(); moveSelectedBy(event.key === 'ArrowLeft' ? -10 : event.key === 'ArrowRight' ? 10 : 0, event.key === 'ArrowUp' ? -10 : event.key === 'ArrowDown' ? 10 : 0) }
+  if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key) && (selectedEquipment.value || selectedSystem.value)) { event.preventDefault(); moveSelectedBy(event.key === 'ArrowLeft' ? -10 : event.key === 'ArrowRight' ? 10 : 0, event.key === 'ArrowUp' ? -10 : event.key === 'ArrowDown' ? 10 : 0) }
   if (event.key === 'Escape') { linking.value = null; selectedId.value = null }
 }
 onMounted(() => window.addEventListener('keydown', keydown))
@@ -354,7 +361,7 @@ onUnmounted(() => window.removeEventListener('keydown', keydown))
         <div class="catalog-list">
           <button v-for="item in filteredCatalog" :key="item.id" class="catalog-item" @click="addEquipment(item.id)"><span class="catalog-icon">▤</span><span><strong>{{ item.s223_class }}</strong><small>{{ item.ports.length }} ports · {{ item.id }}</small></span><span class="add-mark">+</span></button>
         </div>
-        <div class="palette-footer"><span class="status-dot"></span>Rust equipment catalog</div><button class="quiet palette-action" @click="addZone">+ Add zone</button><button v-for="zone in project.zones" :key="zone.id" class="catalog-item zone-item" @click="choose('zone', zone.id)">⌂ <span>{{ zone.name }}</span></button>
+        <div class="palette-footer"><span class="status-dot"></span>Equipment catalog</div><button class="quiet palette-action" @click="addSystem">Add System</button><button v-for="system in project.systems" :key="system.id" class="catalog-item system-choice" @click="choose('system', system.id)">{{ system.name }} · System</button><button class="quiet palette-action" @click="addZone">+ Add zone</button><button v-for="zone in project.zones" :key="zone.id" class="catalog-item zone-item" @click="choose('zone', zone.id)">⌂ <span>{{ zone.name }}</span></button>
       </aside>
       <section class="canvas-panel panel" aria-label="System diagram editor">
         <div class="canvas-toolbar">
@@ -362,18 +369,19 @@ onUnmounted(() => window.removeEventListener('keydown', keydown))
           <div class="canvas-actions"><span v-if="linking" class="link-hint">Choose destination port</span><button class="icon-button" aria-label="Pan left" @click="pan = { ...pan, x: pan.x + 36 }">Pan left</button><button class="icon-button" aria-label="Pan right" @click="pan = { ...pan, x: pan.x - 36 }">Pan right</button><button class="icon-button" aria-label="Zoom out" @click="zoom = Math.max(.45, zoom - .1)">−</button><span class="zoom-value">{{ Math.round(zoom * 100) }}%</span><button class="icon-button" aria-label="Zoom in" @click="zoom = Math.min(1.8, zoom + .1)">+</button><button class="icon-button" aria-label="Fit diagram" @click="pan = { x: 0, y: 0 }; zoom = 1">⌗</button></div>
         </div>
         <svg ref="svg" class="diagram" :viewBox="diagramViewBox" role="application" aria-label="Equipment diagram. Drag equipment to move it. Click two ports to connect them." @pointerdown="beginPan" @pointermove="pointerMove" @pointerup="pointerUp" @pointercancel="pointerUp" @wheel.prevent="wheel">
-          <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="currentColor" opacity=".22" /></pattern><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" /></marker></defs>
-          <rect width="100%" height="100%" fill="url(#grid)" />
-          <g :transform="`translate(${pan.x} ${pan.y}) scale(${zoom})`">
+          <CanvasGrid :view-box="diagramViewBox" :pan="pan" :zoom="zoom" />
+          <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" /></marker></defs>
+          <g class="diagram-world" :transform="`translate(${pan.x} ${pan.y}) scale(${zoom})`">
+            <SystemFrame v-for="frame in systemFrames" :key="frame.id" :frame="frame" :selected="selectedKind === 'system' && selectedId === frame.id" :continuations="canvas.continuations(frame)" @select="choose('system', $event)" @drag="canvas.beginSystemDrag" @connect="connectBoundary" @inspect-assembly="choose('equipment', $event)" />
             <g v-if="brickView && artifacts?.brick" class="brick-containers">
               <g v-for="container in artifacts.brick.containers" :key="container.sourceId" class="brick-group" :data-target="container.sourceId" tabindex="0" role="button" :aria-label="`Mapped Brick container ${container.label}, source ${container.sourceId}`" @click.stop="focusBrickSource(container.sourceId)" @keydown.enter.stop="focusBrickSource(container.sourceId)">
                 <rect :x="Math.min(...artifactMembers(container).map(e => e.layout.x), 40) - 24" :y="Math.min(...artifactMembers(container).map(e => e.layout.y), 40) - 42" :width="Math.max(...artifactMembers(container).map(e => e.layout.x + 160), 220) - Math.min(...artifactMembers(container).map(e => e.layout.x), 40) + 24" :height="Math.max(...artifactMembers(container).map(e => e.layout.y + 110), 140) - Math.min(...artifactMembers(container).map(e => e.layout.y), 40) + 24" rx="10" /><text x="0" y="0">{{ container.label }} · {{ container.classIri }}</text>
               </g>
             </g>
             <g v-for="connection in project.connections" :key="connection.id" class="connection" :class="{ selected: selectedId === connection.id && selectedKind === 'connection' }" :data-target="connection.id" :data-medium="connectionMedium(connection)" role="button" tabindex="0" :aria-label="`Connection ${connection.id}, ${connection.from.equipment} to ${connection.to.equipment}`" @keydown.enter.stop="choose('connection', connection.id)" @click.stop="choose('connection', connection.id)"><path class="connection-hit" :d="connectionPath(connection)" /><path class="connection-line" :d="connectionPath(connection)" marker-end="url(#arrow)" /><title>{{ connection.from.equipment }}.{{ connection.from.port }} → {{ connection.to.equipment }}.{{ connection.to.port }}</title></g>
-            <g v-for="item in project.equipment" :key="item.id" class="equipment-card" :class="{ selected: selectedId === item.id && selectedKind === 'equipment', focused: focusTarget === item.id }" :transform="`translate(${layoutOf(item).x} ${layoutOf(item).y})`" :data-target="item.id" @pointerdown="beginDrag($event, item)" @click.stop="choose('equipment', item.id)">
+            <g v-for="item in visibleEquipment" :key="item.id" class="equipment-card" :class="{ selected: selectedId === item.id && selectedKind === 'equipment', focused: focusTarget === item.id }" :transform="`translate(${layoutOf(item).x} ${layoutOf(item).y})`" :data-target="item.id" @pointerdown="canvas.beginDrag($event, item)" @click.stop="choose('equipment', item.id)">
               <g class="equipment-card-button" tabindex="0" role="button" @click.stop="choose('equipment', item.id)" @keydown.enter.stop="choose('equipment', item.id)"><rect class="card-shell" width="154" height="94" rx="9" /><rect class="card-accent" width="3" height="94" rx="2" /><text :id="`equipment-type-${item.id}`" class="equipment-type" x="14" y="24">{{ equipmentLabel(item, equipmentCatalog).toUpperCase() }}</text><text :id="`equipment-name-${item.id}`" class="equipment-name" x="14" y="48">{{ item.name.length > 19 ? item.name.slice(0, 18) + '…' : item.name }}</text><text :id="`equipment-id-${item.id}`" class="equipment-id" x="14" y="69">{{ item.id }}</text></g>
-              <g v-for="(port, index) in item.ports" :key="port.id" class="port-hit" :class="{ linking: linking?.equipment === item.id && linking.port === port.id }" :transform="`translate(${portPosition(item, port.id).x - item.layout.x}, ${portPosition(item, port.id).y - item.layout.y})`" tabindex="0" role="button" :aria-label="`${item.name} ${port.id}, ${port.medium} ${port.role}`" @pointerdown.stop @click.stop="endpointClick(item, port.id)" @keydown.enter.stop="endpointClick(item, port.id)"><circle r="7" /><circle class="port-dot" r="3" /><text :x="port.role === 'outlet' ? 10 : -10" y="3" :text-anchor="port.role === 'outlet' ? 'start' : 'end'">{{ port.id }}</text><title>{{ port.medium }} · {{ port.role }} — click to connect</title></g>
+              <g v-for="port in item.ports" :key="port.id" class="port-hit" :class="{ linking: linking?.equipment === item.id && linking.port === port.id }" :transform="`translate(${portLocalPosition(item, port.id).x}, ${portLocalPosition(item, port.id).y})`" tabindex="0" role="button" :aria-label="`${item.name} ${port.id}, ${port.medium} ${port.role}`" @pointerdown.stop @click.stop="endpointClick(item, port.id)" @keydown.enter.stop="endpointClick(item, port.id)"><circle r="7" /><circle class="port-dot" r="3" /><text :x="port.role === 'outlet' ? 10 : -10" y="3" :text-anchor="port.role === 'outlet' ? 'start' : 'end'">{{ port.id }}</text><title>{{ port.medium }} · {{ port.role }} — click to connect</title></g>
             </g>
           </g>
           <g v-if="project.equipment.length === 0" class="empty-canvas"><rect x="300" y="245" width="520" height="190" rx="14"/><text x="560" y="315" text-anchor="middle" class="empty-title">Start with a piece of equipment</text><text x="560" y="350" text-anchor="middle">Choose a catalog item to place it on this canvas.</text></g>
@@ -402,10 +410,11 @@ onUnmounted(() => window.removeEventListener('keydown', keydown))
           <div class="inspector-note"><span>↗</span><p>Connection compatibility and model rules are reported in Model checks.</p></div>
           <button class="danger-button" @click="removeEquipment(selectedEquipment!.id)">Remove equipment</button>
         </div>
+        <SystemInspector v-else-if="selectedSystem || creatingSystem" class="inspector-content" :document="project" :system="creatingSystem ? null : selectedSystem" :equipment-catalog="equipmentCatalog" :control-catalog="controlCatalog" @update="updateProject" @select="chooseEntity" @close="closeSystem" />
         <div v-else-if="selectedConnection" class="inspector-content"><div class="equipment-summary"><span class="summary-icon">⤳</span><div><strong>Directed connection</strong><small>{{ selectedConnection.id }}</small></div></div><dl><dt>From</dt><dd>{{ selectedConnection.from.equipment }} · {{ selectedConnection.from.port }}</dd><dt>To</dt><dd>{{ selectedConnection.to.equipment }} · {{ selectedConnection.to.port }}</dd></dl><p class="empty-hint">Connection direction follows the selected source and destination ports.</p><div class="subheading"><div><strong>Route waypoints</strong><small>{{ selectedConnection.route.length }} intermediate points</small></div><button class="text-button" @click="addWaypoint(selectedConnection!)">+ Add waypoint</button></div><div v-for="(point, index) in selectedConnection.route" :key="index" class="waypoint-row"><label>Point {{ index + 1 }} X<DraftInput type="number" :model-value="point.x" @commit="changeWaypoint(selectedConnection!, index, 'x', Number($event))" /></label><label>Y<DraftInput type="number" :model-value="point.y" @commit="changeWaypoint(selectedConnection!, index, 'y', Number($event))" /></label><button class="text-button" :aria-label="`Remove waypoint ${index + 1}`" @click="removeWaypoint(selectedConnection!, index)">Remove</button></div><button class="danger-button" @click="deleteConnection(selectedConnection!.id)">Remove connection</button></div>
         <div v-else-if="selectedContainer" class="inspector-content"><div class="equipment-summary"><span class="summary-icon">▦</span><div><strong>{{ selectedContainer.name }}</strong><small>Brick presentation grouping</small></div></div><label>Brick class IRI<input :value="selectedContainer.brickClassIri" readonly /></label><div class="subheading"><div><strong>Members</strong><small>{{ selectedContainer.members.length }} equipment items</small></div></div><p v-for="member in selectedContainer.members" :key="member" class="member-row">{{ project.equipment.find(item => item.id === member)?.name ?? member }}</p><p class="empty-hint">This is the Brick grouping stored in the project. It does not infer classifications.</p></div>
         <div v-else-if="selectedZone" class="inspector-content"><div class="equipment-summary"><span class="summary-icon">⌂</span><div><strong>Served zone</strong><small>{{ selectedZone.id }}</small></div></div><label>Zone name<DraftInput :model-value="selectedZone.name" @commit="patch(doc => ({ ...doc, zones: doc.zones.map(zone => zone.id === selectedZone!.id ? { ...zone, name: $event } : zone) }))" /></label><label>Enclosed DomainSpace<select :value="selectedZone.airSpace ?? ''" @change="patch(doc => ({ ...doc, zones: doc.zones.map(zone => zone.id === selectedZone!.id ? { ...zone, airSpace: ($event.target as HTMLSelectElement).value || null } : zone) }))"><option value="">None</option><option v-for="space in project.equipment.filter(item => item.template === 'zone-air-space')" :key="space.id" :value="space.id">{{ space.name }} · {{ space.id }}</option></select></label></div>
-        <div v-else class="inspector-empty"><span class="empty-orbit">⌖</span><strong>Nothing selected</strong><p>Select equipment, a connection, or a Brick container to inspect its project data.</p><div class="shortcut"><kbd>Click port</kbd><span>then another port to connect</span></div></div>
+        <div v-else class="inspector-empty"><span class="empty-orbit">⌖</span><strong>Nothing selected</strong><p>Select a System, equipment, or a connection to inspect its project data.</p><div class="shortcut"><kbd>Click port</kbd><span>then another port to connect</span></div></div>
       </aside>
     </section>
     <SemanticReportView v-if="!readOnlyGraph" :result="compileResult" />
@@ -423,4 +432,5 @@ onUnmounted(() => window.removeEventListener('keydown', keydown))
 
 <style scoped>
 .editor-page{min-height:100vh;padding:18px 22px 12px;color:var(--ace-text);font-size:16px}.topbar{height:68px;display:flex;align-items:center;gap:26px;padding:0 18px;background:var(--ace-bg-elevated);border:1px solid var(--ace-border);border-radius:var(--ace-radius-lg);box-shadow:var(--ace-shadow)}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font:700 17px var(--ace-font-heading);white-space:nowrap}.brand img{width:32px;height:32px}.project-title{display:flex;flex-direction:column;flex:1;min-width:180px}.project-title input{padding:2px 0;border:0;background:transparent;color:var(--ace-text);font:700 16px var(--ace-font-heading);outline:none}.save-state{color:var(--ace-text-subtle);font-size:13px}.toolbar{display:flex;align-items:center;gap:7px}.toolbar button,.quiet,.compile-button,.icon-button,.text-button,.danger-button{min-height:34px;padding:0 11px;border:1px solid var(--ace-border);border-radius:5px;background:var(--ace-bg-panel);color:var(--ace-text);font-size:14px;font-weight:600;cursor:pointer}.toolbar button:hover,.quiet:hover,.icon-button:hover{border-color:var(--ace-border-strong);background:var(--ace-bg-soft)}button:disabled{opacity:.43;cursor:not-allowed}.toolbar .compile-button,.compile-button{background:var(--ace-primary);color:var(--ace-on-primary);border-color:var(--ace-primary);font-weight:700}.workspace{display:grid;grid-template-columns:225px minmax(400px,1fr) 280px;gap:12px;margin-top:12px;min-height:620px;height:calc(100vh - 300px);max-height:810px}.panel{border:1px solid var(--ace-border);border-radius:var(--ace-radius-lg);background:var(--ace-bg-elevated);overflow:hidden}.palette,.inspector{display:flex;flex-direction:column}.section-heading,.inspector-heading{display:flex;align-items:center;justify-content:space-between;padding:19px 16px 14px}.eyebrow{display:block;color:var(--ace-text-subtle);font-size:14px;font-weight:700;letter-spacing:.12em}.section-heading h1,.inspector-heading h2,.bottom-heading h2{margin:2px 0 0;font:700 18px var(--ace-font-heading)}.count,.selection-badge{padding:3px 8px;border:1px solid var(--ace-border);border-radius:20px;color:var(--ace-text-muted);font-size:13px}.search-label{padding:0 12px 12px}.search-label input{width:100%;height:34px;padding:0 10px;border:1px solid var(--ace-border);border-radius:5px;background:var(--ace-bg);color:var(--ace-text);font-size:14px}.catalog-list{overflow:auto;padding:0 8px}.catalog-item{width:100%;display:flex;align-items:center;gap:9px;padding:10px 7px;border:0;border-radius:6px;background:transparent;color:var(--ace-text);text-align:left;cursor:pointer}.catalog-item:hover{background:var(--ace-surface-hover)}.catalog-icon{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--ace-border);border-radius:6px;color:var(--ace-secondary);font-size:18px}.catalog-item strong,.catalog-item small,.equipment-summary strong,.equipment-summary small{display:block}.catalog-item strong{font-size:14px}.catalog-item small{margin-top:2px;color:var(--ace-text-subtle);font-size:14px}.add-mark{margin-left:auto;color:var(--ace-primary);font-size:19px}.palette-footer{margin-top:auto;padding:12px 15px;border-top:1px solid var(--ace-border);color:var(--ace-text-subtle);font-size:14px}.status-dot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--ace-primary)}.canvas-panel{position:relative;display:flex;flex-direction:column;min-width:0}.canvas-toolbar{height:48px;display:flex;justify-content:space-between;align-items:center;padding:0 12px;border-bottom:1px solid var(--ace-border)}.view-tabs{display:flex;gap:3px}.view-tabs button{padding:7px 10px;border:0;border-radius:4px;background:transparent;color:var(--ace-text-subtle);font-size:13px;cursor:pointer}.view-tabs button.active{background:var(--ace-bg-soft);color:var(--ace-text)}.canvas-actions{display:flex;align-items:center;gap:7px}.icon-button{width:29px;min-height:29px;padding:0;font-size:17px}.zoom-value{min-width:38px;text-align:center;color:var(--ace-text-muted);font-size:14px}.link-hint{color:var(--ace-secondary);font-size:14px}.diagram{flex:1;width:100%;min-height:0;touch-action:none;color:var(--ace-secondary);cursor:grab;background-color:var(--ace-bg)}.diagram:active{cursor:grabbing}.equipment-card{cursor:move;outline:none}.equipment-card .card-shell{fill:var(--ace-bg-panel);stroke:var(--ace-border-strong);stroke-width:1.25}.equipment-card:hover .card-shell,.equipment-card.selected .card-shell,.equipment-card:focus .card-shell{stroke:var(--ace-secondary);stroke-width:2}.equipment-card .card-accent{fill:var(--ace-primary)}.equipment-type{fill:var(--ace-secondary);font:700 12px var(--ace-font-body);letter-spacing:.08em}.equipment-name{fill:var(--ace-text);font:600 14px var(--ace-font-body)}.equipment-id{fill:var(--ace-text-subtle);font:12px var(--ace-font-body)}.position-editor{display:grid;grid-template-columns:1fr 1fr;gap:8px}.position-editor label{min-width:0}.semantic-editor{padding-top:4px}.property-card{margin:8px 0;padding:9px;border:1px solid var(--ace-border);border-radius:5px}.property-card>strong{font-size:13px}.property-card label{font-size:13px}.property-card input,.property-card select{font-size:12px}.class-iri{display:block;margin:3px 0;overflow-wrap:anywhere;color:var(--ace-text-subtle);font-size:12px}.port-hit{cursor:crosshair}.port-hit circle:first-child{fill:var(--ace-bg-elevated);stroke:var(--ace-secondary);stroke-width:1.4}.port-hit .port-dot{fill:var(--ace-secondary)}.port-hit text{fill:var(--ace-text-muted);font:12px var(--ace-font-body);paint-order:stroke;stroke:var(--ace-bg);stroke-width:3px;stroke-linejoin:round}.port-hit:hover circle:first-child,.port-hit.linking circle:first-child{fill:var(--ace-primary);stroke:var(--ace-primary)}.port-hit:hover .port-dot,.port-hit.linking .port-dot{fill:var(--ace-on-primary)}.connection-line{fill:none;stroke:var(--ace-secondary);stroke-width:2;opacity:.76}.connection-hit{fill:none;stroke:transparent;stroke-width:15}.connection{cursor:pointer}.connection[data-medium="water"] .connection-line{stroke:#73a7ff}.connection[data-medium="electricity"] .connection-line{stroke:var(--ace-primary)}.connection.selected .connection-line{stroke:var(--ace-primary);stroke-width:3}.brick-group rect{fill:rgba(20,70,160,.08);stroke:var(--ace-secondary);stroke-width:1;stroke-dasharray:6 5}.brick-group text{fill:var(--ace-text-muted);font:12px var(--ace-font-body);transform:translate(0,0)}.empty-canvas rect{fill:var(--ace-bg-panel);stroke:var(--ace-border);stroke-dasharray:6 5}.empty-canvas text{fill:var(--ace-text-muted);font:14px var(--ace-font-body)}.empty-canvas .empty-title{fill:var(--ace-text);font:700 17px var(--ace-font-heading)}.canvas-status{height:31px;display:flex;align-items:center;gap:17px;padding:0 12px;border-top:1px solid var(--ace-border);color:var(--ace-text-subtle);font-size:14px}.legend{margin-left:auto}.legend i{display:inline-block;width:7px;height:7px;margin:0 4px 0 8px;border-radius:50%;background:var(--ace-secondary)}.legend i.water{background:#73a7ff}.inspector-content{overflow:auto;padding:0 14px 15px}.equipment-summary{display:flex;align-items:center;gap:10px;margin-bottom:17px;padding:11px;background:var(--ace-bg-panel);border-radius:6px}.summary-icon{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--ace-border);border-radius:5px;color:var(--ace-secondary);font-size:18px}.equipment-summary strong{font-size:14px}.equipment-summary small{margin-top:2px;color:var(--ace-text-subtle);font-size:14px}.inspector-content label{display:block;margin:10px 0;color:var(--ace-text-muted);font-size:14px;font-weight:600}.inspector-content input,.inspector-content select{display:block;width:100%;height:33px;margin-top:5px;padding:0 9px;border:1px solid var(--ace-border);border-radius:5px;background:var(--ace-bg);color:var(--ace-text);font-size:13px}.inspector-content input[readonly]{color:var(--ace-text-subtle)}.subheading{display:flex;align-items:center;justify-content:space-between;margin:18px 0 8px;padding-top:12px;border-top:1px solid var(--ace-border)}.subheading strong,.subheading small{display:block}.subheading strong{font-size:13px}.subheading small{color:var(--ace-text-subtle);font-size:14px}.text-button{min-height:27px;padding:0 7px;border-color:var(--ace-secondary-border);color:var(--ace-secondary);font-size:14px}.port-editor{display:flex;flex-direction:column;gap:6px}.port-row{display:grid;grid-template-columns:1fr 68px 80px;gap:4px}.port-row input,.port-row select{min-width:0;height:29px;margin:0;padding:0 5px;font-size:14px}.empty-hint{color:var(--ace-text-subtle);font-size:14px;line-height:1.5}.inspector-note{display:flex;gap:8px;margin:14px 0;padding:9px;border:1px solid var(--ace-secondary-border);border-radius:5px;background:var(--ace-secondary-soft);color:var(--ace-secondary)}.inspector-note p{margin:0;color:var(--ace-text-muted);font-size:14px;line-height:1.45}.danger-button{width:100%;margin-top:10px;border-color:var(--ace-danger-border);background:transparent;color:var(--ace-danger-text);font-size:13px}.danger-button:hover{background:var(--ace-danger-soft)}.inspector-content dl{display:grid;grid-template-columns:45px 1fr;gap:6px;font-size:14px}.inspector-content dt{color:var(--ace-text-subtle)}.inspector-content dd{margin:0;color:var(--ace-text-muted);overflow-wrap:anywhere}.member-row{margin:0;padding:7px 0;border-bottom:1px solid var(--ace-border);font-size:13px}.inspector-empty{display:flex;flex-direction:column;align-items:center;padding:70px 24px 0;text-align:center}.empty-orbit{display:grid;place-items:center;width:46px;height:46px;margin-bottom:16px;border:1px solid var(--ace-border);border-radius:50%;color:var(--ace-secondary);font-size:24px}.inspector-empty strong{font:700 14px var(--ace-font-heading)}.inspector-empty p{color:var(--ace-text-subtle);font-size:13px;line-height:1.55}.shortcut{margin-top:18px;padding:8px;border:1px solid var(--ace-border);border-radius:5px;color:var(--ace-text-subtle);font-size:14px}.shortcut kbd{display:block;margin-bottom:4px;color:var(--ace-text-muted)}.bottom-area{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:12px;margin-top:12px}.diagnostics-panel,.export-panel{padding:14px 16px}.bottom-heading{display:flex;align-items:center;justify-content:space-between}.bottom-heading h2{font-size:15px}.bottom-heading h2 span{margin-left:4px;color:var(--ace-text-subtle);font:11px var(--ace-font-body)}.engine-pill,.output-state{padding:4px 8px;border:1px solid var(--ace-border);border-radius:20px;color:var(--ace-text-subtle);font-size:14px}.engine-pill i{display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:var(--ace-text-subtle)}.engine-pill.ready i{background:var(--ace-primary)}.diagnostic-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px;margin-top:12px;max-height:95px;overflow:auto}.diagnostic{display:flex;align-items:center;gap:8px;padding:7px;border:1px solid var(--ace-border);border-radius:5px;background:var(--ace-bg);color:var(--ace-text);text-align:left;cursor:pointer}.severity-mark{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ace-warning-soft);color:var(--ace-warning-text);font-weight:700}.diagnostic.error .severity-mark{background:var(--ace-danger-soft);color:var(--ace-danger-text)}.diagnostic.info .severity-mark{background:var(--ace-secondary-soft);color:var(--ace-secondary)}.diagnostic strong,.diagnostic small{display:block}.diagnostic strong{font-size:14px}.diagnostic small{max-width:330px;margin-top:2px;color:var(--ace-text-muted);font-size:14px;line-height:1.3}.target-id{margin-left:auto;color:var(--ace-text-subtle);font-size:14px}.no-diagnostics{display:flex;align-items:center;gap:10px;margin-top:13px;color:var(--ace-success-text)}.no-diagnostics>span{font-size:20px}.no-diagnostics strong,.no-diagnostics small{display:block}.no-diagnostics strong{font-size:13px}.no-diagnostics small{margin-top:2px;color:var(--ace-text-subtle);font-size:14px}.output-state.available{border-color:var(--ace-success-border);color:var(--ace-success-text)}.export-panel>p{margin:11px 0;color:var(--ace-text-subtle);font-size:14px}.export-actions{display:flex;gap:6px}.export-actions button{min-height:29px;padding:0 8px;font-size:14px}.page-footer{display:flex;align-items:center;gap:22px;padding:12px 4px 0;color:var(--ace-text-subtle);font-size:14px}.page-footer>span:nth-child(2){flex:1}.page-footer div{display:flex;gap:12px}.page-footer button{padding:0;border:0;background:transparent;color:var(--ace-text-muted);font-size:14px;cursor:pointer}.page-footer button:hover{color:var(--ace-secondary)}.modal-backdrop{position:fixed;z-index:10;inset:0;display:grid;place-items:center;padding:20px;background:var(--ace-overlay)}.modal{display:flex;flex-direction:column;width:min(760px,95vw);max-height:90vh;padding:18px;border:1px solid var(--ace-border-strong);border-radius:9px;background:var(--ace-bg-elevated);box-shadow:var(--ace-shadow)}.modal-heading{display:flex;justify-content:space-between;align-items:flex-start}.modal-heading h2{margin:3px 0;font:700 20px var(--ace-font-heading)}.modal>p{color:var(--ace-text-subtle);font-size:13px}.modal textarea,.output-modal pre{width:100%;min-height:300px;overflow:auto;padding:12px;border:1px solid var(--ace-border);border-radius:5px;background:var(--ace-bg);color:var(--ace-text-muted);font:12px/1.5 ui-monospace,SFMono-Regular,monospace;resize:vertical}.output-modal pre{white-space:pre-wrap}.canvas-actions .icon-button[aria-label^="Pan"]{width:auto;padding:0 7px;font-size:12px}.property-heading{display:flex;justify-content:space-between;align-items:center;gap:8px}.property-card>strong,.property-heading>strong,.property-card label,.property-card input,.property-card select,.class-iri,.waypoint-row label,.brick-source,.brick-relationship,.import-diagnostics{font-size:14px}.equipment-type{font-size:14px}.equipment-id{font-size:13px}.readonly-graph{margin-top:12px;padding:18px}.readonly-graph>p{font-size:16px;line-height:1.5}.readonly-graph textarea{width:100%;min-height:55vh;padding:14px;border:1px solid var(--ace-border);border-radius:6px;background:var(--ace-bg);color:var(--ace-text);font:14px/1.5 ui-monospace,monospace}.import-diagnostics{padding:10px;border:1px solid var(--ace-border);border-radius:6px}.import-diagnostics h2{font-size:16px}.palette-action{margin:8px}.zone-item{justify-content:flex-start}.waypoint-row{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:6px}.waypoint-row label{min-width:0}.waypoint-row input{display:block;width:100%;height:33px;margin-top:5px;padding:0 8px;border:1px solid var(--ace-border);border-radius:5px;background:var(--ace-bg);color:var(--ace-text)}.brick-artifact-list{max-height:190px;overflow:auto;padding:8px 12px;border-top:1px solid var(--ace-border);background:var(--ace-bg)}.brick-source{display:flex;flex-direction:column;align-items:flex-start;width:100%;padding:6px;border:0;border-bottom:1px solid var(--ace-border);background:transparent;color:var(--ace-text);text-align:left;cursor:pointer}.brick-source span,.brick-source code,.brick-relationship code,.brick-relationship span{overflow-wrap:anywhere;color:var(--ace-text-muted)}.brick-relationship{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;padding:8px 0;border-bottom:1px solid var(--ace-border)}.brick-relationship button{padding:2px;border:0;background:transparent;text-align:left}.brick-relationship small{grid-column:1/-1}.artifact-provenance{color:var(--ace-text-subtle);font-size:14px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}@media(max-width:1080px){.workspace{grid-template-columns:190px minmax(360px,1fr);height:auto;min-height:580px}.inspector{grid-column:1/-1;min-height:250px}.bottom-area{grid-template-columns:1fr 260px}.inspector-empty{padding-top:28px}}@media(max-width:720px){.editor-page{padding:8px}.topbar{height:auto;min-height:58px;flex-wrap:wrap;gap:10px;padding:10px}.project-title{min-width:120px}.toolbar{width:100%;overflow:auto}.workspace{grid-template-columns:1fr;height:auto}.palette{max-height:300px}.catalog-list{display:grid;grid-template-columns:1fr 1fr}.canvas-panel{min-height:490px}.inspector{grid-column:auto;min-height:320px}.bottom-area{grid-template-columns:1fr}.page-footer{flex-wrap:wrap}.page-footer>span:nth-child(2){flex-basis:100%;order:3}.toolbar button{white-space:nowrap}}
+.port-hit text{pointer-events:none}
 </style>

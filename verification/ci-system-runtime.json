@@ -1,0 +1,61 @@
+{
+  "commit": "fc266765e5e7297e78c46b2e34682eb452f44600",
+  "runId": 46996419678,
+  "jobId": 143876951384,
+  "url": "https://github.com/ACE-IoT-Solutions/ace-s223-explorer/actions/runs/46996419678",
+  "scope": "Final frozen System-only backend; UI and hosted portal remain separate gates",
+  "nativeJob": "success",
+  "wasmJob": "success",
+  "runtime": {
+    "runtime": "Node WebAssembly",
+    "wasmSha256": "a26f563d0cd03bc026f73a80de987394783630974f44c45110943b5609f11868",
+    "projectSha256": "ec12a5ac138c23f3050e762ddf8c0b3fba01e901e458b0ea6c1d97049f4b6562",
+    "requestSha256": "cd3e67e2cb681ae063a09a6a82e66ae8274569c1b3defbed1f42321e119c34cf",
+    "initializeMs": 33,
+    "compileMs": 1429,
+    "validateTurtleMs": 368,
+    "generationMs": 388,
+    "simulationMs": 393,
+    "bytes": 13957567,
+    "gzipBytes": 3624599,
+    "elapsedMs": 64159,
+    "turtleBytes": 67527,
+    "semantic": {
+      "conforms": true,
+      "complete": true,
+      "applicable": true,
+      "issues": 0,
+      "inferredTriples": 223
+    },
+    "nativeParity": true,
+    "invalidInputGuard": true,
+    "generatedArtifacts": true,
+    "closedLoopSimulation": true,
+    "simulationSamples": 61,
+    "energyBalanceResidualJ": 2.7939677238464355e-9,
+    "waterEnergyBalanceResidualJ": -9.313225746154785e-10,
+    "combinedEnergyBalanceResidualJ": 1.862645149230957e-9,
+    "mixedAirC": 25.2,
+    "actuatedValveId": "valve",
+    "capabilities": {
+      "generators": [
+        "brick",
+        "graphics",
+        "fdd",
+        "cdl",
+        "modelica"
+      ],
+      "schema": "pid-project-v1",
+      "semanticConformance": "reported-per-graph",
+      "shaclSupported": [
+        "SHACL Core",
+        "SHACL-SPARQL",
+        "SHACL-AF rules"
+      ],
+      "shaclUnsupported": [],
+      "simulation": true,
+      "simulationScope": "graph-derived-branched-air-water-networks-with-explicit-flow-and-thermal-boundaries",
+      "validation": "official-shacl-core-sparql-shacl-af"
+    }
+  }
+}

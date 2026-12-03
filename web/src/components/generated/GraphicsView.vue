@@ -19,17 +19,22 @@ const renderedSvg = computed(() => {
   for (const binding of liveBindings.value) {
     if (binding.value === undefined) continue;
     const symbol = props.scene.symbols.find(item => item.id === binding.symbolId);
-    if (!symbol) continue;
+    const frame = props.scene.groups?.find(item => item.id === binding.symbolId || item.assemblySymbolId === binding.symbolId);
+    if (!symbol && !frame) continue;
     const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    const offset = offsets.get(symbol.id) ?? 0;
-    text.setAttribute('x', String(symbol.x)); text.setAttribute('y', String(symbol.y + 70 + offset * 18));
+    const ownerId = frame?.id ?? symbol!.id;
+    const offset = offsets.get(ownerId) ?? 0;
+    text.setAttribute('x', String(frame ? frame.x + 12 + offset * 120 : symbol!.x));
+    text.setAttribute('y', String(frame ? frame.y + 42 : symbol!.y + 70 + offset * 18));
     text.setAttribute('fill', '#1446a0'); text.setAttribute('font-size', '14');
     text.setAttribute('data-property-id', binding.propertyId);
+    text.setAttribute('data-symbol-id', binding.symbolId);
+    if (frame) text.setAttribute('data-display-system-id', frame.id);
     const unit = binding.unitIri.endsWith('/DEG_C') ? '°C' : binding.unitIri.split('/').at(-1);
     text.textContent = `${displayValue(binding.value)} ${unit}`;
     const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
     title.textContent = `${binding.label}, t = ${binding.timestamp} s`;
-    text.appendChild(title); root.appendChild(text); offsets.set(symbol.id, offset + 1);
+    text.appendChild(title); root.appendChild(text); offsets.set(ownerId, offset + 1);
   }
   return new XMLSerializer().serializeToString(root);
 });

@@ -14,8 +14,8 @@ test('author properties, control bindings, zones, routes, drag and undo', async 
   await page.getByRole('button', { name: 'New project', exact: true }).click()
   await page.locator('.catalog-item').filter({ hasText: 'Fan' }).first().click()
   await page.locator('.catalog-item').filter({ hasText: 'Damper' }).first().click()
-  await page.getByRole('button', { name: 'Fan air-out, air outlet', exact: true }).click()
-  await page.getByRole('button', { name: 'Damper air-in, air inlet', exact: true }).click()
+  await page.getByRole('button', { name: 'Fan air-out, air outlet', exact: true }).locator('circle').first().click()
+  await page.getByRole('button', { name: 'Damper air-in, air inlet', exact: true }).locator('circle').first().click()
 
   await page.locator('.equipment-card[data-target="fan"] .equipment-card-button').click()
   await page.getByRole('button', { name: '+ Add property', exact: true }).click()
@@ -66,7 +66,7 @@ test('author properties, control bindings, zones, routes, drag and undo', async 
   expect(moved.equipment.length).toBe(4)
 
   await page.getByRole('button', { name: 'Undo' }).click()
-  const view = page.locator('.diagram > g').first()
+  const view = page.locator('.diagram-world')
   const initialTransform = await view.getAttribute('transform')
   const diagramBox = await page.locator('.diagram').boundingBox()
   if (!diagramBox) throw new Error('Diagram was not visible')
@@ -131,7 +131,8 @@ test('compiled Turtle reimports as the editable project model', async ({ page })
   const sourceId = await firstBrickSource.locator('code').textContent()
   await firstBrickSource.click()
   const focusedId = sourceId?.split(':').at(-1)
-  await expect(page.locator(`.equipment-card[data-target="${focusedId}"]`)).toHaveClass(/selected/)
+  const focusedSelector = restored.systems?.some((system: { id: string }) => system.id === focusedId) ? `.system-frame[data-system-id="${focusedId}"]` : `.equipment-card[data-target="${focusedId}"]`
+  await expect(page.locator(focusedSelector)).toHaveClass(/selected/)
 })
 
 

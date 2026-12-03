@@ -1,0 +1,374 @@
+[WebServer] (node:38394) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:38420) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 34 tests using 1 worker
+
+(node:38422) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/browser/accessibility.spec.ts:4:1 › published portal views satisfy automated WCAG A/AA checks (4.0s)
+  ✓   2 tests/browser/branched.spec.ts:4:1 › branched network has independent traces, editable assumptions and narrow-screen balances (7.5s)
+  ✓   3 tests/browser/canvas-drag.spec.ts:47:3 › drag keeps fan ports and line anchors attached across camera transforms (2.3s)
+  ✓   4 tests/browser/canvas-drag.spec.ts:47:3 › drag keeps zone-air-space ports and line anchors attached across camera transforms (2.3s)
+  ✓   5 tests/browser/canvas-drag.spec.ts:86:1 › all four water coil connection anchors stay on their matching card ports (1.6s)
+  ✓   6 tests/browser/canvas-grid.spec.ts:3:1 › canvas grid covers the visible SVG viewport through pan, zoom, and resize (1.8s)
+  ✘   7 tests/browser/editor-advanced.spec.ts:11:1 › author properties, control bindings, zones, routes, drag and undo (30.5s)
+(node:38480) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 tests/browser/editor-advanced.spec.ts:82:1 › uneditable Turtle remains visible and downloadable as a read-only graph (1.7s)
+  ✘   9 tests/browser/editor-advanced.spec.ts:110:1 › compiled Turtle reimports as the editable project model (8.6s)
+(node:38495) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  10 tests/browser/editor-advanced.spec.ts:138:1 › readonly RDF runs official semantic constraints and exports the report (1.6s)
+  ✘  11 tests/browser/editor.spec.ts:11:1 › author topology with actual Rust worker, export, undo, and restore (30.5s)
+(node:38546) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  12 tests/browser/editor.spec.ts:55:1 › bad imports preserve current project; Rust diagnostics focus a broken connection (1.6s)
+  ✓  13 tests/browser/editor.spec.ts:77:1 › all portal routes work on a narrow screen without horizontal page overflow (242ms)
+  ✓  14 tests/browser/editor.spec.ts:89:1 › editor dialogs keep keyboard focus inside and restore the trigger on Escape (1.2s)
+  ✓  15 tests/browser/generated.spec.ts:15:1 › learning loads without WASM and direct generated startup restores the saved model first (3.0s)
+  ✓  16 tests/browser/generated.spec.ts:33:1 › graph-derived Brick, graphic, and control exports track model edits (2.7s)
+  ✓  17 tests/browser/generated.spec.ts:63:1 › actual simulation drives trends and point bindings; FDD explains three states (4.7s)
+  ✓  18 tests/browser/generated.spec.ts:92:1 › unsupported water topology reports diagnostics instead of a fabricated trend (2.9s)
+  ✓  19 tests/browser/generated.spec.ts:110:1 › stopping a pending simulation terminates it and permits a fresh run (2.5s)
+  ✓  20 tests/browser/labs.spec.ts:16:1 › lab: recover the supported model and preserve an arbitrary imported graph (3.0s)
+  ✓  21 tests/browser/labs.spec.ts:47:1 › lab: load the reference and trace graph topology independently of layout (3.5s)
+  ✓  22 tests/browser/labs.spec.ts:77:1 › lab: inspect authored, inferred, and report RDF as separate downloads (1.8s)
+  ✘  23 tests/browser/labs.spec.ts:104:1 › lab: trace Brick, FDD, graphics, and function bindings to the loaded graph (2.3s)
+(node:38580) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  24 tests/browser/labs.spec.ts:128:1 › lab: run the physical reference simulation and change the outdoor-air fraction (4.4s)
+  ✓  25 tests/browser/labs.spec.ts:152:1 › lab: run the branched example and change an explicit air split (6.3s)
+  ✓  26 tests/browser/learning.spec.ts:9:1 › all authored lessons render, deep links select the lesson, and completion persists (1.2s)
+  ✓  27 tests/browser/learning.spec.ts:34:1 › glossary search and related lesson links lead to the authored explanation (306ms)
+  ✓  28 tests/browser/learning.spec.ts:50:1 › consent gate, sourced answer review and a persisted fifteen-question round respect collection mode (2.0s)
+  ✓  29 tests/browser/learning.spec.ts:101:1 › completed remote-mode rounds require a matching acknowledgement and retry the same session (1.9s)
+  ✓  30 tests/browser/systems.spec.ts:16:1 › reference System frame encloses its logical members without a duplicate AHU card (1.5s)
+  ✓  31 tests/browser/systems.spec.ts:48:1 › System header drag moves transitive cards once and records one undoable edit at transformed camera scale (1.6s)
+  ✓  32 tests/browser/systems.spec.ts:139:1 › moving a System member recomputes its frame, boundary anchor, and continuation (1.4s)
+  ✓  33 tests/browser/systems.spec.ts:175:1 › new Systems editor groups logical members and keeps boundary connection endpoint physical (1.5s)
+  ✓  34 tests/browser/systems.spec.ts:200:1 › generated System frame shows its System-owned setpoint only after a matching simulation sample (3.1s)
+
+
+  1) tests/browser/editor-advanced.spec.ts:11:1 › author properties, control bindings, zones, routes, drag and undo 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Browser logs:
+
+    <launching> /Users/acedrew/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/pw/ms0yjfhd5ns58xt3d9fk_67r0000gn/T/playwright_chromiumdev_profile-Iw6Yql --remote-debugging-pipe --no-startup-window
+    <launched> pid=38423
+    [pid=38423][err] [1202/184729.578828:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=38423][err] [1202/184729.612585:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=38423][err] [1202/184729.624798:INFO:CONSOLE:733] "[vite] connecting...", source: http://127.0.0.1:4173/@vite/client (733)
+    [pid=38423][err] [1202/184729.649329:INFO:CONSOLE:827] "[vite] connected.", source: http://127.0.0.1:4173/@vite/client (827)
+    [pid=38423][err] [1202/184729.975113:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=38423][err] [1202/184731.776557:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=38423][err] [1202/184732.954997:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=38423][err] [1202/184733.266229:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=38423][err] [1202/184733.483745:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=38423][err] [1202/184733.618901:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=38423][err] [1202/184733.667151:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=38423][err] [1202/184733.676327:INFO:CONSOLE:733] "[vite] connecting...", source: http://127.0.0.1:4173/@vite/client (733)
+    [pid=38423][err] [1202/184733.698839:INFO:CONSOLE:827] "[vite] connected.", source: http://127.0.0.1:4173/@vite/client (827)
+    [pid=38423][err] [1202/184740.709098:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=38423][err] [1202/184741.104233:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=38423][err] [1202/184741.158178:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=38423][err] [1202/184741.171063:INFO:CONSOLE:733] "[vite] connecting...", source: http://127.0.0.1:4173/@vite/client (733)
+    [pid=38423][err] [1202/184741.173363:INFO:CONSOLE:827] "[vite] connected.", source: http://127.0.0.1:4173/@vite/client (827)
+    [pid=38423][err] [1202/184743.433465:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=38423][err] [1202/184743.481215:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=38423][err] [1202/184743.488518:INFO:CONSOLE:733] "[vite] connecting...", source: http://127.0.0.1:4173/@vite/client (733)
+    [pid=38423][err] [1202/184743.490748:INFO:CONSOLE:827] "[vite] connected.", source: http://127.0.0.1:4173/@vite/client (827)
+    [pid=38423][err] [1202/184745.717913:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=38423][err] [1202/184745.761478:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=38423][err] [1202/184745.768967:INFO:CONSOLE:733] "[vite] connecting...", source: http://127.0.0.1:4173/@vite/client (733)
+    [pid=38423][err] [1202/184745.774019:INFO:CONSOLE:827] "[vite] connected.", source: http://127.0.0.1:4173/@vite/client (827)
+    [pid=38423][err] [1202/184747.319138:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=38423][err] [1202/184747.356479:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=38423][err] [1202/184747.365392:INFO:CONSOLE:733] "[vite] connecting...", source: http://127.0.0.1:4173/@vite/client (733)
+    [pid=38423][err] [1202/184747.381199:INFO:CONSOLE:827] "[vite] connected.", source: http://127.0.0.1:4173/@vite/client (827)
+    [pid=38423][err] [1202/184748.191534:INFO:CONSOLE:810] "[vite] hot updated: /src/components/editor/SystemInspector.vue?vue&type=style&index=0&scoped=4b2d7d94&lang.css", source: http://127.0.0.1:4173/@vite/client (810)
+    [pid=38423][err] [1202/184748.451512:INFO:CONSOLE:40] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (40)
+    [pid=38423][err] [1202/184748.527788:INFO:CONSOLE:40] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (40)
+    [pid=38423][err] [1202/184748.612197:INFO:CONSOLE:40] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (40)
+    [pid=38423][err] [1202/184748.694491:INFO:CONSOLE:40] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (40)
+    [pid=38423][err] [1202/184748.744513:INFO:CONSOLE:40] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (40)
+    [pid=38423][err] [1202/184748.873450:INFO:CONSOLE:40] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (40)
+    [pid=38423][err] [1202/184748.934084:INFO:CONSOLE:40] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (40)
+    [pid=38423][err] [1202/184749.077777:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=38423][err] [1202/184749.118569:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=38423][err] [1202/184749.139517:INFO:CONSOLE:733] "[vite] connecting...", source: http://127.0.0.1:4173/@vite/client (733)
+    [pid=38423][err] [1202/184749.153251:INFO:CONSOLE:827] "[vite] connected.", source: http://127.0.0.1:4173/@vite/client (827)
+    [pid=38423] <gracefully close start>
+    Call log:
+      - waiting for getByRole('button', { name: 'Fan air-out, air outlet', exact: true })
+        - locator resolved to <g tabindex="0" role="button" class="port-hit" data-v-39fd6205="" transform="translate(154, 72)" aria-label="Fan air-out, air outlet">…</g>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <svg class="diagram" data-v-39fd6205="" role="application" viewBox="0 0 1120 720" aria-label="Equipment diagram. Drag equipment to move it. Click two ports to connect them.">…</svg> intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <svg class="diagram" data-v-39fd6205="" role="application" viewBox="0 0 1120 720" aria-label="Equipment diagram. Drag equipment to move it. Click two ports to connect them.">…</svg> intercepts pointer events
+      2 × retrying click action
+          - waiting 100ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <a href="#quiz">Quiz</a> from <nav class="main-nav" aria-label="Main navigation">…</nav> subtree intercepts pointer events
+      13 × retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <svg class="diagram" data-v-39fd6205="" role="application" viewBox="0 0 1120 720" aria-label="Equipment diagram. Drag equipment to move it. Click two ports to connect them.">…</svg> intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <svg class="diagram" data-v-39fd6205="" role="application" viewBox="0 0 1120 720" aria-label="Equipment diagram. Drag equipment to move it. Click two ports to connect them.">…</svg> intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <a href="#quiz">Quiz</a> from <nav class="main-nav" aria-label="Main navigation">…</nav> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <a href="#quiz">Quiz</a> from <nav class="main-nav" aria-label="Main navigation">…</nav> subtree intercepts pointer events
+      2 × retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <svg class="diagram" data-v-39fd6205="" role="application" viewBox="0 0 1120 720" aria-label="Equipment diagram. Drag equipment to move it. Click two ports to connect them.">…</svg> intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <a href="#quiz">Quiz</a> from <nav class="main-nav" aria-label="Main navigation">…</nav> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      15 |   await page.locator('.catalog-item').filter({ hasText: 'Fan' }).first().click()
+      16 |   await page.locator('.catalog-item').filter({ hasText: 'Damper' }).first().click()
+    > 17 |   await page.getByRole('button', { name: 'Fan air-out, air outlet', exact: true }).click()
+         |                                                                                    ^
+      18 |   await page.getByRole('button', { name: 'Damper air-in, air inlet', exact: true }).click()
+      19 |
+      20 |   await page.locator('.equipment-card[data-target="fan"] .equipment-card-button').click()
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/editor-advanced.spec.ts:17:84
+
+    Error Context: test-results/editor-advanced-author-pro-ecac3--zones-routes-drag-and-undo/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/editor-advanced-author-pro-ecac3--zones-routes-drag-and-undo/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/editor-advanced-author-pro-ecac3--zones-routes-drag-and-undo/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/browser/editor-advanced.spec.ts:110:1 › compiled Turtle reimports as the editable project model 
+
+    Error: expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.equipment-card[data-target="ahu"]')
+    Expected pattern: /selected/
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveClass" locator('.equipment-card[data-target="ahu"]') with timeout 5000ms
+      - waiting for locator('.equipment-card[data-target="ahu"]')
+
+
+      132 |   await firstBrickSource.click()
+      133 |   const focusedId = sourceId?.split(':').at(-1)
+    > 134 |   await expect(page.locator(`.equipment-card[data-target="${focusedId}"]`)).toHaveClass(/selected/)
+          |                                                                             ^
+      135 | })
+      136 |
+      137 |
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/editor-advanced.spec.ts:134:77
+
+    Error Context: test-results/editor-advanced-compiled-T-fdc41--the-editable-project-model/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/editor-advanced-compiled-T-fdc41--the-editable-project-model/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/editor-advanced-compiled-T-fdc41--the-editable-project-model/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests/browser/editor.spec.ts:11:1 › author topology with actual Rust worker, export, undo, and restore 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Browser logs:
+
+    <launching> /Users/acedrew/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/pw/ms0yjfhd5ns58xt3d9fk_67r0000gn/T/playwright_chromiumdev_profile-OESW4d --remote-debugging-pipe --no-startup-window
+    <launched> pid=38496
+    [pid=38496][err] [1202/184831.446521:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=38496][err] [1202/184831.472082:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=38496][err] [1202/184831.478528:INFO:CONSOLE:733] "[vite] connecting...", source: http://127.0.0.1:4173/@vite/client (733)
+    [pid=38496][err] [1202/184831.483235:INFO:CONSOLE:827] "[vite] connected.", source: http://127.0.0.1:4173/@vite/client (827)
+    [pid=38496][err] [1202/184833.069272:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=38496][err] [1202/184833.102034:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=38496][err] [1202/184833.108358:INFO:CONSOLE:733] "[vite] connecting...", source: http://127.0.0.1:4173/@vite/client (733)
+    [pid=38496][err] [1202/184833.121694:INFO:CONSOLE:827] "[vite] connected.", source: http://127.0.0.1:4173/@vite/client (827)
+    [pid=38496] <gracefully close start>
+    Call log:
+      - waiting for getByRole('button', { name: 'Fan air-out, air outlet', exact: true })
+        - locator resolved to <g tabindex="0" role="button" class="port-hit" data-v-39fd6205="" transform="translate(154, 72)" aria-label="Fan air-out, air outlet">…</g>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <svg class="diagram" data-v-39fd6205="" role="application" viewBox="0 0 1120 720" aria-label="Equipment diagram. Drag equipment to move it. Click two ports to connect them.">…</svg> intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <svg class="diagram" data-v-39fd6205="" role="application" viewBox="0 0 1120 720" aria-label="Equipment diagram. Drag equipment to move it. Click two ports to connect them.">…</svg> intercepts pointer events
+      2 × retrying click action
+          - waiting 100ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <a href="#quiz">Quiz</a> from <nav class="main-nav" aria-label="Main navigation">…</nav> subtree intercepts pointer events
+      13 × retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <svg class="diagram" data-v-39fd6205="" role="application" viewBox="0 0 1120 720" aria-label="Equipment diagram. Drag equipment to move it. Click two ports to connect them.">…</svg> intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <svg class="diagram" data-v-39fd6205="" role="application" viewBox="0 0 1120 720" aria-label="Equipment diagram. Drag equipment to move it. Click two ports to connect them.">…</svg> intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <a href="#quiz">Quiz</a> from <nav class="main-nav" aria-label="Main navigation">…</nav> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <a href="#quiz">Quiz</a> from <nav class="main-nav" aria-label="Main navigation">…</nav> subtree intercepts pointer events
+      2 × retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <svg class="diagram" data-v-39fd6205="" role="application" viewBox="0 0 1120 720" aria-label="Equipment diagram. Drag equipment to move it. Click two ports to connect them.">…</svg> intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <a href="#quiz">Quiz</a> from <nav class="main-nav" aria-label="Main navigation">…</nav> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      19 |   await page.locator('.catalog-item').filter({ has: page.getByText('Fan', { exact: true }) }).click();
+      20 |   await page.locator('.catalog-item').filter({ has: page.getByText('Damper', { exact: true }) }).click();
+    > 21 |   await page.getByRole('button', { name: 'Fan air-out, air outlet', exact: true }).click();
+         |                                                                                    ^
+      22 |   await page.getByRole('button', { name: 'Damper air-in, air inlet', exact: true }).click();
+      23 |   const connected = await documentFromEditor(page);
+      24 |   expect(connected.equipment).toHaveLength(2);
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/editor.spec.ts:21:84
+
+    Error Context: test-results/editor-author-topology-wit-76521-ker-export-undo-and-restore/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/editor-author-topology-wit-76521-ker-export-undo-and-restore/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/editor-author-topology-wit-76521-ker-export-undo-and-restore/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) tests/browser/labs.spec.ts:104:1 › lab: trace Brick, FDD, graphics, and function bindings to the loaded graph 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('.artifact-panel').filter({ has: getByRole('heading', { name: 'Mapped building view', exact: true }) }).locator('.brick-container').filter({ hasText: 'ahu' })
+    Expected substring: "System"
+    Error: strict mode violation: locator('.artifact-panel').filter({ has: getByRole('heading', { name: 'Mapped building view', exact: true }) }).locator('.brick-container').filter({ hasText: 'ahu' }) resolved to 2 elements:
+        1) <section class="brick-container">…</section> aka getByText('Air handling systemSystemurn:pid:reference-vav:entity:ahuChilled water')
+        2) <section class="brick-container ungrouped">…</section> aka getByText('Mapped equipment without a containerAir handling systemSystemurn:pid:reference-')
+
+    Call log:
+      - Expect "toContainText" locator('.artifact-panel').filter({ has: getByRole('heading', { name: 'Mapped building view', exact: true }) }).locator('.brick-container').filter({ hasText: 'ahu' }) with timeout 5000ms
+      - waiting for locator('.artifact-panel').filter({ has: getByRole('heading', { name: 'Mapped building view', exact: true }) }).locator('.brick-container').filter({ hasText: 'ahu' })
+
+
+      122 |   await expect(bindings).toContainText('y');
+      123 |   await expect(bindings).toContainText('cooling-valve-command');
+    > 124 |   await expect(brick.locator('.brick-container').filter({ hasText: 'ahu' })).toContainText('System');
+          |                                                                              ^
+      125 |   await expect(brick).toContainText('1.5.0');
+      126 | });
+      127 |
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/labs.spec.ts:124:78
+
+    Error Context: test-results/labs-lab-trace-Brick-FDD-g-bb2bb-indings-to-the-loaded-graph/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/labs-lab-trace-Brick-FDD-g-bb2bb-indings-to-the-loaded-graph/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/labs-lab-trace-Brick-FDD-g-bb2bb-indings-to-the-loaded-graph/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    tests/browser/editor-advanced.spec.ts:11:1 › author properties, control bindings, zones, routes, drag and undo 
+    tests/browser/editor-advanced.spec.ts:110:1 › compiled Turtle reimports as the editable project model 
+    tests/browser/editor.spec.ts:11:1 › author topology with actual Rust worker, export, undo, and restore 
+    tests/browser/labs.spec.ts:104:1 › lab: trace Brick, FDD, graphics, and function bindings to the loaded graph 
+  30 passed (2.5m)

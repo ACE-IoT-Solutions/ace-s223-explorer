@@ -2,9 +2,9 @@
 
 This implementation plan follows [the source plan](source-plan.md) and the
 [shared roadmap](README.md). Content is original explanation, not standard text.
-C0–C6 authored material is aligned with the A9 network scope. The new branched
-lab runtime gate awaits the rebuilt module; the previous reference browser
-baseline remains recorded. Hosting and optional live collection are separate gates.
+C0–C6 authored material is aligned with the supported A9 network scope and final
+System-only reference model. The updated source gate is recorded separately from
+the root/B-owned final rebuilt System browser gate. Hosting remains a release gate.
 Passing a content schema check is not proof that its technical claims are right.
 
 ## C0 — Curriculum, sources and reference model
@@ -56,6 +56,8 @@ Goal: connect S223 Functions/property bindings to CDL artifacts and a physical l
   and perturbed closed-loop reference simulation in actual Chromium workers.
 - [x] Complete the joint A9/C rebuilt-module browser gate for the revised branched
   lab: explicit air split perturbation, property traces, local ledgers and boundaries.
+  This records the earlier branched-fixture gate; final System browser reproduction
+  remains pending under B/root after the reference-model change.
 Acceptance: labs are repeatable in the portal, distinguish model/controller/plant,
 and identify unsupported topologies. Risks: suggesting current functionality that
 has not passed its actual runtime gate.
@@ -70,10 +72,10 @@ Goal: provide 60+ varied reviewed questions and durable consent-gated results.
   validation, consent checks, deduplication and readable acknowledgement.
 - [x] Mock-test receiver success/failure/deduplication without remote writes.
 Acceptance: 15-question rounds exercise all 93 questions; revised meaning has
-individual revision updates and bank release 3. Mocked remote delivery requires a
-matching readable reply. Browser-local use is the default. Optional live collection
-requires a separately configured/deployed endpoint and actual storage evidence
-before its production use may be claimed.
+individual revision updates and bank release 4. Mocked remote delivery requires a
+matching readable reply. Local-only use remains available. The user-deployed current-sheet-only receiver
+has real browser acknowledgement/duplicate evidence; hosted portal delivery is
+covered by the root-owned release gate.
 Risks: duplicate submissions, misleading storage confirmations, stale revisions.
 
 ## C6 — Content QA and launch evidence
@@ -85,5 +87,19 @@ Goal: verify the learning portal as a reader sees it.
 - [x] Record verification and exact remaining external/runtime gates in
   `verification/c-learning-content.md`.
 Acceptance: all lesson/term/source links resolve, quiz reviews match the bank,
-no empty content routes, runtime workflows match the teaching, and local C evidence is current. Hosted launch and optional live collection
-remain separately unverified until their external gates pass. Risks: a green schema test hiding factual mistakes.
+no empty content routes, runtime workflows match the teaching, and local C evidence is current. Hosted launch remains a separate root-owned gate; current-sheet-only live receiver
+evidence is recorded independently of the content checks. Risks: a green schema test hiding factual mistakes.
+
+## Final System-model alignment
+
+- Ten lessons, 63 glossary terms, five labs and 93 questions remain cross-linked.
+- Logical `System`/`hasMember` is distinct from physical AirHandlingUnit Equipment
+  and `contains`/`mapsTo`; the default has no aggregate AHU Equipment node.
+- Reference and branched source oracle results are respectively 223 and 415 inferred
+  triples with zero findings. The fan owns the measured temperature; the logical
+  System owns its setpoint and hosts the Function.
+- Brick System/REC includes is graph-derived, without manual Brick containers.
+- Bank 4 revises only `editor-construct-boundary` to revision 2. Existing physical
+  AirHandlingUnit examples remain valid optional patterns.
+- Final System browser reproduction belongs to B/root after the rebuilt module;
+  source/content gates do not claim that pending runtime evidence.

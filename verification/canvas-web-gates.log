@@ -1,0 +1,149 @@
+
+> ace-s223-explorer-web@0.1.0 test
+> tsx --test tests/*.test.ts
+
+✔ public learning capabilities describe the actual published content bank (0.63325ms)
+✔ curriculum, glossary and guided labs have complete cross-references (0.351417ms)
+✔ revisioned practice bank has resolvable sources, explanations and distinct choices (0.605375ms)
+✔ equipment ports are copied from the Rust equipment catalog contract (0.483667ms)
+✔ local ids stay valid and avoid existing ids (0.10125ms)
+✔ moving equipment preserves project data and updates only its layout (0.231208ms)
+✔ editing one route waypoint leaves other points and input untouched (0.058375ms)
+✔ successive rounds reach the whole bank with no repeated question inside a round (8.303875ms)
+✔ resume is revision-safe, recomputes scores, and cannot move consent to a new endpoint (0.679583ms)
+✔ only a completed round yields a receiver-compatible score and stable retry identity (0.294042ms)
+✔ delivery requires readable matching acknowledgement and never trusts opaque or failed responses (15.455291ms)
+✔ receiver stores one consent-bearing result and deduplicates a retry (2.273042ms)
+✔ receiver rejects malformed or inconsistent data without writing (0.504917ms)
+✔ receiver is current-sheet-only and fails closed when its binding is missing (1.014584ms)
+✔ real client payload with fourteen correct answers is accepted and retry stays idempotent (6.591084ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 104.821583
+
+> ace-s223-explorer-web@0.1.0 quiz:review:check
+> node ../scripts/quiz-review.mjs --check
+
+Checked review files for 93 questions.
+
+> ace-s223-explorer-web@0.1.0 build
+> vue-tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 68 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                              0.58 kB │ gzip:     0.35 kB
+dist/assets/engine.worker-CPrRYFva.js        6.78 kB
+dist/assets/ace-mark-CYu_1LE6.svg           11.24 kB │ gzip:     5.66 kB
+dist/assets/s223_wasm_bg-CrLgWccW.wasm  15,090.65 kB │ gzip: 3,192.89 kB
+dist/assets/index-CHPIUm9n.css              48.41 kB │ gzip:     9.75 kB
+dist/assets/index-tikE2JgB.js              298.09 kB │ gzip:    92.68 kB
+✓ built in 702ms
+[WebServer] (node:24791) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:24815) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 28 tests using 7 workers
+
+(node:24823) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24822) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24825) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24826) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24827) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 tests/browser/canvas-grid.spec.ts:3:1 › canvas grid covers the visible SVG viewport through pan, zoom, and resize (3.0s)
+  ✓   5 tests/browser/canvas-drag.spec.ts:47:3 › drag keeps fan ports and line anchors attached across camera transforms (3.8s)
+  ✓   1 tests/browser/editor-advanced.spec.ts:11:1 › author properties, control bindings, zones, routes, drag and undo (4.2s)
+  ✓   4 tests/browser/generated.spec.ts:15:1 › learning loads without WASM and direct generated startup restores the saved model first (4.4s)
+  ✓   6 tests/browser/accessibility.spec.ts:4:1 › published portal views satisfy automated WCAG A/AA checks (4.9s)
+  ✓   3 tests/browser/editor.spec.ts:11:1 › author topology with actual Rust worker, export, undo, and restore (5.3s)
+  ✓  12 tests/browser/learning.spec.ts:9:1 › all authored lessons render, deep links select the lesson, and completion persists (1.5s)
+  ✓  10 tests/browser/editor-advanced.spec.ts:82:1 › uneditable Turtle remains visible and downloadable as a read-only graph (2.3s)
+  ✓  14 tests/browser/learning.spec.ts:34:1 › glossary search and related lesson links lead to the authored explanation (357ms)
+  ✓   9 tests/browser/canvas-drag.spec.ts:47:3 › drag keeps zone-air-space ports and line anchors attached across camera transforms (2.9s)
+  ✓   8 tests/browser/labs.spec.ts:16:1 › lab: recover the supported model and preserve an arbitrary imported graph (3.9s)
+  ✓  13 tests/browser/editor.spec.ts:55:1 › bad imports preserve current project; Rust diagnostics focus a broken connection (2.1s)
+  ✓  11 tests/browser/generated.spec.ts:33:1 › graph-derived Brick, graphic, and control exports track model edits (3.2s)
+  ✓  18 tests/browser/editor.spec.ts:77:1 › all portal routes work on a narrow screen without horizontal page overflow (287ms)
+  ✓  16 tests/browser/learning.spec.ts:50:1 › consent gate, sourced answer review and a persisted fifteen-question round respect collection mode (2.3s)
+  ✓   7 tests/browser/branched.spec.ts:4:1 › branched network has independent traces, editable assumptions and narrow-screen balances (9.3s)
+  ✓  20 tests/browser/editor.spec.ts:89:1 › editor dialogs keep keyboard focus inside and restore the trigger on Escape (1.7s)
+  ✓  15 tests/browser/editor-advanced.spec.ts:110:1 › compiled Turtle reimports as the editable project model (3.7s)
+  ✓  17 tests/browser/labs.spec.ts:47:1 › lab: load the reference and trace graph topology independently of layout (4.0s)
+  ✓  21 tests/browser/learning.spec.ts:101:1 › completed remote-mode rounds require a matching acknowledgement and retry the same session (1.9s)
+  ✓  22 tests/browser/editor-advanced.spec.ts:138:1 › readonly RDF runs official semantic constraints and exports the report (2.0s)
+  ✓  23 tests/browser/labs.spec.ts:77:1 › lab: inspect authored, inferred, and report RDF as separate downloads (1.7s)
+  ✓  19 tests/browser/generated.spec.ts:63:1 › actual simulation drives trends and point bindings; FDD explains three states (5.5s)
+  ✓  24 tests/browser/labs.spec.ts:104:1 › lab: trace Brick, FDD, graphics, and function bindings to the loaded graph (1.7s)
+  ✓  25 tests/browser/generated.spec.ts:92:1 › unsupported water topology reports diagnostics instead of a fabricated trend (3.7s)
+  ✓  26 tests/browser/labs.spec.ts:128:1 › lab: run the physical reference simulation and change the outdoor-air fraction (5.1s)
+  ✓  27 tests/browser/generated.spec.ts:110:1 › stopping a pending simulation terminates it and permits a fresh run (3.3s)
+  ✓  28 tests/browser/labs.spec.ts:152:1 › lab: run the branched example and change an explicit air split (6.5s)
+
+  28 passed (27.2s)
+[WebServer] (node:24939) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 28 tests using 7 workers
+
+(node:24943) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24944) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24942) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24946) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24947) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24945) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24941) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   3 tests/browser/canvas-grid.spec.ts:3:1 › canvas grid covers the visible SVG viewport through pan, zoom, and resize (3.0s)
+  ✓   4 tests/browser/canvas-drag.spec.ts:47:3 › drag keeps fan ports and line anchors attached across camera transforms (3.6s)
+  ✓   1 tests/browser/editor-advanced.spec.ts:11:1 › author properties, control bindings, zones, routes, drag and undo (3.8s)
+  ✓   5 tests/browser/generated.spec.ts:15:1 › learning loads without WASM and direct generated startup restores the saved model first (4.2s)
+  ✓   6 tests/browser/accessibility.spec.ts:4:1 › published portal views satisfy automated WCAG A/AA checks (4.6s)
+  ✓   2 tests/browser/editor.spec.ts:11:1 › author topology with actual Rust worker, export, undo, and restore (4.9s)
+  ✓  12 tests/browser/learning.spec.ts:9:1 › all authored lessons render, deep links select the lesson, and completion persists (1.5s)
+  ✓  10 tests/browser/editor-advanced.spec.ts:82:1 › uneditable Turtle remains visible and downloadable as a read-only graph (2.3s)
+  ✓   9 tests/browser/canvas-drag.spec.ts:47:3 › drag keeps zone-air-space ports and line anchors attached across camera transforms (2.8s)
+  ✓  14 tests/browser/learning.spec.ts:34:1 › glossary search and related lesson links lead to the authored explanation (347ms)
+  ✓   8 tests/browser/labs.spec.ts:16:1 › lab: recover the supported model and preserve an arbitrary imported graph (3.7s)
+  ✓  13 tests/browser/editor.spec.ts:55:1 › bad imports preserve current project; Rust diagnostics focus a broken connection (2.0s)
+  ✓  18 tests/browser/editor.spec.ts:77:1 › all portal routes work on a narrow screen without horizontal page overflow (373ms)
+  ✓  11 tests/browser/generated.spec.ts:33:1 › graph-derived Brick, graphic, and control exports track model edits (3.2s)
+  ✓  16 tests/browser/learning.spec.ts:50:1 › consent gate, sourced answer review and a persisted fifteen-question round respect collection mode (2.1s)
+  -  21 tests/browser/learning.spec.ts:101:1 › completed remote-mode rounds require a matching acknowledgement and retry the same session
+  ✓  19 tests/browser/editor.spec.ts:89:1 › editor dialogs keep keyboard focus inside and restore the trigger on Escape (1.6s)
+  ✓   7 tests/browser/branched.spec.ts:4:1 › branched network has independent traces, editable assumptions and narrow-screen balances (9.5s)
+  ✓  15 tests/browser/editor-advanced.spec.ts:110:1 › compiled Turtle reimports as the editable project model (3.6s)
+  ✓  17 tests/browser/labs.spec.ts:47:1 › lab: load the reference and trace graph topology independently of layout (4.0s)
+  ✓  22 tests/browser/editor-advanced.spec.ts:138:1 › readonly RDF runs official semantic constraints and exports the report (2.0s)
+  ✓  23 tests/browser/labs.spec.ts:77:1 › lab: inspect authored, inferred, and report RDF as separate downloads (1.7s)
+  ✓  20 tests/browser/generated.spec.ts:63:1 › actual simulation drives trends and point bindings; FDD explains three states (5.5s)
+  ✓  24 tests/browser/labs.spec.ts:104:1 › lab: trace Brick, FDD, graphics, and function bindings to the loaded graph (1.7s)
+  ✓  25 tests/browser/generated.spec.ts:92:1 › unsupported water topology reports diagnostics instead of a fabricated trend (3.7s)
+  ✓  26 tests/browser/labs.spec.ts:128:1 › lab: run the physical reference simulation and change the outdoor-air fraction (5.1s)
+  ✓  27 tests/browser/generated.spec.ts:110:1 › stopping a pending simulation terminates it and permits a fresh run (2.8s)
+  ✓  28 tests/browser/labs.spec.ts:152:1 › lab: run the branched example and change an explicit air split (6.5s)
+
+  1 skipped
+  27 passed (26.5s)

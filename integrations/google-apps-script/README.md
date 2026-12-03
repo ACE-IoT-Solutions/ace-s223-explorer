@@ -4,7 +4,10 @@ This optional Google Apps Script endpoint records a completed quiz round in a de
 
 The portal has a consent-bound delivery adapter. With no configured endpoint,
 practice remains in the browser. Client and receiver behavior are verified with
-mocked requests; no live spreadsheet endpoint has been deployed or tested.
+mocked requests and a real 1.2.0 deployment. The real browser probe received a
+matching acknowledgement and a duplicate retry without adding a second record;
+see `verification/receiver-live-delivery.json`. The user supplied the endpoint,
+which is stored as the repository Actions secret.
 
 ## Configure and deploy
 
@@ -16,7 +19,8 @@ mocked requests; no live spreadsheet endpoint has been deployed or tested.
 
 Set `VITE_QUIZ_RESULTS_ENDPOINT` in `web/.env.local` for a local build, using
 `web/.env.example` as the template. Use an HTTPS
-`https://script.google.com/macros/s/DEPLOYMENT_ID/exec` URL; editor `/dev` URLs,
+`https://script.google.com/macros/s/DEPLOYMENT_ID/exec` URL or its Workspace form
+`https://script.google.com/a/macros/DOMAIN/s/DEPLOYMENT_ID/exec`; editor `/dev` URLs,
 credentials, query parameters and other hosts are rejected. Restart Vite or rebuild
 after changing the URL. The URL is public collection configuration, not a secret.
 The Pages build uses the repository Actions secret `QUIZ_RESULTS_ENDPOINT` only
@@ -53,4 +57,4 @@ Send a form field named `payload` containing JSON. Version 1 requires `appId: "a
 
 The receiver stores the submitted answers and score as provided after validating their structure and internal consistency. It does not have the question bank or answer key and does not independently rescore. It serializes writes under a script lock and deduplicates by session ID. A retry receives `{ok:true, duplicate:true, ...}` and does not add a second row. Successful first receipt returns a readable confirmation. Rejections return `{ok:false,error:string}`.
 
-The email and consent fields make this a personal-data collection endpoint. Add a privacy notice suitable for the deployment and configure its URL in the client. Set spreadsheet sharing and web-app access deliberately. No Apps Script deployment or Sheet has been created from this repository; deployment, access settings, and endpoint configuration remain operator steps.
+The email and consent fields make this a personal-data collection endpoint. Add a privacy notice suitable for the deployment and configure its URL in the client. Set spreadsheet sharing and web-app access deliberately. The user owns deployment and access settings. The verified deployment retains current-sheet-only access.

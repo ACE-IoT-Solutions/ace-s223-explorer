@@ -33,3 +33,10 @@ full reference runtime gate on Linux remains the release acceptance measurement.
 Two forced Rust 1.85 build-script reruns produced the same 6,183,835-byte
 artifact SHA-256:
 `51a91bf333e975ffaa97c44e149f093d406fc04c6ea6f7bcc54d8d6d48d81bea`.
+
+The current production source exported through the Rust 1.85 engine is
+independently isomorphic to Jena's direct union of all five raw pinned documents:
+141,904 triples on each side. This compares the complete graph, including literal
+terms and blank-node structure. [Jena result](bulk-closure-jena.json).
+The performance-only candidate also passed both Linux CI jobs; actual cold
+reference validation took 1,374 ms. [Runtime evidence](ci-bulk-runtime.json).

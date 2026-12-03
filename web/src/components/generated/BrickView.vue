@@ -6,7 +6,7 @@ const props = defineProps<{ brick: BrickArtifact }>();
 const collapsed = ref(true);
 const shortIri = (value: string) => value.split(/[\/#]/).filter(Boolean).at(-1) ?? value;
 const containers = computed(() => props.brick.containers);
-const groupedIds = computed(() => new Set(containers.value.flatMap((container) => container.members)));
+const groupedIds = computed(() => new Set(containers.value.flatMap((container) => [container.sourceId, ...container.members])));
 const ungrouped = computed(() => props.brick.entities.filter((entity) => !groupedIds.value.has(entity.sourceId)));
 </script>
 

@@ -15,5 +15,9 @@ All 15 web unit/client/content/receiver checks pass, including exact manifest
 scope, annotation, no broader access methods, normal bound-workbook writes,
 missing-binding failure, ignored visitor workbook IDs, real client payloads,
 locking and deduplication. See `receiver-currentonly-tests.log` and `AGENTS.md`.
-These are local mock checks. Live Google Sheets verification awaits the user's
-newly deployed `/exec` URL; no live write is claimed.
+The deployed 1.2.0 receiver also passed actual browser delivery and an identical
+session retry: both acknowledgements were readable and matched the session, with
+`duplicate:false` then `duplicate:true`. Exactly one intentional synthetic record
+was submitted. See `receiver-live-health.json` and `receiver-live-delivery.json`.
+The endpoint is stored as the GitHub repository secret `QUIZ_RESULTS_ENDPOINT`;
+its value is not included in these evidence files.

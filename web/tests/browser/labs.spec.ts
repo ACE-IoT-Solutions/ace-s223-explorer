@@ -96,7 +96,7 @@ test('lab: inspect authored, inferred, and report RDF as separate downloads', as
   }
   expect(outputs['asserted-model.ttl']).toContain('s223');
   expect(outputs['inferred-model.ttl']).toContain('http://data.ashrae.org/standard223#connectedTo');
-  expect(outputs['inferred-model.ttl'].split('\n').filter(line => / \.$/.test(line.trim()))).toHaveLength(238);
+  expect(outputs['inferred-model.ttl'].split('\n').filter(line => / \.$/.test(line.trim()))).toHaveLength(223);
   expect(outputs['validation-report.ttl']).toContain('ValidationReport');
   expect(outputs['asserted-model.ttl']).not.toBe(outputs['inferred-model.ttl']);
 });
@@ -121,7 +121,7 @@ test('lab: trace Brick, FDD, graphics, and function bindings to the loaded graph
   await expect(bindings).toContainText('u_m');
   await expect(bindings).toContainText('y');
   await expect(bindings).toContainText('cooling-valve-command');
-  await expect(brick).toContainText('AHU');
+  await expect(brick.locator('.brick-container').filter({ hasText: 'ahu' })).toContainText('System');
   await expect(brick).toContainText('1.5.0');
 });
 

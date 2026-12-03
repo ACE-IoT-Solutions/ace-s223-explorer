@@ -1,17 +1,31 @@
-# Cold-start performance candidate
+# Cold-start performance verification
 
 The initial Linux Node 22.23.5 checks failed the unchanged 2,000 ms cold
 validation budget (2,333 ms in checks; 3,110 ms in deploy). Native checks passed.
 The complete first failure log is `ci-initial-cold-budget-failure.log`.
 
-The selected production change enables fat LTO and one codegen unit only in
+The first candidate enabled fat LTO and one codegen unit only in
 `scripts/build-wasm.sh`, and replaces applicability-class metadata collection
 with indexed graph lookups. The metadata remains an applicability indicator;
 it does not select or filter validation shapes. Full source loading, compilation,
 inference, validation, all severities, and report construction remain timed.
-No vendor or source-parser changes were selected.
+That candidate did not change vendor code or source parsing. Its subsequent
+Linux run at commit `642510c` failed at 3,101 ms cold / 688 ms warm, despite the
+local results below. It is not a release acceptance result.
 
-## Local evidence
+The next candidate, commit `4254e71719dbef0d7cdc594c0df80df0de5acfb2`, adds
+[build-validated complete source loading](official-source-artifact.md) and
+additive bulk graph constructors. It retains all five pinned documents and the
+full 141,904-triple source graph. Its fresh Linux run is
+[46992568900](https://github.com/ACE-IoT-Solutions/ace-s223-explorer/actions/runs/46992568900).
+Both native and actual WASM jobs passed. Cold reference compilation/validation
+took 1,374 ms, warm Turtle validation 393 ms, and initialization 37 ms; gzip
+size was 3,573,143 bytes. Native artifact and simulation parity also passed.
+[Runtime record](ci-bulk-runtime.json), [verbatim WASM job log](ci-bulk-wasm.log).
+Final System fixtures and the hosted browser require their own acceptance
+measurements.
+
+## Historical LTO candidate: local evidence
 
 Actual Rust 1.85 checks pass 105 tests, formatting, generated contract drift,
 crate boundaries, and the WASM target (`cold-candidate-rust.log`). The new test
@@ -61,8 +75,8 @@ npx --yes --package=node@22.23.5 node scripts/check-published-models.mjs
 ```
 
 The isolated `spikes/cold-bulk` and `spikes/cold-source` experiments document
-possible further phase improvements and their costs. They are not production
-dependencies. The selected patch keeps the existing RDF parser and all six
-incremental dataset indexes.
+the phase improvements that informed the next candidate. Production now loads
+the full build-generated artifact using additive bulk constructors for all six
+dataset indexes; existing insertion and `FromIterator` behavior is unchanged.
 
 Fresh Linux CI must still pass the original runtime budget before release.

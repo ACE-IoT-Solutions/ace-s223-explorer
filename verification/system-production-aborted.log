@@ -1,0 +1,52 @@
+[WebServer] (node:39372) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 34 tests using 1 worker
+
+(node:39375) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/browser/accessibility.spec.ts:4:1 › published portal views satisfy automated WCAG A/AA checks (4.3s)
+  ✘   2 tests/browser/branched.spec.ts:4:1 › branched network has independent traces, editable assumptions and narrow-screen balances (3.6s)
+
+
+  1) tests/browser/branched.spec.ts:4:1 › branched network has independent traces, editable assumptions and narrow-screen balances 
+
+    Test was interrupted.
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('.simulation-panel [role="status"]')
+    Expected: "Simulation complete"
+    Received: "Running simulation"
+
+    Call log:
+      - Expect "toHaveText" locator('.simulation-panel [role="status"]') with timeout 5000ms
+      - waiting for locator('.simulation-panel [role="status"]')
+        5 × locator resolved to <span role="status" class="status-pill">Running simulation</span>
+          - unexpected value "Running simulation"
+      - Test ended.
+
+
+      12 |   await expect(page.locator('.project-name')).toContainText('Parallel coil');
+      13 |   await page.getByRole('button', { name: 'Run simulation', exact: true }).click();
+    > 14 |   await expect(page.locator('.simulation-panel [role="status"]')).toHaveText('Simulation complete');
+         |                                                                   ^
+      15 |   const first = page.locator('.property-trace[data-property="supply-temp"]');
+      16 |   const second = page.locator('.property-trace[data-property="branch-2-temp"]');
+      17 |   await expect(first).toBeVisible();
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/branched.spec.ts:14:67
+
+    Error Context: test-results/branched-branched-network--aee23--and-narrow-screen-balances/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/branched-branched-network--aee23--and-narrow-screen-balances/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/branched-branched-network--aee23--and-narrow-screen-balances/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 interrupted
+    tests/browser/branched.spec.ts:4:1 › branched network has independent traces, editable assumptions and narrow-screen balances 
+  32 did not run
+  1 passed (9.3s)
