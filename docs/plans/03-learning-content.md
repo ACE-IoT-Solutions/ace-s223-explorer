@@ -2,9 +2,10 @@
 
 This implementation plan follows [the source plan](source-plan.md) and the
 [shared roadmap](README.md). Content is original explanation, not standard text.
-C0–C6 authored material is aligned with the supported A9 network scope and final
-System-only reference model. The updated source gate is recorded separately from
-the root/B-owned final rebuilt System browser gate. Both browser and hosted gates now pass; the release manifest records their evidence.
+C0–C6 authored material is aligned with the supported A9 network scope and current
+physical-AHU reference model. The updated source gate is recorded separately from
+the root/B-owned final rebuilt physical-AHU browser and hosted gates. Their prior
+System-only successes are historical evidence, not proof of this changed source.
 Passing a content schema check is not proof that its technical claims are right.
 
 ## C0 — Curriculum, sources and reference model
@@ -56,7 +57,7 @@ Goal: connect S223 Functions/property bindings to CDL artifacts and a physical l
   and perturbed closed-loop reference simulation in actual Chromium workers.
 - [x] Complete the joint A9/C rebuilt-module browser gate for the revised branched
   lab: explicit air split perturbation, property traces, local ledgers and boundaries.
-  Final System browser reproduction also passes in development, production,
+  The prior System-only browser reproduction passed in development, production,
   and the hosted portal; see `verification/release-live.json`.
 Acceptance: labs are repeatable in the portal, distinguish model/controller/plant,
 and identify unsupported topologies. Risks: suggesting current functionality that
@@ -72,7 +73,7 @@ Goal: provide 60+ varied reviewed questions and durable consent-gated results.
   validation, consent checks, deduplication and readable acknowledgement.
 - [x] Mock-test receiver success/failure/deduplication without remote writes.
 Acceptance: 15-question rounds exercise all 93 questions; revised meaning has
-individual revision updates and bank release 4. Mocked remote delivery requires a
+individual revision updates and bank release 5. Mocked remote delivery requires a
 matching readable reply. Local-only use remains available. The user-deployed current-sheet-only receiver
 has real browser acknowledgement/duplicate evidence; hosted portal delivery is
 covered by the root-owned release gate.
@@ -89,16 +90,19 @@ Goal: verify the learning portal as a reader sees it.
 Acceptance: all lesson/term/source links resolve, quiz reviews match the bank,
 no empty content routes, runtime workflows match the teaching, and C evidence is current. Hosted launch and current-sheet-only receiver delivery also pass; their evidence is recorded independently of content checks in `verification/release-live.json`. Risks: a green schema test hiding factual mistakes.
 
-## Final System-model alignment
+## Final physical-assembly alignment
 
 - Ten lessons, 63 glossary terms, five labs and 93 questions remain cross-linked.
-- Logical `System`/`hasMember` is distinct from physical AirHandlingUnit Equipment
-  and `contains`/`mapsTo`; the default has no aggregate AHU Equipment node.
-- Reference and branched source oracle results are respectively 223 and 415 inferred
-  triples with zero findings. The fan owns the measured temperature; the logical
-  System owns its setpoint and hosts the Function.
-- Brick System/REC includes is graph-derived, without manual Brick containers.
-- Bank 4 revises only `editor-construct-boundary` to revision 2. Existing physical
-  AirHandlingUnit examples remain valid optional patterns.
-- Final System browser reproduction passes: 34 development and 33 production/live
-  checks, with hosted receipt and duplicate retry confirmed independently.
+- Default AHU is physical AirHandlingUnit Equipment with eight direct contained
+  components, including its valve; the branch has sixteen including both valves.
+  Child interfaces map to AHU boundary ports. Pump, VAV and served zone stay outside.
+- Logical System/hasMember remains separately supported in the retained system-only
+  example. AirHandlingUnit is not a subclass of System; visual framing proves neither
+  containment nor membership without the corresponding graph relationship.
+- Reference measured temperature, setpoint and Function host belong to physical AHU;
+  branch measurements belong to fan/fan-2 and control hosts remain AHU.
+- Brick AHU/hasPart is graph-derived, without manual Brick containers.
+- Bank 5 revises only `editor-construct-boundary` to revision 3.
+- Current native profile checks report reference 236 and branched 428 inferred
+  triples, zero findings. Independent oracles and rebuilt browser/hosting gates are
+  root-owned and must be recorded separately from source/content checks.

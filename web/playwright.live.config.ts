@@ -7,7 +7,7 @@ if (!baseURL || new URL(baseURL).protocol !== 'https:') {
 
 export default defineConfig({
   testDir: './tests/browser',
-  testMatch: ['editor.spec.ts', 'editor-advanced.spec.ts', 'canvas-drag.spec.ts', 'canvas-grid.spec.ts', 'systems.spec.ts', 'generated.spec.ts', 'branched.spec.ts', 'accessibility.spec.ts', 'learning.spec.ts', 'labs.spec.ts'],
+  testMatch: ['editor.spec.ts', 'editor-advanced.spec.ts', 'canvas-drag.spec.ts', 'canvas-grid.spec.ts', 'systems.spec.ts', 'physical-assemblies.spec.ts', 'brick-drag.spec.ts', 'generated.spec.ts', 'branched.spec.ts', 'accessibility.spec.ts', 'learning.spec.ts', 'labs.spec.ts'],
   fullyParallel: false,
   use: { baseURL, browserName: 'chromium', trace: 'retain-on-failure' },
 });

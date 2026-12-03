@@ -1,0 +1,89 @@
+[WebServer] (node:79547) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:79571) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 40 tests using 1 worker
+
+(node:79574) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/browser/accessibility.spec.ts:4:1 › published portal views satisfy automated WCAG A/AA checks (4.0s)
+  ✓   2 tests/browser/branched.spec.ts:4:1 › branched network has independent traces, editable assumptions and narrow-screen balances (7.4s)
+  ✓   3 tests/browser/brick-drag.spec.ts:10:1 › Brick overlay stays active and follows the current draft through drag, regeneration, undo, and redo (4.3s)
+  ✓   4 tests/browser/canvas-drag.spec.ts:47:3 › drag keeps fan ports and line anchors attached across camera transforms (2.2s)
+  ✓   5 tests/browser/canvas-drag.spec.ts:47:3 › drag keeps zone-air-space ports and line anchors attached across camera transforms (2.2s)
+  ✓   6 tests/browser/canvas-drag.spec.ts:86:1 › all four water coil connection anchors stay on their matching card ports (1.5s)
+  ✓   7 tests/browser/canvas-grid.spec.ts:3:1 › canvas grid covers the visible SVG viewport through pan, zoom, and resize (1.7s)
+  ✓   8 tests/browser/editor-advanced.spec.ts:11:1 › author properties, control bindings, zones, routes, drag and undo (2.3s)
+  ✓   9 tests/browser/editor-advanced.spec.ts:82:1 › uneditable Turtle remains visible and downloadable as a read-only graph (1.7s)
+  ✘  10 tests/browser/editor-advanced.spec.ts:110:1 › compiled Turtle reimports as the editable project model (8.6s)
+(node:79612) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  11 tests/browser/editor-advanced.spec.ts:139:1 › readonly RDF runs official semantic constraints and exports the report (1.6s)
+  ✓  12 tests/browser/editor.spec.ts:11:1 › author topology with actual Rust worker, export, undo, and restore (3.2s)
+  ✓  13 tests/browser/editor.spec.ts:55:1 › bad imports preserve current project; Rust diagnostics focus a broken connection (1.5s)
+  ✓  14 tests/browser/editor.spec.ts:77:1 › all portal routes work on a narrow screen without horizontal page overflow (225ms)
+  ✓  15 tests/browser/editor.spec.ts:89:1 › editor dialogs keep keyboard focus inside and restore the trigger on Escape (1.3s)
+  ✓  16 tests/browser/generated.spec.ts:15:1 › learning loads without WASM and direct generated startup restores the saved model first (3.0s)
+  ✓  17 tests/browser/generated.spec.ts:33:1 › graph-derived Brick, graphic, and control exports track model edits (3.2s)
+  ✓  18 tests/browser/generated.spec.ts:63:1 › actual simulation drives trends and point bindings; FDD explains three states (5.5s)
+  ✓  19 tests/browser/generated.spec.ts:92:1 › unsupported water topology reports diagnostics instead of a fabricated trend (2.9s)
+  ✓  20 tests/browser/generated.spec.ts:110:1 › stopping a pending simulation terminates it and permits a fresh run (2.5s)
+  ✓  21 tests/browser/labs.spec.ts:16:1 › lab: recover the supported model and preserve an arbitrary imported graph (3.0s)
+  ✓  22 tests/browser/labs.spec.ts:47:1 › lab: load the reference and trace graph topology independently of layout (3.5s)
+  ✓  23 tests/browser/labs.spec.ts:77:1 › lab: inspect authored, inferred, and report RDF as separate downloads (1.7s)
+  ✓  24 tests/browser/labs.spec.ts:104:1 › lab: trace Brick, FDD, graphics, and function bindings to the loaded graph (1.8s)
+  ✓  25 tests/browser/labs.spec.ts:128:1 › lab: run the physical reference simulation and change the outdoor-air fraction (4.3s)
+  ✓  26 tests/browser/labs.spec.ts:152:1 › lab: run the branched example and change an explicit air split (6.3s)
+  ✓  27 tests/browser/learning.spec.ts:9:1 › all authored lessons render, deep links select the lesson, and completion persists (1.1s)
+  ✓  28 tests/browser/learning.spec.ts:34:1 › glossary search and related lesson links lead to the authored explanation (298ms)
+  ✓  29 tests/browser/learning.spec.ts:50:1 › consent gate, sourced answer review and a persisted fifteen-question round respect collection mode (2.0s)
+  ✓  30 tests/browser/learning.spec.ts:101:1 › completed remote-mode rounds require a matching acknowledgement and retry the same session (1.9s)
+  ✓  31 tests/browser/physical-assemblies.spec.ts:98:1 › default AHU physical frame owns real ports, semantic data, and the nested VAV assembly (1.3s)
+  ✓  32 tests/browser/physical-assemblies.spec.ts:133:1 › physical assembly drag moves nested descendants once and one undo restores all geometry (2.0s)
+  ✓  33 tests/browser/physical-assemblies.spec.ts:191:1 › nested VAV maps an external endpoint to the AHU frame and an internal endpoint to the VAV frame (1.6s)
+  ✓  34 tests/browser/physical-assemblies.spec.ts:212:1 › physical containment and mapsTo authoring retain semantic data and provide keyboard and coordinate movement (1.9s)
+  ✓  35 tests/browser/physical-assemblies.spec.ts:263:1 › native physical graphic keeps measured and setpoint header readings clear of its first contained symbol (2.9s)
+  ✓  36 tests/browser/systems.spec.ts:26:1 › reference System frame encloses its logical members without a duplicate AHU card (1.5s)
+  ✓  37 tests/browser/systems.spec.ts:57:1 › System header drag moves transitive cards once and records one undoable edit at transformed camera scale (1.8s)
+  ✓  38 tests/browser/systems.spec.ts:149:1 › moving a System member recomputes its frame, boundary anchor, and continuation (1.6s)
+  ✓  39 tests/browser/systems.spec.ts:185:1 › new Systems editor groups logical members and keeps boundary connection endpoint physical (2.1s)
+  ✓  40 tests/browser/systems.spec.ts:236:1 › generated System frame shows its System-owned setpoint only after a matching simulation sample (3.1s)
+
+
+  1) tests/browser/editor-advanced.spec.ts:110:1 › compiled Turtle reimports as the editable project model 
+
+    Error: expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.equipment-card[data-target="ahu"]')
+    Expected pattern: /selected/
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveClass" locator('.equipment-card[data-target="ahu"]') with timeout 5000ms
+      - waiting for locator('.equipment-card[data-target="ahu"]')
+
+
+      133 |   const focusedId = sourceId?.split(':').at(-1)
+      134 |   const focusedSelector = restored.systems?.some((system: { id: string }) => system.id === focusedId) ? `.system-frame[data-system-id="${focusedId}"]` : `.equipment-card[data-target="${focusedId}"]`
+    > 135 |   await expect(page.locator(focusedSelector)).toHaveClass(/selected/)
+          |                                               ^
+      136 | })
+      137 |
+      138 |
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/editor-advanced.spec.ts:135:47
+
+    Error Context: test-results/editor-advanced-compiled-T-fdc41--the-editable-project-model/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/editor-advanced-compiled-T-fdc41--the-editable-project-model/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/editor-advanced-compiled-T-fdc41--the-editable-project-model/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/editor-advanced.spec.ts:110:1 › compiled Turtle reimports as the editable project model 
+  39 passed (1.8m)

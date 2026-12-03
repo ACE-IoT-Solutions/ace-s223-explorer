@@ -1,0 +1,818 @@
+﻿2026-12-03T14:48:18.9855405Z Current runner version: '2.338.2'
+2026-12-03T14:48:18.9881486Z ##[group]Runner Image Provisioner
+2026-12-03T14:48:18.9882293Z Hosted Compute Agent
+2026-12-03T14:48:18.9882827Z Version: 20261111.635
+2026-12-03T14:48:18.9883346Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T14:48:18.9884038Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T14:48:18.9884610Z Worker ID: {849a6ae5-e76c-4a77-9117-1e321978f8c9}
+2026-12-03T14:48:18.9885464Z Region: eastus2
+2026-12-03T14:48:18.9885971Z Cloud: Azure
+2026-12-03T14:48:18.9886413Z ##[endgroup]
+2026-12-03T14:48:18.9887788Z ##[group]Operating System
+2026-12-03T14:48:18.9888323Z Ubuntu
+2026-12-03T14:48:18.9888839Z 26.04.1
+2026-12-03T14:48:18.9889327Z LTS
+2026-12-03T14:48:18.9889757Z ##[endgroup]
+2026-12-03T14:48:18.9890287Z ##[group]Runner Image
+2026-12-03T14:48:18.9890799Z Image: ubuntu-26.04
+2026-12-03T14:48:18.9891337Z Version: 20261122.9.1
+2026-12-03T14:48:18.9892459Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-03T14:48:18.9894239Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-12-03T14:48:18.9895262Z ##[endgroup]
+2026-12-03T14:48:18.9896358Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T14:48:18.9898414Z Contents: read
+2026-12-03T14:48:18.9898978Z Metadata: read
+2026-12-03T14:48:18.9899465Z ##[endgroup]
+2026-12-03T14:48:18.9901651Z Secret source: Actions
+2026-12-03T14:48:18.9902555Z Cache mode: write
+2026-12-03T14:48:18.9903255Z Prepare workflow directory
+2026-12-03T14:48:19.0196894Z Prepare all required actions
+2026-12-03T14:48:19.0243365Z Getting action download info
+2026-12-03T14:48:19.3165993Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-03T14:48:19.3948195Z Download action repository 'dtolnay/rust-toolchain@stable' (SHA:39008827e6b4319a349e9a42dfc90579dd25f1ca)
+2026-12-03T14:48:19.4911294Z Download action repository 'Swatinem/rust-cache@v2' (SHA:d1527c8f67ef9af357290475d4af4b0fab8f12e0)
+2026-12-03T14:48:19.7141294Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-03T14:48:19.8818694Z Complete job name: wasm
+2026-12-03T14:48:19.9340230Z ##[group]Run actions/checkout@v4
+2026-12-03T14:48:19.9340649Z with:
+2026-12-03T14:48:19.9340923Z   repository: ACE-IoT-Solutions/ace-s223-explorer
+2026-12-03T14:48:19.9343182Z   token: ***
+2026-12-03T14:48:19.9343414Z   ssh-strict: true
+2026-12-03T14:48:19.9343646Z   ssh-user: git
+2026-12-03T14:48:19.9343887Z   persist-credentials: true
+2026-12-03T14:48:19.9344149Z   clean: true
+2026-12-03T14:48:19.9344399Z   sparse-checkout-cone-mode: true
+2026-12-03T14:48:19.9344681Z   fetch-depth: 1
+2026-12-03T14:48:19.9345046Z   fetch-tags: false
+2026-12-03T14:48:19.9345286Z   show-progress: true
+2026-12-03T14:48:19.9345530Z   lfs: false
+2026-12-03T14:48:19.9345754Z   submodules: false
+2026-12-03T14:48:19.9345999Z   set-safe-directory: true
+2026-12-03T14:48:19.9346277Z   allow-unsafe-pr-checkout: false
+2026-12-03T14:48:19.9346649Z ##[endgroup]
+2026-12-03T14:48:20.1219852Z Syncing repository: ACE-IoT-Solutions/ace-s223-explorer
+2026-12-03T14:48:20.1221128Z ##[group]Getting Git version info
+2026-12-03T14:48:20.1221760Z Working directory is '/home/runner/work/ace-s223-explorer/ace-s223-explorer'
+2026-12-03T14:48:20.1222371Z [command]/usr/bin/git version
+2026-12-03T14:48:20.1222642Z git version 2.56.1
+2026-12-03T14:48:20.1231580Z ##[endgroup]
+2026-12-03T14:48:20.1240537Z Temporarily overriding HOME='/home/runner/work/_temp/8dfc993f-e397-446b-983a-9b74ad09e74a' before making global git config changes
+2026-12-03T14:48:20.1241677Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T14:48:20.1243589Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ace-s223-explorer/ace-s223-explorer
+2026-12-03T14:48:20.1289716Z Deleting the contents of '/home/runner/work/ace-s223-explorer/ace-s223-explorer'
+2026-12-03T14:48:20.1291756Z ##[group]Initializing the repository
+2026-12-03T14:48:20.1294709Z [command]/usr/bin/git init /home/runner/work/ace-s223-explorer/ace-s223-explorer
+2026-12-03T14:48:20.1361573Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T14:48:20.1362128Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T14:48:20.1368955Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T14:48:20.1369580Z hint: call:
+2026-12-03T14:48:20.1369912Z hint:
+2026-12-03T14:48:20.1370291Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T14:48:20.1370624Z hint:
+2026-12-03T14:48:20.1370935Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T14:48:20.1371425Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T14:48:20.1371818Z hint:
+2026-12-03T14:48:20.1372049Z hint: 	git branch -m <name>
+2026-12-03T14:48:20.1372304Z hint:
+2026-12-03T14:48:20.1372636Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T14:48:20.1373212Z Initialized empty Git repository in /home/runner/work/ace-s223-explorer/ace-s223-explorer/.git/
+2026-12-03T14:48:20.1375825Z [command]/usr/bin/git remote add origin https://github.com/ACE-IoT-Solutions/ace-s223-explorer
+2026-12-03T14:48:20.1413466Z ##[endgroup]
+2026-12-03T14:48:20.1413893Z ##[group]Disabling automatic garbage collection
+2026-12-03T14:48:20.1415439Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T14:48:20.1440342Z ##[endgroup]
+2026-12-03T14:48:20.1440926Z ##[group]Setting up auth
+2026-12-03T14:48:20.1444371Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T14:48:20.1468872Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T14:48:20.1780837Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T14:48:20.1806056Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T14:48:20.2010870Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T14:48:20.2036265Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T14:48:20.2298443Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T14:48:20.2300071Z ##[endgroup]
+2026-12-03T14:48:20.2300468Z ##[group]Fetching the repository
+2026-12-03T14:48:20.2301173Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +bdd0a6fbed2b27437b25d3f8a06d0d3c6b851cbb:refs/remotes/origin/main
+2026-12-03T14:48:20.8480805Z From https://github.com/ACE-IoT-Solutions/ace-s223-explorer
+2026-12-03T14:48:20.8481529Z  * [new ref]         bdd0a6fbed2b27437b25d3f8a06d0d3c6b851cbb -> origin/main
+2026-12-03T14:48:20.8483556Z ##[endgroup]
+2026-12-03T14:48:20.8484143Z ##[group]Determining the checkout info
+2026-12-03T14:48:20.8485734Z ##[endgroup]
+2026-12-03T14:48:20.8489329Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T14:48:20.8529365Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T14:48:20.8552092Z ##[group]Checking out the ref
+2026-12-03T14:48:20.8554253Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-03T14:48:20.9558063Z Switched to a new branch 'main'
+2026-12-03T14:48:20.9559678Z branch 'main' set up to track 'origin/main'.
+2026-12-03T14:48:20.9570734Z ##[endgroup]
+2026-12-03T14:48:20.9611735Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T14:48:20.9633172Z bdd0a6fbed2b27437b25d3f8a06d0d3c6b851cbb
+2026-12-03T14:48:21.0072530Z ##[group]Run dtolnay/rust-toolchain@stable
+2026-12-03T14:48:21.0073484Z with:
+2026-12-03T14:48:21.0074049Z   toolchain: 1.85.0
+2026-12-03T14:48:21.0074671Z   targets: wasm32-unknown-unknown
+2026-12-03T14:48:21.0075460Z ##[endgroup]
+2026-12-03T14:48:21.0133250Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+2026-12-03T14:48:21.0183478Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-03T14:48:21.0184303Z [36;1mif [[ -z $toolchain ]]; then[0m
+2026-12-03T14:48:21.0185570Z [36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070[0m
+2026-12-03T14:48:21.0186774Z [36;1m  echo "'toolchain' is a required input" >&2[0m
+2026-12-03T14:48:21.0187513Z [36;1m  exit 1[0m
+2026-12-03T14:48:21.0188303Z [36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then[0m
+2026-12-03T14:48:21.0189259Z [36;1m  if [[ Linux == macOS ]]; then[0m
+2026-12-03T14:48:21.0190465Z [36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-03T14:48:21.0191642Z [36;1m  else[0m
+2026-12-03T14:48:21.0192571Z [36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-03T14:48:21.0193656Z [36;1m  fi[0m
+2026-12-03T14:48:21.0194384Z [36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then[0m
+2026-12-03T14:48:21.0195702Z [36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT[0m
+2026-12-03T14:48:21.0196739Z [36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then[0m
+2026-12-03T14:48:21.0197891Z [36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT[0m
+2026-12-03T14:48:21.0199003Z [36;1melse[0m
+2026-12-03T14:48:21.0199538Z [36;1m  delimiter=EOF[0m
+2026-12-03T14:48:21.0200280Z [36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done[0m
+2026-12-03T14:48:21.0201417Z [36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT[0m
+2026-12-03T14:48:21.0202386Z [36;1mfi[0m
+2026-12-03T14:48:21.0232741Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T14:48:21.0233525Z env:
+2026-12-03T14:48:21.0234025Z   toolchain: 1.85.0
+2026-12-03T14:48:21.0234559Z ##[endgroup]
+2026-12-03T14:48:21.0326475Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=19]
+2026-12-03T14:48:21.0331893Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+2026-12-03T14:48:21.0365650Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+2026-12-03T14:48:21.0366672Z [36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV[0m
+2026-12-03T14:48:21.0390649Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T14:48:21.0391395Z ##[endgroup]
+2026-12-03T14:48:21.0445148Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=11]
+2026-12-03T14:48:21.0449084Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+2026-12-03T14:48:21.0480625Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-03T14:48:21.0481424Z [36;1mif ! command -v rustup &>/dev/null; then[0m
+2026-12-03T14:48:21.0482937Z [36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y[0m
+2026-12-03T14:48:21.0484419Z [36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH[0m
+2026-12-03T14:48:21.0485306Z [36;1mfi[0m
+2026-12-03T14:48:21.0508459Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T14:48:21.0509196Z env:
+2026-12-03T14:48:21.0509685Z   CARGO_HOME: /home/runner/.cargo
+2026-12-03T14:48:21.0510278Z ##[endgroup]
+2026-12-03T14:48:21.0560360Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=10]
+2026-12-03T14:48:21.0564434Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+2026-12-03T14:48:21.0573404Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-03T14:48:21.0584700Z ##[start-action display=rustup toolchain install 1.85.0;id=__dtolnay_rust-toolchain.__run_4]
+2026-12-03T14:48:21.0609221Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-03T14:48:21.0610543Z [36;1mset -f  # split targets and components on commas and whitespace, without glob expansion[0m
+2026-12-03T14:48:21.0611472Z [36;1mflags=()[0m
+2026-12-03T14:48:21.0612116Z [36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done[0m
+2026-12-03T14:48:21.0613014Z [36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done[0m
+2026-12-03T14:48:21.0614073Z [36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi[0m
+2026-12-03T14:48:21.0615120Z [36;1mlog=$(mktemp)[0m
+2026-12-03T14:48:21.0615676Z [36;1mtrap 'rm -f "$log"' EXIT[0m
+2026-12-03T14:48:21.0616288Z [36;1mfor attempt in 1 2 3 4 5; do[0m
+2026-12-03T14:48:21.0617463Z [36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then[0m
+2026-12-03T14:48:21.0618622Z [36;1m    break[0m
+2026-12-03T14:48:21.0619132Z [36;1m  else[0m
+2026-12-03T14:48:21.0619701Z [36;1m    status=$?[0m
+2026-12-03T14:48:21.0620229Z [36;1m  fi[0m
+2026-12-03T14:48:21.0620897Z [36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \[0m
+2026-12-03T14:48:21.0622040Z [36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then[0m
+2026-12-03T14:48:21.0623026Z [36;1m    exit "$status"[0m
+2026-12-03T14:48:21.0623586Z [36;1m  fi[0m
+2026-12-03T14:48:21.0624390Z [36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2[0m
+2026-12-03T14:48:21.0625415Z [36;1m  sleep 30[0m
+2026-12-03T14:48:21.0625920Z [36;1mdone[0m
+2026-12-03T14:48:21.0648268Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T14:48:21.0648987Z env:
+2026-12-03T14:48:21.0649496Z   CARGO_HOME: /home/runner/.cargo
+2026-12-03T14:48:21.0650080Z   toolchain: 1.85.0
+2026-12-03T14:48:21.0650611Z   targets: wasm32-unknown-unknown
+2026-12-03T14:48:21.0651186Z   components: 
+2026-12-03T14:48:21.0651694Z   RUSTUP_PERMIT_COPY_RENAME: 1
+2026-12-03T14:48:21.0652262Z ##[endgroup]
+2026-12-03T14:48:21.1050189Z info: syncing channel updates for 1.85.0-x86_64-unknown-linux-gnu
+2026-12-03T14:48:21.2366538Z info: latest update on 2025-02-20 for version 1.85.0 (4d91de4e4 2025-02-17)
+2026-12-03T14:48:21.2367580Z info: downloading 4 components
+2026-12-03T14:48:27.7357578Z 
+2026-12-03T14:48:27.7419034Z   1.85.0-x86_64-unknown-linux-gnu installed - rustc 1.85.0 (4d91de4e4 2025-02-17)
+2026-12-03T14:48:27.7419392Z 
+2026-12-03T14:48:27.7645745Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=6705]
+2026-12-03T14:48:27.7653347Z ##[start-action display=rustup default 1.85.0;id=__dtolnay_rust-toolchain.__run_5]
+2026-12-03T14:48:27.7669540Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-03T14:48:27.7669790Z [36;1mrustup default "$toolchain" --force-non-host[0m
+2026-12-03T14:48:27.7696880Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T14:48:27.7697058Z env:
+2026-12-03T14:48:27.7697180Z   CARGO_HOME: /home/runner/.cargo
+2026-12-03T14:48:27.7697321Z   toolchain: 1.85.0
+2026-12-03T14:48:27.7697446Z ##[endgroup]
+2026-12-03T14:48:27.7771270Z info: using existing install for 1.85.0-x86_64-unknown-linux-gnu
+2026-12-03T14:48:27.7776702Z info: default toolchain set to 1.85.0-x86_64-unknown-linux-gnu
+2026-12-03T14:48:27.7776887Z 
+2026-12-03T14:48:27.7834219Z   1.85.0-x86_64-unknown-linux-gnu unchanged - rustc 1.85.0 (4d91de4e4 2025-02-17)
+2026-12-03T14:48:27.7834407Z 
+2026-12-03T14:48:27.7848922Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=19]
+2026-12-03T14:48:27.7851674Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+2026-12-03T14:48:27.7866190Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-03T14:48:27.7866676Z [36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')[0m
+2026-12-03T14:48:27.7867037Z [36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')[0m
+2026-12-03T14:48:27.7867316Z [36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT[0m
+2026-12-03T14:48:27.7890757Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T14:48:27.7890937Z env:
+2026-12-03T14:48:27.7891067Z   CARGO_HOME: /home/runner/.cargo
+2026-12-03T14:48:27.7891220Z   toolchain: 1.85.0
+2026-12-03T14:48:27.7891345Z ##[endgroup]
+2026-12-03T14:48:27.8152088Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=29]
+2026-12-03T14:48:27.8154309Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+2026-12-03T14:48:27.8191096Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-03T14:48:27.8191344Z [36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then[0m
+2026-12-03T14:48:27.8191528Z [36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV[0m
+2026-12-03T14:48:27.8191689Z [36;1mfi[0m
+2026-12-03T14:48:27.8218403Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T14:48:27.8218591Z env:
+2026-12-03T14:48:27.8218710Z   CARGO_HOME: /home/runner/.cargo
+2026-12-03T14:48:27.8218857Z ##[endgroup]
+2026-12-03T14:48:27.8263308Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=10]
+2026-12-03T14:48:27.8264874Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+2026-12-03T14:48:27.8279072Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-03T14:48:27.8279317Z [36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then[0m
+2026-12-03T14:48:27.8279505Z [36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV[0m
+2026-12-03T14:48:27.8279677Z [36;1mfi[0m
+2026-12-03T14:48:27.8303884Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T14:48:27.8304076Z env:
+2026-12-03T14:48:27.8304196Z   CARGO_HOME: /home/runner/.cargo
+2026-12-03T14:48:27.8304337Z   CARGO_INCREMENTAL: 0
+2026-12-03T14:48:27.8304467Z ##[endgroup]
+2026-12-03T14:48:27.8347631Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=8]
+2026-12-03T14:48:27.8350327Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+2026-12-03T14:48:27.8365085Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-03T14:48:27.8365386Z [36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70[0m
+2026-12-03T14:48:27.8365774Z [36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then[0m
+2026-12-03T14:48:27.8366173Z [36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then[0m
+2026-12-03T14:48:27.8366494Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-03T14:48:27.8366788Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV[0m
+2026-12-03T14:48:27.8367068Z [36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then[0m
+2026-12-03T14:48:27.8367376Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-03T14:48:27.8367656Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV[0m
+2026-12-03T14:48:27.8367981Z [36;1m  fi[0m
+2026-12-03T14:48:27.8368185Z [36;1mfi[0m
+2026-12-03T14:48:27.8391392Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T14:48:27.8391578Z env:
+2026-12-03T14:48:27.8391695Z   CARGO_HOME: /home/runner/.cargo
+2026-12-03T14:48:27.8391843Z   CARGO_INCREMENTAL: 0
+2026-12-03T14:48:27.8391969Z   CARGO_TERM_COLOR: always
+2026-12-03T14:48:27.8392099Z   toolchain: 1.85.0
+2026-12-03T14:48:27.8392216Z ##[endgroup]
+2026-12-03T14:48:27.8622716Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=27]
+2026-12-03T14:48:27.8626439Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+2026-12-03T14:48:27.8641553Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-03T14:48:27.8642005Z [36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation[0m
+2026-12-03T14:48:27.8642360Z [36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then[0m
+2026-12-03T14:48:27.8642634Z [36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV[0m
+2026-12-03T14:48:27.8642810Z [36;1mfi[0m
+2026-12-03T14:48:27.8669541Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T14:48:27.8669728Z env:
+2026-12-03T14:48:27.8669854Z   CARGO_HOME: /home/runner/.cargo
+2026-12-03T14:48:27.8669999Z   CARGO_INCREMENTAL: 0
+2026-12-03T14:48:27.8670128Z   CARGO_TERM_COLOR: always
+2026-12-03T14:48:27.8670261Z   toolchain: 1.85.0
+2026-12-03T14:48:27.8670384Z ##[endgroup]
+2026-12-03T14:48:27.8807011Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=18]
+2026-12-03T14:48:27.8810750Z ##[start-action display=rustc +1.85.0 --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+2026-12-03T14:48:27.8825462Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-03T14:48:27.8825692Z [36;1mrustc +"$toolchain" --version --verbose[0m
+2026-12-03T14:48:27.8851184Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T14:48:27.8851382Z env:
+2026-12-03T14:48:27.8851532Z   CARGO_HOME: /home/runner/.cargo
+2026-12-03T14:48:27.8851676Z   CARGO_INCREMENTAL: 0
+2026-12-03T14:48:27.8851806Z   CARGO_TERM_COLOR: always
+2026-12-03T14:48:27.8851945Z   toolchain: 1.85.0
+2026-12-03T14:48:27.8852062Z ##[endgroup]
+2026-12-03T14:48:27.8974843Z rustc 1.85.0 (4d91de4e4 2025-02-17)
+2026-12-03T14:48:27.8975194Z binary: rustc
+2026-12-03T14:48:27.8975421Z commit-hash: 4d91de4e48198da2e33413efdcd9cd2cc0c46688
+2026-12-03T14:48:27.8975692Z commit-date: 2025-02-17
+2026-12-03T14:48:27.8975897Z host: x86_64-unknown-linux-gnu
+2026-12-03T14:48:27.8976112Z release: 1.85.0
+2026-12-03T14:48:27.8976417Z LLVM version: 19.1.7
+2026-12-03T14:48:27.8988674Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=17]
+2026-12-03T14:48:27.9069577Z ##[group]Run Swatinem/rust-cache@v2
+2026-12-03T14:48:27.9069738Z with:
+2026-12-03T14:48:27.9069858Z   prefix-key: v0-rust
+2026-12-03T14:48:27.9069995Z   add-job-id-key: true
+2026-12-03T14:48:27.9070130Z   add-rust-environment-hash-key: true
+2026-12-03T14:48:27.9070283Z   cache-targets: true
+2026-12-03T14:48:27.9070415Z   cache-all-crates: false
+2026-12-03T14:48:27.9070556Z   cache-workspace-crates: false
+2026-12-03T14:48:27.9070697Z   save-if: true
+2026-12-03T14:48:27.9070819Z   cache-provider: github
+2026-12-03T14:48:27.9070945Z   cache-bin: true
+2026-12-03T14:48:27.9071062Z   lookup-only: false
+2026-12-03T14:48:27.9071180Z   cmd-format: {0}
+2026-12-03T14:48:27.9071295Z env:
+2026-12-03T14:48:27.9071414Z   CARGO_HOME: /home/runner/.cargo
+2026-12-03T14:48:27.9071556Z   CARGO_INCREMENTAL: 0
+2026-12-03T14:48:27.9071681Z   CARGO_TERM_COLOR: always
+2026-12-03T14:48:27.9071809Z ##[endgroup]
+2026-12-03T14:48:28.2190922Z ##[group]Cache Configuration
+2026-12-03T14:48:28.2191235Z Cache Provider:
+2026-12-03T14:48:28.2191371Z     github
+2026-12-03T14:48:28.2191494Z Workspaces:
+2026-12-03T14:48:28.2191841Z     /home/runner/work/ace-s223-explorer/ace-s223-explorer
+2026-12-03T14:48:28.2192432Z Cache Paths:
+2026-12-03T14:48:28.2192651Z     /home/runner/.cargo/bin
+2026-12-03T14:48:28.2192865Z     /home/runner/.cargo/.crates.toml
+2026-12-03T14:48:28.2193148Z     /home/runner/.cargo/.crates2.json
+2026-12-03T14:48:28.2193390Z     /home/runner/.cargo/registry
+2026-12-03T14:48:28.2193634Z     /home/runner/.cargo/git
+2026-12-03T14:48:28.2193905Z     /home/runner/work/ace-s223-explorer/ace-s223-explorer/target
+2026-12-03T14:48:28.2194228Z Restore Key:
+2026-12-03T14:48:28.2194421Z     v0-rust-wasm-Linux-x64-993787d5
+2026-12-03T14:48:28.2194645Z Cache Key:
+2026-12-03T14:48:28.2194870Z     v0-rust-wasm-Linux-x64-993787d5-57c39902
+2026-12-03T14:48:28.2195251Z .. Prefix:
+2026-12-03T14:48:28.2195377Z   - v0-rust-wasm-Linux-x64
+2026-12-03T14:48:28.2195596Z .. Environment considered:
+2026-12-03T14:48:28.2195815Z   - Rust Versions:
+2026-12-03T14:48:28.2196109Z     - 1.100.0 x86_64-unknown-linux-gnu 0ef1bc386059596dada8fb65b50425aab2ea637a
+2026-12-03T14:48:28.2196584Z     - 1.85.0 x86_64-unknown-linux-gnu 4d91de4e48198da2e33413efdcd9cd2cc0c46688
+2026-12-03T14:48:28.2196948Z   - CARGO_HOME
+2026-12-03T14:48:28.2197357Z   - CARGO_INCREMENTAL
+2026-12-03T14:48:28.2197482Z   - CARGO_TERM_COLOR
+2026-12-03T14:48:28.2197605Z .. Lockfiles considered:
+2026-12-03T14:48:28.2197781Z   - /home/runner/work/ace-s223-explorer/ace-s223-explorer/Cargo.lock
+2026-12-03T14:48:28.2198053Z   - /home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/brick-view/Cargo.toml
+2026-12-03T14:48:28.2198371Z   - /home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/cdl-modelica/Cargo.toml
+2026-12-03T14:48:28.2198668Z   - /home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/pid-model/Cargo.toml
+2026-12-03T14:48:28.2198953Z   - /home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/s223-cdl/Cargo.toml
+2026-12-03T14:48:28.2199238Z   - /home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/s223-cli/Cargo.toml
+2026-12-03T14:48:28.2199523Z   - /home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/s223-fdd/Cargo.toml
+2026-12-03T14:48:28.2199816Z   - /home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/s223-graphics/Cargo.toml
+2026-12-03T14:48:28.2200112Z   - /home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/s223-model/Cargo.toml
+2026-12-03T14:48:28.2200414Z   - /home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/s223-plant-sim/Cargo.toml
+2026-12-03T14:48:28.2200712Z   - /home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/s223-rdf/Cargo.toml
+2026-12-03T14:48:28.2201070Z   - /home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/s223-shacl/Cargo.toml
+2026-12-03T14:48:28.2201489Z   - /home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/s223-wasm/Cargo.toml
+2026-12-03T14:48:28.2201896Z ##[endgroup]
+2026-12-03T14:48:28.2201991Z 
+2026-12-03T14:48:28.2202046Z ... Restoring cache ...
+2026-12-03T14:48:28.2992769Z Cache hit for: v0-rust-wasm-Linux-x64-993787d5-57c39902
+2026-12-03T14:48:29.3296238Z Received 222298112 of 369185197 (60.2%), 211.8 MBs/sec
+2026-12-03T14:48:30.0628771Z Received 369185197 of 369185197 (100.0%), 202.7 MBs/sec
+2026-12-03T14:48:30.0629142Z Cache Size: ~352 MB (369185197 B)
+2026-12-03T14:48:30.0698744Z [command]/usr/bin/tar -xf /home/runner/work/_temp/aa457c51-ec34-4e24-a4f5-4bc4e47e2b4d/cache.tzst -P -C /home/runner/work/ace-s223-explorer/ace-s223-explorer --use-compress-program unzstd
+2026-12-03T14:48:31.3465143Z Cache restored successfully
+2026-12-03T14:48:31.3613250Z Restored from cache key "v0-rust-wasm-Linux-x64-993787d5-57c39902" full match: true.
+2026-12-03T14:48:31.3925706Z ##[group]Run cargo check --workspace --target wasm32-unknown-unknown --locked
+2026-12-03T14:48:31.3926057Z [36;1mcargo check --workspace --target wasm32-unknown-unknown --locked[0m
+2026-12-03T14:48:31.3954298Z shell: /usr/bin/bash -e {0}
+2026-12-03T14:48:31.3954445Z env:
+2026-12-03T14:48:31.3954570Z   CARGO_HOME: /home/runner/.cargo
+2026-12-03T14:48:31.3954719Z   CARGO_INCREMENTAL: 0
+2026-12-03T14:48:31.3954849Z   CARGO_TERM_COLOR: always
+2026-12-03T14:48:31.3955247Z   CACHE_ON_FAILURE: false
+2026-12-03T14:48:31.3955409Z ##[endgroup]
+2026-12-03T14:48:32.1688439Z [1m[32m    Updating[0m crates.io index
+2026-12-03T14:48:32.6251043Z [1m[32m    Checking[0m oxsdatatypes v0.2.3 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/vendor/oxsdatatypes)
+2026-12-03T14:48:32.6302217Z [1m[32m    Checking[0m cdl-modelica v0.1.0 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/cdl-modelica)
+2026-12-03T14:48:32.8144544Z [1m[32m    Checking[0m oxrdf v0.3.4 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/vendor/oxrdf)
+2026-12-03T14:48:33.1798314Z [1m[32m    Checking[0m spargebra v0.4.7 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/vendor/spargebra)
+2026-12-03T14:48:33.1799491Z [1m[32m    Checking[0m oxrdfxml v0.2.4 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/vendor/oxrdfxml)
+2026-12-03T14:48:33.1800479Z [1m[32m    Checking[0m oxttl v0.2.4 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/vendor/oxttl)
+2026-12-03T14:48:33.3303723Z [1m[32m    Checking[0m oxjsonld v0.2.6 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/vendor/oxjsonld)
+2026-12-03T14:48:33.4988165Z [1m[32m    Checking[0m sparesults v0.3.4 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/vendor/sparesults)
+2026-12-03T14:48:33.6533220Z [1m[32m    Checking[0m oxrdfio v0.2.6 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/vendor/oxrdfio)
+2026-12-03T14:48:34.5246586Z [1m[32m    Checking[0m sparopt v0.3.7 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/vendor/sparopt)
+2026-12-03T14:48:34.7203929Z [1m[32m    Checking[0m spareval v0.2.7 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/vendor/spareval)
+2026-12-03T14:48:35.9960252Z [1m[32m    Checking[0m oxigraph v0.5.11 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/vendor/oxigraph)
+2026-12-03T14:48:36.3440680Z [1m[32m    Checking[0m s223-rdf v0.1.0 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/s223-rdf)
+2026-12-03T14:48:36.4046666Z [1m[32m    Checking[0m s223-model v0.1.0 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/s223-model)
+2026-12-03T14:48:36.4375972Z warning: failed to parse serde attribute
+2026-12-03T14:48:36.4435809Z   | 
+2026-12-03T14:48:36.4465857Z   | #[serde(default, rename = "boundaryRole", skip_serializing_if =
+2026-12-03T14:48:36.4473458Z "Option::is_none")]
+2026-12-03T14:48:36.4473699Z   | 
+2026-12-03T14:48:36.4474025Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:48:36.6365852Z [1m[32m    Checking[0m shifty-algebra v0.5.1 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/vendor/shifty-algebra)
+2026-12-03T14:48:36.7060910Z [1m[32m    Checking[0m pid-model v0.1.0 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/pid-model)
+2026-12-03T14:48:36.7356098Z warning: failed to parse serde attribute
+2026-12-03T14:48:36.7385689Z   | 
+2026-12-03T14:48:36.7445787Z   | #[serde(default, skip_serializing_if = "Option::is_none")]
+2026-12-03T14:48:36.7475574Z   | 
+2026-12-03T14:48:36.7505584Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:48:36.7506018Z warning: failed to parse serde attribute
+2026-12-03T14:48:36.7535648Z   | 
+2026-12-03T14:48:36.7555546Z   | #[serde(skip_serializing_if = "Option::is_none")]
+2026-12-03T14:48:36.7587874Z   | 
+2026-12-03T14:48:36.7595378Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:48:36.7625306Z warning: failed to parse serde attribute
+2026-12-03T14:48:36.7645447Z   | 
+2026-12-03T14:48:36.7676144Z   | #[serde(skip_serializing_if = "Option::is_none")]
+2026-12-03T14:48:36.7685227Z   | 
+2026-12-03T14:48:36.7705504Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:48:36.7735397Z warning: failed to parse serde attribute
+2026-12-03T14:48:36.7766799Z   | 
+2026-12-03T14:48:36.7775363Z   | #[serde(skip_serializing_if = "Option::is_none")]
+2026-12-03T14:48:36.7804312Z   | 
+2026-12-03T14:48:36.7835410Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:48:36.7836132Z warning: failed to parse serde attribute
+2026-12-03T14:48:36.7865259Z   | 
+2026-12-03T14:48:36.7865592Z   | #[serde(skip_serializing_if = "Option::is_none")]
+2026-12-03T14:48:36.7865908Z   | 
+2026-12-03T14:48:36.7866159Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:48:36.7866519Z warning: failed to parse serde attribute
+2026-12-03T14:48:36.7866758Z   | 
+2026-12-03T14:48:36.7867022Z   | #[serde(default, skip_serializing_if = "Vec::is_empty")]
+2026-12-03T14:48:36.7867296Z   | 
+2026-12-03T14:48:36.7867530Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:48:36.7867848Z warning: failed to parse serde attribute
+2026-12-03T14:48:36.7868083Z   | 
+2026-12-03T14:48:36.7868305Z   | #[serde(skip_serializing_if = "Option::is_none")]
+2026-12-03T14:48:36.7868572Z   | 
+2026-12-03T14:48:36.7868800Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:48:37.1635816Z [1m[32m    Checking[0m shifty-repair v0.5.1
+2026-12-03T14:48:37.2836671Z [1m[32m    Checking[0m shifty-opt v0.5.1 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/vendor/shifty-opt)
+2026-12-03T14:48:37.3857552Z [1m[32m   Compiling[0m shifty-parse v0.5.1 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/vendor/shifty-parse)
+2026-12-03T14:48:37.9646744Z [1m[32m    Checking[0m s223-cdl v0.1.0 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/s223-cdl)
+2026-12-03T14:48:37.9888706Z [1m[32m    Checking[0m shifty-engine v0.5.1 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/vendor/shifty-engine)
+2026-12-03T14:48:38.0642496Z [1m[32m    Checking[0m s223-plant-sim v0.1.0 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/s223-plant-sim)
+2026-12-03T14:48:38.1061016Z warning: failed to parse serde attribute
+2026-12-03T14:48:38.1105736Z   | 
+2026-12-03T14:48:38.1135840Z   | #[serde(alias = "coilEffectiveness")]
+2026-12-03T14:48:38.1136277Z   | 
+2026-12-03T14:48:38.1136579Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:48:38.1137099Z warning: failed to parse serde attribute
+2026-12-03T14:48:38.1165563Z   | 
+2026-12-03T14:48:38.1166024Z   | #[serde(default, skip_serializing_if = "Option::is_none")]
+2026-12-03T14:48:38.1166374Z   | 
+2026-12-03T14:48:38.1166638Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:48:38.7086806Z [1m[32m    Checking[0m s223-graphics v0.1.0 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/s223-graphics)
+2026-12-03T14:48:38.9156936Z [1m[32m    Checking[0m brick-view v0.1.0 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/brick-view)
+2026-12-03T14:48:39.0909470Z [1m[32m    Checking[0m s223-fdd v0.1.0 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/s223-fdd)
+2026-12-03T14:48:40.3192704Z [1m[32m   Compiling[0m s223-shacl v0.1.0 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/s223-shacl)
+2026-12-03T14:48:52.8139128Z [1m[32m    Checking[0m s223-wasm v0.1.0 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/s223-wasm)
+2026-12-03T14:48:52.9590242Z [1m[32m    Checking[0m s223-cli v0.1.0 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/s223-cli)
+2026-12-03T14:48:52.9973387Z [1m[32m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 21.48s
+2026-12-03T14:48:53.0192732Z ##[group]Run actions/setup-node@v4
+2026-12-03T14:48:53.0192898Z with:
+2026-12-03T14:48:53.0193016Z   node-version: 22
+2026-12-03T14:48:53.0193137Z   always-auth: false
+2026-12-03T14:48:53.0193262Z   check-latest: false
+2026-12-03T14:48:53.0194750Z   token: ***
+2026-12-03T14:48:53.0194865Z env:
+2026-12-03T14:48:53.0195178Z   CARGO_HOME: /home/runner/.cargo
+2026-12-03T14:48:53.0195327Z   CARGO_INCREMENTAL: 0
+2026-12-03T14:48:53.0195462Z   CARGO_TERM_COLOR: always
+2026-12-03T14:48:53.0195596Z   CACHE_ON_FAILURE: false
+2026-12-03T14:48:53.0195728Z ##[endgroup]
+2026-12-03T14:48:53.1132894Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-03T14:48:53.1136002Z (node:2814) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T14:48:53.1136551Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T14:48:53.1137683Z ##[group]Environment details
+2026-12-03T14:48:53.3900910Z node: v22.23.5
+2026-12-03T14:48:53.3901196Z npm: 10.9.9
+2026-12-03T14:48:53.3901365Z yarn: 1.22.22
+2026-12-03T14:48:53.3901948Z ##[endgroup]
+2026-12-03T14:48:53.4013636Z ##[group]Run rustup toolchain install stable --profile minimal
+2026-12-03T14:48:53.4013923Z [36;1mrustup toolchain install stable --profile minimal[0m
+2026-12-03T14:48:53.4014171Z [36;1mrustup run stable cargo install wasm-pack --version 0.15.1 --locked[0m
+2026-12-03T14:48:53.4045276Z shell: /usr/bin/bash -e {0}
+2026-12-03T14:48:53.4045427Z env:
+2026-12-03T14:48:53.4045545Z   CARGO_HOME: /home/runner/.cargo
+2026-12-03T14:48:53.4045698Z   CARGO_INCREMENTAL: 0
+2026-12-03T14:48:53.4045842Z   CARGO_TERM_COLOR: always
+2026-12-03T14:48:53.4045979Z   CACHE_ON_FAILURE: false
+2026-12-03T14:48:53.4046115Z ##[endgroup]
+2026-12-03T14:48:53.4618141Z info: syncing channel updates for stable-x86_64-unknown-linux-gnu
+2026-12-03T14:48:53.5691319Z info: latest update on 2026-11-27 for version 1.100.1 (20ddd0171 2026-11-25)
+2026-12-03T14:48:53.5778133Z info: removing previous version of component rustfmt
+2026-12-03T14:48:53.5822837Z info: removing previous version of component clippy
+2026-12-03T14:48:53.5831456Z info: removing previous version of component cargo
+2026-12-03T14:48:53.5862656Z info: removing previous version of component rust-std
+2026-12-03T14:48:53.5932064Z info: removing previous version of component rustc
+2026-12-03T14:48:53.5978401Z info: downloading 5 components
+2026-12-03T14:49:00.4362276Z 
+2026-12-03T14:49:00.4425601Z   stable-x86_64-unknown-linux-gnu updated - rustc 1.100.1 (20ddd0171 2026-11-25) (from rustc 1.100.0 (0ef1bc386 2026-11-09))
+2026-12-03T14:49:00.4426132Z 
+2026-12-03T14:49:00.4887572Z [1m[92m    Updating[0m crates.io index
+2026-12-03T14:49:00.5874113Z [1m[92m Downloading[0m crates ...
+2026-12-03T14:49:00.7082548Z [1m[92m  Downloaded[0m wasm-pack v0.15.1
+2026-12-03T14:49:00.8015199Z [1m[92m     Ignored[0m package `wasm-pack v0.15.1` is already installed, use --force to override
+2026-12-03T14:49:00.8070784Z ##[group]Run RUSTUP_TOOLCHAIN=1.85.0 scripts/build-wasm.sh
+2026-12-03T14:49:00.8071062Z [36;1mRUSTUP_TOOLCHAIN=1.85.0 scripts/build-wasm.sh[0m
+2026-12-03T14:49:00.8071259Z [36;1mnode scripts/check-wasm.mjs[0m
+2026-12-03T14:49:00.8098643Z shell: /usr/bin/bash -e {0}
+2026-12-03T14:49:00.8098807Z env:
+2026-12-03T14:49:00.8098940Z   CARGO_HOME: /home/runner/.cargo
+2026-12-03T14:49:00.8099098Z   CARGO_INCREMENTAL: 0
+2026-12-03T14:49:00.8099234Z   CARGO_TERM_COLOR: always
+2026-12-03T14:49:00.8099382Z   CACHE_ON_FAILURE: false
+2026-12-03T14:49:00.8099519Z ##[endgroup]
+2026-12-03T14:49:00.9433620Z [INFO]: 🎯  Checking for the Wasm target...
+2026-12-03T14:49:00.9594397Z [INFO]: 🌀  Compiling to Wasm...
+2026-12-03T14:49:01.0356013Z [1m[32m   Compiling[0m oxsdatatypes v0.2.3 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/vendor/oxsdatatypes)
+2026-12-03T14:49:01.0420306Z [1m[32m   Compiling[0m cdl-modelica v0.1.0 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/cdl-modelica)
+2026-12-03T14:49:01.2728920Z [1m[32m   Compiling[0m oxrdf v0.3.4 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/vendor/oxrdf)
+2026-12-03T14:49:01.9861384Z [1m[32m   Compiling[0m spargebra v0.4.7 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/vendor/spargebra)
+2026-12-03T14:49:01.9862923Z [1m[32m   Compiling[0m oxrdfxml v0.2.4 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/vendor/oxrdfxml)
+2026-12-03T14:49:02.6267835Z [1m[32m   Compiling[0m oxjsonld v0.2.6 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/vendor/oxjsonld)
+2026-12-03T14:49:04.4772084Z [1m[32m   Compiling[0m oxttl v0.2.4 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/vendor/oxttl)
+2026-12-03T14:49:06.8317121Z [1m[32m   Compiling[0m oxrdfio v0.2.6 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/vendor/oxrdfio)
+2026-12-03T14:49:07.4467276Z [1m[32m   Compiling[0m sparopt v0.3.7 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/vendor/sparopt)
+2026-12-03T14:49:07.4577269Z [1m[32m   Compiling[0m sparesults v0.3.4 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/vendor/sparesults)
+2026-12-03T14:49:08.8587342Z [1m[32m   Compiling[0m spareval v0.2.7 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/vendor/spareval)
+2026-12-03T14:49:10.6912593Z [1m[32m   Compiling[0m shifty-algebra v0.5.1 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/vendor/shifty-algebra)
+2026-12-03T14:49:10.7967798Z [1m[32m   Compiling[0m oxigraph v0.5.11 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/vendor/oxigraph)
+2026-12-03T14:49:12.3566140Z [1m[32m   Compiling[0m s223-rdf v0.1.0 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/s223-rdf)
+2026-12-03T14:49:12.9937148Z [1m[32m   Compiling[0m s223-model v0.1.0 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/s223-model)
+2026-12-03T14:49:13.0316248Z warning: failed to parse serde attribute
+2026-12-03T14:49:13.0345701Z   | 
+2026-12-03T14:49:13.0346241Z   | #[serde(default, rename = "boundaryRole", skip_serializing_if =
+2026-12-03T14:49:13.0346933Z "Option::is_none")]
+2026-12-03T14:49:13.0347153Z   | 
+2026-12-03T14:49:13.0347631Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:49:13.7487219Z [1m[32m   Compiling[0m pid-model v0.1.0 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/pid-model)
+2026-12-03T14:49:13.7826045Z warning: failed to parse serde attribute
+2026-12-03T14:49:13.7855552Z   | 
+2026-12-03T14:49:13.7886120Z   | #[serde(default, skip_serializing_if = "Option::is_none")]
+2026-12-03T14:49:13.7915428Z   | 
+2026-12-03T14:49:13.7945896Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:49:13.7994199Z warning: failed to parse serde attribute
+2026-12-03T14:49:13.8025525Z   | 
+2026-12-03T14:49:13.8025921Z   | #[serde(skip_serializing_if = "Option::is_none")]
+2026-12-03T14:49:13.8026232Z   | 
+2026-12-03T14:49:13.8026576Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:49:13.8027563Z warning: failed to parse serde attribute
+2026-12-03T14:49:13.8027809Z   | 
+2026-12-03T14:49:13.8028083Z   | #[serde(skip_serializing_if = "Option::is_none")]
+2026-12-03T14:49:13.8028356Z   | 
+2026-12-03T14:49:13.8028662Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:49:13.8029092Z warning: failed to parse serde attribute
+2026-12-03T14:49:13.8029353Z   | 
+2026-12-03T14:49:13.8029625Z   | #[serde(skip_serializing_if = "Option::is_none")]
+2026-12-03T14:49:13.8029909Z   | 
+2026-12-03T14:49:13.8030234Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:49:13.8030712Z warning: failed to parse serde attribute
+2026-12-03T14:49:13.8055458Z   | 
+2026-12-03T14:49:13.8055832Z   | #[serde(skip_serializing_if = "Option::is_none")]
+2026-12-03T14:49:13.8056116Z   | 
+2026-12-03T14:49:13.8056429Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:49:13.8145602Z warning: failed to parse serde attribute
+2026-12-03T14:49:13.8205673Z   | 
+2026-12-03T14:49:13.8236112Z   | #[serde(default, skip_serializing_if = "Vec::is_empty")]
+2026-12-03T14:49:13.8265943Z   | 
+2026-12-03T14:49:13.8295613Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:49:13.8296068Z warning: failed to parse serde attribute
+2026-12-03T14:49:13.8325433Z   | 
+2026-12-03T14:49:13.8325826Z   | #[serde(skip_serializing_if = "Option::is_none")]
+2026-12-03T14:49:13.8326147Z   | 
+2026-12-03T14:49:13.8326510Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:49:14.6871820Z [1m[32m   Compiling[0m shifty-parse v0.5.1 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/vendor/shifty-parse)
+2026-12-03T14:49:17.6127389Z [1m[32m   Compiling[0m s223-shacl v0.1.0 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/s223-shacl)
+2026-12-03T14:49:18.6677226Z [1m[32m   Compiling[0m shifty-opt v0.5.1 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/vendor/shifty-opt)
+2026-12-03T14:49:21.3796778Z [1m[32m   Compiling[0m shifty-repair v0.5.1
+2026-12-03T14:49:22.7637052Z [1m[32m   Compiling[0m shifty-engine v0.5.1 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/vendor/shifty-engine)
+2026-12-03T14:49:25.1981014Z [1m[32m   Compiling[0m s223-cdl v0.1.0 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/s223-cdl)
+2026-12-03T14:49:26.1918015Z [1m[32m   Compiling[0m s223-plant-sim v0.1.0 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/s223-plant-sim)
+2026-12-03T14:49:26.2228093Z warning: failed to parse serde attribute
+2026-12-03T14:49:26.2255831Z   | 
+2026-12-03T14:49:26.2285729Z   | #[serde(alias = "coilEffectiveness")]
+2026-12-03T14:49:26.2295386Z   | 
+2026-12-03T14:49:26.2315602Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:49:26.2345585Z warning: failed to parse serde attribute
+2026-12-03T14:49:26.2375604Z   | 
+2026-12-03T14:49:26.2415611Z   | #[serde(default, skip_serializing_if = "Option::is_none")]
+2026-12-03T14:49:26.2445278Z   | 
+2026-12-03T14:49:26.2475467Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:49:26.3817505Z [1m[32m   Compiling[0m brick-view v0.1.0 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/brick-view)
+2026-12-03T14:49:27.3896965Z [1m[32m   Compiling[0m s223-graphics v0.1.0 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/s223-graphics)
+2026-12-03T14:49:30.2527151Z [1m[32m   Compiling[0m s223-fdd v0.1.0 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/s223-fdd)
+2026-12-03T14:50:05.8105280Z [1m[32m   Compiling[0m s223-wasm v0.1.0 (/home/runner/work/ace-s223-explorer/ace-s223-explorer/crates/s223-wasm)
+2026-12-03T14:50:09.8887805Z [1m[32m    Finished[0m `release` profile [optimized] target(s) in 1m 08s
+2026-12-03T14:50:09.9031927Z [INFO]: ⬇️  Installing wasm-bindgen...
+2026-12-03T14:50:11.9993353Z [INFO]: Optimizing wasm binaries with `wasm-opt`...
+2026-12-03T14:50:24.2156806Z [INFO]: Optional fields missing from Cargo.toml: 'description', 'repository'. These are not necessary, but recommended
+2026-12-03T14:50:24.2166374Z [INFO]: License key is set in Cargo.toml but no LICENSE file(s) were found; Please add the LICENSE file(s) to your project directory
+2026-12-03T14:50:24.2167238Z [INFO]: ✨   Done in 1m 23s
+2026-12-03T14:50:24.2167688Z [INFO]: 📦   Your wasm pkg is ready to publish at web/pkg.
+2026-12-03T14:51:27.8786501Z warning: failed to parse serde attribute
+2026-12-03T14:51:27.8786831Z   | 
+2026-12-03T14:51:27.8787193Z   | #[serde(default, rename = "boundaryRole", skip_serializing_if =
+2026-12-03T14:51:27.8787589Z "Option::is_none")]
+2026-12-03T14:51:27.8787777Z   | 
+2026-12-03T14:51:27.8788140Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:51:27.8802275Z warning: failed to parse serde attribute
+2026-12-03T14:51:27.8802607Z   | 
+2026-12-03T14:51:27.8802931Z   | #[serde(default, skip_serializing_if = "Option::is_none")]
+2026-12-03T14:51:27.8803221Z   | 
+2026-12-03T14:51:27.8803548Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:51:27.8803942Z warning: failed to parse serde attribute
+2026-12-03T14:51:27.8804203Z   | 
+2026-12-03T14:51:27.8804468Z   | #[serde(skip_serializing_if = "Option::is_none")]
+2026-12-03T14:51:27.8804729Z   | 
+2026-12-03T14:51:27.8805163Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:51:27.8805545Z warning: failed to parse serde attribute
+2026-12-03T14:51:27.8805776Z   | 
+2026-12-03T14:51:27.8806028Z   | #[serde(skip_serializing_if = "Option::is_none")]
+2026-12-03T14:51:27.8806295Z   | 
+2026-12-03T14:51:27.8806583Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:51:27.8807580Z warning: failed to parse serde attribute
+2026-12-03T14:51:27.8807826Z   | 
+2026-12-03T14:51:27.8808094Z   | #[serde(skip_serializing_if = "Option::is_none")]
+2026-12-03T14:51:27.8808353Z   | 
+2026-12-03T14:51:27.8808658Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:51:27.8809058Z warning: failed to parse serde attribute
+2026-12-03T14:51:27.8809313Z   | 
+2026-12-03T14:51:27.8809579Z   | #[serde(skip_serializing_if = "Option::is_none")]
+2026-12-03T14:51:27.8809845Z   | 
+2026-12-03T14:51:27.8810150Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:51:27.8810556Z warning: failed to parse serde attribute
+2026-12-03T14:51:27.8810795Z   | 
+2026-12-03T14:51:27.8811085Z   | #[serde(default, skip_serializing_if = "Vec::is_empty")]
+2026-12-03T14:51:27.8811383Z   | 
+2026-12-03T14:51:27.8811678Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:51:27.8812093Z warning: failed to parse serde attribute
+2026-12-03T14:51:27.8812358Z   | 
+2026-12-03T14:51:27.8812624Z   | #[serde(skip_serializing_if = "Option::is_none")]
+2026-12-03T14:51:27.8812884Z   | 
+2026-12-03T14:51:27.8813176Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:51:27.8813587Z warning: failed to parse serde attribute
+2026-12-03T14:51:27.8813825Z   | 
+2026-12-03T14:51:27.8814048Z   | #[serde(alias = "coilEffectiveness")]
+2026-12-03T14:51:27.8814301Z   | 
+2026-12-03T14:51:27.8814599Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:51:27.8815146Z warning: failed to parse serde attribute
+2026-12-03T14:51:27.8815387Z   | 
+2026-12-03T14:51:27.8815673Z   | #[serde(default, skip_serializing_if = "Option::is_none")]
+2026-12-03T14:51:27.8815954Z   | 
+2026-12-03T14:51:27.8816240Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:51:30.2950256Z warning: failed to parse serde attribute
+2026-12-03T14:51:30.2950580Z   | 
+2026-12-03T14:51:30.2950953Z   | #[serde(default, rename = "boundaryRole", skip_serializing_if =
+2026-12-03T14:51:30.2951442Z "Option::is_none")]
+2026-12-03T14:51:30.2951625Z   | 
+2026-12-03T14:51:30.2951945Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:51:30.2952359Z warning: failed to parse serde attribute
+2026-12-03T14:51:30.2953053Z   | 
+2026-12-03T14:51:30.2953352Z   | #[serde(default, skip_serializing_if = "Option::is_none")]
+2026-12-03T14:51:30.2953653Z   | 
+2026-12-03T14:51:30.2953962Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:51:30.2954343Z warning: failed to parse serde attribute
+2026-12-03T14:51:30.2954619Z   | 
+2026-12-03T14:51:30.2955021Z   | #[serde(skip_serializing_if = "Option::is_none")]
+2026-12-03T14:51:30.2955273Z   | 
+2026-12-03T14:51:30.2955562Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:51:30.2955942Z warning: failed to parse serde attribute
+2026-12-03T14:51:30.2956179Z   | 
+2026-12-03T14:51:30.2956452Z   | #[serde(skip_serializing_if = "Option::is_none")]
+2026-12-03T14:51:30.2956708Z   | 
+2026-12-03T14:51:30.2957001Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:51:30.2957393Z warning: failed to parse serde attribute
+2026-12-03T14:51:30.2957627Z   | 
+2026-12-03T14:51:30.2957901Z   | #[serde(skip_serializing_if = "Option::is_none")]
+2026-12-03T14:51:30.2958154Z   | 
+2026-12-03T14:51:30.2958452Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:51:30.2958824Z warning: failed to parse serde attribute
+2026-12-03T14:51:30.2959061Z   | 
+2026-12-03T14:51:30.2959322Z   | #[serde(skip_serializing_if = "Option::is_none")]
+2026-12-03T14:51:30.2959573Z   | 
+2026-12-03T14:51:30.2959861Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:51:30.2960241Z warning: failed to parse serde attribute
+2026-12-03T14:51:30.2960482Z   | 
+2026-12-03T14:51:30.2960756Z   | #[serde(default, skip_serializing_if = "Vec::is_empty")]
+2026-12-03T14:51:30.2961329Z   | 
+2026-12-03T14:51:30.2961622Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:51:30.2962011Z warning: failed to parse serde attribute
+2026-12-03T14:51:30.2962247Z   | 
+2026-12-03T14:51:30.2962505Z   | #[serde(skip_serializing_if = "Option::is_none")]
+2026-12-03T14:51:30.2962782Z   | 
+2026-12-03T14:51:30.2963086Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:51:30.2963465Z warning: failed to parse serde attribute
+2026-12-03T14:51:30.2963700Z   | 
+2026-12-03T14:51:30.2963933Z   | #[serde(alias = "coilEffectiveness")]
+2026-12-03T14:51:30.2964169Z   | 
+2026-12-03T14:51:30.2964462Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:51:30.2964846Z warning: failed to parse serde attribute
+2026-12-03T14:51:30.2965252Z   | 
+2026-12-03T14:51:30.2965542Z   | #[serde(default, skip_serializing_if = "Option::is_none")]
+2026-12-03T14:51:30.2965825Z   | 
+2026-12-03T14:51:30.2966134Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:51:30.9400104Z warning: failed to parse serde attribute
+2026-12-03T14:51:30.9400471Z   | 
+2026-12-03T14:51:30.9400852Z   | #[serde(default, rename = "boundaryRole", skip_serializing_if =
+2026-12-03T14:51:30.9401278Z "Option::is_none")]
+2026-12-03T14:51:30.9401522Z   | 
+2026-12-03T14:51:30.9401847Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:51:30.9402248Z warning: failed to parse serde attribute
+2026-12-03T14:51:30.9402494Z   | 
+2026-12-03T14:51:30.9402775Z   | #[serde(default, skip_serializing_if = "Option::is_none")]
+2026-12-03T14:51:30.9403050Z   | 
+2026-12-03T14:51:30.9403342Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:51:30.9403712Z warning: failed to parse serde attribute
+2026-12-03T14:51:30.9403938Z   | 
+2026-12-03T14:51:30.9404211Z   | #[serde(skip_serializing_if = "Option::is_none")]
+2026-12-03T14:51:30.9404463Z   | 
+2026-12-03T14:51:30.9404772Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:51:30.9405366Z warning: failed to parse serde attribute
+2026-12-03T14:51:30.9405560Z   | 
+2026-12-03T14:51:30.9405759Z   | #[serde(skip_serializing_if = "Option::is_none")]
+2026-12-03T14:51:30.9406016Z   | 
+2026-12-03T14:51:30.9406740Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:51:30.9407161Z warning: failed to parse serde attribute
+2026-12-03T14:51:30.9407404Z   | 
+2026-12-03T14:51:30.9407682Z   | #[serde(skip_serializing_if = "Option::is_none")]
+2026-12-03T14:51:30.9407945Z   | 
+2026-12-03T14:51:30.9408221Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:51:30.9408584Z warning: failed to parse serde attribute
+2026-12-03T14:51:30.9408805Z   | 
+2026-12-03T14:51:30.9409042Z   | #[serde(skip_serializing_if = "Option::is_none")]
+2026-12-03T14:51:30.9409296Z   | 
+2026-12-03T14:51:30.9409584Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:51:30.9409969Z warning: failed to parse serde attribute
+2026-12-03T14:51:30.9410208Z   | 
+2026-12-03T14:51:30.9410491Z   | #[serde(default, skip_serializing_if = "Vec::is_empty")]
+2026-12-03T14:51:30.9410777Z   | 
+2026-12-03T14:51:30.9411069Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:51:30.9411477Z warning: failed to parse serde attribute
+2026-12-03T14:51:30.9411713Z   | 
+2026-12-03T14:51:30.9411995Z   | #[serde(skip_serializing_if = "Option::is_none")]
+2026-12-03T14:51:30.9412254Z   | 
+2026-12-03T14:51:30.9412548Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:51:30.9412948Z warning: failed to parse serde attribute
+2026-12-03T14:51:30.9413167Z   | 
+2026-12-03T14:51:30.9413389Z   | #[serde(alias = "coilEffectiveness")]
+2026-12-03T14:51:30.9413621Z   | 
+2026-12-03T14:51:30.9413922Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:51:30.9414323Z warning: failed to parse serde attribute
+2026-12-03T14:51:30.9415042Z   | 
+2026-12-03T14:51:30.9415354Z   | #[serde(default, skip_serializing_if = "Option::is_none")]
+2026-12-03T14:51:30.9415645Z   | 
+2026-12-03T14:51:30.9415927Z   = note: ts-rs failed to parse this attribute. It will be ignored.
+2026-12-03T14:51:31.1512774Z {
+2026-12-03T14:51:31.1513186Z   "runtime": "Node WebAssembly",
+2026-12-03T14:51:31.1513716Z   "wasmSha256": "428b0a2f670f19a8854dd2964ee535fdd9ccab7acbd00c5294fabd1e434b0984",
+2026-12-03T14:51:31.1514382Z   "projectSha256": "a4ed73066eee8441346aa95f70745f56fed47d7677d2d160c20160fed1219c7c",
+2026-12-03T14:51:31.1515168Z   "requestSha256": "cd3e67e2cb681ae063a09a6a82e66ae8274569c1b3defbed1f42321e119c34cf",
+2026-12-03T14:51:31.1515586Z   "initializeMs": 37,
+2026-12-03T14:51:31.1515815Z   "compileMs": 1362,
+2026-12-03T14:51:31.1516040Z   "validateTurtleMs": 385,
+2026-12-03T14:51:31.1516265Z   "generationMs": 436,
+2026-12-03T14:51:31.1516482Z   "simulationMs": 401,
+2026-12-03T14:51:31.1516678Z   "bytes": 13968350,
+2026-12-03T14:51:31.1516885Z   "gzipBytes": 3629694,
+2026-12-03T14:51:31.1517101Z   "elapsedMs": 66889,
+2026-12-03T14:51:31.1517303Z   "turtleBytes": 73137,
+2026-12-03T14:51:31.1517506Z   "semantic": {
+2026-12-03T14:51:31.1517693Z     "conforms": true,
+2026-12-03T14:51:31.1517897Z     "complete": true,
+2026-12-03T14:51:31.1518095Z     "applicable": true,
+2026-12-03T14:51:31.1518302Z     "issues": 0,
+2026-12-03T14:51:31.1518507Z     "inferredTriples": 236
+2026-12-03T14:51:31.1518719Z   },
+2026-12-03T14:51:31.1518906Z   "nativeParity": true,
+2026-12-03T14:51:31.1519136Z   "invalidInputGuard": true,
+2026-12-03T14:51:31.1519375Z   "generatedArtifacts": true,
+2026-12-03T14:51:31.1519636Z   "closedLoopSimulation": true,
+2026-12-03T14:51:31.1519864Z   "simulationSamples": 61,
+2026-12-03T14:51:31.1520165Z   "energyBalanceResidualJ": 2.7939677238464355e-9,
+2026-12-03T14:51:31.1520551Z   "waterEnergyBalanceResidualJ": -9.313225746154785e-10,
+2026-12-03T14:51:31.1520956Z   "combinedEnergyBalanceResidualJ": 1.862645149230957e-9,
+2026-12-03T14:51:31.1521265Z   "mixedAirC": 25.2,
+2026-12-03T14:51:31.1521476Z   "actuatedValveId": "valve",
+2026-12-03T14:51:31.1521713Z   "capabilities": {
+2026-12-03T14:51:31.1521918Z     "generators": [
+2026-12-03T14:51:31.1522114Z       "brick",
+2026-12-03T14:51:31.1522307Z       "graphics",
+2026-12-03T14:51:31.1522503Z       "fdd",
+2026-12-03T14:51:31.1523238Z       "cdl",
+2026-12-03T14:51:31.1523416Z       "modelica"
+2026-12-03T14:51:31.1523585Z     ],
+2026-12-03T14:51:31.1523809Z     "schema": "pid-project-v1",
+2026-12-03T14:51:31.1524117Z     "semanticConformance": "reported-per-graph",
+2026-12-03T14:51:31.1524398Z     "shaclSupported": [
+2026-12-03T14:51:31.1524608Z       "SHACL Core",
+2026-12-03T14:51:31.1524803Z       "SHACL-SPARQL",
+2026-12-03T14:51:31.1525158Z       "SHACL-AF rules"
+2026-12-03T14:51:31.1525368Z     ],
+2026-12-03T14:51:31.1525554Z     "shaclUnsupported": [],
+2026-12-03T14:51:31.1525791Z     "simulation": true,
+2026-12-03T14:51:31.1526405Z     "simulationScope": "graph-derived-branched-air-water-networks-with-explicit-flow-and-thermal-boundaries",
+2026-12-03T14:51:31.1527026Z     "validation": "official-shacl-core-sparql-shacl-af"
+2026-12-03T14:51:31.1527303Z   }
+2026-12-03T14:51:31.1527461Z }
+2026-12-03T14:51:31.2063884Z Post job cleanup.
+2026-12-03T14:51:31.2838382Z (node:4652) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T14:51:31.2838906Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T14:51:31.2960167Z Post job cleanup.
+2026-12-03T14:51:31.3745238Z Cache up-to-date.
+2026-12-03T14:51:31.3872895Z Post job cleanup.
+2026-12-03T14:51:31.4399595Z [command]/usr/bin/git version
+2026-12-03T14:51:31.4429213Z git version 2.56.1
+2026-12-03T14:51:31.4449326Z Temporarily overriding HOME='/home/runner/work/_temp/16a988d8-fc43-4df0-a288-0c6d18facaba' before making global git config changes
+2026-12-03T14:51:31.4449935Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T14:51:31.4452631Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ace-s223-explorer/ace-s223-explorer
+2026-12-03T14:51:31.4481184Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T14:51:31.4507238Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T14:51:31.4729627Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T14:51:31.4749785Z http.https://github.com/.extraheader
+2026-12-03T14:51:31.4757099Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T14:51:31.4783694Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T14:51:31.4995958Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T14:51:31.5021610Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T14:51:31.5358126Z Cleaning up orphan processes
+2026-12-03T14:51:31.5582922Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

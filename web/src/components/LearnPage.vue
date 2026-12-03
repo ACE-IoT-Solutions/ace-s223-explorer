@@ -2,6 +2,7 @@
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { glossary, labs, lessons } from "../data/content";
 import ContentText from "./ContentText.vue";
+import ModelWorkflow from "./ModelWorkflow.vue";
 
 const completed = ref<string[]>([]);
 const activeId = ref(lessons[0]?.id ?? "");
@@ -39,10 +40,7 @@ function toggleComplete(id: string) {
       <p>Explore a semantic model from equipment and connections through validation and generated views. Follow the reference model through each implemented stage and inspect the evidence behind its outputs.</p>
       <div class="actions"><a class="button primary" href="#editor">Open the model editor</a><a class="text-link" href="#glossary">Browse terminology</a></div>
     </div>
-    <div class="hero-art" aria-label="Modeling workflow: project to S223 graph to generated views" role="img">
-      <div class="node node-project"><b>PROJECT</b><span>Equipment · Ports</span></div><div class="flow-line"></div><div class="node node-graph"><b>S223 GRAPH</b><span>Connections · Properties</span></div><div class="flow-line"></div><div class="node node-view"><b>VIEWS</b><span>Brick · Graphics · Logic</span></div>
-      <small>Authored model · pinned semantic validation · graph-derived views</small>
-    </div>
+    <ModelWorkflow />
   </section>
   <section class="content-section learning-section">
     <div class="section-heading"><div><span class="eyebrow">LEARN</span><h2>Lessons</h2><p>Progress is stored in this browser only.</p></div><div class="progress-chip">{{ completed.length }} / {{ lessons.length }} complete</div></div>

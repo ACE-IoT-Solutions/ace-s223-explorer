@@ -5,6 +5,7 @@ import type { DraftSystemFrame } from '../../lib/systemGeometry'
 defineProps<{
   frame: DraftSystemFrame
   selected: boolean
+  typeLabel?: string
   continuations: { id: string; endpoint: Endpoint; points: Point[] }[]
 }>()
 const emit = defineEmits<{
@@ -17,28 +18,29 @@ const path = (points: Point[]) => points.map((point, index) => `${index ? 'L' : 
 </script>
 
 <template>
-  <g class="system-frame" :class="{ selected }" :data-system-id="frame.id" :data-target="frame.id">
+  <g class="model-frame" :class="{ selected, 'system-frame': frame.kind === 'logicalSystem', 'assembly-frame': frame.kind === 'physicalAssembly' }" :data-system-id="frame.kind === 'logicalSystem' ? frame.id : undefined" :data-equipment-id="frame.kind === 'physicalAssembly' ? frame.id : undefined" :data-target="frame.id">
     <rect class="system-fill" :x="frame.x" :y="frame.y" :width="frame.width" :height="frame.height" rx="10" pointer-events="none" />
     <rect class="system-border" :x="frame.x" :y="frame.y" :width="frame.width" :height="frame.height" rx="10" @click.stop="emit('select', frame.id)" />
-    <g class="system-frame-handle" role="button" tabindex="0" @pointerdown.stop="emit('drag', $event, frame.id)" @click.stop="emit('select', frame.id)" @keydown.enter.stop="emit('select', frame.id)" @keydown.space.stop.prevent="emit('select', frame.id)">
+    <g class="system-frame-handle" :class="{ 'assembly-frame-handle': frame.kind === 'physicalAssembly' }" role="button" tabindex="0" @pointerdown.stop="emit('drag', $event, frame.id)" @click.stop="emit('select', frame.id)" @keydown.enter.stop="emit('select', frame.id)" @keydown.space.stop.prevent="emit('select', frame.id)">
       <rect :x="frame.x + 1" :y="frame.y + 1" :width="frame.width - 2" height="33" rx="9" />
-      <text class="system-label" :x="frame.x + 12" :y="frame.y + 23">S223 System · {{ frame.name }}</text>
-      <title>Drag this header to move the System and all its member equipment together. Enter selects System details.</title>
+      <text class="system-label" :x="frame.x + 12" :y="frame.y + 23">{{ typeLabel ?? frame.typeLabel }} · {{ frame.name }}</text>
+      <title>Drag this header to move the container and its components together. Enter selects its details.</title>
     </g>
-    <g v-if="frame.assemblyEquipmentId" class="assembly-inspect" role="button" tabindex="0" @pointerdown.stop @click.stop="emit('inspectAssembly', frame.assemblyEquipmentId!)" @keydown.enter.stop="emit('inspectAssembly', frame.assemblyEquipmentId!)">
+    <g v-if="frame.kind === 'logicalSystem' && frame.assemblyEquipmentId" class="assembly-inspect" role="button" tabindex="0" @pointerdown.stop @click.stop="emit('inspectAssembly', frame.assemblyEquipmentId!)" @keydown.enter.stop="emit('inspectAssembly', frame.assemblyEquipmentId!)">
       <rect :x="frame.x + frame.width - 145" :y="frame.y + 5" width="132" height="24" rx="4" />
       <text :x="frame.x + frame.width - 135" :y="frame.y + 22">Inspect assembly</text>
     </g>
     <path v-for="continuation in continuations" :key="continuation.id" class="system-boundary-continuation" :data-equipment="continuation.endpoint.equipment" :data-port="continuation.endpoint.port" :d="path(continuation.points)" pointer-events="none" aria-hidden="true" />
-    <g v-for="anchor in frame.boundaries" :key="`${anchor.endpoint.equipment}:${anchor.endpoint.port}`" class="system-boundary-port" :data-equipment="anchor.endpoint.equipment" :data-port="anchor.endpoint.port" :data-system-id="frame.id" :transform="`translate(${anchor.x} ${anchor.y})`" role="button" tabindex="0" :aria-label="`${frame.name} boundary ${anchor.endpoint.equipment}.${anchor.endpoint.port}`" @pointerdown.stop @click.stop="emit('connect', anchor.endpoint)" @keydown.enter.stop="emit('connect', anchor.endpoint)" @keydown.space.stop.prevent="emit('connect', anchor.endpoint)">
+    <g v-for="anchor in frame.boundaries" :key="`${anchor.endpoint.equipment}:${anchor.endpoint.port}`" class="system-boundary-port" :data-equipment="anchor.endpoint.equipment" :data-port="anchor.endpoint.port" :data-system-id="frame.kind === 'logicalSystem' ? frame.id : undefined" :data-assembly-id="frame.kind === 'physicalAssembly' ? frame.id : undefined" :transform="`translate(${anchor.x} ${anchor.y})`" role="button" tabindex="0" :aria-label="`${frame.name} boundary ${anchor.endpoint.equipment}.${anchor.endpoint.port}`" @pointerdown.stop @click.stop="emit('connect', anchor.endpoint)" @keydown.enter.stop="emit('connect', anchor.endpoint)" @keydown.space.stop.prevent="emit('connect', anchor.endpoint)">
       <circle r="7" /><circle class="center" r="3" />
       <text :x="anchor.role === 'inlet' ? -12 : 12" y="4" :text-anchor="anchor.role === 'inlet' ? 'end' : 'start'">{{ anchor.endpoint.equipment }}.{{ anchor.endpoint.port }}</text>
-      <title>Original member connection point; this System does not own a new physical port.</title>
+      <title>{{ frame.kind === 'physicalAssembly' ? 'Physical assembly connection point; dashed paths show the authored mapsTo associations.' : 'Original member connection point; this System does not own a new physical port.' }}</title>
     </g>
   </g>
 </template>
 
 <style scoped>
+.assembly-frame .system-border { stroke-dasharray:none; }
 .system-fill { fill:var(--ace-secondary);fill-opacity:.025; }
 .system-border { fill:none;stroke:var(--ace-secondary);stroke-opacity:.65;stroke-width:1.5;stroke-dasharray:8 5;pointer-events:stroke;cursor:pointer; }
 .selected .system-border { stroke:var(--ace-primary);stroke-opacity:1;stroke-width:2; }

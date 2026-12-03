@@ -1,0 +1,59 @@
+{
+  "stage": "Historical incomplete physical-fixture conversion; corrected by containing both coil control valves in the AHU",
+  "issues": [
+    {
+      "code": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+      "focus": "<urn:pid:branched-air-water:entity:coil-2>",
+      "path": "<http://data.ashrae.org/standard223#connectedFrom>",
+      "value": null,
+      "severity": "http://www.w3.org/ns/shacl#Violation",
+      "component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+      "message": "\"s223: <urn:pid:branched-air-water:entity:coil-2> should not have a connection from external equipment <urn:pid:branched-air-water:entity:valve-2> because <urn:pid:branched-air-water:entity:ahu> contains <urn:pid:branched-air-water:entity:coil-2>.\""
+    },
+    {
+      "code": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+      "focus": "<urn:pid:branched-air-water:entity:coil>",
+      "path": "<http://data.ashrae.org/standard223#connectedFrom>",
+      "value": null,
+      "severity": "http://www.w3.org/ns/shacl#Violation",
+      "component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+      "message": "\"s223: <urn:pid:branched-air-water:entity:coil> should not have a connection from external equipment <urn:pid:branched-air-water:entity:valve> because <urn:pid:branched-air-water:entity:ahu> contains <urn:pid:branched-air-water:entity:coil>.\""
+    },
+    {
+      "code": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+      "focus": "<urn:pid:branched-air-water:port:coil-2:water-in>",
+      "path": "<http://data.ashrae.org/standard223#mapsTo>",
+      "value": null,
+      "severity": "http://www.w3.org/ns/shacl#Violation",
+      "component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+      "message": "\"s223: <urn:pid:branched-air-water:port:coil-2:water-in> must have a `mapsTo` an `InletConnectionPoint` of <urn:pid:branched-air-water:entity:ahu> and not an external `Connection` from <urn:pid:branched-air-water:entity:valve-2>.\""
+    },
+    {
+      "code": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+      "focus": "<urn:pid:branched-air-water:port:coil:water-in>",
+      "path": "<http://data.ashrae.org/standard223#mapsTo>",
+      "value": null,
+      "severity": "http://www.w3.org/ns/shacl#Violation",
+      "component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+      "message": "\"s223: <urn:pid:branched-air-water:port:coil:water-in> must have a `mapsTo` an `InletConnectionPoint` of <urn:pid:branched-air-water:entity:ahu> and not an external `Connection` from <urn:pid:branched-air-water:entity:valve>.\""
+    },
+    {
+      "code": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+      "focus": "<urn:pid:branched-air-water:port:water-split:a>",
+      "path": "<http://data.ashrae.org/standard223#mapsTo>",
+      "value": null,
+      "severity": "http://www.w3.org/ns/shacl#Violation",
+      "component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+      "message": "\"s223: <urn:pid:branched-air-water:port:water-split:a> must have a `mapsTo` an `OutletConnectionPoint` of <urn:pid:branched-air-water:entity:ahu> and not an external `Connection` to <urn:pid:branched-air-water:entity:valve>.\""
+    },
+    {
+      "code": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+      "focus": "<urn:pid:branched-air-water:port:water-split:b>",
+      "path": "<http://data.ashrae.org/standard223#mapsTo>",
+      "value": null,
+      "severity": "http://www.w3.org/ns/shacl#Violation",
+      "component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+      "message": "\"s223: <urn:pid:branched-air-water:port:water-split:b> must have a `mapsTo` an `OutletConnectionPoint` of <urn:pid:branched-air-water:entity:ahu> and not an external `Connection` to <urn:pid:branched-air-water:entity:valve-2>.\""
+    }
+  ]
+}

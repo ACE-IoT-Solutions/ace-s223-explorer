@@ -1,4 +1,14 @@
 import { expect, test, type Page } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
+
+const systemOnlyAirHandler = await readFile(new URL('../../../examples/system-only-air-handler.json', import.meta.url), 'utf8')
+
+async function importSystemOnlyAirHandler(page: Page) {
+  await page.getByRole('button', { name: 'Project JSON', exact: true }).click()
+  await page.getByRole('textbox', { name: 'Project JSON', exact: true }).fill(systemOnlyAirHandler)
+  await page.getByRole('button', { name: 'Import JSON', exact: true }).click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+}
 
 type Project = {
   equipment: { id: string; layout: { x: number; y: number } }[]
@@ -16,7 +26,7 @@ async function projectFromCanvas(page: Page): Promise<Project> {
 test('reference System frame encloses its logical members without a duplicate AHU card', async ({ page }) => {
   await page.goto('./#editor')
   await expect(page.getByText('Compiler ready', { exact: true }).first()).toBeVisible()
-  await page.getByRole('button', { name: 'Load reference', exact: true }).click()
+  await importSystemOnlyAirHandler(page)
   const document = await projectFromCanvas(page)
   const system = document.systems.find(item => item.id === 'ahu')
   expect(system).toBeTruthy()
@@ -47,13 +57,13 @@ test('reference System frame encloses its logical members without a duplicate AH
 test('System header drag moves transitive cards once and records one undoable edit at transformed camera scale', async ({ page }) => {
   await page.goto('./#editor')
   await expect(page.getByText('Compiler ready', { exact: true }).first()).toBeVisible()
-  await page.getByRole('button', { name: 'Load reference', exact: true }).click()
+  await importSystemOnlyAirHandler(page)
   await page.getByRole('button', { name: 'Zoom in', exact: true }).click()
   await page.getByRole('button', { name: 'Pan left', exact: true }).click()
   const before = await projectFromCanvas(page)
   const members = new Set(before.systems.find(item => item.id === 'ahu')!.members)
   const card = page.locator('.equipment-card[data-target="coil"] .card-shell')
-  const outside = page.locator('.equipment-card[data-target="vav"] .card-shell')
+  const outside = page.locator('.equipment-card[data-target="zone-air-space"] .card-shell')
   const originalCard = await card.boundingBox()
   const originalOutside = await outside.boundingBox()
   const originalFrame = await page.locator('.system-frame[data-system-id="ahu"] .system-border').boundingBox()
@@ -116,7 +126,8 @@ test('System header drag moves transitive cards once and records one undoable ed
         const isBoundary = system.boundaryConnectionPoints.some((item: { equipment: string; port: string }) => item.equipment === endpoint.equipment && item.port === endpoint.port)
         const boundary = crosses && isBoundary ? document.querySelector<SVGGElement>(`.system-boundary-port[data-equipment="${endpoint.equipment}"][data-port="${endpoint.port}"]`) : null
         const port = document.querySelector<SVGGElement>(`.equipment-card[data-target="${endpoint.equipment}"] .port-hit[aria-label$="${endpoint.port}, air inlet"], .equipment-card[data-target="${endpoint.equipment}"] .port-hit[aria-label$="${endpoint.port}, air outlet"], .equipment-card[data-target="${endpoint.equipment}"] .port-hit[aria-label$="${endpoint.port}, water inlet"], .equipment-card[data-target="${endpoint.equipment}"] .port-hit[aria-label$="${endpoint.port}, water outlet"]`)
-        const target = boundary ? pointFor(boundary) : port ? pointFor(port) : null
+        const assembly = document.querySelector<SVGGElement>(`.assembly-frame[data-equipment-id="${endpoint.equipment}"] .system-boundary-port[data-equipment="${endpoint.equipment}"][data-port="${endpoint.port}"]`)
+        const target = boundary ? pointFor(boundary) : assembly ? pointFor(assembly) : port ? pointFor(port) : null
         aligned.push(!!target && Math.hypot(edge.x - target.x, edge.y - target.y) < 1)
       }
     }
@@ -138,11 +149,11 @@ test('System header drag moves transitive cards once and records one undoable ed
 test('moving a System member recomputes its frame, boundary anchor, and continuation', async ({ page }) => {
   await page.goto('./#editor')
   await expect(page.getByText('Compiler ready', { exact: true }).first()).toBeVisible()
-  await page.getByRole('button', { name: 'Load reference', exact: true }).click()
+  await importSystemOnlyAirHandler(page)
   const frame = page.locator('.system-frame[data-system-id="ahu"]')
   const frameBefore = await frame.locator('.system-border').boundingBox()
   const boundaryBefore = await frame.locator('.system-boundary-port[data-equipment="fan"][data-port="air-out"]').boundingBox()
-  const card = page.locator('.equipment-card[data-target="fan"] .card-shell')
+  const card = page.locator('.equipment-card[data-target="sensor"] .card-shell')
   const beforeProject = await projectFromCanvas(page)
   const box = await card.boundingBox()
   if (!frameBefore || !boundaryBefore || !box) throw new Error('AHU System member geometry is incomplete')
@@ -152,7 +163,7 @@ test('moving a System member recomputes its frame, boundary anchor, and continua
   await page.mouse.move(start.x + 110, start.y + 30, { steps: 5 })
   await page.mouse.up()
   const afterProject = await projectFromCanvas(page)
-  expect(afterProject.equipment.find(item => item.id === 'fan')!.layout).not.toEqual(beforeProject.equipment.find(item => item.id === 'fan')!.layout)
+  expect(afterProject.equipment.find(item => item.id === 'sensor')!.layout).not.toEqual(beforeProject.equipment.find(item => item.id === 'sensor')!.layout)
   const frameAfter = await frame.locator('.system-border').boundingBox()
   const boundaryAfter = await frame.locator('.system-boundary-port[data-equipment="fan"][data-port="air-out"]').boundingBox()
   if (!frameAfter || !boundaryAfter) throw new Error('AHU System boundary geometry disappeared')
@@ -174,7 +185,7 @@ test('moving a System member recomputes its frame, boundary anchor, and continua
 test('new Systems editor groups logical members and keeps boundary connection endpoint physical', async ({ page }) => {
   await page.goto('./#editor')
   await expect(page.getByText('Compiler ready', { exact: true }).first()).toBeVisible()
-  await page.getByRole('button', { name: 'Load reference', exact: true }).click()
+  await importSystemOnlyAirHandler(page)
   // Creation controls are added with the System inspector; the authored endpoint is kept as equipment.port.
   const addSystem = page.getByRole('button', { name: 'Add System', exact: true })
   await expect(addSystem).toBeVisible()
@@ -189,7 +200,7 @@ test('new Systems editor groups logical members and keeps boundary connection en
   const created = page.locator('.system-frame[data-system-id="test-system"]')
   await expect(created).toBeVisible()
   await created.locator('.system-boundary-port[data-equipment="fan"][data-port="air-out"] circle').first().click()
-  const destination = page.locator('.equipment-card[data-target="vav"] .port-hit').first()
+  const destination = page.locator('.assembly-frame[data-equipment-id="vav"] .system-boundary-port[data-port="air-in"]')
   await destination.locator('circle').first().click()
   const doc = await projectFromCanvas(page)
   expect(doc.connections.at(-1)?.from).toEqual({ equipment: 'fan', port: 'air-out' })
@@ -225,15 +236,15 @@ test('new Systems editor groups logical members and keeps boundary connection en
 test('generated System frame shows its System-owned setpoint only after a matching simulation sample', async ({ page }) => {
   await page.goto('./#editor')
   await expect(page.getByText('Compiler ready', { exact: true }).first()).toBeVisible()
-  await page.getByRole('button', { name: 'Load reference', exact: true }).click()
+  await importSystemOnlyAirHandler(page)
   await page.getByRole('button', { name: 'Compile model', exact: true }).click()
   await page.getByRole('link', { name: 'Generated', exact: true }).click()
   await expect(page.locator('.engine-banner')).toContainText('Generated views ready')
-  const nativeFrame = page.locator('.generated-svg svg g.System[id="urn:pid:reference-vav:entity:ahu"]')
+  const nativeFrame = page.locator('.generated-svg svg g.System[id="urn:pid:system-only-ahu:entity:ahu"]')
   await expect(nativeFrame).toBeVisible()
   await expect(nativeFrame).toContainText('Air handling system')
-  const propertyId = 'urn:pid:reference-vav:entity:supply-temp-setpoint'
-  const headerValue = page.locator(`.generated-svg text[data-property-id="${propertyId}"][data-display-system-id="urn:pid:reference-vav:entity:ahu"]`)
+  const propertyId = 'urn:pid:system-only-ahu:entity:supply-temp-setpoint'
+  const headerValue = page.locator(`.generated-svg text[data-property-id="${propertyId}"][data-display-system-id="urn:pid:system-only-ahu:entity:ahu"]`)
   await expect(headerValue).toHaveCount(0)
   await page.getByRole('button', { name: 'Run simulation', exact: true }).click()
   await expect(page.locator('.simulation-panel [role="status"]')).toHaveText('Simulation complete')

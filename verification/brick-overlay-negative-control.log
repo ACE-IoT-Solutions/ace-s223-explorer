@@ -1,0 +1,52 @@
+[WebServer] (node:77472) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:77498) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:77500) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/browser/brick-drag.spec.ts:10:1 › Brick overlay stays active and follows the current draft through drag, regeneration, undo, and redo (5.0s)
+
+
+  1) tests/browser/brick-drag.spec.ts:10:1 › Brick overlay stays active and follows the current draft through drag, regeneration, undo, and redo 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 11
+
+    - Array []
+    + Array [
+    +   2274.2000000476837,
+    +   2275.2000000476837,
+    +   2571.7000000476837,
+    +   3004.5,
+    +   3005.5,
+    +   3293.8000000715256,
+    +   3720.3000000715256,
+    +   3721.2000000476837,
+    +   4009.5,
+    + ]
+
+      87 |   expect(Math.abs(afterRedo.y - afterDrag.y)).toBeLessThan(1)
+      88 |   expect(await readProject(page)).toEqual(afterDocument)
+    > 89 |   expect(await page.evaluate(() => (window as Window & { __brickOverlayGaps?: number[] }).__brickOverlayGaps ?? [])).toEqual([])
+         |                                                                                                                      ^
+      90 | })
+      91 |
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/brick-drag.spec.ts:89:118
+
+    Error Context: test-results/brick-drag-Brick-overlay-s-c40b4--regeneration-undo-and-redo/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/brick-drag-Brick-overlay-s-c40b4--regeneration-undo-and-redo/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/brick-drag-Brick-overlay-s-c40b4--regeneration-undo-and-redo/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/brick-drag.spec.ts:10:1 › Brick overlay stays active and follows the current draft through drag, regeneration, undo, and redo 

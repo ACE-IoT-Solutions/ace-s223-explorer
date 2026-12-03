@@ -1,7 +1,8 @@
 import { computed, ref, type Ref } from 'vue'
 import type { Endpoint, Equipment, Point, ProjectDocument } from '../types/project'
 import { moveEquipment } from './editor'
-import { canvasEndpointPosition, draftSystemFrames, systemBoundaryPaths, translateSystem, type DraftSystemFrame } from './systemGeometry'
+import { systemBoundaryPaths, translateSystem, type DraftSystemFrame } from './systemGeometry'
+import { draftModelFrames, modelEndpointPosition, translatePhysical } from './physicalGeometry'
 
 /** One draft coordinate model for cards, System frames, ports, and connection routes. */
 export function useSystemCanvas(
@@ -12,11 +13,11 @@ export function useSystemCanvas(
   selectSystem: (id: string) => void,
 ) {
   const nodeDrag = ref<{ id: string; dx: number; dy: number; x: number; y: number } | null>(null)
-  const systemDrag = ref<{ id: string; start: Point; delta: Point } | null>(null)
+  const systemDrag = ref<{ id: string; physical: boolean; start: Point; delta: Point } | null>(null)
   const draft = computed(() => nodeDrag.value
     ? moveEquipment(document.value, nodeDrag.value.id, nodeDrag.value.x, nodeDrag.value.y)
-    : systemDrag.value ? translateSystem(document.value, systemDrag.value.id, systemDrag.value.delta) : document.value)
-  const frames = computed(() => draftSystemFrames(draft.value))
+    : systemDrag.value ? (systemDrag.value.physical ? translatePhysical : translateSystem)(document.value, systemDrag.value.id, systemDrag.value.delta) : document.value)
+  const frames = computed(() => draftModelFrames(draft.value))
   const hiddenAssemblies = computed(() => new Set(frames.value.flatMap(frame => frame.assemblyEquipmentId ? [frame.assemblyEquipmentId] : [])))
   const equipment = computed(() => document.value.equipment.filter(item => !hiddenAssemblies.value.has(item.id)))
   const layoutOf = (item: Equipment) => draft.value.equipment.find(candidate => candidate.id === item.id)?.layout ?? item.layout
@@ -29,11 +30,14 @@ export function useSystemCanvas(
     ;(event.currentTarget as Element).setPointerCapture(event.pointerId)
   }
   function beginSystemDrag(event: PointerEvent, id: string) {
-    event.stopPropagation(); selectSystem(id)
-    systemDrag.value = { id, start: worldPoint(event), delta: { x: 0, y: 0 } }
+    event.stopPropagation()
+    const physical = frames.value.some(frame => frame.id === id && frame.kind === 'physicalAssembly')
+    physical ? selectEquipment(id) : selectSystem(id)
+    systemDrag.value = { id, physical, start: worldPoint(event), delta: { x: 0, y: 0 } }
     ;(event.currentTarget as Element).setPointerCapture(event.pointerId)
   }
   function move(event: PointerEvent): boolean {
+    if (!nodeDrag.value && !systemDrag.value) return false
     const point = worldPoint(event)
     if (nodeDrag.value) {
       const { dx, dy } = nodeDrag.value
@@ -54,7 +58,7 @@ export function useSystemCanvas(
     commit(updated)
     return true
   }
-  const endpointPosition = (endpoint: Endpoint, opposite: Endpoint) => canvasEndpointPosition(draft.value, endpoint, opposite, frames.value)
+  const endpointPosition = (endpoint: Endpoint, opposite: Endpoint) => modelEndpointPosition(draft.value, endpoint, opposite, frames.value)
   const continuations = (frame: DraftSystemFrame) => systemBoundaryPaths(draft.value, frame, frames.value)
   return { draft, frames, equipment, layoutOf, beginDrag, beginSystemDrag, move, finish, endpointPosition, continuations }
 }

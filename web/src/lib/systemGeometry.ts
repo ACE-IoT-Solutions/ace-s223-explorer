@@ -9,6 +9,8 @@ export interface DraftBoundary {
   memberEndpoints: Endpoint[]
 }
 export interface DraftSystemFrame {
+  kind: 'logicalSystem' | 'physicalAssembly'
+  typeLabel: string
   id: string
   name: string
   members: string[]
@@ -36,7 +38,7 @@ export function systemDescendants(document: ProjectDocument, systemId: string) {
     const id = pending.pop()!
     if (visited.has(id)) continue
     visited.add(id)
-    if (equipment.has(id)) equipmentIds.add(id)
+    if (equipment.has(id)) { equipmentIds.add(id); pending.push(...document.equipment.filter(item => item.containedIn === id).map(item => item.id)) }
     else if (systems.has(id)) {
       nestedSystemIds.add(id)
       pending.push(...systems.get(id)!.members)
@@ -59,7 +61,7 @@ export function memberPortPosition(document: ProjectDocument, endpoint: Endpoint
 }
 
 /** Follow authored mapsTo associations only, never invent a new semantic connection. */
-function boundaryMembers(document: ProjectDocument, endpoint: Endpoint, allowed: Set<string>, hidden: Set<string>): Endpoint[] {
+export function boundaryMembers(document: ProjectDocument, endpoint: Endpoint, allowed: Set<string>, hidden: Set<string>): Endpoint[] {
   const ports = document.equipment.flatMap(item => item.ports.map(port => ({ endpoint: { equipment: item.id, port: port.id }, mapsTo: port.mapsTo })))
   const seen = new Set<string>()
   const leaves: Endpoint[] = []
@@ -76,9 +78,9 @@ function boundaryMembers(document: ProjectDocument, endpoint: Endpoint, allowed:
 }
 
 /** Same padding and direction/sort policy as native scenes, using editor card footprints. */
-export function draftSystemFrames(document: ProjectDocument, overrides: LayoutOverrides = {}): DraftSystemFrame[] {
+export function draftSystemFrames(document: ProjectDocument, overrides: LayoutOverrides = {}, physicalFrames: DraftSystemFrame[] = []): DraftSystemFrame[] {
   const systems = [...(document.systems ?? [])].sort((a, b) => compareIds(a.id, b.id))
-  const hidden = new Set(systems.flatMap(system => system.assemblyEquipmentId ? [system.assemblyEquipmentId] : []))
+  const hidden = new Set([...systems.flatMap(system => system.assemblyEquipmentId ? [system.assemblyEquipmentId] : []), ...physicalFrames.map(frame => frame.id)])
   const frames: DraftSystemFrame[] = []
   for (const system of systems) {
     const descendants = systemDescendants(document, system.id)
@@ -90,7 +92,7 @@ export function draftSystemFrames(document: ProjectDocument, overrides: LayoutOv
     const right = Math.max(x + 24 + [...system.name].length * 16, ...positions.map(({ layout }) => layout.x + 154 + 24))
     const bottom = Math.max(...positions.map(({ layout }) => layout.y + 94 + 24))
     const frame: DraftSystemFrame = {
-      id: system.id, name: system.name, members: [...system.members], ...descendants,
+      kind: 'logicalSystem', typeLabel: 'S223 System', id: system.id, name: system.name, members: [...system.members], ...descendants,
       assemblyEquipmentId: system.assemblyEquipmentId ?? null, x, y, width: right - x, height: bottom - y, boundaries: [],
     }
     const sides = new Map<string, Endpoint[]>()
@@ -110,7 +112,7 @@ export function draftSystemFrames(document: ProjectDocument, overrides: LayoutOv
     frame.boundaries.sort((a, b) => compareIds(endpointKey(a.endpoint), endpointKey(b.endpoint)))
     frames.push(frame)
   }
-  const byId = new Map(frames.map(frame => [frame.id, frame]))
+  const byId = new Map([...physicalFrames, ...frames].map(frame => [frame.id, frame]))
   const finished = new Set<string>()
   function encloseNested(frame: DraftSystemFrame, visiting: Set<string>) {
     if (finished.has(frame.id) || visiting.has(frame.id)) return

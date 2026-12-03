@@ -29,7 +29,10 @@ const renderedSvg = computed(() => {
     text.setAttribute('fill', '#1446a0'); text.setAttribute('font-size', '14');
     text.setAttribute('data-property-id', binding.propertyId);
     text.setAttribute('data-symbol-id', binding.symbolId);
-    if (frame) text.setAttribute('data-display-system-id', frame.id);
+    if (frame) {
+      text.setAttribute('data-display-frame-id', frame.id);
+      text.setAttribute(frame.kind === 'physicalAssembly' ? 'data-display-equipment-id' : 'data-display-system-id', frame.id);
+    }
     const unit = binding.unitIri.endsWith('/DEG_C') ? '°C' : binding.unitIri.split('/').at(-1);
     text.textContent = `${displayValue(binding.value)} ${unit}`;
     const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');

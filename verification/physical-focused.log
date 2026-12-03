@@ -1,0 +1,21 @@
+[WebServer] (node:78748) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:78772) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 10 tests using 1 worker
+
+(node:78774) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/browser/brick-drag.spec.ts:10:1 › Brick overlay stays active and follows the current draft through drag, regeneration, undo, and redo (4.4s)
+  ✓   2 tests/browser/physical-assemblies.spec.ts:98:1 › default AHU physical frame owns real ports, semantic data, and the nested VAV assembly (1.3s)
+  ✓   3 tests/browser/physical-assemblies.spec.ts:133:1 › physical assembly drag moves nested descendants once and one undo restores all geometry (2.1s)
+  ✓   4 tests/browser/physical-assemblies.spec.ts:191:1 › nested VAV maps an external endpoint to the AHU frame and an internal endpoint to the VAV frame (1.7s)
+  ✓   5 tests/browser/physical-assemblies.spec.ts:212:1 › physical containment and mapsTo authoring retain semantic data and provide keyboard and coordinate movement (1.9s)
+  ✓   6 tests/browser/systems.spec.ts:26:1 › reference System frame encloses its logical members without a duplicate AHU card (1.5s)
+  ✓   7 tests/browser/systems.spec.ts:57:1 › System header drag moves transitive cards once and records one undoable edit at transformed camera scale (1.8s)
+  ✓   8 tests/browser/systems.spec.ts:149:1 › moving a System member recomputes its frame, boundary anchor, and continuation (1.7s)
+  ✓   9 tests/browser/systems.spec.ts:185:1 › new Systems editor groups logical members and keeps boundary connection endpoint physical (2.0s)
+  ✓  10 tests/browser/systems.spec.ts:236:1 › generated System frame shows its System-owned setpoint only after a matching simulation sample (3.7s)
+
+  10 passed (23.4s)

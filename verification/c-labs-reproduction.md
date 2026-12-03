@@ -1,21 +1,26 @@
-# C learning labs: System source alignment and runtime history
+# C learning labs: physical assembly source alignment and runtime history
 
-## Final System source expectations
+## Current physical-AHU source expectations (2026-12-03)
 
-The current labs use the bundled **Load reference** and **Load branched example**
-actions. Reference `ahu` is a logical System with seven Equipment/Junction members;
-branched `ahu` has sixteen. System boundaries reference actual member ports rather
-than creating AHU-owned physical aliases. The VAV's contained damper remains the
-physical `contains`/`mapsTo` example. The reference coil water-out connects directly
-to the pump. The fan owns `supply-temp`; System ahu owns its setpoint and hosts its
-Function. Brick maps this logical group to System and REC includes, without manual
-Brick containers or a second physical AHU card.
+The current labs use **Load reference** and **Load branched example**. The reference
+AHU is physical AirHandlingUnit Equipment with eight direct contained components,
+including the valve; the branch has sixteen including both valves. Pump, VAV and
+served space are outside. Child boundary interfaces map to corresponding AHU ports;
+reference valve water-in maps to chilled-water-in and coil water-out maps to
+chilled-water-out. The VAV's contained damper also retains mapsTo.
 
-Independent pinned-profile source oracles supplied by root establish **223 inferred
-triples / zero findings** for reference and **415 / zero** for branched. The current
-lab instructions use 223. B/root owns the final rebuilt System browser gate and
-updates existing lab assertions for this graph and Brick System presentation.
-These source expectations do not claim that pending browser gate has run.
+The physical frame opens **Physical containment**, **Directly contains**, **Port
+mappings**, **Owned properties** and **Control functions** inspector controls.
+Reference measured supply temperature and setpoint belong to AHU; the observation
+location resolves through mapped fan outlet. Branch measurements belong to fan/fan-2;
+control hosts and setpoints remain AHU. Brick presents AHU/hasPart from graph
+containment, without manual Brick containers or a synthetic logical System.
+Logical System/hasMember remains supported in the retained system-only example.
+
+Root-supplied native pinned-profile checks report **236 inferred / zero findings**
+for reference and **428 / zero** for branched. Current lab instructions use 236.
+Independent oracle and rebuilt physical-assembly browser/hosted gates are root-owned.
+The older stage evidence below is historical, not a claim about this new release.
 
 ## A9 rebuilt runtime acceptance
 
@@ -100,7 +105,9 @@ separation, three RDF downloads and inferred statement count, generated Brick/gr
 views, a simulation input perturbation and lossless RDF exchange. Actual emitted worker/WASM
 assets were exercised in production preview. No external result service was used.
 
-Final domain runtime evidence supplied by root: actual rebuilt System WASM matches
+## Historical System-only runtime stage
+
+Domain runtime evidence supplied by root for the prior System-only release: WASM matches
 reference 223 and branched 415 inferred triples, exact graph/field comparisons and
-native parity. The remaining System gate is browser/hosted integration, not missing
-semantic-engine runtime evidence.
+native parity. System-only browser/hosting subsequently passed at the source
+revision recorded by root; these counts do not describe the current physical AHU.

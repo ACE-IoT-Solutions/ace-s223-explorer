@@ -10,9 +10,9 @@ presentation, graphics, fault detection, CDL/Modelica exports, and plant simulat
 CI checks, live browser flows, and receiver confirmation.
 
 The editor document compiles to S223 RDF. Brick is a derived presentation layer.
-The default AHU is an S223 System with Equipment/Junction members, rendered as
-a container around its components. Boundary interfaces retain their actual
-member-port identities. Physical equipment assemblies remain supported separately.
+The default AHU is physical `s223:AirHandlingUnit` Equipment, rendered as a
+container around its `s223:contains` components. Child ports map to its physical
+boundary ports. Logical Systems remain supported separately.
 Editor function blocks use the official `s223:Function` class with documented
 application metadata; the pinned ontology defines no `s223:FunctionBlock` class.
 The portal is educational software, with explicit equipment, equation, and source

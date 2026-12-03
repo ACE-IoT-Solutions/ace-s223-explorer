@@ -1,33 +1,33 @@
 {
-  "recordedAt": "2026-12-03T00:03:48.614061+00:00",
-  "scope": "Final System-only local acceptance; deployed origin and release commit are recorded separately in release-live.json",
-  "backendCommit": "fc266765e5e7297e78c46b2e34682eb452f44600",
+  "recordedAt": "2026-12-03T14:59:42.917104+00:00",
+  "scope": "Physical AirHandlingUnit local acceptance; publication is recorded separately in release-live.json",
+  "backendCommit": "bdd0a6fbed2b27437b25d3f8a06d0d3c6b851cbb",
   "native": {
     "rust": "1.85.0",
-    "tests": 123,
-    "proof": "system-release-rust.log",
+    "tests": 126,
+    "proof": "physical-release-rust.log",
     "formatTypesDependenciesAndWasmTarget": true
   },
   "wasm": {
     "runtime": "Node WebAssembly",
-    "wasmSha256": "cd3cbf8d393830b26fcbd06584090e80b73b2ac94fb9188f7ac9dd0b106d4509",
-    "projectSha256": "ec12a5ac138c23f3050e762ddf8c0b3fba01e901e458b0ea6c1d97049f4b6562",
+    "wasmSha256": "ba6bc684d6095b7d638fc24463999a96dbdb375583ffddcca8625c8347a0aeae",
+    "projectSha256": "a4ed73066eee8441346aa95f70745f56fed47d7677d2d160c20160fed1219c7c",
     "requestSha256": "cd3e67e2cb681ae063a09a6a82e66ae8274569c1b3defbed1f42321e119c34cf",
-    "initializeMs": 28,
-    "compileMs": 1030,
-    "validateTurtleMs": 312,
-    "generationMs": 327,
-    "simulationMs": 330,
-    "bytes": 13959360,
-    "gzipBytes": 3626511,
-    "elapsedMs": 5716,
-    "turtleBytes": 67527,
+    "initializeMs": 33,
+    "compileMs": 1013,
+    "validateTurtleMs": 311,
+    "generationMs": 321,
+    "simulationMs": 331,
+    "bytes": 13970143,
+    "gzipBytes": 3631237,
+    "elapsedMs": 5728,
+    "turtleBytes": 73137,
     "semantic": {
       "conforms": true,
       "complete": true,
       "applicable": true,
       "issues": 0,
-      "inferredTriples": 223
+      "inferredTriples": 236
     },
     "nativeParity": true,
     "invalidInputGuard": true,
@@ -66,14 +66,14 @@
     "samples": [
       {
         "operation": "compile_project",
-        "elapsedMs": 870,
+        "elapsedMs": 869,
         "conforms": true,
         "complete": true,
         "findings": 0
       },
       {
         "operation": "compile_project",
-        "elapsedMs": 287,
+        "elapsedMs": 296,
         "conforms": true,
         "complete": true,
         "findings": 0
@@ -82,10 +82,10 @@
   },
   "branchedNetwork": {
     "runtime": "Actual Rust1.85 native + WASM branched network",
-    "wasmSha256": "cd3cbf8d393830b26fcbd06584090e80b73b2ac94fb9188f7ac9dd0b106d4509",
-    "projectSha256": "629acbadd3c589c8541152f318ec7bbf495cf51c2df0cc8e24fe35237efbb67b",
+    "wasmSha256": "ba6bc684d6095b7d638fc24463999a96dbdb375583ffddcca8625c8347a0aeae",
+    "projectSha256": "da73c497da8b90e8f25a3166e2b840dc62a3d0af3d22a775937b1ba878b397f2",
     "requestSha256": "992700990add950a68612996d93712c3ec05ce22005b8c27e948d429afb702f0",
-    "inferredTriples": 415,
+    "inferredTriples": 428,
     "findings": 0,
     "controllerCount": 2,
     "propertySeries": 6,
@@ -111,14 +111,14 @@
     "a9-branched-assertions-comparison.json"
   ],
   "ontologyClosure": "bulk-closure-jena.json",
-  "cloudBackend": "ci-system-runtime.json",
+  "cloudBackend": "ci-physical-runtime.json",
   "web": {
-    "unitChecks": 24,
-    "developmentBrowserChecks": 34,
-    "productionBrowserChecks": 33,
+    "unitChecks": 33,
+    "developmentBrowserChecks": 40,
+    "productionBrowserChecks": 39,
     "productionSkipped": 1,
-    "developmentProof": "system-web-development.log",
-    "productionProof": "system-web-production.log",
+    "developmentProof": "physical-web-development.log",
+    "productionProof": "physical-web-production.log",
     "skipReason": "Wrong-acknowledgement/retry fixture runs on a development-only server; configured remote completion is mocked in production to avoid Sheet test writes."
   },
   "learning": {
@@ -126,7 +126,7 @@
     "glossaryTerms": 63,
     "guidedLabs": 5,
     "quizQuestions": 93,
-    "quizBankVersion": 4,
+    "quizBankVersion": 5,
     "roundSize": 15,
     "wholeBankSelection": true,
     "revisionAwareProgress": true,
@@ -152,8 +152,8 @@
       2
     ],
     "proof": [
-      "system-modelica-reference.log",
-      "system-modelica-branched.log"
+      "physical-modelica-reference.log",
+      "physical-modelica-branched.log"
     ],
     "externalBuildingsExecutionClaimed": false
   }

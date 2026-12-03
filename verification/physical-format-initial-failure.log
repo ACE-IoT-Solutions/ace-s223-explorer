@@ -1,0 +1,18 @@
+Core dependency boundary passed for 12 workspace packages
+Diff in /Users/acedrew/aceiot-projects/ace-s223-explorer/crates/pid-model/src/semantic_tests.rs:176:
+         }],
+         assembly_equipment_id: None,
+     });
+[31m-    assert!(validate(&doc)
+(B[m[31m-        .iter()
+(B[m[31m-        .all(|diagnostic| diagnostic.severity != Severity::Error), "{:?}", validate(&doc));
+(B[m[32m+    assert!(
+(B[m[32m+        validate(&doc)
+(B[m[32m+            .iter()
+(B[m[32m+            .all(|diagnostic| diagnostic.severity != Severity::Error),
+(B[m[32m+        "{:?}",
+(B[m[32m+        validate(&doc)
+(B[m[32m+    );
+(B[m     let graph = compile(&doc).unwrap();
+     assert!(ask(&graph, "<urn:pid:reference-vav:entity:outer-system> s223:hasMember <urn:pid:reference-vav:entity:test-system>; s223:hasBoundaryConnectionPoint <urn:pid:reference-vav:port:fan:air-out>"));
+ }

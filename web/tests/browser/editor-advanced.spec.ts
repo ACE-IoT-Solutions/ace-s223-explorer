@@ -131,7 +131,7 @@ test('compiled Turtle reimports as the editable project model', async ({ page })
   const sourceId = await firstBrickSource.locator('code').textContent()
   await firstBrickSource.click()
   const focusedId = sourceId?.split(':').at(-1)
-  const focusedSelector = restored.systems?.some((system: { id: string }) => system.id === focusedId) ? `.system-frame[data-system-id="${focusedId}"]` : `.equipment-card[data-target="${focusedId}"]`
+  const focusedSelector = restored.systems?.some((system: { id: string }) => system.id === focusedId) ? `.system-frame[data-system-id="${focusedId}"]` : restored.equipment.some((item: { containedIn?: string }) => item.containedIn === focusedId) ? `.assembly-frame[data-equipment-id="${focusedId}"]` : `.equipment-card[data-target="${focusedId}"]`
   await expect(page.locator(focusedSelector)).toHaveClass(/selected/)
 })
 

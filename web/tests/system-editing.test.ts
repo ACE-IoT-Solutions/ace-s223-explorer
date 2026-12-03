@@ -41,17 +41,17 @@ test('creating a System is immutable, adds no physical assembly, and preserves e
 })
 
 test('deleting System diagnoses parent or external property references and safely removes owned records', () => {
-  const system: System = { id: 'ahu', name: 'AHU', members: ['fan'], boundaryConnectionPoints: [] }
-  const nested = { ...base, systems: [system, { id: 'outer', name: 'Outer', members: ['ahu'], boundaryConnectionPoints: [] }] }
-  assert.match(deleteSystem(nested, 'ahu').reason ?? '', /containing System/)
-  const referenced = { ...base, systems: [system], properties: [...base.properties, { id: 'ahu-temp', owner: 'ahu', name: 'Temp', quantityKind: '', unit: '', value: null }], functionBlocks: [...base.functionBlocks, { id: 'other-function', equipment: 'fan', classIri: 'example', bindings: [{ port: 'x', property: 'ahu-temp' }] }] }
-  assert.match(deleteSystem(referenced, 'ahu').reason ?? '', /uses a property/)
+  const system: System = { id: 'logical-ahu', name: 'Logical AHU', members: ['fan'], boundaryConnectionPoints: [] }
+  const nested = { ...base, systems: [system, { id: 'outer', name: 'Outer', members: ['logical-ahu'], boundaryConnectionPoints: [] }] }
+  assert.match(deleteSystem(nested, 'logical-ahu').reason ?? '', /containing System/)
+  const referenced = { ...base, systems: [system], properties: [...base.properties, { id: 'ahu-temp', owner: 'logical-ahu', name: 'Temp', quantityKind: '', unit: '', value: null }], functionBlocks: [...base.functionBlocks, { id: 'other-function', equipment: 'fan', classIri: 'example', bindings: [{ port: 'x', property: 'ahu-temp' }] }] }
+  assert.match(deleteSystem(referenced, 'logical-ahu').reason ?? '', /uses a property/)
   const observed = { ...referenced, functionBlocks: base.functionBlocks, sensors: [...base.sensors, { id: 'system-sensor', equipment: 'sensor', observes: 'ahu-temp', property: 'supply-temp' }] }
-  assert.match(deleteSystem(observed, 'ahu').reason ?? '', /Sensor/)
-  const clean = { ...base, systems: [system], properties: [...base.properties, { id: 'ahu-temp', owner: 'ahu', name: 'Temp', quantityKind: '', unit: '', value: null }], functionBlocks: [...base.functionBlocks, { id: 'ahu-loop', equipment: 'ahu', classIri: 'example', bindings: [] }] }
-  const deleted = deleteSystem(clean, 'ahu')
+  assert.match(deleteSystem(observed, 'logical-ahu').reason ?? '', /Sensor/)
+  const clean = { ...base, systems: [system], properties: [...base.properties, { id: 'ahu-temp', owner: 'logical-ahu', name: 'Temp', quantityKind: '', unit: '', value: null }], functionBlocks: [...base.functionBlocks, { id: 'ahu-loop', equipment: 'logical-ahu', classIri: 'example', bindings: [] }] }
+  const deleted = deleteSystem(clean, 'logical-ahu')
   assert.equal(deleted.reason, null)
   assert.equal(deleted.document.systems?.length, 0)
-  assert.equal(deleted.document.properties.some(property => property.owner === 'ahu'), false)
-  assert.equal(deleted.document.functionBlocks.some(block => block.equipment === 'ahu'), false)
+  assert.equal(deleted.document.properties.some(property => property.owner === 'logical-ahu'), false)
+  assert.equal(deleted.document.functionBlocks.some(block => block.equipment === 'logical-ahu'), false)
 })

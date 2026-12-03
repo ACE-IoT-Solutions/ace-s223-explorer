@@ -105,7 +105,12 @@ report/export browser checks are recorded in `verification/a4-production.md`;
 the earlier B3 gate is satisfied. B9 passes the actual production deployment,
 live browser flows, matching packaged WASM, and cross-workstream release audit.
 
-The System-only AHU frame, membership/boundary inspector, atomic group movement,
+The separately retained System-only AHU frame, membership/boundary inspector, atomic group movement,
 and System-owned generated point bindings are recorded in
 `verification/b-system-ui.md`. The final development browser suite passes all
 34 flows, including the earlier drag/grid regressions.
+
+The current physical AirHandlingUnit/VAV containment frames, containedIn/mapsTo
+authoring, subtree keyboard/coordinate movement, stable camera, and persistent
+Brick overlays are verified in `verification/b-physical-containers.md`. The final
+development browser suite passes all 40 flows with the rebuilt physical module.

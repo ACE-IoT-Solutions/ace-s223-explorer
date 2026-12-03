@@ -1,0 +1,160 @@
+{
+  "recordedAt": "2026-12-03T00:03:48.614061+00:00",
+  "scope": "Final System-only local acceptance; deployed origin and release commit are recorded separately in release-live.json",
+  "backendCommit": "fc266765e5e7297e78c46b2e34682eb452f44600",
+  "native": {
+    "rust": "1.85.0",
+    "tests": 123,
+    "proof": "system-release-rust.log",
+    "formatTypesDependenciesAndWasmTarget": true
+  },
+  "wasm": {
+    "runtime": "Node WebAssembly",
+    "wasmSha256": "cd3cbf8d393830b26fcbd06584090e80b73b2ac94fb9188f7ac9dd0b106d4509",
+    "projectSha256": "ec12a5ac138c23f3050e762ddf8c0b3fba01e901e458b0ea6c1d97049f4b6562",
+    "requestSha256": "cd3e67e2cb681ae063a09a6a82e66ae8274569c1b3defbed1f42321e119c34cf",
+    "initializeMs": 28,
+    "compileMs": 1030,
+    "validateTurtleMs": 312,
+    "generationMs": 327,
+    "simulationMs": 330,
+    "bytes": 13959360,
+    "gzipBytes": 3626511,
+    "elapsedMs": 5716,
+    "turtleBytes": 67527,
+    "semantic": {
+      "conforms": true,
+      "complete": true,
+      "applicable": true,
+      "issues": 0,
+      "inferredTriples": 223
+    },
+    "nativeParity": true,
+    "invalidInputGuard": true,
+    "generatedArtifacts": true,
+    "closedLoopSimulation": true,
+    "simulationSamples": 61,
+    "energyBalanceResidualJ": 2.7939677238464355e-09,
+    "waterEnergyBalanceResidualJ": -9.313225746154785e-10,
+    "combinedEnergyBalanceResidualJ": 1.862645149230957e-09,
+    "mixedAirC": 25.2,
+    "actuatedValveId": "valve",
+    "capabilities": {
+      "generators": [
+        "brick",
+        "graphics",
+        "fdd",
+        "cdl",
+        "modelica"
+      ],
+      "schema": "pid-project-v1",
+      "semanticConformance": "reported-per-graph",
+      "shaclSupported": [
+        "SHACL Core",
+        "SHACL-SPARQL",
+        "SHACL-AF rules"
+      ],
+      "shaclUnsupported": [],
+      "simulation": true,
+      "simulationScope": "graph-derived-branched-air-water-networks-with-explicit-flow-and-thermal-boundaries",
+      "validation": "official-shacl-core-sparql-shacl-af"
+    }
+  },
+  "browserWorker": {
+    "runtime": "Chromium production browser worker",
+    "browserVersion": "159.0.8154.6",
+    "samples": [
+      {
+        "operation": "compile_project",
+        "elapsedMs": 870,
+        "conforms": true,
+        "complete": true,
+        "findings": 0
+      },
+      {
+        "operation": "compile_project",
+        "elapsedMs": 287,
+        "conforms": true,
+        "complete": true,
+        "findings": 0
+      }
+    ]
+  },
+  "branchedNetwork": {
+    "runtime": "Actual Rust1.85 native + WASM branched network",
+    "wasmSha256": "cd3cbf8d393830b26fcbd06584090e80b73b2ac94fb9188f7ac9dd0b106d4509",
+    "projectSha256": "629acbadd3c589c8541152f318ec7bbf495cf51c2df0cc8e24fe35237efbb67b",
+    "requestSha256": "992700990add950a68612996d93712c3ec05ce22005b8c27e948d429afb702f0",
+    "inferredTriples": 415,
+    "findings": 0,
+    "controllerCount": 2,
+    "propertySeries": 6,
+    "samples": 61,
+    "nodeBalances": 19,
+    "boundaryExchanges": 3,
+    "nativeParity": true,
+    "volumeMutation": true,
+    "combinedEnergyResidualJ": 5.587935447692871e-09
+  },
+  "independentComparisons": [
+    "release-reference-inference-comparison.json",
+    "release-reference-findings-comparison.json",
+    "a4-published-inference-comparison.json",
+    "a4-published-findings-comparison.json",
+    "a4-published-A2-inference-comparison.json",
+    "a4-published-A2-findings-comparison.json",
+    "a4-published-A11-inference-comparison.json",
+    "a4-published-A11-findings-comparison.json",
+    "a9-branched-inference-comparison.json",
+    "a9-branched-findings-comparison.json",
+    "release-reference-assertions-comparison.json",
+    "a9-branched-assertions-comparison.json"
+  ],
+  "ontologyClosure": "bulk-closure-jena.json",
+  "cloudBackend": "ci-system-runtime.json",
+  "web": {
+    "unitChecks": 24,
+    "developmentBrowserChecks": 34,
+    "productionBrowserChecks": 33,
+    "productionSkipped": 1,
+    "developmentProof": "system-web-development.log",
+    "productionProof": "system-web-production.log",
+    "skipReason": "Wrong-acknowledgement/retry fixture runs on a development-only server; configured remote completion is mocked in production to avoid Sheet test writes."
+  },
+  "learning": {
+    "lessons": 10,
+    "glossaryTerms": 63,
+    "guidedLabs": 5,
+    "quizQuestions": 93,
+    "quizBankVersion": 4,
+    "roundSize": 15,
+    "wholeBankSelection": true,
+    "revisionAwareProgress": true,
+    "browserHistory": true,
+    "optionalResultDelivery": true,
+    "productionReceiverVerified": true,
+    "receiverScope": "spreadsheets.currentonly"
+  },
+  "receiver": {
+    "version": "1.2.0",
+    "mode": "remote-consent-gated",
+    "scope": "spreadsheets.currentonly",
+    "storage": "bound_workbook",
+    "productionStorageVerified": true,
+    "proof": "receiver-live-delivery.json",
+    "hostedOriginVerification": "passed",
+    "hostedOriginProof": "receiver-hosted-origin.json"
+  },
+  "modelica": {
+    "independentParser": "pymoca 0.9.3",
+    "controllerInstances": [
+      1,
+      2
+    ],
+    "proof": [
+      "system-modelica-reference.log",
+      "system-modelica-branched.log"
+    ],
+    "externalBuildingsExecutionClaimed": false
+  }
+}

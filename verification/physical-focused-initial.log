@@ -1,0 +1,145 @@
+[WebServer] (node:77731) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:77757) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 8 tests using 1 worker
+
+(node:77759) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/browser/physical-assemblies.spec.ts:98:1 › default AHU physical frame owns real ports, semantic data, and the nested VAV assembly (1.3s)
+  ✘  2 tests/browser/physical-assemblies.spec.ts:133:1 › physical assembly drag moves nested descendants once and one undo restores all geometry (2.4s)
+(node:77768) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 tests/browser/physical-assemblies.spec.ts:191:1 › nested VAV maps an external endpoint to the AHU frame and an internal endpoint to the VAV frame (1.7s)
+  ✓  4 tests/browser/systems.spec.ts:26:1 › reference System frame encloses its logical members without a duplicate AHU card (1.5s)
+  ✘  5 tests/browser/systems.spec.ts:57:1 › System header drag moves transitive cards once and records one undoable edit at transformed camera scale (30.4s)
+(node:77797) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  6 tests/browser/systems.spec.ts:148:1 › moving a System member recomputes its frame, boundary anchor, and continuation (2.0s)
+(node:77802) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  7 tests/browser/systems.spec.ts:184:1 › new Systems editor groups logical members and keeps boundary connection endpoint physical (30.4s)
+(node:77817) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  8 tests/browser/systems.spec.ts:235:1 › generated System frame shows its System-owned setpoint only after a matching simulation sample (3.5s)
+
+
+  1) tests/browser/physical-assemblies.spec.ts:133:1 › physical assembly drag moves nested descendants once and one undo restores all geometry 
+
+    Error: expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 881.007080078125
+    Received: 877.4506225585938
+
+    Expected precision:    2
+    Expected difference: < 0.005
+    Received difference:   3.55645751953125
+
+      181 |   const movedOutside = await outside.boundingBox()
+      182 |   if (!movedOutside) throw new Error('External equipment geometry disappeared')
+    > 183 |   expect(movedOutside.x).toBeCloseTo(originalOutside.x, 2)
+          |                          ^
+      184 |   expect(movedOutside.y).toBeCloseTo(originalOutside.y, 2)
+      185 |   await assertPhysicalConnectionAnchors(page, after)
+      186 |
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/physical-assemblies.spec.ts:183:26
+
+    Error Context: test-results/physical-assemblies-physic-dea30--undo-restores-all-geometry/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/physical-assemblies-physic-dea30--undo-restores-all-geometry/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/physical-assemblies-physic-dea30--undo-restores-all-geometry/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/browser/systems.spec.ts:57:1 › System header drag moves transitive cards once and records one undoable edit at transformed camera scale 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.boundingBox: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('.equipment-card[data-target="vav"] .card-shell')
+
+
+      66 |   const outside = page.locator('.equipment-card[data-target="vav"] .card-shell')
+      67 |   const originalCard = await card.boundingBox()
+    > 68 |   const originalOutside = await outside.boundingBox()
+         |                                         ^
+      69 |   const originalFrame = await page.locator('.system-frame[data-system-id="ahu"] .system-border').boundingBox()
+      70 |   const header = await page.locator('.system-frame[data-system-id="ahu"] .system-frame-handle').boundingBox()
+      71 |   const cameraScale = await page.locator('.diagram-world').evaluate((element: SVGGraphicsElement) => element.getScreenCTM()!.a)
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/systems.spec.ts:68:41
+
+    Error Context: test-results/systems-System-header-drag-d9e84-at-transformed-camera-scale/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/systems-System-header-drag-d9e84-at-transformed-camera-scale/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/systems-System-header-drag-d9e84-at-transformed-camera-scale/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests/browser/systems.spec.ts:148:1 › moving a System member recomputes its frame, boundary anchor, and continuation 
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 892.0762329101562
+    Received:   869.7033081054688
+
+      167 |   const boundaryAfter = await frame.locator('.system-boundary-port[data-equipment="fan"][data-port="air-out"]').boundingBox()
+      168 |   if (!frameAfter || !boundaryAfter) throw new Error('AHU System boundary geometry disappeared')
+    > 169 |   expect(frameAfter.x + frameAfter.width).toBeGreaterThan(frameBefore.x + frameBefore.width + 30)
+          |                                           ^
+      170 |   expect(boundaryAfter.x).toBeGreaterThan(boundaryBefore.x + 30)
+      171 |   const continuations = frame.locator('.system-boundary-continuation[data-equipment="fan"][data-port="air-out"]')
+      172 |   await expect(continuations).toHaveCount(1)
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/systems.spec.ts:169:43
+
+    Error Context: test-results/systems-moving-a-System-me-8482d-ary-anchor-and-continuation/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/systems-moving-a-System-me-8482d-ary-anchor-and-continuation/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/systems-moving-a-System-me-8482d-ary-anchor-and-continuation/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) tests/browser/systems.spec.ts:184:1 › new Systems editor groups logical members and keeps boundary connection endpoint physical 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('.equipment-card[data-target="vav"] .port-hit').first().locator('circle').first()
+
+
+      201 |   await created.locator('.system-boundary-port[data-equipment="fan"][data-port="air-out"] circle').first().click()
+      202 |   const destination = page.locator('.equipment-card[data-target="vav"] .port-hit').first()
+    > 203 |   await destination.locator('circle').first().click()
+          |                                               ^
+      204 |   const doc = await projectFromCanvas(page)
+      205 |   expect(doc.connections.at(-1)?.from).toEqual({ equipment: 'fan', port: 'air-out' })
+      206 |   expect(doc.connections.at(-1)?.from.equipment).not.toBe('test-system')
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/systems.spec.ts:203:47
+
+    Error Context: test-results/systems-new-Systems-editor-7652d-onnection-endpoint-physical/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/systems-new-Systems-editor-7652d-onnection-endpoint-physical/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/systems-new-Systems-editor-7652d-onnection-endpoint-physical/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    tests/browser/physical-assemblies.spec.ts:133:1 › physical assembly drag moves nested descendants once and one undo restores all geometry 
+    tests/browser/systems.spec.ts:57:1 › System header drag moves transitive cards once and records one undoable edit at transformed camera scale 
+    tests/browser/systems.spec.ts:148:1 › moving a System member recomputes its frame, boundary anchor, and continuation 
+    tests/browser/systems.spec.ts:184:1 › new Systems editor groups logical members and keeps boundary connection endpoint physical 
+  4 passed (1.3m)

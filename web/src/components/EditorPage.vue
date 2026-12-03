@@ -1,20 +1,25 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import type { Connection, Endpoint, Equipment, ProjectDocument, Point } from '../types/project'
-import { artifacts, canRedo, canUndo, compileResult, controlCatalog, diagnostics, engineState, equipmentCatalog, exitReadOnlyGraph, focusTarget, generateArtifacts, graphValidation, graphValidationState, validateReadOnlyGraph, importDiagnostics, importProject, importTurtleProject, loadReference, loadBranched, project, readOnlyGraph, redo, resetProject, runCompile, saveStatus, undo, updateProject } from '../lib/project'
+import { artifacts, artifactState, canRedo, canUndo, compileResult, controlCatalog, diagnostics, engineState, equipmentCatalog, exitReadOnlyGraph, focusTarget, generateArtifacts, graphValidation, graphValidationState, validateReadOnlyGraph, importDiagnostics, importProject, importTurtleProject, loadReference, loadBranched, project, readOnlyGraph, redo, resetProject, runCompile, saveStatus, undo, updateProject } from '../lib/project'
 import { equipmentLabel, equipmentPorts, makeLocalId, moveEquipment, replaceRoutePoint } from '../lib/editor'
 import DraftInput from './editor/DraftInput.vue'
 import SemanticReportView from './SemanticReportView.vue'
 import CanvasGrid from './editor/CanvasGrid.vue'
-import { cardPortOffset, translateSystem, draftSystemFrames } from '../lib/systemGeometry'
+import { cardPortOffset, translateSystem } from '../lib/systemGeometry'
+import { draftModelFrames, translatePhysical } from '../lib/physicalGeometry'
 import { useSystemCanvas } from '../lib/useSystemCanvas'
 import SystemFrame from './editor/SystemFrame.vue'
 import SystemInspector from './editor/SystemInspector.vue'
+import PhysicalContainmentEditor from './editor/PhysicalContainmentEditor.vue'
+import BrickCanvasOverlay from './editor/BrickCanvasOverlay.vue'
+import { useBrickOverlay } from '../lib/useBrickOverlay'
 
 const selectedId = ref<string | null>(null)
 const creatingSystem = ref(false)
 const selectedKind = ref<'equipment' | 'connection' | 'zone' | 'container' | 'system'>('equipment')
 const brickView = ref(false)
+const { brick: brickProjection, updating: brickUpdating, status: brickStatus } = useBrickOverlay(project, artifacts, brickView, generateArtifacts, artifactState)
 const zoom = ref(1)
 const pan = ref({ x: 0, y: 0 })
 const svg = ref<SVGSVGElement | null>(null)
@@ -49,8 +54,8 @@ const hostedSensors = computed(() => selectedEquipment.value ? project.value.sen
 const outputCount = computed(() => project.value.equipment.length + project.value.connections.length)
 const canvas = useSystemCanvas(project, updateProject, screenPoint, id => choose('equipment', id), id => choose('system', id))
 const systemFrames = canvas.frames, visibleEquipment = canvas.equipment, layoutOf = canvas.layoutOf
-const diagramViewBox = computed(() => {
-  const frames = draftSystemFrames(project.value)
+const diagramBounds = computed(() => {
+  const frames = draftModelFrames(project.value)
   const hidden = new Set(frames.flatMap(frame => frame.assemblyEquipmentId ? [frame.assemblyEquipmentId] : []))
   const points = [...project.value.equipment.filter(item => !hidden.has(item.id)).map(item => item.layout), ...project.value.connections.flatMap(item => item.route)]
   const minX = Math.min(0, ...points.map(point => point.x - 50))
@@ -61,6 +66,12 @@ const diagramViewBox = computed(() => {
   const right = Math.max(maxX, ...frames.map(frame => frame.x + frame.width + 220)), bottom = Math.max(maxY, ...frames.map(frame => frame.y + frame.height + 50))
   return `${left} ${top} ${right - left} ${bottom - top}`
 })
+
+const fixedViewBox = ref<string | null>(null)
+const diagramViewBox = computed(() => fixedViewBox.value ?? diagramBounds.value)
+function keepCamera() { fixedViewBox.value ??= diagramBounds.value }
+function fitDiagram() { fixedViewBox.value = diagramBounds.value; pan.value = { x: 0, y: 0 }; zoom.value = 1 }
+watch(() => project.value.project.id, () => { fixedViewBox.value = null })
 
 function patch(fn: (doc: ProjectDocument) => ProjectDocument) { updateProject(fn(cloneDocument())) }
 function choose(kind: typeof selectedKind.value, id: string) { creatingSystem.value = false; selectedKind.value = kind; selectedId.value = id }
@@ -100,6 +111,7 @@ function endpointClick(equipment: Equipment, port: string) {
 }
 function connectBoundary(endpoint: Endpoint) { const equipment = project.value.equipment.find(item => item.id === endpoint.equipment); if (equipment) endpointClick(equipment, endpoint.port) }
 function screenPoint(event: PointerEvent): Point {
+  keepCamera()
   const point = svg.value!.createSVGPoint(); point.x = event.clientX; point.y = event.clientY
   const matrix = svg.value!.getScreenCTM()?.inverse()
   const local = matrix ? point.matrixTransform(matrix) : point
@@ -117,10 +129,11 @@ function pointerUp() {
 }
 function beginPan(event: PointerEvent) {
   if ((event.target as Element).closest('.equipment-card, .port-hit, .system-frame-handle, .system-boundary-port, .assembly-inspect')) return
+  keepCamera()
   panning.value = { ...pan.value, startX: event.clientX, startY: event.clientY }
   ;(event.currentTarget as Element).setPointerCapture(event.pointerId)
 }
-function wheel(event: WheelEvent) { zoom.value = Math.min(1.8, Math.max(.45, zoom.value * (event.deltaY < 0 ? 1.08 : .92))) }
+function wheel(event: WheelEvent) { keepCamera(); zoom.value = Math.min(1.8, Math.max(.45, zoom.value * (event.deltaY < 0 ? 1.08 : .92))) }
 function renameEquipment(item: Equipment, name: string) { patch(doc => ({ ...doc, equipment: doc.equipment.map(e => e.id === item.id ? { ...e, name } : e) })) }
 function editPort(item: Equipment, index: number, field: 'id' | 'medium' | 'role', value: string) {
   patch(doc => ({ ...doc, equipment: doc.equipment.map(e => e.id === item.id ? { ...e, ports: e.ports.map((p, i) => i === index ? { ...p, [field]: value } : p) } : e) }))
@@ -132,7 +145,7 @@ function removeEquipment(id: string) {
     const propertyIds = new Set([...removedProperties, ...removedSensors.map(item => item.property)])
     return {
       ...doc,
-      equipment: doc.equipment.filter(e => e.id !== id),
+      equipment: doc.equipment.filter(e => e.id !== id).map(item => ({ ...item, containedIn: item.containedIn === id ? null : item.containedIn, ports: item.ports.map(port => port.mapsTo?.equipment === id ? { ...port, mapsTo: null } : port) })),
       systems: doc.systems?.map(system => ({ ...system, members: system.members.filter(member => member !== id), boundaryConnectionPoints: system.boundaryConnectionPoints.filter(point => point.equipment !== id), assemblyEquipmentId: system.assemblyEquipmentId === id ? null : system.assemblyEquipmentId })),
       connections: doc.connections.filter(c => c.from.equipment !== id && c.to.equipment !== id),
       properties: doc.properties.filter(item => item.owner !== id && !propertyIds.has(item.id)),
@@ -149,18 +162,21 @@ function setField(field: 'name' | 'id', value: string) {
   const item = selectedEquipment.value
   if (item) patch(doc => ({ ...doc, equipment: doc.equipment.map(e => e.id === item.id ? { ...e, [field]: value } : e) }))
 }
+function displayedLayout(item: Equipment) { return systemFrames.value.find(frame => frame.kind === 'physicalAssembly' && frame.id === item.id) ?? item.layout }
 function layoutValue(item: Equipment, axis: 'x' | 'y') {
-  return layoutDraft.value?.id === item.id ? layoutDraft.value[axis] : item.layout[axis]
+  return layoutDraft.value?.id === item.id ? layoutDraft.value[axis] : displayedLayout(item)[axis]
 }
 function setLayoutDraft(item: Equipment, axis: 'x' | 'y', value: string) {
-  const current = layoutDraft.value?.id === item.id ? layoutDraft.value : { id: item.id, x: String(item.layout.x), y: String(item.layout.y) }
+  const current = layoutDraft.value?.id === item.id ? layoutDraft.value : { id: item.id, x: String(displayedLayout(item).x), y: String(displayedLayout(item).y) }
   layoutDraft.value = { ...current, [axis]: value }
 }
 function commitLayout(item: Equipment) {
   if (layoutDraft.value?.id !== item.id) return
   const { x, y } = layoutDraft.value
+  const origin = displayedLayout(item)
+  keepCamera()
   layoutDraft.value = null
-  patch(doc => moveEquipment(doc, item.id, Number(x), Number(y)))
+  patch(doc => systemFrames.value.some(frame => frame.kind === 'physicalAssembly' && frame.id === item.id) ? translatePhysical(doc, item.id, { x: Number(x) - origin.x, y: Number(y) - origin.y }) : moveEquipment(doc, item.id, Number(x), Number(y)))
 }
 function focusTargetId(target: string) {
   const owner = project.value.properties.find(item => item.id === target)?.owner
@@ -264,10 +280,8 @@ function focusBrickSource(sourceId: string) {
   const system = project.value.systems?.find(item => sourceId === item.id || sourceId === `urn:pid:${project.value.project.id}:entity:${item.id}`)
   if (system) { brickView.value = false; choose('system', system.id) }
 }
-function openBrickView() { brickView.value = true; if (!artifacts.value?.brick) void generateArtifacts() }
-function artifactMembers(container: { members: string[] }) {
-  return container.members.map(id => equipmentForSource(id)).filter((item): item is Equipment => !!item)
-}
+function openBrickView() { brickView.value = true }
+
 function exportFile(name: string, content: string, type: string) {
   const url = URL.createObjectURL(new Blob([content], { type })); const anchor = document.createElement('a'); anchor.href = url; anchor.download = name; anchor.click(); URL.revokeObjectURL(url)
 }
@@ -279,11 +293,11 @@ function closeTurtle() { turtleOpen.value = false; nextTick(() => turtleTrigger.
 async function applyTurtle() {
   const result = await importTurtleProject(turtleText.value)
   notice.value = result === 'editable' ? 'Turtle imported as an editable project.' : result === 'readonly' ? 'Turtle preserved in read-only mode.' : 'Turtle import failed. Review import diagnostics.'
-  if (result !== 'error') closeTurtle()
+  if (result !== 'error') { closeTurtle(); fitDiagram() }
 }
 function openJson(event?: MouseEvent) { modalTrigger.value = event?.currentTarget as HTMLElement ?? null; jsonText.value = JSON.stringify(project.value, null, 2); jsonOpen.value = true; nextTick(() => jsonTextarea.value?.focus()) }
 function closeJson() { jsonOpen.value = false; nextTick(() => modalTrigger.value?.focus()) }
-function moveSelectedBy(dx: number, dy: number) { if (selectedSystem.value) { updateProject(translateSystem(project.value, selectedSystem.value.id, { x: dx, y: dy })); return }; const item = selectedEquipment.value; if (item) patch(doc => moveEquipment(doc, item.id, item.layout.x + dx, item.layout.y + dy)) }
+function moveSelectedBy(dx: number, dy: number) { keepCamera(); if (selectedSystem.value) { updateProject(translateSystem(project.value, selectedSystem.value.id, { x: dx, y: dy })); return }; const item = selectedEquipment.value; if (item) patch(doc => systemFrames.value.some(frame => frame.kind === 'physicalAssembly' && frame.id === item.id) ? translatePhysical(doc, item.id, { x: dx, y: dy }) : moveEquipment(doc, item.id, item.layout.x + dx, item.layout.y + dy)) }
 function changeProperty(propertyId: string, field: 'name' | 'value' | 'quantityKind' | 'unit', value: string) { patch(doc => ({ ...doc, properties: doc.properties.map(item => item.id === propertyId ? { ...item, [field]: value || (field === 'value' ? null : value) } : item) })) }
 function removeProperty(propertyId: string) {
   patch(doc => ({
@@ -297,13 +311,14 @@ function removeSensor(sensorId: string) { patch(doc => ({ ...doc, sensors: doc.s
 function removeControl(blockId: string) { patch(doc => ({ ...doc, functionBlocks: doc.functionBlocks.filter(item => item.id !== blockId) })) }
 function controlPortSpec(blockIri: string, port: string) { return controlCatalog.value.find(item => item.classIri === blockIri)?.ports.find(item => item.name === port) }
 function changeBinding(blockId: string, port: string, property: string) { patch(doc => ({ ...doc, functionBlocks: doc.functionBlocks.map(block => block.id === blockId ? { ...block, bindings: block.bindings.map(binding => binding.port === port ? { ...binding, property } : binding) } : block) })) }
-async function applyJson() { const ok = await importProject(jsonText.value); notice.value = ok ? 'Project imported.' : 'Import failed. Review diagnostics.'; if (ok) jsonOpen.value = false }
+async function applyJson() { const ok = await importProject(jsonText.value); notice.value = ok ? 'Project imported.' : 'Import failed. Review diagnostics.'; if (ok) { jsonOpen.value = false; fitDiagram() } }
 async function importFile(event: Event) {
   const file = (event.target as HTMLInputElement).files?.[0]; if (!file) return
   const text = await file.text()
   const turtle = /\.(ttl|nt|n3|trig)$/i.test(file.name) || file.type === 'text/turtle'
   const result = turtle ? await importTurtleProject(text) : await importProject(text)
   notice.value = turtle ? `Turtle import: ${result}.` : result ? `Imported ${file.name}.` : `Could not import ${file.name}.`
+  if (result && result !== 'error') fitDiagram()
   ;(event.target as HTMLInputElement).value = ''
 }
 function keydown(event: KeyboardEvent) {
@@ -366,18 +381,14 @@ onUnmounted(() => window.removeEventListener('keydown', keydown))
       <section class="canvas-panel panel" aria-label="System diagram editor">
         <div class="canvas-toolbar">
           <div class="view-tabs"><button :class="{ active: !brickView }" @click="brickView = false">System diagram</button><button :class="{ active: brickView }" @click="openBrickView">Brick view</button></div>
-          <div class="canvas-actions"><span v-if="linking" class="link-hint">Choose destination port</span><button class="icon-button" aria-label="Pan left" @click="pan = { ...pan, x: pan.x + 36 }">Pan left</button><button class="icon-button" aria-label="Pan right" @click="pan = { ...pan, x: pan.x - 36 }">Pan right</button><button class="icon-button" aria-label="Zoom out" @click="zoom = Math.max(.45, zoom - .1)">−</button><span class="zoom-value">{{ Math.round(zoom * 100) }}%</span><button class="icon-button" aria-label="Zoom in" @click="zoom = Math.min(1.8, zoom + .1)">+</button><button class="icon-button" aria-label="Fit diagram" @click="pan = { x: 0, y: 0 }; zoom = 1">⌗</button></div>
+          <div class="canvas-actions"><span v-if="linking" class="link-hint">Choose destination port</span><button class="icon-button" aria-label="Pan left" @click="keepCamera(); pan = { ...pan, x: pan.x + 36 }">Pan left</button><button class="icon-button" aria-label="Pan right" @click="keepCamera(); pan = { ...pan, x: pan.x - 36 }">Pan right</button><button class="icon-button" aria-label="Zoom out" @click="keepCamera(); zoom = Math.max(.45, zoom - .1)">−</button><span class="zoom-value">{{ Math.round(zoom * 100) }}%</span><button class="icon-button" aria-label="Zoom in" @click="keepCamera(); zoom = Math.min(1.8, zoom + .1)">+</button><button class="icon-button" aria-label="Fit diagram" @click="fitDiagram">⌗</button></div>
         </div>
         <svg ref="svg" class="diagram" :viewBox="diagramViewBox" role="application" aria-label="Equipment diagram. Drag equipment to move it. Click two ports to connect them." @pointerdown="beginPan" @pointermove="pointerMove" @pointerup="pointerUp" @pointercancel="pointerUp" @wheel.prevent="wheel">
           <CanvasGrid :view-box="diagramViewBox" :pan="pan" :zoom="zoom" />
           <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" /></marker></defs>
           <g class="diagram-world" :transform="`translate(${pan.x} ${pan.y}) scale(${zoom})`">
-            <SystemFrame v-for="frame in systemFrames" :key="frame.id" :frame="frame" :selected="selectedKind === 'system' && selectedId === frame.id" :continuations="canvas.continuations(frame)" @select="choose('system', $event)" @drag="canvas.beginSystemDrag" @connect="connectBoundary" @inspect-assembly="choose('equipment', $event)" />
-            <g v-if="brickView && artifacts?.brick" class="brick-containers">
-              <g v-for="container in artifacts.brick.containers" :key="container.sourceId" class="brick-group" :data-target="container.sourceId" tabindex="0" role="button" :aria-label="`Mapped Brick container ${container.label}, source ${container.sourceId}`" @click.stop="focusBrickSource(container.sourceId)" @keydown.enter.stop="focusBrickSource(container.sourceId)">
-                <rect :x="Math.min(...artifactMembers(container).map(e => e.layout.x), 40) - 24" :y="Math.min(...artifactMembers(container).map(e => e.layout.y), 40) - 42" :width="Math.max(...artifactMembers(container).map(e => e.layout.x + 160), 220) - Math.min(...artifactMembers(container).map(e => e.layout.x), 40) + 24" :height="Math.max(...artifactMembers(container).map(e => e.layout.y + 110), 140) - Math.min(...artifactMembers(container).map(e => e.layout.y), 40) + 24" rx="10" /><text x="0" y="0">{{ container.label }} · {{ container.classIri }}</text>
-              </g>
-            </g>
+            <SystemFrame v-for="frame in systemFrames" :key="frame.id" :frame="frame" :selected="selectedId === frame.id && selectedKind === (frame.kind === 'physicalAssembly' ? 'equipment' : 'system')" :type-label="frame.kind === 'physicalAssembly' ? equipmentLabel(project.equipment.find(item => item.id === frame.id)!, equipmentCatalog) : frame.typeLabel" :continuations="canvas.continuations(frame)" @select="chooseEntity" @drag="canvas.beginSystemDrag" @connect="connectBoundary" @inspect-assembly="choose('equipment', $event)" />
+            <BrickCanvasOverlay v-if="brickView && brickProjection" :brick="brickProjection" :document="canvas.draft.value" :frames="systemFrames" @select="focusBrickSource" />
             <g v-for="connection in project.connections" :key="connection.id" class="connection" :class="{ selected: selectedId === connection.id && selectedKind === 'connection' }" :data-target="connection.id" :data-medium="connectionMedium(connection)" role="button" tabindex="0" :aria-label="`Connection ${connection.id}, ${connection.from.equipment} to ${connection.to.equipment}`" @keydown.enter.stop="choose('connection', connection.id)" @click.stop="choose('connection', connection.id)"><path class="connection-hit" :d="connectionPath(connection)" /><path class="connection-line" :d="connectionPath(connection)" marker-end="url(#arrow)" /><title>{{ connection.from.equipment }}.{{ connection.from.port }} → {{ connection.to.equipment }}.{{ connection.to.port }}</title></g>
             <g v-for="item in visibleEquipment" :key="item.id" class="equipment-card" :class="{ selected: selectedId === item.id && selectedKind === 'equipment', focused: focusTarget === item.id }" :transform="`translate(${layoutOf(item).x} ${layoutOf(item).y})`" :data-target="item.id" @pointerdown="canvas.beginDrag($event, item)" @click.stop="choose('equipment', item.id)">
               <g class="equipment-card-button" tabindex="0" role="button" @click.stop="choose('equipment', item.id)" @keydown.enter.stop="choose('equipment', item.id)"><rect class="card-shell" width="154" height="94" rx="9" /><rect class="card-accent" width="3" height="94" rx="2" /><text :id="`equipment-type-${item.id}`" class="equipment-type" x="14" y="24">{{ equipmentLabel(item, equipmentCatalog).toUpperCase() }}</text><text :id="`equipment-name-${item.id}`" class="equipment-name" x="14" y="48">{{ item.name.length > 19 ? item.name.slice(0, 18) + '…' : item.name }}</text><text :id="`equipment-id-${item.id}`" class="equipment-id" x="14" y="69">{{ item.id }}</text></g>
@@ -387,9 +398,9 @@ onUnmounted(() => window.removeEventListener('keydown', keydown))
           <g v-if="project.equipment.length === 0" class="empty-canvas"><rect x="300" y="245" width="520" height="190" rx="14"/><text x="560" y="315" text-anchor="middle" class="empty-title">Start with a piece of equipment</text><text x="560" y="350" text-anchor="middle">Choose a catalog item to place it on this canvas.</text></g>
         </svg>
         <div v-if="brickView" class="brick-artifact-list">
-          <template v-if="artifacts?.brick"><p class="artifact-provenance">{{ artifacts.brick.sourceOntology }} · {{ artifacts.brick.sourceVersion }} · generated Brick projection</p>
-            <button v-for="entity in artifacts.brick.entities" :key="entity.sourceId" class="brick-source" @click="focusBrickSource(entity.sourceId)"><strong>{{ entity.label }}</strong><span>{{ entity.classIri }}</span><code>{{ entity.sourceId }}</code></button>
-            <div v-for="(relationship, index) in artifacts.brick.relationships" :key="`${relationship.sourceId}-${index}`" class="brick-relationship"><button @click="focusBrickSource(relationship.sourceId)"><code>{{ relationship.sourceId }}</code></button><span>{{ relationship.predicateIri }}</span><button @click="focusBrickSource(relationship.targetId)"><code>{{ relationship.targetId }}</code></button><small v-for="source in relationship.sourceIds" :key="source">Source: {{ source }}</small></div>
+          <template v-if="brickProjection"><p class="artifact-provenance">{{ brickProjection.sourceOntology }} · {{ brickProjection.sourceVersion }} · generated Brick projection</p><p v-if="brickUpdating" class="artifact-provenance" role="status">{{ brickStatus }}. The previous Brick projection remains visible until refreshed.</p>
+            <button v-for="entity in brickProjection.entities" :key="entity.sourceId" class="brick-source" @click="focusBrickSource(entity.sourceId)"><strong>{{ entity.label }}</strong><span>{{ entity.classIri }}</span><code>{{ entity.sourceId }}</code></button>
+            <div v-for="(relationship, index) in brickProjection.relationships" :key="`${relationship.sourceId}-${index}`" class="brick-relationship"><button @click="focusBrickSource(relationship.sourceId)"><code>{{ relationship.sourceId }}</code></button><span>{{ relationship.predicateIri }}</span><button @click="focusBrickSource(relationship.targetId)"><code>{{ relationship.targetId }}</code></button><small v-for="source in relationship.sourceIds" :key="source">Source: {{ source }}</small></div>
           </template><p v-else class="artifact-provenance">Generating the Rust Brick projection…</p>
         </div>
         <div class="canvas-status"><span>{{ outputCount }} diagram items</span><span>{{ engineState }}</span><span class="legend"><i></i> Air <i class="water"></i> Water</span></div>
@@ -401,6 +412,7 @@ onUnmounted(() => window.removeEventListener('keydown', keydown))
           <label>Display name<DraftInput :model-value="selectedEquipment.name" @commit="setField('name', $event)" /></label>
           <label>Local identifier<input :value="selectedEquipment.id" readonly /></label>
           <div class="position-editor"><label>Layout X<input type="number" :value="layoutValue(selectedEquipment, 'x')" @input="setLayoutDraft(selectedEquipment!, 'x', ($event.target as HTMLInputElement).value)" @change="commitLayout(selectedEquipment!)" /></label><label>Layout Y<input type="number" :value="layoutValue(selectedEquipment, 'y')" @input="setLayoutDraft(selectedEquipment!, 'y', ($event.target as HTMLInputElement).value)" @change="commitLayout(selectedEquipment!)" /></label></div>
+          <PhysicalContainmentEditor :document="project" :equipment="selectedEquipment" :catalog="equipmentCatalog" @update="updateProject" @select="choose('equipment', $event)" />
           <label>Brick container<select :value="selectedEquipment.brickContainer ?? ''" @change="patch(doc => ({ ...doc, equipment: doc.equipment.map(e => e.id === selectedEquipment!.id ? { ...e, brickContainer: ($event.target as HTMLSelectElement).value || null } : e), brickContainers: doc.brickContainers.map(b => ({ ...b, members: ($event.target as HTMLSelectElement).value === b.id ? [...new Set([...b.members, selectedEquipment!.id])] : b.members.filter(member => member !== selectedEquipment!.id) })) }))"><option value="">No container</option><option v-for="container in project.brickContainers" :key="container.id" :value="container.id">{{ container.name }}</option></select></label>
           <div class="subheading"><div><strong>Ports</strong><small>{{ selectedEquipment.ports.length }} declared</small></div><button class="text-button" @click="addPort">+ Add port</button></div>
           <div v-if="selectedEquipment.ports.length" class="port-editor"><div v-for="(port, index) in selectedEquipment.ports" :key="index" class="port-row"><DraftInput :model-value="port.id" :aria-label="`Port ${index + 1} identifier`" @commit="editPort(selectedEquipment!, index, 'id', $event)" /><select :value="port.medium" :aria-label="`Port ${index + 1} medium`" @change="editPort(selectedEquipment!, index, 'medium', ($event.target as HTMLSelectElement).value)"><option>air</option><option>water</option><option>electricity</option><option>control</option></select><select :value="port.role" :aria-label="`Port ${index + 1} role`" @change="editPort(selectedEquipment!, index, 'role', ($event.target as HTMLSelectElement).value)"><option>inlet</option><option>outlet</option><option>bidirectional</option></select></div></div><p v-else class="empty-hint">This catalog item has no physical connection ports.</p>
@@ -422,7 +434,7 @@ onUnmounted(() => window.removeEventListener('keydown', keydown))
       <div class="diagnostics-panel panel"><div class="bottom-heading"><div><span class="eyebrow">MODEL CHECKS</span><h2>Model checks <span>{{ diagnostics.length }}</span></h2></div><span class="engine-pill" :class="{ ready: engineState.includes('ready') }"><i></i>{{ engineState }}</span></div><div v-if="diagnostics.length" class="diagnostic-list"><button v-for="(item, index) in diagnostics" :key="`${item.code}-${index}`" class="diagnostic" :class="item.severity" :data-target="item.targets[0]" @click="item.targets[0] && focusTargetId(item.targets[0])"><span class="severity-mark">{{ item.severity === 'error' ? '!' : item.severity === 'warning' ? '△' : 'i' }}</span><span><strong>{{ item.code }}</strong><small>{{ item.message }}</small></span><span v-if="item.targets.length" class="target-id">{{ item.targets.join(', ') }}</span></button></div><div v-else class="no-diagnostics"><span>✓</span><div><strong>No diagnostics</strong><small>No structural diagnostics were returned for this project.</small></div></div></div>
       <div class="export-panel panel"><div class="bottom-heading"><div><span class="eyebrow">COMPILED OUTPUT</span><h2>S223 Turtle</h2></div><span class="output-state" :class="{ available: !!compileResult?.turtle }">{{ compileResult?.turtle ? 'Available' : 'Unavailable' }}</span></div><p>Deterministic output from the Rust compiler.</p><div class="export-actions"><button class="quiet" :disabled="!compileResult?.turtle" @click="outputTrigger = $event.currentTarget as HTMLElement; outputOpen = true">View output</button><button class="quiet" :disabled="!compileResult?.turtle" @click="exportTurtle">Export .ttl</button><button class="quiet" :disabled="!!readOnlyGraph" @click="exportJson">Export JSON</button></div></div>
     </section>
-    <footer v-if="!readOnlyGraph" class="page-footer"><span><span class="status-dot"></span>{{ saveStatus }}</span><span>Project model is the source · S223 is compiled output</span><div><button @click="loadReference">Load reference</button><button @click="loadBranched">Load branched example</button><button @click="resetProject">New project</button></div></footer>
+    <footer v-if="!readOnlyGraph" class="page-footer"><span><span class="status-dot"></span>{{ saveStatus }}</span><span>Project model is the source · S223 is compiled output</span><div><button @click="loadReference(); fitDiagram()">Load reference</button><button @click="loadBranched(); fitDiagram()">Load branched example</button><button @click="resetProject(); fitDiagram()">New project</button></div></footer>
     <p class="sr-only" aria-live="polite">{{ notice }}</p>
     <div v-if="jsonOpen" class="modal-backdrop" @click.self="closeJson"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="json-title"><div class="modal-heading"><div><span class="eyebrow">PROJECT DATA</span><h2 id="json-title">Import or inspect JSON</h2></div><button class="icon-button" aria-label="Close" @click="closeJson">×</button></div><p>Import runs the Rust migration and validation path before replacing this project.</p><textarea ref="jsonTextarea" v-model="jsonText" spellcheck="false" aria-label="Project JSON"></textarea><div class="modal-actions"><button class="quiet" @click="jsonText = JSON.stringify(project, null, 2)">Refresh from project</button><button class="compile-button" @click="applyJson">Import JSON</button></div></section></div>
     <div v-if="turtleOpen" class="modal-backdrop" @click.self="closeTurtle"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="turtle-title"><div class="modal-heading"><div><span class="eyebrow">RDF IMPORT</span><h2 id="turtle-title">Import Turtle</h2></div><button class="icon-button" aria-label="Close" @click="closeTurtle">Close</button></div><p>Rust will import a losslessly editable model when possible. Otherwise the complete normalized graph stays available in read-only mode.</p><textarea ref="turtleArea" v-model="turtleText" spellcheck="false" aria-label="Turtle source" placeholder="Paste Turtle RDF here"></textarea><div v-if="importDiagnostics.length" class="import-diagnostics"><p v-for="(item, index) in importDiagnostics" :key="`${item.code}-${index}`">{{ item.code }} — {{ item.message }}</p></div><div class="modal-actions"><button class="quiet" @click="closeTurtle">Cancel</button><button class="compile-button" @click="applyTurtle">Import graph</button></div></section></div>

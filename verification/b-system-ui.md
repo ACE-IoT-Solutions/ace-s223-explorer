@@ -1,6 +1,8 @@
 # System hierarchy UI verification
 
-The default AHU is the authored S223 System `ahu`. Its member equipment remains
+This earlier batch verifies the separately retained System-only example, now
+`examples/system-only-air-handler.json`; the current default physical AHU is
+covered in `b-physical-containers.md`. The example AHU is the authored S223 System `ahu`. Its member equipment remains
 visible inside a derived frame; the editor does not synthesize an AirHandlingUnit
 or new physical connection points. Optional legacy assembly equipment is preserved
 in the document and inspector while its duplicate card is hidden.
