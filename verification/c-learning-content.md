@@ -98,7 +98,7 @@ All authored C data, plans, receiver and methodology files are under 500 lines.
 The source index was refreshed after the worker edits; root may refresh again
 after subsequent backend work.
 
-## Separate remaining release gates
+## Separate release gates and historical A9 stage
 
 - Receiver 1.2 uses only the bound workbook with `@OnlyCurrentDoc` and the
   `spreadsheets.currentonly` scope. A missing binding fails closed; broader file
@@ -146,10 +146,13 @@ No external records, deployment, commit or push were created by this C batch.
 
 Final domain runtime evidence supplied by root: actual rebuilt System WASM matches
 reference 223 and branched 415 inferred triples, exact graph/field comparisons and
-native parity. The remaining System gate is browser/hosted integration, not missing
-semantic-engine runtime evidence.
+native parity. System browser and hosted integration also pass; their separate proof is linked below.
 
 Final rebuilt System browser reproduction also passed: 34 development and
 33 receiver-configured production checks, with the one development-only retry
 fixture skipped in production. All six lab regressions and the System authoring/
 simulation binding flows pass. Hosted acceptance is recorded separately by root.
+
+Hosted release acceptance passes for source commit `50f6044`: 33 live browser
+checks, matching release-CI WASM, and a readable hosted-origin receiver duplicate
+acknowledgement with zero additional Sheet rows. See [release-live.json](release-live.json).

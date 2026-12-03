@@ -21,3 +21,8 @@ session retry: both acknowledgements were readable and matched the session, with
 was submitted. See `receiver-live-health.json` and `receiver-live-delivery.json`.
 The endpoint is stored as the GitHub repository secret `QUIZ_RESULTS_ENDPOINT`;
 its value is not included in these evidence files.
+
+The published portal also passed an actual hosted-origin retry of the existing
+session. Its configured endpoint hash matches the supplied Workspace URL, and
+the readable 200/CORS reply confirms `duplicate:true`. No new rows were created.
+See [hosted-origin evidence](receiver-hosted-origin.json).

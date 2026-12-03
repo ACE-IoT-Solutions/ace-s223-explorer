@@ -1,13 +1,52 @@
 {
-  "status": "pending",
+  "status": "passed",
+  "verifiedAt": "2026-12-03T00:29:31.669613+00:00",
   "portalUrl": "https://ace-iot-solutions.github.io/ace-s223-explorer/",
   "provider": "GitHub Pages",
   "sourceBranch": "deploy",
-  "backendCommit": "fc266765e5e7297e78c46b2e34682eb452f44600",
-  "localAcceptance": "release-local.json",
-  "remaining": [
-    "Full release workflow on the publication commit",
-    "Live browser and worker checks",
-    "Hosted-origin receiver retry"
-  ]
+  "sourceCommit": "50f60448e0e411164ab24b6e42ca8bd3a20abb42",
+  "releaseWorkflow": "https://github.com/ACE-IoT-Solutions/ace-s223-explorer/actions/runs/47001157631",
+  "coreWorkflow": "https://github.com/ACE-IoT-Solutions/ace-s223-explorer/actions/runs/47001102082",
+  "checks": {
+    "rustTests": 123,
+    "unitChecks": 24,
+    "developmentBrowserChecks": 34,
+    "productionBrowserChecks": 33,
+    "liveBrowserChecks": 33,
+    "developmentOnlyRetrySkippedInProductionAndLive": 1,
+    "independentGraphAndFindingComparisons": 12,
+    "wholeSourceGraphTriples": 141904,
+    "configuredReceiverHostedOriginVerified": true,
+    "newSheetRecordsFromHostedProbe": 0
+  },
+  "wasmSha256": "a26f563d0cd03bc026f73a80de987394783630974f44c45110943b5609f11868",
+  "releaseCiModuleMatches": true,
+  "hostedBrowserWorker": {
+    "runtime": "Chromium production browser worker",
+    "browserVersion": "159.0.8154.6",
+    "samples": [
+      {
+        "operation": "compile_project",
+        "elapsedMs": 886,
+        "conforms": true,
+        "complete": true,
+        "findings": 0
+      },
+      {
+        "operation": "compile_project",
+        "elapsedMs": 285,
+        "conforms": true,
+        "complete": true,
+        "findings": 0
+      }
+    ]
+  },
+  "receiverEndpointSha256": "5f4189b21e1c95df7d482ff8e0ff1e86b4ebbe9636367dd93b521fe06e318ace",
+  "evidence": {
+    "ci": "release-ci-build.log",
+    "http": "release-live-http.json",
+    "browser": "release-live-browser.log",
+    "receiver": "receiver-hosted-origin.json",
+    "local": "release-local.json"
+  }
 }

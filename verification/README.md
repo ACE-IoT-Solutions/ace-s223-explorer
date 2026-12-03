@@ -7,6 +7,7 @@ for Standard 223 or commissioned building operation.
 
 | Area | Evidence and scope |
 | --- | --- |
+| Hosted release | [Published portal](https://ace-iot-solutions.github.io/ace-s223-explorer/), [release manifest](release-live.json), [33 live browser checks](release-live-browser.log), [hosted receiver retry](receiver-hosted-origin.json). |
 | Official source closure | [Complete Jena isomorphism](bulk-closure-jena.json): all 141,904 RDF 1.1 triples from the five pinned root/import documents match the current build-generated production source graph. [Artifact loading](official-source-artifact.md), [count audit](closure-rdf11-count-audit.json). |
 | SHACL Core/SPARQL/AF | [Production profile and gates](a4-production.md), [feasibility verdict](a0-feasibility.md), [independent oracle reproduction](topbraid-reference.md). All root/imported shapes and severity levels participate; entry foci are the model's subjects and objects. |
 | RDF term preservation | [Lexical audit](rdf-lexical-audit.md), [native tests](rdf-lossless-tests.log), [actual WASM regression](rdf-lexical-runtime.json): lexical forms, cardinality, blank-node scope, named graphs, and atomic failures. |

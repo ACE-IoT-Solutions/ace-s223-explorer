@@ -1,6 +1,6 @@
 # Workstream A — Rust semantic and generation engine
 
-This is the executable workplan derived from [source plan](source-plan.md). A package is complete only when its acceptance evidence is recorded in `verification/`; a crate existing is insufficient. The production A4 integration is verified in [A0 feasibility](../../verification/a0-feasibility.md) and [A4 handoff](../../verification/a4-production.md). A9 general-network native/WASM/browser acceptance is complete. Hosted release-wide CI remains a root-owned gate.
+This is the executable workplan derived from [source plan](source-plan.md). A package is complete only when its acceptance evidence is recorded in `verification/`; a crate existing is insufficient. The production A4 integration is verified in [A0 feasibility](../../verification/a0-feasibility.md) and [A4 handoff](../../verification/a4-production.md). A9 general-network native/WASM/browser acceptance is complete. Release-wide CI and hosted acceptance pass; the root-owned release manifest records the deployed source.
 
 ## A0 — Foundation and feasibility
 **Depends on:** none. **Size:** L. **Milestone:** M0.
@@ -81,13 +81,13 @@ Acceptance: browser worker exercises actual Rust API, invalid inputs return stru
 **Depends on:** A10. **Size:** L. **Milestone:** M5.
 Goal: `s223-cli` validate/convert/generate and reproducible CI.
 - [x] Add dependency boundary checks, native/wasm gates, performance evidence and docs.
-- [ ] Execute release-wide CI from the final committed checkout and finish root-owned publication decisions. Local locked-source gates pass; a remote CI run is not claimed here.
+- [x] Execute release-wide CI from the final committed checkout and verify the published portal. [Hosted release evidence](../../verification/release-live.json) identifies the source commit and passing CI/live checks.
 Acceptance: clean checkout builds, CLI/browser outputs agree on reference fixture; every A requirement linked to current evidence. Risks: treating scaffold or narrow tests as completion.
 
 ## Current acceptance evidence
 
 - A0/A4: [production verdict](../../verification/a0-feasibility.md), [semantic profile](../../contracts/semantic-validation.md), actual packaged WASM and independent graph/report comparisons.
 - A1: [exact RDF audit](../../verification/rdf-lexical-audit.md), seven native interchange/query regressions and actual WASM lexical/cardinality regression. The dataset facade preserves RDF terms, named graphs and blank-node scopes.
-- A2/A3: [semantic mappings](../../contracts/semantic-mapping.md), immutable production reference corpus, twenty compiler/migration tests and inferred export/import regression. Editor FunctionBlock maps to official Function with declared application metadata.
+- A2/A3: [semantic mappings](../../contracts/semantic-mapping.md), immutable System-only corpora, compiler/migration/System membership tests and inferred export/import regression. Editor FunctionBlock maps to official Function with declared application metadata.
 - A5–A9: [generator/physical-model evidence](../../verification/a-generator-handoff.md), [graphics final audit](../../verification/graphics-final-review.json), full inferred-model pipeline, meaningful class/topology/numerical mutation tests, and published CDL execution. Modelica has independent syntax validation; external Buildings-library resolution/execution is not claimed.
-- A10/A11: generated TypeScript drift, twelve-package dependency boundary, 104 workspace tests under explicit Rust 1.85, actual reference/branched native/WASM parity, 25 development and 24 production browser flows. [Local release evidence](../../verification/release-local.json) records current metrics; the [A4 handoff](../../verification/a4-production.md) preserves the earlier semantic integration stage.
+- A10/A11: generated TypeScript drift, twelve-package dependency boundary, 123 workspace tests under explicit Rust 1.85, actual reference/branched native/WASM parity, 34 development and 33 production/live browser flows. [Hosted release evidence](../../verification/release-live.json) records the deployed source and checks; the [A4 handoff](../../verification/a4-production.md) preserves the earlier semantic integration stage.

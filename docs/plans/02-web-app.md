@@ -92,7 +92,7 @@ Risks: content and remote receiver deployment remain independent completion gate
 Goal: verified accessible static portal and GitHub Pages deployment from `deploy`.
 - [x] Add Playwright end-to-end flows, keyboard/mobile checks and production asset checks.
 - [x] Add `llms.txt`, `capabilities.json`, performance/size evidence and build instructions.
-- [ ] Configure deployment workflow; root verifies publishing identity and actual deployment.
+- [x] Configure deployment workflow and verify publishing identity, actual deployment, live browser flows, and receiver delivery. [Hosted evidence](../../verification/release-live.json).
 Acceptance: clean native/WASM/web checks, complete authoring/learning browser flows,
 and reachable deployed portal all pass. Risks: a workflow file alone is not deployment evidence.
 
@@ -102,8 +102,8 @@ The first batch is recorded in `verification/b-web-foundation.md`; the full
 generated/editor browser batch supersedes its remaining-feature inventory in
 `verification/b2-portal-handoff.md`. Production SHACL integration and semantic
 report/export browser checks are recorded in `verification/a4-production.md`;
-the earlier B3 gate is satisfied. B9 remains gated on the actual production
-deployment and final cross-workstream audit.
+the earlier B3 gate is satisfied. B9 passes the actual production deployment,
+live browser flows, matching packaged WASM, and cross-workstream release audit.
 
 The System-only AHU frame, membership/boundary inspector, atomic group movement,
 and System-owned generated point bindings are recorded in

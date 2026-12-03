@@ -5,6 +5,10 @@ revisioned practice questions, and a P&ID editor. The Vue frontend uses the same
 Rust engine as the native CLI for RDF, SHACL validation and inference, Brick
 presentation, graphics, fault detection, CDL/Modelica exports, and plant simulation.
 
+[Open the learning portal](https://ace-iot-solutions.github.io/ace-s223-explorer/).
+[Release verification](verification/release.md) records the deployed source,
+CI checks, live browser flows, and receiver confirmation.
+
 The editor document compiles to S223 RDF. Brick is a derived presentation layer.
 The default AHU is an S223 System with Equipment/Junction members, rendered as
 a container around its components. Boundary interfaces retain their actual

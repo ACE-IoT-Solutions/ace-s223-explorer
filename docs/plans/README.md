@@ -83,5 +83,6 @@ The app must report unsupported physics clearly. Bundle size and startup need
 measured budgets. Product/repository publication identity and the external quiz
 receiver deployment require authoritative configuration before external writes.
 
-The goal remains active until all original requirements are verified. This roadmap
-does not mark any milestone complete by itself.
+All workstreams and the requested hosted portal are verified within the declared
+semantic and physical scope. [Release evidence](../../verification/release-live.json)
+records the source commit, full CI run, live browser checks and receiver retry.
