@@ -66,3 +66,6 @@ workflow, or deployment changes were made by this web batch. Fixture/model and
 module proofs are owned by root; the physical defaults infer 236/reference and
 428/branch triples with zero semantic findings. Production browser verification,
 cold performance, publishing, and final audit remain root's release gates.
+
+Final release: 39 production and 39 hosted browser checks passed; see
+[release evidence](release.md), including the separate core startup timing failure.

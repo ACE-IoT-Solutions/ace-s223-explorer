@@ -107,7 +107,7 @@ live browser flows, matching packaged WASM, and cross-workstream release audit.
 
 The separately retained System-only AHU frame, membership/boundary inspector, atomic group movement,
 and System-owned generated point bindings are recorded in
-`verification/b-system-ui.md`. The final development browser suite passes all
+`verification/b-system-ui.md`. That historical development browser suite passed all
 34 flows, including the earlier drag/grid regressions.
 
 The current physical AirHandlingUnit/VAV containment frames, containedIn/mapsTo

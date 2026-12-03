@@ -1,41 +1,49 @@
-# Release acceptance — 2026-12-02
+# Physical AHU and Brick overlay release — 2026-12-03
 
 Published and verified: [ACE S223 Explorer](https://ace-iot-solutions.github.io/ace-s223-explorer/).
-All three workstreams and the requested hosted learning portal are complete within
-the declared semantic and physical scope.
+Source: `cc15ce2009b2ca3a9ce146d745a02e1201fbe4e3` on `deploy`.
+The [complete release workflow](https://github.com/ACE-IoT-Solutions/ace-s223-explorer/actions/runs/47133240635)
+passed build, verification and Pages deployment. Subsequent evidence-only commits
+do not change the published code.
 
-Source commit: `50f60448e0e411164ab24b6e42ca8bd3a20abb42` on `deploy`.
-The [full release workflow](https://github.com/ACE-IoT-Solutions/ace-s223-explorer/actions/runs/47001157631)
-passed its build and Pages publication jobs. The publication commit's
-[core CI](https://github.com/ACE-IoT-Solutions/ace-s223-explorer/actions/runs/47001102082)
-also passed. Subsequent evidence-only commits do not change the published code.
+Brick overlays follow draft geometry while dragging and remain visible across
+release, artifact regeneration, undo and redo. They retain the last valid same-project
+projection while the revision-guarded Rust generator refreshes. The default physical
+`s223:AirHandlingUnit` contains its components via `contains`, with `mapsTo` boundary
+ports and no duplicate adjacent aggregate card. Physical VAV containment and
+separately authored logical Systems remain supported. The learning workflow now has
+aligned, connected author/compile/generate steps with readable mobile labels.
 
-| Gate | Verified evidence |
+| Gate | Evidence |
 | --- | --- |
-| Rust 1.85 | 123 tests, formatting, dependency direction, generated TypeScript drift and WASM target checks pass. [Native log](system-release-rust.log), [release CI](release-ci-build.log). |
-| Actual WASM | System-only reference and branched models match native artifacts and property/node/edge/controller traces; volume mutations change equations. [Reference](system-wasm-runtime.json), [branched](a9-wasm-parity.json). |
-| Size and startup | Release CI: cold 1,614 ms / warm 435 ms; 3,624,599 gzip bytes. Hosted Chromium worker: cold 886 ms / warm 285 ms. [CI runtime](release-ci-runtime.json), [hosted runtime](release-live-browser-runtime.json). |
-| Independent semantics | All 141,904 source triples match Jena. Twelve exact asserted/inferred graph and finding comparisons pass across the reference, branched model and three published models. Final default models infer 223/415 triples with zero findings. [Source closure](bulk-closure-jena.json), [comparisons](system-reference-equivalence.log), [System hierarchy](system-hierarchy.md). |
-| Browser flows | 34 development, 33 production and 33 hosted checks pass: System/member authoring, group drag/undo, boundary continuity, four-port coil attachment, continuous grid, six lab regressions, keyboard/mobile/automated accessibility, persistence, exports and real simulation bindings. One development-only wrong-acknowledgement/retry fixture is skipped in production/live. [Development](system-web-development.log), [production](system-web-production.log), [hosted](release-live-browser.log). |
-| Learning | 10 lessons, 63 terms, 5 labs, 93 independently reviewed questions, bank 4; all 24 unit/content/receiver/geometry/editing checks pass. [Content evidence](c-learning-content.md), [CI log](release-ci-build.log). |
-| Receiver | Receiver 1.2.0 uses the bound workbook and only `spreadsheets.currentonly`. Initial actual browser submission and retry succeeded. The hosted client uses the exact configured endpoint; its hosted-origin retry returned readable matching `duplicate:true`, creating no additional rows. [Initial delivery](receiver-live-delivery.json), [hosted origin](receiver-hosted-origin.json). |
-| Published assets | HTTPS, worker, WASM, capabilities, source-basis page and agent metadata return 200. Hosted WASM exactly matches the release CI module. [HTTP and hash checks](release-live-http.json). |
-| Modelica | pymoca 0.9.3 parses both programs and verifies one/two controller instances and bindings. [Reference](system-modelica-reference.log), [branched](system-modelica-branched.log). External Buildings-library execution is not claimed. |
+| Rust 1.85 | 126 workspace tests, formatting, dependency direction, generated types and wasm32 pass locally and in release CI. [Local log](physical-release-rust.log), [release log](physical-release-ci-build.log). |
+| Actual WASM | Reference and branched native/artifact/simulation parity pass. [Reference](physical-wasm-runtime.json), [branch](a9-wasm-parity.json). |
+| Release startup and size | Cold 1,415 ms / warm 398 ms; 3,629,694 gzip bytes. [Release runtime](physical-release-ci-runtime.json). Hosted browser cold 859 ms / warm 294 ms. [Hosted runtime](release-live-browser-runtime.json). |
+| Independent semantics | Full 141,904-triple source closure matches Jena. Twelve complete asserted/inferred graph and finding comparisons pass. Physical defaults infer 236/428 triples with zero findings. [Hierarchy](physical-ahu-hierarchy.md), [comparisons](physical-reference-equivalence.log), [closure](bulk-closure-jena.json). |
+| Browser flows | 40 development, 39 production and 39 hosted checks pass. One development-only retry fixture is skipped in production/live. Includes Brick during drag/release/regeneration/undo/redo, physical containment, mapped/nested ports, stable camera, grid, logical Systems, lessons/labs, accessibility, persistence, exports and simulation. [Development](physical-web-development.log), [production](physical-web-production.log), [hosted](release-live-browser.log). |
+| Learning | 10 lessons, 63 terms, 5 labs, 93 reviewed questions, bank 5; 33 unit/content/editing/receiver checks pass. [Content evidence](c-learning-content.md), [units](physical-web-units.log). |
+| Diagram | Connected steps, desktop/mobile geometry within 1 px, no overflow. [Measurements](workflow-geometry.json), [desktop](workflow-1440.png), [mobile](workflow-390.png). |
+| Receiver | Existing 1.2.0 bound-workbook receiver and sole `spreadsheets.currentonly` scope preserved. Published client endpoint matches its repository secret; hosted retry returned readable matching `duplicate:true`, adding zero rows. [Hosted proof](receiver-hosted-origin.json), [initial delivery](receiver-live-delivery.json). |
+| Assets | Seven HTTPS assets return 200; hosted WASM matches the successful release build exactly. [HTTP/hash evidence](release-live-http.json). |
+| Modelica | pymoca 0.9.3 parses one/two controller exports and checks bindings. [Reference](physical-modelica-reference.log), [branch](physical-modelica-branched.log). External Buildings execution is not claimed. |
 
-[Hosted manifest](release-live.json) records the source commit, CI run, module hash
-and proof files. [Local manifest](release-local.json) records local inputs and
-measurements. Historical spikes and initially failed gates remain labeled by stage.
+## Remaining standalone CI timing failure
 
-The AHU is a logical `s223:System` containing its actual Equipment/Junction members.
-There is no separate aggregate AHU Equipment asset in the defaults. Boundary
-interfaces retain member-port identity. Physical assemblies remain supported as
-a separate pattern. The endpoint is stored as repository secret
-`QUIZ_RESULTS_ENDPOINT`, with `QUIZ_RESULTS_MODE=remote`. Functional browser tests
-intercept result POSTs; the hosted receiver probe reused the existing synthetic
-session, so it added no workbook rows.
+The source commit's separate [core workflow](https://github.com/ACE-IoT-Solutions/ace-s223-explorer/actions/runs/47133240628)
+passed native checks but failed its unchanged two-second cold WASM limit on both
+attempts: 2,231 ms and 2,419 ms (warm 647/693 ms). These remain failures; the limit
+was neither waived nor changed. [Initial log](physical-source-ci-initial-timing-failure.log),
+[retry log](physical-source-ci-retry-timing-failure.log). The same source's full
+release workflow passed that gate at 1,415 ms and all correctness/browser gates.
+The separate startup failure remains open; this record does not claim all CI is green.
 
-Supported components, equations and boundaries are documented in the
-[runtime contract](../contracts/runtime-api.md),
-[semantic profile](../contracts/semantic-validation.md), and packaged model-basis
-page. These checks do not establish universal standards certification or calibrated
-building performance.
+[Hosted manifest](release-live.json) records the deployed source and outcomes;
+[local manifest](release-local.json) records local measurements. Prior logical-System
+release records are archived as `system-stage-release*`; immutable semantic corpora
+remain available. Existing saved projects are preserved: use **Load reference** to
+load the new physical default model after refreshing the portal.
+
+Supported equipment, equations and boundaries are documented in the
+[runtime contract](../contracts/runtime-api.md), [semantic profile](../contracts/semantic-validation.md),
+and packaged model-basis page. These checks do not establish universal certification
+or calibrated building performance.
