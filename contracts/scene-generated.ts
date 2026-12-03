@@ -68,6 +68,8 @@ label: string,
  */
 unitIri: string, };
 
+export type FrameKind = "physicalAssembly" | "logicalSystem";
+
 export type BoundaryAnchor = {
 /**
  * Original physical connection-point IRI.
@@ -88,9 +90,21 @@ y: number,
 /**
  * Presentation-only paths from physical member ports to this exposed boundary.
  */
-memberPaths: Array<Array<Point>>, };
+memberPaths: Array<Array<Point>>,
+/**
+ * Actual CP IRIs in the boundary's mapsTo alias chain, including intermediate assemblies.
+ */
+memberConnectionPointIds: Array<string>, };
 
 export type SystemFrame = {
+/**
+ * Physical assembly or logical System semantic basis.
+ */
+kind: FrameKind,
+/**
+ * Actual S223 class of the owning resource.
+ */
+classIri: string,
 /**
  * System resource IRI.
  */

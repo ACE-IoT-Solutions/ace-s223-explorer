@@ -18,7 +18,7 @@ await init({ module_or_path: bytes });
 const compiled = JSON.parse(compile_project(projectText));
 if (!compiled.semantic?.conforms || !compiled.semantic.complete || !compiled.semantic.applicable || compiled.semantic.issues.length) throw new Error(JSON.stringify(compiled.diagnostics));
 const inferred = compiled.semantic.inferredTurtle.trim().split('\n').filter(Boolean).length;
-if (inferred !== 415) throw new Error(`Unexpected branched closure: ${inferred}`);
+if (inferred !== 428) throw new Error(`Unexpected branched closure: ${inferred}`);
 fs.writeFileSync(new URL('../verification/a9-branched-asserted.ttl', import.meta.url), compiled.semantic.assertedTurtle);
 fs.writeFileSync(new URL('../verification/a9-branched-inferred.ttl', import.meta.url), compiled.semantic.inferredTurtle);
 fs.writeFileSync(new URL('../verification/a9-branched-report.ttl', import.meta.url), compiled.semantic.reportTurtle);

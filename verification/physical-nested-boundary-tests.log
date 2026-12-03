@@ -1,0 +1,138 @@
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, rename = "boundaryRole", skip_serializing_if =
+"Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Vec::is_empty")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+   Compiling s223-graphics v0.1.0 (/Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-graphics)
+warning: use of deprecated type alias `oxigraph::model::Subject`: Use `NamedOrBlankNode` instead
+   --> crates/s223-graphics/src/tests.rs:196:13
+    |
+196 |             Subject::NamedNode(NamedNode::new(&connection).unwrap()),
+    |             ^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated type alias `oxigraph::model::Subject`: Use `NamedOrBlankNode` instead
+   --> crates/s223-graphics/src/tests.rs:206:13
+    |
+206 |             Subject::NamedNode(NamedNode::new(property).unwrap()),
+    |             ^^^^^^^
+
+warning: use of deprecated type alias `oxigraph::model::Subject`: Use `NamedOrBlankNode` instead
+   --> crates/s223-graphics/src/tests.rs:185:55
+    |
+185 |     use oxigraph::model::{GraphName, NamedNode, Quad, Subject, Term};
+    |                                                       ^^^^^^^
+
+warning: `s223-graphics` (lib test) generated 3 warnings
+    Finished `release` profile [optimized] target(s) in 1.72s
+     Running unittests src/lib.rs (target/release/deps/s223_graphics-0ea34d3e031da14c)
+
+running 11 tests
+test group_tests::a_logical_system_frame_does_not_require_an_aggregate_equipment ... ok
+test tests::topology_changes_scene_and_svg_escapes ... ok
+test group_tests::system_owned_points_and_boundary_continuations_keep_physical_members_connected ... ok
+test tests::inferred_facts_and_superclasses_keep_one_symbol_per_resource ... ok
+test physical_tests::nested_aggregate_port_alias_uses_the_outer_physical_boundary ... ok
+test tests::graph_mutations_change_edges_and_binding_units_without_project_edits ... ok
+test group_tests::nested_system_frames_include_child_frame_with_separate_boundaries ... ok
+test physical_tests::physical_ahu_and_terminal_frames_follow_contains_without_a_display_system ... ok
+test group_tests::system_frame_uses_graph_members_and_replaces_only_the_assembly_glyph ... ok
+test group_tests::assembly_boundary_connections_use_frame_anchors_instead_of_hidden_card ... ok
+test tests::a_single_waypoint_keeps_endpoints_and_all_geometry_fits ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Doc-tests s223_graphics
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, rename = "boundaryRole", skip_serializing_if =
+"Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Vec::is_empty")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(alias = "coilEffectiveness")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.

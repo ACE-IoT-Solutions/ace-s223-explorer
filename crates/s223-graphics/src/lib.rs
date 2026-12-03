@@ -5,7 +5,7 @@ use s223_rdf::{Graph, QueryResults, RdfTerm};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 mod groups;
-pub use groups::{BoundaryAnchor, SystemFrame};
+pub use groups::{BoundaryAnchor, FrameKind, SystemFrame};
 /// Scene coordinate used by symbols and route vertices.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]
@@ -470,5 +470,7 @@ fn d(code: &str, message: String, targets: Vec<String>) -> Diagnostic {
 }
 #[cfg(test)]
 mod group_tests;
+#[cfg(test)]
+mod physical_tests;
 #[cfg(test)]
 mod tests;

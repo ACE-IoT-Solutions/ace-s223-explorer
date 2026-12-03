@@ -27,10 +27,12 @@ including ports reached through nested membership. A System does not own fabrica
 connection points. Its control Functions may use an application host association,
 and its properties retain the System as their actual owner.
 
-Physical equipment assemblies additionally support `contains` and child-to-parent
-connection-point `mapsTo`. An optional `app:assemblyEquipment` association allows
-such an assembly to share its logical System's presentation frame. Internal
-Junctions remain Connectables. PhysicalSpace `encloses` its declared HVAC DomainSpace.
+The default AHU is physical `s223:AirHandlingUnit` Equipment with `contains`
+components and child-to-parent connection-point `mapsTo`. Physical frames derive
+from those containment facts; no logical System is synthesized for display.
+The optional `app:assemblyEquipment` association remains application metadata for
+legacy logical group documents. Internal Junctions remain Connectables.
+PhysicalSpace `encloses` its declared HVAC DomainSpace.
 The application `airBoundaryRole` records outdoor/return/supply/exhaust boundary assumptions.
 
 The observation descriptor is `app:ObservationBinding` with `sensorEquipment`, `observedProperty`

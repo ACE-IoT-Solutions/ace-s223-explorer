@@ -6,6 +6,47 @@
   },
   "equipment": [
     {
+      "id": "ahu",
+      "template": "air-handling-unit",
+      "name": "AHU",
+      "layout": {
+        "x": 80,
+        "y": 30
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "outdoor-air-in",
+          "medium": "air",
+          "role": "inlet",
+          "boundaryRole": "outdoor-air"
+        },
+        {
+          "id": "return-air-in",
+          "medium": "air",
+          "role": "inlet",
+          "boundaryRole": "return-air"
+        },
+        {
+          "id": "supply-air-out",
+          "medium": "air",
+          "role": "outlet",
+          "boundaryRole": "supply-air"
+        },
+        {
+          "id": "chilled-water-in",
+          "medium": "water",
+          "role": "inlet"
+        },
+        {
+          "id": "chilled-water-out",
+          "medium": "water",
+          "role": "outlet"
+        }
+      ],
+      "containedIn": null
+    },
+    {
       "id": "mixing-box",
       "template": "junction",
       "name": "Mixing box junction",
@@ -31,7 +72,7 @@
           "role": "outlet"
         }
       ],
-      "containedIn": null
+      "containedIn": "ahu"
     },
     {
       "id": "filter",
@@ -54,7 +95,7 @@
           "role": "outlet"
         }
       ],
-      "containedIn": null
+      "containedIn": "ahu"
     },
     {
       "id": "coil",
@@ -84,10 +125,14 @@
         {
           "id": "water-out",
           "medium": "water",
-          "role": "outlet"
+          "role": "outlet",
+          "mapsTo": {
+            "equipment": "ahu",
+            "port": "chilled-water-out"
+          }
         }
       ],
-      "containedIn": null
+      "containedIn": "ahu"
     },
     {
       "id": "valve",
@@ -102,14 +147,19 @@
         {
           "id": "water-in",
           "medium": "water",
-          "role": "inlet"
+          "role": "inlet",
+          "mapsTo": {
+            "equipment": "ahu",
+            "port": "chilled-water-in"
+          }
         },
         {
           "id": "water-out",
           "medium": "water",
           "role": "outlet"
         }
-      ]
+      ],
+      "containedIn": "ahu"
     },
     {
       "id": "fan",
@@ -130,10 +180,14 @@
           "id": "air-out",
           "medium": "air",
           "role": "outlet",
-          "boundaryRole": "supply-air"
+          "boundaryRole": "supply-air",
+          "mapsTo": {
+            "equipment": "ahu",
+            "port": "supply-air-out"
+          }
         }
       ],
-      "containedIn": null
+      "containedIn": "ahu"
     },
     {
       "id": "chw-pump",
@@ -141,7 +195,7 @@
       "name": "CHW pump",
       "layout": {
         "x": 1100,
-        "y": 700
+        "y": 1050
       },
       "brickContainer": null,
       "ports": [
@@ -189,13 +243,13 @@
       },
       "brickContainer": null,
       "ports": [],
-      "containedIn": null
+      "containedIn": "ahu"
     },
     {
       "id": "outdoor-air-damper",
       "template": "damper",
       "name": "Outdoor air damper",
-      "containedIn": null,
+      "containedIn": "ahu",
       "layout": {
         "x": 100,
         "y": 160
@@ -206,7 +260,11 @@
           "id": "air-in",
           "medium": "air",
           "role": "inlet",
-          "boundaryRole": "outdoor-air"
+          "boundaryRole": "outdoor-air",
+          "mapsTo": {
+            "equipment": "ahu",
+            "port": "outdoor-air-in"
+          }
         },
         {
           "id": "air-out",
@@ -219,7 +277,7 @@
       "id": "return-air-damper",
       "template": "damper",
       "name": "Return air damper",
-      "containedIn": null,
+      "containedIn": "ahu",
       "layout": {
         "x": 100,
         "y": 340
@@ -230,7 +288,11 @@
           "id": "air-in",
           "medium": "air",
           "role": "inlet",
-          "boundaryRole": "return-air"
+          "boundaryRole": "return-air",
+          "mapsTo": {
+            "equipment": "ahu",
+            "port": "return-air-in"
+          }
         },
         {
           "id": "air-out",
@@ -351,8 +413,8 @@
     {
       "id": "c5",
       "from": {
-        "equipment": "fan",
-        "port": "air-out"
+        "equipment": "ahu",
+        "port": "supply-air-out"
       },
       "to": {
         "equipment": "vav",
@@ -367,10 +429,23 @@
         "port": "water-out"
       },
       "to": {
-        "equipment": "valve",
-        "port": "water-in"
+        "equipment": "ahu",
+        "port": "chilled-water-in"
       },
-      "route": []
+      "route": [
+        {
+          "x": 1400,
+          "y": 1120
+        },
+        {
+          "x": 0,
+          "y": 1120
+        },
+        {
+          "x": 0,
+          "y": 300
+        }
+      ]
     },
     {
       "id": "c7",
@@ -384,24 +459,28 @@
       },
       "route": [
         {
-          "x": 1100,
-          "y": 850
+          "x": 1040,
+          "y": 740
         },
         {
-          "x": 0,
-          "y": 850
+          "x": 1040,
+          "y": 360
         },
         {
-          "x": 0,
-          "y": 220
+          "x": 800,
+          "y": 360
+        },
+        {
+          "x": 800,
+          "y": 310
         }
       ]
     },
     {
       "id": "c8",
       "from": {
-        "equipment": "coil",
-        "port": "water-out"
+        "equipment": "ahu",
+        "port": "chilled-water-out"
       },
       "to": {
         "equipment": "chw-pump",
@@ -414,11 +493,11 @@
         },
         {
           "x": 1370,
-          "y": 700
+          "y": 1050
         },
         {
           "x": 1000,
-          "y": 700
+          "y": 1050
         }
       ]
     },
@@ -453,8 +532,8 @@
         "port": "return-out"
       },
       "to": {
-        "equipment": "return-air-damper",
-        "port": "air-in"
+        "equipment": "ahu",
+        "port": "return-air-in"
       },
       "route": [
         {
@@ -482,7 +561,7 @@
   "properties": [
     {
       "id": "supply-temp",
-      "owner": "fan",
+      "owner": "ahu",
       "name": "Supply air temperature",
       "quantityKind": "http://qudt.org/vocab/quantitykind/Temperature",
       "unit": "http://qudt.org/vocab/unit/DEG_C",
@@ -534,42 +613,5 @@
       ]
     }
   ],
-  "brickContainers": [],
-  "systems": [
-    {
-      "id": "ahu",
-      "name": "Air handling system",
-      "members": [
-        "mixing-box",
-        "filter",
-        "coil",
-        "fan",
-        "sensor",
-        "outdoor-air-damper",
-        "return-air-damper"
-      ],
-      "boundaryConnectionPoints": [
-        {
-          "equipment": "outdoor-air-damper",
-          "port": "air-in"
-        },
-        {
-          "equipment": "return-air-damper",
-          "port": "air-in"
-        },
-        {
-          "equipment": "fan",
-          "port": "air-out"
-        },
-        {
-          "equipment": "coil",
-          "port": "water-in"
-        },
-        {
-          "equipment": "coil",
-          "port": "water-out"
-        }
-      ]
-    }
-  ]
+  "brickContainers": []
 }

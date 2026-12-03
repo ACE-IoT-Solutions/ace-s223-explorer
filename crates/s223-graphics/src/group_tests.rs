@@ -123,8 +123,19 @@ fn a_logical_system_frame_does_not_require_an_aggregate_equipment() {
     }]);
     let graph = pid_model::compile(&project).unwrap();
     let scene = generate(&graph, &project).unwrap();
-    assert_eq!(scene.groups.len(), 1);
-    let frame = &scene.groups[0];
+    assert_eq!(
+        scene
+            .groups
+            .iter()
+            .filter(|frame| frame.kind == FrameKind::LogicalSystem)
+            .count(),
+        1
+    );
+    let frame = scene
+        .groups
+        .iter()
+        .find(|frame| frame.kind == FrameKind::LogicalSystem)
+        .unwrap();
     assert!(frame.id.ends_with(":component-system"));
     assert!(frame.assembly_symbol_id.is_none());
     assert_eq!(frame.members.len(), 2);
@@ -208,10 +219,17 @@ fn assembly_boundary_connections_use_frame_anchors_instead_of_hidden_card() {
 
 #[test]
 fn system_frame_uses_graph_members_and_replaces_only_the_assembly_glyph() {
-    let project = pid_model::parse(include_str!(
+    let mut project = pid_model::parse(include_str!(
         "../../../examples/physical-air-handler-legacy.json"
     ))
     .unwrap();
+    project
+        .equipment
+        .iter_mut()
+        .find(|equipment| equipment.id == "chw-pump")
+        .unwrap()
+        .layout
+        .x = 10000.0;
     let graph = pid_model::compile(&project).unwrap();
     let system = "urn:test:visual-system";
     let entity = |id: &str| format!("urn:pid:{}:entity:{id}", project.project.id);
@@ -265,7 +283,7 @@ fn system_frame_uses_graph_members_and_replaces_only_the_assembly_glyph() {
         .add_iri(
             system,
             &format!("{}hasMember", s223_rdf::S223_NS),
-            &entity("zone-air-space"),
+            &entity("chw-pump"),
         )
         .unwrap();
     let changed = generate(&graph, &project).unwrap();

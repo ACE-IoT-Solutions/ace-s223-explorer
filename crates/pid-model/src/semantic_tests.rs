@@ -3,6 +3,18 @@ fn fixture() -> ProjectDocument {
     parse(include_str!("../../../examples/single-duct-vav.json")).unwrap()
 }
 
+fn fixture_with_logical_system() -> ProjectDocument {
+    let mut project = fixture();
+    project.systems = Some(vec![System {
+        id: "test-system".into(),
+        name: "Test system".into(),
+        members: vec!["mixing-box".into(), "fan".into()],
+        boundary_connection_points: vec![],
+        assembly_equipment_id: None,
+    }]);
+    project
+}
+
 #[test]
 fn system_only_ahu_hosts_control_and_owns_a_quantifiable_setpoint() {
     let project = parse(include_str!(
@@ -46,17 +58,17 @@ fn quantitative_properties_preserve_units_quantity_and_typed_value() {
 }
 #[test]
 fn unsupported_implementations_missing_ports_and_nonfinite_values_are_errors() {
-    let mut doc = fixture();
+    let mut doc = fixture_with_logical_system();
     doc.function_blocks[0].class_iri = "https://example.org/Unsupported".into();
     assert!(validate(&doc)
         .iter()
         .any(|d| d.code == "UnsupportedFunctionImplementation"));
-    let mut doc = fixture();
+    let mut doc = fixture_with_logical_system();
     doc.function_blocks[0].bindings.retain(|b| b.port != "y");
     assert!(validate(&doc)
         .iter()
         .any(|d| d.code == "MissingFunctionBinding"));
-    let mut doc = fixture();
+    let mut doc = fixture_with_logical_system();
     doc.properties[0].value = Some("NaN".into());
     assert!(validate(&doc)
         .iter()
@@ -67,17 +79,13 @@ fn unsupported_implementations_missing_ports_and_nonfinite_values_are_errors() {
 fn typed_model_reads_compiled_equipment_properties_functions_and_system_members() {
     let graph = compile(&fixture()).unwrap();
     let view = s223_model::read_model(&graph).unwrap();
-    assert_eq!(view.equipment.len(), 10);
+    assert_eq!(view.equipment.len(), 11);
     assert_eq!(view.other_connectables.len(), 2);
     assert_eq!(view.connections.len(), 11);
     assert_eq!(view.properties.len(), 3);
     assert_eq!(view.functions.len(), 1);
-    assert_eq!(view.systems.len(), 2);
-    assert!(view
-        .systems
-        .iter()
-        .any(|system| system.id.ends_with(":ahu")));
-    assert!(ask(&graph,"<urn:pid:reference-vav:entity:ahu> s223:hasMember <urn:pid:reference-vav:entity:mixing-box>, <urn:pid:reference-vav:entity:coil>, <urn:pid:reference-vav:entity:fan>, <urn:pid:reference-vav:entity:sensor>"));
+    assert_eq!(view.systems.len(), 1); // The project-level air-boundary System remains implicit.
+    assert!(ask(&graph,"<urn:pid:reference-vav:entity:ahu> s223:contains <urn:pid:reference-vav:entity:mixing-box>, <urn:pid:reference-vav:entity:coil>, <urn:pid:reference-vav:entity:fan>, <urn:pid:reference-vav:entity:sensor>"));
 }
 
 #[test]
@@ -94,8 +102,24 @@ fn physical_aggregate_legacy_fixture_keeps_ahu_inlets_mixer_and_zone_connections
 }
 
 #[test]
+fn default_single_and_branched_examples_keep_physical_ahu_topology_and_branch_measurements() {
+    let single = compile(&fixture()).unwrap();
+    assert!(ask(&single, "<urn:pid:reference-vav:entity:ahu> a s223:AirHandlingUnit; s223:contains <urn:pid:reference-vav:entity:mixing-box>, <urn:pid:reference-vav:entity:filter>, <urn:pid:reference-vav:entity:coil>, <urn:pid:reference-vav:entity:fan>, <urn:pid:reference-vav:entity:valve>, <urn:pid:reference-vav:entity:sensor>"));
+    assert!(ask(&single, "<urn:pid:reference-vav:entity:ahu> s223:hasProperty <urn:pid:reference-vav:entity:supply-temp>; s223:hasConnectionPoint <urn:pid:reference-vav:port:ahu:supply-air-out>, <urn:pid:reference-vav:port:ahu:chilled-water-in>, <urn:pid:reference-vav:port:ahu:chilled-water-out>. <urn:pid:reference-vav:port:valve:water-in> s223:mapsTo <urn:pid:reference-vav:port:ahu:chilled-water-in>. <urn:pid:reference-vav:port:fan:air-out> s223:mapsTo <urn:pid:reference-vav:port:ahu:supply-air-out>"));
+    assert!(ask(&single, "<urn:pid:reference-vav:entity:sensor> s223:hasObservationLocation <urn:pid:reference-vav:entity:ahu>"));
+
+    let branched = parse(include_str!("../../../examples/branched-air-water.json")).unwrap();
+    assert!(validate(&branched).is_empty(), "{:?}", validate(&branched));
+    let graph = compile(&branched).unwrap();
+    assert!(ask(&graph, "<urn:pid:branched-air-water:entity:ahu> s223:contains <urn:pid:branched-air-water:entity:air-split>, <urn:pid:branched-air-water:entity:air-merge>, <urn:pid:branched-air-water:entity:coil-2>, <urn:pid:branched-air-water:entity:fan-2>, <urn:pid:branched-air-water:entity:sensor-2>"));
+    assert!(ask(&graph, "<urn:pid:branched-air-water:entity:sensor> s223:hasObservationLocation <urn:pid:branched-air-water:entity:fan>. <urn:pid:branched-air-water:entity:sensor-2> s223:hasObservationLocation <urn:pid:branched-air-water:entity:fan-2>"));
+    assert!(ask(&graph, "<urn:pid:branched-air-water:entity:fan> s223:hasProperty <urn:pid:branched-air-water:entity:supply-temp>. <urn:pid:branched-air-water:entity:fan-2> s223:hasProperty <urn:pid:branched-air-water:entity:branch-2-temp>"));
+    assert!(ask(&graph, "<urn:pid:branched-air-water:entity:cooling-loop> app:hostedBy <urn:pid:branched-air-water:entity:ahu>. <urn:pid:branched-air-water:entity:cooling-loop-2> app:hostedBy <urn:pid:branched-air-water:entity:ahu>"));
+}
+
+#[test]
 fn systems_reject_unknown_members_cycles_and_nonmember_boundary_ports() {
-    let mut doc = fixture();
+    let mut doc = fixture_with_logical_system();
     let system = &mut doc.systems.as_mut().unwrap()[0];
     system.members.push("missing-member".into());
     system.boundary_connection_points.push(Endpoint {
@@ -109,7 +133,7 @@ fn systems_reject_unknown_members_cycles_and_nonmember_boundary_ports() {
         .iter()
         .any(|d| d.code == "InvalidSystemBoundaryConnectionPoint"));
 
-    let mut doc = fixture();
+    let mut doc = fixture_with_logical_system();
     doc.systems.as_mut().unwrap()[0]
         .members
         .push("zone-air-space".into());
@@ -117,20 +141,20 @@ fn systems_reject_unknown_members_cycles_and_nonmember_boundary_ports() {
         .iter()
         .any(|d| d.code == "InvalidSystemMemberType"));
 
-    let mut doc = fixture();
+    let mut doc = fixture_with_logical_system();
     doc.systems.as_mut().unwrap()[0].id = "fan".into();
     assert!(validate(&doc)
         .iter()
         .any(|d| d.code == "InvalidOrDuplicateId"));
 
-    let mut doc = fixture();
+    let mut doc = fixture_with_logical_system();
     doc.systems.as_mut().unwrap()[0]
         .members
         .push("nested".into());
     doc.systems.as_mut().unwrap().push(System {
         id: "nested".into(),
         name: "Nested".into(),
-        members: vec!["ahu".into()],
+        members: vec!["test-system".into()],
         boundary_connection_points: vec![],
         assembly_equipment_id: None,
     });
@@ -141,22 +165,26 @@ fn systems_reject_unknown_members_cycles_and_nonmember_boundary_ports() {
 
 #[test]
 fn system_boundary_can_belong_to_a_transitive_equipment_member() {
-    let mut doc = fixture();
+    let mut doc = fixture_with_logical_system();
     doc.systems.as_mut().unwrap().push(System {
         id: "outer-system".into(),
         name: "Outer system".into(),
-        members: vec!["ahu".into()],
+        members: vec!["test-system".into()],
         boundary_connection_points: vec![Endpoint {
             equipment: "fan".into(),
             port: "air-out".into(),
         }],
         assembly_equipment_id: None,
     });
-    assert!(validate(&doc)
-        .iter()
-        .all(|diagnostic| diagnostic.severity != Severity::Error));
+    assert!(
+        validate(&doc)
+            .iter()
+            .all(|diagnostic| diagnostic.severity != Severity::Error),
+        "{:?}",
+        validate(&doc)
+    );
     let graph = compile(&doc).unwrap();
-    assert!(ask(&graph, "<urn:pid:reference-vav:entity:outer-system> s223:hasMember <urn:pid:reference-vav:entity:ahu>; s223:hasBoundaryConnectionPoint <urn:pid:reference-vav:port:fan:air-out>"));
+    assert!(ask(&graph, "<urn:pid:reference-vav:entity:outer-system> s223:hasMember <urn:pid:reference-vav:entity:test-system>; s223:hasBoundaryConnectionPoint <urn:pid:reference-vav:port:fan:air-out>"));
 }
 
 #[test]
@@ -190,15 +218,15 @@ fn migration_retains_repairable_semantic_errors_but_compilation_does_not() {
 }
 
 #[test]
-fn observation_descriptor_does_not_duplicate_or_reassign_physical_sensor() {
+fn observation_descriptor_keeps_sensor_at_physical_ahu_location() {
     let graph = compile(&fixture()).unwrap();
-    assert!(ask(&graph,"<urn:pid:reference-vav:entity:sensor> a s223:TemperatureSensor; s223:observes <urn:pid:reference-vav:entity:supply-temp>; s223:hasObservationLocation <urn:pid:reference-vav:entity:fan>"));
+    assert!(ask(&graph,"<urn:pid:reference-vav:entity:sensor> a s223:TemperatureSensor; s223:observes <urn:pid:reference-vav:entity:supply-temp>; s223:hasObservationLocation <urn:pid:reference-vav:entity:ahu>"));
     assert!(ask(&graph,"<urn:pid:reference-vav:entity:sat-sensor> a app:ObservationBinding; app:sensorEquipment <urn:pid:reference-vav:entity:sensor>"));
     assert!(!ask(
         &graph,
         "<urn:pid:reference-vav:entity:sat-sensor> a s223:Sensor"
     ));
-    assert!(!ask(&graph,"<urn:pid:reference-vav:entity:sensor> s223:hasProperty <urn:pid:reference-vav:entity:supply-temp>"));
+    assert!(ask(&graph,"<urn:pid:reference-vav:entity:ahu> s223:hasProperty <urn:pid:reference-vav:entity:supply-temp>"));
     assert_eq!(s223_model::read_model(&graph).unwrap().sensors.len(), 1);
 }
 

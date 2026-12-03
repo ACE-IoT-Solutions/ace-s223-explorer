@@ -1,5 +1,16 @@
 use super::*;
+mod boundaries;
 use std::collections::{BTreeMap, BTreeSet};
+
+/// Semantic basis of a rendered container, independent of its visual shape.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub enum FrameKind {
+    /// A physical Equipment assembly proven by s223:contains.
+    PhysicalAssembly,
+    /// A separately declared logical s223:System proven by hasMember.
+    LogicalSystem,
+}
 
 /// A graph-proven System boundary connection point placed on its frame.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
@@ -15,12 +26,18 @@ pub struct BoundaryAnchor {
     pub y: f64,
     /// Presentation-only paths from physical member ports to this exposed boundary.
     pub member_paths: Vec<Vec<Point>>,
+    /// Actual CP IRIs in the boundary's mapsTo alias chain, including intermediate assemblies.
+    pub member_connection_point_ids: Vec<String>,
 }
 
-/// Logical S223 System rendered as an assembly frame around member symbols.
+/// Physical Equipment assembly or logical S223 System frame around its components.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct SystemFrame {
+    /// Physical assembly or logical System semantic basis.
+    pub kind: FrameKind,
+    /// Actual S223 class of the owning resource.
+    pub class_iri: String,
     /// System resource IRI.
     pub id: String,
     /// System label.
@@ -62,6 +79,7 @@ pub(super) fn frames(
     let mut members: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
     let mut assemblies = BTreeMap::new();
     let mut labels = BTreeMap::new();
+    let mut physical = BTreeMap::new();
     for row in rows {
         let row = row.map_err(|error| vec![d("GraphicsSystemQuery", error.to_string(), vec![])])?;
         let system = iri(&row[0].to_string());
@@ -75,6 +93,32 @@ pub(super) fn frames(
         if let Some(RdfTerm::Literal(label)) = row.get("label") {
             labels.insert(system, label.value().to_owned());
         }
+    }
+    let QueryResults::Solutions(rows) = graph
+        .query(&format!(
+            "SELECT ?owner ?member WHERE {{ ?owner <{}contains> ?member }}",
+            s223_rdf::S223_NS
+        ))
+        .map_err(|error| vec![d("GraphicsContainmentQuery", error.to_string(), vec![])])?
+    else {
+        return Err(vec![]);
+    };
+    for row in rows {
+        let row =
+            row.map_err(|error| vec![d("GraphicsContainmentQuery", error.to_string(), vec![])])?;
+        let owner = iri(&row[0].to_string());
+        let Some(symbol) = symbols.iter().find(|symbol| {
+            symbol.id == owner && !matches!(symbol.kind.as_str(), "Junction" | "DomainSpace")
+        }) else {
+            continue;
+        };
+        members
+            .entry(owner.clone())
+            .or_default()
+            .insert(iri(&row[1].to_string()));
+        assemblies.insert(owner.clone(), owner.clone());
+        labels.insert(owner.clone(), symbol.label.clone());
+        physical.insert(owner, format!("{}{}", s223_rdf::S223_NS, symbol.kind));
     }
     let mut result = Vec::new();
     let hidden: BTreeSet<_> = assemblies.values().cloned().collect();
@@ -92,9 +136,10 @@ pub(super) fn frames(
             .filter(|symbol| descendants.contains(&symbol.id) && !hidden.contains(&symbol.id))
             .collect();
         if children.is_empty()
-            || assembly
-                .as_ref()
-                .is_some_and(|assembly| !direct.contains(assembly))
+            || !physical.contains_key(id)
+                && assembly
+                    .as_ref()
+                    .is_some_and(|assembly| !direct.contains(assembly))
         {
             return Err(vec![d(
                 "GraphicsSystemMembers",
@@ -125,6 +170,15 @@ pub(super) fn frames(
             .fold(f64::NEG_INFINITY, f64::max)
             + 24.0;
         result.push(SystemFrame {
+            kind: if physical.contains_key(id) {
+                FrameKind::PhysicalAssembly
+            } else {
+                FrameKind::LogicalSystem
+            },
+            class_iri: physical
+                .get(id)
+                .cloned()
+                .unwrap_or_else(|| format!("{}System", s223_rdf::S223_NS)),
             label,
             id: id.clone(),
             members: direct.iter().cloned().collect(),
@@ -138,7 +192,7 @@ pub(super) fn frames(
     }
     expand_nested(&mut result)?;
     for frame in &mut result {
-        frame.boundary_anchors = boundary_anchors(graph, frame, symbols)?;
+        frame.boundary_anchors = boundaries::boundary_anchors(graph, frame, symbols, &hidden)?;
     }
     Ok(result)
 }
@@ -190,121 +244,6 @@ fn expand_nested(frames: &mut [SystemFrame]) -> Result<(), Vec<Diagnostic>> {
     Ok(())
 }
 
-fn boundary_anchors(
-    graph: &Graph,
-    frame: &SystemFrame,
-    symbols: &[Symbol],
-) -> Result<Vec<BoundaryAnchor>, Vec<Diagnostic>> {
-    let ns = s223_rdf::S223_NS;
-    let query = format!("SELECT DISTINCT ?cp ?owner ?direction WHERE {{ <{}> <{ns}hasBoundaryConnectionPoint> ?cp. ?owner <{ns}hasConnectionPoint> ?cp. ?cp a ?direction. VALUES ?direction {{ <{ns}InletConnectionPoint> <{ns}OutletConnectionPoint> <{ns}BidirectionalConnectionPoint> }} }}", frame.id);
-    let QueryResults::Solutions(rows) = graph.query(&query).map_err(|error| {
-        vec![d(
-            "GraphicsSystemBoundary",
-            error.to_string(),
-            vec![frame.id.clone()],
-        )]
-    })?
-    else {
-        return Ok(vec![]);
-    };
-    let mut sides: BTreeMap<String, BTreeMap<String, String>> = BTreeMap::new();
-    for row in rows {
-        let row = row.map_err(|error| {
-            vec![d(
-                "GraphicsSystemBoundary",
-                error.to_string(),
-                vec![frame.id.clone()],
-            )]
-        })?;
-        sides
-            .entry(iri(&row[2].to_string()))
-            .or_default()
-            .insert(iri(&row[0].to_string()), iri(&row[1].to_string()));
-    }
-    let mut anchors = Vec::new();
-    for (direction, points) in sides {
-        let count = points.len() as f64;
-        for (index, (connection_point_id, owner_id)) in points.into_iter().enumerate() {
-            let fraction = (index as f64 + 1.0) / (count + 1.0);
-            let (x, y) = if direction.ends_with("#InletConnectionPoint") {
-                (frame.x, frame.y + fraction * frame.height)
-            } else if direction.ends_with("#OutletConnectionPoint") {
-                (frame.x + frame.width, frame.y + fraction * frame.height)
-            } else {
-                (frame.x + fraction * frame.width, frame.y + frame.height)
-            };
-            anchors.push(BoundaryAnchor {
-                member_paths: member_paths(graph, &connection_point_id, x, y, symbols)?,
-                connection_point_id,
-                owner_id,
-                x,
-                y,
-            });
-        }
-    }
-    anchors.sort_by(|a, b| a.connection_point_id.cmp(&b.connection_point_id));
-    Ok(anchors)
-}
-
-fn member_paths(
-    graph: &Graph,
-    cp: &str,
-    x: f64,
-    y: f64,
-    symbols: &[Symbol],
-) -> Result<Vec<Vec<Point>>, Vec<Diagnostic>> {
-    let ns = s223_rdf::S223_NS;
-    let query = format!("SELECT DISTINCT ?owner ?direction WHERE {{ ?owner <{ns}hasConnectionPoint> ?inner. ?inner <{ns}mapsTo>* <{cp}>; a ?direction. VALUES ?direction {{ <{ns}InletConnectionPoint> <{ns}OutletConnectionPoint> <{ns}BidirectionalConnectionPoint> }} FILTER NOT EXISTS {{ ?deeper <{ns}mapsTo>+ ?inner }} }}");
-    let QueryResults::Solutions(rows) = graph.query(&query).map_err(|error| {
-        vec![d(
-            "GraphicsSystemBoundary",
-            error.to_string(),
-            vec![cp.into()],
-        )]
-    })?
-    else {
-        return Ok(vec![]);
-    };
-    let mut paths = Vec::new();
-    for row in rows {
-        let row = row.map_err(|error| {
-            vec![d(
-                "GraphicsSystemBoundary",
-                error.to_string(),
-                vec![cp.into()],
-            )]
-        })?;
-        let owner = iri(&row[0].to_string());
-        let Some(symbol) = symbols.iter().find(|symbol| symbol.id == owner) else {
-            continue;
-        };
-        let direction = iri(&row[1].to_string());
-        let start = Point {
-            x: symbol.x
-                + if direction.ends_with("#InletConnectionPoint") {
-                    0.0
-                } else if direction.ends_with("#OutletConnectionPoint") {
-                    48.0
-                } else {
-                    24.0
-                },
-            y: symbol.y + 16.0,
-        };
-        let middle = (start.x + x) / 2.0;
-        paths.push(vec![
-            start.clone(),
-            Point {
-                x: middle,
-                y: start.y,
-            },
-            Point { x: middle, y },
-            Point { x, y },
-        ]);
-    }
-    paths.sort_by(|a, b| a[0].x.total_cmp(&b[0].x).then(a[0].y.total_cmp(&b[0].y)));
-    Ok(paths)
-}
-
 pub(super) fn snap_boundaries(
     groups: &[SystemFrame],
     from: &str,
@@ -315,6 +254,9 @@ pub(super) fn snap_boundaries(
     end: &mut Point,
 ) {
     fn contains(groups: &[SystemFrame], group: &SystemFrame, owner: &str) -> bool {
+        if group.assembly_symbol_id.as_deref() == Some(owner) {
+            return true;
+        }
         let mut pending = group.members.clone();
         let mut seen = BTreeSet::new();
         while let Some(member) = pending.pop() {
@@ -337,13 +279,23 @@ pub(super) fn snap_boundaries(
     crossed.sort_by(|a, b| (a.width * a.height).total_cmp(&(b.width * b.height)));
     for group in crossed {
         for anchor in &group.boundary_anchors {
-            if anchor.connection_point_id == from_cp {
+            if anchor.connection_point_id == from_cp
+                || anchor
+                    .member_connection_point_ids
+                    .iter()
+                    .any(|cp| cp == from_cp)
+            {
                 *start = Point {
                     x: anchor.x,
                     y: anchor.y,
                 };
             }
-            if anchor.connection_point_id == to_cp {
+            if anchor.connection_point_id == to_cp
+                || anchor
+                    .member_connection_point_ids
+                    .iter()
+                    .any(|cp| cp == to_cp)
+            {
                 *end = Point {
                     x: anchor.x,
                     y: anchor.y,
@@ -354,7 +306,12 @@ pub(super) fn snap_boundaries(
 }
 
 pub(super) fn frame_svg(frame: &SystemFrame) -> String {
-    let mut svg = format!("<g id=\"{}\" class=\"System\"><rect x=\"{}\" y=\"{}\" width=\"{}\" height=\"{}\" rx=\"8\" fill=\"#eef5fa\" fill-opacity=\"0.5\" stroke=\"#42647b\" stroke-dasharray=\"8 4\"/><text x=\"{}\" y=\"{}\" font-family=\"sans-serif\" font-size=\"16\">{}</text>", escape_svg(&frame.id), frame.x, frame.y, frame.width, frame.height, frame.x+12.0, frame.y+24.0, escape_svg(&frame.label));
+    let frame_class = if frame.kind == FrameKind::PhysicalAssembly {
+        "PhysicalAssembly"
+    } else {
+        "System"
+    };
+    let mut svg = format!("<g id=\"{}\" class=\"{frame_class}\" data-class-iri=\"{}\"><rect x=\"{}\" y=\"{}\" width=\"{}\" height=\"{}\" rx=\"8\" fill=\"#eef5fa\" fill-opacity=\"0.5\" stroke=\"#42647b\" stroke-dasharray=\"8 4\"/><text x=\"{}\" y=\"{}\" font-family=\"sans-serif\" font-size=\"16\">{}</text>", escape_svg(&frame.id), escape_svg(&frame.class_iri), frame.x, frame.y, frame.width, frame.height, frame.x+12.0, frame.y+24.0, escape_svg(&frame.label));
     for anchor in &frame.boundary_anchors {
         for path in &anchor.member_paths {
             let points = path

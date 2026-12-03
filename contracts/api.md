@@ -17,7 +17,7 @@ points use `urn:pid:{projectId}:port:{equipmentId}:{portId}`. Colons are exclude
 from local IDs, keeping those resource domains disjoint even when IDs contain dots.
 Editor diagnostic targets remain local IDs rather than compiled IRIs.
 
-Equipment records have `id`, `template`, `name`, `layout: {x,y}`, `brickContainer` (nullable), and `ports`. A port has `id`, `medium` and `role`.
+Equipment records have `id`, `template`, `name`, `layout: {x,y}`, `brickContainer` (nullable), `ports`, and optional `containedIn`. A port has `id`, `medium`, `role`, and optional `mapsTo: {equipment,port}`. Containment compiles to `s223:contains`; child-to-parent port aliases compile to `s223:mapsTo`.
 Connections have `id`, `from: {equipment, port}`, `to: {equipment, port}`, and an ordered `route` of `{x,y}` waypoints. Zones have `id` and `name`. Properties have `id`, `owner`, `name`, `quantityKind`, `unit`, and optional literal `value`. Sensors have `id`, `equipment`, `observes` property id, and output `property` id. Function blocks have `id`, `equipment`, `classIri`, and `bindings` mapping block ports to property ids. Brick containers have `id`, `brickClassIri`, `name`, and member equipment ids. Template/medium/role identifiers are stable strings from the catalog. The project model is
 the source of truth; S223 is compiled output.
 
@@ -27,25 +27,29 @@ IDs), optional `boundaryConnectionPoints` (equipment/port endpoints), and option
 membership must be acyclic. An assembly equipment reference must be a direct
 member and can belong to only one rendered assembly frame. Omission preserves
 legacy graph behavior. A System is a logical group, not a Connectable or a
-replacement equipment type. In the AHU examples the physical AirHandlingUnit and
-its components are members of an explicit System. Their physical containment,
-connection points, and `mapsTo` facts remain intact.
+replacement equipment type. Default AHU examples use physical AirHandlingUnit
+containment without an additional display System. The retained System-only
+example demonstrates logical grouping separately.
 
 The compiler emits official `s223:System`, `s223:hasMember`, and
 `s223:hasBoundaryConnectionPoint` facts. The application predicate
 `urn:ace:s223-portal:assemblyEquipment` links the logical System to the physical
-assembly for presentation; it is not an S223 vocabulary term. Scene `groups`
-exposes graph-derived System frames (`id`, `label`, `members`,
-nullable `assemblySymbolId`, `boundaryAnchors`, `x`, `y`, `width`, `height`).
-Logical Systems render without an aggregate equipment association. The implicit
-project-root System is excluded by its source-project marker. Physical assembly symbols retain
-route geometry and property associations, while renderers replace their
-standalone glyph with the System frame surrounding its component symbols.
+assembly as backward-compatible application metadata; it is not an S223 vocabulary
+term. Physical frames derive directly from `contains`, without requiring that
+association or a logical System. Scene `groups` exposes frames with `id`, `kind`
+(`physicalAssembly` or `logicalSystem`), actual `classIri`, `label`, direct
+`members`, nullable `assemblySymbolId`, `boundaryAnchors`, and geometry.
+A physical frame has the Equipment's ID and hides its duplicate standalone glyph;
+its ports, properties and controls retain that Equipment identity. Logical frames
+derive from `hasMember` and retain their System identity. The implicit project-root
+System is excluded by its source-project marker.
 Boundary anchors preserve original `connectionPointId` and `ownerId` IRIs and
 provide shared `x`/`y` frame coordinates for editor and SVG connection geometry.
 `memberPaths` contains presentation-only continuation paths from the original
 physical member ports to their exposed boundary anchors; these are not extra RDF
-connections. Only connections crossing the member closure snap to frame anchors;
+connections. `memberConnectionPointIds` retains the complete `mapsTo` alias chain,
+including intermediate assemblies, while continuations end on visible leaf ports.
+Only connections crossing the component closure snap to frame anchors;
 internal member connections retain their physical endpoints. Nested outer frames
 include child-frame footprints, and an edge crossing multiple nested boundaries
 uses the outermost crossed frame.
