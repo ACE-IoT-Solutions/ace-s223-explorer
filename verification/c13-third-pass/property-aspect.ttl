@@ -1,0 +1,15 @@
+@prefix ex: <urn:lesson:property:> .
+@prefix s223: <http://data.ashrae.org/standard223#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+ex:temperature a s223:QuantifiableObservableProperty ;
+    qudt:hasQuantityKind quantitykind:Temperature ;
+    qudt:hasUnit unit:DEG_C ;
+    s223:hasSetpoint ex:desiredTemperature .
+ex:desiredTemperature a s223:QuantifiableProperty ;
+    s223:hasAspect s223:Aspect-Setpoint ;
+    qudt:hasQuantityKind quantitykind:Temperature ;
+    qudt:hasUnit unit:DEG_C ;
+    s223:hasValue 13.0 .

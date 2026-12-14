@@ -5,6 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 [dependencies]
-cdl-model = "=0.1.2"
+cdl-model = "=0.2.0"
+s223-model = { path = "../s223-model" }
 [dev-dependencies]
-cxf = { package = "cdl-cxf", version = "=0.1.2" }
+cxf = { package = "cdl-cxf", version = "=0.2.0" }

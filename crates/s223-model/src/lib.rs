@@ -1,12 +1,30 @@
 //! Typed, application-facing views of an S223 graph.
 #![deny(missing_docs)]
+mod control_parameters;
+mod control_ports;
+mod control_values;
+pub use control_parameters::resolved_control_parameter;
+pub use control_ports::{
+    control_implementation, control_library, control_port_elements, resolved_control_port,
+};
 mod functions;
+mod legacy_control;
+mod sensor_properties;
+pub use control_values::{
+    control_data_type, control_dimensions, control_qudt_iri, ControlParameter, ControlValue,
+};
+pub use legacy_control::legacy_supply_control_parameters;
+pub use sensor_properties::{sensor_has_typed_property_constraint, sensor_property_compatible};
+pub mod glyphs;
 mod graph_views;
+pub mod qudt;
+mod vocabulary;
 pub use functions::{
     control_catalog, control_instance_name, function_interface, ControlDirection,
     ControlImplementation, ControlPortSpec, FunctionInterface, SUPPLY_AIR_CONTROL,
 };
 pub use graph_views::{read_model, write_equipment, ConnectableView, ModelView};
+pub use vocabulary::{accepted_media, accepted_semantic_roles, media_compatible};
 
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -22,6 +40,36 @@ pub struct EquipmentTemplate {
     pub id: String,
     /// S223 class local name, verified against the pinned ontology before emission.
     pub s223_class: String,
+    /// Whether this recipe creates a standalone instance conforming to the pinned S223 shapes.
+    #[serde(rename = "authoringAvailable")]
+    #[ts(rename = "authoringAvailable")]
+    pub authoring_available: bool,
+    /// Why the palette must keep this recipe disabled, when unavailable.
+    #[serde(
+        default,
+        rename = "availabilityReason",
+        skip_serializing_if = "Option::is_none"
+    )]
+    #[ts(optional = nullable, rename = "availabilityReason")]
+    pub availability_reason: Option<String>,
+    /// Required equipment-level S223 roles emitted by this recipe.
+    #[serde(default, rename = "equipmentRoles")]
+    #[ts(rename = "equipmentRoles")]
+    pub equipment_roles: Vec<String>,
+    /// Connection-point id pairs linked by `pairedConnectionPoint`.
+    #[serde(default, rename = "pairedPorts")]
+    #[ts(rename = "pairedPorts")]
+    pub paired_ports: Vec<[String; 2]>,
+    /// Whether the pinned class is a Sensor subclass.
+    pub sensor: bool,
+    /// Whether this authored sensor template requires a differential reference.
+    #[serde(rename = "requiresReferenceLocation")]
+    #[ts(rename = "requiresReferenceLocation")]
+    pub requires_reference_location: bool,
+    /// Quantity-kind IRIs constrained by the sensor class's pinned SHACL shape.
+    #[serde(rename = "quantityKinds")]
+    #[ts(rename = "quantityKinds")]
+    pub quantity_kinds: Vec<String>,
     /// Port templates supported by this equipment.
     pub ports: Vec<PortTemplate>,
 }
@@ -126,107 +174,24 @@ pub struct System {
     pub equipment: Vec<Equipment>,
 }
 
-/// Built-in templates using verified classes in the pinned ASHRAE ontology.
-/// Junction and DomainSpace templates are Connectables, never asserted as Equipment.
-pub fn equipment_catalog() -> Vec<EquipmentTemplate> {
-    let classes = [
-        (
-            "air-handling-unit",
-            "AirHandlingUnit",
-            vec![
-                ("outdoor-air-in", "air", "inlet"),
-                ("return-air-in", "air", "inlet"),
-                ("supply-air-out", "air", "outlet"),
-                ("chilled-water-in", "water", "inlet"),
-                ("chilled-water-out", "water", "outlet"),
-            ],
-        ),
-        (
-            "damper",
-            "Damper",
-            vec![("air-in", "air", "inlet"), ("air-out", "air", "outlet")],
-        ),
-        (
-            "air-filter",
-            "Filter",
-            vec![("air-in", "air", "inlet"), ("air-out", "air", "outlet")],
-        ),
-        (
-            "water-coil",
-            "Coil",
-            vec![
-                ("air-in", "air", "inlet"),
-                ("air-out", "air", "outlet"),
-                ("water-in", "water", "inlet"),
-                ("water-out", "water", "outlet"),
-            ],
-        ),
-        (
-            "control-valve",
-            "TwoWayValve",
-            vec![
-                ("water-in", "water", "inlet"),
-                ("water-out", "water", "outlet"),
-            ],
-        ),
-        (
-            "fan",
-            "Fan",
-            vec![("air-in", "air", "inlet"), ("air-out", "air", "outlet")],
-        ),
-        (
-            "pump",
-            "Pump",
-            vec![
-                ("water-in", "water", "inlet"),
-                ("water-out", "water", "outlet"),
-            ],
-        ),
-        (
-            "vav-terminal",
-            "SingleDuctTerminal",
-            vec![("air-in", "air", "inlet"), ("air-out", "air", "outlet")],
-        ),
-        ("temperature-sensor", "TemperatureSensor", vec![]),
-        (
-            "junction",
-            "Junction",
-            vec![
-                ("outside-in", "air", "inlet"),
-                ("return-in", "air", "inlet"),
-                ("mixed-out", "air", "outlet"),
-            ],
-        ),
-        (
-            "zone-air-space",
-            "DomainSpace",
-            vec![
-                ("supply-in", "air", "inlet"),
-                ("return-out", "air", "outlet"),
-                ("exhaust-out", "air", "outlet"),
-            ],
-        ),
-    ];
-    classes
-        .into_iter()
-        .map(|(id, class, ports)| EquipmentTemplate {
-            id: id.into(),
-            s223_class: class.into(),
-            ports: ports
-                .into_iter()
-                .map(|(id, medium, role)| PortTemplate {
-                    id: id.into(),
-                    medium: medium.into(),
-                    role: role.into(),
-                    boundary_role: match (class, id) {
-                        ("AirHandlingUnit", "outdoor-air-in") => Some("outdoor-air".into()),
-                        ("AirHandlingUnit", "return-air-in") => Some("return-air".into()),
-                        ("AirHandlingUnit", "supply-air-out") => Some("supply-air".into()),
-                        ("DomainSpace", "exhaust-out") => Some("exhaust-air".into()),
-                        _ => None,
-                    },
-                })
-                .collect(),
-        })
-        .collect()
+/// Generated catalog module sourced from the pinned S223 ontology.
+mod catalog;
+/// Generated templates for supported S223 authoring classes.
+pub use catalog::equipment_catalog;
+/// Pinned ontology subclass depth for deterministic most-specific class selection.
+pub use catalog::{class_ancestors, class_descendants, class_is_a, class_priority};
+
+/// Pinned S223 medium local name for an editor medium key.
+pub fn medium_class(key: &str) -> Option<&'static str> {
+    vocabulary::medium_class(key)
 }
+/// Physical family used by the thermal solver, retaining service in the RDF model.
+pub fn medium_family(key: &str) -> &str {
+    match key {
+        "chilled-water" | "hot-water" => "water",
+        other => other,
+    }
+}
+
+mod boolean;
+pub use boolean::{boolean_enumeration_value, is_boolean_enumeration_kind};

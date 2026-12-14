@@ -1,0 +1,698 @@
+{
+  "templates": [
+    {
+      "id": "air-handling-unit",
+      "class": "AirHandlingUnit",
+      "ports": [
+        [
+          "outdoor-air-in",
+          "air",
+          "inlet"
+        ],
+        [
+          "return-air-in",
+          "air",
+          "inlet"
+        ],
+        [
+          "supply-air-out",
+          "air",
+          "outlet"
+        ],
+        [
+          "chilled-water-in",
+          "water",
+          "inlet"
+        ],
+        [
+          "chilled-water-out",
+          "water",
+          "outlet"
+        ]
+      ],
+      "roles": {
+        "outdoor-air-in": "outdoor-air",
+        "return-air-in": "return-air",
+        "supply-air-out": "supply-air"
+      }
+    },
+    {
+      "id": "damper",
+      "class": "Damper",
+      "ports": [
+        [
+          "air-in",
+          "air",
+          "inlet"
+        ],
+        [
+          "air-out",
+          "air",
+          "outlet"
+        ]
+      ]
+    },
+    {
+      "id": "air-filter",
+      "class": "Filter",
+      "ports": [
+        [
+          "air-in",
+          "air",
+          "inlet"
+        ],
+        [
+          "air-out",
+          "air",
+          "outlet"
+        ]
+      ]
+    },
+    {
+      "id": "water-coil",
+      "class": "Coil",
+      "ports": [
+        [
+          "air-in",
+          "air",
+          "inlet"
+        ],
+        [
+          "air-out",
+          "air",
+          "outlet"
+        ],
+        [
+          "water-in",
+          "water",
+          "inlet"
+        ],
+        [
+          "water-out",
+          "water",
+          "outlet"
+        ]
+      ]
+    },
+    {
+      "id": "cooling-coil",
+      "class": "CoolingCoil",
+      "ports": [
+        [
+          "air-in",
+          "air",
+          "inlet"
+        ],
+        [
+          "air-out",
+          "air",
+          "outlet"
+        ],
+        [
+          "water-in",
+          "chilled-water",
+          "inlet"
+        ],
+        [
+          "water-out",
+          "chilled-water",
+          "outlet"
+        ]
+      ],
+      "equipment_roles": [
+        "Role-Cooling"
+      ]
+    },
+    {
+      "id": "heating-coil",
+      "class": "HeatingCoil",
+      "ports": [
+        [
+          "air-in",
+          "air",
+          "inlet"
+        ],
+        [
+          "air-out",
+          "air",
+          "outlet"
+        ],
+        [
+          "water-in",
+          "hot-water",
+          "inlet"
+        ],
+        [
+          "water-out",
+          "hot-water",
+          "outlet"
+        ]
+      ],
+      "equipment_roles": [
+        "Role-Heating"
+      ]
+    },
+    {
+      "id": "control-valve",
+      "class": "TwoWayValve",
+      "ports": [
+        [
+          "water-in",
+          "water",
+          "inlet"
+        ],
+        [
+          "water-out",
+          "water",
+          "outlet"
+        ]
+      ]
+    },
+    {
+      "id": "three-way-valve",
+      "class": "ThreeWayValve",
+      "ports": [
+        [
+          "water-in",
+          "water",
+          "inlet"
+        ],
+        [
+          "water-out",
+          "water",
+          "outlet"
+        ],
+        [
+          "bypass",
+          "water",
+          "outlet"
+        ]
+      ]
+    },
+    {
+      "id": "fan",
+      "class": "Fan",
+      "ports": [
+        [
+          "air-in",
+          "air",
+          "inlet"
+        ],
+        [
+          "air-out",
+          "air",
+          "outlet"
+        ]
+      ]
+    },
+    {
+      "id": "pump",
+      "class": "Pump",
+      "ports": [
+        [
+          "water-in",
+          "water",
+          "inlet"
+        ],
+        [
+          "water-out",
+          "water",
+          "outlet"
+        ]
+      ]
+    },
+    {
+      "id": "vav-terminal",
+      "class": "SingleDuctTerminal",
+      "ports": [
+        [
+          "air-in",
+          "air",
+          "inlet"
+        ],
+        [
+          "air-out",
+          "air",
+          "outlet"
+        ]
+      ],
+      "availability_reason": "Requires a contained Damper instance; the standalone palette recipe does not create that member."
+    },
+    {
+      "id": "dual-duct-terminal",
+      "class": "DualDuctTerminal",
+      "ports": [
+        [
+          "cold-air-in",
+          "air",
+          "inlet"
+        ],
+        [
+          "hot-air-in",
+          "air",
+          "inlet"
+        ],
+        [
+          "air-out",
+          "air",
+          "outlet"
+        ]
+      ]
+    },
+    {
+      "id": "fan-powered-terminal",
+      "class": "FanPoweredTerminal",
+      "ports": [
+        [
+          "air-in",
+          "air",
+          "inlet"
+        ],
+        [
+          "air-out",
+          "air",
+          "outlet"
+        ]
+      ],
+      "availability_reason": "Requires a contained Fan instance; the standalone palette recipe does not create that member."
+    },
+    {
+      "id": "boiler",
+      "class": "Boiler",
+      "ports": [
+        [
+          "water-in",
+          "water",
+          "inlet"
+        ],
+        [
+          "water-out",
+          "water",
+          "outlet"
+        ]
+      ]
+    },
+    {
+      "id": "chiller",
+      "class": "Chiller",
+      "ports": [
+        [
+          "water-in",
+          "water",
+          "inlet"
+        ],
+        [
+          "water-out",
+          "water",
+          "outlet"
+        ]
+      ]
+    },
+    {
+      "id": "cooling-tower",
+      "class": "CoolingTower",
+      "ports": [
+        [
+          "water-in",
+          "water",
+          "inlet"
+        ],
+        [
+          "water-out",
+          "water",
+          "outlet"
+        ]
+      ]
+    },
+    {
+      "id": "air-heat-exchanger",
+      "class": "AirHeatExchanger",
+      "ports": [
+        [
+          "air-1-in",
+          "air",
+          "inlet"
+        ],
+        [
+          "air-1-out",
+          "air",
+          "outlet"
+        ],
+        [
+          "air-2-in",
+          "air",
+          "inlet"
+        ],
+        [
+          "air-2-out",
+          "air",
+          "outlet"
+        ]
+      ],
+      "paired_ports": [
+        [
+          "air-1-in",
+          "air-1-out"
+        ],
+        [
+          "air-2-in",
+          "air-2-out"
+        ]
+      ]
+    },
+    {
+      "id": "hydronic-heat-exchanger",
+      "class": "HydronicHeatExchanger",
+      "ports": [
+        [
+          "fluid-1-in",
+          "mix-fluid",
+          "inlet"
+        ],
+        [
+          "fluid-1-out",
+          "mix-fluid",
+          "outlet"
+        ],
+        [
+          "fluid-2-in",
+          "mix-fluid",
+          "inlet"
+        ],
+        [
+          "fluid-2-out",
+          "mix-fluid",
+          "outlet"
+        ]
+      ],
+      "paired_ports": [
+        [
+          "fluid-1-in",
+          "fluid-1-out"
+        ],
+        [
+          "fluid-2-in",
+          "fluid-2-out"
+        ]
+      ]
+    },
+    {
+      "id": "humidifier",
+      "class": "Humidifier",
+      "ports": [
+        [
+          "air-in",
+          "air",
+          "inlet"
+        ],
+        [
+          "air-out",
+          "air",
+          "outlet"
+        ]
+      ]
+    },
+    {
+      "id": "fan-coil-unit",
+      "class": "FanCoilUnit",
+      "ports": [
+        [
+          "air-in",
+          "air",
+          "inlet"
+        ],
+        [
+          "air-out",
+          "air",
+          "outlet"
+        ],
+        [
+          "water-in",
+          "water",
+          "inlet"
+        ],
+        [
+          "water-out",
+          "water",
+          "outlet"
+        ]
+      ],
+      "availability_reason": "Requires contained Fan and Coil instances; the standalone palette recipe does not create those members."
+    },
+    {
+      "id": "variable-frequency-drive",
+      "class": "VariableFrequencyDrive",
+      "ports": [
+        [
+          "power-in",
+          "electricity",
+          "inlet"
+        ],
+        [
+          "power-out",
+          "electricity",
+          "outlet"
+        ]
+      ]
+    },
+    {
+      "id": "actuator",
+      "class": "Actuator",
+      "ports": [],
+      "availability_reason": "Requires an associated ActuatableProperty; the standalone palette recipe does not create that property."
+    },
+    {
+      "id": "controller",
+      "class": "Controller",
+      "ports": []
+    },
+    {
+      "id": "thermostat",
+      "class": "Thermostat",
+      "ports": []
+    },
+    {
+      "id": "temperature-sensor",
+      "class": "TemperatureSensor",
+      "ports": []
+    },
+    {
+      "id": "flow-sensor",
+      "class": "FlowSensor",
+      "ports": []
+    },
+    {
+      "id": "pressure-sensor",
+      "class": "PressureSensor",
+      "ports": []
+    },
+    {
+      "id": "differential-pressure-sensor",
+      "class": "PressureSensor",
+      "ports": [],
+      "measurement": "differential-pressure",
+      "requiresReferenceLocation": true
+    },
+    {
+      "id": "humidity-sensor",
+      "class": "HumiditySensor",
+      "ports": []
+    },
+    {
+      "id": "occupancy-sensor",
+      "class": "OccupancySensor",
+      "ports": []
+    },
+    {
+      "id": "occupant-motion-sensor",
+      "class": "OccupantMotionSensor",
+      "ports": []
+    },
+    {
+      "id": "occupant-presence-sensor",
+      "class": "OccupantPresenceSensor",
+      "ports": []
+    },
+    {
+      "id": "junction",
+      "class": "Junction",
+      "ports": [
+        [
+          "outside-in",
+          "air",
+          "inlet"
+        ],
+        [
+          "return-in",
+          "air",
+          "inlet"
+        ],
+        [
+          "mixed-out",
+          "air",
+          "outlet"
+        ]
+      ]
+    },
+    {
+      "id": "zone-air-space",
+      "class": "DomainSpace",
+      "availability_reason": "Requires enclosure by a PhysicalSpace; the standalone Create operation cannot author that containing context.",
+      "ports": [
+        [
+          "supply-in",
+          "air",
+          "inlet"
+        ],
+        [
+          "return-out",
+          "air",
+          "outlet"
+        ],
+        [
+          "exhaust-out",
+          "air",
+          "outlet"
+        ]
+      ],
+      "roles": {
+        "exhaust-out": "exhaust-air"
+      }
+    },
+    {
+      "id": "valve",
+      "class": "Valve",
+      "ports": [
+        ["water-in", "water", "inlet"],
+        ["water-out", "water", "outlet"]
+      ]
+    },
+    {
+      "id": "radiator",
+      "class": "Radiator",
+      "ports": [
+        [
+          "air-bidirectional-1",
+          "air",
+          "bidirectional"
+        ],
+        [
+          "water-in",
+          "water",
+          "inlet"
+        ],
+        [
+          "water-out",
+          "water",
+          "outlet"
+        ]
+      ],
+      "equipment_roles": [
+        "Role-Heating"
+      ]
+    },
+    {
+      "id": "electric-resistance-element",
+      "class": "ElectricResistanceElement",
+      "ports": [
+        [
+          "electricity-inlet-1",
+          "electricity",
+          "inlet"
+        ],
+        [
+          "thermal-side",
+          "mix-fluid",
+          "bidirectional"
+        ]
+      ],
+      "equipment_roles": [
+        "Role-Heating"
+      ]
+    },
+    {
+      "id": "battery",
+      "class": "Battery",
+      "ports": [
+        [
+          "electricity-out",
+          "electricity",
+          "outlet"
+        ]
+      ]
+    },
+    {
+      "id": "electricity-meter",
+      "class": "ElectricityMeter",
+      "ports": [],
+      "availability_reason": "Requires contained voltage and current sensors sharing an observation location."
+    },
+    {
+      "id": "electronic-display",
+      "class": "ElectronicDisplay",
+      "ports": [],
+      "availability_reason": "Requires unsupported Electricity-Signal plus electrical-power ConnectionPoints."
+    },
+    {
+      "id": "monitor",
+      "class": "Monitor",
+      "ports": [],
+      "availability_reason": "Requires unsupported Electricity-Signal plus electrical-power ConnectionPoints."
+    },
+    {
+      "id": "television",
+      "class": "Television",
+      "ports": [],
+      "availability_reason": "Requires unsupported Electricity-Signal plus electrical-power ConnectionPoints."
+    },
+    {
+      "id": "thermal-energy-storage-unit",
+      "class": "ThermalEnergyStorageUnit",
+      "ports": [],
+      "availability_reason": "Requires two ConnectionPoints but the pinned shape does not constrain their medium; the editor has no reviewed recipe."
+    },
+    {
+      "id": "chilled-beam",
+      "class": "ChilledBeam",
+      "equipment_roles": [
+        "Role-Cooling"
+      ],
+      "ports": [
+        [
+          "air-bidirectional-1",
+          "air",
+          "bidirectional"
+        ],
+        [
+          "water-inlet-1",
+          "water",
+          "inlet"
+        ],
+        [
+          "water-outlet-1",
+          "water",
+          "outlet"
+        ]
+      ]
+    }
+  ],
+  "connection_classes": [
+    "Pipe",
+    "Duct",
+    "Conductor",
+    "EM",
+    "Waveguide"
+  ],
+  "supported_domain_classes": [
+    "HVACDomain",
+    "LightingDomain",
+    "ElectricalDomain",
+    "ProcessDomain",
+    "RefrigerationDomain",
+    "DomesticHotWaterDomain",
+    "FireDomain",
+    "SecurityDomain",
+    "ITDomain",
+    "PowerDomain"
+  ]
+}

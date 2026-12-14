@@ -1,0 +1,255 @@
+{
+  "library": {
+    "classes": {
+      "urn:ace:g36:buildings-15:parameter-shape:parameter_shape__root": {
+        "id": "urn:ace:g36:buildings-15:parameter-shape:parameter_shape__root",
+        "kind": "Composite",
+        "inputs": [
+          {
+            "name": "u",
+            "direction": "Input",
+            "data_type": "Real",
+            "units": {},
+            "dimensions": [
+              {
+                "Size": 2
+              }
+            ],
+            "required": true,
+            "meta": {
+              "label": null,
+              "description": null,
+              "annotations": {}
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "name": "y",
+            "direction": "Output",
+            "data_type": "Real",
+            "units": {},
+            "dimensions": [
+              {
+                "Size": 2
+              }
+            ],
+            "required": true,
+            "meta": {
+              "label": null,
+              "description": null,
+              "annotations": {}
+            }
+          }
+        ],
+        "parameters": [
+          {
+            "name": "season",
+            "data_type": {
+              "Enumeration": "http://data.ashrae.org/S231#ParameterShapeFixture.Season"
+            },
+            "default": {
+              "type": "expr",
+              "value": "Season.Heating"
+            },
+            "units": {},
+            "min": null,
+            "max": null,
+            "dimensions": [],
+            "meta": {
+              "label": null,
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": {
+                    "$kind": "enum",
+                    "name": "Season.Heating",
+                    "index": 1
+                  }
+                },
+                "urn:ace:g36:sourcePath": "root.season"
+              }
+            }
+          },
+          {
+            "name": "weights",
+            "data_type": "Real",
+            "default": {
+              "type": "array",
+              "value": [
+                {
+                  "type": "real",
+                  "value": 1
+                },
+                {
+                  "type": "real",
+                  "value": 2
+                }
+              ]
+            },
+            "units": {},
+            "min": null,
+            "max": null,
+            "dimensions": [
+              {
+                "Size": 2
+              }
+            ],
+            "meta": {
+              "label": null,
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": [
+                    1,
+                    2
+                  ]
+                },
+                "urn:ace:g36:sourcePath": "root.weights"
+              }
+            }
+          },
+          {
+            "name": "scale",
+            "data_type": "Real",
+            "default": {
+              "type": "real",
+              "value": 2
+            },
+            "units": {},
+            "min": null,
+            "max": null,
+            "dimensions": [],
+            "meta": {
+              "label": null,
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": 2
+                },
+                "urn:ace:g36:sourcePath": "root.scale"
+              }
+            }
+          },
+          {
+            "name": "scaled",
+            "data_type": "Real",
+            "default": {
+              "type": "expr",
+              "value": "(scale * weights)"
+            },
+            "units": {},
+            "min": null,
+            "max": null,
+            "dimensions": [
+              {
+                "Size": 2
+              }
+            ],
+            "meta": {
+              "label": null,
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": {
+                    "$kind": "binary_op",
+                    "lhs": {
+                      "$kind": "cref",
+                      "parts": [
+                        {
+                          "name": "scale"
+                        }
+                      ]
+                    },
+                    "op": "*",
+                    "rhs": {
+                      "$kind": "cref",
+                      "parts": [
+                        {
+                          "name": "weights"
+                        }
+                      ]
+                    }
+                  },
+                  "value": [
+                    2,
+                    4
+                  ]
+                },
+                "urn:ace:g36:sourcePath": "root.scaled"
+              }
+            }
+          }
+        ],
+        "constants": [],
+        "body": {
+          "instances": [],
+          "connections": [
+            {
+              "a": {
+                "instance": null,
+                "connector": "u"
+              },
+              "b": {
+                "instance": null,
+                "connector": "y"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            }
+          ]
+        },
+        "breaks_algebraic_loop": false,
+        "meta": {
+          "label": "Importer test: preserve composite enums, arrays and parameter expressions",
+          "description": null,
+          "annotations": {
+            "urn:ace:g36:sourceClass": "ParameterShapeFixture",
+            "urn:ace:g36:sourcePath": "root",
+            "urn:ace:g36:source": {
+              "filename": "ParameterShapeFixture.mo",
+              "lineStart": 2,
+              "columnStart": 1,
+              "lineEnd": 13,
+              "columnEnd": 26
+            }
+          }
+        }
+      }
+    },
+    "enumerations": {
+      "http://data.ashrae.org/S231#ParameterShapeFixture.Season": {
+        "id": "http://data.ashrae.org/S231#ParameterShapeFixture.Season",
+        "members": [
+          "Heating",
+          "Cooling"
+        ],
+        "meta": {
+          "label": null,
+          "description": null,
+          "annotations": {}
+        }
+      }
+    },
+    "meta": {
+      "label": null,
+      "description": null,
+      "annotations": {}
+    }
+  },
+  "root": {
+    "name": "sequence",
+    "class": "urn:ace:g36:buildings-15:parameter-shape:parameter_shape__root",
+    "assignments": [],
+    "connectors": [],
+    "parameters": [],
+    "meta": {
+      "label": null,
+      "description": null,
+      "annotations": {}
+    }
+  }
+}

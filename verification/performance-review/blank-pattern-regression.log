@@ -1,0 +1,545 @@
+   Compiling s223-shacl v0.1.0 (/Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-shacl)
+    Finished `release` profile [optimized] target(s) in 0.96s
+     Running unittests src/lib.rs (target/release/build/s223-shacl/824dccebc89f0436/out/s223_shacl-824dccebc89f0436)
+
+running 1 test
+
+thread 'performance_tests::blank_patterns_do_not_create_a_new_query_plan_for_every_focus' panicked at crates/s223-shacl/src/performance_tests.rs:78:5:
+assertion `left == right` failed: [
+    ValidationResult {
+        focus: NamedNode(
+            NamedNode {
+                iri: "urn:perf:a",
+            },
+        ),
+        path: None,
+        value: Some(
+            Literal(
+                Literal(
+                    TypedLiteral {
+                        value: "-1",
+                        datatype: NamedNode {
+                            iri: "http://www.w3.org/2001/XMLSchema#integer",
+                        },
+                    },
+                ),
+            ),
+        ),
+        component: NamedNode {
+            iri: "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+        },
+        source_shape: NamedNode(
+            NamedNode {
+                iri: "urn:perf:S",
+            },
+        ),
+        severity: NamedNode {
+            iri: "http://www.w3.org/ns/shacl#Violation",
+        },
+        messages: [
+            Literal(
+                Literal(
+                    String(
+                        "SPARQL constraint not satisfied",
+                    ),
+                ),
+            ),
+        ],
+        sparql_diagnostic: Some(
+            SparqlDiagnostic {
+                query: "SELECT ?this ?value WHERE { _:f71cc97b761b193880a7c25433958936 <urn:perf:value> ?value .?this <urn:perf:reading> _:f71cc97b761b193880a7c25433958936 . FILTER((?value < \"0\"^^<http://www.w3.org/2001/XMLSchema#integer>)) }",
+                bindings: [
+                    (
+                        "this",
+                        NamedNode(
+                            NamedNode {
+                                iri: "urn:perf:a",
+                            },
+                        ),
+                    ),
+                    (
+                        "currentShape",
+                        NamedNode(
+                            NamedNode {
+                                iri: "urn:perf:S",
+                            },
+                        ),
+                    ),
+                    (
+                        "shapesGraph",
+                        NamedNode(
+                            NamedNode {
+                                iri: "urn:x-shacl:shapes-graph",
+                            },
+                        ),
+                    ),
+                ],
+                results: [
+                    [
+                        (
+                            "value",
+                            Literal(
+                                Literal(
+                                    TypedLiteral {
+                                        value: "-1",
+                                        datatype: NamedNode {
+                                            iri: "http://www.w3.org/2001/XMLSchema#integer",
+                                        },
+                                    },
+                                ),
+                            ),
+                        ),
+                    ],
+                ],
+                fallback_reason: Some(
+                    "ordered comparison",
+                ),
+            },
+        ),
+    },
+    ValidationResult {
+        focus: BlankNode(
+            BlankNode(
+                Anonymous {
+                    id: [
+                        12,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                    ],
+                    str: IdStr(
+                        [
+                            99,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                        ],
+                    ),
+                },
+            ),
+        ),
+        path: None,
+        value: Some(
+            Literal(
+                Literal(
+                    TypedLiteral {
+                        value: "-1",
+                        datatype: NamedNode {
+                            iri: "http://www.w3.org/2001/XMLSchema#integer",
+                        },
+                    },
+                ),
+            ),
+        ),
+        component: NamedNode {
+            iri: "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+        },
+        source_shape: NamedNode(
+            NamedNode {
+                iri: "urn:perf:S",
+            },
+        ),
+        severity: NamedNode {
+            iri: "http://www.w3.org/ns/shacl#Violation",
+        },
+        messages: [
+            Literal(
+                Literal(
+                    String(
+                        "SPARQL constraint not satisfied",
+                    ),
+                ),
+            ),
+        ],
+        sparql_diagnostic: Some(
+            SparqlDiagnostic {
+                query: "SELECT ?this ?value WHERE { _:f71cc97b761b193880a7c25433958936 <urn:perf:value> ?value .?this <urn:perf:reading> _:f71cc97b761b193880a7c25433958936 . FILTER((?value < \"0\"^^<http://www.w3.org/2001/XMLSchema#integer>)) }",
+                bindings: [
+                    (
+                        "this",
+                        BlankNode(
+                            BlankNode(
+                                Anonymous {
+                                    id: [
+                                        12,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                    ],
+                                    str: IdStr(
+                                        [
+                                            99,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                        ],
+                                    ),
+                                },
+                            ),
+                        ),
+                    ),
+                    (
+                        "currentShape",
+                        NamedNode(
+                            NamedNode {
+                                iri: "urn:perf:S",
+                            },
+                        ),
+                    ),
+                    (
+                        "shapesGraph",
+                        NamedNode(
+                            NamedNode {
+                                iri: "urn:x-shacl:shapes-graph",
+                            },
+                        ),
+                    ),
+                ],
+                results: [
+                    [
+                        (
+                            "value",
+                            Literal(
+                                Literal(
+                                    TypedLiteral {
+                                        value: "-1",
+                                        datatype: NamedNode {
+                                            iri: "http://www.w3.org/2001/XMLSchema#integer",
+                                        },
+                                    },
+                                ),
+                            ),
+                        ),
+                    ],
+                    [
+                        (
+                            "value",
+                            Literal(
+                                Literal(
+                                    TypedLiteral {
+                                        value: "-3",
+                                        datatype: NamedNode {
+                                            iri: "http://www.w3.org/2001/XMLSchema#integer",
+                                        },
+                                    },
+                                ),
+                            ),
+                        ),
+                    ],
+                ],
+                fallback_reason: Some(
+                    "ordered comparison",
+                ),
+            },
+        ),
+    },
+    ValidationResult {
+        focus: BlankNode(
+            BlankNode(
+                Anonymous {
+                    id: [
+                        12,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                    ],
+                    str: IdStr(
+                        [
+                            99,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                        ],
+                    ),
+                },
+            ),
+        ),
+        path: None,
+        value: Some(
+            Literal(
+                Literal(
+                    TypedLiteral {
+                        value: "-3",
+                        datatype: NamedNode {
+                            iri: "http://www.w3.org/2001/XMLSchema#integer",
+                        },
+                    },
+                ),
+            ),
+        ),
+        component: NamedNode {
+            iri: "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+        },
+        source_shape: NamedNode(
+            NamedNode {
+                iri: "urn:perf:S",
+            },
+        ),
+        severity: NamedNode {
+            iri: "http://www.w3.org/ns/shacl#Violation",
+        },
+        messages: [
+            Literal(
+                Literal(
+                    String(
+                        "SPARQL constraint not satisfied",
+                    ),
+                ),
+            ),
+        ],
+        sparql_diagnostic: Some(
+            SparqlDiagnostic {
+                query: "SELECT ?this ?value WHERE { _:f71cc97b761b193880a7c25433958936 <urn:perf:value> ?value .?this <urn:perf:reading> _:f71cc97b761b193880a7c25433958936 . FILTER((?value < \"0\"^^<http://www.w3.org/2001/XMLSchema#integer>)) }",
+                bindings: [
+                    (
+                        "this",
+                        BlankNode(
+                            BlankNode(
+                                Anonymous {
+                                    id: [
+                                        12,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                    ],
+                                    str: IdStr(
+                                        [
+                                            99,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                        ],
+                                    ),
+                                },
+                            ),
+                        ),
+                    ),
+                    (
+                        "currentShape",
+                        NamedNode(
+                            NamedNode {
+                                iri: "urn:perf:S",
+                            },
+                        ),
+                    ),
+                    (
+                        "shapesGraph",
+                        NamedNode(
+                            NamedNode {
+                                iri: "urn:x-shacl:shapes-graph",
+                            },
+                        ),
+                    ),
+                ],
+                results: [
+                    [
+                        (
+                            "value",
+                            Literal(
+                                Literal(
+                                    TypedLiteral {
+                                        value: "-1",
+                                        datatype: NamedNode {
+                                            iri: "http://www.w3.org/2001/XMLSchema#integer",
+                                        },
+                                    },
+                                ),
+                            ),
+                        ),
+                    ],
+                    [
+                        (
+                            "value",
+                            Literal(
+                                Literal(
+                                    TypedLiteral {
+                                        value: "-3",
+                                        datatype: NamedNode {
+                                            iri: "http://www.w3.org/2001/XMLSchema#integer",
+                                        },
+                                    },
+                                ),
+                            ),
+                        ),
+                    ],
+                ],
+                fallback_reason: Some(
+                    "ordered comparison",
+                ),
+            },
+        ),
+    },
+]
+  left: 3
+ right: 2
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test performance_tests::blank_patterns_do_not_create_a_new_query_plan_for_every_focus ... FAILED
+
+failures:
+
+failures:
+    performance_tests::blank_patterns_do_not_create_a_new_query_plan_for_every_focus
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p s223-shacl --lib`

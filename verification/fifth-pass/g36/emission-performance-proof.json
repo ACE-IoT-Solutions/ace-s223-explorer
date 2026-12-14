@@ -1,0 +1,22 @@
+{
+  "status": "pass",
+  "input": "Immutable 760-Function source default before the separate physical-boundary repairs; current repaired default conformance is tracked in physical-multizone/result.json",
+  "fullQuadCount": 30335,
+  "pureQuadCount": 8442,
+  "beforeSortedQuadsSha256": "2d23c656231460b614604400c9859df1e7994bdcba807c7438a8fad495c442b1",
+  "afterSortedQuadsSha256": "2d23c656231460b614604400c9859df1e7994bdcba807c7438a8fad495c442b1",
+  "exactByteEquality": true,
+  "beforeCompileLayersMs": 11715,
+  "afterCompileLayersMs": 101,
+  "beforePidValidateMs": 131,
+  "afterPidValidateMs": 29,
+  "beforeSemanticEmitMs": 3553,
+  "afterSemanticEmitMs": 26,
+  "changes": [
+    "Batch reified binding/wire subject isolation, retaining identical named graph membership.",
+    "Borrow the pinned implementation catalog instead of cloning it per lookup.",
+    "Index actually actuated Property identifiers once rather than cloning the full catalog for each Property/Function pair."
+  ],
+  "semanticPolicy": "No asserted statements, S223 Functions, properties, constraints, rule evaluation or conformance checks removed; old benchmark findings remain identical.",
+  "benchmark": "cargo test --release --locked -p s223-wasm profile_exact_source_default_semantic_stages -- --ignored --nocapture"
+}

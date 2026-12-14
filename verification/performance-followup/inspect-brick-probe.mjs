@@ -1,0 +1,11 @@
+import {chromium} from '../../web/node_modules/playwright/index.mjs';import fs from 'node:fs';
+const browser=await chromium.launch(),page=await browser.newPage({viewport:{width:1440,height:900}}),iri='urn:pid:apar-instrumented-ahu:entity:supply-temp';
+await page.goto('http://127.0.0.1:4191/#workspace/example/apar-instrumented-ahu?layer=simulation');
+const trends=page.getByRole('region',{name:'Measured values and setpoints'});await trends.waitFor({timeout:180000});await trends.getByRole('button',{name:'Supply air temperature',exact:true}).first().click();
+await page.getByRole('tab',{name:/^Analytics/}).click();const apar=page.getByRole('article',{name:'AHU performance assessment'});await apar.waitFor({timeout:120000});await apar.getByText('Points read from the model',{exact:true}).click();await apar.locator(`[data-property-id="${iri}"]`).click();
+await page.getByRole('tab',{name:/^Brick/}).click();const svg=page.locator('#layer-panel-brick .brick-diagram-svg');await svg.waitFor({timeout:120000});const point=svg.locator(`.brick-point-row[data-source="${iri}"]`);await point.waitFor();
+await page.waitForFunction(()=>document.querySelector('#layer-panel-brick .brick-tools')?.textContent.includes('Brick diagram ready'));
+await page.waitForFunction(()=>document.querySelector('#layer-panel-brick .brick-diagram-svg .brick-point-row'));
+await page.screenshot({path:new URL('brick-after-fix.png',import.meta.url).pathname});
+const result=await page.evaluate(iri=>{const rect=n=>{const r=n?.getBoundingClientRect();return r?{x:r.x,y:r.y,width:r.width,height:r.height}:null};const svg=document.querySelector('#layer-panel-brick .brick-diagram-svg'),point=svg.querySelector(`.brick-point-row[data-source="${iri}"]`);return {svg:rect(svg),point:rect(point),camera:svg.querySelector('g')?.getAttribute('transform'),parents:[...document.querySelectorAll('.layer-scroll,.layer-contents,.native-brick-canvas,#layer-panel-brick')].map(n=>({class:n.className,rect:rect(n),scrollTop:n.scrollTop,scrollHeight:n.scrollHeight,clientHeight:n.clientHeight}))}},iri);
+fs.writeFileSync(new URL('brick-after-fix.json',import.meta.url),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));await browser.close();

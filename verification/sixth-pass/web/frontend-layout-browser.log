@@ -1,0 +1,38 @@
+
+Running 2 tests using 1 worker
+
+(node:91083) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/browser/sixth-workspace.spec.ts:4:32 › workspace uses readable docked canvases at 1440px (32.1s)
+  ✘  2 tests/browser/sixth-workspace.spec.ts:4:32 › workspace uses readable docked canvases at 1024px (7.6s)
+
+
+  1) tests/browser/sixth-workspace.spec.ts:4:32 › workspace uses readable docked canvases at 1024px 
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 350
+    Received:   349.140625
+
+       7 |  await expect(page.locator('.native-editor-status')).toHaveText('Editor ready',{timeout:120000});
+       8 |  const svg=page.locator('.native-canvas-svg');await expect(svg).toBeVisible();
+    >  9 |  const dimensions=await svg.boundingBox();expect(dimensions!.height).toBeGreaterThan(350);
+         |                                                                      ^
+      10 |  if(width===1024){await page.getByRole('button',{name:'HMI layer',exact:true}).click();await expect(svg).toBeHidden();}
+      11 |  await expect(page.locator('.graphics-panel .generated-svg svg')).toBeVisible({timeout:120000});
+      12 |  await expect(page.locator('.graphics-panel').getByRole('spinbutton',{name:'Generated graphic zoom percent'})).toHaveValue('100');
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/sixth-workspace.spec.ts:9:70
+
+    Error Context: test-results/sixth-workspace-workspace--6f42d-e-docked-canvases-at-1024px/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/sixth-workspace-workspace--6f42d-e-docked-canvases-at-1024px/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/sixth-workspace-workspace--6f42d-e-docked-canvases-at-1024px/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/sixth-workspace.spec.ts:4:32 › workspace uses readable docked canvases at 1024px ─
+  1 passed (40.3s)

@@ -3,6 +3,13 @@
 use pid_model::{Diagnostic, Severity};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
+mod apar;
+/// Guideline36 AHU analytics, with a source and numbering distinct from APAR.
+pub mod guideline36;
+pub use apar::{
+    apar_catalog, evaluate_apar, generate_apar, AparDefinition, AparEvaluation, AparInstance,
+    AparParameter, AparParameters, AparResult, Applicability, Signal,
+};
 /// Timestamped sample in a declared unit.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]
@@ -104,23 +111,64 @@ pub fn evaluate(rules: &[Rule], series: &[PointSeries]) -> Evaluation {
             results.push(result(rule, State::Unknown, 0, "No matching time series"));
             continue;
         };
-        if input.unit_iri != rule.unit_iri {
-            diagnostics.push(diag(
-                "UnitMismatch",
-                format!(
-                    "Rule requires {}, series declares {}",
-                    rule.unit_iri, input.unit_iri
-                ),
-                vec![local_id(&rule.property_id)],
-            ));
-            results.push(result(
-                rule,
-                State::Unknown,
-                0,
-                "Unit mismatch prevents comparison",
-            ));
-            continue;
-        }
+        let converted;
+        let input = if input.unit_iri != rule.unit_iri {
+            let conversion = s223_model::qudt::conversion(&input.unit_iri, &rule.unit_iri);
+            match conversion {
+                Ok(conversion) => {
+                    let samples = input
+                        .samples
+                        .iter()
+                        .map(|sample| {
+                            conversion.apply(sample.value).map(|value| Sample {
+                                timestamp: sample.timestamp,
+                                value,
+                            })
+                        })
+                        .collect::<Result<Vec<_>, _>>();
+                    match samples {
+                        Ok(samples) => {
+                            converted = PointSeries {
+                                property_id: input.property_id.clone(),
+                                unit_iri: rule.unit_iri.clone(),
+                                samples,
+                            };
+                            &converted
+                        }
+                        Err(message) => {
+                            diagnostics.push(diag(
+                                "UnitMismatch",
+                                message,
+                                vec![local_id(&rule.property_id)],
+                            ));
+                            results.push(result(
+                                rule,
+                                State::Unknown,
+                                0,
+                                "Unit conversion is not applicable",
+                            ));
+                            continue;
+                        }
+                    }
+                }
+                Err(message) => {
+                    diagnostics.push(diag(
+                        "UnitMismatch",
+                        message,
+                        vec![local_id(&rule.property_id)],
+                    ));
+                    results.push(result(
+                        rule,
+                        State::Unknown,
+                        0,
+                        "Incompatible or unknown units prevent comparison",
+                    ));
+                    continue;
+                }
+            }
+        } else {
+            input
+        };
         if rule.window_seconds <= 0 || rule.minimum_samples == 0 || !rule.threshold.is_finite() {
             diagnostics.push(diag(
                 "InvalidRuleWindow",
@@ -227,6 +275,7 @@ fn local_id(resource: &str) -> String {
 }
 fn diag(code: &str, message: String, targets: Vec<String>) -> Diagnostic {
     Diagnostic {
+        layer: Some("analytics".into()),
         code: code.into(),
         severity: Severity::Warning,
         message,
@@ -297,107 +346,132 @@ pub struct RuleSet {
     pub rules: Vec<Rule>,
     /// Prerequisites not satisfied by the supplied model.
     pub diagnostics: Vec<Diagnostic>,
+    /// Graph-matched APAR instances, including explicit unavailable channels.
+    #[serde(default)]
+    pub apar_instances: Vec<AparInstance>,
+    /// Independently numbered Guideline36 AHU conditions bound to the same model.
+    #[serde(default)]
+    pub guideline36_instances: Vec<guideline36::Instance>,
 }
-/// Select the chilled-coil low supply-air temperature example when its graph prerequisites exist.
-/// The 8 °C threshold is an instructional example, not a commissioned alarm setpoint.
-pub fn generate(
+/// Bind supported fault rules from inferred S223 without an editor document.
+pub fn generate_graph(graph: &s223_rdf::Graph) -> Result<RuleSet, Vec<Diagnostic>> {
+    generate_profile(graph, false)
+}
+/// Explicit instructional opt-in; never included automatically in production APAR artifacts.
+/// The eight-degree threshold is a teaching example, not a commissioned alarm.
+pub fn generate_instructional_graph(graph: &s223_rdf::Graph) -> Result<RuleSet, Vec<Diagnostic>> {
+    generate_profile(graph, true)
+}
+fn generate_profile(
     graph: &s223_rdf::Graph,
-    project: &pid_model::ProjectDocument,
+    instructional: bool,
 ) -> Result<RuleSet, Vec<Diagnostic>> {
-    let ns = s223_rdf::S223_NS;
-    let ask = |pattern: &str| -> Result<bool, Vec<Diagnostic>> {
-        match graph
-            .query(&format!("ASK {{ {pattern} }}"))
-            .map_err(|e| vec![diag("FddQueryFailed", e.to_string(), vec![])])?
-        {
-            s223_rdf::QueryResults::Boolean(value) => Ok(value),
-            _ => Err(vec![diag(
-                "FddQueryFailed",
-                "Expected ASK result".into(),
-                vec![],
-            )]),
+    let projection = pid_model::project_graph(graph, None)?;
+    let mut output = if instructional {
+        bind_supply_point(&projection.graph)?
+    } else {
+        RuleSet {
+            rules: vec![],
+            diagnostics: vec![],
+            apar_instances: generate_apar(&projection.graph)?,
+            guideline36_instances: guideline36::projected(&projection)?,
         }
     };
-    let has_coil = ask(&format!("?coil a <{ns}Coil> ."))?;
-    let system = format!("?ahu a <{ns}System>; <{ns}hasBoundaryConnectionPoint> ?supply . ?supply <{app}airBoundaryRole> 'supply-air' . FILTER NOT EXISTS {{ ?ahu <{app}sourceProject> ?source }}", app=pid_model::APP_NS);
-    let handler = format!("{{ ?ahu a <{ns}AirHandlingUnit> }} UNION {{ {system} }}");
-    let has_ahu = ask(&handler)?;
-    let link = format!("(<{ns}hasConnectionPoint>/((^<{ns}mapsTo>|<{ns}mapsTo>)*)/^<{ns}connectsAt>/<{ns}connectsAt>/((^<{ns}mapsTo>|<{ns}mapsTo>)*)/^<{ns}hasConnectionPoint>)");
-    let members = format!("{{ ?ahu a <{ns}AirHandlingUnit>; <{ns}contains>+ ?coil, ?component }} UNION {{ {system} ?ahu <{ns}hasMember>+ ?coil, ?component }}");
-    let connected_query =
-        format!("ASK {{ {{ {members} }} ?coil a <{ns}Coil> . ?coil {link}+ ?component . }}");
-    let connected = matches!(
-        graph.query(&connected_query),
-        Ok(s223_rdf::QueryResults::Boolean(true))
+    output.diagnostics.extend(projection.diagnostics.clone());
+    let mut value = serde_json::to_value(output)
+        .map_err(|e| vec![diag("FddSerialization", e.to_string(), vec![])])?;
+    projection.restore_json(&mut value);
+    serde_json::from_value(value).map_err(|e| vec![diag("FddSerialization", e.to_string(), vec![])])
+}
+/// Compatibility project entry point for graph-derived APAR; no fixed alarm is invented.
+pub fn generate(
+    graph: &s223_rdf::Graph,
+    _project: &pid_model::ProjectDocument,
+) -> Result<RuleSet, Vec<Diagnostic>> {
+    generate_graph(graph)
+}
+fn bind_supply_point(graph: &s223_rdf::Graph) -> Result<RuleSet, Vec<Diagnostic>> {
+    let query = format!(
+        r#"PREFIX s223:<{ns}> PREFIX qudt:<http://qudt.org/schema/qudt/>
+SELECT DISTINCT ?property ?unit WHERE {{
+ ?sensor s223:observes ?property; s223:hasObservationLocation ?location .
+ ?property qudt:hasQuantityKind <http://qudt.org/vocab/quantitykind/Temperature>;
+           qudt:hasUnit ?unit .
+ ?coil a s223:CoolingCoil; s223:hasConnectionPoint ?coilOut .
+ ?coilOut a s223:OutletConnectionPoint; s223:hasMedium s223:Fluid-Air .
+ ?connection s223:connectsAt ?coilOut, ?fanIn .
+ ?fan a s223:Fan; s223:hasConnectionPoint ?fanIn, ?fanOut .
+ ?fanIn a s223:InletConnectionPoint; s223:hasMedium s223:Fluid-Air .
+ ?fanOut a s223:OutletConnectionPoint; s223:hasMedium s223:Fluid-Air; s223:mapsTo* ?location .
+ ?location (s223:mapsTo|^s223:mapsTo)* ?classified . ?classified s223:hasRole s223:Role-Supply .
+ {{ ?handler a s223:AirHandlingUnit; s223:contains+ ?coil, ?fan }} UNION
+ {{ ?handler a s223:System; s223:hasMember+ ?coil, ?fan . FILTER NOT EXISTS {{ ?handler <{app}projectRoot> true }} }}
+}} ORDER BY ?property"#,
+        ns = s223_rdf::S223_NS,
+        app = pid_model::APP_NS
     );
-    let mut diagnostics = Vec::new();
-    if !has_ahu {
-        diagnostics.push(diag(
-            "FddMissingAirHandlingUnit",
-            "Template requires an air handling unit or a System with a declared supply-air boundary".into(),
+    let result = graph
+        .query(&query)
+        .map_err(|e| vec![diag("FddQueryFailed", e.to_string(), vec![])])?;
+    let s223_rdf::QueryResults::Solutions(rows) = result else {
+        return Err(vec![diag(
+            "FddQueryFailed",
+            "Expected graph pattern rows".into(),
             vec![],
-        ));
-    }
-    if !has_coil {
-        diagnostics.push(diag(
-            "FddMissingCoil",
-            "Low supply-air temperature template requires a coil".into(),
-            vec![],
-        ));
-    }
-    if has_ahu && has_coil && !connected {
-        diagnostics.push(diag(
-            "FddDisconnectedCoil",
-            "Coil has no graph connection to another air-handler member through mapped ports"
-                .into(),
-            project
-                .equipment
-                .iter()
-                .filter(|node| {
-                    node.template == "air-handling-unit" || node.template == "water-coil"
-                })
-                .map(|node| node.id.clone())
-                .collect(),
-        ));
-    }
-    let mut rules = Vec::new();
-    if has_ahu && has_coil && connected {
-        for sensor in &project.sensors {
-            let Some(property) = project.properties.iter().find(|p| p.id == sensor.observes) else {
-                continue;
-            };
-            if property.quantity_kind != "http://qudt.org/vocab/quantitykind/Temperature"
-                || property.unit != "http://qudt.org/vocab/unit/DEG_C"
-            {
-                continue;
-            }
-            let sid = format!("urn:pid:{}:entity:{}", project.project.id, sensor.equipment);
-            let pid = format!("urn:pid:{}:entity:{}", project.project.id, property.id);
-            let observation = format!("<{sid}> a <{ns}TemperatureSensor>; <{ns}observes> <{pid}>; <{ns}hasObservationLocation> ?location . <{pid}> <http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/DEG_C>; <http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Temperature> . ?coil a <{ns}Coil> .");
-            let graph_property = ask(&format!("{observation} {{ ?location a <{ns}AirHandlingUnit>; <{ns}hasProperty> <{pid}>; <{ns}contains>+ ?coil }} UNION {{ {observation} {system} ?ahu <{ns}hasMember>+ ?coil, ?location . ?location <{ns}hasProperty> <{pid}> . ?function <{app}hostedBy> ?ahu; <{app}implementationClass> <urn:ace:s223-cdl:SupplyAirTemperatureControl>; <{app}hasBinding> ?binding . ?binding <{app}portName> 'u_m'; <{app}boundProperty> <{pid}> . ?coil {link}+ ?location }}", app=pid_model::APP_NS))?;
-            if graph_property {
-                rules.push(Rule {
-                    id: "coil-low-supply-air-temperature".into(),
-                    property_id: pid,
-                    unit_iri: property.unit.clone(),
-                    window_seconds: 300,
-                    minimum_samples: 3,
-                    comparison: Comparison::Below,
-                    threshold: 8.0,
-                    title: "Low supply-air temperature (example)".into(),
-                });
-                break;
-            }
+        )]);
+    };
+    let mut rules = vec![];
+    for row in rows {
+        let row = row.map_err(|e| vec![diag("FddQueryFailed", e.to_string(), vec![])])?;
+        let Some(s223_rdf::RdfTerm::NamedNode(property)) = row.get(0) else {
+            continue;
+        };
+        let Some(s223_rdf::RdfTerm::NamedNode(unit)) = row.get(1) else {
+            continue;
+        };
+        if s223_model::qudt::conversion(unit.as_str(), "http://qudt.org/vocab/unit/DEG_C").is_err()
+        {
+            continue;
         }
+        let property_id = property.as_str().to_owned();
+        let id = if property_id.ends_with(":entity:supply-temp") {
+            "coil-low-supply-air-temperature".into()
+        } else {
+            format!("coil-low-supply-air-temperature:{property_id}")
+        };
+        rules.push(Rule {
+            id,
+            property_id,
+            unit_iri: "http://qudt.org/vocab/unit/DEG_C".into(),
+            window_seconds: 300,
+            minimum_samples: 3,
+            comparison: Comparison::Below,
+            threshold: 8.0,
+            title: "Low supply-air temperature (instructional example)".into(),
+        });
     }
-    if has_ahu && has_coil && connected && rules.is_empty() {
-        diagnostics.push(diag(
-            "FddMissingTemperatureObservation",
-            "Template requires a physical sensor observing an air-handler supply property at its physical measurement location in degrees Celsius".into(),
-            project.sensors.iter().flat_map(|sensor|[sensor.equipment.clone(),sensor.observes.clone()]).collect(),
-        ));
+    let mut diagnostics = vec![];
+    if rules.is_empty() {
+        diagnostics.push(diag("FddMissingSupplyObservation","Instructional rule requires a classified supply outlet measurement downstream of a connected cooling coil and fan; an AHU container location alone does not qualify".into(),vec![]));
+        let ask = |pattern: &str| {
+            matches!(
+                graph.query(&format!(
+                    "PREFIX s223:<{}> ASK {{ {pattern} }}",
+                    s223_rdf::S223_NS
+                )),
+                Ok(s223_rdf::QueryResults::Boolean(true))
+            )
+        };
+        if !ask("?coil a s223:Coil") {diagnostics.push(diag("FddMissingCoil","Rule requires a modeled coil".into(),vec![]));}
+        else if !ask("?coil a s223:Coil; s223:hasConnectionPoint ?out . ?out a s223:OutletConnectionPoint . ?connection s223:connectsAt ?out, ?input . ?fan a s223:Fan; s223:hasConnectionPoint ?input . ?input a s223:InletConnectionPoint") {diagnostics.push(diag("FddDisconnectedCoil","No directed coil-to-fan path matches the rule prerequisite".into(),vec![]));}
+        else {diagnostics.push(diag("FddMissingTemperatureObservation","No classified supply measurement point with compatible temperature units matches the connected coil/fan".into(),vec![]));}
     }
-    Ok(RuleSet { rules, diagnostics })
+    Ok(RuleSet {
+        rules,
+        diagnostics,
+        apar_instances: generate_apar(graph)?,
+        guideline36_instances: guideline36::generate(graph)?,
+    })
 }
 
 #[cfg(test)]

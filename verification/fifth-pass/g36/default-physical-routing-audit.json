@@ -1,0 +1,110 @@
+{
+  "scope": "Actual shipped Node WASM, physical editor only, no control geometry or engine changes",
+  "modelSha256": "e55688f1705ef61c004892a446c627b1d94939bdccbc8e3486b98013b26427ad",
+  "wasmSha256": "a2b202e1c7b35f05fc7cec07e87e56e5e30f71c83424a057d573a4e9280c760d",
+  "sourceApi": "editor_state(projectJSON,'','false')",
+  "before": {
+    "diagnostics": 34,
+    "routeImpossible": 34,
+    "physicalLines": 28,
+    "emptyPhysicalLines": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "fan-supply-branches",
+      "heating-air",
+      "heating-return",
+      "heating-supply",
+      "heating-valve-coil",
+      "return-to-damper",
+      "vav-1-damper-coil",
+      "vav-1-return",
+      "vav-1-supply",
+      "vav-1-water-1",
+      "vav-1-water-2",
+      "vav-1-water-3",
+      "vav-1-zone",
+      "vav-2-return",
+      "vav-2-supply"
+    ],
+    "emptyObservationLeaders": [
+      "outdoor-temperature-sensor-observation",
+      "duct-pressure-sensor-observation",
+      "duct-pressure-sensor-observation",
+      "fan-proof-sensor-observation",
+      "zone-1-temperature-sensor-observation",
+      "vav-1-discharge-temperature-sensor-observation",
+      "vav-1-discharge-airflow-sensor-observation",
+      "zone-2-temperature-sensor-observation",
+      "vav-2-discharge-temperature-sensor-observation",
+      "vav-2-discharge-airflow-sensor-observation"
+    ],
+    "zeroAuthoredSensorNodes": [
+      "outdoor-temperature-sensor",
+      "duct-pressure-sensor",
+      "fan-proof-sensor",
+      "zone-1-temperature-sensor",
+      "vav-1-discharge-temperature-sensor",
+      "vav-1-discharge-airflow-sensor",
+      "zone-2-temperature-sensor",
+      "vav-2-discharge-temperature-sensor",
+      "vav-2-discharge-airflow-sensor"
+    ],
+    "frames": {
+      "ahu": {
+        "x": -48,
+        "y": -96,
+        "width": 1350,
+        "height": 810
+      },
+      "vav-1": {
+        "x": -48,
+        "y": -96,
+        "width": 2370,
+        "height": 690
+      },
+      "vav-2": {
+        "x": -48,
+        "y": -96,
+        "width": 2370,
+        "height": 1418
+      }
+    }
+  },
+  "cause": "Nine Sensor bodies have explicit authored (0,0) layouts, including children of both VAVs. Their sibling assembly enclosures consequently cover the AHU. Physical lines.rs correctly treats unrelated assembly bounds as hard obstacles; routing cannot exit a terminal enclosed in an overlapping sibling frame. Additional authored controller/damper and occupancySensor/valve body overlaps contribute. There are no authored waypoints.",
+  "counterfactual": {
+    "mutation": "Only13equipment.layout coordinates changed in memory; all semantic/Function/Property/connection facts and waypoints unchanged",
+    "script": "target/g36-import/audit-layout-counterfactual.mjs",
+    "scriptSha256": "cc4385f6b0ad59c0419c76c14639b2d50c2058478c4bb23fce5e2a7da3a7e805",
+    "milliseconds": 155.81241699999998,
+    "diagnostics": 0,
+    "emptyPhysicalLines": 0,
+    "emptyObservationLeaders": 0,
+    "frames": {
+      "vav-1": {
+        "x": 1792,
+        "y": 24,
+        "width": 530,
+        "height": 598
+      },
+      "vav-2": {
+        "x": 1792,
+        "y": 724,
+        "width": 530,
+        "height": 598
+      },
+      "ahu": {
+        "x": 52,
+        "y": -136,
+        "width": 1250,
+        "height": 878
+      }
+    }
+  },
+  "status": "Proven default presentation-layout defect; no routing algorithm modification required; no production edits in this audit"
+}

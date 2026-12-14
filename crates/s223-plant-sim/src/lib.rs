@@ -3,17 +3,50 @@
 
 use pid_model::{Diagnostic, ProjectDocument};
 use s223_rdf::Graph;
+mod admission;
 mod diagnostic;
+pub use admission::{physical_constants, simulation_admission, SimulationAdmission};
 mod topology;
 use diagnostic::error;
 
+mod air_duct_types;
+pub use air_duct_types::{AirDuctBranch, AirDuctModel};
+mod identity;
+mod paired_trends;
+pub use paired_trends::{PairedTrend, PairedTrendSample};
+mod input_catalog;
 mod types;
+pub use input_catalog::{simulation_inputs, FaultInput, SimulationInputs};
 pub use types::{
-    AirBoundaryFlows, BoundaryExchange, NetworkParameters, NodeBalance, PropertyTraceMetadata,
-    Sample, SimulationRequest, SimulationResult,
+    AirBoundaryFlows, BoundaryExchange, MixingDamperModel, NetworkParameters, NodeBalance,
+    PhysicalFaults, PropertyTraceMetadata, Sample, SimulationRequest, SimulationResult,
 };
 mod network_runtime;
 
+/// Simulate an inferred graph using only its topology, property and Function facts.
+/// Missing implementations, observations and unsupported physical components are diagnostics.
+pub fn simulate_graph(
+    graph: &Graph,
+    request: SimulationRequest,
+) -> Result<SimulationResult, Vec<Diagnostic>> {
+    let projection = pid_model::project_graph(graph, None)?;
+    if !projection.control_diagnostics.is_empty() {
+        return Err(projection.control_diagnostics);
+    }
+    let request = request.for_projection(&projection)?;
+    let mut result = simulate_validated(&projection.document, &projection.graph, request).map_err(
+        |mut errors| {
+            for diagnostic in &mut errors {
+                for target in &mut diagnostic.targets {
+                    *target = projection.source_iri(target);
+                }
+            }
+            errors
+        },
+    )?;
+    result.restore_source_ids(&projection);
+    Ok(result)
+}
 /// Run a supported air/water network and its generated CDL controllers.
 ///
 /// Legacy global inputs adapt to resolved AHU drivers; optional network inputs provide local
@@ -37,6 +70,20 @@ pub fn simulate_validated(
     graph: &Graph,
     request: SimulationRequest,
 ) -> Result<SimulationResult, Vec<Diagnostic>> {
+    simulate_validated_with_progress(project, graph, request, &mut |_| {})
+}
+/// Run the same validated solver while observing each actual reported physical sample.
+/// The observer cannot change solver state; partial samples are not final conservation results.
+pub fn simulate_validated_with_progress(
+    project: &ProjectDocument,
+    graph: &Graph,
+    request: SimulationRequest,
+    observer: &mut dyn FnMut(&Sample),
+) -> Result<SimulationResult, Vec<Diagnostic>> {
+    let application = graph
+        .application_union()
+        .map_err(|e| vec![error("ApplicationMetadata", e.to_string(), vec![])])?;
+    let graph = &application;
     let numbers = [
         request.duration_seconds,
         request.timestep_seconds,
@@ -66,6 +113,27 @@ pub fn simulate_validated(
     {
         return Err(vec![error("InvalidSimulationParameters","Use finite values, 15–300 second steps, positive duration/flows/volume, an outdoor fraction from zero to one, and nonnegative coil conductance",vec![])]);
     }
-    let assumptions = request.network.clone().unwrap_or_default();
-    network_runtime::simulate_network(project, graph, &request, &assumptions)
+    let mut assumptions = request.network.clone().unwrap_or_default();
+    if let Some(faults) = &request.faults {
+        if assumptions.faults.is_some() {
+            return Err(vec![error(
+                "DuplicateFaultConfiguration",
+                "Use request faults or legacy network.faults, not both",
+                vec![],
+            )]);
+        }
+        assumptions.faults = Some(faults.clone());
+    }
+    let mut result =
+        network_runtime::simulate_network(project, graph, &request, &assumptions, observer)?;
+    let (pairs, diagnostics) = paired_trends::derive(project, graph, &result.samples);
+    result.paired_trends = pairs;
+    result.diagnostics.extend(diagnostics);
+    Ok(result)
 }
+
+#[cfg(test)]
+mod paired_trends_tests;
+
+#[cfg(test)]
+mod progress_tests;

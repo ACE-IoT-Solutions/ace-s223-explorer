@@ -1,0 +1,21 @@
+{
+  "status": "declared-model-analytic-reproduction-not-runtime-regulation-proof",
+  "requestPath": "examples/simulation-request.json",
+  "requestSha256": "3ee847d8e821687d39ca018bb1c5a831bb60d1401d6c2c7b2c4a6edeae98ebb1",
+  "sourceWitnesses": [
+    "contracts/control-artifacts.md: two well-mixed tanks",
+    "crates/s223-plant-sim/src/network_runtime.rs: CP_AIR, CP_WATER and shared signed coil exchange"
+  ],
+  "fullOpen": {
+    "airCapacityWPerK": 1006.0,
+    "waterCapacityWPerK": 836.4000000000001,
+    "uaWPerK": 669.1200000000001,
+    "airInletC": 25.200000000000003,
+    "waterInletC": 6,
+    "heatW": 5211.533688183491,
+    "airOutletC": 20.01954901771025,
+    "effectiveness": 0.32452659763218167,
+    "infiniteUaEffectivenessCeiling": 0.5460269214068606
+  },
+  "interpretation": "13C is outside this full-open steady capacity; 21C has headroom. Transient/controller/runtime acceptance remains separate."
+}

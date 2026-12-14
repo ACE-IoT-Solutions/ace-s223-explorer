@@ -1,0 +1,50 @@
+PREFIX bacnet:  <http://data.ashrae.org/bacnet/>
+PREFIX brick:   <https://brickschema.org/schema/Brick#>
+PREFIX bsh:     <https://brickschema.org/schema/BrickShape#>
+PREFIX dash:    <http://datashapes.org/dash#>
+PREFIX dc:      <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX graphql: <http://datashapes.org/graphql#>
+PREFIX ns1:     <https://w3id.org/rec#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX qudt:    <http://qudt.org/schema/qudt/>
+PREFIX qudtqk:  <http://qudt.org/vocab/quantitykind/>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rec:     <https://w3id.org/rec#>
+PREFIX ref:     <https://brickschema.org/schema/Brick/ref#>
+PREFIX s223:    <http://data.ashrae.org/standard223#>
+PREFIX sdo:     <http://schema.org/>
+PREFIX sh:      <http://www.w3.org/ns/shacl#>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX sosa:    <http://www.w3.org/ns/sosa/>
+PREFIX swa:     <http://topbraid.org/swa#>
+PREFIX tag:     <https://brickschema.org/schema/BrickTag#>
+PREFIX tosh:    <http://topbraid.org/tosh#>
+PREFIX unit:    <http://qudt.org/vocab/unit/>
+PREFIX vaem:    <http://www.linkedmodel.org/schema/vaem#>
+PREFIX vcard:   <http://www.w3.org/2006/vcard/ns#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  <urn:pid:sequence-fan-pressure:entity:ahu>;
+                 sh:resultMessage              "A piece of Equipment's parts should always be other Equipment.";
+                 sh:resultPath                 brick:hasPart;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:ClassConstraintComponent;
+                 sh:sourceShape                [] ;
+                 sh:value                      <urn:ace:verification:invalid-brick-part>
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  <urn:pid:sequence-fan-pressure:entity:ahu>;
+                 sh:resultMessage              "Value must have at least one of the following shapes: _:d514e507a64b0841c95db203b2683539, _:17a728c8187304fb67a1860ed97c6e72";
+                 sh:resultPath                 brick:hasPart;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:OrConstraintComponent;
+                 sh:sourceShape                [] ;
+                 sh:value                      <urn:ace:verification:invalid-brick-part>
+               ]
+] .

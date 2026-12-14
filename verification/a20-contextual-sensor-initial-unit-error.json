@@ -1,0 +1,176 @@
+{
+  "wasmSha256": "252a2a2c154be8d8102e3cdfe42e8fd612d2dc17a40810b72fc94d296430dfbd",
+  "results": [
+    {
+      "template": "temperature-sensor",
+      "applied": true,
+      "diagnostics": [],
+      "conforms": true,
+      "issues": [],
+      "input": "target/a20-contextual-sensors/temperature-sensor.json"
+    },
+    {
+      "template": "flow-sensor",
+      "applied": true,
+      "diagnostics": [],
+      "conforms": false,
+      "issues": [
+        {
+          "code": "http://www.w3.org/ns/shacl#ClassConstraintComponent",
+          "component": "http://www.w3.org/ns/shacl#ClassConstraintComponent",
+          "focus": "<urn:pid:reference-vav:entity:commissioning-flow-sensor>",
+          "message": "\"s223: A `QuantifiableProperty` shall be associated with at most one `Unit` using the relation `qudt:hasUnit`.\"",
+          "path": "<http://qudt.org/schema/qudt/hasUnit>",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": "<http://qudt.org/vocab/unit/M3_PER_SEC>"
+        },
+        {
+          "code": "http://www.w3.org/ns/shacl#ClassConstraintComponent",
+          "component": "http://www.w3.org/ns/shacl#ClassConstraintComponent",
+          "focus": "<urn:pid:reference-vav:entity:flow-sensor-reading>",
+          "message": "\"s223: A `QuantifiableProperty` shall be associated with at most one `Unit` using the relation `qudt:hasUnit`.\"",
+          "path": "<http://qudt.org/schema/qudt/hasUnit>",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": "<http://qudt.org/vocab/unit/M3_PER_SEC>"
+        }
+      ],
+      "input": "target/a20-contextual-sensors/flow-sensor.json"
+    },
+    {
+      "template": "pressure-sensor",
+      "applied": true,
+      "diagnostics": [],
+      "conforms": true,
+      "issues": [],
+      "input": "target/a20-contextual-sensors/pressure-sensor.json"
+    },
+    {
+      "template": "differential-pressure-sensor",
+      "applied": true,
+      "diagnostics": [],
+      "conforms": true,
+      "issues": [],
+      "input": "target/a20-contextual-sensors/differential-pressure-sensor.json"
+    },
+    {
+      "template": "humidity-sensor",
+      "applied": true,
+      "diagnostics": [],
+      "conforms": true,
+      "issues": [],
+      "input": "target/a20-contextual-sensors/humidity-sensor.json"
+    },
+    {
+      "template": "occupancy-sensor",
+      "applied": true,
+      "diagnostics": [],
+      "conforms": true,
+      "issues": [],
+      "input": "target/a20-contextual-sensors/occupancy-sensor.json"
+    },
+    {
+      "template": "occupant-motion-sensor",
+      "applied": true,
+      "diagnostics": [],
+      "conforms": true,
+      "issues": [],
+      "input": "target/a20-contextual-sensors/occupant-motion-sensor.json"
+    },
+    {
+      "template": "occupant-presence-sensor",
+      "applied": true,
+      "diagnostics": [],
+      "conforms": true,
+      "issues": [],
+      "input": "target/a20-contextual-sensors/occupant-presence-sensor.json"
+    },
+    {
+      "template": "concentration-sensor",
+      "applied": true,
+      "diagnostics": [],
+      "conforms": true,
+      "issues": [],
+      "input": "target/a20-contextual-sensors/concentration-sensor.json"
+    },
+    {
+      "template": "correlated-color-temperature-sensor",
+      "applied": true,
+      "diagnostics": [],
+      "conforms": true,
+      "issues": [],
+      "input": "target/a20-contextual-sensors/correlated-color-temperature-sensor.json"
+    },
+    {
+      "template": "duv-sensor",
+      "applied": true,
+      "diagnostics": [],
+      "conforms": true,
+      "issues": [],
+      "input": "target/a20-contextual-sensors/duv-sensor.json"
+    },
+    {
+      "template": "electric-current-sensor",
+      "applied": true,
+      "diagnostics": [],
+      "conforms": true,
+      "issues": [],
+      "input": "target/a20-contextual-sensors/electric-current-sensor.json"
+    },
+    {
+      "template": "gauge-pressure-sensor",
+      "applied": true,
+      "diagnostics": [],
+      "conforms": true,
+      "issues": [],
+      "input": "target/a20-contextual-sensors/gauge-pressure-sensor.json"
+    },
+    {
+      "template": "illuminance-sensor",
+      "applied": true,
+      "diagnostics": [],
+      "conforms": true,
+      "issues": [],
+      "input": "target/a20-contextual-sensors/illuminance-sensor.json"
+    },
+    {
+      "template": "light-sensor",
+      "applied": true,
+      "diagnostics": [],
+      "conforms": true,
+      "issues": [],
+      "input": "target/a20-contextual-sensors/light-sensor.json"
+    },
+    {
+      "template": "occupant-count-sensor",
+      "applied": true,
+      "diagnostics": [],
+      "conforms": true,
+      "issues": [],
+      "input": "target/a20-contextual-sensors/occupant-count-sensor.json"
+    },
+    {
+      "template": "particulate-sensor",
+      "applied": true,
+      "diagnostics": [],
+      "conforms": true,
+      "issues": [],
+      "input": "target/a20-contextual-sensors/particulate-sensor.json"
+    },
+    {
+      "template": "sensor",
+      "applied": true,
+      "diagnostics": [],
+      "conforms": true,
+      "issues": [],
+      "input": "target/a20-contextual-sensors/sensor.json"
+    },
+    {
+      "template": "voltage-sensor",
+      "applied": true,
+      "diagnostics": [],
+      "conforms": true,
+      "issues": [],
+      "input": "target/a20-contextual-sensors/voltage-sensor.json"
+    }
+  ]
+}

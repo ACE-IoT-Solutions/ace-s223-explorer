@@ -1,0 +1,238 @@
+{
+  "scope": "Actual unchanged shipped controllers. Fault cases share one plant/environment/threshold set. Weather operating cases are explicitly separate healthy envelopes; no per-fault tuning. Exact complete fault-rule expectations; known limits are explicit.",
+  "cases": [
+    {
+      "id": "healthy",
+      "project": "apar-instrumented-ahu",
+      "request": "apar-instrumented-ahu-request",
+      "overrides": {},
+      "expectedFaultRules": [],
+      "expectedMode": 4,
+      "scope": "Declared warm-weather mechanical cooling: no APAR fault."
+    },
+    {
+      "id": "cooling-stuck-open",
+      "project": "apar-instrumented-ahu",
+      "request": "apar-instrumented-ahu-request",
+      "overrides": {
+        "faults": {
+          "stuckValvePositions": {
+            "valve": 1
+          }
+        }
+      },
+      "expectedFaultRules": [],
+      "expectedMode": 5,
+      "scope": "Known limit: full-open supply remains inside the control deadband; no heating/cooling command produces a diagnostic APAR mode. No detection claim."
+    },
+    {
+      "id": "cooling-stuck-half",
+      "project": "apar-instrumented-ahu",
+      "request": "apar-instrumented-ahu-request",
+      "overrides": {
+        "faults": {
+          "stuckValvePositions": {
+            "valve": 0.5
+          }
+        }
+      },
+      "expectedFaultRules": [
+        19,
+        20,
+        25
+      ],
+      "expectedMode": 4,
+      "scope": "Real valve0.5 limits coil duty; continuous saturation, temperature error and supply deviation produce exactly19/20/25."
+    },
+    {
+      "id": "cooling-stuck-closed",
+      "project": "apar-instrumented-ahu",
+      "request": "apar-instrumented-ahu-request",
+      "overrides": {
+        "faults": {
+          "stuckValvePositions": {
+            "valve": 0
+          }
+        }
+      },
+      "expectedFaultRules": [
+        17,
+        19,
+        20,
+        25
+      ],
+      "expectedMode": 4,
+      "scope": "No actual cooling flow: excessive supply relative to return, saturation and supply deviation."
+    },
+    {
+      "id": "heating-stuck-open",
+      "project": "apar-instrumented-ahu",
+      "request": "apar-instrumented-ahu-request",
+      "overrides": {
+        "faults": {
+          "stuckValvePositions": {
+            "heating-valve": 1
+          }
+        }
+      },
+      "expectedFaultRules": [
+        20
+      ],
+      "expectedMode": 4,
+      "scope": "Extra physical heating requires continuous full cooling; Rule20 is the applicable witness."
+    },
+    {
+      "id": "outdoor-stuck-open",
+      "project": "apar-instrumented-ahu",
+      "request": "apar-instrumented-ahu-request",
+      "overrides": {
+        "faults": {
+          "stuckDamperPositions": {
+            "outdoor-air-damper": 1
+          }
+        }
+      },
+      "expectedFaultRules": [
+        18,
+        20
+      ],
+      "expectedMode": 4,
+      "scope": "Excess outdoor fraction and continuous cooling saturation."
+    },
+    {
+      "id": "outdoor-stuck-closed",
+      "project": "apar-instrumented-ahu",
+      "request": "apar-instrumented-ahu-request",
+      "overrides": {
+        "faults": {
+          "stuckDamperPositions": {
+            "outdoor-air-damper": 0
+          }
+        }
+      },
+      "expectedFaultRules": [],
+      "expectedMode": 4,
+      "scope": "Known limit: lost20% outdoor ventilation lies within published0.3 fraction tolerance; no detection claim."
+    },
+    {
+      "id": "mixed-sensor-low",
+      "project": "apar-instrumented-ahu",
+      "request": "apar-instrumented-ahu-request",
+      "overrides": {
+        "faults": {
+          "temperatureSensorBiasC": {
+            "mixed-temperature": -10
+          }
+        }
+      },
+      "expectedFaultRules": [
+        18,
+        26
+      ],
+      "expectedMode": 4,
+      "scope": "Impossible mixed temperature and inferred ventilation mismatch."
+    },
+    {
+      "id": "mixed-sensor-high",
+      "project": "apar-instrumented-ahu",
+      "request": "apar-instrumented-ahu-request",
+      "overrides": {
+        "faults": {
+          "temperatureSensorBiasC": {
+            "mixed-temperature": 10
+          }
+        }
+      },
+      "expectedFaultRules": [
+        18,
+        27
+      ],
+      "expectedMode": 4,
+      "scope": "Impossible mixed temperature and inferred ventilation mismatch."
+    },
+    {
+      "id": "supply-sensor-low",
+      "project": "apar-instrumented-ahu",
+      "request": "apar-instrumented-ahu-request",
+      "overrides": {
+        "faults": {
+          "temperatureSensorBiasC": {
+            "supply-temp": -3
+          }
+        }
+      },
+      "expectedFaultRules": [],
+      "expectedMode": 4,
+      "scope": "Known limit: -3K feedback bias raises true supply temperature while reported supply regulates. Without independent supply redundancy these APAR signals do not detect this bias."
+    },
+    {
+      "id": "unoccupied",
+      "project": "apar-instrumented-ahu",
+      "request": "apar-instrumented-ahu-request",
+      "overrides": {
+        "occupied": false
+      },
+      "expectedFaultRules": [],
+      "expectedMode": null,
+      "scope": "Explicit unoccupied boundary stops fan and makes all APAR rules not applicable; no healthy verdict."
+    },
+    {
+      "id": "fan-failed",
+      "project": "apar-instrumented-ahu",
+      "request": "apar-instrumented-ahu-request",
+      "overrides": {
+        "faults": {
+          "fanSpeedMultipliers": {
+            "fan": 0
+          }
+        }
+      },
+      "expectedFaultRules": [],
+      "expectedMode": null,
+      "scope": "Actual fan-speed multiplier0 makes solved airflow and fan proof false; APAR becomes not applicable rather than declaring health."
+    },
+    {
+      "id": "healthy-cold",
+      "project": "apar-instrumented-ahu",
+      "request": "apar-instrumented-ahu-request",
+      "overrides": {
+        "outdoorAirC": -20,
+        "returnAirC": 18
+      },
+      "expectedFaultRules": [],
+      "expectedMode": 1,
+      "scope": "Independent declared winter operating case: real heating mode1, no APAR fault."
+    },
+    {
+      "id": "healthy-economizer",
+      "project": "apar-instrumented-ahu",
+      "request": "apar-instrumented-ahu-request",
+      "overrides": {
+        "outdoorAirC": 10
+      },
+      "expectedFaultRules": [],
+      "expectedMode": 2,
+      "scope": "Independent declared mild-weather operating case: modulating economizer mode2, no APAR fault."
+    },
+    {
+      "id": "healthy-integrated-cooling",
+      "project": "apar-instrumented-ahu",
+      "request": "apar-instrumented-ahu-request",
+      "overrides": {
+        "outdoorAirC": 17
+      },
+      "expectedFaultRules": [],
+      "expectedMode": 3,
+      "scope": "Independent declared17C outdoor case: full economizer and mechanical cooling mode3, no Rule15 or other fault."
+    },
+    {
+      "id": "distinct-laboratory-ahu",
+      "project": "apar-air-handling-system",
+      "request": "apar-air-handling-system-request",
+      "overrides": {},
+      "expectedFaultRules": [],
+      "expectedMode": 4,
+      "scope": "Distinct1.2kg/s/180m3 AHU-2 with14C target, separate physical design and original IRI; fully instrumented10 applicable mode4 rules."
+    }
+  ]
+}

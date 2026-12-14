@@ -1,0 +1,61 @@
+<urn:pid:chilled-water-plant:entity:building> a <https://w3id.org/rec#Space> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Building" ;
+	<https://w3id.org/rec#hasPart> <urn:pid:chilled-water-plant:entity:room> .
+<urn:pid:chilled-water-plant:entity:coil> a <https://brickschema.org/schema/Brick#Cooling_Coil> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Air coil" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:chilled-water-plant:entity:source> , <urn:pid:chilled-water-plant:entity:space> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> , <https://brickschema.org/schema/Brick#Chilled_Water> .
+<urn:pid:chilled-water-plant:entity:fan> a <https://brickschema.org/schema/Brick#Fan> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply fan" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:chilled-water-plant:entity:coil> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:chilled-water-plant:entity:hvac-zone> a <https://w3id.org/rec#Zone> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Served HVAC zone" ;
+	<https://w3id.org/rec#includes> <urn:pid:chilled-water-plant:entity:space> .
+<urn:pid:chilled-water-plant:entity:leaving-water-temperature> a <https://brickschema.org/schema/Brick#Leaving_Chilled_Water_Temperature_Sensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Leaving water temperature" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Chilled_Water> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:chilled-water-plant:entity:pump-differential-pressure> a <https://brickschema.org/schema/Brick#Differential_Pressure_Sensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Pump differential pressure" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Pressure> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Chilled_Water> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/PA> .
+<urn:pid:chilled-water-plant:entity:pump-enable-command> a <https://brickschema.org/schema/Brick#Start_Stop_Command> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Pump enable command" .
+<urn:pid:chilled-water-plant:entity:pump> a <https://brickschema.org/schema/Brick#Pump> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Plant pump" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:chilled-water-plant:entity:valve> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:chilled-water-plant:entity:pump-differential-pressure> , <urn:pid:chilled-water-plant:entity:pump-enable-command> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Chilled_Water> .
+<urn:pid:chilled-water-plant:entity:room-occupancy> a <https://brickschema.org/schema/Brick#Occupancy_Sensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Room occupancy" .
+<urn:pid:chilled-water-plant:entity:room> a <https://w3id.org/rec#Space> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Served room" ;
+	<https://w3id.org/rec#hasPart> <urn:pid:chilled-water-plant:entity:space> ;
+	<https://w3id.org/rec#isPartOf> <urn:pid:chilled-water-plant:entity:building> .
+<urn:pid:chilled-water-plant:entity:source> a <https://brickschema.org/schema/Brick#Chiller> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Chiller" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:chilled-water-plant:entity:pump> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:chilled-water-plant:entity:leaving-water-temperature> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Chilled_Water> .
+<urn:pid:chilled-water-plant:entity:space> a <https://w3id.org/rec#HVACZone> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Served air domain" ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:chilled-water-plant:entity:room-occupancy> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> ;
+	<https://w3id.org/rec#isPartOf> <urn:pid:chilled-water-plant:entity:room> .
+<urn:pid:chilled-water-plant:entity:valve-actuator> a <https://brickschema.org/schema/Brick#Equipment> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Valve actuator" .
+<urn:pid:chilled-water-plant:entity:valve-position-command> a <https://brickschema.org/schema/Brick#Valve_Position_Command> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Valve position command" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:chilled-water-plant:entity:valve> a <https://brickschema.org/schema/Brick#Valve> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Coil control valve" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:chilled-water-plant:entity:coil> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:chilled-water-plant:entity:valve-position-command> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Chilled_Water> .
+<urn:pid:chilled-water-plant:system> a <https://brickschema.org/schema/Brick#System> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Chilled Water Plant" ;
+	<https://w3id.org/rec#includes> <urn:pid:chilled-water-plant:entity:coil> , <urn:pid:chilled-water-plant:entity:fan> , <urn:pid:chilled-water-plant:entity:pump> , <urn:pid:chilled-water-plant:entity:source> , <urn:pid:chilled-water-plant:entity:valve-actuator> , <urn:pid:chilled-water-plant:entity:valve> .

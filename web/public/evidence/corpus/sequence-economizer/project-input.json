@@ -1,0 +1,1052 @@
+{
+  "schema": "pid-project-v1",
+  "project": {
+    "id": "economizer-dual-path",
+    "name": "Economizer damper interoperation"
+  },
+  "equipment": [
+    {
+      "id": "ahu",
+      "template": "air-handling-unit",
+      "name": "AHU",
+      "layout": {
+        "x": 80,
+        "y": 30
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "outdoor-air-in",
+          "medium": "air",
+          "role": "inlet",
+          "semanticRole": "Role-OutdoorAirIntake",
+          "isBoundary": true
+        },
+        {
+          "id": "return-air-in",
+          "medium": "air",
+          "role": "inlet",
+          "semanticRole": "Role-Return"
+        },
+        {
+          "id": "supply-air-out",
+          "medium": "air",
+          "role": "outlet",
+          "semanticRole": "Role-Supply"
+        },
+        {
+          "id": "chilled-water-in",
+          "medium": "chilled-water",
+          "role": "inlet"
+        },
+        {
+          "id": "chilled-water-out",
+          "medium": "chilled-water",
+          "role": "outlet"
+        },
+        {
+          "id": "relief-air-out",
+          "medium": "air",
+          "role": "outlet",
+          "semanticRole": "Role-Relief",
+          "isBoundary": true
+        }
+      ],
+      "containedIn": null
+    },
+    {
+      "id": "mixing-box",
+      "template": "junction",
+      "name": "Mixing box junction",
+      "layout": {
+        "x": 350,
+        "y": 240
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "outside-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "id": "return-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "id": "mixed-out",
+          "medium": "air",
+          "role": "outlet"
+        }
+      ],
+      "containedIn": "ahu"
+    },
+    {
+      "id": "filter",
+      "template": "air-filter",
+      "name": "Filter",
+      "layout": {
+        "x": 600,
+        "y": 240
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet"
+        }
+      ],
+      "containedIn": "ahu"
+    },
+    {
+      "id": "coil",
+      "template": "cooling-coil",
+      "name": "Chilled water coil",
+      "layout": {
+        "x": 850,
+        "y": 240
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet"
+        },
+        {
+          "id": "water-in",
+          "medium": "chilled-water",
+          "role": "inlet"
+        },
+        {
+          "id": "water-out",
+          "medium": "chilled-water",
+          "role": "outlet",
+          "mapsTo": {
+            "equipment": "ahu",
+            "port": "chilled-water-out"
+          }
+        }
+      ],
+      "containedIn": "ahu",
+      "roles": [
+        "Role-Cooling"
+      ]
+    },
+    {
+      "id": "valve",
+      "template": "control-valve",
+      "name": "CHW valve",
+      "layout": {
+        "x": 850,
+        "y": 700
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "water-in",
+          "medium": "chilled-water",
+          "role": "inlet",
+          "mapsTo": {
+            "equipment": "ahu",
+            "port": "chilled-water-in"
+          }
+        },
+        {
+          "id": "water-out",
+          "medium": "chilled-water",
+          "role": "outlet"
+        }
+      ],
+      "containedIn": "ahu"
+    },
+    {
+      "id": "fan",
+      "template": "fan",
+      "name": "Supply fan",
+      "layout": {
+        "x": 1100,
+        "y": 240
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet",
+          "mapsTo": {
+            "equipment": "ahu",
+            "port": "supply-air-out"
+          },
+          "semanticRole": "Role-Supply"
+        }
+      ],
+      "containedIn": "ahu"
+    },
+    {
+      "id": "chw-pump",
+      "template": "pump",
+      "name": "CHW pump",
+      "layout": {
+        "x": 1100,
+        "y": 1050
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "water-in",
+          "medium": "chilled-water",
+          "role": "inlet"
+        },
+        {
+          "id": "water-out",
+          "medium": "chilled-water",
+          "role": "outlet"
+        }
+      ]
+    },
+    {
+      "id": "vav",
+      "template": "vav-terminal",
+      "name": "VAV box",
+      "layout": {
+        "x": 1430,
+        "y": 240
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet"
+        }
+      ]
+    },
+    {
+      "id": "sensor",
+      "template": "temperature-sensor",
+      "name": "Supply air temperature sensor",
+      "layout": {
+        "x": 850,
+        "y": 420
+      },
+      "brickContainer": null,
+      "ports": [],
+      "containedIn": "ahu"
+    },
+    {
+      "id": "outdoor-air-damper",
+      "template": "damper",
+      "name": "Outdoor air damper",
+      "containedIn": "ahu",
+      "layout": {
+        "x": 100,
+        "y": 160
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet",
+          "mapsTo": {
+            "equipment": "ahu",
+            "port": "outdoor-air-in"
+          },
+          "semanticRole": "Role-OutdoorAirIntake"
+        },
+        {
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet"
+        }
+      ]
+    },
+    {
+      "id": "return-air-damper",
+      "template": "damper",
+      "name": "Return air damper",
+      "containedIn": "ahu",
+      "layout": {
+        "x": 100,
+        "y": 340
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet",
+          "semanticRole": "Role-Return"
+        },
+        {
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet"
+        }
+      ]
+    },
+    {
+      "id": "zone-air-space",
+      "template": "zone-air-space",
+      "name": "Office air domain",
+      "layout": {
+        "x": 1690,
+        "y": 240
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "supply-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "id": "return-out",
+          "medium": "air",
+          "role": "outlet"
+        },
+        {
+          "id": "exhaust-out",
+          "medium": "air",
+          "role": "outlet",
+          "semanticRole": "Role-Exhaust",
+          "isOptional": true
+        }
+      ]
+    },
+    {
+      "id": "vav-damper",
+      "template": "damper",
+      "name": "VAV internal damper",
+      "containedIn": "vav",
+      "layout": {
+        "x": 1430,
+        "y": 400
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet",
+          "mapsTo": {
+            "equipment": "vav",
+            "port": "air-in"
+          }
+        },
+        {
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet",
+          "mapsTo": {
+            "equipment": "vav",
+            "port": "air-out"
+          }
+        }
+      ]
+    },
+    {
+      "id": "return-split",
+      "template": "junction",
+      "name": "Return and relief split",
+      "layout": {
+        "x": 40,
+        "y": 430
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "return-in",
+          "medium": "air",
+          "role": "inlet",
+          "semanticRole": "Role-Return",
+          "mapsTo": {
+            "equipment": "ahu",
+            "port": "return-air-in"
+          }
+        },
+        {
+          "id": "recirculated-out",
+          "medium": "air",
+          "role": "outlet"
+        },
+        {
+          "id": "relief-out",
+          "medium": "air",
+          "role": "outlet"
+        }
+      ],
+      "containedIn": "ahu"
+    },
+    {
+      "id": "relief-damper",
+      "template": "damper",
+      "name": "Relief air damper",
+      "layout": {
+        "x": 300,
+        "y": 510
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet",
+          "mapsTo": {
+            "equipment": "ahu",
+            "port": "relief-air-out"
+          },
+          "semanticRole": "Role-Relief"
+        }
+      ],
+      "containedIn": "ahu"
+    },
+    {
+      "id": "outdoor-temperature-sensor",
+      "template": "temperature-sensor",
+      "name": "Outdoor Temperature",
+      "layout": {
+        "x": 20,
+        "y": 20
+      },
+      "brickContainer": null,
+      "ports": [],
+      "containedIn": "ahu"
+    },
+    {
+      "id": "return-temperature-sensor",
+      "template": "temperature-sensor",
+      "name": "Return Temperature",
+      "layout": {
+        "x": 20,
+        "y": 600
+      },
+      "brickContainer": null,
+      "ports": [],
+      "containedIn": "ahu"
+    },
+    {
+      "id": "mixed-temperature-sensor",
+      "template": "temperature-sensor",
+      "name": "Mixed Temperature",
+      "layout": {
+        "x": 600,
+        "y": 600
+      },
+      "brickContainer": null,
+      "ports": [],
+      "containedIn": "ahu"
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": {
+        "equipment": "outdoor-air-damper",
+        "port": "air-out"
+      },
+      "to": {
+        "equipment": "mixing-box",
+        "port": "outside-in"
+      },
+      "route": []
+    },
+    {
+      "id": "c2",
+      "from": {
+        "equipment": "mixing-box",
+        "port": "mixed-out"
+      },
+      "to": {
+        "equipment": "filter",
+        "port": "air-in"
+      },
+      "route": []
+    },
+    {
+      "id": "c3",
+      "from": {
+        "equipment": "filter",
+        "port": "air-out"
+      },
+      "to": {
+        "equipment": "coil",
+        "port": "air-in"
+      },
+      "route": []
+    },
+    {
+      "id": "c4",
+      "from": {
+        "equipment": "coil",
+        "port": "air-out"
+      },
+      "to": {
+        "equipment": "fan",
+        "port": "air-in"
+      },
+      "route": []
+    },
+    {
+      "id": "c5",
+      "from": {
+        "equipment": "ahu",
+        "port": "supply-air-out"
+      },
+      "to": {
+        "equipment": "vav",
+        "port": "air-in"
+      },
+      "route": []
+    },
+    {
+      "id": "c6",
+      "from": {
+        "equipment": "chw-pump",
+        "port": "water-out"
+      },
+      "to": {
+        "equipment": "ahu",
+        "port": "chilled-water-in"
+      },
+      "route": []
+    },
+    {
+      "id": "c7",
+      "from": {
+        "equipment": "valve",
+        "port": "water-out"
+      },
+      "to": {
+        "equipment": "coil",
+        "port": "water-in"
+      },
+      "route": []
+    },
+    {
+      "id": "c8",
+      "from": {
+        "equipment": "ahu",
+        "port": "chilled-water-out"
+      },
+      "to": {
+        "equipment": "chw-pump",
+        "port": "water-in"
+      },
+      "route": []
+    },
+    {
+      "id": "c9",
+      "from": {
+        "equipment": "return-air-damper",
+        "port": "air-out"
+      },
+      "to": {
+        "equipment": "mixing-box",
+        "port": "return-in"
+      },
+      "route": []
+    },
+    {
+      "id": "c10",
+      "from": {
+        "equipment": "vav",
+        "port": "air-out"
+      },
+      "to": {
+        "equipment": "zone-air-space",
+        "port": "supply-in"
+      },
+      "route": []
+    },
+    {
+      "id": "c11",
+      "from": {
+        "equipment": "zone-air-space",
+        "port": "return-out"
+      },
+      "to": {
+        "equipment": "ahu",
+        "port": "return-air-in"
+      },
+      "route": []
+    },
+    {
+      "id": "return-recirculation",
+      "from": {
+        "equipment": "return-split",
+        "port": "recirculated-out"
+      },
+      "to": {
+        "equipment": "return-air-damper",
+        "port": "air-in"
+      },
+      "route": []
+    },
+    {
+      "id": "return-relief",
+      "from": {
+        "equipment": "return-split",
+        "port": "relief-out"
+      },
+      "to": {
+        "equipment": "relief-damper",
+        "port": "air-in"
+      },
+      "route": []
+    }
+  ],
+  "zones": [
+    {
+      "id": "zone-1",
+      "name": "Office zone",
+      "airSpace": "zone-air-space"
+    }
+  ],
+  "properties": [
+    {
+      "id": "supply-temp",
+      "owner": "ahu:supply-air-out",
+      "name": "Supply air temperature",
+      "quantityKind": "http://qudt.org/vocab/quantitykind/Temperature",
+      "unit": "http://qudt.org/vocab/unit/DEG_C",
+      "value": null,
+      "setpoint": "supply-temp-setpoint",
+      "ofMedium": "air"
+    },
+    {
+      "id": "supply-temp-setpoint",
+      "owner": "ahu",
+      "name": "Supply air temperature setpoint",
+      "quantityKind": "http://qudt.org/vocab/quantitykind/Temperature",
+      "unit": "http://qudt.org/vocab/unit/DEG_C",
+      "value": "21.0"
+    },
+    {
+      "id": "cooling-valve-command",
+      "owner": "valve",
+      "name": "Cooling valve command",
+      "quantityKind": "http://qudt.org/vocab/quantitykind/DimensionlessRatio",
+      "unit": "http://qudt.org/vocab/unit/UNITLESS",
+      "value": null,
+      "behavior": "actuatable"
+    },
+    {
+      "id": "outdoor-temperature",
+      "owner": "ahu:outdoor-air-in",
+      "name": "Outdoor Temperature",
+      "quantityKind": "http://qudt.org/vocab/quantitykind/Temperature",
+      "unit": "http://qudt.org/vocab/unit/DEG_C",
+      "value": null,
+      "ofMedium": "air"
+    },
+    {
+      "id": "return-temperature",
+      "owner": "return-split:return-in",
+      "name": "Return Temperature",
+      "quantityKind": "http://qudt.org/vocab/quantitykind/Temperature",
+      "unit": "http://qudt.org/vocab/unit/DEG_C",
+      "value": null,
+      "ofMedium": "air"
+    },
+    {
+      "id": "mixed-temperature",
+      "owner": "mixing-box:mixed-out",
+      "name": "Mixed Temperature",
+      "quantityKind": "http://qudt.org/vocab/quantitykind/Temperature",
+      "unit": "http://qudt.org/vocab/unit/DEG_C",
+      "value": null,
+      "ofMedium": "air",
+      "setpoint": "mixed-air-setpoint"
+    },
+    {
+      "id": "mixed-air-setpoint",
+      "owner": "ahu",
+      "name": "Mixed air setpoint",
+      "quantityKind": "http://qudt.org/vocab/quantitykind/Temperature",
+      "unit": "http://qudt.org/vocab/unit/DEG_C",
+      "value": "21",
+      "aspects": [
+        "Aspect-Setpoint"
+      ]
+    },
+    {
+      "id": "outdoor-damper-command",
+      "owner": "outdoor-air-damper",
+      "name": "Outdoor damper command",
+      "quantityKind": "http://qudt.org/vocab/quantitykind/DimensionlessRatio",
+      "unit": "http://qudt.org/vocab/unit/UNITLESS",
+      "value": null,
+      "behavior": "actuatable"
+    },
+    {
+      "id": "return-damper-command",
+      "owner": "return-air-damper",
+      "name": "Return damper command",
+      "quantityKind": "http://qudt.org/vocab/quantitykind/DimensionlessRatio",
+      "unit": "http://qudt.org/vocab/unit/UNITLESS",
+      "value": null,
+      "behavior": "actuatable"
+    },
+    {
+      "id": "relief-damper-command",
+      "owner": "relief-damper",
+      "name": "Relief damper command",
+      "quantityKind": "http://qudt.org/vocab/quantitykind/DimensionlessRatio",
+      "unit": "http://qudt.org/vocab/unit/UNITLESS",
+      "value": null,
+      "behavior": "actuatable"
+    }
+  ],
+  "sensors": [
+    {
+      "id": "sat-sensor",
+      "equipment": "sensor",
+      "observes": "supply-temp",
+      "property": "supply-temp",
+      "observationLocation": "ahu:supply-air-out"
+    },
+    {
+      "id": "outdoor-temperature-observation",
+      "equipment": "outdoor-temperature-sensor",
+      "observes": "outdoor-temperature",
+      "property": "outdoor-temperature",
+      "observationLocation": "ahu:outdoor-air-in"
+    },
+    {
+      "id": "return-temperature-observation",
+      "equipment": "return-temperature-sensor",
+      "observes": "return-temperature",
+      "property": "return-temperature",
+      "observationLocation": "return-split:return-in"
+    },
+    {
+      "id": "mixed-temperature-observation",
+      "equipment": "mixed-temperature-sensor",
+      "observes": "mixed-temperature",
+      "property": "mixed-temperature",
+      "observationLocation": "mixing-box:mixed-out"
+    }
+  ],
+  "functionBlocks": [
+    {
+      "id": "outdoor-favorable",
+      "equipment": "ahu",
+      "classIri": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Less",
+      "parameters": {
+        "h": {
+          "type": "real",
+          "value": 0.5
+        }
+      },
+      "bindings": [
+        {
+          "port": "u1",
+          "property": "outdoor-temperature"
+        },
+        {
+          "port": "u2",
+          "property": "return-temperature"
+        }
+      ],
+      "layout": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "outdoor-above-freeze",
+      "equipment": "ahu",
+      "classIri": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.GreaterThreshold",
+      "parameters": {
+        "t": {
+          "type": "real",
+          "value": 5.0
+        },
+        "h": {
+          "type": "real",
+          "value": 0.5
+        }
+      },
+      "bindings": [
+        {
+          "port": "u",
+          "property": "outdoor-temperature"
+        }
+      ],
+      "layout": {
+        "x": 0,
+        "y": 220
+      }
+    },
+    {
+      "id": "economizer-enable",
+      "equipment": "ahu",
+      "classIri": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.And",
+      "parameters": {},
+      "bindings": [],
+      "layout": {
+        "x": 320,
+        "y": 100
+      }
+    },
+    {
+      "id": "mixed-air-pi",
+      "equipment": "ahu",
+      "classIri": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.PID",
+      "parameters": {
+        "controllerType": {
+          "type": "enumeration",
+          "value": "PI"
+        },
+        "k": {
+          "type": "real",
+          "value": 0.1
+        },
+        "Ti": {
+          "type": "real",
+          "value": 300.0
+        },
+        "r": {
+          "type": "real",
+          "value": 1.0
+        },
+        "yMin": {
+          "type": "real",
+          "value": 0.2
+        },
+        "yMax": {
+          "type": "real",
+          "value": 1.0
+        },
+        "reverseActing": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      "bindings": [
+        {
+          "port": "u_s",
+          "property": "mixed-air-setpoint"
+        },
+        {
+          "port": "u_m",
+          "property": "mixed-temperature"
+        }
+      ],
+      "layout": {
+        "x": 320,
+        "y": 360
+      }
+    },
+    {
+      "id": "minimum-outdoor",
+      "equipment": "ahu",
+      "classIri": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.Constant",
+      "parameters": {
+        "k": {
+          "type": "real",
+          "value": 0.2
+        }
+      },
+      "bindings": [],
+      "layout": {
+        "x": 320,
+        "y": 560
+      }
+    },
+    {
+      "id": "outdoor-select",
+      "equipment": "ahu",
+      "classIri": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Switch",
+      "parameters": {},
+      "bindings": [
+        {
+          "port": "y",
+          "property": "outdoor-damper-command"
+        }
+      ],
+      "layout": {
+        "x": 700,
+        "y": 100
+      }
+    },
+    {
+      "id": "negate-outdoor",
+      "equipment": "ahu",
+      "classIri": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter",
+      "parameters": {
+        "k": {
+          "type": "real",
+          "value": -1.0
+        }
+      },
+      "bindings": [],
+      "layout": {
+        "x": 1040,
+        "y": 100
+      }
+    },
+    {
+      "id": "return-complement",
+      "equipment": "ahu",
+      "classIri": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.AddParameter",
+      "parameters": {
+        "p": {
+          "type": "real",
+          "value": 1.0
+        }
+      },
+      "bindings": [
+        {
+          "port": "y",
+          "property": "return-damper-command"
+        }
+      ],
+      "layout": {
+        "x": 1380,
+        "y": 100
+      }
+    },
+    {
+      "id": "relief-follow",
+      "equipment": "ahu",
+      "classIri": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter",
+      "parameters": {
+        "k": {
+          "type": "real",
+          "value": 1.0
+        }
+      },
+      "bindings": [
+        {
+          "port": "y",
+          "property": "relief-damper-command"
+        }
+      ],
+      "layout": {
+        "x": 1040,
+        "y": 380
+      }
+    }
+  ],
+  "brickContainers": [],
+  "functionWires": [
+    {
+      "id": "favorable",
+      "from": {
+        "functionId": "outdoor-favorable",
+        "port": "y"
+      },
+      "to": {
+        "functionId": "economizer-enable",
+        "port": "u1"
+      }
+    },
+    {
+      "id": "freeze",
+      "from": {
+        "functionId": "outdoor-above-freeze",
+        "port": "y"
+      },
+      "to": {
+        "functionId": "economizer-enable",
+        "port": "u2"
+      }
+    },
+    {
+      "id": "enable",
+      "from": {
+        "functionId": "economizer-enable",
+        "port": "y"
+      },
+      "to": {
+        "functionId": "outdoor-select",
+        "port": "u2"
+      }
+    },
+    {
+      "id": "free-cooling",
+      "from": {
+        "functionId": "mixed-air-pi",
+        "port": "y"
+      },
+      "to": {
+        "functionId": "outdoor-select",
+        "port": "u1"
+      }
+    },
+    {
+      "id": "minimum",
+      "from": {
+        "functionId": "minimum-outdoor",
+        "port": "y"
+      },
+      "to": {
+        "functionId": "outdoor-select",
+        "port": "u3"
+      }
+    },
+    {
+      "id": "opposed",
+      "from": {
+        "functionId": "outdoor-select",
+        "port": "y"
+      },
+      "to": {
+        "functionId": "negate-outdoor",
+        "port": "u"
+      }
+    },
+    {
+      "id": "return",
+      "from": {
+        "functionId": "negate-outdoor",
+        "port": "y"
+      },
+      "to": {
+        "functionId": "return-complement",
+        "port": "u"
+      }
+    },
+    {
+      "id": "relief",
+      "from": {
+        "functionId": "outdoor-select",
+        "port": "y"
+      },
+      "to": {
+        "functionId": "relief-follow",
+        "port": "u"
+      }
+    }
+  ]
+}

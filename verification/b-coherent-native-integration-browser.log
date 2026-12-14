@@ -1,0 +1,87 @@
+
+Running 14 tests using 1 worker
+
+(node:9235) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/browser/editor-advanced.spec.ts:11:1 › author properties, typed control bindings, spaces, connections and routes through native operations (2.3s)
+  ✓   2 tests/browser/editor-advanced.spec.ts:23:1 › uneditable Turtle remains visible and downloadable as a read-only graph (1.7s)
+  ✓   3 tests/browser/editor-advanced.spec.ts:51:1 › compiled editable TriG dataset reimports without losing physical or control authoring data (2.7s)
+  ✓   4 tests/browser/editor-advanced.spec.ts:79:1 › readonly RDF runs official semantic constraints and exports the report (1.6s)
+  ✓   5 tests/browser/native-authoring.spec.ts:8:1 › native control palette creates typed blocks, wires a shared output, and undoes atomically (3.3s)
+  ✓   6 tests/browser/native-authoring.spec.ts:26:1 › contextual sensor creation uses a distinct measurement and passes official SHACL (2.8s)
+  ✓   7 tests/browser/native-brick.spec.ts:3:1 › native Brick diagram collapses actual containers, exposes Points and expands exact members (2.5s)
+  ✓   8 tests/browser/native-brick.spec.ts:29:1 › Brick node labels fit actual rendered bounds for long wide-character names (2.7s)
+  ✓   9 tests/browser/native-clipboard.spec.ts:6:1 › Shift selection copies and pastes a native typed fragment as one undo item (1.6s)
+  ✓  10 tests/browser/systems.spec.ts:11:1 › logical System frame encloses exact members, retains System authoring and has no aggregate Equipment card (2.0s)
+  ✘  11 tests/browser/systems.spec.ts:18:1 › System drag moves members once at transformed zoom, preserves physical endpoints and creates one undo item (2.0s)
+(node:9509) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  12 tests/browser/systems.spec.ts:26:1 › moving a System member recomputes frame bounds and every current boundary attachment (1.9s)
+(node:9585) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  13 tests/browser/systems.spec.ts:30:1 › new System membership is authorable separately from physical containment and preserves exact connections (2.5s)
+  ✓  14 tests/browser/systems.spec.ts:35:1 › generated System-owned point uses the actual sampled value and exact System identity (3.9s)
+
+
+  1) tests/browser/systems.spec.ts:18:1 › System drag moves members once at transformed zoom, preserves physical endpoints and creates one undo item 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 6
+
+       at native-geometry.ts:22
+
+      20 |   return{ports,cards,lines,routeErrors:Number(svg.closest<HTMLElement>('.native-canvas')!.dataset.routeErrorCount)};
+      21 |  });
+    > 22 |  expect(geometry.routeErrors).toBe(0);
+         |                               ^
+      23 |  for(const card of geometry.cards)for(const port of card.ports){expect(port.y,card.id).toBeGreaterThan(card.body.top);expect(port.y,card.id).toBeLessThan(card.body.bottom);expect(Math.min(Math.abs(port.x-card.body.left),Math.abs(port.x-card.body.right)),card.id).toBeLessThan(.1)}
+      24 |  for(const line of geometry.lines){expect(line.hitLength,`${line.id} pointer hit segment`).toBeGreaterThan(0);expect(line.blocked,line.id).toBe(false);expect(line.points.length,line.id).toBeGreaterThanOrEqual(2);for(let i=1;i<line.points.length;i++)expect(line.points[i-1].x===line.points[i].x||line.points[i-1].y===line.points[i].y,line.id).toBe(true);for(const end of line.ends)expect(geometry.ports.some(port=>port.endpoints.some((endpoint:{equipment:string;port:string})=>endpoint.equipment===end.equipment&&endpoint.port===end.port)&&Math.hypot(port.x-end.x,port.y-end.y)<.1),`${line.id} ${end.equipment}.${end.port}`).toBe(true)}
+      25 |  return geometry;
+        at assertNativeAttachments (/Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/native-geometry.ts:22:31)
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/systems.spec.ts:22:379
+
+    Error Context: ../../../../../tmp/ace-s223-native-playwright/systems-System-drag-moves--dd066-s-and-creates-one-undo-item/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../tmp/ace-s223-native-playwright/systems-System-drag-moves--dd066-s-and-creates-one-undo-item/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../tmp/ace-s223-native-playwright/systems-System-drag-moves--dd066-s-and-creates-one-undo-item/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/browser/systems.spec.ts:26:1 › moving a System member recomputes frame bounds and every current boundary attachment 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 4
+
+       at native-geometry.ts:22
+
+      20 |   return{ports,cards,lines,routeErrors:Number(svg.closest<HTMLElement>('.native-canvas')!.dataset.routeErrorCount)};
+      21 |  });
+    > 22 |  expect(geometry.routeErrors).toBe(0);
+         |                               ^
+      23 |  for(const card of geometry.cards)for(const port of card.ports){expect(port.y,card.id).toBeGreaterThan(card.body.top);expect(port.y,card.id).toBeLessThan(card.body.bottom);expect(Math.min(Math.abs(port.x-card.body.left),Math.abs(port.x-card.body.right)),card.id).toBeLessThan(.1)}
+      24 |  for(const line of geometry.lines){expect(line.hitLength,`${line.id} pointer hit segment`).toBeGreaterThan(0);expect(line.blocked,line.id).toBe(false);expect(line.points.length,line.id).toBeGreaterThanOrEqual(2);for(let i=1;i<line.points.length;i++)expect(line.points[i-1].x===line.points[i].x||line.points[i-1].y===line.points[i].y,line.id).toBe(true);for(const end of line.ends)expect(geometry.ports.some(port=>port.endpoints.some((endpoint:{equipment:string;port:string})=>endpoint.equipment===end.equipment&&endpoint.port===end.port)&&Math.hypot(port.x-end.x,port.y-end.y)<.1),`${line.id} ${end.equipment}.${end.port}`).toBe(true)}
+      25 |  return geometry;
+        at assertNativeAttachments (/Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/native-geometry.ts:22:31)
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/systems.spec.ts:27:521
+
+    Error Context: ../../../../../tmp/ace-s223-native-playwright/systems-moving-a-System-me-f0e98-current-boundary-attachment/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../tmp/ace-s223-native-playwright/systems-moving-a-System-me-f0e98-current-boundary-attachment/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../tmp/ace-s223-native-playwright/systems-moving-a-System-me-f0e98-current-boundary-attachment/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests/browser/systems.spec.ts:18:1 › System drag moves members once at transformed zoom, preserves physical endpoints and creates one undo item 
+    tests/browser/systems.spec.ts:26:1 › moving a System member recomputes frame bounds and every current boundary attachment 
+  12 passed (35.8s)

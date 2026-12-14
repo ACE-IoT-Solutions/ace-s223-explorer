@@ -1,0 +1,112 @@
+[
+  {
+    "model": "single-duct-vav",
+    "project": "examples/single-duct-vav.json",
+    "projectSha256": "e349cce663ea5810afb1aa4479ad3d78aa5c5c6cae2690877abc8cc58cf050a2",
+    "path": "verification/corpus/a13-single-duct-vav-f99fe5726450.ttl",
+    "sha256": "f99fe57264506e0f02141869c05f3f12b2b92e5a6e64965d8443dec80a0e7018",
+    "wasmSha256": "252a2a2c154be8d8102e3cdfe42e8fd612d2dc17a40810b72fc94d296430dfbd",
+    "nativeConforms": true,
+    "nativeFindings": 0,
+    "evidence": "verification/followups/a13-current-inputs/single-duct-vav",
+    "nativeAssertedTriples": 341,
+    "nativeInferredTriples": 290,
+    "independentOracle": {
+      "evidence": "verification/followups/current-reference-equivalence/reference",
+      "inputSha256": "a0bc8aa3282cc726eee9184b03bfa29a721b5782f040ce27f8d049001f6b9d40",
+      "inputDiffersOnlyByOuterWhitespace": true,
+      "inferredTriples": 290,
+      "conforms": true,
+      "findings": 0,
+      "exactGraphAndFindingsEquivalent": true
+    }
+  },
+  {
+    "model": "branched-air-water",
+    "project": "examples/branched-air-water.json",
+    "projectSha256": "062e408d2b8ec8f63a471a3a88f4416c9a9e0022d8e7a21c011c73af538b774e",
+    "path": "verification/corpus/a13-branched-air-water-5f1b800c0491.ttl",
+    "sha256": "5f1b800c0491e703b86bd95e24f74e85784bf42fb3bd1a792e9b4afc282be6a5",
+    "wasmSha256": "252a2a2c154be8d8102e3cdfe42e8fd612d2dc17a40810b72fc94d296430dfbd",
+    "nativeConforms": true,
+    "nativeFindings": 0,
+    "evidence": "verification/followups/a13-current-inputs/branched-air-water",
+    "nativeAssertedTriples": 601,
+    "nativeInferredTriples": 523,
+    "independentOracle": {
+      "evidence": "verification/followups/current-reference-equivalence/branched",
+      "inputSha256": "5e79d9568c0bc8d12290e84ea8c2311cc03787cbd821b231127b8f6bd580dd28",
+      "inputDiffersOnlyByOuterWhitespace": true,
+      "inferredTriples": 523,
+      "conforms": true,
+      "findings": 0,
+      "exactGraphAndFindingsEquivalent": true
+    }
+  },
+  {
+    "model": "hot-water-plant",
+    "project": "examples/hot-water-plant.json",
+    "projectSha256": "0654b46e805833e6cd46caa3fee9ac40a404877e7b9ecf6c0f1685f30fe15ebe",
+    "path": "verification/corpus/a13-hot-water-plant-fbaca45793c4.ttl",
+    "sha256": "fbaca45793c49a4fe0e080c38158c26edb73454b8a5fd6bbf4d5a3d281925431",
+    "wasmSha256": "252a2a2c154be8d8102e3cdfe42e8fd612d2dc17a40810b72fc94d296430dfbd",
+    "nativeConforms": true,
+    "nativeFindings": 0,
+    "evidence": "verification/followups/a13-current-inputs/hot-water-plant",
+    "nativeAssertedTriples": 192,
+    "nativeInferredTriples": 152,
+    "independentOracle": {
+      "evidence": "verification/followups/a13-current-oracles/hot-water-plant",
+      "inputSha256": "fbaca45793c49a4fe0e080c38158c26edb73454b8a5fd6bbf4d5a3d281925431",
+      "inferredTriples": 152,
+      "conforms": true,
+      "findings": 0,
+      "exactGraphAndFindingsEquivalent": true,
+      "independentConstraintEngine": "Apache Jena SHACL5.2.0; AF delta supplied byTopBraid"
+    }
+  },
+  {
+    "model": "chilled-water-plant",
+    "project": "examples/chilled-water-plant.json",
+    "projectSha256": "9ef34292f5d498c6bd04d265746a0727182b8f5df2384964d87d64a22d50fb07",
+    "path": "verification/corpus/a13-chilled-water-plant-a9a7227f08db.ttl",
+    "sha256": "a9a7227f08db1a08cf9e1ecfbc0255b74f49396e2187ec099cf818508039191a",
+    "wasmSha256": "252a2a2c154be8d8102e3cdfe42e8fd612d2dc17a40810b72fc94d296430dfbd",
+    "nativeConforms": true,
+    "nativeFindings": 0,
+    "evidence": "verification/followups/a13-current-inputs/chilled-water-plant",
+    "nativeAssertedTriples": 192,
+    "nativeInferredTriples": 152,
+    "independentOracle": {
+      "evidence": "verification/followups/a13-current-oracles/chilled-water-plant",
+      "inputSha256": "a9a7227f08db1a08cf9e1ecfbc0255b74f49396e2187ec099cf818508039191a",
+      "inferredTriples": 152,
+      "conforms": true,
+      "findings": 0,
+      "exactGraphAndFindingsEquivalent": true,
+      "independentConstraintEngine": "Apache Jena SHACL5.2.0; AF delta supplied byTopBraid"
+    }
+  },
+  {
+    "model": "economizer-dual-path",
+    "project": "examples/economizer-dual-path.json",
+    "projectSha256": "27ec6c15f6b0dcb11ffd49dfd2f1f66d2f1bf3d0548e1b6ca0bfd374d3a1589f",
+    "path": "verification/corpus/a13-economizer-dual-path-6efbb5808cd2.ttl",
+    "sha256": "6efbb5808cd2f6fedbc16e1eea31a7de883728878ff54aa3f9dc734104292c70",
+    "wasmSha256": "252a2a2c154be8d8102e3cdfe42e8fd612d2dc17a40810b72fc94d296430dfbd",
+    "nativeConforms": true,
+    "nativeFindings": 0,
+    "evidence": "verification/followups/a13-current-inputs/economizer-dual-path",
+    "nativeAssertedTriples": 431,
+    "nativeInferredTriples": 344,
+    "independentOracle": {
+      "evidence": "verification/followups/a13-current-oracles/economizer-dual-path",
+      "inputSha256": "6efbb5808cd2f6fedbc16e1eea31a7de883728878ff54aa3f9dc734104292c70",
+      "inferredTriples": 344,
+      "conforms": true,
+      "findings": 0,
+      "exactGraphAndFindingsEquivalent": true,
+      "independentConstraintEngine": "Apache Jena SHACL5.2.0; AF delta supplied byTopBraid"
+    }
+  }
+]

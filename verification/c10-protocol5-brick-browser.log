@@ -1,0 +1,27 @@
+
+Running 1 test using 1 worker
+
+(node:4072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/browser/c10-authoring.spec.ts:12:1 › C10 Brick lab creates one physical AHU identity, contains a fan, maps boundaries and exports both vocabularies (2.6s)
+
+
+  1) tests/browser/c10-authoring.spec.ts:12:1 › C10 Brick lab creates one physical AHU identity, contains a fan, maps boundaries and exports both vocabularies 
+
+    Error: expect(received).toBeTruthy()
+
+    Received: undefined
+
+      28 |  const ahu=diagram.locator('.brick-diagram-node[data-source$=":ahu"]'),fan=diagram.locator('.brick-diagram-node[data-source$=":fan"]');
+      29 |  await expect(ahu).toContainText('AHU');await expect(fan).toHaveCount(0);
+    > 30 |  const entityPrefix=graph.match(/@prefix entity:\s*<([^>]+)>/)?.[1];expect(entityPrefix).toBeTruthy();await expect(ahu).toHaveAttribute('data-source',`${entityPrefix}ahu`);
+         |                                                                                          ^
+      31 |  const header=await ahu.evaluate(node=>{const p=new DOMPoint(20,20).matrixTransform((node as SVGGraphicsElement).getScreenCTM()!);return{x:p.x,y:p.y}});await page.mouse.click(header.x,header.y);
+      32 |  await page.getByRole('button',{name:'Expand selected',exact:true}).click();await expect(fan).toHaveAttribute('data-source',`${entityPrefix}fan`);await expect(diagram.locator('.brick-diagram-frame[data-source$=":ahu"]')).toBeVisible();
+      33 |  await page.getByRole('button',{name:'Collapse all',exact:true}).click();await expect(fan).toHaveCount(0);await expect(ahu).toBeVisible();
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/c10-authoring.spec.ts:30:90
+
+    Error Context: ../../../../../tmp/ace-s223-c10-protocol5/c10-authoring-C10-Brick-la-21188-d-exports-both-vocabularies/error-context.md
+
+  1 failed
+    tests/browser/c10-authoring.spec.ts:12:1 › C10 Brick lab creates one physical AHU identity, contains a fan, maps boundaries and exports both vocabularies 

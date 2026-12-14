@@ -8,6 +8,22 @@ use cdl_model::{
 use pid_model::{Diagnostic, ProjectDocument, Severity};
 use serde::Serialize;
 use ts_rs::TS;
+mod factory;
+mod finish;
+mod generic;
+mod generic_ports;
+mod graph_coherence;
+mod model_values;
+mod prepared;
+mod runtime;
+pub use prepared::{prepare_controls, PreparedControls};
+#[cfg(test)]
+mod fourth_pass_tests;
+mod runtime_types;
+mod si_boundary;
+pub use runtime::run_controls_graph;
+pub use runtime_types::{ControlRunRequest, ControlRunResult, ControlRunSample};
+pub use si_boundary::boundary_value;
 
 /// Generated control artifacts for the supported supply-air temperature loop.
 #[derive(Clone, Debug)]
@@ -40,6 +56,7 @@ pub struct PropertyBinding {
 
 fn diagnostic(code: &str, message: impl Into<String>, targets: Vec<String>) -> Diagnostic {
     Diagnostic {
+        layer: Some("control".into()),
         code: code.into(),
         severity: Severity::Error,
         message: message.into(),
@@ -54,20 +71,72 @@ fn graph_asks(graph: &s223_rdf::Graph, pattern: &str) -> bool {
     )
 }
 
+/// Generate control artifacts from graph Functions and explicit implementation/binding facts.
+/// The graph projection never reads embedded sourceProject JSON.
+pub fn generate_graph(graph: &s223_rdf::Graph) -> Result<ControlArtifacts, Vec<Diagnostic>> {
+    let projection = pid_model::project_graph(graph, None)?;
+    if !projection.control_diagnostics.is_empty() {
+        return Err(projection.control_diagnostics);
+    }
+    let mut output = generate(&projection.graph, &projection.document)?;
+    for binding in &mut output.bindings {
+        binding.function_id = projection.source_iri(&binding.function_id);
+        binding.property_id = projection.source_iri(&binding.property_id);
+    }
+    let source = output
+        .bindings
+        .iter()
+        .map(|b| {
+            format!(
+                "{} => {}.{} ({})",
+                b.property_id, b.function_id, b.port_name, b.direction
+            )
+        })
+        .collect::<Vec<_>>()
+        .join("\n");
+    output.document.root.meta.description = Some(source.clone());
+    output.cxf_json = cxf::to_json(&output.document)
+        .map_err(|e| vec![diagnostic("CxfSerialization", format!("{e:?}"), vec![])])?;
+    let comments = source
+        .lines()
+        .map(|line| format!("// S223 source: {}\n", line.replace(['\r', '\n'], " ")))
+        .collect::<String>();
+    output.modelica = comments + &output.modelica;
+    Ok(output)
+}
 /// Build a typed CDL composite from S223 Functions and editor property bindings.
 ///
-/// This first catalog supports only the app-local supply-air temperature controller mapped to
-/// the published CDL `LimPID` behavior. Unsupported functions or missing bindings are errors.
+/// Uses actual pinned CDL declarations and retains the private controller only for legacy documents.
+/// Unsupported functions, conflicting graph facts and missing bindings are diagnostics.
 pub fn generate(
     graph: &s223_rdf::Graph,
     project: &ProjectDocument,
 ) -> Result<ControlArtifacts, Vec<Diagnostic>> {
+    let application = graph
+        .application_union()
+        .map_err(|e| vec![diagnostic("ApplicationMetadata", e.to_string(), vec![])])?;
+    let graph = &application;
     let invalid = pid_model::validate(project)
         .into_iter()
         .filter(|diagnostic| diagnostic.severity == Severity::Error)
         .collect::<Vec<_>>();
     if !invalid.is_empty() {
         return Err(invalid);
+    }
+    if project
+        .function_blocks
+        .iter()
+        .any(|f| f.class_iri != s223_model::SUPPLY_AIR_CONTROL)
+        || project
+            .function_wires
+            .as_ref()
+            .is_some_and(|w| !w.is_empty())
+        || project
+            .function_blocks
+            .iter()
+            .any(|f| f.parameters.as_ref().is_some_and(|p| !p.is_empty()))
+    {
+        return generic::generate(graph, project);
     }
     let definition = s223_model::control_catalog()
         .into_iter()
@@ -86,101 +155,24 @@ pub fn generate(
         )]);
     }
     let mut diagnostics = Vec::new();
-    let mut library = cxf::core_library();
-    let aliases = cdl_blocks::legacy_catalog_classes(&library)
-        .map_err(|e| vec![diagnostic("CdlCatalog", e.to_string(), vec![])])?;
-    let pid_id: ClassId = definition.cdl_class_iri.as_str().into();
-    let pid = aliases
-        .into_iter()
-        .find(|c| c.id == pid_id)
-        .ok_or_else(|| {
-            vec![diagnostic(
-                "CdlCatalog",
-                "Pinned CDL LimPID interface is unavailable",
-                vec![],
-            )]
-        })?;
-    library.classes.insert(pid.id.clone(), pid);
+    let mut library = factory::library()?;
     let app_id: ClassId = definition.class_iri.as_str().into();
-    let mut app_class = BlockClass::new(definition.class_iri.clone(), BlockKind::Composite);
-    for spec in &definition.ports {
-        let direction = match spec.direction {
-            s223_model::ControlDirection::Input => Direction::Input,
-            s223_model::ControlDirection::Output => Direction::Output,
-        };
-        let mut connector = Connector::new(&spec.name, direction, DataType::Real);
-        connector.units = Units {
-            unit: Some(spec.unit.clone()),
-            quantity_kind: Some(spec.quantity_kind.clone()),
-            ..Units::default()
-        };
-        if direction == Direction::Input {
-            app_class.inputs.push(connector);
-        } else {
-            app_class.outputs.push(connector);
-        }
-    }
-    let app_body = app_class.body.as_mut().expect("application composite body");
-    let mut pid_instance = Instance::new("pid", pid_id.clone());
-    pid_instance.assignments = vec![
-        Assignment {
-            name: "k".into(),
-            value: Value::Real(0.5),
-            meta: Meta::default(),
-        },
-        Assignment {
-            name: "Ti".into(),
-            value: Value::Real(60.0),
-            meta: Meta::default(),
-        },
-        Assignment {
-            name: "yMin".into(),
-            value: Value::Real(0.0),
-            meta: Meta::default(),
-        },
-        Assignment {
-            name: "yMax".into(),
-            value: Value::Real(1.0),
-            meta: Meta::default(),
-        },
-        Assignment {
-            name: "reverseActing".into(),
-            value: Value::Boolean(false),
-            meta: Meta::default(),
-        },
-    ];
-    app_body.instances.push(pid_instance);
-    for (port, input) in [("u_s", true), ("u_m", true), ("y", false)] {
-        let endpoint = Endpoint::child("pid", port);
-        let boundary = Endpoint::boundary(port);
-        app_body.connections.push(Connection {
-            a: if input {
-                boundary.clone()
-            } else {
-                endpoint.clone()
-            },
-            b: if input { endpoint } else { boundary },
-            meta: Meta::default(),
-        });
-    }
-    library.classes.insert(app_id.clone(), app_class);
     let mut children = Vec::new();
     let mut wires = Vec::new();
     let mut bindings_out = Vec::new();
     for function in functions {
-        let f_iri = format!("urn:pid:{}:entity:{}", project.project.id, function.id);
+        let f_iri = pid_model::resource_iri(project, &function.id);
         let rdf_type = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
         let s223_function = "http://data.ashrae.org/standard223#Function";
         let function_type = format!("<{f_iri}> <{rdf_type}> <{s223_function}> .");
+        // Legacy authoring expands to the exact standard PID in canonical RDF.
+        // Retained application facts, if present, must still agree with that alias.
         let implementation = format!(
-            "<{f_iri}> <urn:ace:s223-portal:implementationClass> <{}> .",
+            "{{ <{f_iri}> <urn:ace:s223-portal:implementationClass> <{}> }} UNION {{ <{f_iri}> a <http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.PID> }}",
             function.class_iri
         );
-        let host_iri = format!(
-            "urn:pid:{}:entity:{}",
-            project.project.id, function.equipment
-        );
-        let host = format!("<{f_iri}> <urn:ace:s223-portal:hostedBy> <{host_iri}> .");
+        let host_iri = pid_model::resource_iri(project, &function.equipment);
+        let host = format!("{{ <{host_iri}> <{ns}executes> <{f_iri}> }} UNION {{ <{f_iri}> <urn:ace:s223-portal:hostedBy> <{host_iri}> }}", ns=s223_rdf::S223_NS);
         let conflicting_host = format!(
             "<{f_iri}> <urn:ace:s223-portal:hostedBy> ?host . FILTER(?host != <{host_iri}>)"
         );
@@ -224,7 +216,10 @@ pub fn generate(
             let s223_pattern = format!(
                 "<{f_iri}> <http://data.ashrae.org/standard223#{relation}> <{property_iri}> ."
             );
-            if !graph_asks(graph, &binding_pattern)
+            if (graph_asks(
+                graph,
+                &format!("<{f_iri}> <urn:ace:s223-portal:hasBinding> <{binding_iri}>"),
+            ) && !graph_asks(graph, &binding_pattern))
                 || graph_asks(graph, &conflict_pattern)
                 || !graph_asks(graph, &s223_pattern)
             {
@@ -238,6 +233,13 @@ pub fn generate(
                 ));
             }
             let property = project.properties.iter().find(|p| p.id == binding.property);
+            if let Some(property) = property {
+                if let Err(errors) =
+                    graph_coherence::binding(graph, project, function, binding, property, output)
+                {
+                    diagnostics.extend(errors);
+                }
+            }
             let Some(spec) = definition
                 .ports
                 .iter()
@@ -339,29 +341,17 @@ pub fn generate(
         library,
         root: Instance::new("control", root_class.id),
     };
-    let model_errors = cdl_model::validate(&document);
-    if !model_errors.is_empty() {
-        return Err(vec![diagnostic(
-            "InvalidCdlDocument",
-            format!("{model_errors:?}"),
-            vec![],
-        )]);
-    }
-    let cxf_json = cxf::to_json(&document)
-        .map_err(|e| vec![diagnostic("CxfSerialization", format!("{e:?}"), vec![])])?;
-    let modelica = cdl_modelica::to_modelica(&document)
-        .map_err(|e| vec![diagnostic("ModelicaLowering", e.0, vec![])])?;
-    // Compile against the published executor registry to ensure every emitted class is executable.
-    let registry = cdl_blocks::Registry::new(document.library.clone());
-    cdl_exec::Program::compile(&document, &registry)
-        .map_err(|e| vec![diagnostic("CdlCompile", e.to_string(), vec![])])?;
-    Ok(ControlArtifacts {
-        document,
-        cxf_json,
-        modelica,
-        bindings: bindings_out,
-    })
+    finish::artifacts(document, bindings_out)
 }
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+mod generic_tests;
+
+#[cfg(test)]
+mod sequence_tests;
+
+#[cfg(test)]
+mod unit_boundary_tests;

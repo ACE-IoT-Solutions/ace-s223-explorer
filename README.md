@@ -36,10 +36,10 @@ npm ci --prefix web
 npm run dev --prefix web
 ```
 
-Open the development URL printed by Vite. Load the reference model in Editor,
-compile and inspect the semantic report, then open Generated for graphics,
-fault detection, CDL exports, and simulation. Learning pages load without the
-semantic engine.
+Use **http://127.0.0.1:4191/** for the current local app. Vite uses this fixed port and fails if it is already occupied; update or restart that server rather than launching another app preview. Before using a production preview, build the current source. Historical comparison builds are retained on disk, with no separate app servers. In Workspace, choose a model example
+and use the Model pane to edit or compile it. The layer switcher opens HMI, Brick,
+Analytics, Simulation, Control and RDF. Learning pages load without the semantic
+engine.
 
 ## Verify
 
@@ -83,3 +83,5 @@ with the matching session ID is required before the portal confirms storage.
 The configured receiver uses version 1.2.0, the bound workbook, and only
 `spreadsheets.currentonly`; [actual delivery evidence](verification/receiver-live-delivery.json)
 records a readable acknowledgement and deduplicated retry.
+
+CDL/CXF inspection uses the published ACE CDL Explorer inspector, diagram engine and Vue viewer. See [shared CDL visualization](docs/shared-cdl-diagrams.md) for package versions and the boundary with S223 authoring and physical-system graphics.

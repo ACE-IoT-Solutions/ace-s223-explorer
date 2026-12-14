@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Task guide for using ACE S223 Explorer model files and evidence."><link rel="icon" href="./favicon.svg"><title>Agent guide · ACE S223 Explorer</title><script src="./appearance.js"></script>
+  <link rel="stylesheet" href="./ace/system.css">
+  <link rel="stylesheet" href="./ace-document.css"></head><body>
+<a class="document-skip" href="#main">Skip to content</a>
+<header class="document-header"><a class="document-brand" href="./#learn">S223 EXPLORER <span>BY ACE IoT</span></a>
+<nav aria-label="Portal"><a href="./#learn">Learn</a><a href="./#editor">Editor</a><a href="./#supported">Supported subset</a></nav></header>
+<main id="main" class="document-content card" tabindex="-1">
+<h1>Agent guide</h1><p>Use the model and its recorded evidence to answer building-model questions. A label or picture alone does not establish a semantic relationship.</p>
+<h2>Choose an exchange file</h2><ul><li><strong>Editor project JSON:</strong> preserve the complete document when editing. Use the <a href="./project-schema.json">generated project schema</a> for structural shape. Structural validity does not establish ontology conformance.</li><li><strong>S223 Turtle:</strong> inspect the asserted standards graph and its exact resource identifiers. Keep measurement location, physical containment and logical membership distinct.</li><li><strong>RDF datasets:</strong> retain named graphs when present. A plain Turtle export cannot represent named-graph application metadata. Check the available import/export controls before promising an editable round trip.</li></ul>
+<h2>Check a model</h2><ol><li>Open the project in the editor and compile it.</li><li>Inspect the diagnostics and semantic report, including completion, applicability, conformance and every reported severity.</li><li>Follow a diagnostic to the exact resource or connection point. Change the source model and compile again.</li><li>Record the model revision, pinned ontology basis, report and exact exported file used as evidence.</li></ol><p class="notice">A completed model check concerns the submitted graph under the selected profile. It does not certify installation, field measurements, commissioning or every SHACL feature.</p>
+<h2>Locate a measurement</h2><p>Follow the sensor's explicit observation location and the observed property's owner. A connection point identifies a particular interface. Containment in an air handler does not identify where a sensor measures.</p>
+<h2>Inspect generated views</h2><p>Generate views from the current model, then inspect their source identities and diagnostics. Brick projection, graphics, fault rules and control exports express different views of that source. Use <a href="./#supported">catalog coverage</a> to inspect represented classes. That vocabulary list does not establish a complete standalone recipe: consult the palette for direct, composite and contextual choices. Authoring support and executable simulation support are separate.</p>
+<h2>Run a supported experiment</h2><p>State boundary conditions and model assumptions, run simulation, and retain the request and per-property results. Unsupported topology or incomplete inputs require a diagnostic, rather than a fabricated result. Read the <a href="./model-basis.html">model basis</a> before interpreting a trend.</p>
+<h2>Learn and assess</h2><p>Lessons link terms to the glossary, show emitted source excerpts and explain worked examples. Follow a section's heading link to retain its exact location. Quiz progress stays in the browser; optional result delivery requires the displayed consent.</p>
+<h2>Check the captured proof</h2><p>The <a href="./evidence/index.html">independent-tool evidence index</a>
+links exact historical input files, reports and the <a href="./evidence/manifest.json">SHA256 manifest</a>.
+TopBraid runs SHACL-AF closure; Jena independently checks constraints over that closure.
+Published CXF reader validation, actual Buildings translation and executed SI unit
+interfaces have separate receipts. The <a href="./evidence/index.html#independent-physics">eight-case independent
+reference-balance execution</a> and <a href="./evidence/index.html#browser-behavior">actual browser behavior</a>
+are distinct: neither arbitrary-network transient agreement nor installed calibration
+is established. These snapshots do not certify a newer source,
+current hosted module, whole-plant equivalence or field calibration.</p>
+<h2>Machine-readable resources</h2><ul><li><a href="./capabilities.json">Declared capabilities and release metadata</a></li><li><a href="./supported-subset.json">Generated catalog coverage</a></li><li><a href="./project-schema.json">Project JSON Schema</a></li><li><a href="./llms.txt">Task index</a></li></ul>
+<section><h2>Authoring terminology</h2><p>An editor <strong>port</strong> is an endpoint record compiled to a ConnectionPoint. <strong>ObservationBinding</strong> is an application record relating sensor equipment, observation location and Property. These names are authoring terms, not additional Standard 223 vocabulary.</p></section></main>
+</body></html>

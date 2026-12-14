@@ -1,0 +1,10 @@
+file:///Users/acedrew/aceiot-projects/ace-s223-explorer/scripts/check-wasm.mjs:101
+    if(!Number.isFinite(expected)||!Number.isFinite(actual)||Math.abs(expected-actual)>1e-9+1e-10*Math.max(Math.abs(expected),Math.abs(actual))) throw new Error(`Native/WASM numeric mismatch at ${path}: ${expected} != ${actual}`);
+                                                                                                                                                       ^
+
+Error: Native/WASM numeric mismatch at simulation.waterEnergyBalanceResidualJ: 4.172325134277344e-7 != 4.76837158203125e-7
+    at compareValues (file:///Users/acedrew/aceiot-projects/ace-s223-explorer/scripts/check-wasm.mjs:101:152)
+    at compareValues (file:///Users/acedrew/aceiot-projects/ace-s223-explorer/scripts/check-wasm.mjs:107:44)
+    at file:///Users/acedrew/aceiot-projects/ace-s223-explorer/scripts/check-wasm.mjs:110:1
+
+Node.js v26.13.1

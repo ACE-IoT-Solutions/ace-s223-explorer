@@ -7,10 +7,10 @@ use pid_model::{Diagnostic, ProjectDocument};
 use s223_rdf::Graph;
 use std::collections::BTreeMap;
 
-const CP_AIR: f64 = 1006.0;
-const RHO_AIR: f64 = 1.2;
-const CP_WATER: f64 = 4182.0;
-const RHO_WATER: f64 = 998.0;
+pub(crate) const CP_AIR: f64 = 1006.0;
+pub(crate) const RHO_AIR: f64 = 1.2;
+pub(crate) const CP_WATER: f64 = 4182.0;
+pub(crate) const RHO_WATER: f64 = 998.0;
 
 /// Run a graph-derived composable thermal network using explicit flow assumptions.
 pub(super) fn simulate_network(
@@ -18,6 +18,7 @@ pub(super) fn simulate_network(
     graph: &Graph,
     request: &SimulationRequest,
     params: &NetworkParameters,
+    observer: &mut dyn FnMut(&Sample),
 ) -> Result<SimulationResult, Vec<Diagnostic>> {
     let Prepared {
         network,
@@ -28,6 +29,12 @@ pub(super) fn simulate_network(
         dt,
         count,
     } = prepare::prepare_network(project, graph, request, params)?;
+    let mut ducts = air_duct::Model::prepare(project, graph, &network, params)?;
+    let mixing = mixing_damper::Model::prepare(project, graph, &network, request, params)?;
+    let mut fan = fan::Model::prepare(project, &network, params, controller.as_ref())?;
+    let fan_multiplier = fan_fault::prepare(&network, params)?;
+    thermal_sources::validate(&network, params)?;
+    let faults = faults::Faults::prepare(project, graph, &network, params.faults.as_ref())?;
     let mut samples = Vec::new();
     let mut total_coil_heat = 0.0;
 
@@ -50,12 +57,19 @@ pub(super) fn simulate_network(
                     .iter()
                     .find(|p| p.id == b.property)
                     .map(|p| crate::PropertyTraceMetadata {
+                        unit_label: s223_model::qudt::unit_label(&p.unit).map(str::to_owned),
                         property_id: p.id.clone(),
                         owner_id: p.owner.clone(),
                         port: b.port.clone(),
                         unit: p.unit.clone(),
                         quantity_kind: p.quantity_kind.clone(),
-                        direction: if b.port == "y" {
+                        direction: if s223_model::resolved_control_port(
+                            &f.class_iri,
+                            f.parameters.as_ref(),
+                            &b.port,
+                        )
+                        .is_ok_and(|p| p.direction == s223_model::ControlDirection::Output)
+                        {
                             "output".into()
                         } else {
                             "input".into()
@@ -63,6 +77,10 @@ pub(super) fn simulate_network(
                     })
             })
         })
+        .chain(watch::metadata(project))
+        .map(|metadata| (metadata.property_id.clone(), metadata))
+        .collect::<BTreeMap<_, _>>()
+        .into_values()
         .collect::<Vec<_>>();
     let boundary_temperature = |role: &str| match role {
         "outdoor-air" => request.outdoor_air_c,
@@ -74,99 +92,117 @@ pub(super) fn simulate_network(
     let mut controller_commands = BTreeMap::new();
     let mut previous_step_coil_heat = 0.0;
     for step in 0..=count as usize {
+        let mut physical = fan.observations()?;
+        if let Some(ducts) = &ducts {
+            physical.extend(ducts.observations()?);
+        }
+        let mut running = network
+            .nodes
+            .iter()
+            .filter(|n| n.template == "fan" && n.medium == FlowMedium::Air)
+            .map(|n| (n.id.clone(), fan_multiplier > 0.))
+            .collect::<BTreeMap<_, _>>();
+        running.extend(fan.running());
+        physical.extend(watch::operating(project, &network, request, &running)?);
+        let mut step_assumptions = assumptions.clone();
         let mut property_values = BTreeMap::new();
-        for f in &project.function_blocks {
-            let prefix = format!("{}", s223_model::control_instance_name(&f.id));
-            for b in &f.bindings {
-                let prop = project
-                    .properties
-                    .iter()
-                    .find(|p| p.id == b.property)
-                    .ok_or_else(|| {
-                        vec![error(
-                            "MissingBoundProperty",
-                            "Control binding property does not exist",
-                            vec![f.id.clone(), b.property.clone()],
-                        )]
-                    })?;
-                let value = if b.port == "u_s" {
-                    prop.value
-                        .as_deref()
-                        .and_then(|v| v.parse::<f64>().ok())
-                        .filter(|v| v.is_finite())
-                        .ok_or_else(|| {
-                            vec![error(
-                                "MissingSetpointValue",
-                                "Setpoint must be finite numeric temperature",
-                                vec![prop.id.clone()],
-                            )]
-                        })?
-                } else if b.port == "u_m" {
-                    let (medium, node) = crate::topology::resolve_measurement_node(
-                        project, graph, &network, f, &prop.id,
-                    )?;
-                    let key = qualified(medium, &node);
-                    temperatures.get(&key).copied().ok_or_else(||vec![error("UnresolvedMeasurementLocation","Controller measurement property does not resolve to a flowing finite-volume node",vec![f.id.clone(),prop.id.clone(),key])])?
-                } else {
-                    controller_commands.get(&f.id).copied().unwrap_or(0.0)
-                };
-                if b.port != "y" {
-                    if let Some(state) = controller.as_mut() {
-                        state
-                            .set_input(
-                                &format!("{prefix}_{}", b.port),
-                                cdl_exec::Scalar::Real(value),
-                            )
-                            .map_err(|e| {
-                                vec![error("CdlInput", e.to_string(), vec![f.id.clone()])]
-                            })?;
-                    }
-                }
-                property_values.insert(prop.id.clone(), value);
-            }
+        let mut typed_values = BTreeMap::new();
+        if let Some(session) = controller.as_mut() {
+            let inputs = control_inputs::values(
+                session,
+                project,
+                graph,
+                &network,
+                &temperatures,
+                &faults,
+                &physical,
+            )?;
+            typed_values.extend(inputs.clone());
+            let output = session.step(dt, &inputs)?;
+            typed_values.extend(output.telemetry);
+            command_map = output.actuations;
+            controller_commands = session.actuator_commands(&command_map);
         }
-        {
-            if let Some(state) = controller.as_mut() {
-                state
-                    .step(dt)
-                    .map_err(|e| vec![error("CdlStep", e.to_string(), vec![])])?;
-            }
-        }
-        if let Some(state) = controller.as_mut() {
-            for f in &project.function_blocks {
-                let out = state
-                    .output(&format!("{}_y", s223_model::control_instance_name(&f.id)))
-                    .map_err(|e| vec![error("CdlOutput", e.to_string(), vec![f.id.clone()])])?;
-                let y = match out {
-                    cdl_exec::Scalar::Real(v) if v.is_finite() => v.clamp(0.0, 1.0),
-                    _ => {
-                        return Err(vec![error(
-                            "InvalidCdlOutput",
-                            "Controller y must be a finite Real value",
-                            vec![f.id.clone()],
-                        )])
-                    }
-                };
-                controller_commands.insert(f.id.clone(), y);
-                if let Some(binding) = f.bindings.iter().find(|b| b.port == "y") {
-                    property_values.insert(binding.property.clone(), y);
-                    if let Some(p) = project.properties.iter().find(|p| p.id == binding.property) {
-                        command_map.insert(p.owner.clone(), y);
-                    }
-                }
-            }
-        }
-        let flow = solve_all_flows(&network, &assumptions, &command_map)?;
-        samples.push(make_sample(
-            step as f64 * dt,
+        typed_values.extend(physical);
+        watch::sample(
+            project,
+            graph,
             &network,
             &temperatures,
-            &flow,
-            &property_values,
-            &controller_commands,
-            request,
-            previous_step_coil_heat,
-        ));
+            &faults,
+            &mut typed_values,
+        )?;
+        for (id, value) in &typed_values {
+            if let s223_model::ControlValue::Real(value) = value {
+                property_values.insert(id.clone(), *value);
+            }
+        }
+        let fan_speed = fan.apply(&typed_values, &mut step_assumptions, fan_multiplier)?;
+        let mut actual_dampers = if let Some(model) = &mixing {
+            model.apply(&typed_values, &mut step_assumptions, fan_speed)?
+        } else {
+            BTreeMap::new()
+        };
+        let actual_positions = faults.actual_positions(&command_map);
+        if fan_speed.is_none() {
+            fan_fault::apply(&network, &mut step_assumptions, fan_multiplier);
+        }
+        if let Some(ducts) = &mut ducts {
+            actual_dampers.extend(ducts.apply(
+                &network,
+                &typed_values,
+                &actual_positions,
+                fan_speed.unwrap_or(fan_multiplier),
+                dt,
+                request.outdoor_air_fraction,
+                &mut step_assumptions,
+            )?);
+            fan.set_pressure(ducts.pressure());
+            fan.set_speed(ducts.speed());
+            typed_values.extend(fan.observations()?);
+            typed_values.extend(ducts.observations()?);
+            for (id, value) in &typed_values {
+                if let s223_model::ControlValue::Real(value) = value {
+                    property_values.insert(id.clone(), *value);
+                }
+            }
+        }
+        let flow = solve_all_flows(&network, &step_assumptions, &actual_positions)?;
+        let running = network
+            .nodes
+            .iter()
+            .filter(|n| n.template == "fan" && n.medium == FlowMedium::Air)
+            .map(|n| {
+                (
+                    n.id.clone(),
+                    node_throughput(&network, &flow, FlowMedium::Air, &n.id) > 1e-9,
+                )
+            })
+            .collect();
+        typed_values.extend(watch::operating(project, &network, request, &running)?);
+        let output_stride = if params.control_timestep_seconds.is_some() {
+            (request.timestep_seconds / dt).round() as usize
+        } else {
+            1
+        };
+        if step % output_stride == 0 {
+            let mut sample = make_sample(
+                step as f64 * dt,
+                &network,
+                &temperatures,
+                &flow,
+                &property_values,
+                &controller_commands,
+                request,
+                previous_step_coil_heat,
+            );
+            sample.typed_control_values = typed_values;
+            sample.actual_valve_positions = actual_positions;
+            sample.actual_damper_positions = actual_dampers;
+            observer(&sample);
+            samples.push(sample);
+            previous_step_coil_heat = 0.;
+        }
         if step == count as usize {
             break;
         }
@@ -220,11 +256,9 @@ pub(super) fn simulate_network(
             let rate = q_out * cp + (-boundary).max(0.0) * cp;
             loss_rates.insert(key, rate / cap);
         }
-        for coil in project
-            .equipment
-            .iter()
-            .filter(|e| e.template == "water-coil")
-        {
+        for coil in project.equipment.iter().filter(|e| {
+            ["water-coil", "cooling-coil", "heating-coil"].contains(&e.template.as_str())
+        }) {
             let ma = node_throughput(&network, &flow, FlowMedium::Air, &coil.id);
             let mw = node_throughput(&network, &flow, FlowMedium::Water, &coil.id);
             let ua = params
@@ -257,6 +291,14 @@ pub(super) fn simulate_network(
         for _ in 0..substeps {
             let old = temperatures.clone();
             let mut heat = BTreeMap::<String, f64>::new();
+            thermal_sources::apply(
+                params,
+                &network,
+                &flow,
+                subdt,
+                &mut heat,
+                &mut boundary_by_node,
+            );
             for e in &network.edges {
                 let m = flow.edge_flows_kg_s[&e.id];
                 let (from, to) = if m >= 0.0 {
@@ -314,11 +356,9 @@ pub(super) fn simulate_network(
                     }
                 }
             }
-            for coil in project
-                .equipment
-                .iter()
-                .filter(|e| e.template == "water-coil")
-            {
+            for coil in project.equipment.iter().filter(|e| {
+                ["water-coil", "cooling-coil", "heating-coil"].contains(&e.template.as_str())
+            }) {
                 let a = qualified(FlowMedium::Air, &coil.id);
                 let w = qualified(FlowMedium::Water, &coil.id);
                 let (Some(ta), Some(tw)) = (old.get(&a), old.get(&w)) else {
@@ -381,9 +421,10 @@ pub(super) fn simulate_network(
             let mass = node_throughput(&network, &flow, FlowMedium::Water, &pump.id) * dt;
             total_mass += mass;
         }
-        previous_step_coil_heat = this_step_coil_heat;
+        previous_step_coil_heat += this_step_coil_heat;
     }
-    result::summarize(
+    let diagnostics = faults.assumptions(&command_map);
+    let mut result = result::summarize(
         project,
         request,
         result::RunLedger {
@@ -405,7 +446,9 @@ pub(super) fn simulate_network(
             metadata,
             command_map,
         },
-    )
+    )?;
+    result.diagnostics = diagnostics;
+    Ok(result)
 }
 
 mod parameters;
@@ -414,3 +457,27 @@ mod result;
 mod support;
 use prepare::Prepared;
 use support::*;
+
+mod control;
+mod control_inputs;
+mod control_paths;
+
+pub(crate) mod physics_support;
+
+mod watch;
+
+mod faults;
+
+mod thermal_sources;
+
+mod closed_circuit;
+mod fan;
+mod fan_fault;
+mod mixing_damper;
+
+mod air_duct;
+
+mod air_duct_paths;
+
+mod admission;
+pub(crate) use admission::check as admission;

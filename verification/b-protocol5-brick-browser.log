@@ -1,0 +1,49 @@
+
+Running 4 tests using 1 worker
+
+(node:2709) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/browser/brick-drag.spec.ts:10:1 › Brick overlay stays active and follows the current draft through drag, regeneration, undo, and redo (6.5s)
+  ✘  2 tests/browser/native-brick.spec.ts:3:1 › native Brick diagram collapses actual containers, exposes Points and expands exact members (6.9s)
+(node:2727) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 tests/browser/native-inspector.spec.ts:4:1 › native inspector offers authoritative port vocabulary and exact property observation location (698ms)
+  ✓  4 tests/browser/native-inspector.spec.ts:24:1 › Brick source navigation retains the active projection mode (2.2s)
+
+
+  1) tests/browser/native-brick.spec.ts:3:1 › native Brick diagram collapses actual containers, exposes Points and expands exact members 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.brick-diagram-svg').locator('.brick-diagram-node[data-source$=":zone"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.brick-diagram-svg').locator('.brick-diagram-node[data-source$=":zone"]') with timeout 5000ms
+      - waiting for locator('.brick-diagram-svg').locator('.brick-diagram-node[data-source$=":zone"]')
+
+
+       9 |  await expect(ahu).toBeVisible();await expect(svg.locator('.brick-diagram-node[data-source$=":fan"]')).toHaveCount(0);
+      10 |  await expect(svg.locator('.brick-diagram-node[data-source$=":vav"]')).toBeVisible();
+    > 11 |  await expect(svg.locator('.brick-diagram-node[data-source$=":zone"]')).toBeVisible();
+         |                                                                         ^
+      12 |  await expect(svg.locator('.brick-point-row').first()).toBeVisible();
+      13 |  const feeds=svg.locator('.brick-diagram-feed');expect(await feeds.count()).toBeGreaterThan(1);
+      14 |  expect(await feeds.locator('polyline:not(.feed-hit)').evaluateAll(lines=>lines.every(line=>{const p=(line.getAttribute('points')??'').split(' ').map(pair=>pair.split(',').map(Number));return p.length>=2&&p.every((point,i)=>!i||Math.abs(point[0]-p[i-1][0])<.01||Math.abs(point[1]-p[i-1][1])<.01)}))).toBe(true);
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/native-brick.spec.ts:11:73
+
+    Error Context: ../../../../../tmp/ace-s223-native-playwright/native-brick-native-Brick--83034-s-and-expands-exact-members/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../tmp/ace-s223-native-playwright/native-brick-native-Brick--83034-s-and-expands-exact-members/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../tmp/ace-s223-native-playwright/native-brick-native-Brick--83034-s-and-expands-exact-members/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/native-brick.spec.ts:3:1 › native Brick diagram collapses actual containers, exposes Points and expands exact members 
+  3 passed (17.1s)

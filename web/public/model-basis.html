@@ -4,27 +4,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Model basis · ACE S223 Explorer</title>
-  <style>
-    body { margin: 0; background: #11151d; color: #ecf0f6; font: 1rem/1.65 system-ui, sans-serif; }
-    main { max-width: 54rem; margin: auto; padding: 2rem 1.25rem 4rem; }
-    a { color: #a5efea; } h1, h2 { line-height: 1.2; } h2 { margin-top: 2.25rem; }
-    code { font-size: 1em; overflow-wrap: anywhere; } li { margin-bottom: .6rem; }
-    .basis { padding: 1rem; border-left: .25rem solid #c6da00; background: #1b2230; }
-  </style>
+  <script src="./appearance.js"></script>
+  <link rel="stylesheet" href="./ace/system.css">
+  <link rel="stylesheet" href="./ace-document.css">
 </head>
-<body><main>
+<body>
+<a class="document-skip" href="#main">Skip to content</a>
+<header class="document-header"><a class="document-brand" href="./#learn">S223 EXPLORER <span>BY ACE IoT</span></a>
+<nav aria-label="Portal"><a href="./#learn">Learn</a><a href="./#editor">Editor</a><a href="./#supported">Supported subset</a></nav></header>
+<main id="main" class="document-content card" tabindex="-1">
   <a href="./#learn/lesson-10">Return to the learning portal</a>
   <h1>How the reference model is evaluated</h1>
-  <p class="basis">Application model basis, reviewed 2026-12-02. These are the
+  <p class="basis">Application model basis, reviewed 2026-12-04. These are the
     explorer's declared methods and limits, not requirements quoted from an
     ASHRAE standard. The portal's Rust engine computes the results; the reference
     simulation is educational and is not an installed-building measurement.</p>
 
+  <p>Check the <a href="./evidence/index.html">captured evidence and SHA256 manifest</a>
+    for exact historical inputs, binaries and tool versions. These receipts do
+    not certify a newer source tree, current hosted module or installation.</p>
   <h2>Validation and inference</h2>
-  <p>The engine reads the pinned S223 ontology and its offline import closure.
+  <p>The engine reads the accepted open223.info publication of the Standard 223 model at the pinned commit and its offline import closure.
     Model nodes are selected for validation; ontology metadata is not treated as
     user equipment. The report keeps authored assertions, inferred additions and
-    validation findings distinct. It retains findings at every severity.</p>
+    validation findings distinct. It retains findings at every severity.
+    The <a href="./evidence/index.html#semantics">12-project independent comparison</a>
+    records TopBraid SHACL 1.4.4 global AF closure and exact native graph/finding
+    equivalence. Jena SHACL 5.2.0 checks constraints over that TopBraid closure;
+    it is not a second independent AF execution engine.</p>
   <ul>
     <li><code>complete</code> records whether evaluation completed. Parse errors,
       unsupported operations or exhausted inference limits do not become a passing report.</li>
@@ -35,6 +42,41 @@
       no violation; it does not hide warnings or rewrite conformance.</li>
   </ul>
 
+  <h2 id="brick-projection">Brick projection choices</h2>
+  <p>The projection separates internal leaf-flow adjacency from aggregate equipment
+    paths. Its default relationships and Turtle assert aggregate feeds, such as AHU
+    to VAV to served space; leafFlows retains the internal circuit. Each path keeps
+    its medium and source evidence. Complete mapped interfaces and Junction paths
+    are traversed; ambiguous or incompatible paths produce diagnostics.</p>
+  <p>Equipment composition uses Brick hasPart, System membership uses REC includes,
+    and spatial composition uses REC hasPart/isPartOf. A logical S223 Zone maps
+    to REC Zone, while its HVAC DomainSpace maps to REC HVACZone. These are declared projection
+    choices, rather than general class equivalences.</p>
+  <p>Properties become source-linked Sensor, Setpoint, Command or Parameter Points.
+    Their roles, quantities, media and precise locations determine supported classes.
+    Junction observations lift to containing equipment; actuator commands follow the
+    physical actuation target. Unmapped classes remain diagnostics. Source/native
+    and independent-validator evidence is separate from final browser and corpus
+    acceptance; a class recipe alone does not create a complete conforming assembly.
+    The <a href="./evidence/corpus/matrix.json">captured per-project matrix</a>
+    links exact S223 and Brick inputs and both engines' reports, including a
+    <a href="./evidence/negative/jena/result.json">rejected invalid Brick part</a>.</p>
+  <h2 id="independent-graphics">Independent generated P&amp;ID</h2>
+  <p>The authoring canvas and generated system diagram are separate drawings.
+    The generated P&amp;ID derives its topology, layout, engineering glyphs and
+    routes from RDF. Editor coordinates, authored route vertices and embedded
+    source-project layout are not placement inputs, including through compatibility
+    entrypoints. A move confined to the editor therefore does not change generated
+    placement when RDF is unchanged. Shared geometric routing utilities do not
+    imply shared positions.</p>
+  <p>The <a href="./evidence/index.html#browser-behavior">actual Chromium/RDF witness</a>
+    imports three conforming reference snapshots through the UI. Different editor
+    positions/waypoints preserve exact canonical default RDF and SVG; an authored
+    connection removal changes both and removes its exact source-IRI line.
+    Source-level layout invariance and native frame/route tests support that boundary. They do not establish that every current hosted diagram or
+    System-only case is correct; final rebuilt-module and browser checks remain
+    separate acceptance work. Exact connection-point identities still govern
+    connections and observation leaders in the generated diagram.</p>
   <h2>Air and water networks</h2>
   <p>The simulation derives physical nodes and connections from the validated
     S223 graph, following assembly connection-point mappings. Supported components
@@ -48,8 +90,8 @@
     conditions produce diagnostics rather than an arbitrary circulation rate.</p>
   <p>Water uses a linear constant-head conductance model:
     <code>q = g × (p_from − p_to + head)</code>. Relative connection resistance
-    determines conductance, and a physical valve's command reduces its incident
-    conductances to exactly zero when closed. The ideal pump head is calibrated
+    determines conductance, and a physical valve's command scales one canonical incident edge's
+    conductance to exactly zero when closed. The ideal pump head is calibrated
     from all-open rated circulation, or supplied explicitly for multiple pumps.
     Closing a parallel branch can redistribute flow while reducing total flow.
     These relative coefficients are not measured pressure-loss or pump-curve data.</p>
@@ -59,6 +101,11 @@
     Prescribed zones and water reservoirs have no finite-volume storage. Reverse connection flow uses its actual upstream temperature. The model does
     not estimate humidity, fan/pump mechanical heat, room loads or commissioned sequence behavior.</p>
 
+  <p>A separate <a href="./evidence/index.html#current-independent-physics">independent Modelica
+    execution of eight bounded cases for the resized13°C reference</a> uses published thermal stores,
+    convection and prescribed heat-flow components plus a linear hydraulic analogy.
+    It checks these declared balances, closure, partial flow and reverse transfer;
+    it does not establish arbitrary-network physics or measured pump curves.</p>
   <h2>Coil coupling and the control loop</h2>
   <p><code>coilConductanceRatio = UA / min(Cdot_air, Cdot_water)</code> is a
     dimensionless conductance ratio, not heat-exchanger effectiveness.
@@ -67,23 +114,90 @@
     <code>Q = UA × (T_air_bulk − T_water_bulk)</code>: positive heat leaves air
     for water; negative heat warms air from warmer water. Both balances use the
     same exchange with opposite signs.</p>
+  <h3>Two mixed tanks, not a counterflow exchanger</h3>
+  <p>Each coil fluid is a well-mixed finite volume. At steady state the heat
+    exchange is <code>Q = (T_air,in − T_water,in) / (1/C_air + 1/UA + 1/C_water)</code>,
+    where <code>C = mass flow × specific heat</code>. The air outlet is
+    <code>T_air,out = T_air,in − Q/C_air</code>. With
+    <code>r = UA/C_min</code>, the corresponding effectiveness is
+    <code>ε = 1 / (1 + C_min/C_max + 1/r)</code>. Even as UA tends to infinity,
+    this mixed-tank model is limited to <code>1 / (1 + C_min/C_max)</code>.
+    A counterflow heat-exchanger sizing formula has different assumptions and
+    must not be substituted for these equations. The
+    <a href="./evidence/current-physics/large-conductance-limit/result.json">actual independent
+    large-UA execution</a> approaches this ceiling; it is not a native arbitrary-high-UA
+    support claim.</p>
+  <h3>Reference supply-air target and declared coil capacity</h3>
+  <p>The current reference targets <strong>13 °C</strong>. Its explicit assumptions
+    mix 20% outdoor air at 30 °C with return air at 24 °C, giving 25.2 °C entering
+    air. The rated air and all-open water flows are 1 and 0.8 kg/s, with a 6 °C
+    water boundary. Thus <code>C_air = 1006 W/K</code>,
+    <code>C_water = 3345.6 W/K</code> and
+    <code>UA = 6 × C_min = 6036 W/K</code>. The mixed-volume balance above gives an
+    all-open outlet near <strong>12.12 °C</strong>, providing capacity headroom for
+    the 13 °C target. The long reference run is 14400 s; its PID uses the explicit
+    authored gains. Storage and sampling affect settling, not the steady capacity
+    ceiling. These are educational sizing assumptions, not a measured coil rating.</p>
+  <p>The <a href="./evidence/current-physics/result.json">current eight-case independent result</a>,
+    <a href="./evidence/current-physics/matrix.json">numeric matrix</a> and
+    <a href="./evidence/current-physics/provenance.json">actual tool/component provenance</a>
+    retain the exact assumptions and executed Modelica sources. At full opening,
+    the independent outlet is12.11528°C. In the regulated case the independent
+    continuous and native sampled models finish near13.00162°C and13.00161°C,
+    with intermediate valve commands. The separate6°C request saturates and is
+    unreachable. <a href="./evidence/current-physics/wasm/result.json">Actual WASM replay</a>
+    matches all eight captured native result traces for its recorded module;
+    this is distinct from native/continuous transient accuracy and does not
+    certify the currently hosted module or an installed system.</p>
+  <p>The <a href="./evidence/physics/matrix.json">archived independent Modelica
+    reference cases</a> describe the <strong>older</strong> 0.2 kg/s water,
+    669.12 W/K design, whose all-open outlet was about 20.02 °C. That design
+    regulated at 21 °C and could not reach 13 °C. Its recorded transient limits,
+    inputs, native module and independent tool identities remain historical
+    evidence; they must not be interpreted as a run of the newly sized reference.
+    Current native and independent checks are recorded separately. Neither design
+    establishes installed-building calibration or arbitrary-network accuracy.</p>
   <p>Each controller consumes its declared setpoint and measured-property
     bindings and drives its own physical valve's command property. Measurement
     locations follow graph observation, System member boundaries, and supported
     physical assembly mappings; AHU supply
-    is not silently replaced with downstream terminal temperature. Its
-    educational implementation is a composite built from published CDL blocks;
-    naming a Function alone would not supply this executable behavior.</p>
+    is not silently replaced with downstream terminal temperature. The
+    reference loop has generated CDL/CXF and Modelica representations; naming a
+    Function alone would not supply executable behavior. The source now pins the
+    published cdl-model, cdl-cxf, cdl-blocks and cdl-exec 0.2.0 crates. Native
+    registry and wiring checks are complemented by
+    <a href="./evidence/index.html#controls">actual published CXF reader and Buildings
+    translation receipts</a> for ten captured controls, including all four sequence
+    examples. Translation alone does not demonstrate closed-loop plant equivalence. Fan-pressure
+    runs require explicit rated fan-pressure assumptions and actual sensor feedback. A separate <a href="./evidence/index.html#units">actual Modelica
+    execution</a> checks scalar/vector SI temperature interfaces. Final source,
+    browser and deployment acceptance remain separate from these snapshots.</p>
   <p>The default AHU is physical S223 AirHandlingUnit Equipment containing its
     equipment and Junction components. Child ports map to the AHU's physical
     boundary ports. The simulator resolves these aliases to the component states,
     so the assembly adds no duplicate air or water storage compartment.</p>
 
+  <h2>Measured numerical limits</h2>
+  <p>The <a href="./evidence/current-physics/matrix.json">current13°C-design matrix</a>
+    reports a0.43222°C maximum all-node discrepancy at15s samples for the full-open
+    reference. The regulated continuous-versus-sampled comparison differs by up
+    to2.82664°C across modeled nodes; steady agreement does not imply exact
+    transient or closed-loop trajectory equivalence. The slow-storage case
+    separately demonstrates timestep refinement. Eight bounded perturbations
+    and two wrong-physics controls do not establish design-grade accuracy,
+    arbitrary-network behavior or installed-building calibration.</p>
+  <p>The <a href="./evidence/physics/basis.md">historical21°C-design basis</a>
+    retains its different measured limits:1.22078°C maximum all-node discrepancy
+    at15s and3.91437°C for the regulated continuous/sampled comparison. Those
+    older numbers describe the archived0.2kg/s,669.12W/K design, not the newly
+    sized0.8kg/s,6036W/K reference.</p>
   <h2>Interpreting results</h2>
   <p>Inspect the parameters, supported topology, controller bindings and mass/energy
     residuals alongside any plotted temperatures. Unsupported components or
     arrangements or inconsistent boundary inputs produce diagnostics rather than
-    invented trajectories. Inspect each bound property trace, connection flow,
+    invented trajectories. The <a href="./evidence/native-basis/economizer-parity.json">captured
+    economizer request</a> records explicit balanced outdoor/relief flows and native/WASM
+    trace parity; it also records unsupported Boiler and Chiller diagnostics. Inspect each bound property trace, connection flow,
     local conservation balance and named boundary exchange when comparing branches.
     Passing graph constraints does not establish physical calibration or design-grade prediction.</p>
   <p>For independent background, see the

@@ -1,0 +1,608 @@
+{
+  "cases": [
+    {
+      "case": "healthy",
+      "evaluation": {
+        "diagnostics": [
+          {
+            "code": "Guideline36PointBinding",
+            "layer": "analytics",
+            "message": "coolingEntering: required point absent",
+            "severity": "warning",
+            "targets": [
+              "urn:pid:guideline36-two-zone:entity:ahu"
+            ]
+          },
+          {
+            "code": "Guideline36PointBinding",
+            "layer": "analytics",
+            "message": "coolingLeaving: required point absent",
+            "severity": "warning",
+            "targets": [
+              "urn:pid:guideline36-two-zone:entity:ahu"
+            ]
+          },
+          {
+            "code": "Guideline36PointBinding",
+            "layer": "analytics",
+            "message": "heatingEntering: required point absent",
+            "severity": "warning",
+            "targets": [
+              "urn:pid:guideline36-two-zone:entity:ahu"
+            ]
+          },
+          {
+            "code": "Guideline36PointBinding",
+            "layer": "analytics",
+            "message": "heatingLeaving: required point absent",
+            "severity": "warning",
+            "targets": [
+              "urn:pid:guideline36-two-zone:entity:ahu"
+            ]
+          }
+        ],
+        "instances": [
+          {
+            "bindings": {
+              "cooling": "urn:pid:guideline36-two-zone:entity:cooling-valve-command",
+              "damper": "urn:pid:guideline36-two-zone:entity:outdoor-damper-command",
+              "ductPressure": "urn:pid:guideline36-two-zone:entity:duct-static-pressure",
+              "ductPressureSetpoint": "urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.ductStaticPressureSetpoint",
+              "fan": "urn:pid:guideline36-two-zone:entity:fan-running",
+              "fanSpeed": "urn:pid:guideline36-two-zone:entity:supply-fan-speed",
+              "heating": "urn:pid:guideline36-two-zone:entity:heating-valve-command",
+              "minimumDamperPosition": "urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.minimumOutdoorDamperPosition",
+              "minimumOutdoorAirflow": "urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.VEffAirOut_flow_min",
+              "mixed": "urn:pid:guideline36-two-zone:entity:mixed-temperature",
+              "occupied": "urn:pid:guideline36-two-zone:entity:occupied-proof",
+              "outdoor": "urn:pid:guideline36-two-zone:entity:outdoor-temperature",
+              "return": "urn:pid:guideline36-two-zone:entity:return-temperature",
+              "setpoint": "urn:pid:guideline36-two-zone:entity:supply-temp-setpoint",
+              "supply": "urn:pid:guideline36-two-zone:entity:supply-temp",
+              "supplyAirflow": "urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.VSumZonPri_flow.0.aggregate.value",
+              "zoneGroupMode:urn:pid:guideline36-two-zone:entity:system-operating-mode": "urn:pid:guideline36-two-zone:entity:system-operating-mode"
+            },
+            "configuration": "commonOutdoorDamper",
+            "diagnostics": [
+              {
+                "code": "Guideline36PointBinding",
+                "layer": "analytics",
+                "message": "coolingEntering: required point absent",
+                "severity": "warning",
+                "targets": [
+                  "urn:pid:guideline36-two-zone:entity:ahu"
+                ]
+              },
+              {
+                "code": "Guideline36PointBinding",
+                "layer": "analytics",
+                "message": "coolingLeaving: required point absent",
+                "severity": "warning",
+                "targets": [
+                  "urn:pid:guideline36-two-zone:entity:ahu"
+                ]
+              },
+              {
+                "code": "Guideline36PointBinding",
+                "layer": "analytics",
+                "message": "heatingEntering: required point absent",
+                "severity": "warning",
+                "targets": [
+                  "urn:pid:guideline36-two-zone:entity:ahu"
+                ]
+              },
+              {
+                "code": "Guideline36PointBinding",
+                "layer": "analytics",
+                "message": "heatingLeaving: required point absent",
+                "severity": "warning",
+                "targets": [
+                  "urn:pid:guideline36-two-zone:entity:ahu"
+                ]
+              }
+            ],
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "id": "urn:pid:guideline36-two-zone:entity:ahu:guideline36-afdd",
+            "modelValues": {
+              "coolingCoilPresent": 1.0,
+              "heatingCoilPresent": 1.0
+            }
+          }
+        ],
+        "parameters": {
+          "airflowError": 0.3,
+          "alarmDelaySeconds": 1800,
+          "averagingSeconds": 300,
+          "coolingEnteringErrorC": 3.0,
+          "coolingLeavingErrorC": 1.0,
+          "coolingSensorFanCorrectionC": 0.0,
+          "fanRiseC": 1.0,
+          "fanSpeedError": 0.05,
+          "heatingEnteringErrorC": 3.0,
+          "heatingLeavingErrorC": 1.0,
+          "heatingSensorFanCorrectionC": 0.0,
+          "maximumStateChanges": 7,
+          "minimumTemperatureDifferenceC": 6.0,
+          "mixedErrorC": 3.0,
+          "modeDelaySeconds": 1800,
+          "outdoorErrorC": 3.0,
+          "pointWindows": {},
+          "pressureErrorPa": 25.0,
+          "returnErrorC": 1.0,
+          "samplingSeconds": 60,
+          "supplyErrorC": 1.0,
+          "suppressedConditions": [],
+          "testModeDurationSeconds": 7200,
+          "testModeStartedAt": null
+        },
+        "relationship": "G36 AHU AFDD and NIST APAR share physical point bindings but have separate numbering, mode tables, uncertainties and persistence; neither result substitutes for the other.",
+        "results": [
+          {
+            "applicability": "applicable",
+            "conditionNumber": 1,
+            "explanation": "Condition not present",
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "label": "Duct pressure below setpoint at maximum fan speed",
+            "missing": [],
+            "state": "healthy",
+            "violationSeconds": 0
+          },
+          {
+            "applicability": "applicable",
+            "conditionNumber": 2,
+            "explanation": "Condition not present",
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "label": "Mixed air colder than outdoor and return air",
+            "missing": [],
+            "state": "healthy",
+            "violationSeconds": 0
+          },
+          {
+            "applicability": "applicable",
+            "conditionNumber": 3,
+            "explanation": "Condition not present",
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "label": "Mixed air warmer than outdoor and return air",
+            "missing": [],
+            "state": "healthy",
+            "violationSeconds": 0
+          },
+          {
+            "applicability": "applicable",
+            "conditionNumber": 4,
+            "explanation": "Condition not present",
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "label": "Frequent operating-state changes",
+            "missing": [],
+            "state": "healthy",
+            "violationSeconds": 0
+          },
+          {
+            "applicability": "notApplicable",
+            "conditionNumber": 5,
+            "explanation": "Condition excluded in operating state 3",
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "label": "Insufficient temperature rise during heating",
+            "missing": [],
+            "state": "unknown",
+            "violationSeconds": 0
+          },
+          {
+            "applicability": "notApplicable",
+            "conditionNumber": 6,
+            "explanation": "Condition excluded in operating state 3",
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "label": "Outdoor air fraction differs from its minimum target",
+            "missing": [],
+            "state": "unknown",
+            "violationSeconds": 0
+          },
+          {
+            "applicability": "notApplicable",
+            "conditionNumber": 7,
+            "explanation": "Condition excluded in operating state 3",
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "label": "Supply air below setpoint at maximum heating",
+            "missing": [],
+            "state": "unknown",
+            "violationSeconds": 0
+          },
+          {
+            "applicability": "notApplicable",
+            "conditionNumber": 8,
+            "explanation": "Condition excluded in operating state 3",
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "label": "Unexpected supply-to-mixed air temperature difference",
+            "missing": [],
+            "state": "unknown",
+            "violationSeconds": 0
+          },
+          {
+            "applicability": "notApplicable",
+            "conditionNumber": 9,
+            "explanation": "Condition excluded in operating state 3",
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "label": "Outdoor air too warm for economizer-only cooling",
+            "missing": [],
+            "state": "unknown",
+            "violationSeconds": 0
+          },
+          {
+            "applicability": "applicable",
+            "conditionNumber": 10,
+            "explanation": "Condition not present",
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "label": "Mixed air differs from outdoor air at full outdoor intake",
+            "missing": [],
+            "state": "healthy",
+            "violationSeconds": 0
+          },
+          {
+            "applicability": "applicable",
+            "conditionNumber": 11,
+            "explanation": "Condition not present",
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "label": "Mechanical cooling active with cold outdoor air",
+            "missing": [],
+            "state": "healthy",
+            "violationSeconds": 0
+          },
+          {
+            "applicability": "applicable",
+            "conditionNumber": 12,
+            "explanation": "Condition not present",
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "label": "Unexpected temperature rise with heating off",
+            "missing": [],
+            "state": "healthy",
+            "violationSeconds": 0
+          },
+          {
+            "applicability": "applicable",
+            "conditionNumber": 13,
+            "explanation": "Condition not present",
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "label": "Supply air above setpoint at maximum cooling",
+            "missing": [],
+            "state": "healthy",
+            "violationSeconds": 0
+          },
+          {
+            "applicability": "notApplicable",
+            "conditionNumber": 14,
+            "explanation": "Condition excluded in operating state 3",
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "label": "Temperature drop across an inactive cooling coil",
+            "missing": [
+              "coolingEntering",
+              "coolingLeaving"
+            ],
+            "state": "unknown",
+            "violationSeconds": 0
+          },
+          {
+            "applicability": "unknown",
+            "conditionNumber": 15,
+            "explanation": "Required point evidence missing: heatingEntering, heatingLeaving",
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "label": "Temperature rise across an inactive heating coil",
+            "missing": [
+              "heatingEntering",
+              "heatingLeaving"
+            ],
+            "state": "unknown",
+            "violationSeconds": 0
+          }
+        ],
+        "source": "ASHRAE Guideline 36-2021, Addendum p (2024), §5.16.14 / Table5.16.14.7 (multi-zone AHU)"
+      },
+      "seriesCount": 101,
+      "simulationSamples": 961,
+      "sourcePin": "15943a442c232aea03161fa78e508d93a586108ccb84de1dab064042704295d0"
+    },
+    {
+      "case": "mixed-temperature-bias",
+      "evaluation": {
+        "diagnostics": [
+          {
+            "code": "Guideline36PointBinding",
+            "layer": "analytics",
+            "message": "coolingEntering: required point absent",
+            "severity": "warning",
+            "targets": [
+              "urn:pid:guideline36-two-zone:entity:ahu"
+            ]
+          },
+          {
+            "code": "Guideline36PointBinding",
+            "layer": "analytics",
+            "message": "coolingLeaving: required point absent",
+            "severity": "warning",
+            "targets": [
+              "urn:pid:guideline36-two-zone:entity:ahu"
+            ]
+          },
+          {
+            "code": "Guideline36PointBinding",
+            "layer": "analytics",
+            "message": "heatingEntering: required point absent",
+            "severity": "warning",
+            "targets": [
+              "urn:pid:guideline36-two-zone:entity:ahu"
+            ]
+          },
+          {
+            "code": "Guideline36PointBinding",
+            "layer": "analytics",
+            "message": "heatingLeaving: required point absent",
+            "severity": "warning",
+            "targets": [
+              "urn:pid:guideline36-two-zone:entity:ahu"
+            ]
+          }
+        ],
+        "instances": [
+          {
+            "bindings": {
+              "cooling": "urn:pid:guideline36-two-zone:entity:cooling-valve-command",
+              "damper": "urn:pid:guideline36-two-zone:entity:outdoor-damper-command",
+              "ductPressure": "urn:pid:guideline36-two-zone:entity:duct-static-pressure",
+              "ductPressureSetpoint": "urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.ductStaticPressureSetpoint",
+              "fan": "urn:pid:guideline36-two-zone:entity:fan-running",
+              "fanSpeed": "urn:pid:guideline36-two-zone:entity:supply-fan-speed",
+              "heating": "urn:pid:guideline36-two-zone:entity:heating-valve-command",
+              "minimumDamperPosition": "urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.minimumOutdoorDamperPosition",
+              "minimumOutdoorAirflow": "urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.VEffAirOut_flow_min",
+              "mixed": "urn:pid:guideline36-two-zone:entity:mixed-temperature",
+              "occupied": "urn:pid:guideline36-two-zone:entity:occupied-proof",
+              "outdoor": "urn:pid:guideline36-two-zone:entity:outdoor-temperature",
+              "return": "urn:pid:guideline36-two-zone:entity:return-temperature",
+              "setpoint": "urn:pid:guideline36-two-zone:entity:supply-temp-setpoint",
+              "supply": "urn:pid:guideline36-two-zone:entity:supply-temp",
+              "supplyAirflow": "urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.VSumZonPri_flow.0.aggregate.value",
+              "zoneGroupMode:urn:pid:guideline36-two-zone:entity:system-operating-mode": "urn:pid:guideline36-two-zone:entity:system-operating-mode"
+            },
+            "configuration": "commonOutdoorDamper",
+            "diagnostics": [
+              {
+                "code": "Guideline36PointBinding",
+                "layer": "analytics",
+                "message": "coolingEntering: required point absent",
+                "severity": "warning",
+                "targets": [
+                  "urn:pid:guideline36-two-zone:entity:ahu"
+                ]
+              },
+              {
+                "code": "Guideline36PointBinding",
+                "layer": "analytics",
+                "message": "coolingLeaving: required point absent",
+                "severity": "warning",
+                "targets": [
+                  "urn:pid:guideline36-two-zone:entity:ahu"
+                ]
+              },
+              {
+                "code": "Guideline36PointBinding",
+                "layer": "analytics",
+                "message": "heatingEntering: required point absent",
+                "severity": "warning",
+                "targets": [
+                  "urn:pid:guideline36-two-zone:entity:ahu"
+                ]
+              },
+              {
+                "code": "Guideline36PointBinding",
+                "layer": "analytics",
+                "message": "heatingLeaving: required point absent",
+                "severity": "warning",
+                "targets": [
+                  "urn:pid:guideline36-two-zone:entity:ahu"
+                ]
+              }
+            ],
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "id": "urn:pid:guideline36-two-zone:entity:ahu:guideline36-afdd",
+            "modelValues": {
+              "coolingCoilPresent": 1.0,
+              "heatingCoilPresent": 1.0
+            }
+          }
+        ],
+        "parameters": {
+          "airflowError": 0.3,
+          "alarmDelaySeconds": 1800,
+          "averagingSeconds": 300,
+          "coolingEnteringErrorC": 3.0,
+          "coolingLeavingErrorC": 1.0,
+          "coolingSensorFanCorrectionC": 0.0,
+          "fanRiseC": 1.0,
+          "fanSpeedError": 0.05,
+          "heatingEnteringErrorC": 3.0,
+          "heatingLeavingErrorC": 1.0,
+          "heatingSensorFanCorrectionC": 0.0,
+          "maximumStateChanges": 7,
+          "minimumTemperatureDifferenceC": 6.0,
+          "mixedErrorC": 3.0,
+          "modeDelaySeconds": 1800,
+          "outdoorErrorC": 3.0,
+          "pointWindows": {},
+          "pressureErrorPa": 25.0,
+          "returnErrorC": 1.0,
+          "samplingSeconds": 60,
+          "supplyErrorC": 1.0,
+          "suppressedConditions": [],
+          "testModeDurationSeconds": 7200,
+          "testModeStartedAt": null
+        },
+        "relationship": "G36 AHU AFDD and NIST APAR share physical point bindings but have separate numbering, mode tables, uncertainties and persistence; neither result substitutes for the other.",
+        "results": [
+          {
+            "applicability": "applicable",
+            "conditionNumber": 1,
+            "explanation": "Condition not present",
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "label": "Duct pressure below setpoint at maximum fan speed",
+            "missing": [],
+            "state": "healthy",
+            "violationSeconds": 0
+          },
+          {
+            "applicability": "applicable",
+            "conditionNumber": 2,
+            "explanation": "Condition not present",
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "label": "Mixed air colder than outdoor and return air",
+            "missing": [],
+            "state": "healthy",
+            "violationSeconds": 0
+          },
+          {
+            "applicability": "applicable",
+            "conditionNumber": 3,
+            "explanation": "Condition persisted through alarm delay",
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "label": "Mixed air warmer than outdoor and return air",
+            "missing": [],
+            "state": "fault",
+            "violationSeconds": 12600
+          },
+          {
+            "applicability": "applicable",
+            "conditionNumber": 4,
+            "explanation": "Condition not present",
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "label": "Frequent operating-state changes",
+            "missing": [],
+            "state": "healthy",
+            "violationSeconds": 0
+          },
+          {
+            "applicability": "notApplicable",
+            "conditionNumber": 5,
+            "explanation": "Condition excluded in operating state 3",
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "label": "Insufficient temperature rise during heating",
+            "missing": [],
+            "state": "unknown",
+            "violationSeconds": 0
+          },
+          {
+            "applicability": "notApplicable",
+            "conditionNumber": 6,
+            "explanation": "Condition excluded in operating state 3",
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "label": "Outdoor air fraction differs from its minimum target",
+            "missing": [
+              "outdoorFraction"
+            ],
+            "state": "unknown",
+            "violationSeconds": 0
+          },
+          {
+            "applicability": "notApplicable",
+            "conditionNumber": 7,
+            "explanation": "Condition excluded in operating state 3",
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "label": "Supply air below setpoint at maximum heating",
+            "missing": [],
+            "state": "unknown",
+            "violationSeconds": 0
+          },
+          {
+            "applicability": "notApplicable",
+            "conditionNumber": 8,
+            "explanation": "Condition excluded in operating state 3",
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "label": "Unexpected supply-to-mixed air temperature difference",
+            "missing": [],
+            "state": "unknown",
+            "violationSeconds": 0
+          },
+          {
+            "applicability": "notApplicable",
+            "conditionNumber": 9,
+            "explanation": "Condition excluded in operating state 3",
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "label": "Outdoor air too warm for economizer-only cooling",
+            "missing": [],
+            "state": "unknown",
+            "violationSeconds": 0
+          },
+          {
+            "applicability": "applicable",
+            "conditionNumber": 10,
+            "explanation": "Condition persisted through alarm delay",
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "label": "Mixed air differs from outdoor air at full outdoor intake",
+            "missing": [],
+            "state": "fault",
+            "violationSeconds": 12600
+          },
+          {
+            "applicability": "applicable",
+            "conditionNumber": 11,
+            "explanation": "Condition not present",
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "label": "Mechanical cooling active with cold outdoor air",
+            "missing": [],
+            "state": "healthy",
+            "violationSeconds": 0
+          },
+          {
+            "applicability": "applicable",
+            "conditionNumber": 12,
+            "explanation": "Condition not present",
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "label": "Unexpected temperature rise with heating off",
+            "missing": [],
+            "state": "healthy",
+            "violationSeconds": 0
+          },
+          {
+            "applicability": "applicable",
+            "conditionNumber": 13,
+            "explanation": "Condition not present",
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "label": "Supply air above setpoint at maximum cooling",
+            "missing": [],
+            "state": "healthy",
+            "violationSeconds": 0
+          },
+          {
+            "applicability": "notApplicable",
+            "conditionNumber": 14,
+            "explanation": "Condition excluded in operating state 3",
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "label": "Temperature drop across an inactive cooling coil",
+            "missing": [
+              "coolingEntering",
+              "coolingLeaving"
+            ],
+            "state": "unknown",
+            "violationSeconds": 0
+          },
+          {
+            "applicability": "unknown",
+            "conditionNumber": 15,
+            "explanation": "Required point evidence missing: heatingEntering, heatingLeaving",
+            "handlerId": "urn:pid:guideline36-two-zone:entity:ahu",
+            "label": "Temperature rise across an inactive heating coil",
+            "missing": [
+              "heatingEntering",
+              "heatingLeaving"
+            ],
+            "state": "unknown",
+            "violationSeconds": 0
+          }
+        ],
+        "source": "ASHRAE Guideline 36-2021, Addendum p (2024), §5.16.14 / Table5.16.14.7 (multi-zone AHU)"
+      },
+      "seriesCount": 101,
+      "simulationSamples": 961,
+      "sourcePin": "15943a442c232aea03161fa78e508d93a586108ccb84de1dab064042704295d0"
+    }
+  ],
+  "scope": "Actual4hsourcecontrolledphysicaltrends, healthy and injected10degCmixedsensorbias; functional agent verification, human Addendum-p text approval remains open.",
+  "status": "pass"
+}

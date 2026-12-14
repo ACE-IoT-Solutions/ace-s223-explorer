@@ -1,170 +1,482 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "pid-project-v1.schema.json",
-  "title": "P&ID project v1",
-  "type": "object",
-  "additionalProperties": false,
-  "required": [
-    "schema",
-    "project",
-    "equipment",
-    "connections",
-    "zones",
-    "properties",
-    "sensors",
-    "functionBlocks",
-    "brickContainers"
-  ],
-  "properties": {
-    "schema": {
-      "const": "pid-project-v1"
-    },
-    "project": {
-      "$ref": "#/$defs/project"
-    },
-    "equipment": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/equipment"
-      }
-    },
-    "connections": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/connection"
-      }
-    },
-    "zones": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/named"
-      }
-    },
-    "properties": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/property"
-      }
-    },
-    "sensors": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/sensor"
-      }
-    },
-    "functionBlocks": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/functionBlock"
-      }
-    },
-    "brickContainers": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/container"
-      }
-    },
-    "systems": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/system"
-      }
-    }
-  },
+  "$id": "https://ace-iot-solutions.github.io/ace-s223-explorer/project-schema.json",
+  "title": "ACE S223 editor project",
+  "description": "Structural serialization schema generated from the Rust contract. This is not an ontology or SHACL conformance check.",
+  "$ref": "#/$defs/ProjectDocument",
   "$defs": {
-    "id": {
-      "type": "string",
-      "pattern": "^[A-Za-z][A-Za-z0-9._~-]*$"
-    },
-    "project": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "id",
-        "name"
-      ],
-      "properties": {
-        "id": {
-          "$ref": "#/$defs/id"
-        },
-        "name": {
-          "type": "string"
-        }
-      }
-    },
-    "point": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "x",
-        "y"
-      ],
-      "properties": {
-        "x": {
-          "type": "number"
-        },
-        "y": {
-          "type": "number"
-        }
-      }
-    },
-    "port": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "id",
-        "medium",
-        "role"
-      ],
-      "properties": {
-        "id": {
-          "$ref": "#/$defs/id"
-        },
-        "medium": {
+    "Severity": {
+      "anyOf": [
+        {
+          "const": "error",
           "type": "string"
         },
-        "role": {
-          "enum": [
-            "inlet",
-            "outlet",
-            "bidirectional"
-          ]
+        {
+          "const": "warning",
+          "type": "string"
         },
-        "mapsTo": {
+        {
+          "const": "info",
+          "type": "string"
+        }
+      ]
+    },
+    "ImportResult": {
+      "type": "object",
+      "properties": {
+        "project": {
           "anyOf": [
             {
-              "$ref": "#/$defs/endpoint"
+              "$ref": "#/$defs/ProjectDocument"
             },
             {
               "type": "null"
             }
           ]
         },
-        "boundaryRole": {
-          "enum": [
-            "outdoor-air",
-            "return-air",
-            "supply-air",
-            "exhaust-air",
-            null
+        "turtle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
           ]
+        },
+        "dataset": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Diagnostic"
+          }
         }
-      }
-    },
-    "equipment": {
-      "type": "object",
-      "additionalProperties": false,
+      },
       "required": [
-        "id",
-        "template",
-        "name",
-        "layout",
-        "brickContainer",
-        "ports"
+        "diagnostics"
       ],
+      "additionalProperties": false
+    },
+    "Diagnostic": {
+      "type": "object",
+      "properties": {
+        "layer": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "message": {
+          "type": "string"
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message",
+        "targets"
+      ],
+      "additionalProperties": false
+    },
+    "ProjectDocument": {
+      "type": "object",
+      "properties": {
+        "generatedControls": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/GeneratedControlSource"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "designValues": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/DesignValueBinding"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "schema": {
+          "type": "string"
+        },
+        "project": {
+          "$ref": "#/$defs/ProjectMeta"
+        },
+        "rdfSource": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RdfSource"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "equipment": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Equipment"
+          }
+        },
+        "connections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Connection"
+          }
+        },
+        "zones": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Zone"
+          }
+        },
+        "properties": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Property"
+          }
+        },
+        "sensors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Sensor"
+          }
+        },
+        "functionBlocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FunctionBlock"
+          }
+        },
+        "functionWires": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FunctionWire"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "brickGroups": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/BrickGroup"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "brickContainers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BrickContainer"
+          }
+        },
+        "legacyBrickGroups": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/BrickContainer"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "semanticZones": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/SemanticZone"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "systems": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/System"
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "project",
+        "equipment",
+        "connections",
+        "zones",
+        "properties",
+        "sensors",
+        "functionBlocks",
+        "brickContainers"
+      ],
+      "additionalProperties": false
+    },
+    "DesignValueBinding": {
+      "type": "object",
+      "properties": {
+        "property": {
+          "type": "string"
+        },
+        "keys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "property",
+        "keys"
+      ],
+      "additionalProperties": false
+    },
+    "GeneratedControlSource": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "sequenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sourceHash": {
+          "type": "string"
+        },
+        "inputProperties": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "outputProperties": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "functionIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "propertyIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "wireIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "modelFingerprint": {
+          "type": "string"
+        },
+        "detached": {
+          "type": "boolean"
+        },
+        "suspended": {
+          "type": "boolean"
+        },
+        "suspensionDiagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Diagnostic"
+          }
+        }
+      },
+      "required": [
+        "owner",
+        "sequenceIds",
+        "sourceHash",
+        "inputProperties",
+        "outputProperties",
+        "functionIds",
+        "propertyIds",
+        "wireIds",
+        "modelFingerprint",
+        "detached"
+      ],
+      "additionalProperties": false
+    },
+    "NumericDesignValue": {
+      "type": "object",
+      "properties": {
+        "iri": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "iri",
+        "label",
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "ProjectMeta": {
+      "type": "object",
       "properties": {
         "id": {
-          "$ref": "#/$defs/id"
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "RdfSource": {
+      "type": "object",
+      "properties": {
+        "dataset": {
+          "type": "string"
+        },
+        "baseline": {
+          "type": "string"
+        },
+        "resources": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "dataset",
+        "baseline",
+        "resources"
+      ],
+      "additionalProperties": false
+    },
+    "BrickGroup": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "classIri": {
+          "type": "string"
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "classIri",
+        "members"
+      ],
+      "additionalProperties": false
+    },
+    "Equipment": {
+      "type": "object",
+      "properties": {
+        "physicalLocation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "roles": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "brickClassIri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
         },
         "template": {
           "type": "string"
@@ -172,273 +484,1216 @@
         "name": {
           "type": "string"
         },
+        "containedIn": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "actuates": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "layout": {
-          "$ref": "#/$defs/point"
+          "$ref": "#/$defs/Point"
         },
         "brickContainer": {
-          "type": [
-            "string",
-            "null"
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "ports": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/port"
+            "$ref": "#/$defs/Port"
           }
-        },
-        "containedIn": {
+        }
+      },
+      "required": [
+        "id",
+        "template",
+        "name",
+        "layout",
+        "ports"
+      ],
+      "additionalProperties": false
+    },
+    "Port": {
+      "type": "object",
+      "properties": {
+        "isOptional": {
           "anyOf": [
             {
-              "$ref": "#/$defs/id"
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pairedWith": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "medium": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "boundaryRole": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "semanticRole": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "isBoundary": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mapsTo": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Endpoint"
             },
             {
               "type": "null"
             }
           ]
         }
-      }
+      },
+      "required": [
+        "id",
+        "medium",
+        "role"
+      ],
+      "additionalProperties": false
     },
-    "endpoint": {
+    "Endpoint": {
       "type": "object",
-      "additionalProperties": false,
+      "properties": {
+        "equipment": {
+          "type": "string"
+        },
+        "port": {
+          "type": "string"
+        }
+      },
       "required": [
         "equipment",
         "port"
       ],
-      "properties": {
-        "equipment": {
-          "$ref": "#/$defs/id"
-        },
-        "port": {
-          "$ref": "#/$defs/id"
-        }
-      }
+      "additionalProperties": false
     },
-    "connection": {
+    "Connection": {
       "type": "object",
-      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "from": {
+          "$ref": "#/$defs/Endpoint"
+        },
+        "to": {
+          "$ref": "#/$defs/Endpoint"
+        },
+        "branches": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Endpoint"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "route": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Point"
+          }
+        }
+      },
       "required": [
         "id",
         "from",
         "to",
         "route"
       ],
-      "properties": {
-        "id": {
-          "$ref": "#/$defs/id"
-        },
-        "from": {
-          "$ref": "#/$defs/endpoint"
-        },
-        "to": {
-          "$ref": "#/$defs/endpoint"
-        },
-        "route": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/point"
-          }
-        }
-      }
+      "additionalProperties": false
     },
-    "named": {
+    "Zone": {
       "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "id",
-        "name"
-      ],
       "properties": {
-        "id": {
-          "$ref": "#/$defs/id"
-        },
-        "name": {
-          "type": "string"
+        "containedIn": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "airSpace": {
           "anyOf": [
             {
-              "$ref": "#/$defs/id"
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "Point": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    "Property": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "owner": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "quantityKind": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "enumerationKind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "enumerationValue": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "aspects": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "behavior": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ofMedium": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ofSubstance": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "externalReferences": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ExternalReference"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "setpoint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "deadband": {
+          "anyOf": [
+            {
+              "type": "string"
             },
             {
               "type": "null"
             }
           ]
         }
-      }
-    },
-    "property": {
-      "type": "object",
-      "additionalProperties": false,
+      },
       "required": [
         "id",
         "owner",
-        "name",
-        "quantityKind",
-        "unit",
-        "value"
+        "name"
       ],
+      "additionalProperties": false
+    },
+    "Sensor": {
+      "type": "object",
       "properties": {
+        "observationLocation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "referenceLocation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "id": {
-          "$ref": "#/$defs/id"
-        },
-        "owner": {
-          "$ref": "#/$defs/id"
-        },
-        "name": {
           "type": "string"
         },
-        "quantityKind": {
-          "type": "string",
-          "format": "uri"
+        "equipment": {
+          "type": "string"
         },
-        "unit": {
-          "type": "string",
-          "format": "uri"
+        "observes": {
+          "type": "string"
         },
-        "value": {
-          "type": [
-            "string",
-            "null"
-          ]
+        "property": {
+          "type": "string"
         }
-      }
-    },
-    "sensor": {
-      "type": "object",
-      "additionalProperties": false,
+      },
       "required": [
         "id",
         "equipment",
         "observes",
         "property"
       ],
+      "additionalProperties": false
+    },
+    "FunctionBlock": {
+      "type": "object",
       "properties": {
         "id": {
-          "$ref": "#/$defs/id"
-        },
-        "equipment": {
-          "$ref": "#/$defs/id"
-        },
-        "observes": {
-          "$ref": "#/$defs/id"
-        },
-        "property": {
-          "$ref": "#/$defs/id"
-        }
-      }
-    },
-    "binding": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "port",
-        "property"
-      ],
-      "properties": {
-        "port": {
           "type": "string"
         },
-        "property": {
-          "$ref": "#/$defs/id"
-        }
-      }
-    },
-    "functionBlock": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "id",
-        "equipment",
-        "classIri",
-        "bindings"
-      ],
-      "properties": {
-        "id": {
-          "$ref": "#/$defs/id"
-        },
         "equipment": {
-          "$ref": "#/$defs/id"
+          "type": "string"
         },
         "classIri": {
-          "type": "string",
-          "format": "uri"
+          "type": "string"
         },
         "bindings": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/binding"
-          }
-        }
-      }
-    },
-    "container": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "id",
-        "brickClassIri",
-        "name",
-        "members"
-      ],
-      "properties": {
-        "id": {
-          "$ref": "#/$defs/id"
-        },
-        "brickClassIri": {
-          "type": "string",
-          "format": "uri"
-        },
-        "name": {
-          "type": "string"
-        },
-        "members": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/id"
-          }
-        }
-      }
-    },
-    "system": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "id",
-        "name",
-        "members"
-      ],
-      "properties": {
-        "id": {
-          "$ref": "#/$defs/id"
-        },
-        "name": {
-          "type": "string"
-        },
-        "members": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/id"
+            "$ref": "#/$defs/Binding"
           }
         },
-        "boundaryConnectionPoints": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/endpoint"
-          }
-        },
-        "assemblyEquipmentId": {
+        "layout": {
           "anyOf": [
             {
-              "$ref": "#/$defs/id"
+              "$ref": "#/$defs/Point"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parameters": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/ControlValue"
+              }
             },
             {
               "type": "null"
             }
           ]
         }
-      }
+      },
+      "required": [
+        "id",
+        "equipment",
+        "classIri",
+        "bindings"
+      ],
+      "additionalProperties": false
+    },
+    "Binding": {
+      "type": "object",
+      "properties": {
+        "port": {
+          "type": "string"
+        },
+        "property": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "port",
+        "property"
+      ],
+      "additionalProperties": false
+    },
+    "ControlEndpoint": {
+      "type": "object",
+      "properties": {
+        "functionId": {
+          "type": "string"
+        },
+        "port": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "functionId",
+        "port"
+      ],
+      "additionalProperties": false
+    },
+    "FunctionWire": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "from": {
+          "$ref": "#/$defs/ControlEndpoint"
+        },
+        "to": {
+          "$ref": "#/$defs/ControlEndpoint"
+        },
+        "property": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "from",
+        "to"
+      ],
+      "additionalProperties": false
+    },
+    "ControlValue": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "real",
+              "type": "string"
+            },
+            "value": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "type",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "integer",
+              "type": "string"
+            },
+            "value": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "type",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "boolean",
+              "type": "string"
+            },
+            "value": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "type",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "string",
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "enumeration",
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "array",
+              "type": "string"
+            },
+            "value": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ControlValue"
+              }
+            }
+          },
+          "required": [
+            "type",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "expression",
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "value"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "ControlParameter": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "dataType": {
+          "type": "string"
+        },
+        "enumerationType": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "enumerationMembers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "defaultValue": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ControlValue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dimensions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quantityKind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "dataType",
+        "enumerationMembers",
+        "dimensions"
+      ],
+      "additionalProperties": false
+    },
+    "BrickContainer": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "brickClassIri": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "brickClassIri",
+        "name",
+        "members"
+      ],
+      "additionalProperties": false
+    },
+    "System": {
+      "type": "object",
+      "properties": {
+        "brickClassIri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "layout": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Point"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "boundaryConnectionPoints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Endpoint"
+          }
+        },
+        "assemblyEquipmentId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "members",
+        "boundaryConnectionPoints"
+      ],
+      "additionalProperties": false
+    },
+    "SemanticZone": {
+      "type": "object",
+      "properties": {
+        "brickClassIri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "layout": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Point"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "domain": {
+          "type": "string"
+        },
+        "domainSpaces": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "domain",
+        "domainSpaces"
+      ],
+      "additionalProperties": false
+    },
+    "ExternalReference": {
+      "type": "object",
+      "properties": {
+        "deviceIdentifier": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "objectIdentifier": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "propertyIdentifier": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "deviceName": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "objectName": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "propertyArrayIndex": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "priorityForWriting": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "BrickPreset": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "classIri": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "semanticClassIri": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "template": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "memberKind": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "classIri",
+        "label",
+        "semanticClassIri",
+        "kind",
+        "memberKind"
+      ],
+      "additionalProperties": false
+    },
+    "EquipmentTemplate": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "s223_class": {
+          "type": "string"
+        },
+        "authoringAvailable": {
+          "type": "boolean"
+        },
+        "availabilityReason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "equipmentRoles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pairedPorts": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2,
+            "items": false
+          }
+        },
+        "sensor": {
+          "type": "boolean"
+        },
+        "requiresReferenceLocation": {
+          "type": "boolean"
+        },
+        "quantityKinds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ports": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PortTemplate"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "s223_class",
+        "authoringAvailable",
+        "equipmentRoles",
+        "pairedPorts",
+        "sensor",
+        "requiresReferenceLocation",
+        "quantityKinds",
+        "ports"
+      ],
+      "additionalProperties": false
+    },
+    "PortTemplate": {
+      "type": "object",
+      "properties": {
+        "boundaryRole": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "medium": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "medium",
+        "role"
+      ],
+      "additionalProperties": false
+    },
+    "ControlDirection": {
+      "anyOf": [
+        {
+          "const": "input",
+          "type": "string"
+        },
+        {
+          "const": "output",
+          "type": "string"
+        }
+      ]
+    },
+    "ControlPortSpec": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "direction": {
+          "$ref": "#/$defs/ControlDirection"
+        },
+        "quantityKind": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "actuationTargetTemplate": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "dataType": {
+          "type": "string"
+        },
+        "dimensions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "enumerationType": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "enumerationMembers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "direction",
+        "quantityKind",
+        "unit",
+        "required",
+        "dataType",
+        "dimensions",
+        "enumerationMembers"
+      ],
+      "additionalProperties": false
+    },
+    "ControlImplementation": {
+      "type": "object",
+      "properties": {
+        "classIri": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "cdlClassIri": {
+          "type": "string"
+        },
+        "modelicaClass": {
+          "type": "string"
+        },
+        "ports": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ControlPortSpec"
+          }
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ControlParameter"
+          }
+        },
+        "executable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "classIri",
+        "label",
+        "cdlClassIri",
+        "modelicaClass",
+        "ports",
+        "parameters",
+        "executable"
+      ],
+      "additionalProperties": false
     }
   }
 }

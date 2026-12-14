@@ -1,0 +1,81 @@
+// Replay the fourth-pass sixteen-case real-controller receipt in actual WebAssembly.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createHash,webcrypto} from 'node:crypto';
+import {gunzipSync} from 'node:zlib';
+import {sourceAttribution} from './layout-source-attribution.mjs';
+import {physicsComparator} from './physics-parity.mjs';
+import init,{generate_artifacts,simulate_project,evaluate_apar} from '../web/pkg/s223_wasm.js';
+
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const selection=JSON.parse(fs.readFileSync(path.resolve(root,process.env.CLOSED_LOOP_EVIDENCE_SELECTION??'verification/publish-2026-12-13/closed-loop-evidence.json'),'utf8'));
+const evidence=path.resolve(root,selection.directory);
+const output=path.resolve(root,process.env.CLOSED_LOOP_WASM_OUTPUT??'verification/publish-2026-12-13/closed-loop-wasm');
+const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
+const read=name=>fs.readFileSync(path.join(evidence,name));
+const json=name=>JSON.parse(read(name));
+const receiptSha256=selection.resultSha256;
+const manifestSha256=selection.manifestSha256;
+assert.equal(digest(read('result.json')),receiptSha256,'Native provenance receipt changed');
+assert.equal(digest(read('manifest.json')),manifestSha256,'Native manifest changed');
+const receipt=json('result.json'),manifest=json('manifest.json');
+assert.equal(receipt.cases,16);
+assert.equal(receipt.unchangedRealControllers,true);
+assert.equal(receipt.noPerFaultPhysicalOrThresholdTuning,true);
+for(const file of manifest.files){const bytes=read(file.path);assert.equal(bytes.length,file.bytes,file.path);assert.equal(digest(bytes),file.sha256,file.path)}
+const currentSourceAttribution=Object.entries(receipt.sourceHashes).map(([file,hash])=>sourceAttribution(root,file,hash));
+const parameters=JSON.parse(fs.readFileSync(path.join(root,'examples/apar-instrumented-ahu-parameters.json'),'utf8'));
+const fixture=JSON.parse(fs.readFileSync(path.join(root,'verification/fixtures/fourth-closed-loop-cases.json'),'utf8'));
+const matrix=json('matrix.json');
+assert.deepEqual(matrix.map(row=>row.id).sort(),fixture.cases.map(row=>row.id).sort());
+const bytes=fs.readFileSync(path.join(root,'web/pkg/s223_wasm_bg.wasm'));
+const build=JSON.parse(fs.readFileSync(path.join(root,'web/pkg/engine-build.json'),'utf8'));
+assert.equal(digest(bytes),build.wasmSha256);assert.equal(bytes.length,build.bytes);
+globalThis.crypto??=webcrypto;
+await init({module_or_path:bytes});
+const artifacts=new Map();
+fs.mkdirSync(output,{recursive:true});
+const provenance={runtime:'Actual Node WebAssembly',wasmSha256:digest(bytes),nativeReceiptSha256:receiptSha256,nativeManifestSha256:manifestSha256,nativeRunnerSha256:receipt.runnerSha256,engineBuildSha256:digest(fs.readFileSync(path.join(root,'web/pkg/engine-build.json'))),sourceHashes:receipt.sourceHashes,currentSourceAttribution,checkerSha256:digest(fs.readFileSync(fileURLToPath(import.meta.url)))};
+fs.writeFileSync(path.join(output,'provenance.json'),JSON.stringify(provenance,null,2)+'\n');
+const {same:equivalent,stats}=physicsComparator();
+const cases=[];
+for(const row of matrix){
+ const expected=fixture.cases.find(c=>c.id===row.id);
+ const project=fs.readFileSync(path.join(root,`examples/${row.project}.json`),'utf8');
+ let generated=artifacts.get(row.project);
+ if(!generated){generated=JSON.parse(generate_artifacts(project));assert.equal(generated.semanticConformance,'official-shacl-conforms');assert.equal(generated.semantic.issues.length,0);assert.ok(!generated.diagnostics.some(d=>d.severity==='error'));artifacts.set(row.project,generated)}
+ const instances=generated.fdd.aparInstances;
+ assert.equal(instances.length,1);
+ const baseRequest=JSON.parse(fs.readFileSync(path.join(root,`examples/${row.request}.json`),'utf8'));
+ const request=json(`${row.id}/request.json`);
+ assert.deepEqual(request,{...baseRequest,...expected.overrides},`${row.id}: captured request differs from declared overrides`);
+ assert.deepEqual(row.overrides,expected.overrides);
+ const native=JSON.parse(gunzipSync(read(`${row.id}/result.json.gz`)));
+ equivalent(native.instances,instances,`${row.id}.instances`);
+ equivalent(native.artifactDiagnostics,generated.diagnostics,`${row.id}.artifactDiagnostics`);
+ const actual=JSON.parse(simulate_project(project,JSON.stringify(request)));
+ assert.ok(actual.result,`${row.id}: missing physical result`);
+ equivalent(native.simulation.result,actual.result,`${row.id}.fullResult`);
+ equivalent(native.simulation.series,actual.series,`${row.id}.allBoundObservationSeries`);
+ equivalent(native.simulation.diagnostics,actual.diagnostics,`${row.id}.diagnostics`);
+ assert.ok(Math.abs(actual.result.combinedEnergyBalanceResidualJ)<1e-3,`${row.id}: energy conservation`);
+ const evaluation=JSON.parse(evaluate_apar(JSON.stringify(instances),JSON.stringify(actual.series),JSON.stringify(parameters)));
+ equivalent(native.evaluation,evaluation,`${row.id}.allAparOutcomes`);
+ const faults=evaluation.results.filter(result=>result.state==='fault').map(result=>result.ruleNumber).sort((a,b)=>a-b);
+ assert.deepEqual(faults,row.exactFaultRules);
+ if(['outdoor-stuck-closed','supply-sensor-low','cooling-stuck-open'].includes(row.id)){assert.equal(faults.length,0);assert.match(row.scope,/Known limit/)}
+ assert.ok(evaluation.results.every(r=>r.mode===expected.expectedMode));
+ if(row.id==='unoccupied'||row.id==='fan-failed')assert.ok(evaluation.results.every(result=>result.applicability==='notApplicable'));
+ cases.push({id:row.id,requestSha256:digest(read(`${row.id}/request.json`)),nativeTraceSha256:digest(read(`${row.id}/result.json.gz`)),wasmResultSha256:digest(JSON.stringify(actual.result)),wasmSeriesSha256:digest(JSON.stringify(actual.series)),samples:actual.result.samples.length,fullSimulationResultParity:true,allObservationSeriesParity:true,allAparOutcomesParity:true,actualFaultRules:faults,scope:row.scope});
+ fs.writeFileSync(path.join(output,'matrix.json'),JSON.stringify(cases,null,2)+'\n');
+ console.log(`${row.id}: full physical result, observation series and APAR parity`);
+}
+const result={cases:cases.length,residualComparison:stats,physicsComparatorSha256:digest(fs.readFileSync(new URL('./physics-parity.mjs',import.meta.url))),distinctPhysicalAhus:artifacts.size,allFullSimulationResultsMatch:true,allBoundObservationSeriesMatch:true,allAparOutcomesMatch:true,unchangedRealControllers:true,outdoorStuckClosedRemainsExplicitlyUndetected:true,humanPaperReview:receipt.humanPaperReview,notClaimed:receipt.notClaimed,...provenance};
+assert.equal(digest(fs.readFileSync(path.join(root,'web/pkg/s223_wasm_bg.wasm'))),provenance.wasmSha256,'WASM changed during replay');
+assert.deepEqual(Object.entries(receipt.sourceHashes).map(([file,hash])=>sourceAttribution(root,file,hash)),currentSourceAttribution,'Current attributed source changed during replay');
+fs.writeFileSync(path.join(output,'result.json'),JSON.stringify(result,null,2)+'\n');
+const files=['provenance.json','matrix.json','result.json'].map(file=>{const bytes=fs.readFileSync(path.join(output,file));return{path:file,bytes:bytes.length,sha256:digest(bytes)}});
+fs.writeFileSync(path.join(output,'manifest.json'),JSON.stringify({files},null,2)+'\n');
+console.log(JSON.stringify(result));

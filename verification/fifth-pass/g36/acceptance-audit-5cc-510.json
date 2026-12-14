@@ -1,0 +1,433 @@
+{
+  "scope": "A31 source/generation plus A30 native integration owned by the G36 workstream",
+  "nativeStatus": "all-13-A31-native-requirements-verified-with-explicit-scope",
+  "tests": "Actual Rust1.85.0 final workspace:510 passed,0failed,5manualignored,59test invocations; includes22G36 source/recognizer/recovery tests,8independent AHUAFDD tests,4quantity-aware paired-trend tests and current physical source cases. Actual productionWASM defaultgeneration and4h native-versus-WASM physical witnesses pass.",
+  "checks": [
+    {
+      "id": "A31.1",
+      "status": "verified",
+      "evidence": [
+        "docs/plans/01-rust-crates.md",
+        "verification/fifth-pass/rust-final.json",
+        "verification/fifth-pass/rust-final.log"
+      ],
+      "note": "Owner-selected actual Buildings G36 source; no handwritten control substitute."
+    },
+    {
+      "id": "A31.2",
+      "status": "verified",
+      "evidence": [
+        "data/g36/source-pin.json",
+        "data/g36/source-pin.sha256",
+        "licenses/modelica-buildings-15-License.mo",
+        "licenses/Buildings-G36-NOTICE.md",
+        "verification/fifth-pass/rust-final.json",
+        "verification/fifth-pass/rust-final.log"
+      ],
+      "note": "Exact release, archive hash, license and class-specific edition limits; no blanket later-edition claim."
+    },
+    {
+      "id": "A31.3",
+      "status": "verified",
+      "evidence": [
+        "scripts/build-g36-import.py",
+        "scripts/import-buildings-g36.py",
+        "data/g36/*/document.json",
+        "data/g36/*/import.json",
+        "verification/fifth-pass/rust-final.json",
+        "verification/fifth-pass/rust-final.log"
+      ],
+      "note": "OpenModelica typed components, indexed connectors, connections and parameter ASTs; portable relative source paths."
+    },
+    {
+      "id": "A31.4",
+      "status": "verified",
+      "evidence": [
+        "verification/fifth-pass/g36/*-reference/native-comparison.json",
+        "scripts/check-g36-native-parity.py",
+        "verification/fifth-pass/rust-final.json",
+        "verification/fifth-pass/rust-final.log",
+        "verification/fifth-pass/g36/root-parity/vav-reheat.log",
+        "verification/fifth-pass/g36/root-parity/supply-temperature.log",
+        "verification/fifth-pass/g36/root-parity/supply-fan.log",
+        "verification/fifth-pass/g36/root-parity/trim-respond.log"
+      ],
+      "note": "All4 sequence families compared to actual unmodified validation models; root independently replayed all4. Real0.001 SI/discrete exact with\u22641s event alignment; no omitted outputs."
+    },
+    {
+      "id": "A31.5",
+      "status": "verified",
+      "evidence": [
+        "crates/s223-g36/src/tests.rs",
+        "verification/fifth-pass/g36/native-source-tests.log",
+        "verification/fifth-pass/g36/sampled-reset-root-review/result.json",
+        "verification/fifth-pass/g36/cdl-patch-provenance.json",
+        "verification/fifth-pass/rust-final.json",
+        "verification/fifth-pass/rust-final.log"
+      ],
+      "note": "Reusable composite CXF/Modelica round trips; minimal published0.2.0 runtime fix independently executes against OMC with exact event timing."
+    },
+    {
+      "id": "A31.6",
+      "status": "verified",
+      "evidence": [
+        "crates/s223-g36/src/recognize.rs",
+        "crates/s223-g36/src/query.rs",
+        "crates/s223-g36/src/generation_tests.rs",
+        "verification/fifth-pass/rust-final.json",
+        "verification/fifth-pass/rust-final.log"
+      ],
+      "note": "Pinned class closure and actual air/mapsTo topology; room traversal stops at DomainSpaces, ambiguity is named, labels do not choose sequences."
+    },
+    {
+      "id": "A31.7",
+      "status": "verified",
+      "evidence": [
+        "crates/s223-g36/src/requirements.rs",
+        "contracts/g36-generated.ts",
+        "verification/fifth-pass/rust-final.json",
+        "verification/fifth-pass/rust-final.log"
+      ],
+      "note": "Every selected source connector has bound/missing evidence and actual owner/location; fan proof and actual Binary-OnOff command remain distinct."
+    },
+    {
+      "id": "A31.8",
+      "status": "verified",
+      "evidence": [
+        "crates/s223-g36/src/requests.rs",
+        "crates/s223-g36/src/request_paths.rs",
+        "examples/guideline36-two-zone.json",
+        "verification/fifth-pass/rust-final.json",
+        "verification/fifth-pass/rust-final.log"
+      ],
+      "note": "Requests aggregate unique actual served-terminal source Property IRIs with ordinary Integer Add Functions; native connection IRIs expose the actual route."
+    },
+    {
+      "id": "A31.9",
+      "status": "verified",
+      "evidence": [
+        "crates/s223-g36/src/designer.rs",
+        "crates/pid-model/src/design_values.rs",
+        "crates/s223-g36/src/generation_tests.rs",
+        "verification/fifth-pass/rust-final.json",
+        "verification/fifth-pass/rust-final.log"
+      ],
+      "note": "Designer values/tuning stored once on actual valued S223 Properties; model/source unit conversion explicit; authoring restores declaration defaults rather than validation-only tuning."
+    },
+    {
+      "id": "A31.10",
+      "status": "verified",
+      "evidence": [
+        "crates/s223-g36/src/expand.rs",
+        "crates/s223-g36/src/unit_bridges.rs",
+        "crates/s223-g36/src/source_traces.rs",
+        "crates/pid-model/src/generated_controls.rs",
+        "verification/fifth-pass/g36/native-source-tests.log",
+        "verification/fifth-pass/rust-final.json",
+        "verification/fifth-pass/rust-final.log",
+        "crates/s223-g36/src/refresh.rs",
+        "crates/s223-g36/src/recovery_tests.rs",
+        "verification/fifth-pass/default-wasm-final/result.json"
+      ],
+      "note": "Same elementary S223/S231 path for export/runtime/lineage; all4 flattened parity cases, readonly/detach, source refresh, canonical ordering, named graph recovery and unvalued orphan-output diagnostics verified. Final native tests also cover suspended intent, persistent prerequisite diagnostics, repair eligibility and automatic repair recovery; current productionWASM verifies sharedProperty internal producer and consumer bindings/lineage."
+    },
+    {
+      "id": "A31.11",
+      "status": "verified-native-and-production-wasm",
+      "evidence": [
+        "verification/fifth-pass/physical-multizone/result.json",
+        "crates/s223-plant-sim/tests/source_multizone.rs",
+        "verification/fifth-pass/rust-final.json",
+        "verification/fifth-pass/rust-final.log",
+        "verification/fifth-pass/default-plant-wasm/result.json",
+        "verification/fifth-pass/learning/canonical-enriched-physical/healthy.json",
+        "verification/fifth-pass/learning/canonical-enriched-physical/heating.json",
+        "verification/fifth-pass/learning/canonical-enriched-physical/closing.json",
+        "verification/fifth-pass/g36/default-layout-identity.json"
+      ],
+      "note": "Current766Function enriched canonical model retains759source-generated Functions and7explicitly authored Functions. Healthy and reheat cases settle with conservative mass/energy ledgers; stuck-terminal case intentionally exposes reduced flow and failed-room temperature rather than asserting all channels settle under a fault. Current9b layout-only identity proven against native physical reference. Actual4h productionWASM961samples compares11finalvalues with maxabsoluteerror3.552713678800501e-15, tolerance1e-5; no claim of exact all-zero differences."
+    },
+    {
+      "id": "A31.12",
+      "status": "verified-with-explicit-coverage",
+      "evidence": [
+        "crates/s223-fdd/src/guideline36",
+        "verification/fifth-pass/g36/ahu-afdd-independent-review.json",
+        "verification/fifth-pass/g36/ahu-afdd-independent-tests.log",
+        "verification/fifth-pass/rust-final.json",
+        "verification/fifth-pass/rust-final.log"
+      ],
+      "note": "All15 official G36-2021 Addendum p AHU predicates; common-damper state table supported, other layouts unavailable with reasons; G36 and APAR share point identities but retain separate numbering/timers. Genuine Buildings terminal alarms separately labelled."
+    },
+    {
+      "id": "A31.13",
+      "status": "verified-native-and-production-wasm; final-UI-browser-gate-separate",
+      "evidence": [
+        "verification/fifth-pass/g36/sampled-reset-root-review/result.json",
+        "verification/fifth-pass/g36/*-reference/native-comparison.json",
+        "verification/fifth-pass/physical-multizone/result.json",
+        "verification/fifth-pass/g36/native-source-tests.log",
+        "verification/fifth-pass/rust-final.json",
+        "verification/fifth-pass/rust-final.log",
+        "verification/fifth-pass/default-wasm-final/result.json",
+        "verification/fifth-pass/default-plant-wasm/result.json",
+        "verification/fifth-pass/g36/native-source-observation-eligibility-tests.log"
+      ],
+      "note": "Source implementer did not supply sole acceptance: root independently replayed all4unmodified Buildings validation graphs and exact coincident sampler reset; separate agent reviewed official AHUAFDD tables/temporal rules. Current final510native tests plus4h actual productionWASM physical comparison prove closure and named missing-point degradation/recovery. Final UI-specific targeted browser suite remains active and is not declared passed by this native audit."
+    },
+    {
+      "id": "A30.generated-source-provenance",
+      "status": "verified",
+      "evidence": [
+        "crates/pid-model/src/generated_controls.rs",
+        "crates/s223-g36/src/generation_tests.rs"
+      ],
+      "note": "Application metadata is named-graph context, recovered against actual Functions without sourceProject authority; no duplicated numeric designer values."
+    },
+    {
+      "id": "A30.no-invented-runtime-output-values",
+      "status": "verified",
+      "evidence": [
+        "crates/s223-g36/src/expand.rs",
+        "crates/s223-g36/src/generation_tests.rs"
+      ],
+      "note": "Detach then remove actual request producer binding returns named MissingControlInput, never static zero/false."
+    },
+    {
+      "id": "A30.lazy-control-geometry",
+      "status": "verified",
+      "evidence": [
+        "crates/pid-model/src/editor/lazy_geometry_tests.rs",
+        "crates/s223-wasm/src/editor_api.rs",
+        "verification/fifth-pass/g36/lazy-geometry-tests.log"
+      ],
+      "note": "Physical/editor operations omit control paths by default while preserving entities/inspectors; actual760Function native physical state147ms; full geometry explicit."
+    },
+    {
+      "id": "A30.fact-preserving-emission-performance",
+      "status": "verified",
+      "evidence": [
+        "verification/fifth-pass/g36/emission-performance-proof.json"
+      ],
+      "note": "Native compile11.7s\u2192101ms, exact30335-quad byte equality; conformance policy unchanged."
+    },
+    {
+      "id": "B27.6.native-source-blockcanvas",
+      "status": "verified-native-browser-pending",
+      "evidence": [
+        "crates/s223-g36/src/source_canvas.rs",
+        "crates/s223-g36/src/canvas_context.rs",
+        "verification/fifth-pass/g36/source-canvas-tests.log",
+        "verification/fifth-pass/g36/editor-hierarchy-tests.log",
+        "verification/fifth-pass/rust-final.json",
+        "verification/fifth-pass/rust-final.log",
+        "verification/fifth-pass/default-wasm-final/result.json"
+      ],
+      "note": "Actual hierarchical source SVG blocks/ports/wires, exact class/path drilldown, native model Property primary labels and designer context. All14 composites render every original wire with zero route failures; no TypeScript solver. Large primitive programs show one exact selected Function with scope metadata, complete entity index and actual off-canvas wire references; edits still apply to the full model."
+    },
+    {
+      "id": "A31.9.required-point-automatic-recovery",
+      "status": "verified",
+      "evidence": [
+        "crates/s223-g36/src/recovery_tests.rs",
+        "crates/s223-g36/src/refresh.rs",
+        "verification/fifth-pass/g36/native-source-recovery-tests.log",
+        "verification/fifth-pass/rust-final.json",
+        "verification/fifth-pass/rust-final.log"
+      ],
+      "note": "Actual native Delete Sensor(cascade), refresh, native Create replacement Sensor, refresh resumes automatically without manual generation. Invalid state has no stale source Functions/signals/wires; intent and named prerequisite diagnostics persist in named application metadata and repeat on unchanged refresh. Deleted owners drop intent; detached authored Functions remain unchanged."
+    },
+    {
+      "id": "A30.consumed-model-boundary-provenance",
+      "status": "verified-native-and-production-wasm",
+      "evidence": [
+        "crates/s223-plant-sim/tests/boundary_provenance.rs",
+        "verification/fifth-pass/g36/boundary-provenance-tests.log",
+        "verification/fifth-pass/g36/boundary-provenance-topology-tests.log",
+        "verification/fifth-pass/g36/boundary-provenance-air-tests.log",
+        "verification/fifth-pass/rust-final.json",
+        "verification/fifth-pass/rust-final.log",
+        "verification/fifth-pass/default-wasm-final/result.json"
+      ],
+      "note": "SimulationInputs.modelProperties maps only the exact selected valued temperature Property to its connected water Pump. Same native eligibility selects the actual boundary value. Positive45\u219250 numerical effect and model precedence over request12 verified; unconnected pump, connected air fan/coil and unselected second valued temperature excluded. Selection reorder moves provenance with numeric selection. Focused2/2, topology10/10, airduct3/3 pass."
+    },
+    {
+      "id": "B24.4.native-semantic-paired-trends",
+      "status": "verified-native-web-integration-owned-by-root",
+      "evidence": [
+        "crates/s223-plant-sim/src/paired_trends.rs",
+        "crates/s223-plant-sim/src/paired_trends_tests.rs",
+        "verification/fifth-pass/g36/paired-trends-tests.log",
+        "verification/fifth-pass/g36/paired-trends-full-plant-tests.log",
+        "verification/fifth-pass/rust-final.json",
+        "verification/fifth-pass/rust-final.log",
+        "verification/fifth-pass/default-plant-wasm/result.json"
+      ],
+      "note": "SimulationResult.pairedTrends follows actual unique graph hasSetpoint, independent of CDL port/wire/Function labels. Actual APAR intermediate hold-switch control model now supplies measured/setpoint chart data; removing relation removespair. Native common-unit conversion, externalIRIrestore, nullgaps/explicitconstant-onlyfallback, ambiguity/incompatibility namedWarnings verified. Full physical suite 93/93 passes. Latest 4/4 focused tests also verify capability pairedProperties map/relation removal and quantity-aware interval2K\u21922\u00b0C versus absolute286.15K\u219213\u00b0C, rejecting absolute/interval mismatches."
+    },
+    {
+      "id": "B26.5-B27.3.exact-required-observation-placement",
+      "status": "verified-native-browser-retest-owned-by-root",
+      "evidence": [
+        "crates/s223-g36/src/required_location.rs",
+        "crates/s223-g36/src/recovery_tests.rs",
+        "verification/fifth-pass/g36/native-source-location-recovery-tests.log",
+        "verification/fifth-pass/rust-final.json",
+        "verification/fifth-pass/rust-final.log"
+      ],
+      "note": "Actual Sensor equipment cascade deletion retains required supply temperature placement at exact serving AHU supply ConnectionPoint. Suggested location comes from real Sensor location or retained measurement Property CP ownership or unique typed/role air boundary; competing CPs return named ambiguity with no guessed Equipment target. Native Create Sensor from exact suggestion resumes generated program automatically."
+    },
+    {
+      "id": "B27.3.native-observation-repair-eligibility",
+      "status": "verified-native-web-integration-owned-by-root",
+      "evidence": [
+        "crates/s223-g36/src/types.rs",
+        "crates/s223-g36/src/requirements.rs",
+        "crates/s223-g36/src/recovery_tests.rs",
+        "crates/s223-g36/src/required_location.rs",
+        "verification/fifth-pass/g36/native-source-observation-eligibility-tests.log",
+        "verification/fifth-pass/rust-final.json",
+        "verification/fifth-pass/rust-final.log"
+      ],
+      "note": "Native RequiredPoint.canAddObservation defaultsfalse; Sensor repair applies only to genuine observation connectors. Source computed request aggregates, setpoints, modes and commands explicitlyfalse. Actual deletedSAT observation on terminal TSup istrue with exactAHUsupplyCP; AHU outputTAirSupSet false. Ambiguous genuine observation remains eligiblebykind but locationempty+namedreason prevents an action. Final22/22source tests pass. Source-semantic refinement: fan operating-proof Property requirements (u1Fan/u1SupFan) have no Sensorquery and do not advertise Sensor construction; unsupported window parameterFor context alsofalse. Actual CO2/temperature/flow/pressure/occupancy Sensorquery requirements true. Missing fanproof regression passes; full22/22."
+    }
+  ],
+  "pending": [
+    "Final UI-targeted browser suite is active at audit time; browser-specific recovery/readonly/viewport/tour acceptance is owned by root/web and is not inferred from native or NodeWASM passes."
+  ],
+  "supportedScope": [
+    "Imported source-control first slice: VAV reheat and multi-zone supply-temperature/static-pressure reset/trim/respond.",
+    "Fan-powered/cooling-only source variants are not substituted; incomplete/ambiguous models return named reasons.",
+    "Restricted parallel-duct physical model and common-outdoor-damper AHU AFDD coverage are explicit."
+  ],
+  "productionWasmStatus": "verified-current-module-and-current-canonical-model",
+  "previousRegenerationCheckpoint": {
+    "modelSha256": "90676c9438bb92fde45836fc9626207db40b3cf137bf6d5519b399963cf1a15f",
+    "generatedFunctions": 760,
+    "generatedAuthoredLayouts": 0,
+    "semanticReport": "verification/fifth-pass/g36/default-semantic-final-layout.json",
+    "semanticReportSha256": "c8ca0670f3ce614afa8ecdf3d4f45175667afb588f9ea6c0d02d758d0295e8bc",
+    "conforms": true,
+    "complete": true,
+    "applicable": true,
+    "issues": 0,
+    "physicalCasesPassed": 3
+  },
+  "currentCheckpoint": {
+    "modelSha256": "9b2695a7460aac22a646fc348feafe285b0bee257b3a6622b107e5e2a41a4c95",
+    "wasmSha256": "5cc55f7dd8d95d56a8cc42bd78346d54a040d270a4cf77aa8d18d5d2ca554de3",
+    "sourcePinSha256": "ae9f266f61978505f47bb2e4fa78b0e732d77fe3edc763dfde59af5793febab5",
+    "elementaryFunctions": 766,
+    "sourceGeneratedFunctions": 759,
+    "authoredFunctions": 7,
+    "generatedAuthoredLayouts": 0,
+    "semanticIssues": 0,
+    "allPhysicalRoutesVisible": true,
+    "productionGenerationMilliseconds": 17208.392417,
+    "sourceCanvasMilliseconds": 60.77045799999905,
+    "productionPhysicalSampleCount": 961,
+    "productionPhysicalSeconds": 14400,
+    "nativeWasmMaxAbsoluteError": 3.552713678800501e-15,
+    "nativeWasmTolerance": 1e-05,
+    "nativeChecks": "RUSTUP_TOOLCHAIN=1.85.0 sh scripts/check-rust.sh",
+    "nativePassed": 510,
+    "nativeFailed": 0
+  },
+  "reviewedSourceSha256": {
+    "contracts/g36-generated.ts": "18971a23eccac7eefc7aea0011d63f82cee0aca9981aed83a3742b56caafae9d",
+    "crates/pid-model/src/design_values.rs": "cb1f4e89c7c4a5b94d60e407d059d8ed90400fe11bfa234e5d04613884bf0ae9",
+    "crates/pid-model/src/generated_controls.rs": "ca5733995a9924b653a5bfca4e4559ba1d246eff6fff436ba26569b62da7677a",
+    "crates/s223-fdd/src/guideline36/binding.rs": "2c1d68d30751ff2f09d8e1402e7467d90750ac01fea2bfa65a6574470f4a63bc",
+    "crates/s223-fdd/src/guideline36/expressions.rs": "d9d317a66e6e144ec59dfc0ed82e0bc3413cf98967d5f4ec0eb0fb9e8629ba02",
+    "crates/s223-fdd/src/guideline36/mod.rs": "17e337bc3aae38fdc5015668dfc0e747773285765a2cc9a507a5e0200bbe8588",
+    "crates/s223-fdd/src/guideline36/tests.rs": "43afca5f27ce6be589098572d15e357150e3dc1c4d06cb4e999902bdc8a84a88",
+    "crates/s223-fdd/src/guideline36/types.rs": "bc4ae24814df48ced096bc72ea41ac94ff8b3caa430ef2fa446663f228063d96",
+    "crates/s223-g36/src/bin/export-g36-types.rs": "b0e34f354adef53b52a8b1c44e39365994e981c19420cec913b1bbb77e5430c6",
+    "crates/s223-g36/src/bin/g36-project.rs": "d1e596a9f7df6ea6cc975e4afbc86261040be41cf13593d21a30643f8d5f2082",
+    "crates/s223-g36/src/bin/g36-tools.rs": "4b08fa98f9a2558ebcd360883b0c51d6e2761f5f1edd2263241e47fdb9f4cda0",
+    "crates/s223-g36/src/canvas_context.rs": "e3efc15dc7918a0b72f26382ed8c5966dc4fd8323b4180772c872a9bcdfa0169",
+    "crates/s223-g36/src/designer.rs": "ad4e105c0c641d8688e730fe5c4c83d4dd70072e8ffd38414a0600933e6ebf70",
+    "crates/s223-g36/src/diagrams.rs": "a1e0d85b74fcdced0665e649ff375360faa83d35361eb8fb78b3678c2896b6ea",
+    "crates/s223-g36/src/expand.rs": "4f40c4add36799cb9fba65e888202af4f9b5019d1bba0e0f4be3116fd05f486f",
+    "crates/s223-g36/src/expansion_tests.rs": "5c56880bb8c14e2faba93c7f46ed02e075066f6e49c8a9e6091a022e2183551c",
+    "crates/s223-g36/src/generation.rs": "b6118b527f056da6e0ec1aafdd28edd9286d56646cd3951f8ef1f91e693fb937",
+    "crates/s223-g36/src/generation_tests.rs": "f0d8e24f194beb81f532611b096e45cce4ec6b59db5542ec003b2f4702db082c",
+    "crates/s223-g36/src/lib.rs": "bca2d000b9702e4268bb1d42c6ab1f0c3d2948c00572ec6a8d9b6f196922b2a9",
+    "crates/s223-g36/src/parameters.rs": "a797f19431007b55d6e414690a40115526af6e8a5323c43e479e2ac7a845f8d1",
+    "crates/s223-g36/src/query.rs": "593ca53564ddd437fe0e123532c759e582b2fa536cfcb97f04ae55cfb8af36c2",
+    "crates/s223-g36/src/recognize.rs": "7407e6602c57c0a0897ff57b5cc87267e44f62c2723373d66869d58701e9c4d3",
+    "crates/s223-g36/src/recovery_tests.rs": "55b5faa7a4ea06f195a43f53e313d72a9cef46218feda72a7cb9d52123550fbd",
+    "crates/s223-g36/src/refresh.rs": "3f12f99cf4bff020bcbe7947328d009ba44d462d4a8d5ca4bdce78ec7e17007b",
+    "crates/s223-g36/src/request_paths.rs": "9f555a239a1c0eb6010b17e7c392edf45bb302def132f64c6473ec91728ae0df",
+    "crates/s223-g36/src/requests.rs": "bca02ca375dbaf299a0884790ebdd7f6ad1aff2a1df34efc4328d95bff4e938b",
+    "crates/s223-g36/src/required_location.rs": "b8fa564ea9b4a66e8a6e2103353258319d53aa8ad0dbf62bd910fa191339d45b",
+    "crates/s223-g36/src/requirements.rs": "e6cceccb7b09a7d81d7532902f75fd3242be9cf58b74b3b96a0287f409ded768",
+    "crates/s223-g36/src/source.rs": "baf9e3edad38e4a93079663f0520660fc34f747e93d0d5efdc3c561c878842ff",
+    "crates/s223-g36/src/source_canvas/layout.rs": "4a31d1f9ec24bff56c6f1e740246a219a3fa3763e0aa794d8cffbda0ee31dc51",
+    "crates/s223-g36/src/source_canvas/svg.rs": "a54d4d4d402322c68ec499d6d609c0c0f17736fb9a9b8e5be57eeb67a9b41eac",
+    "crates/s223-g36/src/source_canvas.rs": "80c8544dd30f2fc6650e006899d319862570bea9d71acf5b7dfd9dc004b43f2f",
+    "crates/s223-g36/src/source_canvas_tests.rs": "b3d275ddd39c36580b3c801fd88d569ae09345bba7db06d6d393d84e6c3ab67f",
+    "crates/s223-g36/src/source_traces.rs": "a80609d4358bc2e1ec5ce75873437599ec0d20f5c13269b26ad608feda74b554",
+    "crates/s223-g36/src/tests.rs": "917b4be76bee8ce00ce454c9e1b38d41092e3fb4995c47c8d5a5899188ac1561",
+    "crates/s223-g36/src/types.rs": "ae36505f6676bfa641a0315cbb44f05bb90a3e80f372c5f884364b381a3b79e9",
+    "crates/s223-g36/src/unit_bridges.rs": "20fc9a6dee9b7d90294bb324985a5f1566eebef1b295e7d8b3544f0a8e431906",
+    "crates/s223-plant-sim/src/identity.rs": "1c8015edea669e4b08449f1bf7dd595563d929efa7dd6b70ebf296e6579b94b3",
+    "crates/s223-plant-sim/src/input_catalog.rs": "a2e51868effef77196677ffaadc0fc7365642f90c795417910036ba1caf63788",
+    "crates/s223-plant-sim/src/network_runtime/support.rs": "d99f50d07b10c1e494e63f37112186a6488a1f2f1c68cbf2d2e43283ef5af609",
+    "crates/s223-plant-sim/src/paired_trends.rs": "7b7053f999481133bca0cc932fa028866fa865706af92d1c6324596e7263bc3e",
+    "crates/s223-plant-sim/src/paired_trends_tests.rs": "c80e970f18a872801b061f35ab36b74b77c816a1d86a1ae37c302c028ad29f6a",
+    "crates/s223-plant-sim/src/topology/network.rs": "afbb59d53f532b739e6c8a1e055611679655a069dc4a40e9d3a09af7879099c4",
+    "crates/s223-plant-sim/src/topology.rs": "abdf709e2473a8e23639f7ab44e8dcf378489dd5fb3c3d1718448d5b9b4d5c1a",
+    "crates/s223-plant-sim/tests/boundary_provenance.rs": "b2116274780d9980f1c65b9e3b42e3894ea651c12391b54b57fe8a13623c87d5",
+    "crates/s223-plant-sim/tests/source_multizone.rs": "6b6e1404550513c9f6809e006c9df15f7ee13af1c87fb30f8810c61304cd9c4f",
+    "data/g36/source-pin.json": "ae9f266f61978505f47bb2e4fa78b0e732d77fe3edc763dfde59af5793febab5",
+    "data/g36/source-pin.sha256": "ac18cf582a61d9c5b2a4a59585d497f9406f2db2ca316395cc4960da11309be9",
+    "data/g36/supply-fan/document.json": "140bc797127ede57385116bac9deb4ba49d6df0dc999cb18f69c2de6a2849651",
+    "data/g36/supply-fan/import.json": "0ad19b44b9a3283cfd82f81db89824a85813a56b9113028af2f32e0b002a9138",
+    "data/g36/supply-temperature/document.json": "a03c914674eef78be58a4a91525b58111dd0387c4272365e4b91117766225ea3",
+    "data/g36/supply-temperature/import.json": "a363491367f73777e91e3f3036ce6cf994cca908cbb4c1ee353162afa0758c7e",
+    "data/g36/trim-respond/document.json": "4ea73a70f38049c4c9cc133573827b356e0de1a395584e49ece221754f01a21a",
+    "data/g36/trim-respond/import.json": "92a296447e22316fb36eda9bef92b1786f28f9e9b35ff7de7398acdc7230b100",
+    "data/g36/vav-reheat/document.json": "62ff2e2002c55f79af3482250a3022e7ec871b84b03f45b00bf1121b0011666f",
+    "data/g36/vav-reheat/import.json": "e85ade3391cb9f3b50f08546b82c8b73a55a7779869ab7e114e3cbff3d33b179",
+    "examples/guideline36-two-zone.json": "9b2695a7460aac22a646fc348feafe285b0bee257b3a6622b107e5e2a41a4c95",
+    "licenses/Buildings-G36-NOTICE.md": "f639f8b1ea5530050785a3965600f38f9dedf12bd0b0e7b52931e5e61400b865",
+    "licenses/modelica-buildings-15-License.mo": "2a6390a2c10c9af282832c0853e0fd9f8fa3d476c8ef742eddc834a533345cc3",
+    "scripts/build-g36-example.py": "fd952cd4d24f9b3eb74e2fa4d463bcc560f40ab2e140aad2734dda3dfd83b80f",
+    "scripts/build-g36-import.py": "6300196fffb4b48dead510da818c6b456155b76a07539cbc16f32edf16a6cfd7",
+    "scripts/import-buildings-g36.py": "e39326beeab6852e8744b52a81bd3dd69cfd8e3cf0ad4155cb6ea883c35b504b",
+    "vendor/cdl-blocks/src/kernel.rs": "14d2e8788e74772b9b496185589d726c9cd939801c027496a800fcb25b867e40",
+    "vendor/cdl-exec/src/instruction.rs": "0ed816ff929731c803aaaca149483c1fb57fc119e72ddda4bba14038c4c5e495",
+    "vendor/cdl-exec/src/state.rs": "1f7dac2c890affb5b68ec698cfc99115abf216e48a6edabb5f2df0e0ba76777f",
+    "scripts/check-fifth-default-wasm.mjs": "e59173184b617b5bbe0a7c12e396ce2f2b70f0e6a2f9e91082706a1d82d7751f",
+    "scripts/check-fifth-default-plant-wasm.mjs": "0d47284fd2cf84e3265233ee219eb23c71595e9c1860226574a50c4305b31f8f"
+  },
+  "reviewedEvidenceSha256": {
+    "verification/fifth-pass/rust-final.json": "356a2c0499921aa8d4616b76f83444dd1bad7205d8916c4a4c8c7d860a3b3bb7",
+    "verification/fifth-pass/rust-final.log": "eb193d0c1c1cf9f2862692f85fe8b77db137e63f7e681a0780b1a5f950f7a54c",
+    "verification/fifth-pass/default-wasm-final/result.json": "c002f7e07dc96ecce87c1fa7c3f71678006ebee49029d1a0be3187cc71237baf",
+    "verification/fifth-pass/default-plant-wasm/result.json": "de598ae638226d60f3e25c91a40079ce05f56e1cb29052380c8d5910d2c2666a",
+    "verification/fifth-pass/g36/default-layout-identity.json": "146ada6673dd908032033885c9246a2c7ec64b61b870dbe6c87cc56c68b81e33",
+    "verification/fifth-pass/g36/ahu-afdd-independent-review.json": "e64dd4be025813d3311822761d2b9d65c40ad72ea0dd5621a11de702d38f0f32",
+    "verification/fifth-pass/g36/sampled-reset-root-review/result.json": "293a7a5ac921decdda1b4751c7dc02350a69ef312597d95bdee88e4ce94a520f",
+    "verification/fifth-pass/g36/vav-reheat-reference/native-comparison.json": "bec514cef2300beb63ecfbd8c3149aeca76a30692c52ff44cf80fa8cf5e15299",
+    "verification/fifth-pass/g36/supply-temperature-reference/native-comparison.json": "0f5d3b70fb45eb0d3e2a81dd1fb7054bef598a76f330aec4f6106d5a65b490e3",
+    "verification/fifth-pass/g36/supply-fan-reference/native-comparison.json": "484ecf608439f78ba41c7a6d8116daae090ffb8e748536213830bba8ef335aeb",
+    "verification/fifth-pass/g36/trim-respond-reference/native-comparison.json": "1eed2535b422c627cc661e5581a8b8fdff41c3fa8b458ad36386adedfc56ac66",
+    "verification/fifth-pass/learning/canonical-enriched-physical/healthy.json": "6e0aa1fc07521b1fe26a5e39be3d6da2a58f63553dcae221191e81867e58feeb"
+  },
+  "findings": [
+    {
+      "kind": "acceptance-boundary",
+      "status": "pending-final-browser",
+      "note": "No unmet native A31 gate found within the explicitly declared first-slice source/physics/AFDD scope. Final browser work remains a separate gate; older failed checkpoints are not substituted as final passes."
+    },
+    {
+      "kind": "evidence-maintenance",
+      "status": "root-ledger-reconciliation",
+      "note": "Physical receipt top-levelmodelSha256 and layoutOnlyIdentity correctly name9b currentmodel, but sourceSha256 subentries for model and builder retain earlier checkpoints. Root final-checkpoint.json wasmChecks still references old1dc default-wasm-final-isolated receipt. Use current default-wasm-final/result.json5cc and default-plant-wasm/result.json5cc for final acceptance; historical receipts remain historical."
+    }
+  ],
+  "historicalCheckpoint": true,
+  "historicalNote": "Preserved prior5ccWASM/510native-test acceptance metadata before the display-only Function label refinement. Referenced rolling receipt paths may now contain newer bytes; hashes here describe the earlier checkpoint, not current files."
+}

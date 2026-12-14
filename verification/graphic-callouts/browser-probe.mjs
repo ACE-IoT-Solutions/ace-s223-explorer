@@ -1,0 +1,33 @@
+import {chromium} from '../../web/node_modules/playwright/index.mjs';
+import fs from 'node:fs';import assert from 'node:assert/strict';
+const browser=await chromium.launch(),page=await browser.newPage({viewport:{width:1600,height:1000}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.addInitScript(()=>{const Base=window.Worker;window.Worker=class extends Base{constructor(...args){super(...args);this.requests=new Map();this.addEventListener('message',e=>{if(this.requests.get(e.data.id)==='render_operator'&&e.data.value){window.__operator=e.data.value;window.__identity=e.data.identity}})}postMessage(v,...args){this.requests.set(v.id,v.operation);super.postMessage(v,...args)}}});
+await page.goto('http://127.0.0.1:4191/#workspace/example/guideline36-two-zone?layer=hmi');
+await page.getByRole('combobox',{name:'Appearance',exact:true}).selectOption('dark');
+await page.waitForFunction(()=>window.__operator?.readings.some(r=>r.quality==='good')&&document.querySelector('.spatial-reading[data-quality="good"]'),{},{timeout:180000});
+await page.evaluate(()=>document.fonts.ready);
+const check=await page.evaluate(()=>{
+ const svg=document.querySelector('.graphics-panel .generated-svg svg'),rows=[...svg.querySelectorAll('.spatial-reading')],rect=r=>r.getBBox(),overlap=(a,b)=>a.x<b.x+b.width-1&&b.x<a.x+a.width-1&&a.y<b.y+b.height-1&&b.y<a.y+a.height-1;
+ const violations=[];
+ for(const row of rows){const body=rect(row.querySelector('rect'));for(const text of row.querySelectorAll('text')){const b=rect(text);if(b.x<body.x||b.y<body.y||b.x+b.width>body.x+body.width||b.y+b.height>body.y+body.height)violations.push({property:row.dataset.propertyId,text:text.textContent,body,b:{x:b.x,y:b.y,width:b.width,height:b.height}})}}
+ for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++)if(overlap(rect(rows[i].querySelector('rect')),rect(rows[j].querySelector('rect'))))violations.push({overlap:[rows[i].dataset.propertyId,rows[j].dataset.propertyId]});
+ return {count:rows.length,violations,identity:window.__identity,output:window.__operator};
+});
+fs.writeFileSync(new URL('spatial.svg',import.meta.url),check.output.spatialSvg);fs.writeFileSync(new URL('summary.svg',import.meta.url),check.output.svg);
+const detailedSvg=await page.locator('.graphics-panel .generated-svg').innerHTML();
+const detail=await browser.newPage({viewport:{width:1200,height:700}});
+const css=await page.locator('link[rel=stylesheet]').first().getAttribute('href');
+await detail.setContent(`<html data-ace-appearance="dark"><head><link rel="stylesheet" href="${new URL(css,page.url())}"></head><body style="margin:0;background:var(--ace-bg-panel);padding:24px">${detailedSvg}</body></html>`);
+await detail.evaluate(()=>document.fonts.ready);
+await detail.evaluate(()=>{const svg=document.querySelector('svg'),id='urn:pid:guideline36-two-zone:entity:fan';const nodes=[...svg.querySelectorAll('[data-symbol-id]')].filter(n=>n.dataset.symbolId===id);const mark=document.getElementById(id);if(mark)nodes.push(mark);const boxes=nodes.map(n=>n.getBBox());const x=Math.min(...boxes.map(b=>b.x))-24,y=Math.min(...boxes.map(b=>b.y))-24,right=Math.max(...boxes.map(b=>b.x+b.width))+24,bottom=Math.max(...boxes.map(b=>b.y+b.height))+24;svg.setAttribute('viewBox',`${x} ${y} ${right-x} ${bottom-y}`);svg.style.width=`${right-x}px`;svg.style.height=`${bottom-y}px`;});
+await detail.screenshot({path:new URL('spatial-detail.png',import.meta.url).pathname});await detail.close();
+await page.getByRole('button',{name:'Fit graphic',exact:true}).click();await page.screenshot({path:new URL('spatial.png',import.meta.url).pathname});
+await page.getByRole('button',{name:'Reading summary',exact:true}).click();
+const summary=await page.evaluate(()=>{const svg=document.querySelector('.graphics-panel .generated-svg svg');const collisions=[];for(const row of svg.querySelectorAll('.operator-reading')){const labels=[...row.querySelectorAll('text')];for(let i=0;i<labels.length;i++)for(let j=i+1;j<labels.length;j++){const a=labels[i].getBBox(),b=labels[j].getBBox();if(a.x<b.x+b.width&&b.x<a.x+a.width&&a.y<b.y+b.height&&b.y<a.y+a.height)collisions.push([labels[i].textContent,labels[j].textContent])}}return{collisions,cards:svg.querySelectorAll('.operator-card').length,headings:[...svg.querySelectorAll('.operator-card>.operator-heading')].map(n=>({text:n.textContent,size:getComputedStyle(n).fontSize}))}});
+await page.screenshot({path:new URL('summary.png',import.meta.url).pathname});
+const standalone=await browser.newPage({viewport:{width:1200,height:700}});
+await standalone.setContent(`<html data-ace-appearance="dark"><head><link rel="stylesheet" href="${new URL(css,page.url())}"></head><body style="margin:0;background:var(--ace-bg-panel);padding:24px">${check.output.svg}</body></html>`);await standalone.evaluate(()=>document.fonts.ready);
+await standalone.evaluate(()=>{const svg=document.querySelector('svg'),card=[...svg.querySelectorAll('.operator-card')].find(n=>n.dataset.ownerId.endsWith(':occupied-proof-sensor')),x=Number(card.dataset.x)-24,y=Number(card.dataset.y)-24,w=Number(card.dataset.width)+48,h=Number(card.dataset.height)+48;svg.setAttribute('viewBox',`${x} ${y} ${w} ${h}`);svg.style.width=`${w*1.7}px`;svg.style.height=`${h*1.7}px`;});
+await standalone.screenshot({path:new URL('source-detail.png',import.meta.url).pathname});await standalone.close();
+fs.writeFileSync(new URL('browser-check.json',import.meta.url),JSON.stringify({spatial:{count:check.count,violations:check.violations},summary,identity:check.identity,errors},null,2)+'\n');
+assert.ok(check.count>10);assert.deepEqual(check.violations,[]);assert.deepEqual(summary.collisions,[]);assert.deepEqual(errors,[]);await browser.close();console.log('Callout containment, non-overlap, summary typography, and live values pass.');

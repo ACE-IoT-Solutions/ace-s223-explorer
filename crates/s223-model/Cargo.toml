@@ -6,7 +6,11 @@ rust-version.workspace = true
 license.workspace = true
 
 [dependencies]
+cdl-model = "=0.2.0"
+cdl-blocks = "=0.2.0"
+cxf = { package = "cdl-cxf", version = "=0.2.0" }
 serde.workspace = true
+serde_json.workspace = true
 ts-rs.workspace = true
 
 s223-rdf = { path = "../s223-rdf" }

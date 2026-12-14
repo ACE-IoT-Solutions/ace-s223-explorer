@@ -5,7 +5,12 @@ use super::*;
 /// Resource ids are scoped under a project-specific URN; S223 class and relation IRIs come from
 /// the bundled ontology vocabulary. Brick presentation metadata remains editor-side.
 pub fn compile(doc: &ProjectDocument) -> Result<s223_rdf::Graph, Vec<Diagnostic>> {
-    let diagnostics = validate(doc);
+    if doc.rdf_source.is_some() {
+        return crate::retained_rdf::compile(doc);
+    }
+    let canonical = crate::brick_authoring::materialize_legacy(doc)?;
+    let doc = &canonical;
+    let diagnostics = crate::validation::validate_current(doc);
     if diagnostics.iter().any(|d| d.severity == Severity::Error) {
         return Err(diagnostics);
     }
@@ -47,7 +52,6 @@ pub fn compile(doc: &ProjectDocument) -> Result<s223_rdf::Graph, Vec<Diagnostic>
         for p in &e.ports {
             let cp = format!("{port_base}{}:{}", e.id, p.id);
             add(&subject, &format!("{ns}hasConnectionPoint"), &cp)?;
-            add(&subject, &format!("{ns}cnx"), &cp)?;
             add(&cp, rdf, &format!("{ns}ConnectionPoint"))?;
             let class = match p.role.as_str() {
                 "inlet" => "InletConnectionPoint",
@@ -55,42 +59,40 @@ pub fn compile(doc: &ProjectDocument) -> Result<s223_rdf::Graph, Vec<Diagnostic>
                 _ => "BidirectionalConnectionPoint",
             };
             add(&cp, rdf, &format!("{ns}{class}"))?;
-            let medium = if p.medium == "air" {
-                "Fluid-Air"
-            } else {
-                "Fluid-Water"
-            };
+            let resolved = crate::service_media::port_medium(
+                doc,
+                &Endpoint {
+                    equipment: e.id.clone(),
+                    port: p.id.clone(),
+                },
+            )
+            .unwrap_or(&p.medium);
+            let medium = s223_model::medium_class(resolved).expect("validated medium");
             add(&cp, &format!("{ns}hasMedium"), &format!("{ns}{medium}"))?;
         }
     }
     for c in &doc.connections {
         let subject = format!("{base}{}", c.id);
         add(&subject, rdf, &format!("{ns}Connection"))?;
-        let equipment = doc
-            .equipment
-            .iter()
-            .find(|e| e.id == c.from.equipment)
-            .expect("validate checks equipment");
-        let port = equipment
-            .ports
-            .iter()
-            .find(|p| p.id == c.from.port)
-            .expect("validate checks port");
-        let (class, medium) = if port.medium == "air" {
-            ("Duct", "Fluid-Air")
-        } else {
-            ("Pipe", "Fluid-Water")
+        let medium_key = connection_medium(doc, c).expect("validated endpoints");
+        let class = match s223_model::medium_family(medium_key) {
+            "air" => "Duct",
+            "electricity" => "Conductor",
+            _ => "Pipe",
         };
+        let medium = s223_model::medium_class(medium_key).expect("validated medium");
         add(&subject, rdf, &format!("{ns}{class}"))?;
         add(
             &subject,
             &format!("{ns}hasMedium"),
             &format!("{ns}{medium}"),
         )?;
-        for ep in [&c.from, &c.to] {
+        for ep in [&c.from, &c.to]
+            .into_iter()
+            .chain(c.branches.iter().flatten())
+        {
             let cp = format!("{port_base}{}:{}", ep.equipment, ep.port);
             add(&subject, &format!("{ns}connectsAt"), &cp)?;
-            add(&subject, &format!("{ns}cnx"), &cp)?;
         }
     }
     for z in &doc.zones {
@@ -104,7 +106,7 @@ pub fn compile(doc: &ProjectDocument) -> Result<s223_rdf::Graph, Vec<Diagnostic>
         let subject = format!("{base}{}", p.id);
         add(&subject, rdf, &format!("{ns}Property"))?;
         add(
-            &format!("{base}{}", p.owner),
+            &resource_iri(doc, &p.owner),
             &format!("{ns}hasProperty"),
             &subject,
         )?;
@@ -117,9 +119,29 @@ pub fn compile(doc: &ProjectDocument) -> Result<s223_rdf::Graph, Vec<Diagnostic>
             )]
         })?;
     }
+    crate::generated_controls::emit(doc, &g)?;
+    crate::design_values::emit(doc, &g)?;
+    crate::physical_location::emit(doc, &g)?;
     crate::observation::emit(doc, &g)?;
     crate::semantic::emit_semantics(doc, &g)?;
+    crate::standard_controls::emit(doc, &g)?;
     crate::hierarchy::emit(doc, &g)?;
+    crate::port_semantics::emit(doc, &g)?;
+    crate::resources::emit(doc, &g)?;
     crate::systems::emit(doc, &g)?;
+    crate::brick_authoring::emit_markers(doc, &g)?;
+    crate::brick_groups::emit(doc, &g)?;
+    g.isolate_namespace(APP_NS, APP_GRAPH)
+        .map_err(|error| vec![diag("RdfError", Severity::Error, error.to_string(), vec![])])?;
     Ok(g)
+}
+
+/// Resolve one connection service using both compatible endpoint media.
+/// A specific subclass service wins over a generic Fluid-Water/Fluid-Air endpoint.
+pub fn connection_medium<'a>(doc: &'a ProjectDocument, connection: &Connection) -> Option<&'a str> {
+    let a = crate::service_media::port_medium(doc, &connection.from)?;
+    let b = crate::service_media::port_medium(doc, &connection.to)?;
+    let ac = s223_model::medium_class(a)?;
+    let bc = s223_model::medium_class(b)?;
+    Some(if s223_model::class_is_a(bc, ac) { b } else { a })
 }

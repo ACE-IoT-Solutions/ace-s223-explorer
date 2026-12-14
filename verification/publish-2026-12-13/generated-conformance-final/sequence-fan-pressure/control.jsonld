@@ -1,0 +1,859 @@
+{
+  "@context": {
+    "S231": "http://data.ashrae.org/S231#",
+    "ace": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#",
+    "q": "http://qudt.org/vocab/quantitykind#",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "unit": "http://qudt.org/vocab/unit#"
+  },
+  "@graph": [
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control",
+      "@type": "urn:ace:s223-cdl:GeneratedControl",
+      "S231:description": "urn:pid:sequence-fan-pressure:control-signal:pressure-pi:f_y => urn:pid:sequence-fan-pressure:entity:pressure-pi.y (internal-output)\nurn:pid:sequence-fan-pressure:control-signal:pressure-pi:f_y => urn:pid:sequence-fan-pressure:entity:fan-slew.u (internal-input)\nurn:pid:sequence-fan-pressure:entity:fan-enable-command => urn:pid:sequence-fan-pressure:entity:fan-enable.y (output)\nurn:pid:sequence-fan-pressure:entity:fan-speed-command => urn:pid:sequence-fan-pressure:entity:fan-slew.y (output)\nurn:pid:sequence-fan-pressure:entity:duct-static-pressure => urn:pid:sequence-fan-pressure:entity:pressure-pi.u_m (input)\nurn:pid:sequence-fan-pressure:entity:duct-static-pressure-setpoint => urn:pid:sequence-fan-pressure:entity:pressure-pi.u_s (input)\nurn:pid:sequence-fan-pressure:entity:supply-temp => urn:pid:sequence-fan-pressure:entity:supply-cooling-pi.u_m (input)\nurn:pid:sequence-fan-pressure:entity:supply-temp-setpoint => urn:pid:sequence-fan-pressure:entity:supply-cooling-pi.u_s (input)\nurn:pid:sequence-fan-pressure:entity:cooling-valve-command => urn:pid:sequence-fan-pressure:entity:supply-cooling-pi.y (output)",
+      "S231:hasInput": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_pressure_2dpi_u_m"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_pressure_2dpi_u_s"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_supply_2dcooling_2dpi_u_m"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_supply_2dcooling_2dpi_u_s"
+        }
+      ],
+      "S231:hasInstance": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_pressure_2dpi_u_m"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_pressure_2dpi_u_s"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_supply_2dcooling_2dpi_u_m"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_supply_2dcooling_2dpi_u_s"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_fan_2denable_y"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_fan_2dslew_y"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_supply_2dcooling_2dpi_y"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_fan_2denable_y"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_fan_2dslew_y"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_supply_2dcooling_2dpi_y"
+        }
+      ]
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.f_pressure_2dpi_u_m",
+      "@type": "S231:RealInput",
+      "S231:description": "S223 Property urn:pid:sequence-fan-pressure:entity:duct-static-pressure",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.u_m"
+        }
+      ],
+      "S231:label": "Duct static pressure",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Pressure"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/PA"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.f_pressure_2dpi_u_s",
+      "@type": "S231:RealInput",
+      "S231:description": "S223 Property urn:pid:sequence-fan-pressure:entity:duct-static-pressure-setpoint",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.u_s"
+        }
+      ],
+      "S231:label": "Duct static pressure setpoint",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Pressure"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/PA"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.f_supply_2dcooling_2dpi_u_m",
+      "@type": "S231:RealInput",
+      "S231:description": "S223 Property urn:pid:sequence-fan-pressure:entity:supply-temp",
+      "S231:hasDisplayUnit": {
+        "@id": "http://qudt.org/vocab/unit/DEG_C"
+      },
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.si_boundary_0.u"
+        }
+      ],
+      "S231:label": "Supply air temperature",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Temperature"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/K"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.f_supply_2dcooling_2dpi_u_s",
+      "@type": "S231:RealInput",
+      "S231:description": "S223 Property urn:pid:sequence-fan-pressure:entity:supply-temp-setpoint",
+      "S231:hasDisplayUnit": {
+        "@id": "http://qudt.org/vocab/unit/DEG_C"
+      },
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.si_boundary_1.u"
+        }
+      ],
+      "S231:label": "Supply air temperature setpoint",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Temperature"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/K"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.f_fan_2denable_y",
+      "@type": "S231:BooleanOutput",
+      "S231:description": "S223 Property urn:pid:sequence-fan-pressure:entity:fan-enable-command",
+      "S231:label": "Fan enable command",
+      "ace:required": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.f_fan_2dslew_y",
+      "@type": "S231:RealOutput",
+      "S231:description": "S223 Property urn:pid:sequence-fan-pressure:entity:fan-speed-command",
+      "S231:label": "Fan speed command",
+      "ace:required": false,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/DimensionlessRatio"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.f_supply_2dcooling_2dpi_y",
+      "@type": "S231:RealOutput",
+      "S231:description": "S223 Property urn:pid:sequence-fan-pressure:entity:cooling-valve-command",
+      "S231:label": "Cooling valve command",
+      "ace:required": false,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/DimensionlessRatio"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_fan_2denable.y",
+      "@type": "S231:BooleanOutput",
+      "S231:description": "Output with constant value",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_fan_2denable_y"
+        }
+      ],
+      "S231:label": "y",
+      "ace:required": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_fan_2denable.k",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Boolean"
+      },
+      "S231:value": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_fan_2denable",
+      "@type": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.Sources.Constant",
+      "S231:hasInstance": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_fan_2denable.y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_fan_2denable.k"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_fan_2denable.y"
+        }
+      ],
+      "S231:hasParameter": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_fan_2denable.k"
+        }
+      ]
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_fan_2dslew.u",
+      "@type": "S231:RealInput",
+      "S231:description": "Input signal to be rate of change limited",
+      "S231:label": "u",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_fan_2dslew.y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Rate of change limited output signal",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_fan_2dslew_y"
+        }
+      ],
+      "S231:label": "y",
+      "ace:required": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_fan_2dslew.fallingSlewRate",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": -0.05
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_fan_2dslew.raisingSlewRate",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 0.05
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_fan_2dslew",
+      "@type": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.LimitSlewRate",
+      "S231:hasInput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_fan_2dslew.u"
+        }
+      ],
+      "S231:hasInstance": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_fan_2dslew.u"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_fan_2dslew.y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_fan_2dslew.fallingSlewRate"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_fan_2dslew.raisingSlewRate"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_fan_2dslew.y"
+        }
+      ],
+      "S231:hasParameter": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_fan_2dslew.fallingSlewRate"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_fan_2dslew.raisingSlewRate"
+        }
+      ]
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.u_m",
+      "@type": "S231:RealInput",
+      "S231:description": "Measurement input signal",
+      "S231:label": "u_m",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.u_s",
+      "@type": "S231:RealInput",
+      "S231:description": "Setpoint input signal",
+      "S231:label": "u_s",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Actuator output signal",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_fan_2dslew.u"
+        }
+      ],
+      "S231:label": "y",
+      "ace:required": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.Ti",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 120.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.controllerType",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Types.SimpleController"
+      },
+      "S231:value": {
+        "@type": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#EnumerationMember",
+        "@value": "PI"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.k",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 0.1
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.r",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 250.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.reverseActing",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Boolean"
+      },
+      "S231:value": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.yMax",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 1.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.yMin",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 0.2
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi",
+      "@type": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.PID",
+      "S231:hasInput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.u_m"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.u_s"
+        }
+      ],
+      "S231:hasInstance": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.u_m"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.u_s"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.Ti"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.controllerType"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.k"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.r"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.reverseActing"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.yMax"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.yMin"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.y"
+        }
+      ],
+      "S231:hasParameter": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.Ti"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.controllerType"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.k"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.r"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.reverseActing"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.yMax"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi.yMin"
+        }
+      ]
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.u_m",
+      "@type": "S231:RealInput",
+      "S231:description": "Measurement input signal",
+      "S231:label": "u_m",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.u_s",
+      "@type": "S231:RealInput",
+      "S231:description": "Setpoint input signal",
+      "S231:label": "u_s",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Actuator output signal",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_supply_2dcooling_2dpi_y"
+        }
+      ],
+      "S231:label": "y",
+      "ace:required": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.Ti",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 900.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.controllerType",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Types.SimpleController"
+      },
+      "S231:value": {
+        "@type": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#EnumerationMember",
+        "@value": "PI"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.k",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 0.05
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.r",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 1.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.reverseActing",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Boolean"
+      },
+      "S231:value": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.yMax",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 1.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.yMin",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 0.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi",
+      "@type": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.PID",
+      "S231:hasInput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.u_m"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.u_s"
+        }
+      ],
+      "S231:hasInstance": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.u_m"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.u_s"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.Ti"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.controllerType"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.k"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.r"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.reverseActing"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.yMax"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.yMin"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.y"
+        }
+      ],
+      "S231:hasParameter": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.Ti"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.controllerType"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.k"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.r"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.reverseActing"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.yMax"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.yMin"
+        }
+      ]
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.si_boundary_0.u",
+      "@type": "S231:RealInput",
+      "S231:description": "Input to be added to the parameter",
+      "S231:label": "u",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.si_boundary_0.y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Sum of the parameter and the input",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.u_m"
+        }
+      ],
+      "S231:label": "y",
+      "ace:required": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.si_boundary_0.p",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": -273.15
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.si_boundary_0",
+      "@type": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.AddParameter",
+      "S231:hasInput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.si_boundary_0.u"
+        }
+      ],
+      "S231:hasInstance": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.si_boundary_0.u"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.si_boundary_0.y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.si_boundary_0.p"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.si_boundary_0.y"
+        }
+      ],
+      "S231:hasParameter": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.si_boundary_0.p"
+        }
+      ]
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.si_boundary_1.u",
+      "@type": "S231:RealInput",
+      "S231:description": "Input to be added to the parameter",
+      "S231:label": "u",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.si_boundary_1.y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Sum of the parameter and the input",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi.u_s"
+        }
+      ],
+      "S231:label": "y",
+      "ace:required": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.si_boundary_1.p",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": -273.15
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.si_boundary_1",
+      "@type": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.AddParameter",
+      "S231:hasInput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.si_boundary_1.u"
+        }
+      ],
+      "S231:hasInstance": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.si_boundary_1.u"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.si_boundary_1.y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.si_boundary_1.p"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.si_boundary_1.y"
+        }
+      ],
+      "S231:hasParameter": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.si_boundary_1.p"
+        }
+      ]
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl",
+      "@type": "S231:CompositeBlock",
+      "S231:containsBlock": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_fan_2denable"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_fan_2dslew"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_pressure_2dpi"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_supply_2dcooling_2dpi"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.si_boundary_0"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.si_boundary_1"
+        }
+      ],
+      "S231:hasInput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_pressure_2dpi_u_m"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_pressure_2dpi_u_s"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_supply_2dcooling_2dpi_u_m"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_supply_2dcooling_2dpi_u_s"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_fan_2denable_y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_fan_2dslew_y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_supply_2dcooling_2dpi_y"
+        }
+      ]
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_pressure_2dpi_u_m",
+      "@type": "S231:RealInput",
+      "S231:description": "S223 Property urn:pid:sequence-fan-pressure:entity:duct-static-pressure",
+      "S231:label": "Duct static pressure",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Pressure"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/PA"
+      }
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_pressure_2dpi_u_s",
+      "@type": "S231:RealInput",
+      "S231:description": "S223 Property urn:pid:sequence-fan-pressure:entity:duct-static-pressure-setpoint",
+      "S231:label": "Duct static pressure setpoint",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Pressure"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/PA"
+      }
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_supply_2dcooling_2dpi_u_m",
+      "@type": "S231:RealInput",
+      "S231:description": "S223 Property urn:pid:sequence-fan-pressure:entity:supply-temp",
+      "S231:hasDisplayUnit": {
+        "@id": "http://qudt.org/vocab/unit/DEG_C"
+      },
+      "S231:label": "Supply air temperature",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Temperature"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/K"
+      }
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_supply_2dcooling_2dpi_u_s",
+      "@type": "S231:RealInput",
+      "S231:description": "S223 Property urn:pid:sequence-fan-pressure:entity:supply-temp-setpoint",
+      "S231:hasDisplayUnit": {
+        "@id": "http://qudt.org/vocab/unit/DEG_C"
+      },
+      "S231:label": "Supply air temperature setpoint",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Temperature"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/K"
+      }
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_fan_2denable_y",
+      "@type": "S231:BooleanOutput",
+      "S231:description": "S223 Property urn:pid:sequence-fan-pressure:entity:fan-enable-command",
+      "S231:label": "Fan enable command",
+      "ace:required": false
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_fan_2dslew_y",
+      "@type": "S231:RealOutput",
+      "S231:description": "S223 Property urn:pid:sequence-fan-pressure:entity:fan-speed-command",
+      "S231:label": "Fan speed command",
+      "ace:required": false,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/DimensionlessRatio"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      }
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_supply_2dcooling_2dpi_y",
+      "@type": "S231:RealOutput",
+      "S231:description": "S223 Property urn:pid:sequence-fan-pressure:entity:cooling-valve-command",
+      "S231:label": "Cooling valve command",
+      "ace:required": false,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/DimensionlessRatio"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      }
+    }
+  ],
+  "ace:rootBlock": {
+    "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control"
+  }
+}

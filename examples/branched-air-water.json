@@ -19,28 +19,29 @@
           "id": "outdoor-air-in",
           "medium": "air",
           "role": "inlet",
-          "boundaryRole": "outdoor-air"
+          "semanticRole": "Role-OutdoorAirIntake",
+          "isBoundary": true
         },
         {
           "id": "return-air-in",
           "medium": "air",
           "role": "inlet",
-          "boundaryRole": "return-air"
+          "semanticRole": "Role-Return"
         },
         {
           "id": "supply-air-out",
           "medium": "air",
           "role": "outlet",
-          "boundaryRole": "supply-air"
+          "semanticRole": "Role-Supply"
         },
         {
           "id": "chilled-water-in",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "inlet"
         },
         {
           "id": "chilled-water-out",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "outlet"
         }
       ],
@@ -99,7 +100,7 @@
     },
     {
       "id": "coil",
-      "template": "water-coil",
+      "template": "cooling-coil",
       "name": "Chilled water coil",
       "layout": {
         "x": 1100,
@@ -119,16 +120,19 @@
         },
         {
           "id": "water-in",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "inlet"
         },
         {
           "id": "water-out",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "outlet"
         }
       ],
-      "containedIn": "ahu"
+      "containedIn": "ahu",
+      "roles": [
+        "Role-Cooling"
+      ]
     },
     {
       "id": "valve",
@@ -142,12 +146,12 @@
       "ports": [
         {
           "id": "water-in",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "inlet"
         },
         {
           "id": "water-out",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "outlet"
         }
       ],
@@ -171,7 +175,8 @@
         {
           "id": "air-out",
           "medium": "air",
-          "role": "outlet"
+          "role": "outlet",
+          "semanticRole": "Role-Supply"
         }
       ],
       "containedIn": "ahu"
@@ -188,12 +193,12 @@
       "ports": [
         {
           "id": "water-in",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "inlet"
         },
         {
           "id": "water-out",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "outlet"
         }
       ]
@@ -247,11 +252,11 @@
           "id": "air-in",
           "medium": "air",
           "role": "inlet",
-          "boundaryRole": "outdoor-air",
           "mapsTo": {
             "equipment": "ahu",
             "port": "outdoor-air-in"
-          }
+          },
+          "semanticRole": "Role-OutdoorAirIntake"
         },
         {
           "id": "air-out",
@@ -275,11 +280,11 @@
           "id": "air-in",
           "medium": "air",
           "role": "inlet",
-          "boundaryRole": "return-air",
           "mapsTo": {
             "equipment": "ahu",
             "port": "return-air-in"
-          }
+          },
+          "semanticRole": "Role-Return"
         },
         {
           "id": "air-out",
@@ -312,7 +317,8 @@
           "id": "exhaust-out",
           "medium": "air",
           "role": "outlet",
-          "boundaryRole": "exhaust-air"
+          "semanticRole": "Role-Exhaust",
+          "isOptional": true
         }
       ]
     },
@@ -399,18 +405,18 @@
           "id": "out",
           "medium": "air",
           "role": "outlet",
-          "boundaryRole": "supply-air",
           "mapsTo": {
             "equipment": "ahu",
             "port": "supply-air-out"
-          }
+          },
+          "semanticRole": "Role-Supply"
         }
       ],
       "containedIn": "ahu"
     },
     {
       "id": "coil-2",
-      "template": "water-coil",
+      "template": "cooling-coil",
       "name": "Parallel chilled water coil",
       "layout": {
         "x": 1100,
@@ -430,16 +436,19 @@
         },
         {
           "id": "water-in",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "inlet"
         },
         {
           "id": "water-out",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "outlet"
         }
       ],
-      "containedIn": "ahu"
+      "containedIn": "ahu",
+      "roles": [
+        "Role-Cooling"
+      ]
     },
     {
       "id": "fan-2",
@@ -459,7 +468,8 @@
         {
           "id": "air-out",
           "medium": "air",
-          "role": "outlet"
+          "role": "outlet",
+          "semanticRole": "Role-Supply"
         }
       ],
       "containedIn": "ahu"
@@ -476,12 +486,12 @@
       "ports": [
         {
           "id": "water-in",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "inlet"
         },
         {
           "id": "water-out",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "outlet"
         }
       ],
@@ -499,7 +509,7 @@
       "ports": [
         {
           "id": "in",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "inlet",
           "mapsTo": {
             "equipment": "ahu",
@@ -508,12 +518,12 @@
         },
         {
           "id": "a",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "outlet"
         },
         {
           "id": "b",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "outlet"
         }
       ],
@@ -531,17 +541,17 @@
       "ports": [
         {
           "id": "a",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "inlet"
         },
         {
           "id": "b",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "inlet"
         },
         {
           "id": "out",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "outlet",
           "mapsTo": {
             "equipment": "ahu",
@@ -560,6 +570,17 @@
         "y": 800
       },
       "brickContainer": null,
+      "ports": [],
+      "containedIn": "ahu"
+    },
+    {
+      "id": "ahu-controller",
+      "template": "controller",
+      "name": "AHU controller",
+      "layout": {
+        "x": 400,
+        "y": 800
+      },
       "ports": [],
       "containedIn": "ahu"
     }
@@ -635,20 +656,7 @@
         "equipment": "ahu",
         "port": "return-air-in"
       },
-      "route": [
-        {
-          "x": 2810,
-          "y": 20
-        },
-        {
-          "x": 0,
-          "y": 20
-        },
-        {
-          "x": 0,
-          "y": 700
-        }
-      ]
+      "route": []
     },
     {
       "id": "air-in-split",
@@ -744,20 +752,7 @@
         "equipment": "ahu",
         "port": "chilled-water-in"
       },
-      "route": [
-        {
-          "x": 1500,
-          "y": 1750
-        },
-        {
-          "x": 0,
-          "y": 1750
-        },
-        {
-          "x": 0,
-          "y": 1000
-        }
-      ]
+      "route": []
     },
     {
       "id": "split-to-valve-a",
@@ -841,20 +836,7 @@
         "equipment": "chw-pump",
         "port": "water-in"
       },
-      "route": [
-        {
-          "x": 2100,
-          "y": 1000
-        },
-        {
-          "x": 2100,
-          "y": 1600
-        },
-        {
-          "x": 1000,
-          "y": 1600
-        }
-      ]
+      "route": []
     }
   ],
   "zones": [
@@ -867,11 +849,13 @@
   "properties": [
     {
       "id": "supply-temp",
-      "owner": "fan",
+      "owner": "fan:air-out",
       "name": "Supply air temperature",
       "quantityKind": "http://qudt.org/vocab/quantitykind/Temperature",
       "unit": "http://qudt.org/vocab/unit/DEG_C",
-      "value": null
+      "value": null,
+      "setpoint": "supply-temp-setpoint",
+      "ofMedium": "air"
     },
     {
       "id": "supply-temp-setpoint",
@@ -879,7 +863,7 @@
       "name": "Supply air temperature setpoint",
       "quantityKind": "http://qudt.org/vocab/quantitykind/Temperature",
       "unit": "http://qudt.org/vocab/unit/DEG_C",
-      "value": "22"
+      "value": "13"
     },
     {
       "id": "cooling-valve-command",
@@ -887,15 +871,18 @@
       "name": "Cooling valve command",
       "quantityKind": "http://qudt.org/vocab/quantitykind/DimensionlessRatio",
       "unit": "http://qudt.org/vocab/unit/UNITLESS",
-      "value": null
+      "value": null,
+      "behavior": "actuatable"
     },
     {
       "id": "branch-2-temp",
-      "owner": "fan-2",
+      "owner": "fan-2:air-out",
       "name": "Parallel branch supply temperature",
       "quantityKind": "http://qudt.org/vocab/quantitykind/Temperature",
       "unit": "http://qudt.org/vocab/unit/DEG_C",
-      "value": null
+      "value": null,
+      "setpoint": "branch-2-setpoint",
+      "ofMedium": "air"
     },
     {
       "id": "branch-2-setpoint",
@@ -903,7 +890,7 @@
       "name": "Parallel branch setpoint",
       "quantityKind": "http://qudt.org/vocab/quantitykind/Temperature",
       "unit": "http://qudt.org/vocab/unit/DEG_C",
-      "value": "24"
+      "value": "14"
     },
     {
       "id": "valve-2-command",
@@ -911,7 +898,8 @@
       "name": "Parallel coil valve command",
       "quantityKind": "http://qudt.org/vocab/quantitykind/DimensionlessRatio",
       "unit": "http://qudt.org/vocab/unit/UNITLESS",
-      "value": null
+      "value": null,
+      "behavior": "actuatable"
     }
   ],
   "sensors": [
@@ -919,20 +907,22 @@
       "id": "sat-sensor",
       "equipment": "sensor",
       "observes": "supply-temp",
-      "property": "supply-temp"
+      "property": "supply-temp",
+      "observationLocation": "fan:air-out"
     },
     {
       "id": "sensor-binding-2",
       "equipment": "sensor-2",
       "observes": "branch-2-temp",
-      "property": "branch-2-temp"
+      "property": "branch-2-temp",
+      "observationLocation": "fan-2:air-out"
     }
   ],
   "functionBlocks": [
     {
       "id": "cooling-loop",
-      "equipment": "ahu",
-      "classIri": "urn:ace:s223-cdl:SupplyAirTemperatureControl",
+      "equipment": "ahu-controller",
+      "classIri": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.PID",
       "bindings": [
         {
           "port": "u_s",
@@ -946,12 +936,42 @@
           "port": "y",
           "property": "cooling-valve-command"
         }
-      ]
+      ],
+      "parameters": {
+        "controllerType": {
+          "type": "enumeration",
+          "value": "PI"
+        },
+        "r": {
+          "type": "real",
+          "value": 1.0
+        },
+        "k": {
+          "type": "real",
+          "value": 0.05
+        },
+        "Ti": {
+          "type": "real",
+          "value": 900
+        },
+        "yMin": {
+          "type": "real",
+          "value": 0.0
+        },
+        "yMax": {
+          "type": "real",
+          "value": 1.0
+        },
+        "reverseActing": {
+          "type": "boolean",
+          "value": false
+        }
+      }
     },
     {
       "id": "cooling-loop-2",
-      "equipment": "ahu",
-      "classIri": "urn:ace:s223-cdl:SupplyAirTemperatureControl",
+      "equipment": "ahu-controller",
+      "classIri": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.PID",
       "bindings": [
         {
           "port": "u_s",
@@ -965,8 +985,48 @@
           "port": "y",
           "property": "valve-2-command"
         }
-      ]
+      ],
+      "parameters": {
+        "controllerType": {
+          "type": "enumeration",
+          "value": "PI"
+        },
+        "r": {
+          "type": "real",
+          "value": 1.0
+        },
+        "k": {
+          "type": "real",
+          "value": 0.05
+        },
+        "Ti": {
+          "type": "real",
+          "value": 900
+        },
+        "yMin": {
+          "type": "real",
+          "value": 0.0
+        },
+        "yMax": {
+          "type": "real",
+          "value": 1.0
+        },
+        "reverseActing": {
+          "type": "boolean",
+          "value": false
+        }
+      }
     }
   ],
-  "brickContainers": []
+  "brickContainers": [],
+  "semanticZones": [
+    {
+      "id": "zone-air-space-zone",
+      "name": "Office air domain zone",
+      "domain": "Domain-HVAC",
+      "domainSpaces": [
+        "zone-air-space"
+      ]
+    }
+  ]
 }

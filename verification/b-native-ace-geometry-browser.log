@@ -1,0 +1,94 @@
+
+Running 7 tests using 1 worker
+
+(node:81223) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/browser/brick-drag.spec.ts:10:1 › Brick overlay stays active and follows the current draft through drag, regeneration, undo, and redo (6.9s)
+  ✘  2 tests/browser/canvas-drag.spec.ts:5:2 › native fan ports remain attached during transformed drag, release and undo (460ms)
+(node:81263) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  3 tests/browser/canvas-drag.spec.ts:5:2 › native zone-air-space ports remain attached during transformed drag, release and undo (501ms)
+(node:81269) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  4 tests/browser/canvas-drag.spec.ts:5:2 › native coil ports remain attached during transformed drag, release and undo (512ms)
+(node:81274) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 tests/browser/canvas-grid.spec.ts:3:1 › canvas grid covers the visible SVG viewport through pan, zoom, and resize (2.5s)
+  ✓  6 tests/browser/native-padding.spec.ts:12:1 › physical frame gives fan outlet room and fits complete VAV header at transformed zooms (607ms)
+  ✓  7 tests/browser/native-padding.spec.ts:22:1 › long unbroken physical-container names wrap inside the frame without clipping (423ms)
+
+
+  1) tests/browser/canvas-drag.spec.ts:5:2 › native fan ports remain attached during transformed drag, release and undo 
+
+    TypeError: Cannot read properties of null (reading 'equipment')
+
+       9 |    await page.getByRole('button',{name:'Fit model',exact:true}).click();const input=page.getByRole('spinbutton',{name:'Zoom percent',exact:true});await input.fill(String(zoom));await input.press('Enter');
+      10 |    if(zoom===45)await page.getByRole('button',{name:'Pan left',exact:true}).click();
+    > 11 |    const before=await savedProject(page),item=before.equipment.find((item:{id:string})=>item.id===id);
+         |                                                      ^
+      12 |    const initial=await node.getAttribute('transform');
+      13 |    const points=await node.evaluate(element=>{
+      14 |     const matrix=element.getScreenCTM()!;const start=new DOMPoint(60,20).matrixTransform(matrix),end=new DOMPoint(70.125,25.375).matrixTransform(matrix);return{start:{x:start.x,y:start.y},end:{x:end.x,y:end.y}};
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/canvas-drag.spec.ts:11:54
+
+    Error Context: ../../../../../tmp/ace-s223-native-playwright/canvas-drag-native-fan-por-b94c7-ormed-drag-release-and-undo/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../tmp/ace-s223-native-playwright/canvas-drag-native-fan-por-b94c7-ormed-drag-release-and-undo/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../tmp/ace-s223-native-playwright/canvas-drag-native-fan-por-b94c7-ormed-drag-release-and-undo/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/browser/canvas-drag.spec.ts:5:2 › native zone-air-space ports remain attached during transformed drag, release and undo 
+
+    TypeError: Cannot read properties of null (reading 'equipment')
+
+       9 |    await page.getByRole('button',{name:'Fit model',exact:true}).click();const input=page.getByRole('spinbutton',{name:'Zoom percent',exact:true});await input.fill(String(zoom));await input.press('Enter');
+      10 |    if(zoom===45)await page.getByRole('button',{name:'Pan left',exact:true}).click();
+    > 11 |    const before=await savedProject(page),item=before.equipment.find((item:{id:string})=>item.id===id);
+         |                                                      ^
+      12 |    const initial=await node.getAttribute('transform');
+      13 |    const points=await node.evaluate(element=>{
+      14 |     const matrix=element.getScreenCTM()!;const start=new DOMPoint(60,20).matrixTransform(matrix),end=new DOMPoint(70.125,25.375).matrixTransform(matrix);return{start:{x:start.x,y:start.y},end:{x:end.x,y:end.y}};
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/canvas-drag.spec.ts:11:54
+
+    Error Context: ../../../../../tmp/ace-s223-native-playwright/canvas-drag-native-zone-ai-9a5a8-ormed-drag-release-and-undo/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../tmp/ace-s223-native-playwright/canvas-drag-native-zone-ai-9a5a8-ormed-drag-release-and-undo/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../tmp/ace-s223-native-playwright/canvas-drag-native-zone-ai-9a5a8-ormed-drag-release-and-undo/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests/browser/canvas-drag.spec.ts:5:2 › native coil ports remain attached during transformed drag, release and undo 
+
+    TypeError: Cannot read properties of null (reading 'equipment')
+
+       9 |    await page.getByRole('button',{name:'Fit model',exact:true}).click();const input=page.getByRole('spinbutton',{name:'Zoom percent',exact:true});await input.fill(String(zoom));await input.press('Enter');
+      10 |    if(zoom===45)await page.getByRole('button',{name:'Pan left',exact:true}).click();
+    > 11 |    const before=await savedProject(page),item=before.equipment.find((item:{id:string})=>item.id===id);
+         |                                                      ^
+      12 |    const initial=await node.getAttribute('transform');
+      13 |    const points=await node.evaluate(element=>{
+      14 |     const matrix=element.getScreenCTM()!;const start=new DOMPoint(60,20).matrixTransform(matrix),end=new DOMPoint(70.125,25.375).matrixTransform(matrix);return{start:{x:start.x,y:start.y},end:{x:end.x,y:end.y}};
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/canvas-drag.spec.ts:11:54
+
+    Error Context: ../../../../../tmp/ace-s223-native-playwright/canvas-drag-native-coil-po-a9ab8-ormed-drag-release-and-undo/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../tmp/ace-s223-native-playwright/canvas-drag-native-coil-po-a9ab8-ormed-drag-release-and-undo/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../tmp/ace-s223-native-playwright/canvas-drag-native-coil-po-a9ab8-ormed-drag-release-and-undo/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    tests/browser/canvas-drag.spec.ts:5:2 › native fan ports remain attached during transformed drag, release and undo 
+    tests/browser/canvas-drag.spec.ts:5:2 › native zone-air-space ports remain attached during transformed drag, release and undo 
+    tests/browser/canvas-drag.spec.ts:5:2 › native coil ports remain attached during transformed drag, release and undo 
+  4 passed (13.4s)

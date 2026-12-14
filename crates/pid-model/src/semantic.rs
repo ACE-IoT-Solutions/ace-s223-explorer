@@ -2,36 +2,14 @@ use super::*;
 
 /// Application extension vocabulary; these terms are never emitted under the official S223 IRI.
 pub const APP_NS: &str = "urn:ace:s223-portal:";
+/// Named graph holding application metadata, excluded from default S223 validation.
+pub const APP_GRAPH: &str = "urn:ace:s223-portal:application";
 
 pub(crate) fn validate_semantics(doc: &ProjectDocument) -> Vec<Diagnostic> {
     let mut out = Vec::new();
-    for property in &doc.properties {
-        for (name, iri) in [
-            ("quantityKind", &property.quantity_kind),
-            ("unit", &property.unit),
-        ] {
-            if s223_rdf::validate_iri(iri).is_err() {
-                out.push(diag(
-                    "InvalidPropertyIri",
-                    Severity::Error,
-                    format!("{name} must be an absolute RDF IRI"),
-                    vec![property.id.clone()],
-                ));
-            }
-        }
-        if let Some(value) = &property.value {
-            if !value.parse::<f64>().is_ok_and(f64::is_finite) {
-                out.push(diag(
-                    "InvalidNumericValue",
-                    Severity::Error,
-                    "Quantitative property values must be finite numeric lexical forms".into(),
-                    vec![property.id.clone()],
-                ));
-            }
-        }
-    }
+    out.extend(crate::properties::validate(doc));
     for block in &doc.function_blocks {
-        let Some(interface) = s223_model::function_interface(&block.class_iri) else {
+        let Some(_interface) = s223_model::function_interface(&block.class_iri) else {
             out.push(diag(
                 "UnsupportedFunctionImplementation",
                 Severity::Error,
@@ -40,20 +18,47 @@ pub(crate) fn validate_semantics(doc: &ProjectDocument) -> Vec<Diagnostic> {
             ));
             continue;
         };
-        for port in interface.inputs.iter().chain(&interface.outputs) {
-            if !block.bindings.iter().any(|binding| &binding.port == port) {
-                out.push(diag(
-                    "MissingFunctionBinding",
+        let implementation =
+            s223_model::control_implementation(&block.class_iri).expect("validated implementation");
+        for port in implementation.ports.iter().filter(|p| p.required) {
+            let driven = |name: &str| {
+                block.bindings.iter().any(|binding| binding.port == name)
+                    || doc.function_wires.iter().flatten().any(|wire| {
+                        if port.direction == s223_model::ControlDirection::Input {
+                            wire.to.function_id == block.id && wire.to.port == name
+                        } else {
+                            wire.from.function_id == block.id && wire.from.port == name
+                        }
+                    })
+            };
+            if driven(&port.name) {
+                continue;
+            }
+            match s223_model::control_port_elements(
+                &block.class_iri,
+                block.parameters.as_ref(),
+                &port.name,
+            ) {
+                Ok(elements) => {
+                    for element in elements {
+                        if !driven(&element) {
+                            out.push(diag(
+                                "MissingFunctionBinding",
+                                Severity::Error,
+                                format!("Required function element {element} is unbound"),
+                                vec![block.id.clone(), element],
+                            ));
+                        }
+                    }
+                }
+                Err(reason) => out.push(diag(
+                    "InvalidControlShape",
                     Severity::Error,
-                    format!("Required function port {port} is unbound"),
-                    vec![block.id.clone(), port.clone()],
-                ));
+                    reason,
+                    vec![block.id.clone(), port.name.clone()],
+                )),
             }
         }
-        let implementation = s223_model::control_catalog()
-            .into_iter()
-            .find(|item| item.class_iri == block.class_iri)
-            .expect("validated implementation");
         for binding in &block.bindings {
             if let Some(target) = implementation
                 .ports
@@ -80,17 +85,23 @@ pub(crate) fn validate_semantics(doc: &ProjectDocument) -> Vec<Diagnostic> {
                     ));
                 }
             }
-            if !interface.inputs.contains(&binding.port)
-                && !interface.outputs.contains(&binding.port)
-            {
+            if let Err(reason) = s223_model::resolved_control_port(
+                &block.class_iri,
+                block.parameters.as_ref(),
+                &binding.port,
+            ) {
                 out.push(diag(
                     "UnknownFunctionPort",
                     Severity::Error,
-                    format!("Unknown control port {}", binding.port),
+                    reason,
                     vec![block.id.clone(), binding.port.clone()],
                 ));
             }
         }
+    }
+    out.extend(crate::control_graph::validate(doc));
+    for diagnostic in &mut out {
+        diagnostic.layer = Some("control".into());
     }
     out
 }
@@ -109,6 +120,14 @@ pub(crate) fn emit_semantics(
     };
     let system = format!("urn:pid:{}:system", doc.project.id);
     add(&system, rdf_type, &format!("{ns}System"))?;
+    graph
+        .add_typed_literal(
+            &system,
+            &format!("{APP_NS}projectRoot"),
+            "true",
+            "http://www.w3.org/2001/XMLSchema#boolean",
+        )
+        .map_err(error)?;
     graph
         .add_literal(
             &system,
@@ -130,15 +149,31 @@ pub(crate) fn emit_semantics(
             &doc.project.name,
         )
         .map_err(error)?;
-    for equipment in doc
-        .equipment
-        .iter()
-        .filter(|equipment| equipment.template != "zone-air-space")
-    {
+    for equipment in doc.equipment.iter().filter(|equipment| {
+        equipment.template != "zone-air-space"
+            && equipment.contained_in.is_none()
+            && !doc
+                .systems
+                .iter()
+                .flatten()
+                .any(|s| s.members.contains(&equipment.id))
+    }) {
         add(
             &system,
             &format!("{ns}hasMember"),
             &format!("{base}{}", equipment.id),
+        )?;
+    }
+    for child in doc.systems.iter().flatten().filter(|child| {
+        !doc.systems
+            .iter()
+            .flatten()
+            .any(|parent| parent.members.contains(&child.id))
+    }) {
+        add(
+            &system,
+            &format!("{ns}hasMember"),
+            &format!("{base}{}", child.id),
         )?;
     }
     for zone in &doc.zones {
@@ -150,78 +185,51 @@ pub(crate) fn emit_semantics(
             )
             .map_err(error)?;
     }
-    for property in &doc.properties {
-        let iri = format!("{base}{}", property.id);
-        let is_output = doc.function_blocks.iter().any(|block| {
-            s223_model::control_catalog()
-                .into_iter()
-                .find(|item| item.class_iri == block.class_iri)
-                .is_some_and(|implementation| {
-                    block.bindings.iter().any(|binding| {
-                        binding.property == property.id
-                            && implementation.ports.iter().any(|port| {
-                                port.name == binding.port
-                                    && port.actuation_target_template.is_some()
-                            })
-                    })
-                })
-        });
-        let observed = doc
-            .sensors
-            .iter()
-            .any(|sensor| sensor.observes == property.id);
-        let class = if is_output {
-            "QuantifiableActuatableProperty"
-        } else if observed {
-            "QuantifiableObservableProperty"
-        } else {
-            "QuantifiableProperty"
-        };
-        add(&iri, rdf_type, &format!("{ns}{class}"))?;
-        add(
-            &iri,
-            "http://qudt.org/schema/qudt/hasQuantityKind",
-            &property.quantity_kind,
-        )?;
-        add(&iri, "http://qudt.org/schema/qudt/hasUnit", &property.unit)?;
-        if let Some(value) = &property.value {
-            graph
-                .add_typed_literal(
-                    &iri,
-                    &format!("{ns}hasValue"),
-                    value,
-                    "http://www.w3.org/2001/XMLSchema#double",
-                )
-                .map_err(error)?;
-        }
-    }
+    crate::properties::emit(doc, graph)?;
     for block in &doc.function_blocks {
         let iri = format!("{base}{}", block.id);
-        let interface =
-            s223_model::function_interface(&block.class_iri).expect("validated interface");
+
         add(&iri, rdf_type, &format!("{ns}Function"))?;
-        add(
-            &iri,
-            &format!("{APP_NS}implementationClass"),
-            &block.class_iri,
-        )?;
-        add(
-            &iri,
-            &format!("{APP_NS}hostedBy"),
-            &format!("{base}{}", block.equipment),
-        )?;
+        let title = block
+            .id
+            .rsplit(['#', '/', ':'])
+            .next()
+            .unwrap_or(&block.id)
+            .replace(['-', '_'], " ");
+        graph
+            .add_literal(&iri, "http://www.w3.org/2000/01/rdf-schema#label", &title)
+            .map_err(error)?;
+        if doc.equipment.iter().any(|node| {
+            node.id == block.equipment
+                && !["junction", "zone-air-space"].contains(&node.template.as_str())
+        }) {
+            add(
+                &format!("{base}{}", block.equipment),
+                &format!("{ns}executes"),
+                &iri,
+            )?;
+        } else {
+            add(
+                &iri,
+                &format!("{APP_NS}hostedBy"),
+                &format!("{base}{}", block.equipment),
+            )?;
+        }
         for binding in &block.bindings {
             let property = format!("{base}{}", binding.property);
-            let output = interface.outputs.contains(&binding.port);
-            if s223_model::control_catalog()
-                .into_iter()
-                .find(|item| item.class_iri == block.class_iri)
-                .is_some_and(|implementation| {
-                    implementation.ports.iter().any(|port| {
-                        port.name == binding.port && port.actuation_target_template.is_some()
-                    })
+            let output = s223_model::resolved_control_port(
+                &block.class_iri,
+                block.parameters.as_ref(),
+                &binding.port,
+            )
+            .expect("validated control connector")
+            .direction
+                == s223_model::ControlDirection::Output;
+            if s223_model::control_implementation(&block.class_iri).is_some_and(|implementation| {
+                implementation.ports.iter().any(|port| {
+                    port.name == binding.port && port.actuation_target_template.is_some()
                 })
-            {
+            }) {
                 let source = doc
                     .properties
                     .iter()
@@ -238,23 +246,8 @@ pub(crate) fn emit_semantics(
                 &format!("{ns}{}", if output { "hasOutput" } else { "hasInput" }),
                 &property,
             )?;
-            let binding_iri = format!(
-                "urn:pid:{}:binding:{}:{}",
-                doc.project.id, block.id, binding.port
-            );
-            add(&iri, &format!("{APP_NS}hasBinding"), &binding_iri)?;
-            add(&binding_iri, &format!("{APP_NS}boundProperty"), &property)?;
-            graph
-                .add_literal(&binding_iri, &format!("{APP_NS}portName"), &binding.port)
-                .map_err(error)?;
-            graph
-                .add_literal(
-                    &binding_iri,
-                    &format!("{APP_NS}direction"),
-                    if output { "output" } else { "input" },
-                )
-                .map_err(error)?;
         }
     }
+    crate::control_graph::emit(doc, graph)?;
     Ok(())
 }

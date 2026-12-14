@@ -4,6 +4,31 @@ pub(super) fn validate_flow_targets(
     network: &Network,
     params: &NetworkParameters,
 ) -> Result<(), Vec<Diagnostic>> {
+    let mut temperature_targets = std::collections::BTreeSet::new();
+    for (raw, value) in &params.boundary_temperatures_c {
+        let (medium, id) = parse_node_key(raw)?;
+        let nodes = network
+            .nodes
+            .iter()
+            .filter(|n| n.id == id && medium.is_none_or(|m| m == n.medium))
+            .collect::<Vec<_>>();
+        if !value.is_finite()
+            || nodes.len() != 1
+            || !matches!(
+                (nodes[0].medium, nodes[0].template.as_str()),
+                (FlowMedium::Water, "pump") | (FlowMedium::Air, "zone-air-space")
+            )
+        {
+            return Err(vec![error("InvalidTemperatureBoundary","Temperature overrides must identify one actual ideal pump or zone reservoir and have finite Celsius values",vec![raw.clone()])]);
+        }
+        if !temperature_targets.insert(qualified(nodes[0].medium, &id)) {
+            return Err(vec![error(
+                "DuplicateTemperatureBoundary",
+                "Two temperature keys identify the same reservoir",
+                vec![raw.clone()],
+            )]);
+        }
+    }
     for id in params.split_weights.keys() {
         match network.edges.iter().find(|edge| edge.id == *id) {
             None => {

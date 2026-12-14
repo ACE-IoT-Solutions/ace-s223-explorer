@@ -1,0 +1,111 @@
+@prefix brick: <https://brickschema.org/schema/Brick#> .
+@prefix ns1: <https://w3id.org/rec#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<urn:pid:air-handling-system:entity:ahu-controller> a brick:Controller ;
+    rdfs:label "AHU controller" .
+
+<urn:pid:air-handling-system:entity:air-handling-system> a brick:Collection ;
+    rdfs:label "Air handling system" ;
+    ns1:includes <urn:pid:air-handling-system:entity:ahu>,
+        <urn:pid:air-handling-system:entity:vav> .
+
+<urn:pid:air-handling-system:entity:zone-air-space-zone> a ns1:HVACZone ;
+    rdfs:label "Office air domain zone" ;
+    ns1:includes <urn:pid:air-handling-system:entity:zone-air-space> .
+
+<urn:ace:verification:invalid-brick-part> a brick:Temperature_Sensor .
+
+<urn:pid:air-handling-system:entity:chw-pump> a brick:Pump ;
+    rdfs:label "CHW pump" ;
+    brick:feeds <urn:pid:air-handling-system:entity:valve> ;
+    brick:hasSubstance brick:Chilled_Water .
+
+<urn:pid:air-handling-system:entity:cooling-valve-command> a brick:Valve_Position_Command ;
+    rdfs:label "Cooling valve command" ;
+    brick:hasQuantity <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+    brick:hasUnit <http://qudt.org/vocab/unit/UNITLESS> .
+
+<urn:pid:air-handling-system:entity:outdoor-air-damper> a brick:Damper ;
+    rdfs:label "Outdoor air damper" ;
+    brick:feeds <urn:pid:air-handling-system:entity:filter> ;
+    brick:hasSubstance brick:Air .
+
+<urn:pid:air-handling-system:entity:supply-temp> a brick:Supply_Air_Temperature_Sensor ;
+    rdfs:label "Supply air temperature" ;
+    brick:hasQuantity <http://qudt.org/vocab/quantitykind/Temperature> ;
+    brick:hasSubstance brick:Air ;
+    brick:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<urn:pid:air-handling-system:entity:supply-temp-setpoint> a brick:Supply_Air_Temperature_Setpoint ;
+    rdfs:label "Supply air temperature setpoint" ;
+    brick:hasQuantity <http://qudt.org/vocab/quantitykind/Temperature> ;
+    brick:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<urn:pid:air-handling-system:entity:zone-1> a ns1:Space ;
+    rdfs:label "Office zone" ;
+    ns1:hasPart <urn:pid:air-handling-system:entity:zone-air-space> .
+
+<urn:pid:air-handling-system:entity:ahu> a brick:AHU ;
+    rdfs:label "AHU" ;
+    brick:feeds <urn:pid:air-handling-system:entity:vav>,
+        <urn:pid:air-handling-system:entity:vav-damper> ;
+    brick:hasPart <urn:ace:verification:invalid-brick-part>,
+        <urn:pid:air-handling-system:entity:coil>,
+        <urn:pid:air-handling-system:entity:fan>,
+        <urn:pid:air-handling-system:entity:filter>,
+        <urn:pid:air-handling-system:entity:outdoor-air-damper>,
+        <urn:pid:air-handling-system:entity:return-air-damper>,
+        <urn:pid:air-handling-system:entity:valve> ;
+    brick:hasPoint <urn:pid:air-handling-system:entity:supply-temp>,
+        <urn:pid:air-handling-system:entity:supply-temp-setpoint> ;
+    brick:hasSubstance brick:Air,
+        brick:Chilled_Water .
+
+<urn:pid:air-handling-system:entity:fan> a brick:Fan ;
+    rdfs:label "Supply fan" ;
+    brick:feeds <urn:pid:air-handling-system:entity:vav>,
+        <urn:pid:air-handling-system:entity:vav-damper> ;
+    brick:hasSubstance brick:Air .
+
+<urn:pid:air-handling-system:entity:return-air-damper> a brick:Damper ;
+    rdfs:label "Return air damper" ;
+    brick:feeds <urn:pid:air-handling-system:entity:filter> ;
+    brick:hasSubstance brick:Air .
+
+<urn:pid:air-handling-system:entity:valve> a brick:Valve ;
+    rdfs:label "CHW valve" ;
+    brick:feeds <urn:pid:air-handling-system:entity:coil> ;
+    brick:hasPoint <urn:pid:air-handling-system:entity:cooling-valve-command> ;
+    brick:hasSubstance brick:Chilled_Water .
+
+<urn:pid:air-handling-system:entity:coil> a brick:Cooling_Coil ;
+    rdfs:label "Chilled water coil" ;
+    brick:feeds <urn:pid:air-handling-system:entity:chw-pump>,
+        <urn:pid:air-handling-system:entity:fan> ;
+    brick:hasSubstance brick:Air,
+        brick:Chilled_Water .
+
+<urn:pid:air-handling-system:entity:filter> a brick:Filter ;
+    rdfs:label "Filter" ;
+    brick:feeds <urn:pid:air-handling-system:entity:coil> ;
+    brick:hasSubstance brick:Air .
+
+<urn:pid:air-handling-system:entity:vav> a brick:VAV ;
+    rdfs:label "VAV box" ;
+    brick:feeds <urn:pid:air-handling-system:entity:zone-air-space> ;
+    brick:hasPart <urn:pid:air-handling-system:entity:vav-damper> ;
+    brick:hasSubstance brick:Air .
+
+<urn:pid:air-handling-system:entity:vav-damper> a brick:Damper ;
+    rdfs:label "VAV internal damper" ;
+    brick:feeds <urn:pid:air-handling-system:entity:zone-air-space> ;
+    brick:hasSubstance brick:Air .
+
+<urn:pid:air-handling-system:entity:zone-air-space> a ns1:Zone ;
+    rdfs:label "Office air domain" ;
+    brick:feeds <urn:pid:air-handling-system:entity:ahu>,
+        <urn:pid:air-handling-system:entity:return-air-damper> ;
+    brick:hasSubstance brick:Air ;
+    ns1:isPartOf <urn:pid:air-handling-system:entity:zone-1> .
+

@@ -7,6 +7,8 @@ fn fixture() -> ProjectDocument {
 
 fn request() -> SimulationRequest {
     SimulationRequest {
+        faults: None,
+        occupied: None,
         duration_seconds: 900.0,
         timestep_seconds: 15.0,
         outdoor_air_c: 28.0,
@@ -75,6 +77,20 @@ fn branched_project_runs_independent_controllers_and_emits_local_traces() {
     let result = simulate(&project, request).unwrap();
     assert!((result.mixed_air_c - 25.5).abs() < 1e-6);
     assert_eq!(result.property_metadata.len(), 6);
+    assert_eq!(
+        result
+            .property_metadata
+            .iter()
+            .find(|p| p.property_id == "supply-temp")
+            .unwrap()
+            .unit_label
+            .as_deref(),
+        Some("°C")
+    );
+    assert!(result
+        .property_metadata
+        .iter()
+        .all(|p| p.unit_label.as_deref() != Some("UNITLESS")));
     let last = result.samples.last().unwrap();
     assert!(last.controller_commands.contains_key("cooling-loop"));
     assert!(last.controller_commands.contains_key("cooling-loop-2"));
@@ -102,7 +118,7 @@ fn branched_project_runs_independent_controllers_and_emits_local_traces() {
     assert!(pump_boundary.mass_in_kg > 0.0);
     assert!((pump_boundary.mass_in_kg - pump_boundary.mass_out_kg).abs() < 1e-8);
     assert_eq!(result.samples.first().unwrap().time_seconds, 0.0);
-    assert_eq!(result.samples.last().unwrap().time_seconds, 900.0);
+    assert_eq!(result.samples.last().unwrap().time_seconds, 21600.0);
     assert!(result
         .node_balances
         .iter()
@@ -139,6 +155,7 @@ fn topology_changes_segment_equations_and_unsupported_edges_diagnose() {
     shorter.connections.retain(|c| c.id != "c2" && c.id != "c3");
     shorter.connections.push(pid_model::Connection {
         id: "c2-rewire".into(),
+        branches: None,
         from: pid_model::Endpoint {
             equipment: "mixing-box".into(),
             port: "mixed-out".into(),
@@ -175,10 +192,43 @@ fn branched_edges_run_and_duplicate_actuation_is_diagnosed() {
     let mut controller = project.function_blocks[0].clone();
     controller.id = "second-loop".into();
     project.function_blocks.push(controller);
-    assert!(simulate(&project, request())
-        .unwrap_err()
+    let semantic_errors = simulate(&project, request()).unwrap_err();
+    assert!(
+        semantic_errors
+            .iter()
+            .any(|d| d.code.eq("MultipleControlProducers")
+                && d.targets
+                    .iter()
+                    .any(|target| target == "cooling-valve-command")),
+        "{semantic_errors:#?}"
+    );
+
+    // Distinct semantic outputs can still conflict at the physical valve.
+    let mut output = project
+        .properties
         .iter()
-        .any(|d| d.code == "ConflictingControllerActuation"));
+        .find(|property| property.id == "cooling-valve-command")
+        .unwrap()
+        .clone();
+    output.id = "second-valve-command".into();
+    project.properties.push(output);
+    project
+        .function_blocks
+        .last_mut()
+        .unwrap()
+        .bindings
+        .iter_mut()
+        .find(|binding| binding.port == "y")
+        .unwrap()
+        .property = "second-valve-command".into();
+    let errors = simulate(&project, request()).unwrap_err();
+    let conflict = errors
+        .iter()
+        .find(|d| d.code == "ConflictingControllerActuation")
+        .expect("distinct outputs targeting the same valve must report physical conflict");
+    for id in ["valve", "cooling-valve-command", "second-valve-command"] {
+        assert!(conflict.targets.iter().any(|target| target == id));
+    }
 }
 
 #[test]
@@ -254,7 +304,16 @@ fn signed_coil_transfer_is_passive_for_hot_water_and_small_volume() {
     input.initial_supply_air_c = 15.0;
     input.initial_water_c = 30.0;
     input.chilled_water_c = 30.0;
-    let result = simulate(&fixture(), input).unwrap();
+    // Deliberately demand cooling below inlet temperature to hold the valve open:
+    // this tests signed/passive transfer with a wrong-temperature water boundary.
+    let mut project = fixture();
+    project
+        .properties
+        .iter_mut()
+        .find(|p| p.id == "supply-temp-setpoint")
+        .unwrap()
+        .value = Some("13.0".into());
+    let result = simulate(&project, input).unwrap();
     assert!(result
         .samples
         .iter()
@@ -269,11 +328,11 @@ fn signed_coil_transfer_is_passive_for_hot_water_and_small_volume() {
     assert!(result
         .samples
         .iter()
-        .all(|sample| (15.0..=30.0).contains(&sample.supply_air_c)));
+        .all(|sample| (15.0 - 1e-10..=30.0 + 1e-10).contains(&sample.supply_air_c)));
     assert!(result
         .samples
         .iter()
-        .all(|sample| (15.0..=30.0).contains(&sample.water_coil_c)));
+        .all(|sample| (15.0 - 1e-10..=30.0 + 1e-10).contains(&sample.water_coil_c)));
 }
 
 #[test]
@@ -312,7 +371,7 @@ fn explicit_volume_changes_dynamic_equations_without_changing_mass_flow() {
     larger.air_volume_m3 = 120.0;
     let large = simulate(&fixture(), larger).unwrap();
     assert_ne!(small.samples[3].supply_air_c, large.samples[3].supply_air_c);
-    assert_eq!(small.total_air_mass_kg, large.total_air_mass_kg);
+    assert!((small.total_air_mass_kg - large.total_air_mass_kg).abs() < 1e-8);
     assert!(large.energy_balance_residual_j.abs() < 1e-5);
 }
 

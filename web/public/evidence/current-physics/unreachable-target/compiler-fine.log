@@ -1,0 +1,21 @@
+true
+true
+true
+true
+true
+record SimulationResult
+    resultFile = "/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/physics-execution/tmpifi1noas/PhysicsHarness_res.csv",
+    simulationOptions = "startTime = 0.0, stopTime = 14400.0, numberOfIntervals = 14400, tolerance = 1e-9, method = 'dassl', fileNamePrefix = 'PhysicsHarness', options = '', outputFormat = 'csv', variableFilter = 'time|supplyAirC|waterFlow|command|energyResidualJ|coilHeatW|air.*T|water.*T', cflags = '', simflags = ''",
+    messages = "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.
+LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
+LOG_SUCCESS       | info    | The simulation finished successfully.
+",
+    timeFrontend = 0.006455125,
+    timeBackend = 0.010820625,
+    timeSimCode = 0.006066791,
+    timeTemplates = 0.009679792,
+    timeCompile = 0.281207958,
+    timeSimulation = 0.220173208,
+    timeTotal = 0.535011709
+end SimulationResult;
+""

@@ -1,0 +1,202 @@
+{
+  "lesson-1": {
+    "turtleExample": {
+      "caption": "The AHU and its supply-temperature observation",
+      "code": "@prefix entity: <urn:pid:reference-vav:entity:> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n\nentity:ahu a s223:AirHandlingUnit ;\n    rdfs:label \"AHU\" .\n\nentity:sensor s223:hasObservationLocation <urn:pid:reference-vav:port:ahu:supply-air-out> ;\n    s223:observes entity:supply-temp .",
+      "sourcePath": "verification/corpus/a13-single-duct-vav-7866e8a8775f.ttl"
+    },
+    "figure": {
+      "caption": "Identity connects the building model to its data context.",
+      "alt": "AHU equipment and a supply outlet connect to an observed property; an external protocol reference is a separate data-source context.",
+      "src": "figures/lesson-1.svg"
+    },
+    "workedExample": {
+      "prompt": "Two points are both labeled SAT. How do you identify the reference supply measurement?",
+      "reasoning": [
+        "Start with the sensor resource rather than its label.",
+        "Follow observes to supply-temp and hasObservationLocation to the AHU supply outlet."
+      ],
+      "answer": "Use the resource identity and its exact observation location; matching labels alone are insufficient."
+    }
+  },
+  "lesson-2": {
+    "turtleExample": {
+      "caption": "Air interfaces between the fan and terminal",
+      "code": "@prefix entity: <urn:pid:reference-vav:entity:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n\nentity:c5 s223:connectsAt <urn:pid:reference-vav:port:ahu:supply-air-out>,\n        <urn:pid:reference-vav:port:vav:air-in> ;\n    s223:hasMedium s223:Fluid-Air .\n\n<urn:pid:reference-vav:port:fan:air-out> a s223:ConnectionPoint,\n        s223:OutletConnectionPoint ;\n    s223:hasMedium s223:Fluid-Air ;\n    s223:mapsTo <urn:pid:reference-vav:port:ahu:supply-air-out> .",
+      "sourcePath": "verification/corpus/a13-single-duct-vav-7866e8a8775f.ttl"
+    },
+    "figure": {
+      "caption": "The air path preserves each physical interface.",
+      "alt": "A coil outlet connects to a fan inlet; the fan outlet maps to the AHU supply outlet, which connects by duct to the VAV inlet.",
+      "src": "figures/lesson-2.svg"
+    },
+    "workedExample": {
+      "prompt": "Air leaves the fan and reaches the VAV. Which interfaces and medium justify that path?",
+      "reasoning": [
+        "The fan outlet maps to the AHU supply outlet.",
+        "Connection c5 links that AHU outlet to the VAV inlet and declares Fluid-Air."
+      ],
+      "answer": "The declared outlet, mapped interface, connection endpoints and air medium support the path; a drawn line alone does not."
+    }
+  },
+  "lesson-3": {
+    "turtleExample": {
+      "caption": "A contained fan and the served air space",
+      "code": "@prefix entity: <urn:pid:reference-vav:entity:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n\nentity:ahu s223:contains entity:fan .\n\nentity:zone-1 s223:encloses entity:zone-air-space .\n\nentity:zone-air-space s223:hasDomain s223:Domain-HVAC .",
+      "sourcePath": "verification/corpus/a13-single-duct-vav-7866e8a8775f.ttl"
+    },
+    "figure": {
+      "caption": "Physical containment, logical membership and served space are separate relationships.",
+      "alt": "An AHU frame contains coil and fan; a separate System includes AHU and pump; a PhysicalSpace encloses a DomainSpace grouped by a Zone.",
+      "src": "figures/lesson-3.svg"
+    },
+    "workedExample": {
+      "prompt": "The AHU frame contains a fan, while a logical maintenance group also includes the external pump. Are these the same relation?",
+      "reasoning": [
+        "The physical AHU contains its internal fan.",
+        "A task-oriented System can use hasMember without placing the pump inside the physical enclosure."
+      ],
+      "answer": "Use contains for the assembly and hasMember for the logical collection; keep the two meanings separate."
+    }
+  },
+  "lesson-4": {
+    "turtleExample": {
+      "caption": "A connected fan inlet with a declared medium",
+      "code": "@prefix entity: <urn:pid:reference-vav:entity:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n\nentity:c4 s223:connectsAt <urn:pid:reference-vav:port:coil:air-out>,\n        <urn:pid:reference-vav:port:fan:air-in> .\n\n<urn:pid:reference-vav:port:fan:air-in> a s223:ConnectionPoint,\n        s223:InletConnectionPoint ;\n    s223:hasMedium s223:Fluid-Air .",
+      "sourcePath": "verification/corpus/a13-single-duct-vav-7866e8a8775f.ttl"
+    },
+    "figure": {
+      "caption": "Author facts, inspect derived statements, and interpret the report.",
+      "alt": "An authoring stage flows to inference and a findings report, with a feedback arrow returning a repair to the source facts.",
+      "src": "figures/lesson-4.svg"
+    },
+    "workedExample": {
+      "prompt": "A report identifies the fan inlet as missing its medium. How should the author repair it?",
+      "reasoning": [
+        "Locate the exact focus-node interface and the connected process.",
+        "Confirm the path conveys air, add the medium fact and rerun the checks."
+      ],
+      "answer": "Repair the interface using model and installation evidence; do not copy a nearby value blindly."
+    }
+  },
+  "lesson-5": {
+    "turtleExample": {
+      "caption": "The measured supply property and its setpoint",
+      "code": "@prefix entity: <urn:pid:reference-vav:entity:> .\n@prefix qudt: <http://qudt.org/schema/qudt/> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n\nentity:supply-temp a s223:Property,\n        s223:QuantifiableObservableProperty,\n        s223:QuantifiableProperty ;\n    s223:hasSetpoint entity:supply-temp-setpoint ;\n    qudt:hasQuantityKind <http://qudt.org/vocab/quantitykind/Temperature> ;\n    qudt:hasUnit <http://qudt.org/vocab/unit/DEG_C> .",
+      "sourcePath": "verification/corpus/a13-single-duct-vav-7866e8a8775f.ttl"
+    },
+    "figure": {
+      "caption": "Observe at the exact interface and keep the setpoint distinct.",
+      "alt": "A temperature sensor observes a property at the AHU supply outlet; the measured property links to a separate setpoint property.",
+      "src": "figures/lesson-5.svg"
+    },
+    "workedExample": {
+      "prompt": "The AHU supply temperature and the fan discharge temperature share a unit. Can either be used without checking location?",
+      "reasoning": [
+        "The reference sensor observes supply-temp at the AHU supply outlet.",
+        "The fan outlet maps to that assembly interface; another temperature location may not."
+      ],
+      "answer": "Resolve the exact observation and mapping before treating values as the same measurement."
+    }
+  },
+  "lesson-6": {
+    "turtleExample": {
+      "caption": "Terminal composition and its mapped interfaces behind an aggregate view",
+      "code": "@prefix entity: <urn:pid:reference-vav:entity:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n\nentity:vav s223:contains entity:vav-damper .\n\n<urn:pid:reference-vav:port:vav-damper:air-in> s223:mapsTo <urn:pid:reference-vav:port:vav:air-in> .\n\n<urn:pid:reference-vav:port:vav-damper:air-out> s223:mapsTo <urn:pid:reference-vav:port:vav:air-out> .",
+      "sourcePath": "verification/corpus/a13-single-duct-vav-7866e8a8775f.ttl"
+    },
+    "figure": {
+      "caption": "An application view summarizes the detailed source topology.",
+      "alt": "An expanded AHU contains coil and fan with exact interfaces; a separate collapsed view shows AHU feeding a VAV while retaining source identity.",
+      "src": "figures/lesson-6.svg"
+    },
+    "workedExample": {
+      "prompt": "A collapsed view shows AHU feeds VAV. What detail should remain available underneath?",
+      "reasoning": [
+        "Retain the AHU and VAV source identities.",
+        "Inspect the assembly boundary, mapped fan interface, duct and precise measurement location."
+      ],
+      "answer": "The application relationship summarizes a supported path; it must not erase the detailed S223 evidence."
+    }
+  },
+  "lesson-7": {
+    "turtleExample": {
+      "caption": "The source interface, its property and its conveying Duct",
+      "code": "@prefix entity: <urn:pid:reference-vav:entity:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n\nentity:ahu s223:hasConnectionPoint <urn:pid:reference-vav:port:ahu:supply-air-out> .\n\nentity:c5 a s223:Connection,\n        s223:Duct .\n\n<urn:pid:reference-vav:port:ahu:supply-air-out> s223:hasProperty entity:supply-temp ;\n    s223:hasRole s223:Role-Supply .",
+      "sourcePath": "verification/corpus/a13-single-duct-vav-7866e8a8775f.ttl"
+    },
+    "figure": {
+      "caption": "The generated P&ID uses source identities and an independent layout.",
+      "alt": "Fan and coil process symbols connect through a service line; a sensor leader ends at the supply interface and a value badge distinguishes source and freshness.",
+      "src": "figures/lesson-7.svg"
+    },
+    "workedExample": {
+      "prompt": "A fan moves on the editor canvas without an RDF change. What happens to topology and generated P&ID placement?",
+      "reasoning": [
+        "Compare source connection identities and endpoints before and after the editor move.",
+        "The generated P&ID derives a separate layout from RDF rather than copying the editor coordinates."
+      ],
+      "answer": "The semantic topology and generated layout remain unchanged; only the authoring drawing moved."
+    }
+  },
+  "lesson-8": {
+    "turtleExample": {
+      "caption": "Reference coil interfaces, containment and sensor class: part of a rule prerequisite",
+      "code": "@prefix entity: <urn:pid:reference-vav:entity:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n\nentity:ahu s223:contains entity:coil .\n\nentity:sensor a s223:TemperatureSensor .\n\nentity:coil a s223:CoolingCoil ;\n    s223:hasConnectionPoint <urn:pid:reference-vav:port:coil:air-in>,\n        <urn:pid:reference-vav:port:coil:air-out>,\n        <urn:pid:reference-vav:port:coil:water-in>,\n        <urn:pid:reference-vav:port:coil:water-out> .",
+      "sourcePath": "verification/corpus/a13-single-duct-vav-7866e8a8775f.ttl"
+    },
+    "figure": {
+      "caption": "A matched graph pattern is only one prerequisite for a fault conclusion.",
+      "alt": "AHU topology and a bound temperature property feed a rule window together with operating mode, threshold, units and sample quality; the result can remain unknown.",
+      "src": "figures/lesson-8.svg"
+    },
+    "workedExample": {
+      "prompt": "A temperature rule has a matching AHU but no usable supply-temperature samples. Is the AHU healthy?",
+      "reasoning": [
+        "Topology matching identifies the intended property.",
+        "The rule still needs finite, unit-qualified samples in its stated time window."
+      ],
+      "answer": "The result is unknown because evidence is insufficient; absence of samples is not evidence of healthy operation."
+    }
+  },
+  "lesson-9": {
+    "turtleExample": {
+      "caption": "A Function host, its inputs and its output",
+      "code": "@prefix entity: <urn:pid:reference-vav:entity:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n\nentity:ahu s223:executes entity:cooling-loop .\n\nentity:cooling-loop a s223:Function ;\n    s223:hasInput entity:supply-temp,\n        entity:supply-temp-setpoint ;\n    s223:hasOutput entity:cooling-valve-command .",
+      "sourcePath": "verification/corpus/a13-single-duct-vav-7866e8a8775f.ttl"
+    },
+    "figure": {
+      "caption": "Information relationships and control implementation are distinct layers.",
+      "alt": "Measured and desired properties enter an S223 Function; the output drives a valve command, while a separate CDL composite and CXF exchange describe implementation.",
+      "src": "figures/lesson-9.svg"
+    },
+    "workedExample": {
+      "prompt": "Which property is the control output in the reference Function?",
+      "reasoning": [
+        "Read hasInput for the measured temperature and setpoint.",
+        "Read hasOutput for cooling-valve-command, then inspect the valve binding."
+      ],
+      "answer": "cooling-valve-command is the output property; the Function name does not by itself define an executable algorithm."
+    }
+  },
+  "lesson-10": {
+    "turtleExample": {
+      "caption": "A dimensionless command and the physical valve responding to it",
+      "code": "@prefix entity: <urn:pid:reference-vav:entity:> .\n@prefix qudt: <http://qudt.org/schema/qudt/> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n\nentity:valve s223:actuatedByProperty entity:cooling-valve-command .\n\nentity:cooling-valve-command a s223:Property,\n        s223:QuantifiableActuatableProperty,\n        s223:QuantifiableProperty ;\n    qudt:hasQuantityKind <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;\n    qudt:hasUnit <http://qudt.org/vocab/unit/UNITLESS> .",
+      "sourcePath": "verification/corpus/a13-single-duct-vav-7866e8a8775f.ttl"
+    },
+    "figure": {
+      "caption": "A controlled experiment closes the measurement path through the modeled plant.",
+      "alt": "Setpoint and measured outlet temperature enter a controller; its valve command changes the plant, whose exact outlet observation feeds back; boundary inputs remain explicit.",
+      "src": "figures/lesson-10.svg"
+    },
+    "workedExample": {
+      "prompt": "A requested supply target cannot be reached and the valve command remains at its limit. What should be reviewed?",
+      "reasoning": [
+        "Confirm the exact measured location, setpoint and output bindings.",
+        "Review available cooling capacity, boundary conditions, control action and limits."
+      ],
+      "answer": "Inspect the model and control assumptions before claiming regulation or a real-building fault."
+    }
+  }
+}

@@ -1,0 +1,1158 @@
+{
+  "@context": {
+    "S231": "http://data.ashrae.org/S231#",
+    "ace": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#",
+    "q": "http://qudt.org/vocab/quantitykind#",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "unit": "http://qudt.org/vocab/unit#"
+  },
+  "@graph": [
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control",
+      "@type": "urn:ace:s223-cdl:GeneratedControl",
+      "S231:hasInput": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_branch_2d1_2dpi_u_m"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_branch_2d2_2dpi_u_m"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_maximum_2dzone_2ddemand_element_f_u_5b1_5d"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_maximum_2dzone_2ddemand_element_f_u_5b2_5d"
+        }
+      ],
+      "S231:hasInstance": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_branch_2d1_2dpi_u_m"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_branch_2d2_2dpi_u_m"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_maximum_2dzone_2ddemand_element_f_u_5b1_5d"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_maximum_2dzone_2ddemand_element_f_u_5b2_5d"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_branch_2d1_2dlimit_y"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_branch_2d2_2dlimit_y"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_reset_2dline_y"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_branch_2d1_2dlimit_y"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_branch_2d2_2dlimit_y"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_reset_2dline_y"
+        }
+      ]
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.f_branch_2d1_2dpi_u_m",
+      "@type": "S231:RealInput",
+      "S231:description": "Measurement input signal",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.u_m"
+        }
+      ],
+      "S231:label": "u_m",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Temperature"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/DEG_C"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.f_branch_2d2_2dpi_u_m",
+      "@type": "S231:RealInput",
+      "S231:description": "Measurement input signal",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.u_m"
+        }
+      ],
+      "S231:label": "u_m",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Temperature"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/DEG_C"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.f_maximum_2dzone_2ddemand_element_f_u_5b1_5d",
+      "@type": "S231:RealInput",
+      "S231:description": "Input to max function",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_maximum_2dzone_2ddemand.u%5B1%5D"
+        }
+      ],
+      "S231:label": "u[nin]",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/DimensionlessRatio"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.f_maximum_2dzone_2ddemand_element_f_u_5b2_5d",
+      "@type": "S231:RealInput",
+      "S231:description": "Input to max function",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_maximum_2dzone_2ddemand.u%5B2%5D"
+        }
+      ],
+      "S231:label": "u[nin]",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/DimensionlessRatio"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.f_branch_2d1_2dlimit_y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Limited value of input signal",
+      "S231:label": "y",
+      "ace:required": false,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/DimensionlessRatio"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.f_branch_2d2_2dlimit_y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Limited value of input signal",
+      "S231:label": "y",
+      "ace:required": false,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/DimensionlessRatio"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.f_reset_2dline_y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Output with f(x) along the line specified by (x1, f1) and (x2, f2)",
+      "S231:label": "y",
+      "ace:required": false,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Temperature"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/DEG_C"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dlimit.u",
+      "@type": "S231:RealInput",
+      "S231:description": "Input to be limited",
+      "S231:label": "u",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dlimit.y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Limited value of input signal",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_branch_2d1_2dlimit_y"
+        }
+      ],
+      "S231:label": "y",
+      "ace:required": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dlimit.uMax",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 1.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dlimit.uMin",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 0.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dlimit",
+      "@type": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Limiter",
+      "S231:hasInput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dlimit.u"
+        }
+      ],
+      "S231:hasInstance": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dlimit.u"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dlimit.y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dlimit.uMax"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dlimit.uMin"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dlimit.y"
+        }
+      ],
+      "S231:hasParameter": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dlimit.uMax"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dlimit.uMin"
+        }
+      ]
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.u_m",
+      "@type": "S231:RealInput",
+      "S231:description": "Measurement input signal",
+      "S231:label": "u_m",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.u_s",
+      "@type": "S231:RealInput",
+      "S231:description": "Setpoint input signal",
+      "S231:label": "u_s",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Actuator output signal",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dlimit.u"
+        }
+      ],
+      "S231:label": "y",
+      "ace:required": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.Ti",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 60.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.controllerType",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Types.SimpleController"
+      },
+      "S231:value": {
+        "@type": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#EnumerationMember",
+        "@value": "PI"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.k",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 0.5
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.r",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 1.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.reverseActing",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Boolean"
+      },
+      "S231:value": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.yMax",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 1.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.yMin",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 0.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi",
+      "@type": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.PID",
+      "S231:hasInput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.u_m"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.u_s"
+        }
+      ],
+      "S231:hasInstance": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.u_m"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.u_s"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.Ti"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.controllerType"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.k"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.r"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.reverseActing"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.yMax"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.yMin"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.y"
+        }
+      ],
+      "S231:hasParameter": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.Ti"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.controllerType"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.k"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.r"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.reverseActing"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.yMax"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.yMin"
+        }
+      ]
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dlimit.u",
+      "@type": "S231:RealInput",
+      "S231:description": "Input to be limited",
+      "S231:label": "u",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dlimit.y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Limited value of input signal",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_branch_2d2_2dlimit_y"
+        }
+      ],
+      "S231:label": "y",
+      "ace:required": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dlimit.uMax",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 1.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dlimit.uMin",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 0.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dlimit",
+      "@type": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Limiter",
+      "S231:hasInput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dlimit.u"
+        }
+      ],
+      "S231:hasInstance": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dlimit.u"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dlimit.y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dlimit.uMax"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dlimit.uMin"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dlimit.y"
+        }
+      ],
+      "S231:hasParameter": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dlimit.uMax"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dlimit.uMin"
+        }
+      ]
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.u_m",
+      "@type": "S231:RealInput",
+      "S231:description": "Measurement input signal",
+      "S231:label": "u_m",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.u_s",
+      "@type": "S231:RealInput",
+      "S231:description": "Setpoint input signal",
+      "S231:label": "u_s",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Actuator output signal",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dlimit.u"
+        }
+      ],
+      "S231:label": "y",
+      "ace:required": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.Ti",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 60.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.controllerType",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Types.SimpleController"
+      },
+      "S231:value": {
+        "@type": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#EnumerationMember",
+        "@value": "PI"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.k",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 0.5
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.r",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 1.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.reverseActing",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Boolean"
+      },
+      "S231:value": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.yMax",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 1.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.yMin",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 0.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi",
+      "@type": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.PID",
+      "S231:hasInput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.u_m"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.u_s"
+        }
+      ],
+      "S231:hasInstance": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.u_m"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.u_s"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.Ti"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.controllerType"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.k"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.r"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.reverseActing"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.yMax"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.yMin"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.y"
+        }
+      ],
+      "S231:hasParameter": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.Ti"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.controllerType"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.k"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.r"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.reverseActing"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.yMax"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.yMin"
+        }
+      ]
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_maximum_2dzone_2ddemand.u",
+      "@type": "S231:RealInput",
+      "S231:description": "Input to max function",
+      "S231:isArray": true,
+      "S231:label": "u[nin]",
+      "S231:numberDimensions": 1,
+      "S231:sizeOfDimensions": [
+        "nin"
+      ],
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_maximum_2dzone_2ddemand.y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Largest element of the input vector",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dline.u"
+        }
+      ],
+      "S231:label": "y",
+      "ace:required": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_maximum_2dzone_2ddemand.nin",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Integer"
+      },
+      "S231:value": 2
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_maximum_2dzone_2ddemand",
+      "@type": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.MultiMax",
+      "S231:hasInput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_maximum_2dzone_2ddemand.u"
+        }
+      ],
+      "S231:hasInstance": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_maximum_2dzone_2ddemand.u"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_maximum_2dzone_2ddemand.y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_maximum_2dzone_2ddemand.nin"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_maximum_2dzone_2ddemand.y"
+        }
+      ],
+      "S231:hasParameter": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_maximum_2dzone_2ddemand.nin"
+        }
+      ]
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dcool.y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Constant output signal",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dline.f2"
+        }
+      ],
+      "S231:label": "y",
+      "ace:required": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dcool.k",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 21.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dcool",
+      "@type": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.Constant",
+      "S231:hasInstance": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dcool.y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dcool.k"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dcool.y"
+        }
+      ],
+      "S231:hasParameter": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dcool.k"
+        }
+      ]
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dline.f1",
+      "@type": "S231:RealInput",
+      "S231:description": "Input for support point f(x1)",
+      "S231:label": "f1",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dline.f2",
+      "@type": "S231:RealInput",
+      "S231:description": "Input for support point f(x2)",
+      "S231:label": "f2",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dline.u",
+      "@type": "S231:RealInput",
+      "S231:description": "Input for independent variable",
+      "S231:label": "u",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dline.x1",
+      "@type": "S231:RealInput",
+      "S231:description": "Input for support point x1, with x1 < x2",
+      "S231:label": "x1",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dline.x2",
+      "@type": "S231:RealInput",
+      "S231:description": "Input for support point x2, with x2 > x1",
+      "S231:label": "x2",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dline.y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Output with f(x) along the line specified by (x1, f1) and (x2, f2)",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_reset_2dline_y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi.u_s"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi.u_s"
+        }
+      ],
+      "S231:label": "y",
+      "ace:required": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dline.limitAbove",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Boolean"
+      },
+      "S231:value": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dline.limitBelow",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Boolean"
+      },
+      "S231:value": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dline",
+      "@type": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Line",
+      "S231:hasInput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dline.f1"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dline.f2"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dline.u"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dline.x1"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dline.x2"
+        }
+      ],
+      "S231:hasInstance": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dline.f1"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dline.f2"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dline.u"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dline.x1"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dline.x2"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dline.y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dline.limitAbove"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dline.limitBelow"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dline.y"
+        }
+      ],
+      "S231:hasParameter": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dline.limitAbove"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dline.limitBelow"
+        }
+      ]
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dwarm.y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Constant output signal",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dline.f1"
+        }
+      ],
+      "S231:label": "y",
+      "ace:required": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dwarm.k",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 23.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dwarm",
+      "@type": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.Constant",
+      "S231:hasInstance": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dwarm.y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dwarm.k"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dwarm.y"
+        }
+      ],
+      "S231:hasParameter": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dwarm.k"
+        }
+      ]
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dx_2dhigh.y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Constant output signal",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dline.x2"
+        }
+      ],
+      "S231:label": "y",
+      "ace:required": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dx_2dhigh.k",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 1.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dx_2dhigh",
+      "@type": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.Constant",
+      "S231:hasInstance": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dx_2dhigh.y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dx_2dhigh.k"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dx_2dhigh.y"
+        }
+      ],
+      "S231:hasParameter": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dx_2dhigh.k"
+        }
+      ]
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dx_2dlow.y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Constant output signal",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dline.x1"
+        }
+      ],
+      "S231:label": "y",
+      "ace:required": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dx_2dlow.k",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 0.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dx_2dlow",
+      "@type": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.Constant",
+      "S231:hasInstance": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dx_2dlow.y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dx_2dlow.k"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dx_2dlow.y"
+        }
+      ],
+      "S231:hasParameter": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dx_2dlow.k"
+        }
+      ]
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_maximum_2dzone_2ddemand.u%5B1%5D",
+      "@type": "S231:RealInput",
+      "S231:description": "Input to max function",
+      "S231:label": "u[nin]",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_maximum_2dzone_2ddemand.u%5B2%5D",
+      "@type": "S231:RealInput",
+      "S231:description": "Input to max function",
+      "S231:label": "u[nin]",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl",
+      "@type": "S231:CompositeBlock",
+      "S231:containsBlock": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dlimit"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d1_2dpi"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dlimit"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_branch_2d2_2dpi"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_maximum_2dzone_2ddemand"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dcool"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dline"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dwarm"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dx_2dhigh"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_reset_2dx_2dlow"
+        }
+      ],
+      "S231:hasInput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_branch_2d1_2dpi_u_m"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_branch_2d2_2dpi_u_m"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_maximum_2dzone_2ddemand_element_f_u_5b1_5d"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_maximum_2dzone_2ddemand_element_f_u_5b2_5d"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_branch_2d1_2dlimit_y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_branch_2d2_2dlimit_y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_reset_2dline_y"
+        }
+      ]
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_branch_2d1_2dpi_u_m",
+      "@type": "S231:RealInput",
+      "S231:description": "Measurement input signal",
+      "S231:label": "u_m",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Temperature"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/DEG_C"
+      }
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_branch_2d2_2dpi_u_m",
+      "@type": "S231:RealInput",
+      "S231:description": "Measurement input signal",
+      "S231:label": "u_m",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Temperature"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/DEG_C"
+      }
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_maximum_2dzone_2ddemand_element_f_u_5b1_5d",
+      "@type": "S231:RealInput",
+      "S231:description": "Input to max function",
+      "S231:label": "u[nin]",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/DimensionlessRatio"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      }
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_maximum_2dzone_2ddemand_element_f_u_5b2_5d",
+      "@type": "S231:RealInput",
+      "S231:description": "Input to max function",
+      "S231:label": "u[nin]",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/DimensionlessRatio"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      }
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_branch_2d1_2dlimit_y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Limited value of input signal",
+      "S231:label": "y",
+      "ace:required": false,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/DimensionlessRatio"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      }
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_branch_2d2_2dlimit_y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Limited value of input signal",
+      "S231:label": "y",
+      "ace:required": false,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/DimensionlessRatio"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      }
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_reset_2dline_y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Output with f(x) along the line specified by (x1, f1) and (x2, f2)",
+      "S231:label": "y",
+      "ace:required": false,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Temperature"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/DEG_C"
+      }
+    }
+  ],
+  "ace:rootBlock": {
+    "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control"
+  }
+}

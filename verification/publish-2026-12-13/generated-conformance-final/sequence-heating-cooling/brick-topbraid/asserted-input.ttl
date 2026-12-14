@@ -1,0 +1,104 @@
+<urn:pid:sequence-heating-cooling:entity:ahu-controller> a <https://brickschema.org/schema/Brick#Controller> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "AHU controller" .
+<urn:pid:sequence-heating-cooling:entity:ahu> a <https://brickschema.org/schema/Brick#AHU> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "AHU" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:sequence-heating-cooling:entity:vav-damper> , <urn:pid:sequence-heating-cooling:entity:vav> ;
+	<https://brickschema.org/schema/Brick#hasPart> <urn:pid:sequence-heating-cooling:entity:coil> , <urn:pid:sequence-heating-cooling:entity:fan> , <urn:pid:sequence-heating-cooling:entity:filter> , <urn:pid:sequence-heating-cooling:entity:heating-coil> , <urn:pid:sequence-heating-cooling:entity:heating-valve> , <urn:pid:sequence-heating-cooling:entity:outdoor-air-damper> , <urn:pid:sequence-heating-cooling:entity:return-air-damper> , <urn:pid:sequence-heating-cooling:entity:valve> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:sequence-heating-cooling:entity:cooling-setpoint> , <urn:pid:sequence-heating-cooling:entity:heating-setpoint> , <urn:pid:sequence-heating-cooling:entity:sat-deadband> , <urn:pid:sequence-heating-cooling:entity:supply-temp-setpoint> , <urn:pid:sequence-heating-cooling:entity:supply-temp> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> , <https://brickschema.org/schema/Brick#Chilled_Water> , <https://brickschema.org/schema/Brick#Hot_Water> .
+<urn:pid:sequence-heating-cooling:entity:chw-pump> a <https://brickschema.org/schema/Brick#Pump> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "CHW pump" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:sequence-heating-cooling:entity:valve> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Chilled_Water> .
+<urn:pid:sequence-heating-cooling:entity:coil> a <https://brickschema.org/schema/Brick#Cooling_Coil> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Chilled water coil" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:sequence-heating-cooling:entity:chw-pump> , <urn:pid:sequence-heating-cooling:entity:fan> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> , <https://brickschema.org/schema/Brick#Chilled_Water> .
+<urn:pid:sequence-heating-cooling:entity:cooling-setpoint> a <https://brickschema.org/schema/Brick#Temperature_Setpoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Cooling setpoint" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:sequence-heating-cooling:entity:cooling-valve-command> a <https://brickschema.org/schema/Brick#Valve_Position_Command> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Cooling valve command" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:sequence-heating-cooling:entity:fan> a <https://brickschema.org/schema/Brick#Fan> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply fan" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:sequence-heating-cooling:entity:vav-damper> , <urn:pid:sequence-heating-cooling:entity:vav> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:sequence-heating-cooling:entity:filter> a <https://brickschema.org/schema/Brick#Filter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Filter" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:sequence-heating-cooling:entity:heating-coil> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:sequence-heating-cooling:entity:heating-coil> a <https://brickschema.org/schema/Brick#Heating_Coil> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Heating coil" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:sequence-heating-cooling:entity:coil> , <urn:pid:sequence-heating-cooling:entity:heating-pump> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> , <https://brickschema.org/schema/Brick#Hot_Water> .
+<urn:pid:sequence-heating-cooling:entity:heating-pump-supply-temperature> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Hot water supply boundary temperature" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:sequence-heating-cooling:entity:heating-pump> a <https://brickschema.org/schema/Brick#Pump> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Heating loop pump" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:sequence-heating-cooling:entity:heating-valve> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:sequence-heating-cooling:entity:heating-pump-supply-temperature> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Hot_Water> .
+<urn:pid:sequence-heating-cooling:entity:heating-setpoint> a <https://brickschema.org/schema/Brick#Temperature_Setpoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Heating setpoint" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:sequence-heating-cooling:entity:heating-valve-command> a <https://brickschema.org/schema/Brick#Valve_Position_Command> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Heating valve command" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:sequence-heating-cooling:entity:heating-valve> a <https://brickschema.org/schema/Brick#Valve> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Heating valve" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:sequence-heating-cooling:entity:heating-coil> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:sequence-heating-cooling:entity:heating-valve-command> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Hot_Water> .
+<urn:pid:sequence-heating-cooling:entity:outdoor-air-damper> a <https://brickschema.org/schema/Brick#Damper> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Outdoor air damper" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:sequence-heating-cooling:entity:filter> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:sequence-heating-cooling:entity:return-air-damper> a <https://brickschema.org/schema/Brick#Damper> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Return air damper" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:sequence-heating-cooling:entity:filter> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:sequence-heating-cooling:entity:sat-deadband> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Sat deadband" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/TemperatureDifference> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:sequence-heating-cooling:entity:supply-temp-setpoint> a <https://brickschema.org/schema/Brick#Supply_Air_Temperature_Setpoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply air temperature setpoint" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:sequence-heating-cooling:entity:supply-temp> a <https://brickschema.org/schema/Brick#Supply_Air_Temperature_Sensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply air temperature" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:sequence-heating-cooling:entity:valve> a <https://brickschema.org/schema/Brick#Valve> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "CHW valve" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:sequence-heating-cooling:entity:coil> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:sequence-heating-cooling:entity:cooling-valve-command> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Chilled_Water> .
+<urn:pid:sequence-heating-cooling:entity:vav-damper> a <https://brickschema.org/schema/Brick#Damper> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "VAV internal damper" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:sequence-heating-cooling:entity:zone-air-space> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:sequence-heating-cooling:entity:vav> a <https://brickschema.org/schema/Brick#VAV> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "VAV box" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:sequence-heating-cooling:entity:zone-air-space> ;
+	<https://brickschema.org/schema/Brick#hasPart> <urn:pid:sequence-heating-cooling:entity:vav-damper> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:sequence-heating-cooling:entity:zone-1> a <https://w3id.org/rec#Space> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Office zone" ;
+	<https://w3id.org/rec#hasPart> <urn:pid:sequence-heating-cooling:entity:zone-air-space> .
+<urn:pid:sequence-heating-cooling:entity:zone-air-space-zone> a <https://w3id.org/rec#HVACZone> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Office air domain zone" ;
+	<https://w3id.org/rec#includes> <urn:pid:sequence-heating-cooling:entity:zone-air-space> .
+<urn:pid:sequence-heating-cooling:entity:zone-air-space> a <https://w3id.org/rec#Zone> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Office air domain" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:sequence-heating-cooling:entity:ahu> , <urn:pid:sequence-heating-cooling:entity:return-air-damper> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> ;
+	<https://w3id.org/rec#isPartOf> <urn:pid:sequence-heating-cooling:entity:zone-1> .

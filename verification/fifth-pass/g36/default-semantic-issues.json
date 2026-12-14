@@ -1,0 +1,191 @@
+[
+  {
+    "code": "http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent",
+    "focus": "<urn:pid:guideline36-two-zone:entity:fan>",
+    "path": "<http://data.ashrae.org/standard223#hasProperty>",
+    "value": null,
+    "severity": "http://www.w3.org/ns/shacl#Violation",
+    "component": "http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent",
+    "message": "\"g36: A Fan shall have at least one Start/Stop command using the relation hasProperty.\""
+  },
+  {
+    "code": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "focus": "<urn:pid:guideline36-two-zone:entity:vav-1-reheat>",
+    "path": "<http://data.ashrae.org/standard223#connectedTo>",
+    "value": null,
+    "severity": "http://www.w3.org/ns/shacl#Violation",
+    "component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "message": "\"s223: <urn:pid:guideline36-two-zone:entity:vav-1-reheat> should not have a connection to external equipment <urn:pid:guideline36-two-zone:entity:vav-1-pump> because <urn:pid:guideline36-two-zone:entity:vav-1> contains <urn:pid:guideline36-two-zone:entity:vav-1-reheat>.\""
+  },
+  {
+    "code": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "focus": "<urn:pid:guideline36-two-zone:entity:vav-1-valve>",
+    "path": "<http://data.ashrae.org/standard223#connectedFrom>",
+    "value": null,
+    "severity": "http://www.w3.org/ns/shacl#Violation",
+    "component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "message": "\"s223: <urn:pid:guideline36-two-zone:entity:vav-1-valve> should not have a connection from external equipment <urn:pid:guideline36-two-zone:entity:vav-1-pump> because <urn:pid:guideline36-two-zone:entity:vav-1> contains <urn:pid:guideline36-two-zone:entity:vav-1-valve>.\""
+  },
+  {
+    "code": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "focus": "<urn:pid:guideline36-two-zone:entity:vav-2-reheat>",
+    "path": "<http://data.ashrae.org/standard223#connectedTo>",
+    "value": null,
+    "severity": "http://www.w3.org/ns/shacl#Violation",
+    "component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "message": "\"s223: <urn:pid:guideline36-two-zone:entity:vav-2-reheat> should not have a connection to external equipment <urn:pid:guideline36-two-zone:entity:vav-2-pump> because <urn:pid:guideline36-two-zone:entity:vav-2> contains <urn:pid:guideline36-two-zone:entity:vav-2-reheat>.\""
+  },
+  {
+    "code": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "focus": "<urn:pid:guideline36-two-zone:entity:vav-2-valve>",
+    "path": "<http://data.ashrae.org/standard223#connectedFrom>",
+    "value": null,
+    "severity": "http://www.w3.org/ns/shacl#Violation",
+    "component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "message": "\"s223: <urn:pid:guideline36-two-zone:entity:vav-2-valve> should not have a connection from external equipment <urn:pid:guideline36-two-zone:entity:vav-2-pump> because <urn:pid:guideline36-two-zone:entity:vav-2> contains <urn:pid:guideline36-two-zone:entity:vav-2-valve>.\""
+  },
+  {
+    "code": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "focus": "<urn:pid:guideline36-two-zone:port:fan:air-out>",
+    "path": "<http://data.ashrae.org/standard223#mapsTo>",
+    "value": null,
+    "severity": "http://www.w3.org/ns/shacl#Violation",
+    "component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "message": "\"s223: <urn:pid:guideline36-two-zone:port:fan:air-out> cannot have both a `mapsTo` <urn:pid:guideline36-two-zone:port:ahu:supply-air-out> and a `connectsThrough` <urn:pid:guideline36-two-zone:entity:fan-supply-branches>.\""
+  },
+  {
+    "code": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "focus": "<urn:pid:guideline36-two-zone:port:fan:air-out>",
+    "path": "<http://data.ashrae.org/standard223#mapsTo>",
+    "value": null,
+    "severity": "http://www.w3.org/ns/shacl#Violation",
+    "component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "message": "\"s223: <urn:pid:guideline36-two-zone:port:fan:air-out> cannot have both a `mapsTo` <urn:pid:guideline36-two-zone:port:ahu:supply-air-out> and a `connectsThrough` <urn:pid:guideline36-two-zone:entity:fan-supply-branches>.\""
+  },
+  {
+    "code": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "focus": "<urn:pid:guideline36-two-zone:port:return-air-damper:air-in>",
+    "path": "<http://data.ashrae.org/standard223#mapsTo>",
+    "value": null,
+    "severity": "http://www.w3.org/ns/shacl#Violation",
+    "component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "message": "\"s223: <urn:pid:guideline36-two-zone:port:return-air-damper:air-in> cannot have both a `mapsTo` <urn:pid:guideline36-two-zone:port:ahu:return-air-in> and a `connectsThrough` <urn:pid:guideline36-two-zone:entity:return-to-damper>.\""
+  },
+  {
+    "code": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "focus": "<urn:pid:guideline36-two-zone:port:return-air-damper:air-in>",
+    "path": "<http://data.ashrae.org/standard223#mapsTo>",
+    "value": null,
+    "severity": "http://www.w3.org/ns/shacl#Violation",
+    "component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "message": "\"s223: <urn:pid:guideline36-two-zone:port:return-air-damper:air-in> cannot have both a `mapsTo` <urn:pid:guideline36-two-zone:port:ahu:return-air-in> and a `connectsThrough` <urn:pid:guideline36-two-zone:entity:return-to-damper>.\""
+  },
+  {
+    "code": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "focus": "<urn:pid:guideline36-two-zone:port:return-branches:zone-1>",
+    "path": "<http://data.ashrae.org/standard223#mapsTo>",
+    "value": null,
+    "severity": "http://www.w3.org/ns/shacl#Violation",
+    "component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "message": "\"s223: <urn:pid:guideline36-two-zone:port:return-branches:zone-1> must have a `mapsTo` an `InletConnectionPoint` of <urn:pid:guideline36-two-zone:entity:ahu> and not an external `Connection` from <urn:pid:guideline36-two-zone:entity:zone-1>.\""
+  },
+  {
+    "code": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "focus": "<urn:pid:guideline36-two-zone:port:return-branches:zone-2>",
+    "path": "<http://data.ashrae.org/standard223#mapsTo>",
+    "value": null,
+    "severity": "http://www.w3.org/ns/shacl#Violation",
+    "component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "message": "\"s223: <urn:pid:guideline36-two-zone:port:return-branches:zone-2> must have a `mapsTo` an `InletConnectionPoint` of <urn:pid:guideline36-two-zone:entity:ahu> and not an external `Connection` from <urn:pid:guideline36-two-zone:entity:zone-2>.\""
+  },
+  {
+    "code": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "focus": "<urn:pid:guideline36-two-zone:port:supply-branches:zone-1>",
+    "path": "<http://data.ashrae.org/standard223#mapsTo>",
+    "value": null,
+    "severity": "http://www.w3.org/ns/shacl#Violation",
+    "component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "message": "\"s223: <urn:pid:guideline36-two-zone:port:supply-branches:zone-1> must have a `mapsTo` an `OutletConnectionPoint` of <urn:pid:guideline36-two-zone:entity:ahu> and not an external `Connection` to <urn:pid:guideline36-two-zone:entity:vav-1>.\""
+  },
+  {
+    "code": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "focus": "<urn:pid:guideline36-two-zone:port:supply-branches:zone-2>",
+    "path": "<http://data.ashrae.org/standard223#mapsTo>",
+    "value": null,
+    "severity": "http://www.w3.org/ns/shacl#Violation",
+    "component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "message": "\"s223: <urn:pid:guideline36-two-zone:port:supply-branches:zone-2> must have a `mapsTo` an `OutletConnectionPoint` of <urn:pid:guideline36-two-zone:entity:ahu> and not an external `Connection` to <urn:pid:guideline36-two-zone:entity:vav-2>.\""
+  },
+  {
+    "code": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "focus": "<urn:pid:guideline36-two-zone:port:vav-1-reheat:water-out>",
+    "path": "<http://data.ashrae.org/standard223#mapsTo>",
+    "value": null,
+    "severity": "http://www.w3.org/ns/shacl#Violation",
+    "component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "message": "\"s223: <urn:pid:guideline36-two-zone:port:vav-1-reheat:water-out> must have a `mapsTo` an `OutletConnectionPoint` of <urn:pid:guideline36-two-zone:entity:vav-1> and not an external `Connection` to <urn:pid:guideline36-two-zone:entity:vav-1-pump>.\""
+  },
+  {
+    "code": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "focus": "<urn:pid:guideline36-two-zone:port:vav-1-valve:water-in>",
+    "path": "<http://data.ashrae.org/standard223#mapsTo>",
+    "value": null,
+    "severity": "http://www.w3.org/ns/shacl#Violation",
+    "component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "message": "\"s223: <urn:pid:guideline36-two-zone:port:vav-1-valve:water-in> must have a `mapsTo` an `InletConnectionPoint` of <urn:pid:guideline36-two-zone:entity:vav-1> and not an external `Connection` from <urn:pid:guideline36-two-zone:entity:vav-1-pump>.\""
+  },
+  {
+    "code": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "focus": "<urn:pid:guideline36-two-zone:port:vav-2-reheat:water-out>",
+    "path": "<http://data.ashrae.org/standard223#mapsTo>",
+    "value": null,
+    "severity": "http://www.w3.org/ns/shacl#Violation",
+    "component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "message": "\"s223: <urn:pid:guideline36-two-zone:port:vav-2-reheat:water-out> must have a `mapsTo` an `OutletConnectionPoint` of <urn:pid:guideline36-two-zone:entity:vav-2> and not an external `Connection` to <urn:pid:guideline36-two-zone:entity:vav-2-pump>.\""
+  },
+  {
+    "code": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "focus": "<urn:pid:guideline36-two-zone:port:vav-2-valve:water-in>",
+    "path": "<http://data.ashrae.org/standard223#mapsTo>",
+    "value": null,
+    "severity": "http://www.w3.org/ns/shacl#Violation",
+    "component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "message": "\"s223: <urn:pid:guideline36-two-zone:port:vav-2-valve:water-in> must have a `mapsTo` an `InletConnectionPoint` of <urn:pid:guideline36-two-zone:entity:vav-2> and not an external `Connection` from <urn:pid:guideline36-two-zone:entity:vav-2-pump>.\""
+  },
+  {
+    "code": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+    "focus": "<urn:pid:guideline36-two-zone:entity:zone-1>",
+    "path": "_:source0c14n9",
+    "value": null,
+    "severity": "http://www.w3.org/ns/shacl#Info",
+    "component": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+    "message": "\"s223: A `DomainSpace` must be enclosed by a `PhysicalSpace`.\""
+  },
+  {
+    "code": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+    "focus": "<urn:pid:guideline36-two-zone:entity:zone-2>",
+    "path": "_:source0c14n9",
+    "value": null,
+    "severity": "http://www.w3.org/ns/shacl#Info",
+    "component": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+    "message": "\"s223: A `DomainSpace` must be enclosed by a `PhysicalSpace`.\""
+  },
+  {
+    "code": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "focus": "<urn:pid:guideline36-two-zone:port:ahu:return-air-in>",
+    "path": "<http://data.ashrae.org/standard223#connectsThrough>",
+    "value": null,
+    "severity": "http://www.w3.org/ns/shacl#Info",
+    "component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "message": "\"s223: `ConnectionPoint` <urn:pid:guideline36-two-zone:port:ahu:return-air-in> probably needs an association with a `Connection`, or use of `hasOptionalConnectionPoint` or `hasBoundaryConnectionPoint` qualifiers.\""
+  },
+  {
+    "code": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "focus": "<urn:pid:guideline36-two-zone:port:ahu:supply-air-out>",
+    "path": "<http://data.ashrae.org/standard223#connectsThrough>",
+    "value": null,
+    "severity": "http://www.w3.org/ns/shacl#Info",
+    "component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+    "message": "\"s223: `ConnectionPoint` <urn:pid:guideline36-two-zone:port:ahu:supply-air-out> probably needs an association with a `Connection`, or use of `hasOptionalConnectionPoint` or `hasBoundaryConnectionPoint` qualifiers.\""
+  }
+]

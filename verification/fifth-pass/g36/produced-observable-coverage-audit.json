@@ -1,0 +1,64 @@
+{
+  "scope": "Independent concrete A30 control coverage audit; no production edits",
+  "command": "target/release/s223-cli generate-project target/g36-import/observable-produced-property.json",
+  "nativeCliSha256": "1042e4e3837efc0f9567832d33c858a2e096f2c54ded5f4f3e828d873fb2fb98",
+  "base": "examples/sequence-fan-pressure.json",
+  "mutation": "Replace actual pressure-pi.y\u2192fan-slew.u wire with controller-owned calculated-fan-demand Observable DimensionlessRatio Property and explicit output/input bindings. This is a calculated control signal, not a replacement for a physical temperature Sensor.",
+  "projectSha256": "5678a82658d549a1da070bb6cd79807c011862bb55064eaff584b6e4cbe01924",
+  "semantic": {
+    "conforms": false,
+    "complete": true,
+    "applicable": true,
+    "issues": [
+      {
+        "code": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+        "focus": "<urn:pid:sequence-fan-pressure:entity:calculated-fan-demand>",
+        "path": "_:source0c14n1006",
+        "value": null,
+        "severity": "http://www.w3.org/ns/shacl#Warning",
+        "component": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+        "message": "\"s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`.\""
+      }
+    ]
+  },
+  "policy": "Official conforms=false is retained honestly; only Warning, no Violation/Error; current semantic_report_usable explicitly permits this model.",
+  "nativeCdl": {
+    "generated": true,
+    "propertyBindings": [
+      {
+        "functionId": "urn:pid:sequence-fan-pressure:entity:pressure-pi",
+        "cdlPort": "f_pressure_2dpi_y",
+        "propertyId": "urn:pid:sequence-fan-pressure:entity:calculated-fan-demand",
+        "portName": "y",
+        "direction": "output"
+      }
+    ],
+    "actualInternalConnection": "connect(f_pressure_2dpi.y, f_fan_2dslew.u);",
+    "externalInputBoundaryForProperty": false
+  },
+  "incorrectCoverage": {
+    "supported": 12,
+    "total": 13,
+    "missing": [
+      {
+        "iri": "urn:pid:sequence-fan-pressure:entity:calculated-fan-demand",
+        "reason": "Unobserved control input: add a Sensor at its measurement location or provide explicit control input frames"
+      }
+    ]
+  },
+  "controlProbe": {
+    "mutation": "Same calculated Property using generic QuantifiableProperty rather than ObservableProperty",
+    "semantic": {
+      "conforms": true,
+      "complete": true,
+      "applicable": true,
+      "issues": []
+    },
+    "coverage": {
+      "supported": 12,
+      "total": 12,
+      "missing": []
+    }
+  },
+  "finding": "Confirmed false control-input coverage claim: actual source is a Function output and consumer is internally connected, yet all-function-binding scan reports an unobserved external input. Fix should consume actual native CDL input boundary bindings rather than duplicate producer/direction inference."
+}

@@ -1,0 +1,3785 @@
+{
+  "library": {
+    "classes": {
+      "urn:ace:g36:buildings-15:supply-fan:supply_fan__root__staPreSetRes": {
+        "id": "urn:ace:g36:buildings-15:supply-fan:supply_fan__root__staPreSetRes",
+        "kind": "Composite",
+        "inputs": [
+          {
+            "name": "numOfReq",
+            "direction": "Input",
+            "data_type": "Integer",
+            "units": {},
+            "dimensions": [],
+            "required": true,
+            "meta": {
+              "label": "Number of requests from zones/systems",
+              "description": null,
+              "annotations": {}
+            }
+          },
+          {
+            "name": "uDevSta",
+            "direction": "Input",
+            "data_type": "Boolean",
+            "units": {},
+            "dimensions": [],
+            "required": true,
+            "meta": {
+              "label": "On/Off status of the associated device",
+              "description": null,
+              "annotations": {}
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "name": "y",
+            "direction": "Output",
+            "data_type": "Real",
+            "units": {},
+            "dimensions": [],
+            "required": true,
+            "meta": {
+              "label": "Setpoint that have been reset",
+              "description": null,
+              "annotations": {}
+            }
+          }
+        ],
+        "parameters": [
+          {
+            "name": "have_hol",
+            "data_type": "Boolean",
+            "default": {
+              "type": "boolean",
+              "value": false
+            },
+            "units": {},
+            "min": null,
+            "max": null,
+            "dimensions": [],
+            "meta": {
+              "label": "Set to true to allow holding the reset, false to continuously reset when enabled",
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": false
+                },
+                "urn:ace:g36:sourcePath": "root.staPreSetRes.have_hol"
+              }
+            }
+          },
+          {
+            "name": "iniSet",
+            "data_type": "Real",
+            "default": {
+              "type": "expr",
+              "value": "conSupFan.iniSet"
+            },
+            "units": {},
+            "min": null,
+            "max": null,
+            "dimensions": [],
+            "meta": {
+              "label": "Initial setpoint",
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": {
+                    "$kind": "cref",
+                    "parts": [
+                      {
+                        "name": "conSupFan"
+                      },
+                      {
+                        "name": "iniSet"
+                      }
+                    ]
+                  },
+                  "value": 120
+                },
+                "urn:ace:g36:sourcePath": "root.staPreSetRes.iniSet"
+              }
+            }
+          },
+          {
+            "name": "minSet",
+            "data_type": "Real",
+            "default": {
+              "type": "expr",
+              "value": "conSupFan.minSet"
+            },
+            "units": {},
+            "min": null,
+            "max": null,
+            "dimensions": [],
+            "meta": {
+              "label": "Minimum setpoint",
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": {
+                    "$kind": "cref",
+                    "parts": [
+                      {
+                        "name": "conSupFan"
+                      },
+                      {
+                        "name": "minSet"
+                      }
+                    ]
+                  },
+                  "value": 25
+                },
+                "urn:ace:g36:sourcePath": "root.staPreSetRes.minSet"
+              }
+            }
+          },
+          {
+            "name": "maxSet",
+            "data_type": "Real",
+            "default": {
+              "type": "expr",
+              "value": "conSupFan.maxSet"
+            },
+            "units": {},
+            "min": null,
+            "max": null,
+            "dimensions": [],
+            "meta": {
+              "label": "Maximum setpoint",
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": {
+                    "$kind": "cref",
+                    "parts": [
+                      {
+                        "name": "conSupFan"
+                      },
+                      {
+                        "name": "maxSet"
+                      }
+                    ]
+                  },
+                  "value": 400
+                },
+                "urn:ace:g36:sourcePath": "root.staPreSetRes.maxSet"
+              }
+            }
+          },
+          {
+            "name": "delTim",
+            "data_type": "Real",
+            "default": {
+              "type": "expr",
+              "value": "conSupFan.delTim"
+            },
+            "units": {
+              "unit": "http://qudt.org/vocab/unit/SEC"
+            },
+            "min": null,
+            "max": null,
+            "dimensions": [],
+            "meta": {
+              "label": "Delay time",
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": {
+                    "$kind": "cref",
+                    "parts": [
+                      {
+                        "name": "conSupFan"
+                      },
+                      {
+                        "name": "delTim"
+                      }
+                    ]
+                  },
+                  "value": 600
+                },
+                "urn:ace:g36:sourcePath": "root.staPreSetRes.delTim"
+              }
+            }
+          },
+          {
+            "name": "samplePeriod",
+            "data_type": "Real",
+            "default": {
+              "type": "expr",
+              "value": "conSupFan.samplePeriod"
+            },
+            "units": {
+              "unit": "http://qudt.org/vocab/unit/SEC"
+            },
+            "min": null,
+            "max": null,
+            "dimensions": [],
+            "meta": {
+              "label": "Sample period of component",
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": {
+                    "$kind": "cref",
+                    "parts": [
+                      {
+                        "name": "conSupFan"
+                      },
+                      {
+                        "name": "samplePeriod"
+                      }
+                    ]
+                  },
+                  "value": 120
+                },
+                "urn:ace:g36:sourcePath": "root.staPreSetRes.samplePeriod"
+              }
+            }
+          },
+          {
+            "name": "numIgnReq",
+            "data_type": "Integer",
+            "default": {
+              "type": "expr",
+              "value": "conSupFan.numIgnReq"
+            },
+            "units": {},
+            "min": null,
+            "max": null,
+            "dimensions": [],
+            "meta": {
+              "label": "Number of ignored requests",
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": {
+                    "$kind": "cref",
+                    "parts": [
+                      {
+                        "name": "conSupFan"
+                      },
+                      {
+                        "name": "numIgnReq"
+                      }
+                    ]
+                  },
+                  "value": 2
+                },
+                "urn:ace:g36:sourcePath": "root.staPreSetRes.numIgnReq"
+              }
+            }
+          },
+          {
+            "name": "triAmo",
+            "data_type": "Real",
+            "default": {
+              "type": "expr",
+              "value": "conSupFan.triAmo"
+            },
+            "units": {},
+            "min": null,
+            "max": null,
+            "dimensions": [],
+            "meta": {
+              "label": "Trim amount",
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": {
+                    "$kind": "cref",
+                    "parts": [
+                      {
+                        "name": "conSupFan"
+                      },
+                      {
+                        "name": "triAmo"
+                      }
+                    ]
+                  },
+                  "value": -12
+                },
+                "urn:ace:g36:sourcePath": "root.staPreSetRes.triAmo"
+              }
+            }
+          },
+          {
+            "name": "resAmo",
+            "data_type": "Real",
+            "default": {
+              "type": "expr",
+              "value": "conSupFan.resAmo"
+            },
+            "units": {},
+            "min": null,
+            "max": null,
+            "dimensions": [],
+            "meta": {
+              "label": "Respond amount (must have opposite sign of triAmo)",
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": {
+                    "$kind": "cref",
+                    "parts": [
+                      {
+                        "name": "conSupFan"
+                      },
+                      {
+                        "name": "resAmo"
+                      }
+                    ]
+                  },
+                  "value": 15
+                },
+                "urn:ace:g36:sourcePath": "root.staPreSetRes.resAmo"
+              }
+            }
+          },
+          {
+            "name": "maxRes",
+            "data_type": "Real",
+            "default": {
+              "type": "expr",
+              "value": "conSupFan.maxRes"
+            },
+            "units": {},
+            "min": null,
+            "max": null,
+            "dimensions": [],
+            "meta": {
+              "label": "Maximum response per time interval (must have same sign as resAmo)",
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": {
+                    "$kind": "cref",
+                    "parts": [
+                      {
+                        "name": "conSupFan"
+                      },
+                      {
+                        "name": "maxRes"
+                      }
+                    ]
+                  },
+                  "value": 32
+                },
+                "urn:ace:g36:sourcePath": "root.staPreSetRes.maxRes"
+              }
+            }
+          },
+          {
+            "name": "dtHol",
+            "data_type": "Real",
+            "default": {
+              "type": "real",
+              "value": 0
+            },
+            "units": {
+              "unit": "http://qudt.org/vocab/unit/SEC"
+            },
+            "min": null,
+            "max": null,
+            "dimensions": [],
+            "meta": {
+              "label": "Minimum hold time",
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": 0
+                },
+                "urn:ace:g36:sourcePath": "root.staPreSetRes.dtHol"
+              }
+            }
+          }
+        ],
+        "constants": [],
+        "body": {
+          "instances": [
+            {
+              "name": "tim",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.TrueDelay",
+              "assignments": [
+                {
+                  "name": "delayOnInit",
+                  "value": {
+                    "type": "boolean",
+                    "value": true
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "delayTime",
+                  "value": {
+                    "type": "real",
+                    "value": 720
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "greThr",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.GreaterThreshold",
+              "assignments": [
+                {
+                  "name": "h",
+                  "value": {
+                    "type": "real",
+                    "value": 0
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "pre_y_start",
+                  "value": {
+                    "type": "boolean",
+                    "value": false
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "t",
+                  "value": {
+                    "type": "real",
+                    "value": 0
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "netRes",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Switch",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "resAmoCon",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.Constant",
+              "assignments": [
+                {
+                  "name": "k",
+                  "value": {
+                    "type": "real",
+                    "value": 15
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "pro",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Multiply",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "pro1",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Multiply",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "pro2",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Multiply",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "uniDel",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Discrete.UnitDelay",
+              "assignments": [
+                {
+                  "name": "samplePeriod",
+                  "value": {
+                    "type": "real",
+                    "value": 120
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "y_start",
+                  "value": {
+                    "type": "real",
+                    "value": 120
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "swi",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Switch",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "swi1",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Switch",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "swi2",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Switch",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "swi3",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Switch",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "sampler",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Discrete.Sampler",
+              "assignments": [
+                {
+                  "name": "samplePeriod",
+                  "value": {
+                    "type": "real",
+                    "value": 120
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "lesThr1",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.LessThreshold",
+              "assignments": [
+                {
+                  "name": "h",
+                  "value": {
+                    "type": "real",
+                    "value": 0
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "pre_y_start",
+                  "value": {
+                    "type": "boolean",
+                    "value": false
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "t",
+                  "value": {
+                    "type": "real",
+                    "value": 0
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "greThr2",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.GreaterThreshold",
+              "assignments": [
+                {
+                  "name": "h",
+                  "value": {
+                    "type": "real",
+                    "value": 0
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "pre_y_start",
+                  "value": {
+                    "type": "boolean",
+                    "value": false
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "t",
+                  "value": {
+                    "type": "real",
+                    "value": 0
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "greThr1",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.GreaterThreshold",
+              "assignments": [
+                {
+                  "name": "h",
+                  "value": {
+                    "type": "real",
+                    "value": 0
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "pre_y_start",
+                  "value": {
+                    "type": "boolean",
+                    "value": false
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "t",
+                  "value": {
+                    "type": "real",
+                    "value": 0
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "gai",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter",
+              "assignments": [
+                {
+                  "name": "k",
+                  "value": {
+                    "type": "real",
+                    "value": -1
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "iniSetCon",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.Constant",
+              "assignments": [
+                {
+                  "name": "k",
+                  "value": {
+                    "type": "real",
+                    "value": 120
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "numIgnReqCon",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.Constant",
+              "assignments": [
+                {
+                  "name": "k",
+                  "value": {
+                    "type": "real",
+                    "value": 2
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "triAmoCon",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.Constant",
+              "assignments": [
+                {
+                  "name": "k",
+                  "value": {
+                    "type": "real",
+                    "value": -12
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "maxResCon",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.Constant",
+              "assignments": [
+                {
+                  "name": "k",
+                  "value": {
+                    "type": "real",
+                    "value": 32
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "maxSetCon",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.Constant",
+              "assignments": [
+                {
+                  "name": "k",
+                  "value": {
+                    "type": "real",
+                    "value": 400
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "zerTri",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.Constant",
+              "assignments": [
+                {
+                  "name": "k",
+                  "value": {
+                    "type": "real",
+                    "value": 0
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "intToRea",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Conversions.IntegerToReal",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "difReqIgnReq",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Subtract",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "add1",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Add",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "add2",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Add",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "minInp",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Min",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "min1",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Min",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "and2",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.And",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "not1",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.Not",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "minSetCon",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.Constant",
+              "assignments": [
+                {
+                  "name": "k",
+                  "value": {
+                    "type": "real",
+                    "value": 25
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "maxInp",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Max",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "assMes",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Utilities.Assert",
+              "assignments": [
+                {
+                  "name": "message",
+                  "value": {
+                    "type": "string",
+                    "value": "Trim amount 'triAmo' and respond amount 'resAmo' must have opposite signs."
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "assMes2",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Utilities.Assert",
+              "assignments": [
+                {
+                  "name": "message",
+                  "value": {
+                    "type": "string",
+                    "value": "Respond amount 'resAmo' and maximum respond amount 'maxRes' must have same sign."
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "abs",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Abs",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "abs1",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Abs",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "zer",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.Constant",
+              "assignments": [
+                {
+                  "name": "k",
+                  "value": {
+                    "type": "real",
+                    "value": 0
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "fal",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.Sources.Constant",
+              "assignments": [
+                {
+                  "name": "k",
+                  "value": {
+                    "type": "boolean",
+                    "value": false
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "swiHol",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Switch",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "notHol",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.Not",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "lat",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.Latch",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "notHolAndTic",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.And",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "samTri",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.Sources.SampleTrigger",
+              "assignments": [
+                {
+                  "name": "period",
+                  "value": {
+                    "type": "real",
+                    "value": 120
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "shift",
+                  "value": {
+                    "type": "real",
+                    "value": 0
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            }
+          ],
+          "connections": [
+            {
+              "a": {
+                "instance": "difReqIgnReq",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "greThr",
+                "connector": "u"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "pro",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "minInp",
+                "connector": "u1"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "triAmoCon",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "add2",
+                "connector": "u1"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "add2",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "netRes",
+                "connector": "u1"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "iniSetCon",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "swi",
+                "connector": "u3"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "swi",
+                "connector": "y"
+              },
+              "b": {
+                "instance": null,
+                "connector": "y"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "maxSetCon",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "min1",
+                "connector": "u2"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "add1",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "min1",
+                "connector": "u1"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "triAmoCon",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "swi1",
+                "connector": "u1"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "zerTri",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "swi1",
+                "connector": "u3"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "greThr",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "and2",
+                "connector": "u2"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "and2",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "netRes",
+                "connector": "u2"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "iniSetCon",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "swi2",
+                "connector": "u1"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "swi2",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "swi",
+                "connector": "u1"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": null,
+                "connector": "uDevSta"
+              },
+              "b": {
+                "instance": "not1",
+                "connector": "u"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "not1",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "swi2",
+                "connector": "u2"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "min1",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "maxInp",
+                "connector": "u1"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "minSetCon",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "maxInp",
+                "connector": "u2"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": null,
+                "connector": "numOfReq"
+              },
+              "b": {
+                "instance": "intToRea",
+                "connector": "u"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "intToRea",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "sampler",
+                "connector": "u"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "difReqIgnReq",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "pro",
+                "connector": "u1"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": null,
+                "connector": "uDevSta"
+              },
+              "b": {
+                "instance": "tim",
+                "connector": "u"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "tim",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "swi",
+                "connector": "u2"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "tim",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "swi1",
+                "connector": "u2"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "and2",
+                "connector": "u1"
+              },
+              "b": {
+                "instance": "tim",
+                "connector": "y"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "maxInp",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "swi2",
+                "connector": "u3"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "triAmoCon",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "pro1",
+                "connector": "u1"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "resAmoCon",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "pro1",
+                "connector": "u2"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "pro1",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "lesThr1",
+                "connector": "u"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "lesThr1",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "assMes",
+                "connector": "u"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "resAmoCon",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "pro2",
+                "connector": "u1"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "maxResCon",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "pro2",
+                "connector": "u2"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "pro2",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "greThr2",
+                "connector": "u"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "greThr2",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "assMes2",
+                "connector": "u"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "resAmoCon",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "abs",
+                "connector": "u"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "abs",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "pro",
+                "connector": "u2"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "maxResCon",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "abs1",
+                "connector": "u"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "abs1",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "minInp",
+                "connector": "u2"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "minInp",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "swi3",
+                "connector": "u1"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "resAmoCon",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "greThr1",
+                "connector": "u"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "greThr1",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "swi3",
+                "connector": "u2"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "swi1",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "netRes",
+                "connector": "u3"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "minInp",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "gai",
+                "connector": "u"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "gai",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "swi3",
+                "connector": "u3"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "swi3",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "add2",
+                "connector": "u2"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "sampler",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "difReqIgnReq",
+                "connector": "u1"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "numIgnReqCon",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "difReqIgnReq",
+                "connector": "u2"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "netRes",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "swiHol",
+                "connector": "u3"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "swiHol",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "add1",
+                "connector": "u2"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "uniDel",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "add1",
+                "connector": "u1"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "zer",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "swiHol",
+                "connector": "u1"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "fal",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "notHol",
+                "connector": "u"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "lat",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "swiHol",
+                "connector": "u2"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "swi2",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "uniDel",
+                "connector": "u"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "notHol",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "notHolAndTic",
+                "connector": "u1"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "notHolAndTic",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "lat",
+                "connector": "clr"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "samTri",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "lat",
+                "connector": "u"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "samTri",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "notHolAndTic",
+                "connector": "u2"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            }
+          ]
+        },
+        "breaks_algebraic_loop": false,
+        "meta": {
+          "label": "Block to implement trim and respond logic",
+          "description": null,
+          "annotations": {
+            "urn:ace:g36:sourceClass": "Buildings.Controls.OBC.ASHRAE.G36.Generic.TrimAndRespond",
+            "urn:ace:g36:sourcePath": "root.staPreSetRes",
+            "urn:ace:g36:source": {
+              "filename": "Buildings/Controls/OBC/ASHRAE/G36/Generic/TrimAndRespond.mo",
+              "lineStart": 2,
+              "columnStart": 1,
+              "lineEnd": 517,
+              "columnEnd": 19
+            }
+          }
+        }
+      },
+      "urn:ace:g36:buildings-15:supply-fan:supply_fan__root": {
+        "id": "urn:ace:g36:buildings-15:supply-fan:supply_fan__root",
+        "kind": "Composite",
+        "inputs": [
+          {
+            "name": "uOpeMod",
+            "direction": "Input",
+            "data_type": "Integer",
+            "units": {},
+            "dimensions": [],
+            "required": true,
+            "meta": {
+              "label": "System operation mode",
+              "description": null,
+              "annotations": {}
+            }
+          },
+          {
+            "name": "dpDuc",
+            "direction": "Input",
+            "data_type": "Real",
+            "units": {
+              "unit": "http://qudt.org/vocab/unit/PA",
+              "quantity_kind": "http://qudt.org/vocab/quantitykind/Pressure"
+            },
+            "dimensions": [],
+            "required": true,
+            "meta": {
+              "label": "Measured duct static pressure",
+              "description": null,
+              "annotations": {}
+            }
+          },
+          {
+            "name": "uZonPreResReq",
+            "direction": "Input",
+            "data_type": "Integer",
+            "units": {},
+            "dimensions": [],
+            "required": true,
+            "meta": {
+              "label": "Zone static pressure reset requests",
+              "description": null,
+              "annotations": {}
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "name": "y1SupFan",
+            "direction": "Output",
+            "data_type": "Boolean",
+            "units": {},
+            "dimensions": [],
+            "required": true,
+            "meta": {
+              "label": "Supply fan command on",
+              "description": null,
+              "annotations": {}
+            }
+          },
+          {
+            "name": "ySupFan",
+            "direction": "Output",
+            "data_type": "Real",
+            "units": {
+              "unit": "http://qudt.org/vocab/unit/UNITLESS"
+            },
+            "dimensions": [],
+            "required": true,
+            "meta": {
+              "label": "Supply fan commanded speed",
+              "description": null,
+              "annotations": {}
+            }
+          }
+        ],
+        "parameters": [
+          {
+            "name": "have_perZonRehBox",
+            "data_type": "Boolean",
+            "default": {
+              "type": "boolean",
+              "value": false
+            },
+            "units": {},
+            "min": null,
+            "max": null,
+            "dimensions": [],
+            "meta": {
+              "label": "Check if there is any VAV-reheat boxes on perimeter zones",
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": false
+                },
+                "urn:ace:g36:sourcePath": "root.have_perZonRehBox"
+              }
+            }
+          },
+          {
+            "name": "iniSet",
+            "data_type": "Real",
+            "default": {
+              "type": "real",
+              "value": 120
+            },
+            "units": {
+              "unit": "http://qudt.org/vocab/unit/PA",
+              "quantity_kind": "http://qudt.org/vocab/quantitykind/Pressure"
+            },
+            "min": null,
+            "max": null,
+            "dimensions": [],
+            "meta": {
+              "label": "Initial setpoint",
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": 120
+                },
+                "urn:ace:g36:sourcePath": "root.iniSet"
+              }
+            }
+          },
+          {
+            "name": "minSet",
+            "data_type": "Real",
+            "default": {
+              "type": "real",
+              "value": 25
+            },
+            "units": {
+              "unit": "http://qudt.org/vocab/unit/PA",
+              "quantity_kind": "http://qudt.org/vocab/quantitykind/Pressure"
+            },
+            "min": null,
+            "max": null,
+            "dimensions": [],
+            "meta": {
+              "label": "Minimum setpoint",
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": 25
+                },
+                "urn:ace:g36:sourcePath": "root.minSet"
+              }
+            }
+          },
+          {
+            "name": "maxSet",
+            "data_type": "Real",
+            "default": {
+              "type": "real",
+              "value": 400
+            },
+            "units": {
+              "unit": "http://qudt.org/vocab/unit/PA",
+              "quantity_kind": "http://qudt.org/vocab/quantitykind/Pressure"
+            },
+            "min": null,
+            "max": null,
+            "dimensions": [],
+            "meta": {
+              "label": "Duct design maximum static pressure. It is the Max_DSP shown in Section 3.2.1.1 of Guideline 36",
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": 400
+                },
+                "urn:ace:g36:sourcePath": "root.maxSet"
+              }
+            }
+          },
+          {
+            "name": "delTim",
+            "data_type": "Real",
+            "default": {
+              "type": "real",
+              "value": 600
+            },
+            "units": {
+              "unit": "http://qudt.org/vocab/unit/SEC",
+              "quantity_kind": "http://qudt.org/vocab/quantitykind/Time"
+            },
+            "min": null,
+            "max": null,
+            "dimensions": [],
+            "meta": {
+              "label": "Delay time after which trim and respond is activated",
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": 600
+                },
+                "urn:ace:g36:sourcePath": "root.delTim"
+              }
+            }
+          },
+          {
+            "name": "samplePeriod",
+            "data_type": "Real",
+            "default": {
+              "type": "real",
+              "value": 120
+            },
+            "units": {
+              "unit": "http://qudt.org/vocab/unit/SEC",
+              "quantity_kind": "http://qudt.org/vocab/quantitykind/Time"
+            },
+            "min": null,
+            "max": null,
+            "dimensions": [],
+            "meta": {
+              "label": "Sample period",
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": 120
+                },
+                "urn:ace:g36:sourcePath": "root.samplePeriod"
+              }
+            }
+          },
+          {
+            "name": "numIgnReq",
+            "data_type": "Integer",
+            "default": {
+              "type": "integer",
+              "value": 2
+            },
+            "units": {},
+            "min": null,
+            "max": null,
+            "dimensions": [],
+            "meta": {
+              "label": "Number of ignored requests",
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": 2
+                },
+                "urn:ace:g36:sourcePath": "root.numIgnReq"
+              }
+            }
+          },
+          {
+            "name": "triAmo",
+            "data_type": "Real",
+            "default": {
+              "type": "real",
+              "value": -12
+            },
+            "units": {
+              "unit": "http://qudt.org/vocab/unit/PA",
+              "quantity_kind": "http://qudt.org/vocab/quantitykind/Pressure"
+            },
+            "min": null,
+            "max": null,
+            "dimensions": [],
+            "meta": {
+              "label": "Trim amount",
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": -12
+                },
+                "urn:ace:g36:sourcePath": "root.triAmo"
+              }
+            }
+          },
+          {
+            "name": "resAmo",
+            "data_type": "Real",
+            "default": {
+              "type": "real",
+              "value": 15
+            },
+            "units": {
+              "unit": "http://qudt.org/vocab/unit/PA",
+              "quantity_kind": "http://qudt.org/vocab/quantitykind/Pressure"
+            },
+            "min": null,
+            "max": null,
+            "dimensions": [],
+            "meta": {
+              "label": "Respond amount (must be opposite in to triAmo)",
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": 15
+                },
+                "urn:ace:g36:sourcePath": "root.resAmo"
+              }
+            }
+          },
+          {
+            "name": "maxRes",
+            "data_type": "Real",
+            "default": {
+              "type": "real",
+              "value": 32
+            },
+            "units": {
+              "unit": "http://qudt.org/vocab/unit/PA",
+              "quantity_kind": "http://qudt.org/vocab/quantitykind/Pressure"
+            },
+            "min": null,
+            "max": null,
+            "dimensions": [],
+            "meta": {
+              "label": "Maximum response per time interval (same sign as resAmo)",
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": 32
+                },
+                "urn:ace:g36:sourcePath": "root.maxRes"
+              }
+            }
+          },
+          {
+            "name": "controllerType",
+            "data_type": {
+              "Enumeration": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Types.SimpleController"
+            },
+            "default": {
+              "type": "expr",
+              "value": "Buildings.Controls.OBC.CDL.Types.SimpleController.PI"
+            },
+            "units": {},
+            "min": null,
+            "max": null,
+            "dimensions": [],
+            "meta": {
+              "label": "Type of controller",
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": {
+                    "$kind": "enum",
+                    "name": "Buildings.Controls.OBC.CDL.Types.SimpleController.PI",
+                    "index": 2
+                  }
+                },
+                "urn:ace:g36:sourcePath": "root.controllerType"
+              }
+            }
+          },
+          {
+            "name": "k",
+            "data_type": "Real",
+            "default": {
+              "type": "real",
+              "value": 0.001
+            },
+            "units": {
+              "unit": "http://qudt.org/vocab/unit/UNITLESS"
+            },
+            "min": null,
+            "max": null,
+            "dimensions": [],
+            "meta": {
+              "label": "Gain of controller, normalized using maxSet",
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": 0.001
+                },
+                "urn:ace:g36:sourcePath": "root.k"
+              }
+            }
+          },
+          {
+            "name": "Ti",
+            "data_type": "Real",
+            "default": {
+              "type": "real",
+              "value": 10
+            },
+            "units": {
+              "unit": "http://qudt.org/vocab/unit/SEC",
+              "quantity_kind": "http://qudt.org/vocab/quantitykind/Time"
+            },
+            "min": null,
+            "max": null,
+            "dimensions": [],
+            "meta": {
+              "label": "Time constant of integrator block",
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": 10
+                },
+                "urn:ace:g36:sourcePath": "root.Ti"
+              }
+            }
+          },
+          {
+            "name": "Td",
+            "data_type": "Real",
+            "default": {
+              "type": "real",
+              "value": 1
+            },
+            "units": {
+              "unit": "http://qudt.org/vocab/unit/SEC",
+              "quantity_kind": "http://qudt.org/vocab/quantitykind/Time"
+            },
+            "min": null,
+            "max": null,
+            "dimensions": [],
+            "meta": {
+              "label": "Time constant of derivative block",
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": 1
+                },
+                "urn:ace:g36:sourcePath": "root.Td"
+              }
+            }
+          },
+          {
+            "name": "maxSpe",
+            "data_type": "Real",
+            "default": {
+              "type": "real",
+              "value": 1
+            },
+            "units": {
+              "unit": "http://qudt.org/vocab/unit/UNITLESS"
+            },
+            "min": null,
+            "max": null,
+            "dimensions": [],
+            "meta": {
+              "label": "Maximum allowed fan speed",
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": 1
+                },
+                "urn:ace:g36:sourcePath": "root.maxSpe"
+              }
+            }
+          },
+          {
+            "name": "minSpe",
+            "data_type": "Real",
+            "default": {
+              "type": "real",
+              "value": 0.1
+            },
+            "units": {
+              "unit": "http://qudt.org/vocab/unit/UNITLESS"
+            },
+            "min": null,
+            "max": null,
+            "dimensions": [],
+            "meta": {
+              "label": "Lowest allowed fan speed if fan is on",
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": 0.1
+                },
+                "urn:ace:g36:sourcePath": "root.minSpe"
+              }
+            }
+          },
+          {
+            "name": "iniSpe",
+            "data_type": "Real",
+            "default": {
+              "type": "real",
+              "value": 0.1
+            },
+            "units": {
+              "unit": "http://qudt.org/vocab/unit/UNITLESS"
+            },
+            "min": null,
+            "max": null,
+            "dimensions": [],
+            "meta": {
+              "label": "Initial speed when fan is enabled. It has to be greater than the lowest allowed speed",
+              "description": null,
+              "annotations": {
+                "urn:ace:g36:parameterAst": {
+                  "binding": 0.1
+                },
+                "urn:ace:g36:sourcePath": "root.iniSpe"
+              }
+            }
+          }
+        ],
+        "constants": [],
+        "body": {
+          "instances": [
+            {
+              "name": "staPreSetRes",
+              "class": "urn:ace:g36:buildings-15:supply-fan:supply_fan__root__staPreSetRes",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "conSpe",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.PIDWithReset",
+              "assignments": [
+                {
+                  "name": "controllerType",
+                  "value": {
+                    "type": "enum",
+                    "value": "PI"
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "k",
+                  "value": {
+                    "type": "real",
+                    "value": 0.001
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "Nd",
+                  "value": {
+                    "type": "real",
+                    "value": 10
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "Ni",
+                  "value": {
+                    "type": "real",
+                    "value": 0.9
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "r",
+                  "value": {
+                    "type": "real",
+                    "value": 1
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "reverseActing",
+                  "value": {
+                    "type": "boolean",
+                    "value": true
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "Td",
+                  "value": {
+                    "type": "real",
+                    "value": 1
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "Ti",
+                  "value": {
+                    "type": "real",
+                    "value": 10
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "xi_start",
+                  "value": {
+                    "type": "real",
+                    "value": 0
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "y_reset",
+                  "value": {
+                    "type": "real",
+                    "value": 0.1
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "yd_start",
+                  "value": {
+                    "type": "real",
+                    "value": 0
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "yMax",
+                  "value": {
+                    "type": "real",
+                    "value": 1
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "yMin",
+                  "value": {
+                    "type": "real",
+                    "value": 0.1
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "zerSpe",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.Constant",
+              "assignments": [
+                {
+                  "name": "k",
+                  "value": {
+                    "type": "real",
+                    "value": 0
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "swi",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Switch",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "or1",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.Or",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "or3",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.Or",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "con",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.Sources.Constant",
+              "assignments": [
+                {
+                  "name": "k",
+                  "value": {
+                    "type": "boolean",
+                    "value": false
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "conInt",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Integers.Sources.Constant",
+              "assignments": [
+                {
+                  "name": "k",
+                  "value": {
+                    "type": "integer",
+                    "value": 2
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "conInt4",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Integers.Sources.Constant",
+              "assignments": [
+                {
+                  "name": "k",
+                  "value": {
+                    "type": "integer",
+                    "value": 4
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "conInt1",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Integers.Sources.Constant",
+              "assignments": [
+                {
+                  "name": "k",
+                  "value": {
+                    "type": "integer",
+                    "value": 3
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "conInt2",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Integers.Sources.Constant",
+              "assignments": [
+                {
+                  "name": "k",
+                  "value": {
+                    "type": "integer",
+                    "value": 1
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "conInt3",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Integers.Sources.Constant",
+              "assignments": [
+                {
+                  "name": "k",
+                  "value": {
+                    "type": "integer",
+                    "value": 5
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "intEqu",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Integers.Equal",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "intEqu1",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Integers.Equal",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "intEqu2",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Integers.Equal",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "intEqu3",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Integers.Equal",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "intEqu4",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Integers.Equal",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "gaiNor",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.Constant",
+              "assignments": [
+                {
+                  "name": "k",
+                  "value": {
+                    "type": "real",
+                    "value": 400
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "norPSet",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Divide",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "norPMea",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Divide",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "firOrdHol",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Discrete.FirstOrderHold",
+              "assignments": [
+                {
+                  "name": "samplePeriod",
+                  "value": {
+                    "type": "real",
+                    "value": 120
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "or4",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.Or",
+              "assignments": [],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            }
+          ],
+          "connections": [
+            {
+              "a": {
+                "instance": "or1",
+                "connector": "y"
+              },
+              "b": {
+                "instance": null,
+                "connector": "y1SupFan"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "or1",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "staPreSetRes",
+                "connector": "uDevSta"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "or1",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "swi",
+                "connector": "u2"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "conSpe",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "swi",
+                "connector": "u1"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "zerSpe",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "swi",
+                "connector": "u3"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "swi",
+                "connector": "y"
+              },
+              "b": {
+                "instance": null,
+                "connector": "ySupFan"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": null,
+                "connector": "uZonPreResReq"
+              },
+              "b": {
+                "instance": "staPreSetRes",
+                "connector": "numOfReq"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "con",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "or1",
+                "connector": "u2"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "intEqu",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "or3",
+                "connector": "u1"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "intEqu1",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "or3",
+                "connector": "u2"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "conInt",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "intEqu",
+                "connector": "u2"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "conInt1",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "intEqu1",
+                "connector": "u2"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "conInt2",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "intEqu2",
+                "connector": "u2"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "conInt3",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "intEqu3",
+                "connector": "u2"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "conInt4",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "intEqu4",
+                "connector": "u2"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": null,
+                "connector": "uOpeMod"
+              },
+              "b": {
+                "instance": "intEqu",
+                "connector": "u1"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": null,
+                "connector": "uOpeMod"
+              },
+              "b": {
+                "instance": "intEqu1",
+                "connector": "u1"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": null,
+                "connector": "uOpeMod"
+              },
+              "b": {
+                "instance": "intEqu2",
+                "connector": "u1"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": null,
+                "connector": "uOpeMod"
+              },
+              "b": {
+                "instance": "intEqu3",
+                "connector": "u1"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": null,
+                "connector": "uOpeMod"
+              },
+              "b": {
+                "instance": "intEqu4",
+                "connector": "u1"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "norPSet",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "conSpe",
+                "connector": "u_s"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "norPMea",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "conSpe",
+                "connector": "u_m"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "staPreSetRes",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "firOrdHol",
+                "connector": "u"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "conSpe",
+                "connector": "trigger"
+              },
+              "b": {
+                "instance": "or1",
+                "connector": "y"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "gaiNor",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "norPSet",
+                "connector": "u2"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": null,
+                "connector": "dpDuc"
+              },
+              "b": {
+                "instance": "norPMea",
+                "connector": "u1"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "gaiNor",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "norPMea",
+                "connector": "u2"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "firOrdHol",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "norPSet",
+                "connector": "u1"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "intEqu2",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "or4",
+                "connector": "u1"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "or4",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "or1",
+                "connector": "u1"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "or3",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "or4",
+                "connector": "u2"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            }
+          ]
+        },
+        "breaks_algebraic_loop": false,
+        "meta": {
+          "label": "Block to control multi zone VAV AHU supply fan",
+          "description": null,
+          "annotations": {
+            "urn:ace:g36:sourceClass": "Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.SupplyFan",
+            "urn:ace:g36:sourcePath": "root",
+            "urn:ace:g36:source": {
+              "filename": "Buildings/Controls/OBC/ASHRAE/G36/AHUs/MultiZone/VAV/SetPoints/SupplyFan.mo",
+              "lineStart": 2,
+              "columnStart": 1,
+              "lineEnd": 426,
+              "columnEnd": 14
+            }
+          }
+        }
+      }
+    },
+    "enumerations": {
+      "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Types.SimpleController": {
+        "id": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Types.SimpleController",
+        "members": [
+          "P",
+          "PI",
+          "PD",
+          "PID"
+        ],
+        "meta": {
+          "label": "Enumeration defining P, PI, PD, or PID simple controller type",
+          "description": null,
+          "annotations": {}
+        }
+      }
+    },
+    "meta": {
+      "label": null,
+      "description": null,
+      "annotations": {}
+    }
+  },
+  "root": {
+    "name": "sequence",
+    "class": "urn:ace:g36:buildings-15:supply-fan:supply_fan__root",
+    "assignments": [],
+    "connectors": [],
+    "parameters": [],
+    "meta": {
+      "label": null,
+      "description": null,
+      "annotations": {}
+    }
+  }
+}

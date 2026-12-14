@@ -1,0 +1,407 @@
+{
+  "library": {
+    "classes": {
+      "urn:ace:g36:buildings-15:sampled-reset:sampled_reset__root": {
+        "id": "urn:ace:g36:buildings-15:sampled-reset:sampled_reset__root",
+        "kind": "Composite",
+        "inputs": [],
+        "outputs": [],
+        "parameters": [],
+        "constants": [],
+        "body": {
+          "instances": [
+            {
+              "name": "pid",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.PIDWithReset",
+              "assignments": [
+                {
+                  "name": "controllerType",
+                  "value": {
+                    "type": "enum",
+                    "value": "PI"
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "k",
+                  "value": {
+                    "type": "real",
+                    "value": 0.1
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "Nd",
+                  "value": {
+                    "type": "real",
+                    "value": 10
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "Ni",
+                  "value": {
+                    "type": "real",
+                    "value": 0.9
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "r",
+                  "value": {
+                    "type": "real",
+                    "value": 1
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "reverseActing",
+                  "value": {
+                    "type": "boolean",
+                    "value": true
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "Td",
+                  "value": {
+                    "type": "real",
+                    "value": 0.1
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "Ti",
+                  "value": {
+                    "type": "real",
+                    "value": 100
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "xi_start",
+                  "value": {
+                    "type": "real",
+                    "value": 0
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "y_reset",
+                  "value": {
+                    "type": "real",
+                    "value": 0.2
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "yd_start",
+                  "value": {
+                    "type": "real",
+                    "value": 0
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "yMax",
+                  "value": {
+                    "type": "real",
+                    "value": 1
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "yMin",
+                  "value": {
+                    "type": "real",
+                    "value": 0
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "setpoint",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.Constant",
+              "assignments": [
+                {
+                  "name": "k",
+                  "value": {
+                    "type": "real",
+                    "value": 1
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "measured",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.Constant",
+              "assignments": [
+                {
+                  "name": "k",
+                  "value": {
+                    "type": "real",
+                    "value": 0
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "reset",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.Sources.Pulse",
+              "assignments": [
+                {
+                  "name": "period",
+                  "value": {
+                    "type": "real",
+                    "value": 10
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "shift",
+                  "value": {
+                    "type": "real",
+                    "value": 0
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                },
+                {
+                  "name": "width",
+                  "value": {
+                    "type": "real",
+                    "value": 0.5
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "name": "sampler",
+              "class": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Discrete.Sampler",
+              "assignments": [
+                {
+                  "name": "samplePeriod",
+                  "value": {
+                    "type": "real",
+                    "value": 10
+                  },
+                  "meta": {
+                    "label": null,
+                    "description": null,
+                    "annotations": {}
+                  }
+                }
+              ],
+              "connectors": [],
+              "parameters": [],
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            }
+          ],
+          "connections": [
+            {
+              "a": {
+                "instance": "setpoint",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "pid",
+                "connector": "u_s"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "measured",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "pid",
+                "connector": "u_m"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "reset",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "pid",
+                "connector": "trigger"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            },
+            {
+              "a": {
+                "instance": "pid",
+                "connector": "y"
+              },
+              "b": {
+                "instance": "sampler",
+                "connector": "u"
+              },
+              "meta": {
+                "label": null,
+                "description": null,
+                "annotations": {}
+              }
+            }
+          ]
+        },
+        "breaks_algebraic_loop": false,
+        "meta": {
+          "label": null,
+          "description": null,
+          "annotations": {
+            "urn:ace:g36:sourceClass": "SamplerReset",
+            "urn:ace:g36:sourcePath": "root",
+            "urn:ace:g36:source": {
+              "filename": "/Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-g36/tests/fixtures/SamplerReset.mo",
+              "lineStart": 2,
+              "columnStart": 1,
+              "lineEnd": 11,
+              "columnEnd": 17
+            }
+          }
+        }
+      }
+    },
+    "enumerations": {},
+    "meta": {
+      "label": null,
+      "description": null,
+      "annotations": {}
+    }
+  },
+  "root": {
+    "name": "sequence",
+    "class": "urn:ace:g36:buildings-15:sampled-reset:sampled_reset__root",
+    "assignments": [],
+    "connectors": [],
+    "parameters": [],
+    "meta": {
+      "label": null,
+      "description": null,
+      "annotations": {}
+    }
+  }
+}

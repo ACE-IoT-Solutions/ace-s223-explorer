@@ -1,0 +1,41 @@
+{
+  "status": "pass",
+  "actualExternalExecution": true,
+  "valueTolerance": 1e-09,
+  "timeToleranceSeconds": 0,
+  "sourceSha256": "bdf73c79648b6a0d2abdf3b82e3100f140653a5f63f90de89647f5638ca1868e",
+  "nativeExecutableSha256": "24d41b24801d7a94deaa38281d17da788f36264385513c788e9dc300e59c6b16",
+  "referenceSha256": "abdae8ee20fbd469c1b98945cc0d30b377be4a2c1fc6b696fe50b9076ab3b49c",
+  "documentSha256": "0204eb55e9ec8114b57a9bd79e1c649b6cec6e875d26df280efe5ab1a0ad4727",
+  "checks": [
+    {
+      "time": 10,
+      "port": "pid.y",
+      "native": 0.2,
+      "modelica": 0.2,
+      "absoluteError": 0.0
+    },
+    {
+      "time": 10,
+      "port": "sampler.y",
+      "native": 0.11000000000000001,
+      "modelica": 0.11,
+      "absoluteError": 1.3877787807814457e-17
+    },
+    {
+      "time": 20,
+      "port": "pid.y",
+      "native": 0.2,
+      "modelica": 0.2,
+      "absoluteError": 0.0
+    },
+    {
+      "time": 20,
+      "port": "sampler.y",
+      "native": 0.21000000000000002,
+      "modelica": 0.21,
+      "absoluteError": 2.7755575615628914e-17
+    }
+  ],
+  "scope": "Unmodified Buildings15 elementary blocks, all wiring imported from OMC typed AST; sampler captures continuous left limit before simultaneous PID reinitialization."
+}

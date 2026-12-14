@@ -93,7 +93,20 @@ fn physical_ahu_and_terminal_frames_follow_contains_without_a_display_system() {
         ahu.class_iri,
         format!("{}AirHandlingUnit", s223_rdf::S223_NS)
     );
-    assert_eq!(ahu.members.len(), 8);
+    let expected = project
+        .equipment
+        .iter()
+        .filter(|node| node.contained_in.as_deref() == Some("ahu"))
+        .map(|node| pid_model::resource_iri(&project, &node.id))
+        .collect::<std::collections::BTreeSet<_>>();
+    assert_eq!(
+        ahu.members
+            .iter()
+            .cloned()
+            .collect::<std::collections::BTreeSet<_>>(),
+        expected
+    );
+    assert!(ahu.members.iter().any(|id| id.ends_with(":ahu-controller")));
     assert!(ahu.members.iter().any(|id| id.ends_with(":valve")));
     let vav = scene
         .groups
@@ -143,7 +156,12 @@ fn physical_ahu_and_terminal_frames_follow_contains_without_a_display_system() {
         .iter()
         .find(|symbol| symbol.id.ends_with(":chw-pump"))
         .unwrap();
-    assert!(pump.y > ahu.y + ahu.height);
+    assert!(
+        pump.x + 48. <= ahu.x
+            || pump.x >= ahu.x + ahu.width
+            || pump.y + 56. <= ahu.y
+            || pump.y >= ahu.y + ahu.height
+    );
     // Containment is read from RDF, not copied from the still-unchanged project.
     let contains = graph
         .store()
@@ -162,6 +180,28 @@ fn physical_ahu_and_terminal_frames_follow_contains_without_a_display_system() {
         .iter()
         .find(|frame| frame.id == ahu.id)
         .unwrap();
-    assert_eq!(frame.members.len(), 7);
-    assert!(frame.height < ahu.height);
+    let detached_members = expected
+        .into_iter()
+        .filter(|id| id != &pid_model::resource_iri(&project, "valve"))
+        .collect::<std::collections::BTreeSet<_>>();
+    assert_eq!(
+        frame
+            .members
+            .iter()
+            .cloned()
+            .collect::<std::collections::BTreeSet<_>>(),
+        detached_members
+    );
+    let detached = changed
+        .symbols
+        .iter()
+        .find(|symbol| symbol.id.ends_with(":valve"))
+        .unwrap();
+    assert!(
+        detached.x + 48. <= frame.x
+            || detached.x >= frame.x + frame.width
+            || detached.y + 56. <= frame.y
+            || detached.y >= frame.y + frame.height,
+        "Detached component remains spatially inside AHU"
+    );
 }

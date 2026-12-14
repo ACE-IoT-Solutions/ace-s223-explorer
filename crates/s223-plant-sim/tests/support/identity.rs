@@ -54,6 +54,11 @@ fn topology_identity_comes_from_graph_links_not_fixture_ids() {
             endpoint.port = port_map[&(old_equipment, old_port)].clone();
         }
     }
+    for zone in project.semantic_zones.iter_mut().flatten() {
+        for space in &mut zone.domain_spaces {
+            *space = entity_map[space].clone();
+        }
+    }
     for equipment in &mut project.equipment {
         let old_id = equipment.id.clone();
         equipment.id = entity_map[&old_id].clone();
@@ -93,20 +98,43 @@ fn topology_identity_comes_from_graph_links_not_fixture_ids() {
         .enumerate()
         .map(|(i, p)| (p.id.clone(), format!("renamed-property-{i}")))
         .collect::<std::collections::BTreeMap<_, _>>();
-    for property in &mut project.properties {
-        if let Some(owner) = entity_map
-            .get(&property.owner)
-            .or_else(|| system_map.get(&property.owner))
-        {
-            property.owner = owner.clone();
+    let resource = |key: &str| -> String {
+        if let Some((owner, port)) = key.split_once(':') {
+            if let (Some(e), Some(p)) = (
+                entity_map.get(owner),
+                port_map.get(&(owner.into(), port.into())),
+            ) {
+                return format!("{e}:{p}");
+            }
         }
+        entity_map
+            .get(key)
+            .or_else(|| system_map.get(key))
+            .cloned()
+            .unwrap_or_else(|| key.into())
+    };
+    for property in &mut project.properties {
+        property.owner = resource(&property.owner);
         property.id = property_map[&property.id].clone();
+        for link in [&mut property.setpoint, &mut property.deadband] {
+            if let Some(id) = link {
+                *id = property_map[id].clone();
+            }
+        }
     }
     for (i, sensor) in project.sensors.iter_mut().enumerate() {
         sensor.id = format!("renamed-sensor-{i}");
         sensor.equipment = entity_map[&sensor.equipment].clone();
         sensor.observes = property_map[&sensor.observes].clone();
         sensor.property = property_map[&sensor.property].clone();
+        for location in [
+            &mut sensor.observation_location,
+            &mut sensor.reference_location,
+        ] {
+            if let Some(id) = location {
+                *id = resource(id);
+            }
+        }
     }
     for (i, function) in project.function_blocks.iter_mut().enumerate() {
         function.id = format!("renamed-function-{i}");

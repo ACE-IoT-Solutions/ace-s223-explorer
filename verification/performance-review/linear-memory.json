@@ -1,0 +1,27 @@
+{
+  "scope": "Same source and import ABI, separate fresh WASM instances. Linear memory high-water marks; excludes JavaScript heap and does not claim process RSS.",
+  "rows": [
+    {
+      "label": "baseline",
+      "wasmSha256": "c3b354152f7c1516e02f84eb4afd99cc8cb016b4e4d746d4bb22791c09e82a7e",
+      "initialLinearBytes": 25624576,
+      "afterCompileLinearBytes": 591462400,
+      "afterGenerationLinearBytes": 591462400,
+      "compileMs": 13354.236667000001,
+      "symbols": 43,
+      "connections": 28,
+      "semanticConforms": true
+    },
+    {
+      "label": "candidate",
+      "wasmSha256": "17ccc167db394b5982fc6e39f6651320a824c0311c2ac7fafc5fa4d7b0b9c53d",
+      "initialLinearBytes": 25624576,
+      "afterCompileLinearBytes": 324403200,
+      "afterGenerationLinearBytes": 525533184,
+      "compileMs": 4020.6825830000016,
+      "symbols": 43,
+      "connections": 28,
+      "semanticConforms": true
+    }
+  ]
+}

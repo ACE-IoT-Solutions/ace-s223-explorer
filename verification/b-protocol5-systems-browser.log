@@ -1,0 +1,142 @@
+
+Running 5 tests using 1 worker
+
+(node:5982) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/browser/systems.spec.ts:11:1 › logical System frame encloses exact members, retains System authoring and has no aggregate Equipment card (2.3s)
+(node:5989) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  2 tests/browser/systems.spec.ts:18:1 › System drag moves members once at transformed zoom, preserves physical endpoints and creates one undo item (1.6s)
+(node:6000) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  3 tests/browser/systems.spec.ts:26:1 › moving a System member recomputes frame bounds and every current boundary attachment (1.5m)
+(node:6112) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 tests/browser/systems.spec.ts:30:1 › new System membership is authorable separately from physical containment and preserves exact connections (2.2s)
+  ✘  5 tests/browser/systems.spec.ts:35:1 › generated System-owned point uses the actual sampled value and exact System identity (8.3s)
+
+
+  1) tests/browser/systems.spec.ts:11:1 › logical System frame encloses exact members, retains System authoring and has no aggregate Equipment card 
+
+    Error: locator.evaluate: TypeError: Cannot read properties of undefined (reading 'x')
+        at eval (eval at evaluate (:370:30), <anonymous>:47:30)
+        at Array.map (<anonymous>)
+        at eval (eval at evaluate (:370:30), <anonymous>:44:30)
+        at Array.map (<anonymous>)
+        at eval (eval at evaluate (:370:30), <anonymous>:34:67)
+        at UtilityScript.evaluate (<anonymous>:372:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at eval (eval at evaluate (:370:30), <anonymous>:47:30)
+        at eval (eval at evaluate (:370:30), <anonymous>:44:30)
+        at eval (eval at evaluate (:370:30), <anonymous>:34:67)
+        at UtilityScript.evaluate (<anonymous>:372:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at assertNativeAttachments (/Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/native-geometry.ts:4:58)
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/systems.spec.ts:15:284
+
+    Error Context: ../../../../../tmp/ace-s223-native-playwright/systems-logical-System-fra-f2293-no-aggregate-Equipment-card/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../tmp/ace-s223-native-playwright/systems-logical-System-fra-f2293-no-aggregate-Equipment-card/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../tmp/ace-s223-native-playwright/systems-logical-System-fra-f2293-no-aggregate-Equipment-card/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/browser/systems.spec.ts:18:1 › System drag moves members once at transformed zoom, preserves physical endpoints and creates one undo item 
+
+    Error: locator.evaluate: TypeError: Cannot read properties of undefined (reading 'x')
+        at eval (eval at evaluate (:370:30), <anonymous>:47:30)
+        at Array.map (<anonymous>)
+        at eval (eval at evaluate (:370:30), <anonymous>:44:30)
+        at Array.map (<anonymous>)
+        at eval (eval at evaluate (:370:30), <anonymous>:34:67)
+        at UtilityScript.evaluate (<anonymous>:372:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at eval (eval at evaluate (:370:30), <anonymous>:47:30)
+        at eval (eval at evaluate (:370:30), <anonymous>:44:30)
+        at eval (eval at evaluate (:370:30), <anonymous>:34:67)
+        at UtilityScript.evaluate (<anonymous>:372:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at assertNativeAttachments (/Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/native-geometry.ts:4:58)
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/systems.spec.ts:22:385
+
+    Error Context: ../../../../../tmp/ace-s223-native-playwright/systems-System-drag-moves--dd066-s-and-creates-one-undo-item/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../tmp/ace-s223-native-playwright/systems-System-drag-moves--dd066-s-and-creates-one-undo-item/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../tmp/ace-s223-native-playwright/systems-System-drag-moves--dd066-s-and-creates-one-undo-item/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests/browser/systems.spec.ts:26:1 › moving a System member recomputes frame bounds and every current boundary attachment 
+
+    Test timeout of 90000ms exceeded.
+
+    Error: locator.click: Test timeout of 90000ms exceeded.
+    Call log:
+      - waiting for locator('.model-records').getByRole('button', { name: 'Supply air temperature sensor Sensor', exact: true })
+
+
+      25 |
+      26 | test('moving a System member recomputes frame bounds and every current boundary attachment',async({page})=>{
+    > 27 |  await load(page);await page.locator('.model-records button').filter({has:page.locator('strong').getByText('Supply air temperature sensor',{exact:true})}).click();await ready(page);const before=await document(page);const bounds=await frame(page).locator('.native-frame-hit').getAttribute('width');const x=page.getByRole('spinbutton',{name:'Layout X',exact:true});await x.fill('1300.25');await x.press('Enter');await ready(page);await expect(frame(page).locator('.native-frame-hit')).not.toHaveAttribute('width',bounds!);await assertNativeAttachments(page);const after=await document(page);expect(after.connections).toEqual(before.connections);expect(after.systems).toEqual(before.systems);await page.getByRole('button',{name:'Undo',exact:true}).click();await ready(page);expect(await document(page)).toEqual(before);
+         |                                                                                                                                     ^
+      28 | });
+      29 |
+      30 | test('new System membership is authorable separately from physical containment and preserves exact connections',async({page})=>{
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/systems.spec.ts:27:133
+
+    Error Context: ../../../../../tmp/ace-s223-native-playwright/systems-moving-a-System-me-f0e98-current-boundary-attachment/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../tmp/ace-s223-native-playwright/systems-moving-a-System-me-f0e98-current-boundary-attachment/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../tmp/ace-s223-native-playwright/systems-moving-a-System-me-f0e98-current-boundary-attachment/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) tests/browser/systems.spec.ts:35:1 › generated System-owned point uses the actual sampled value and exact System identity 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('.binding-list li[data-property-id="urn:pid:system-only-ahu:entity:supply-temp-setpoint"][data-symbol-id="urn:pid:system-only-ahu:entity:ahu"]').locator('.binding-reading > strong')
+    Expected: "13 °C"
+    Received: "13.0°C"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" locator('.binding-list li[data-property-id="urn:pid:system-only-ahu:entity:supply-temp-setpoint"][data-symbol-id="urn:pid:system-only-ahu:entity:ahu"]').locator('.binding-reading > strong') with timeout 5000ms
+      - waiting for locator('.binding-list li[data-property-id="urn:pid:system-only-ahu:entity:supply-temp-setpoint"][data-symbol-id="urn:pid:system-only-ahu:entity:ahu"]').locator('.binding-reading > strong')
+        14 × locator resolved to <strong data-v-a6e29578="">13.0°C</strong>
+           - unexpected value "13.0°C"
+
+
+      34 |
+      35 | test('generated System-owned point uses the actual sampled value and exact System identity',async({page})=>{
+    > 36 |  await load(page);await page.getByRole('link',{name:'Generated',exact:true}).click();await expect(page.locator('.engine-banner')).toContainText('Generated views ready');const owner='urn:pid:system-only-ahu:entity:ahu',property='urn:pid:system-only-ahu:entity:supply-temp-setpoint';await expect(page.locator(`.generated-svg g.System[id="${owner}"]`)).toBeVisible();const reading=page.locator(`.binding-list li[data-property-id="${property}"][data-symbol-id="${owner}"]`);await expect(reading).toHaveAttribute('data-quality','missing');await page.getByRole('button',{name:'Run simulation',exact:true}).click();await expect(page.locator('.simulation-panel [role="status"]')).toHaveText('Simulation complete');await expect(reading).toHaveAttribute('data-quality','good');await expect(reading.locator('.binding-reading > strong')).toHaveText('13 °C');await expect(page.locator(`.generated-svg [data-property-id="${property}"]`)).toContainText('13 °C');
+         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ^
+      37 | });
+      38 |
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/systems.spec.ts:36:827
+
+    Error Context: ../../../../../tmp/ace-s223-native-playwright/systems-generated-System-o-892d6-e-and-exact-System-identity/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../tmp/ace-s223-native-playwright/systems-generated-System-o-892d6-e-and-exact-System-identity/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../tmp/ace-s223-native-playwright/systems-generated-System-o-892d6-e-and-exact-System-identity/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    tests/browser/systems.spec.ts:11:1 › logical System frame encloses exact members, retains System authoring and has no aggregate Equipment card 
+    tests/browser/systems.spec.ts:18:1 › System drag moves members once at transformed zoom, preserves physical endpoints and creates one undo item 
+    tests/browser/systems.spec.ts:26:1 › moving a System member recomputes frame bounds and every current boundary attachment 
+    tests/browser/systems.spec.ts:35:1 › generated System-owned point uses the actual sampled value and exact System identity 
+  1 passed (1.8m)

@@ -10,6 +10,8 @@ fn fixture() -> ProjectDocument {
 
 fn request() -> SimulationRequest {
     SimulationRequest {
+        faults: None,
+        occupied: None,
         duration_seconds: 900.0,
         timestep_seconds: 15.0,
         outdoor_air_c: 28.0,
@@ -62,15 +64,16 @@ fn system_boundaries_drive_a_no_aggregate_ahu_controlled_run() {
 }
 
 #[test]
-fn nested_system_with_the_same_resolved_boundary_does_not_double_flow() {
+fn nested_system_inherits_inner_boundary_without_claiming_it_twice() {
     let mut project = fixture();
-    let inner = project.systems.as_ref().unwrap()[0].clone();
     project.systems.as_mut().unwrap().push(pid_model::System {
         id: "outer".into(),
         name: "Outer system".into(),
         members: vec!["ahu".into()],
-        boundary_connection_points: inner.boundary_connection_points,
+        boundary_connection_points: vec![],
         assembly_equipment_id: None,
+        brick_class_iri: None,
+        layout: None,
     });
     let baseline = simulate(&fixture(), request()).unwrap();
     let nested = simulate(&project, request()).unwrap();
@@ -99,6 +102,8 @@ fn empty_or_unrelated_system_declarations_keep_physical_ahu_boundary_adapter() {
         members: vec!["fan".into()],
         boundary_connection_points: vec![],
         assembly_equipment_id: None,
+        brick_class_iri: None,
+        layout: None,
     }]);
     let unrelated_result = simulate(&unrelated, request()).unwrap();
     assert!((baseline.total_air_mass_kg - unrelated_result.total_air_mass_kg).abs() < 1e-8);
@@ -116,13 +121,7 @@ fn distinct_supply_boundary_nodes_need_explicit_per_node_assumptions() {
         .iter_mut()
         .find(|port| port.id == "air-out")
         .unwrap()
-        .boundary_role = Some("supply-air".into());
-    project.systems.as_mut().unwrap()[0]
-        .boundary_connection_points
-        .push(pid_model::Endpoint {
-            equipment: "coil".into(),
-            port: "air-out".into(),
-        });
+        .semantic_role = Some("Role-Supply".into());
     let diagnostics = simulate(&project, request()).unwrap_err();
     assert!(diagnostics
         .iter()

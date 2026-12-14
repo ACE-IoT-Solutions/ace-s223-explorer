@@ -42,9 +42,20 @@ fn cleaned_branch_fixture_preserves_supported_air_split_and_reference_flow() {
     let mut weighted = input;
     weighted.network.as_mut().unwrap().split_weights =
         BTreeMap::from([("air-to-coil-a".into(), 3.0), ("air-to-coil-b".into(), 1.0)]);
+    // Changing the split while retaining equal explicit fan throughflows is
+    // contradictory. Reject it before testing a consistent 3:1 request.
+    let errors = simulate(&project(), weighted.clone()).unwrap_err();
+    assert!(has_code(&errors, "InconsistentFlowConstraints"));
+    weighted.network.as_mut().unwrap().node_throughflows_kg_s = BTreeMap::from([
+        ("air-merge".into(), 1.0),
+        ("fan".into(), 0.75),
+        ("fan-2".into(), 0.25),
+    ]);
     let weighted = simulate(&project(), weighted).unwrap();
     let final_flows = &weighted.samples.last().unwrap().edge_mass_flows_kg_s;
     assert!(final_flows["air-to-coil-a"] > final_flows["air-to-coil-b"]);
+    assert!((final_flows["air-to-coil-a"] - 0.75).abs() < 1e-10);
+    assert!((final_flows["air-to-coil-b"] - 0.25).abs() < 1e-10);
 }
 
 #[test]

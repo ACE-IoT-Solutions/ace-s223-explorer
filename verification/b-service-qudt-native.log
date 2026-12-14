@@ -1,0 +1,24 @@
+   Compiling s223-model v0.1.0 (/Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-model)
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, rename = "availabilityReason", skip_serializing_if =
+"Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, rename = "boundaryRole", skip_serializing_if =
+"Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+    Finished `release` profile [optimized] target(s) in 2.38s
+     Running unittests src/lib.rs (target/release/build/s223-model/4e4e076c1f07050f/out/s223_model-4e4e076c1f07050f)
+
+running 4 tests
+test qudt::tests::unknown_incompatible_and_nonlinear_units_are_not_guessed ... ok
+test qudt::tests::source_temperatures_convert_with_offsets_and_roundtrip ... ok
+test qudt::tests::quantity_relations_use_actual_dimension_vectors_without_changing_control_units ... ok
+test qudt::tests::value_editing_distinguishes_temperature_intervals_and_rejects_guessed_offsets ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.01s
+

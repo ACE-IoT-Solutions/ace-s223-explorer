@@ -1,0 +1,16 @@
+{
+  "wrongKindOffered": true,
+  "applied": true,
+  "conforms": false,
+  "issues": [
+    {
+      "code": "http://www.w3.org/ns/shacl#ClassConstraintComponent",
+      "component": "http://www.w3.org/ns/shacl#ClassConstraintComponent",
+      "focus": "<urn:pid:reference-vav:entity:occupant-motion-sensor>",
+      "message": "\"s223: An `OccupantMotionSensor` shall always observe an `EnumeratedObservableProperty` that has an `EnumerationKind` of `Occupancy-Motion`.\"",
+      "path": "<http://data.ashrae.org/standard223#observes>",
+      "severity": "http://www.w3.org/ns/shacl#Violation",
+      "value": "<urn:pid:reference-vav:entity:unclaimed-temperature>"
+    }
+  ]
+}

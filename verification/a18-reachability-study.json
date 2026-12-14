@@ -1,0 +1,60 @@
+{
+  "status": "exploratory-existing-cli; native regression follows; repeat after published CDL integration",
+  "baseRequest": "examples/simulation-request.json",
+  "changes": {
+    "durationSeconds": 7200,
+    "setpointC": [
+      20,
+      21,
+      22
+    ],
+    "airVolumeM3": [
+      20,
+      120
+    ]
+  },
+  "results": [
+    {
+      "scenario": "sp21-volume20",
+      "traceSha256": "541ec0b431017aaa9a398d101437c4d0d28fd22fd359a6de8342859e6bc0a9f8",
+      "last20MinimumC": 20.20785742823238,
+      "last20MaximumC": 25.165938809877797,
+      "combinedResidualJ": -9.94652509689331e-07
+    },
+    {
+      "scenario": "sp22-volume20",
+      "traceSha256": "016634f8888622ade02118c0e4e3f3c0c6477ef468429e8baba26a92d5e4bc67",
+      "last20MinimumC": 20.20785742823238,
+      "last20MaximumC": 25.165938809877797,
+      "combinedResidualJ": -9.94652509689331e-07
+    },
+    {
+      "scenario": "sp22-volume120",
+      "traceSha256": "2a43e127f08408f9132d990756025bc5a263434380515d58209a7bfd14a80b74",
+      "last20MinimumC": 21.998020377007126,
+      "last20MaximumC": 22.0018013154882,
+      "combinedResidualJ": 1.862645149230957e-08
+    },
+    {
+      "scenario": "sp21-volume120",
+      "traceSha256": "77986eb142485157c1596ae9331ec9598c73eed7b9ed72b181423f2377c1502f",
+      "last20MinimumC": 21.000000000001457,
+      "last20MaximumC": 21.000000000004338,
+      "combinedResidualJ": 2.2351741790771484e-08
+    },
+    {
+      "scenario": "sp20-volume20",
+      "traceSha256": "bb7dc092044a672a1e805e18ffb0db5ae9449af7e8282ad34e9a065792ebd4d2",
+      "last20MinimumC": 20.20785742823238,
+      "last20MaximumC": 25.165938809877797,
+      "combinedResidualJ": -9.94652509689331e-07
+    },
+    {
+      "scenario": "sp20-volume120",
+      "traceSha256": "d34abc151a30612b57a25e8e806879359ef074f0aa11f0b33e79ef92c62b50c8",
+      "last20MinimumC": 20.019549017708293,
+      "last20MaximumC": 20.019549017709622,
+      "combinedResidualJ": 5.21540641784668e-08
+    }
+  ]
+}

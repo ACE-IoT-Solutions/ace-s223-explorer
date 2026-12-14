@@ -1,0 +1,584 @@
+{
+  "@context": {
+    "S231": "http://data.ashrae.org/S231#",
+    "ace": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#",
+    "q": "http://qudt.org/vocab/quantitykind#",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "unit": "http://qudt.org/vocab/unit#"
+  },
+  "@graph": [
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control",
+      "@type": "urn:ace:s223-cdl:GeneratedControl",
+      "S231:hasInput": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_cooling_2dloop_2d2_u_m"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_cooling_2dloop_2d2_u_s"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_cooling_2dloop_u_m"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_cooling_2dloop_u_s"
+        }
+      ],
+      "S231:hasInstance": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_cooling_2dloop_2d2_u_m"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_cooling_2dloop_2d2_u_s"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_cooling_2dloop_u_m"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_cooling_2dloop_u_s"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_cooling_2dloop_2d2_y"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_cooling_2dloop_y"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_cooling_2dloop_2d2_y"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_cooling_2dloop_y"
+        }
+      ]
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.f_cooling_2dloop_2d2_u_m",
+      "@type": "S231:RealInput",
+      "S231:description": "Measurement input signal",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.u_m"
+        }
+      ],
+      "S231:label": "u_m",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Temperature"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/DEG_C"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.f_cooling_2dloop_2d2_u_s",
+      "@type": "S231:RealInput",
+      "S231:description": "Setpoint input signal",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.u_s"
+        }
+      ],
+      "S231:label": "u_s",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Temperature"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/DEG_C"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.f_cooling_2dloop_u_m",
+      "@type": "S231:RealInput",
+      "S231:description": "Measurement input signal",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.u_m"
+        }
+      ],
+      "S231:label": "u_m",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Temperature"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/DEG_C"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.f_cooling_2dloop_u_s",
+      "@type": "S231:RealInput",
+      "S231:description": "Setpoint input signal",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.u_s"
+        }
+      ],
+      "S231:label": "u_s",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Temperature"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/DEG_C"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.f_cooling_2dloop_2d2_y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Actuator output signal",
+      "S231:label": "y",
+      "ace:required": false,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/DimensionlessRatio"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.f_cooling_2dloop_y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Actuator output signal",
+      "S231:label": "y",
+      "ace:required": false,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/DimensionlessRatio"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.u_m",
+      "@type": "S231:RealInput",
+      "S231:description": "Measurement input signal",
+      "S231:label": "u_m",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.u_s",
+      "@type": "S231:RealInput",
+      "S231:description": "Setpoint input signal",
+      "S231:label": "u_s",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Actuator output signal",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_cooling_2dloop_y"
+        }
+      ],
+      "S231:label": "y",
+      "ace:required": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.Ti",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 60.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.controllerType",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Types.SimpleController"
+      },
+      "S231:value": {
+        "@type": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#EnumerationMember",
+        "@value": "PI"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.k",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 0.5
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.r",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 1.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.reverseActing",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Boolean"
+      },
+      "S231:value": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.yMax",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 1.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.yMin",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 0.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop",
+      "@type": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.PID",
+      "S231:hasInput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.u_m"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.u_s"
+        }
+      ],
+      "S231:hasInstance": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.u_m"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.u_s"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.Ti"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.controllerType"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.k"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.r"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.reverseActing"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.yMax"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.yMin"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.y"
+        }
+      ],
+      "S231:hasParameter": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.Ti"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.controllerType"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.k"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.r"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.reverseActing"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.yMax"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop.yMin"
+        }
+      ]
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.u_m",
+      "@type": "S231:RealInput",
+      "S231:description": "Measurement input signal",
+      "S231:label": "u_m",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.u_s",
+      "@type": "S231:RealInput",
+      "S231:description": "Setpoint input signal",
+      "S231:label": "u_s",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Actuator output signal",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_cooling_2dloop_2d2_y"
+        }
+      ],
+      "S231:label": "y",
+      "ace:required": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.Ti",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 60.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.controllerType",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Types.SimpleController"
+      },
+      "S231:value": {
+        "@type": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#EnumerationMember",
+        "@value": "PI"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.k",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 0.5
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.r",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 1.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.reverseActing",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Boolean"
+      },
+      "S231:value": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.yMax",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 1.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.yMin",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 0.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2",
+      "@type": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.PID",
+      "S231:hasInput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.u_m"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.u_s"
+        }
+      ],
+      "S231:hasInstance": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.u_m"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.u_s"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.Ti"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.controllerType"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.k"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.r"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.reverseActing"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.yMax"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.yMin"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.y"
+        }
+      ],
+      "S231:hasParameter": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.Ti"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.controllerType"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.k"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.r"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.reverseActing"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.yMax"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2.yMin"
+        }
+      ]
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl",
+      "@type": "S231:CompositeBlock",
+      "S231:containsBlock": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_cooling_2dloop_2d2"
+        }
+      ],
+      "S231:hasInput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_cooling_2dloop_2d2_u_m"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_cooling_2dloop_2d2_u_s"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_cooling_2dloop_u_m"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_cooling_2dloop_u_s"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_cooling_2dloop_2d2_y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_cooling_2dloop_y"
+        }
+      ]
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_cooling_2dloop_2d2_u_m",
+      "@type": "S231:RealInput",
+      "S231:description": "Measurement input signal",
+      "S231:label": "u_m",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Temperature"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/DEG_C"
+      }
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_cooling_2dloop_2d2_u_s",
+      "@type": "S231:RealInput",
+      "S231:description": "Setpoint input signal",
+      "S231:label": "u_s",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Temperature"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/DEG_C"
+      }
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_cooling_2dloop_u_m",
+      "@type": "S231:RealInput",
+      "S231:description": "Measurement input signal",
+      "S231:label": "u_m",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Temperature"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/DEG_C"
+      }
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_cooling_2dloop_u_s",
+      "@type": "S231:RealInput",
+      "S231:description": "Setpoint input signal",
+      "S231:label": "u_s",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Temperature"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/DEG_C"
+      }
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_cooling_2dloop_2d2_y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Actuator output signal",
+      "S231:label": "y",
+      "ace:required": false,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/DimensionlessRatio"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      }
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_cooling_2dloop_y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Actuator output signal",
+      "S231:label": "y",
+      "ace:required": false,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/DimensionlessRatio"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      }
+    }
+  ],
+  "ace:rootBlock": {
+    "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control"
+  }
+}

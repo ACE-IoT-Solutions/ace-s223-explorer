@@ -89,7 +89,7 @@ fn named_graph_models_are_rejected_explicitly() {
         .validate_infer(&graph)
         .unwrap_err()
         .to_string()
-        .contains("Named-graph"));
+        .contains("Only the named application metadata graph"));
 }
 
 #[test]

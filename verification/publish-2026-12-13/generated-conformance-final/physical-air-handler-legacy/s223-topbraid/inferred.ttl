@@ -1,0 +1,533 @@
+<urn:pid:physical-air-handler-legacy:port:filter:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:port:filter:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:entity:c3> , <urn:pid:physical-air-handler-legacy:entity:filter>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c3>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:physical-air-handler-legacy:entity:filter> .
+
+<urn:pid:physical-air-handler-legacy:port:mixing-box:mixed-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:port:mixing box:mixed out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:entity:mixing-box> , <urn:pid:physical-air-handler-legacy:entity:c2>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c2>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:physical-air-handler-legacy:entity:mixing-box> .
+
+<urn:pid:physical-air-handler-legacy:entity:outdoor-air-damper>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:port:outdoor-air-damper:air-out> , <urn:pid:physical-air-handler-legacy:port:outdoor-air-damper:air-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:physical-air-handler-legacy:entity:mixing-box>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c1>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:physical-air-handler-legacy:entity:mixing-box> .
+
+<urn:pid:physical-air-handler-legacy:entity:c7>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:entity:c7";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:port:ahu:chilled-water-in> , <urn:pid:physical-air-handler-legacy:port:valve:water-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:physical-air-handler-legacy:entity:valve>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:physical-air-handler-legacy:entity:ahu> .
+
+<urn:pid:physical-air-handler-legacy:port:coil:water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:port:coil:water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:entity:coil>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:physical-air-handler-legacy:entity:coil> .
+
+<urn:pid:physical-air-handler-legacy:entity:c2>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:entity:c2";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:port:filter:air-in> , <urn:pid:physical-air-handler-legacy:port:mixing-box:mixed-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:physical-air-handler-legacy:entity:mixing-box>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:physical-air-handler-legacy:entity:filter> .
+
+<urn:pid:physical-air-handler-legacy:port:ahu:chilled-water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:port:ahu:chilled water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:entity:c7> , <urn:pid:physical-air-handler-legacy:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c7>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:physical-air-handler-legacy:entity:ahu> .
+
+<urn:pid:physical-air-handler-legacy:port:coil:water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:port:coil:water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:entity:coil>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:physical-air-handler-legacy:entity:coil> .
+
+<urn:pid:physical-air-handler-legacy:entity:c10>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:entity:c10";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:port:zone-air-space:supply-in> , <urn:pid:physical-air-handler-legacy:port:vav:air-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:physical-air-handler-legacy:entity:vav>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:physical-air-handler-legacy:entity:zone-air-space> .
+
+<urn:pid:physical-air-handler-legacy:port:mixing-box:outside-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:port:mixing box:outside in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:entity:c1> , <urn:pid:physical-air-handler-legacy:entity:mixing-box>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c1>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:physical-air-handler-legacy:entity:mixing-box> .
+
+<urn:pid:physical-air-handler-legacy:port:zone-air-space:return-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:port:zone air space:return out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:entity:c11> , <urn:pid:physical-air-handler-legacy:entity:zone-air-space>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c11>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:physical-air-handler-legacy:entity:zone-air-space> .
+
+<urn:pid:physical-air-handler-legacy:entity:chw-pump>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:port:chw-pump:water-out> , <urn:pid:physical-air-handler-legacy:port:chw-pump:water-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:physical-air-handler-legacy:entity:valve> , <urn:pid:physical-air-handler-legacy:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:physical-air-handler-legacy:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c8> , <urn:pid:physical-air-handler-legacy:entity:c6>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:physical-air-handler-legacy:entity:valve> .
+
+<urn:pid:physical-air-handler-legacy:entity:c9>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:entity:c9";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:port:mixing-box:return-in> , <urn:pid:physical-air-handler-legacy:port:return-air-damper:air-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:physical-air-handler-legacy:entity:return-air-damper>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:physical-air-handler-legacy:entity:mixing-box> .
+
+<urn:pid:physical-air-handler-legacy:port:ahu:outdoor-air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:port:ahu:outdoor air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:entity:ahu>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:physical-air-handler-legacy:entity:ahu> .
+
+<urn:pid:physical-air-handler-legacy:entity:mixing-box>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:port:mixing-box:outside-in> , <urn:pid:physical-air-handler-legacy:port:mixing-box:mixed-out> , <urn:pid:physical-air-handler-legacy:port:mixing-box:return-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:physical-air-handler-legacy:entity:return-air-damper> , <urn:pid:physical-air-handler-legacy:entity:outdoor-air-damper> , <urn:pid:physical-air-handler-legacy:entity:filter>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:physical-air-handler-legacy:entity:return-air-damper> , <urn:pid:physical-air-handler-legacy:entity:outdoor-air-damper>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c9> , <urn:pid:physical-air-handler-legacy:entity:c2> , <urn:pid:physical-air-handler-legacy:entity:c1>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:physical-air-handler-legacy:entity:filter> .
+
+<urn:pid:physical-air-handler-legacy:entity:vav>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:port:vav:air-out> , <urn:pid:physical-air-handler-legacy:port:vav:air-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:physical-air-handler-legacy:entity:zone-air-space> , <urn:pid:physical-air-handler-legacy:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:physical-air-handler-legacy:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c5> , <urn:pid:physical-air-handler-legacy:entity:c10>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:physical-air-handler-legacy:entity:zone-air-space> .
+
+<urn:pid:physical-air-handler-legacy:port:valve:water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:port:valve:water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:entity:valve> , <urn:pid:physical-air-handler-legacy:entity:c6>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c6>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:physical-air-handler-legacy:entity:valve> .
+
+<urn:pid:physical-air-handler-legacy:entity:c4>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:entity:c4";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:port:fan:air-in> , <urn:pid:physical-air-handler-legacy:port:coil:air-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:physical-air-handler-legacy:entity:coil>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:physical-air-handler-legacy:entity:fan> .
+
+<urn:pid:physical-air-handler-legacy:entity:coil>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:port:coil:water-out> , <urn:pid:physical-air-handler-legacy:port:coil:air-in> , <urn:pid:physical-air-handler-legacy:port:coil:air-out> , <urn:pid:physical-air-handler-legacy:port:coil:water-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:physical-air-handler-legacy:entity:fan> , <urn:pid:physical-air-handler-legacy:entity:filter>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:physical-air-handler-legacy:entity:filter>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c4> , <urn:pid:physical-air-handler-legacy:entity:c3>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:physical-air-handler-legacy:entity:fan>;
+        <http://data.ashrae.org/standard223#hasRole>
+                <http://data.ashrae.org/standard223#Role-HeatTransfer> .
+
+<urn:pid:physical-air-handler-legacy:entity:fan>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:port:fan:air-out> , <urn:pid:physical-air-handler-legacy:port:fan:air-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:physical-air-handler-legacy:entity:coil>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:physical-air-handler-legacy:entity:coil>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c4> .
+
+<urn:pid:physical-air-handler-legacy:entity:filter>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:port:filter:air-in> , <urn:pid:physical-air-handler-legacy:port:filter:air-out>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:physical-air-handler-legacy:entity:coil> , <urn:pid:physical-air-handler-legacy:entity:mixing-box>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:physical-air-handler-legacy:entity:mixing-box>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c3> , <urn:pid:physical-air-handler-legacy:entity:c2>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:physical-air-handler-legacy:entity:coil> .
+
+<urn:pid:physical-air-handler-legacy:port:valve:water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:port:valve:water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:entity:valve> , <urn:pid:physical-air-handler-legacy:entity:c7>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c7>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:physical-air-handler-legacy:entity:valve> .
+
+<urn:pid:physical-air-handler-legacy:entity:ahu>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:port:ahu:chilled-water-out> , <urn:pid:physical-air-handler-legacy:port:ahu:return-air-in> , <urn:pid:physical-air-handler-legacy:port:ahu:outdoor-air-in> , <urn:pid:physical-air-handler-legacy:port:ahu:chilled-water-in> , <urn:pid:physical-air-handler-legacy:port:ahu:supply-air-out>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:physical-air-handler-legacy:entity:vav> , <urn:pid:physical-air-handler-legacy:entity:zone-air-space> , <urn:pid:physical-air-handler-legacy:entity:chw-pump> , <urn:pid:physical-air-handler-legacy:entity:valve>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:physical-air-handler-legacy:entity:valve> , <urn:pid:physical-air-handler-legacy:entity:zone-air-space>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c7> , <urn:pid:physical-air-handler-legacy:entity:c11> , <urn:pid:physical-air-handler-legacy:entity:c8> , <urn:pid:physical-air-handler-legacy:entity:c5>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:physical-air-handler-legacy:entity:vav> , <urn:pid:physical-air-handler-legacy:entity:chw-pump> .
+
+<urn:pid:physical-air-handler-legacy:port:mixing-box:return-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:port:mixing box:return in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:entity:c9> , <urn:pid:physical-air-handler-legacy:entity:mixing-box>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c9>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:physical-air-handler-legacy:entity:mixing-box> .
+
+<urn:pid:physical-air-handler-legacy:port:ahu:supply-air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:port:ahu:supply air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:entity:c5> , <urn:pid:physical-air-handler-legacy:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c5>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:physical-air-handler-legacy:entity:ahu> .
+
+<urn:pid:physical-air-handler-legacy:entity:c6>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:entity:c6";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:port:chw-pump:water-out> , <urn:pid:physical-air-handler-legacy:port:valve:water-in>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:physical-air-handler-legacy:entity:chw-pump>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:physical-air-handler-legacy:entity:valve> .
+
+<urn:pid:physical-air-handler-legacy:port:vav-damper:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:port:vav damper:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:entity:vav-damper>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:physical-air-handler-legacy:entity:vav-damper> .
+
+<urn:pid:physical-air-handler-legacy:port:return-air-damper:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:port:return air damper:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:entity:return-air-damper> , <urn:pid:physical-air-handler-legacy:entity:c9>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c9>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:physical-air-handler-legacy:entity:return-air-damper> .
+
+<urn:pid:physical-air-handler-legacy:port:fan:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:port:fan:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:entity:fan>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:physical-air-handler-legacy:entity:fan> .
+
+<urn:pid:physical-air-handler-legacy:port:chw-pump:water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:port:chw pump:water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:entity:c6> , <urn:pid:physical-air-handler-legacy:entity:chw-pump>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c6>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:physical-air-handler-legacy:entity:chw-pump> .
+
+<urn:pid:physical-air-handler-legacy:port:vav:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:port:vav:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:entity:vav> , <urn:pid:physical-air-handler-legacy:entity:c5>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c5>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:physical-air-handler-legacy:entity:vav> .
+
+<urn:pid:physical-air-handler-legacy:port:vav:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:port:vav:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:entity:vav> , <urn:pid:physical-air-handler-legacy:entity:c10>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c10>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:physical-air-handler-legacy:entity:vav> .
+
+<urn:pid:physical-air-handler-legacy:port:outdoor-air-damper:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:port:outdoor air damper:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:entity:outdoor-air-damper>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:physical-air-handler-legacy:entity:outdoor-air-damper> .
+
+<urn:pid:physical-air-handler-legacy:entity:c1>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:entity:c1";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:port:outdoor-air-damper:air-out> , <urn:pid:physical-air-handler-legacy:port:mixing-box:outside-in>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:physical-air-handler-legacy:entity:outdoor-air-damper>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:physical-air-handler-legacy:entity:mixing-box> .
+
+<urn:pid:physical-air-handler-legacy:port:zone-air-space:supply-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:port:zone air space:supply in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:entity:zone-air-space> , <urn:pid:physical-air-handler-legacy:entity:c10>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c10>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:physical-air-handler-legacy:entity:zone-air-space> .
+
+<urn:pid:physical-air-handler-legacy:port:return-air-damper:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:port:return air damper:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:entity:return-air-damper>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:physical-air-handler-legacy:entity:return-air-damper> .
+
+<urn:pid:physical-air-handler-legacy:port:vav-damper:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:port:vav damper:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:entity:vav-damper>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:physical-air-handler-legacy:entity:vav-damper> .
+
+<urn:pid:physical-air-handler-legacy:entity:vav-damper>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:port:vav-damper:air-in> , <urn:pid:physical-air-handler-legacy:port:vav-damper:air-out> .
+
+<urn:pid:physical-air-handler-legacy:port:zone-air-space:exhaust-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:port:zone air space:exhaust out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:entity:zone-air-space>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:physical-air-handler-legacy:entity:zone-air-space> .
+
+<urn:pid:physical-air-handler-legacy:entity:c8>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:entity:c8";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:port:ahu:chilled-water-out> , <urn:pid:physical-air-handler-legacy:port:chw-pump:water-in>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:physical-air-handler-legacy:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:physical-air-handler-legacy:entity:chw-pump> .
+
+<urn:pid:physical-air-handler-legacy:port:filter:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:port:filter:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:entity:c2> , <urn:pid:physical-air-handler-legacy:entity:filter>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c2>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:physical-air-handler-legacy:entity:filter> .
+
+<urn:pid:physical-air-handler-legacy:port:coil:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:port:coil:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:entity:coil> , <urn:pid:physical-air-handler-legacy:entity:c4>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c4>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:physical-air-handler-legacy:entity:coil> .
+
+<urn:pid:physical-air-handler-legacy:port:fan:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:port:fan:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:entity:fan> , <urn:pid:physical-air-handler-legacy:entity:c4>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c4>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:physical-air-handler-legacy:entity:fan> .
+
+<urn:pid:physical-air-handler-legacy:port:chw-pump:water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:port:chw pump:water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:entity:chw-pump> , <urn:pid:physical-air-handler-legacy:entity:c8>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c8>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:physical-air-handler-legacy:entity:chw-pump> .
+
+<urn:pid:physical-air-handler-legacy:entity:c3>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:entity:c3";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:port:coil:air-in> , <urn:pid:physical-air-handler-legacy:port:filter:air-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:physical-air-handler-legacy:entity:filter>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:physical-air-handler-legacy:entity:coil> .
+
+<urn:pid:physical-air-handler-legacy:entity:c11>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:entity:c11";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:port:ahu:return-air-in> , <urn:pid:physical-air-handler-legacy:port:zone-air-space:return-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:physical-air-handler-legacy:entity:zone-air-space>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:physical-air-handler-legacy:entity:ahu> .
+
+<urn:pid:physical-air-handler-legacy:entity:return-air-damper>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:port:return-air-damper:air-in> , <urn:pid:physical-air-handler-legacy:port:return-air-damper:air-out>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:physical-air-handler-legacy:entity:mixing-box>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c9>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:physical-air-handler-legacy:entity:mixing-box> .
+
+<urn:pid:physical-air-handler-legacy:port:coil:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:port:coil:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:entity:coil> , <urn:pid:physical-air-handler-legacy:entity:c3>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c3>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:physical-air-handler-legacy:entity:coil> .
+
+<urn:pid:physical-air-handler-legacy:entity:valve>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:port:valve:water-out> , <urn:pid:physical-air-handler-legacy:port:valve:water-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:physical-air-handler-legacy:entity:ahu> , <urn:pid:physical-air-handler-legacy:entity:chw-pump>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:physical-air-handler-legacy:entity:chw-pump>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c7> , <urn:pid:physical-air-handler-legacy:entity:c6>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:physical-air-handler-legacy:entity:ahu> .
+
+<urn:pid:physical-air-handler-legacy:entity:zone-air-space>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:port:zone-air-space:exhaust-out> , <urn:pid:physical-air-handler-legacy:port:zone-air-space:return-out> , <urn:pid:physical-air-handler-legacy:port:zone-air-space:supply-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:physical-air-handler-legacy:entity:vav> , <urn:pid:physical-air-handler-legacy:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:physical-air-handler-legacy:entity:vav>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c10> , <urn:pid:physical-air-handler-legacy:entity:c11>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:physical-air-handler-legacy:entity:ahu> .
+
+<urn:pid:physical-air-handler-legacy:port:outdoor-air-damper:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:port:outdoor air damper:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:entity:c1> , <urn:pid:physical-air-handler-legacy:entity:outdoor-air-damper>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c1>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:physical-air-handler-legacy:entity:outdoor-air-damper> .
+
+<urn:pid:physical-air-handler-legacy:entity:c5>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:entity:c5";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:port:ahu:supply-air-out> , <urn:pid:physical-air-handler-legacy:port:vav:air-in>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:physical-air-handler-legacy:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:physical-air-handler-legacy:entity:vav> .
+
+<urn:pid:physical-air-handler-legacy:port:ahu:return-air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:port:ahu:return air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:entity:c11> , <urn:pid:physical-air-handler-legacy:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c11>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:physical-air-handler-legacy:entity:ahu> .
+
+<urn:pid:physical-air-handler-legacy:port:ahu:chilled-water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:physical air handler legacy:port:ahu:chilled water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:physical-air-handler-legacy:entity:ahu> , <urn:pid:physical-air-handler-legacy:entity:c8>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:physical-air-handler-legacy:entity:c8>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:physical-air-handler-legacy:entity:ahu> .

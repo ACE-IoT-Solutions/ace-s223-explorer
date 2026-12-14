@@ -1,0 +1,110 @@
+<urn:pid:economizer-dual-path:control-signal:economizer-enable:f_y> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:economizer dual path:control signal:economizer enable:f_y" .
+<urn:pid:economizer-dual-path:control-signal:minimum-outdoor:f_y> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:economizer dual path:control signal:minimum outdoor:f_y" .
+<urn:pid:economizer-dual-path:control-signal:mixed-air-pi:f_y> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:economizer dual path:control signal:mixed air pi:f_y" .
+<urn:pid:economizer-dual-path:control-signal:negate-outdoor:f_y> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:economizer dual path:control signal:negate outdoor:f_y" .
+<urn:pid:economizer-dual-path:control-signal:outdoor-above-freeze:f_y> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:economizer dual path:control signal:outdoor above freeze:f_y" .
+<urn:pid:economizer-dual-path:control-signal:outdoor-favorable:f_y> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:economizer dual path:control signal:outdoor favorable:f_y" .
+<urn:pid:economizer-dual-path:entity:ahu> a <https://brickschema.org/schema/Brick#AHU> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "AHU" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:economizer-dual-path:entity:vav> ;
+	<https://brickschema.org/schema/Brick#hasPart> <urn:pid:economizer-dual-path:entity:coil> , <urn:pid:economizer-dual-path:entity:fan> , <urn:pid:economizer-dual-path:entity:filter> , <urn:pid:economizer-dual-path:entity:outdoor-air-damper> , <urn:pid:economizer-dual-path:entity:relief-damper> , <urn:pid:economizer-dual-path:entity:return-air-damper> , <urn:pid:economizer-dual-path:entity:valve> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:economizer-dual-path:entity:cooling-valve-command> , <urn:pid:economizer-dual-path:entity:mixed-air-setpoint> , <urn:pid:economizer-dual-path:entity:mixed-temperature> , <urn:pid:economizer-dual-path:entity:outdoor-damper-command> , <urn:pid:economizer-dual-path:entity:outdoor-temperature> , <urn:pid:economizer-dual-path:entity:relief-damper-command> , <urn:pid:economizer-dual-path:entity:return-damper-command> , <urn:pid:economizer-dual-path:entity:return-temperature> , <urn:pid:economizer-dual-path:entity:supply-temp-setpoint> , <urn:pid:economizer-dual-path:entity:supply-temp> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> , <https://brickschema.org/schema/Brick#Chilled_Water> .
+<urn:pid:economizer-dual-path:entity:chw-pump> a <https://brickschema.org/schema/Brick#Pump> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "CHW pump" ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Chilled_Water> .
+<urn:pid:economizer-dual-path:entity:coil> a <https://brickschema.org/schema/Brick#Cooling_Coil> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Chilled water coil" ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> , <https://brickschema.org/schema/Brick#Chilled_Water> .
+<urn:pid:economizer-dual-path:entity:cooling-valve-command> a <https://brickschema.org/schema/Brick#Valve_Position_Command> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Cooling valve command" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:economizer-dual-path:entity:fan> a <https://brickschema.org/schema/Brick#Fan> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply fan" ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:economizer-dual-path:entity:supply-temp-setpoint> , <urn:pid:economizer-dual-path:entity:supply-temp> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:economizer-dual-path:entity:filter> a <https://brickschema.org/schema/Brick#Filter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Filter" ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:economizer-dual-path:entity:mixed-air-setpoint> a <https://brickschema.org/schema/Brick#Temperature_Setpoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Mixed air setpoint" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:economizer-dual-path:entity:mixed-temperature> a <https://brickschema.org/schema/Brick#Mixed_Air_Temperature_Sensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Mixed Temperature" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:economizer-dual-path:entity:outdoor-air-damper> a <https://brickschema.org/schema/Brick#Damper> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Outdoor air damper" ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:economizer-dual-path:entity:outdoor-damper-command> , <urn:pid:economizer-dual-path:entity:outdoor-temperature> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:economizer-dual-path:entity:outdoor-damper-command> a <https://brickschema.org/schema/Brick#Damper_Position_Command> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Outdoor damper command" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:economizer-dual-path:entity:outdoor-temperature> a <https://brickschema.org/schema/Brick#Outside_Air_Temperature_Sensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Outdoor Temperature" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:economizer-dual-path:entity:relief-damper-command> a <https://brickschema.org/schema/Brick#Damper_Position_Command> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Relief damper command" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:economizer-dual-path:entity:relief-damper> a <https://brickschema.org/schema/Brick#Damper> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Relief air damper" ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:economizer-dual-path:entity:relief-damper-command> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:economizer-dual-path:entity:return-air-damper> a <https://brickschema.org/schema/Brick#Damper> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Return air damper" ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:economizer-dual-path:entity:return-damper-command> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:economizer-dual-path:entity:return-damper-command> a <https://brickschema.org/schema/Brick#Damper_Position_Command> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Return damper command" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:economizer-dual-path:entity:return-temperature> a <https://brickschema.org/schema/Brick#Return_Air_Temperature_Sensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Return Temperature" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:economizer-dual-path:entity:supply-temp-setpoint> a <https://brickschema.org/schema/Brick#Supply_Air_Temperature_Setpoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply air temperature setpoint" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:economizer-dual-path:entity:supply-temp> a <https://brickschema.org/schema/Brick#Supply_Air_Temperature_Sensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply air temperature" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:economizer-dual-path:entity:valve> a <https://brickschema.org/schema/Brick#Valve> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "CHW valve" ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:economizer-dual-path:entity:cooling-valve-command> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Chilled_Water> .
+<urn:pid:economizer-dual-path:entity:vav-damper> a <https://brickschema.org/schema/Brick#Damper> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "VAV internal damper" ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:economizer-dual-path:entity:vav> a <https://brickschema.org/schema/Brick#VAV> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "VAV box" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:economizer-dual-path:entity:zone-air-space> ;
+	<https://brickschema.org/schema/Brick#hasPart> <urn:pid:economizer-dual-path:entity:vav-damper> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:economizer-dual-path:entity:zone-1> a <https://w3id.org/rec#Space> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Office zone" ;
+	<https://w3id.org/rec#hasPart> <urn:pid:economizer-dual-path:entity:zone-air-space> .
+<urn:pid:economizer-dual-path:entity:zone-air-space> a <https://w3id.org/rec#HVACZone> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Office air domain" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:economizer-dual-path:entity:ahu> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> ;
+	<https://w3id.org/rec#isPartOf> <urn:pid:economizer-dual-path:entity:zone-1> .
+<urn:pid:economizer-dual-path:system> a <https://brickschema.org/schema/Brick#System> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Economizer damper interoperation" ;
+	<https://w3id.org/rec#includes> <urn:pid:economizer-dual-path:entity:ahu> , <urn:pid:economizer-dual-path:entity:chw-pump> , <urn:pid:economizer-dual-path:entity:coil> , <urn:pid:economizer-dual-path:entity:fan> , <urn:pid:economizer-dual-path:entity:filter> , <urn:pid:economizer-dual-path:entity:outdoor-air-damper> , <urn:pid:economizer-dual-path:entity:relief-damper> , <urn:pid:economizer-dual-path:entity:return-air-damper> , <urn:pid:economizer-dual-path:entity:valve> , <urn:pid:economizer-dual-path:entity:vav-damper> , <urn:pid:economizer-dual-path:entity:vav> .

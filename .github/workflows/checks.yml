@@ -20,7 +20,9 @@ jobs:
       - name: Check generated browser types
         run: |
           cargo run --release --locked -p pid-model --bin export-types -- --check
+          cargo run --release --locked -p pid-model --bin export-editor-types -- --check
           cargo run --release --locked -p s223-wasm --bin export-artifact-types -- --check
+          cargo run --release --locked -p s223-g36 --bin export-g36-types -- --check
       - name: Check authored Rust formatting
         run: cargo fmt --all --check
       - name: Enforce core dependency direction
@@ -47,3 +49,79 @@ jobs:
         run: |
           RUSTUP_TOOLCHAIN=1.85.0 scripts/build-wasm.sh
           node scripts/check-wasm.mjs
+          node scripts/check-published-models.mjs
+          node scripts/check-branched-wasm.mjs
+          node scripts/check-editor-clipboard-wasm.mjs
+          node scripts/check-fourth-closed-loop-wasm.mjs
+          cargo build --release --locked -p s223-cli
+          node scripts/check-economizer-wasm.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compare complete actual WASM graphs and findings with pinned external oracles
+        run: |
+          python3 -m pip install jsonschema==4.26.0 rdflib==7.6.0 pyoxigraph==0.5.13
+          python3 scripts/learning-depth-evidence.py --check
+          python3 scripts/check-project-schema.py
+          python3 scripts/check-reference-equivalence.py
+          python3 -m unittest discover -s scripts/tests -p 'test_normalize_artifact_proof.py'
+          node scripts/check-current-artifact-replay.mjs
+      - name: Install frontend dependencies
+        run: npm ci --prefix web
+      - name: Verify shared UI components, contracts and frontend unit checks
+        run: |
+          npm test --prefix web
+          npm run build --prefix web
+      - name: Install Chromium for production browser checks
+        working-directory: web
+        run: npx playwright install --with-deps chromium
+      - name: Verify every production browser flow
+        working-directory: web
+        run: npx playwright test --config playwright.production.config.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wasm-native-external-equivalence
+          path: |
+            verification/followups/current-reference-equivalence
+            verification/release-reference-*.ttl
+            verification/a9-branched-*.ttl
+            verification/published-models-wasm.json
+            verification/followups/apar-physical-wasm
+            verification/followups/economizer-simulation
+            verification/followups/current-artifact-replay
+            web/test-results
+  independent-constraints:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install pinned RDF tooling
+        run: python3 -m pip install -r scripts/requirements-oracles.txt
+      - name: Verify oracle cache concurrency and provenance guards
+        run: python3 -m unittest discover -s scripts/tests -v
+      - name: Verify deterministic public evidence and provenance
+        run: python3 scripts/package-public-evidence.py --check
+      - name: Check pinned Brick mappings and sensor constraints
+        run: |
+          python3 scripts/check-brick-sources.py --check
+          python3 scripts/generate-sensor-constraints.py --check
+      - name: Independently check healthy, published, and invalid snapshots
+        run: python3 scripts/check-independent-constraints.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: independent-constraint-reports
+          path: target/independent-constraints
+  generated-conformance:
+    uses: ./.github/workflows/conformance.yml

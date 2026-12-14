@@ -1,0 +1,38 @@
+
+Running 7 tests using 1 worker
+
+(node:98525) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/browser/generated-visual-system.spec.ts:5:1 › shared generated controls run actual simulation, APAR, exports and network numeric edits (3.1s)
+  ✓  2 tests/browser/learning-visual-system.spec.ts:4:1 › shared learning controls preserve keyboard, disabled and semantic-theme states on narrow screens (726ms)
+  ✓  3 tests/browser/native-inspector.spec.ts:4:1 › native inspector offers authoritative port vocabulary and exact property observation location (629ms)
+  ✓  4 tests/browser/native-inspector.spec.ts:24:1 › Brick source navigation retains the active projection mode (2.1s)
+  ✓  5 tests/browser/native-interactions.spec.ts:4:1 › palette drag places the actual native recipe at transformed drop coordinates with one undo (1.0s)
+  ✓  6 tests/browser/native-padding.spec.ts:12:1 › physical frame gives fan outlet room and fits complete VAV header at transformed zooms (521ms)
+  ✘  7 tests/browser/native-padding.spec.ts:22:1 › long unbroken physical-container names wrap inside the frame without clipping (409ms)
+
+
+  1) tests/browser/native-padding.spec.ts:22:1 › long unbroken physical-container names wrap inside the frame without clipping 
+
+    Error: VAVVeryLongUnbrokenDisplayNameForThePhysicalTerminalAssemblyWithItsFullClass ·SingleDuctTerminal
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 8
+    Received:    -0.79296875
+
+       7 |   const box=rect.getBBox(),text=header.getBBox();return{header:header.textContent,left:text.x-box.x,right:box.x+box.width-text.x-text.width,top:text.y-box.y,bottom:box.y+box.height-text.y-text.height};
+       8 |  }));
+    >  9 |  for(const frame of measured){expect(frame.left,frame.header!).toBeGreaterThanOrEqual(8);expect(frame.right,frame.header!).toBeGreaterThanOrEqual(8);expect(frame.top,frame.header!).toBeGreaterThanOrEqual(3);expect(frame.bottom,frame.header!).toBeGreaterThan(0)}
+         |                                                                                                                            ^
+      10 |  return measured;
+      11 | }
+      12 | test('physical frame gives fan outlet room and fits complete VAV header at transformed zooms',async({page},testInfo)=>{
+        at headersInsideFrames (/Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/native-padding.spec.ts:9:124)
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/native-padding.spec.ts:26:16
+
+    Error Context: ../../../../../tmp/ace-ui-followup-browser/native-padding-long-unbrok-1f99b--the-frame-without-clipping/error-context.md
+
+  1 failed
+    tests/browser/native-padding.spec.ts:22:1 › long unbroken physical-container names wrap inside the frame without clipping 
+  6 passed (8.9s)

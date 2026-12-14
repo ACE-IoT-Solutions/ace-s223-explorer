@@ -1,0 +1,832 @@
+warning: irrefutable `if let` pattern
+  --> vendor/cdl-exec/src/instruction.rs:18:12
+   |
+18 |         if let Self::Builtin(k) = self { k.suppress_reinitialization(slots); }
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: this pattern will always match, so the `if let` is useless
+   = help: consider replacing the `if let` with a `let`
+   = note: `#[warn(irrefutable_let_patterns)]` on by default
+
+warning: `cdl-exec` (lib) generated 1 warning
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, rename = "availabilityReason", skip_serializing_if =
+"Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, rename = "boundaryRole", skip_serializing_if =
+"Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+   Compiling pid-model v0.1.0 (/Users/acedrew/aceiot-projects/ace-s223-explorer/crates/pid-model)
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(tag = "op", rename_all = "camelCase", deny_unknown_fields)]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, rename = "thermalMode", skip_serializing_if =
+"Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Vec::is_empty")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: unused import: `control_owner`
+ --> crates/pid-model/src/editor/control_geometry.rs:3:19
+  |
+3 |     control_edit, control_owner,
+  |                   ^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+warning: unused variable: `owner`
+   --> crates/pid-model/src/design_values.rs:121:34
+    |
+121 |             if owner.is_none_or(|owner| {
+    |                                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_owner`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `doc`
+   --> crates/pid-model/src/editor/control_owner.rs:181:5
+    |
+181 |     doc: &ProjectDocument,
+    |     ^^^ help: if this is intentional, prefix it with an underscore: `_doc`
+
+   Compiling s223-cdl v0.1.0 (/Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-cdl)
+   Compiling s223-g36 v0.1.0 (/Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-g36)
+warning: unused variable: `fi`
+  --> crates/s223-cdl/src/graph_coherence.rs:45:9
+   |
+45 |     let fi = pid_model::resource_iri(project, &function.id);
+   |         ^^ help: if this is intentional, prefix it with an underscore: `_fi`
+   |
+   = note: `#[warn(unused_variables)]` on by default
+
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+   Compiling s223-plant-sim v0.1.0 (/Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-plant-sim)
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(alias = "coilEffectiveness")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Vec::is_empty")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: fields `cdl_port` and `port_name` are never read
+  --> crates/s223-plant-sim/src/network_runtime/control.rs:25:9
+   |
+21 | pub(super) struct ControlInput {
+   |                   ------------ fields in this struct
+...
+25 |     pub cdl_port: String,
+   |         ^^^^^^^^
+...
+29 |     pub port_name: String,
+   |         ^^^^^^^^^
+   |
+   = note: `ControlInput` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` on by default
+
+warning: `s223-cdl` (lib) generated 1 warning
+warning: `pid-model` (lib) generated 3 warnings (run `cargo fix --lib -p pid-model` to apply 1 suggestion)
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(alias = "coilEffectiveness")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Vec::is_empty")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: `s223-plant-sim` (lib) generated 1 warning
+warning: variable does not need to be mutable
+  --> crates/s223-plant-sim/tests/regulation.rs:16:9
+   |
+16 |     let mut request: SimulationRequest =
+   |         ----^^^^^^^
+   |         |
+   |         help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` on by default
+
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, skip_serializing_if = "Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: `s223-plant-sim` (test "regulation") generated 1 warning (run `cargo fix --test "regulation"` to apply 1 suggestion)
+warning: `s223-plant-sim` (lib test) generated 1 warning (1 duplicate)
+    Finished `release` profile [optimized] target(s) in 20.48s
+     Running unittests src/lib.rs (target/release/deps/s223_g36-4c60a137ad8ab2e4)
+
+running 29 tests
+test generation_tests::entity_binding_and_design_key_order_do_not_regenerate_source ... ok
+test generation_tests::topology_and_generated_requests_survive_arbitrary_display_labels ... ok
+test recovery_tests::fan_operating_proof_property_requirement_is_not_a_sensor_constructor_action ... ok
+test generation_tests::generated_parameters_reject_edits_until_explicit_detach ... ok
+test sixth_review_tests::complete_ahu_source_owns_coils_economizer_ventilation_and_fan ... ok
+test sixth_review_tests::full_source_hierarchy_parameters_and_enumerations_survive_cxf_before_leaf_scheduling ... ok
+test sixth_review_tests::single_zone_has_an_explicit_source_scope_answer_instead_of_a_multizone_badge ... ok
+test sixth_review_tests::source_parameter_evaluation_cannot_hide_unsupported_expression_with_compiler_literal ... ok
+test generation_tests::designer_value_is_one_model_property_and_refresh_preserves_it ... ok
+test generation_tests::named_graph_generation_metadata_recovers_without_source_project ... ok
+test expansion_tests::source_composite_and_flattened_s223_graph_agree_through_celsius_and_litre_per_second_model_units ... ok
+test source_canvas_tests::every_imported_composite_has_a_complete_nonoverlapping_readonly_source_canvas ... ok
+test sixth_review_tests::no_sensor_disables_conditional_sensor_branch_without_inventing_a_property ... ok
+test source_canvas_tests::source_diagram_rejects_unknown_class_and_supports_elementary_drilldown ... ok
+test required_location::tests::competing_model_owned_measurement_points_return_named_ambiguity_not_equipment_guess ... ok
+test sixth_review_tests::runtime_evaluates_design_dependent_hysteresis_and_exposes_reset_knobs ... ok
+test tests::designer_temperature_limits_propagate_through_actual_source_parameter_expressions ... ok
+test tests::actual_imported_composites_round_trip_and_execute_with_published_registry ... ok
+test source_canvas_tests::generated_source_boundary_uses_actual_model_labels_and_designer_properties ... ok
+test generation_tests::detached_request_with_removed_producer_is_missing_evidence_not_static_zero ... ok
+test generation_tests::removing_required_sensor_invalidates_and_removes_generated_control ... ok
+test source_canvas_tests::root_boundary_reserves_actual_property_label_width_and_all_forty_pixel_rows ... ok
+test source_canvas_tests::elementary_source_nodes_link_only_to_actual_attached_runtime_function_ids ... ok
+test recovery_tests::observation_repair_eligibility_excludes_computed_requests_setpoints_and_commands ... ok
+test source_canvas_tests::reused_elementary_class_is_disambiguated_by_validated_native_source_path ... ok
+test sixth_review_tests::one_missing_terminal_sensor_preserves_sibling_and_available_ahu_sequences ... ok
+test recovery_tests::deleting_suspended_owner_drops_plan_and_detached_controls_are_not_regenerated ... ok
+test recovery_tests::deleting_physical_sat_sensor_keeps_exact_required_connectionpoint_and_native_create_resumes ... ok
+test recovery_tests::required_sensor_delete_refresh_replace_refresh_recovers_without_manual_generation ... ok
+
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.04s
+
+     Running unittests src/bin/export-g36-types.rs (target/release/deps/export_g36_types-3a658f847a49b6c8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/g36-project.rs (target/release/deps/g36_project-c4ce93403dffa875)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/g36-tools.rs (target/release/deps/g36_tools-2ec6d3eba9f5342c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/release/deps/s223_plant_sim-1dc3742489c059b8)
+
+running 26 tests
+test network_runtime::air_duct::tests::explicit_rotor_time_constant_matches_analytical_step_and_coast_down ... ok
+test network_runtime::air_duct::tests::fan_off_and_leakage_are_finite_and_do_not_invent_mass ... ok
+test network_runtime::air_duct::tests::closing_terminal_changes_fan_pressure_actual_branch_flow_and_keeps_mass ... ok
+test progress_tests::rejected_run_emits_no_invented_progress ... ok
+test topology::network::tests::network_flow_tests::constant_head_pump_modulates_total_and_parallel_branch_flow ... ok
+test topology::network::tests::network_flow_tests::inconsistent_boundaries_and_unanchored_cycle_are_diagnosed ... ok
+test topology::network::tests::network_flow_tests::independent_pump_loops_keep_finite_rated_flows ... ok
+test topology::network::tests::network_flow_tests::signed_explicit_pump_head_preserves_reverse_edge_flow ... ok
+test topology::network::tests::network_flow_tests::split_merge_conserves_and_valves_redistribute_branch_flow ... ok
+test topology::network::tests::graph_extraction_tests::graph_only_extra_endpoint_or_connection_is_rejected ... ok
+test topology::network::tests::graph_extraction_tests::extracts_verified_air_and_water_edges_from_compiled_graph ... ok
+test topology::network::tests::observation_resolution_tests::ahu_supply_measurement_resolves_the_declared_fan_outlet_leaf ... ok
+test topology::network::valve::tests::published_equal_percentage_trim_has_shutoff_full_open_and_constant_ratio ... ok
+test paired_trends_tests::missing_samples_remain_null_and_ambiguous_or_incompatible_relations_are_not_fabricated ... ok
+test paired_trends_tests::temperature_difference_trend_uses_interval_conversion_and_rejects_absolute_pairing ... ok
+test topology::network::tests::observation_resolution_tests::dual_medium_component_owner_without_connectionpoint_is_rejected ... ok
+test progress_tests::progress_and_final_samples_restore_identical_source_keys ... ok
+test network_runtime::faults::tests::stuck_valve_changes_actual_flow_while_retaining_commanded_telemetry ... ok
+test progress_tests::observing_native_samples_preserves_the_final_numerical_run_exactly ... ok
+test paired_trends_tests::native_common_unit_conversion_and_external_property_identities_are_preserved ... ok
+test topology::network::tests::observation_resolution_tests::direct_junction_and_connectionpoint_observations_resolve_unambiguously ... ok
+test paired_trends_tests::actual_apar_intermediate_control_model_has_native_measured_setpoint_pair ... ok
+test network_runtime::faults::tests::faults_reject_missing_wrong_kind_and_off_path_targets ... ok
+test network_runtime::mixing_damper::tests::commanded_and_stuck_damper_positions_change_actual_conservative_air_mixing ... ok
+test network_runtime::faults::tests::calibration_changes_actual_measurement_and_feedback_without_rewriting_truth ... ok
+test network_runtime::thermal_sources::tests::declared_fan_heat_is_actual_external_energy_with_no_added_mass ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.77s
+
+     Running tests/actuator_commands.rs (target/release/deps/actuator_commands-5e258f9c85e55b06)
+
+running 2 tests
+test unsupported_target_binary_and_nonratio_commands_fail_by_actual_identity ... ok
+test actual_owned_actuator_command_drives_its_explicit_valve_without_rehoming ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+
+     Running tests/boundary_policy.rs (target/release/deps/boundary_policy-2516a59b01f2f602)
+
+running 4 tests
+test equal_advection_and_coil_losses_need_the_sum_for_passive_substeps ... ok
+test unknown_coil_override_is_a_targeted_error ... ok
+test prescribed_zone_is_held_and_named_even_without_net_boundary_mass ... ok
+test automatic_outdoor_fraction_uses_actual_overridden_supply_rate ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests/boundary_provenance.rs (target/release/deps/boundary_provenance-fe66dbedc7c5d092)
+
+running 2 tests
+test unconnected_and_unused_valued_properties_are_not_physical_consumption ... ok
+test selected_model_temperature_is_reported_and_drives_the_pump_boundary ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+     Running tests/control_cadence.rs (target/release/deps/control_cadence-486d3e2b7078a13a)
+
+running 2 tests
+test fast_control_keeps_requested_output_times_and_all_interval_energy ... ok
+test unavailable_or_unaligned_fast_execution_is_diagnosed ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/control_sequences.rs (target/release/deps/control_sequences-2aa41056ed6a791e)
+
+running 2 tests
+test unavailable_active_plant_physics_names_the_actual_equipment ... ok
+test typed_multiblock_heating_and_cooling_drive_their_actual_valves_with_opposite_action ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+
+     Running tests/dynamic_zones.rs (target/release/deps/dynamic_zones-2e3d2cedd308a180)
+
+running 4 tests
+test topology_and_damper_configuration_fail_explicitly ... ok
+test standalone_rdf_resolves_full_source_iri_duct_and_room_assumptions ... ok
+test two_actual_parallel_rooms_keep_independent_thermal_storage_and_global_conservation ... ok
+test room_heat_load_changes_temperature_and_is_exact_external_energy_without_mass ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+     Running tests/fan_commands.rs (target/release/deps/fan_commands-0c3ccea2623f4c31)
+
+running 3 tests
+test two_speed_drivers_for_one_fan_are_a_named_conflict ... ok
+test a_boolean_only_fan_still_operates_at_the_declared_rated_flow_or_stops ... ok
+test true_enable_preserves_point_three_speed_and_false_enable_stops_actual_flow ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests/fourth_pass_blank.rs (target/release/deps/fourth_pass_blank-852a48bd452b4b5c)
+
+running 1 test
+test generic_pump_service_and_closed_fcu_fan_circuit_run_without_invented_boundaries ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/graph_identity.rs (target/release/deps/graph_identity-7dc3b4d0b8188d2b)
+
+running 1 test
+test standalone_external_graph_uses_original_ids_for_requests_paths_and_all_trace_keys ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/multiple_systems.rs (target/release/deps/multiple_systems-7a0cf1060a865768)
+
+running 2 tests
+test missing_second_pump_anchor_is_a_specific_diagnostic ... ok
+test two_independent_ahu_zone_pump_circuits_match_isolated_trajectories ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests/network_acceptance.rs (target/release/deps/network_acceptance-760b28f789d0efa6)
+
+running 7 tests
+test zero_ua_at_equal_boundary_temperatures_has_zero_exchange_and_storage_drift ... ok
+test warm_water_reversal_is_passive_and_stiff_small_volumes_remain_bounded ... ok
+test branched_run_closes_local_global_and_boundary_ledgers ... ok
+test supply_measurement_tracks_ahu_supply_node_and_not_downstream_terminal ... ok
+test local_branch_volume_changes_its_temperature_response_and_keeps_ledger_closed ... ok
+test bound_controller_properties_drive_their_own_parallel_valve_branches ... ok
+test renamed_and_permuted_project_keeps_physical_traces_and_ledgers ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.13s
+
+     Running tests/observation_aliases.rs (target/release/deps/observation_aliases-46c3789ada5db14c)
+
+running 3 tests
+test differential_temperature_is_not_silently_sampled_as_absolute_temperature ... ok
+test calibration_applies_to_the_actual_sensor_across_both_property_ids_and_units ... ok
+test real_observed_property_and_standard_reading_alias_survive_app_graph_deletion ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/parameter_targets.rs (target/release/deps/parameter_targets-61a99298e66333a1)
+
+running 7 tests
+test boundary_flow_targets_require_known_nodes_and_unambiguous_qualifiers ... ok
+test duplicate_qualified_and_unqualified_node_aliases_are_rejected ... ok
+test qualified_air_and_water_boundary_injections_use_their_medium_temperatures ... ok
+test parameter_targets_reject_unknown_or_wrong_medium_edges_and_nodes ... ok
+test shared_air_water_ids_accept_medium_specific_parameters ... ok
+test cleaned_branch_fixture_preserves_supported_air_split_and_reference_flow ... ok
+test qualified_pump_rate_matches_unqualified_override_and_changes_flow ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.63s
+
+     Running tests/regulation.rs (target/release/deps/regulation-01d348a44a6e628d)
+
+running 1 test
+test reference_declared_operating_point_regulates_without_saturation_and_conserves ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests/reverse_flow_thermal.rs (target/release/deps/reverse_flow_thermal-0e143ba1c2b53a89)
+
+running 1 test
+test reversed_water_edge_uses_upwind_temperature_and_preserves_bounds_and_ledgers ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+
+     Running tests/simulation.rs (target/release/deps/simulation-412b6746099aa439)
+
+running 11 tests
+test signed_coil_transfer_is_passive_for_hot_water_and_small_volume ... ok
+test reference_loop_runs_cdl_and_balances_energy_and_mass ... ok
+test identity::topology_identity_comes_from_graph_links_not_fixture_ids ... ok
+test explicit_volume_changes_dynamic_equations_without_changing_mass_flow ... ok
+test extreme_finite_inputs_and_nonfinite_setpoint_are_diagnosed ... ok
+test topology_changes_segment_equations_and_unsupported_edges_diagnose ... ok
+test end_member_mixing_fractions_conserve_mass_and_enthalpy ... ok
+test water_volume_and_loop_order_change_water_dynamics ... ok
+test branched_edges_run_and_duplicate_actuation_is_diagnosed ... ok
+test bound_valve_command_modulates_the_wet_path_flow ... ok
+test branched_project_runs_independent_controllers_and_emits_local_traces ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s
+
+     Running tests/source_multizone.rs (target/release/deps/source_multizone-5dd980cf50a74f9c)
+
+running 4 tests
+test actual_source_reheat_uses_model_hot_water_and_regulates_the_heating_zone ... ok
+test actual_source_two_room_cascade_settles_with_distinct_measured_airflows ... ok
+test closing_actual_terminal_reduces_its_flow_and_raises_source_pressure_request ... ok
+test higher_zone_load_generates_pressure_requests_and_resets_duct_pressure ... FAILED
+
+failures:
+
+---- higher_zone_load_generates_pressure_requests_and_resets_duct_pressure stdout ----
+
+thread 'higher_zone_load_generates_pressure_requests_and_resets_duct_pressure' panicked at crates/s223-plant-sim/tests/source_multizone.rs:217:5:
+assertion failed: end.property_values["g36.ahu.ahu-controller.ductStaticPressureSetpoint"] >
+    120.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    higher_zone_load_generates_pressure_requests_and_resets_duct_pressure
+
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.22s
+
+error: test failed, to rerun pass `-p s223-plant-sim --test source_multizone`

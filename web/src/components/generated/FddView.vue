@@ -1,33 +1,46 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
-import type { Evaluation, PointSeries, RuleSet } from '../../types/artifacts';
-const props = defineProps<{ fdd: RuleSet; evaluation: Evaluation | null; status: string; series: PointSeries[] }>();
-const emit = defineEmits<{ evaluate: [series: PointSeries[]] }>();
-const input = ref('[]');
-const inputError = ref('');
-watch(() => props.series, (series) => { if (series.length) input.value = JSON.stringify(series, null, 2); }, { immediate: true, deep: true });
-const count = computed(() => props.evaluation?.results.length ?? 0);
-function evaluate() {
-  try {
-    const parsed: unknown = JSON.parse(input.value);
-    if (!Array.isArray(parsed)) throw new Error('Enter a JSON array of point series.');
-    inputError.value = '';
-    emit('evaluate', parsed as PointSeries[]);
-  } catch (error) { inputError.value = error instanceof Error ? error.message : 'Invalid JSON.'; }
-}
+import {AceBadge,AceButton,AceCheckbox,AceField,AceNumberInput} from '../../vendor/ace';
+import {computed,onMounted,onUnmounted,ref,watch} from 'vue';
+import type {Evaluation,PointSeries,RuleSet} from '../../types/artifacts';
+import type {AparDefinition,AparEvaluation} from '../../../../contracts/fdd-generated';
+import {readAparCatalog,readLayerModelValues} from '../../lib/wasm';
+import {focusTarget,compileResult,readOnlyDataset,readOnlyGraph,simulationStale} from '../../lib/project';
+import SharedModelValues from '../workspace/SharedModelValues.vue';
+import {aparParameters,type ModelContextValue} from '../../lib/layer-context';
+import {selectSource,sourceLabel} from '../../lib/layers';
+const props=defineProps<{fdd:RuleSet;evaluation:Evaluation|null;status:string;series:PointSeries[];aparEvaluation:AparEvaluation|null;aparStatus:string}>();
+const emit=defineEmits<{evaluate:[series:PointSeries[]];evaluateApar:[series:PointSeries[],parameters:unknown]}>();
+const catalog=ref<AparDefinition[]>([]),catalogStatus=ref('Loading rule library'),activeInstance=ref(''),autoEvaluate=ref(true);
+const parameterFields=[['samplePeriodSeconds','Sampling period (s)'],['smoothing','Smoothing weight'],['temperatureToleranceC','Temperature uncertainty (K)'],['fractionTolerance','Outdoor fraction uncertainty'],['heatingTolerance','Heating command tolerance'],['coolingTolerance','Cooling command tolerance'],['damperTolerance','Damper command tolerance'],['supplyFanRiseC','Supply fan temperature rise (K)'],['returnFanRiseC','Return fan temperature rise (K)'],['minimumTemperatureDifferenceC','Minimum mixing difference (K)'],['maximumTransitionsPerHour','Allowed mode transitions per hour'],['occupancyDelaySeconds','Occupied delay (s)'],['modeDelaySeconds','Steady mode delay (s)'],['ruleDelaySeconds','Rule persistence (s)'],['minimumOutdoorFraction','Minimum outdoor fraction override'],['minimumDamperPosition','Minimum damper position override'],['coolingChangeoverC','Cooling changeover override (°C)']] as const;
+onMounted(async()=>{try{catalog.value=await readAparCatalog();catalogStatus.value='NIST TN1924 Table 2'}catch(error){catalogStatus.value=String(error)}});
+watch(()=>props.fdd.aparInstances,value=>{if(!value.some(item=>item.id===activeInstance.value))activeInstance.value=value[0]?.id??''},{immediate:true});
+const modelContextValues=ref<Record<string,ModelContextValue>>({}),modelParameters=ref<Record<string,number>>({}),contextDiagnostics=ref<import('../../types/project').Diagnostic[]>([]);let contextRevision=0;
+const instance=computed(()=>props.fdd.aparInstances.find(item=>item.id===activeInstance.value));
+watch([()=>instance.value?.handlerId,compileResult,readOnlyDataset,readOnlyGraph],async()=>{const dataset=readOnlyDataset.value??readOnlyGraph.value??compileResult.value?.dataset,owner=instance.value?.handlerId,token=++contextRevision;modelContextValues.value={};modelParameters.value={};contextDiagnostics.value=[];if(!dataset||!owner)return;try{const result=await readLayerModelValues(dataset,owner);if(token!==contextRevision)return;modelContextValues.value=result.modelValues;modelParameters.value=result.parameterValues;contextDiagnostics.value=result.diagnostics}catch{/* Native layer diagnostics remain visible. */}},{immediate:true});
+function sourceAvailable(iri:string){return !simulationStale.value&&props.series.some(item=>item.propertyId===iri&&item.samples.length>0)}
+function sourceDriven(key:string){return sourceParameters(key).length>0||['minimumOutdoorFraction','minimumDamperPosition'].includes(key)&&!!instance.value?.usesRuntimeParameters}
+function sourceParameters(key:string){const bindings=instance.value?.parameterBindings;return [...new Set((key==='minimumOutdoorFraction'?[bindings?.minimumOutdoorAirflow,bindings?.supplyAirflow]:key==='minimumDamperPosition'?[bindings?.minimumDamperPosition]:[]).filter((value):value is string=>!!value))]}
+const results=computed(()=>[...(props.aparEvaluation?.results.filter(result=>result.instanceId===activeInstance.value)??[])].sort((a,b)=>Number(b.applicability==='applicable')-Number(a.applicability==='applicable')||a.ruleNumber-b.ruleNumber));
+function run(){emit('evaluateApar',props.series,{...aparParameters.value})}
+function parameter(key:string,value:number|null){const next={...aparParameters.value};if(value===null)delete next[key];else next[key]=value;aparParameters.value=next}
+let timer:ReturnType<typeof setTimeout>|undefined;
+watch([()=>props.series,aparParameters],()=>{clearTimeout(timer);if(autoEvaluate.value&&props.series.length)timer=setTimeout(run,250)},{immediate:true,deep:true});
+onUnmounted(()=>clearTimeout(timer));
 </script>
-
 <template>
-  <article class="panel output-panel artifact-panel">
-    <div class="panel-heading"><div><span class="eyebrow">FAULT RULES</span><h2>Prerequisites and results</h2></div></div>
-    <p class="artifact-provenance">Rules are selected from this model’s generated topology. Evaluation uses the series below; outcomes describe these educational rules, not equipment health.</p>
-    <ul v-if="fdd.rules.length" class="rule-list"><li v-for="rule in fdd.rules" :key="rule.id"><div><strong>{{ rule.title }}</strong><code>{{ rule.id }}</code></div><p>Requires <code>{{ rule.propertyId }}</code> · {{ rule.comparison }} {{ rule.threshold }} {{ rule.unitIri }} · {{ rule.minimumSamples }} samples in {{ rule.windowSeconds }} s</p></li></ul>
-    <p v-else class="artifact-empty">No rules were generated because required model prerequisites were not satisfied.</p>
-    <ul v-if="fdd.diagnostics.length" class="artifact-diagnostics"><li v-for="(item, index) in fdd.diagnostics" :key="`${item.code}-${index}`"><strong>{{ item.code }}</strong><span>{{ item.message }}</span></li></ul>
-    <label class="series-editor">Point series JSON<textarea v-model="input" rows="10" spellcheck="false" aria-describedby="series-help"></textarea><small id="series-help">Edit or paste a JSON array. Simulation traces are loaded here when available.</small></label>
-    <p v-if="inputError" class="form-error" role="alert">{{ inputError }}</p>
-    <button class="button primary" type="button" :disabled="status === 'Evaluating rules' || !fdd.rules.length" @click="evaluate">{{ status === 'Evaluating rules' ? 'Evaluating…' : 'Evaluate rules' }}</button>
-    <p v-if="status === 'Evaluation needs attention' || status === 'Evaluation failed'" class="form-error" role="status">{{ status }}</p>
-    <section v-if="evaluation" class="evaluation-results"><h3>Evaluation <span class="count-badge">{{ count }}</span></h3><ul class="rule-results"><li v-for="result in evaluation.results" :key="result.ruleId" :class="`state-${result.state}`"><span class="state-label">{{ result.state }}</span><div><strong>{{ result.title }}</strong><p>{{ result.explanation }}</p><small>{{ result.sampleCount }} usable samples</small></div></li></ul><ul v-if="evaluation.diagnostics.length" class="artifact-diagnostics"><li v-for="(item, index) in evaluation.diagnostics" :key="`${item.code}-${index}`"><strong>{{ item.code }}</strong><span>{{ item.message }}</span></li></ul></section>
-  </article>
+ <article class="panel artifact-panel apar-panel" aria-label="AHU performance assessment">
+  <div class="panel-heading"><div><span class="eyebrow">ANALYTICS</span><h2>AHU performance assessment</h2></div><AceBadge>{{catalog.length}} sourced rules</AceBadge></div>
+  <p>Use the model’s point bindings and live simulation evidence to assess operating conditions.</p><small>{{catalogStatus}}</small>
+  <fieldset class="apar-instance-choices"><legend>Air handler</legend><div class="actions"><AceButton v-for="item in fdd.aparInstances" :key="item.id" :variant="activeInstance===item.id?'secondary':'ghost'" :aria-pressed="activeInstance===item.id" @click="activeInstance=item.id">{{sourceLabel(item.handlerId)}}</AceButton></div></fieldset>
+  <p v-if="!fdd.aparInstances.length">Add an air handler and the named observation points to enable assessment.</p>
+  <details v-if="instance"><summary>Points read from the model</summary><ul class="model-bindings"><li v-for="(property,signal) in instance.bindings" :key="signal"><AceButton variant="link" :data-property-id="property??undefined" @click="property&&selectSource(property)">{{property?sourceLabel(property):'Point needed'}}</AceButton><span>{{String(signal).replace(/([a-z])([A-Z])/g,'$1 $2')}}</span></li></ul><ul><li v-for="(item,index) in instance.diagnostics" :key="index">{{item.message}}</li></ul></details>
+  <SharedModelValues :values="modelContextValues"/><details><summary>Evaluation context · {{Object.keys(aparParameters).length}} overrides</summary><p>Leave a field empty to use the engine default or the value read from the model. These settings change analytics only.</p><div class="parameter-grid"><AceField v-for="[key,label] in parameterFields" :key="key" :for="`apar-${key}`" :label="label"><template v-if="sourceDriven(key)"><p class="source-parameter" role="note">Source-driven · evaluated from sampled controller outputs.</p><small v-if="!sourceParameters(key).length">The required controller targets need the model corrections listed above.</small><div v-for="iri in sourceParameters(key)" :key="iri" class="source-point"><AceButton variant="link" :data-property-id="iri" @click="selectSource(iri)">{{sourceLabel(iri)}}</AceButton><small>{{sourceAvailable(iri)?'Samples available':'Awaiting controller samples'}}</small></div></template><AceNumberInput v-else :id="`apar-${key}`" :model-value="modelParameters[key]??aparParameters[key]??null" :step="key==='smoothing'?.01:1" :disabled="!!modelContextValues[key]" @update:model-value="parameter(key,$event)"/><AceButton v-if="modelContextValues[key]&&!sourceDriven(key)" variant="link" @click="focusTarget=modelContextValues[key]!.iri;selectSource(modelContextValues[key]!.iri)">{{modelContextValues[key]!.label}} · from model</AceButton></AceField></div></details>
+  <AceCheckbox v-model="autoEvaluate">Evaluate after simulation or context edits</AceCheckbox><div class="actions"><AceButton :loading="aparStatus==='Evaluating APAR'" :disabled="!fdd.aparInstances.length||!series.length" @click="run">Evaluate APAR</AceButton><AceButton variant="secondary" @click="aparParameters={}">Use model and native defaults</AceButton></div><p role="status">{{aparStatus}}</p>
+  <section v-if="aparEvaluation" aria-label="APAR results"><h3>{{results.filter(item=>item.applicability==='applicable').length}} applicable rules · {{results.filter(item=>item.state==='fault').length}} faults</h3><ol class="apar-results"><li v-for="result in results" :key="`${result.instanceId}-${result.ruleNumber}`" :value="result.ruleNumber" :class="{fault:result.state==='fault',unavailable:result.applicability==='notApplicable'}"><div><strong>Rule {{result.ruleNumber}}</strong><AceBadge :tone="result.applicability==='applicable'?'info':'neutral'">{{result.applicability==='notApplicable'?'Not applicable':result.applicability==='unknown'?'Evidence needed':'Applicable'}}</AceBadge><AceBadge :tone="result.state==='fault'?'danger':result.state==='healthy'?'success':'warning'">{{result.state}}</AceBadge></div><p>{{result.explanation}}</p><p v-if="result.prerequisiteReason">{{result.prerequisiteReason}}</p><small>Mode {{result.mode??'unavailable'}} · {{result.violationSeconds}} s continuous violation</small></li></ol></section>
+  <details><summary>Published rule definitions</summary><ol><li v-for="rule in catalog" :key="rule.number" :value="rule.number"><strong>Rule {{rule.number}}</strong><code>{{rule.expression}}</code><small>{{rule.source}}</small></li></ol></details>
+  <ul v-if="contextDiagnostics.length" class="artifact-diagnostics"><li v-for="(item,index) in contextDiagnostics" :key="index">{{item.message}}<AceButton v-for="iri in item.targets" :key="iri" variant="link" @click="focusTarget=iri;selectSource(iri)">Inspect model value</AceButton></li></ul><ul v-if="aparEvaluation?.diagnostics.length" class="artifact-diagnostics"><li v-for="(item,index) in aparEvaluation.diagnostics" :key="index">{{item.message}}</li></ul>
+ </article>
 </template>
+<style scoped>
+.apar-panel{padding:16px;font-size:15px;line-height:1.6;min-width:0}.apar-panel h2{font-size:21px}.apar-panel details{margin:14px 0}.apar-panel summary{cursor:pointer;font-weight:600}.apar-instance-choices{border:0;padding:0;margin:14px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.parameter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:12px}.model-bindings{list-style:none;padding:0}.model-bindings li{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--ace-border);padding:4px}.model-bindings li span{font-size:12px;color:var(--ace-text-muted)}.apar-results{padding-left:25px;max-height:450px;overflow:auto}.apar-results li{padding:12px;margin:8px 0;border:1px solid var(--ace-border);border-radius:var(--ace-radius-md)}.apar-results li>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.apar-results li.fault{background:var(--ace-danger-soft);border-color:var(--ace-danger)}.apar-results li.unavailable{color:var(--ace-text-subtle);border-style:dashed}.apar-results p{font-size:14px}code,small{display:block;overflow-wrap:anywhere;font-size:12px}
+</style>

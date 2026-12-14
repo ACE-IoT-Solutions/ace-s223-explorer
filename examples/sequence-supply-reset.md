@@ -1,0 +1,1 @@
+Indexed zone-demand inputs feed a standard MultiMax, explicit bounded affine23→21 C reset and both branch PI/limiter/physical-valve outputs. No trim-and-respond or G36 claim; demand samples are declared boundary inputs.

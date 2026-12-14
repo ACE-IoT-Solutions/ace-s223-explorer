@@ -1,0 +1,49 @@
+
+Running 6 tests using 1 worker
+
+(node:5107) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/browser/c10-authoring.spec.ts:17:1 › C10 Brick lab creates one physical AHU identity, contains a fan, maps boundaries and exports both vocabularies (3.0s)
+  ✘  2 tests/browser/c10-authoring.spec.ts:43:1 › C10 control lab wires Constant to two Add inputs and reads the real Function/shared-property and composite exports (6.0s)
+(node:5164) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 tests/browser/c10-authoring.spec.ts:58:1 › C10 APAR lab traces graph bindings then distinguishes a healthy, persistent synthetic fault and missing evidence (4.3s)
+  ✓  4 tests/browser/c10-authoring.spec.ts:73:1 › C10 published lab preserves pinned A-2 source and generates artifacts retaining original identities (2.1s)
+  ✓  5 tests/browser/c10-authoring.spec.ts:82:1 › C10 plant examples load through authored routes with taught space, property and equipment context (3.9s)
+  ✓  6 tests/browser/c10-authoring.spec.ts:91:1 › C10 learner cards expose actual packaged evidence and working model links on a narrow screen (1.6s)
+
+
+  1) tests/browser/c10-authoring.spec.ts:43:1 › C10 control lab wires Constant to two Add inputs and reads the real Function/shared-property and composite exports 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('.native-editor-status')
+    Expected: "Editor ready"
+    Received: "Choose an existing control Function."
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" locator('.native-editor-status') with timeout 5000ms
+      - waiting for locator('.native-editor-status')
+        - locator resolved to <span role="status" data-v-39fd6205="" class="native-editor-status">Applying edit</span>
+        - unexpected value "Applying edit"
+        13 × locator resolved to <span role="status" data-v-39fd6205="" class="native-editor-status">Choose an existing control Function.</span>
+           - unexpected value "Choose an existing control Function."
+
+
+      4 | import { fileURLToPath } from 'node:url';
+      5 | const fixture=(name:string)=>readFileSync(new URL(`../../../web/public/models/${name}`,import.meta.url),'utf8');
+    > 6 | const ready=(page:Page)=>expect(page.locator('.native-editor-status')).toHaveText('Editor ready');
+        |                                                                        ^
+      7 | async function document(page:Page){await page.getByRole('button',{name:'Project JSON',exact:true}).click();const value=JSON.parse(await page.getByRole('textbox',{name:'Project JSON',exact:true}).inputValue());await page.getByRole('button',{name:'Close dialog',exact:true}).click();return value;}
+      8 | async function download(page:Page,name:string){const [file]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name,exact:true}).click()]);return readFile((await file.path())!,'utf8');}
+      9 | async function add(page:Page,search:string,label:string){await page.getByRole('searchbox',{name:'Search palette',exact:true}).fill(search);await page.locator('.native-palette-list button').filter({has:page.locator('strong').filter({hasText:new RegExp(`^${label}$`)})}).click();await ready(page);}
+        at ready (/Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/c10-authoring.spec.ts:6:72)
+        at drag (/Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/c10-authoring.spec.ts:14:177)
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/c10-authoring.spec.ts:50:33
+
+    Error Context: ../../../../../tmp/ace-s223-c10-protocol5/c10-authoring-C10-control--7f1be-perty-and-composite-exports/error-context.md
+
+  1 failed
+    tests/browser/c10-authoring.spec.ts:43:1 › C10 control lab wires Constant to two Add inputs and reads the real Function/shared-property and composite exports 
+  5 passed (21.7s)

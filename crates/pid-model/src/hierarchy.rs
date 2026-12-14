@@ -52,20 +52,24 @@ pub(crate) fn validate(doc: &ProjectDocument) -> Vec<Diagnostic> {
                 .and_then(|candidate| candidate.contained_in.as_deref());
         }
         for port in &node.ports {
-            if let Some(role) = &port.boundary_role {
-                if !["outdoor-air", "return-air", "supply-air", "exhaust-air"]
-                    .contains(&role.as_str())
-                    || port.medium != "air"
-                    || (["supply-air", "exhaust-air"].contains(&role.as_str()))
-                        != (port.role == "outlet")
-                {
+            if let Some(role) = port.semantic_role_name() {
+                if !vocabulary_is(role, "EnumerationKind-Role") {
                     diagnostics.push(diag(
-                        "InvalidAirBoundary",
+                        "InvalidSemanticRole",
                         Severity::Error,
-                        "Air boundaries must be outdoor/return inlets or a supply outlet".into(),
+                        "Semantic roles must identify a pinned EnumerationKind-Role resource"
+                            .into(),
                         vec![node.id.clone(), port.id.clone()],
                     ));
                 }
+            }
+            if port.is_boundary == Some(true)
+                && (node.contained_in.is_some()
+                    || endpoint_connected(doc, &node.id, &port.id)
+                    || port.maps_to.is_some()
+                    || node.template == "zone-air-space")
+            {
+                diagnostics.push(diag("InvalidSystemBoundaryConnectionPoint", Severity::Error, "A model boundary must be an exposed, unconnected port of top-level System member equipment".into(), vec![node.id.clone(), port.id.clone()]));
             }
             if let Some(mapping) = &port.maps_to {
                 let target = doc
@@ -75,7 +79,8 @@ pub(crate) fn validate(doc: &ProjectDocument) -> Vec<Diagnostic> {
                     .and_then(|candidate| candidate.ports.iter().find(|p| p.id == mapping.port));
                 if node.contained_in.as_deref() != Some(mapping.equipment.as_str())
                     || target.is_none_or(|target| {
-                        target.medium != port.medium || target.role != port.role
+                        !s223_model::media_compatible(&target.medium, &port.medium)
+                            || target.role != port.role
                     })
                 {
                     diagnostics.push(diag("InvalidPortMapping",Severity::Error,"Child port must map to a same-medium, same-direction port of its containing equipment".into(),vec![node.id.clone(),port.id.clone(),mapping.equipment.clone()]));
@@ -131,27 +136,34 @@ pub(crate) fn emit(doc: &ProjectDocument, graph: &s223_rdf::Graph) -> Result<(),
         }
         for port in &node.ports {
             let iri = format!("{ports}{}:{}", node.id, port.id);
-            if let Some(role) = &port.boundary_role {
+            if let Some(role) = port.semantic_role_name() {
                 graph
-                    .add_literal(&iri, &format!("{APP_NS}airBoundaryRole"), role)
+                    .add_iri(&iri, &format!("{ns}hasRole"), &vocabulary_iri(role))
                     .map_err(error)?;
-                if node.template == "zone-air-space" {
-                    graph
-                        .add_iri(
-                            &format!("{base}{}", node.id),
-                            &format!("{ns}hasOptionalConnectionPoint"),
-                            &iri,
-                        )
-                        .map_err(error)?;
-                } else {
-                    graph
-                        .add_iri(
-                            &format!("urn:pid:{}:system", doc.project.id),
-                            &format!("{ns}hasBoundaryConnectionPoint"),
-                            &iri,
-                        )
-                        .map_err(error)?;
-                }
+            }
+            if port.is_boundary == Some(true)
+                && !doc.systems.iter().flatten().any(|s| {
+                    s.boundary_connection_points
+                        .iter()
+                        .any(|cp| cp.equipment == node.id && cp.port == port.id)
+                })
+            {
+                graph
+                    .add_iri(
+                        &format!("urn:pid:{}:system", doc.project.id),
+                        &format!("{ns}hasBoundaryConnectionPoint"),
+                        &iri,
+                    )
+                    .map_err(error)?;
+            }
+            if port.is_optional == Some(true) {
+                graph
+                    .add_iri(
+                        &format!("{base}{}", node.id),
+                        &format!("{ns}hasOptionalConnectionPoint"),
+                        &iri,
+                    )
+                    .map_err(error)?;
             }
             if let Some(mapping) = &port.maps_to {
                 graph
@@ -170,11 +182,7 @@ pub(crate) fn emit(doc: &ProjectDocument, graph: &s223_rdf::Graph) -> Result<(),
                     &format!("{ns}hasMedium"),
                     &format!(
                         "{ns}{}",
-                        if node.ports[0].medium == "water" {
-                            "Fluid-Water"
-                        } else {
-                            "Fluid-Air"
-                        }
+                        s223_model::medium_class(&node.ports[0].medium).expect("validated medium")
                     ),
                 )
                 .map_err(error)?;
@@ -184,7 +192,7 @@ pub(crate) fn emit(doc: &ProjectDocument, graph: &s223_rdf::Graph) -> Result<(),
                 .add_iri(
                     &format!("{base}{}", node.id),
                     &format!("{ns}hasDomain"),
-                    &format!("{ns}Domain-HVAC"),
+                    &vocabulary_iri(node.domain.as_deref().unwrap_or("Domain-HVAC")),
                 )
                 .map_err(error)?;
         }

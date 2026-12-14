@@ -1,0 +1,31 @@
+{
+  "tool": "OpenModelica",
+  "version": "v1.28.0-dev.2226+g4870f778ea.rust",
+  "executed": true,
+  "normalizedEquivalent": false,
+  "modelSha256": "f62207c0ff3340e0b17ff07fce1412fce96642fe54ef20eb1df3e3e6e5e88d8f",
+  "witnessSha256": "0b1c76aa7f5439a0f48e88ad8a699f6810f3121ff728ef323254686de30a5518",
+  "harnessSha256": "580abdc96ad1880aa2caab592b79a2f74e1825742b48ebe040f9e2bc8a7e5dbc",
+  "checks": [
+    {
+      "port": "f_delta_y",
+      "expectedSi": 20.0,
+      "samples": 4,
+      "maximumAbsoluteError": 0.0
+    },
+    {
+      "port": "f_mean_2draised_y",
+      "expectedSi": 299.15,
+      "samples": 4,
+      "maximumAbsoluteError": 0.0
+    },
+    {
+      "port": "f_shift_y",
+      "expectedSi": 296.65,
+      "samples": 4,
+      "maximumAbsoluteError": 273.15
+    }
+  ],
+  "scope": "Actual scalar/vector absolute-Celsius and Fahrenheit-difference SI boundary execution against manually normalized native outputs; no plant-physics equivalence claim"
+}
+Actual Modelica execution disagrees with manually normalized native outputs

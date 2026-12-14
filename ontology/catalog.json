@@ -1,0 +1,4434 @@
+{
+  "source": "ontology/223p.ttl",
+  "templates": [
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "air-handling-unit",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Air",
+          "mediumClasses": [
+            "Fluid-Air"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Air",
+          "mediumClasses": [
+            "Fluid-Air"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": "outdoor-air",
+          "id": "outdoor-air-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": "return-air",
+          "id": "return-air-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": "supply-air",
+          "id": "supply-air-out",
+          "medium": "air",
+          "role": "outlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "chilled-water-in",
+          "medium": "water",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "chilled-water-out",
+          "medium": "water",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "AirHandlingUnit",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "damper",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Air",
+          "mediumClasses": [
+            "Fluid-Air"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Air",
+          "mediumClasses": [
+            "Fluid-Air"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Damper",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "air-filter",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": null,
+          "mediumClasses": [],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": null,
+          "mediumClasses": [],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Filter",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "water-coil",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-in",
+          "medium": "water",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-out",
+          "medium": "water",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Coil",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [
+        "Role-Cooling"
+      ],
+      "id": "cooling-coil",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-in",
+          "medium": "chilled-water",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-out",
+          "medium": "chilled-water",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [
+        {
+          "allowedRoles": [
+            "Role-Cooling"
+          ],
+          "minimum": 1
+        }
+      ],
+      "s223_class": "CoolingCoil",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [
+        "Role-Heating"
+      ],
+      "id": "heating-coil",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-in",
+          "medium": "hot-water",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-out",
+          "medium": "hot-water",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [
+        {
+          "allowedRoles": [
+            "Role-Heating"
+          ],
+          "minimum": 1
+        }
+      ],
+      "s223_class": "HeatingCoil",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        },
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "control-valve",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": null,
+          "mediumClasses": [],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": null,
+          "mediumClasses": [],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "water-in",
+          "medium": "water",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-out",
+          "medium": "water",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "TwoWayValve",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        },
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "three-way-valve",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": null,
+          "mediumClasses": [],
+          "minimum": 3,
+          "pairedPointClass": null,
+          "pointClass": "ConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "water-in",
+          "medium": "water",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-out",
+          "medium": "water",
+          "role": "outlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "bypass",
+          "medium": "water",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "ThreeWayValve",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "fan",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Air",
+          "mediumClasses": [
+            "Fluid-Air"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Air",
+          "mediumClasses": [
+            "Fluid-Air"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Fan",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "pump",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": null,
+          "mediumClasses": [
+            "Constituent-Refrigerant",
+            "Fluid-Oil",
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": null,
+          "mediumClasses": [
+            "Constituent-Refrigerant",
+            "Fluid-Oil",
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "water-in",
+          "medium": "water",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-out",
+          "medium": "water",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Pump",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [
+        {
+          "class": "Damper",
+          "minimum": 1
+        }
+      ],
+      "equipmentRoles": [],
+      "id": "vav-terminal",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Air",
+          "mediumClasses": [
+            "Fluid-Air"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Air",
+          "mediumClasses": [
+            "Fluid-Air"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "SingleDuctTerminal",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "dual-duct-terminal",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Air",
+          "mediumClasses": [
+            "Fluid-Air"
+          ],
+          "minimum": 2,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Air",
+          "mediumClasses": [
+            "Fluid-Air"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "cold-air-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "hot-air-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "DualDuctTerminal",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [
+        {
+          "class": "Fan",
+          "minimum": 1
+        }
+      ],
+      "equipmentRoles": [],
+      "id": "fan-powered-terminal",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Air",
+          "mediumClasses": [
+            "Fluid-Air"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Air",
+          "mediumClasses": [
+            "Fluid-Air"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "FanPoweredTerminal",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "boiler",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "water-in",
+          "medium": "water",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-out",
+          "medium": "water",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Boiler",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "chiller",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "water-in",
+          "medium": "water",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-out",
+          "medium": "water",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Chiller",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "cooling-tower",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "water-in",
+          "medium": "water",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-out",
+          "medium": "water",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "CoolingTower",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "air-heat-exchanger",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Air",
+          "mediumClasses": [
+            "Fluid-Air"
+          ],
+          "minimum": 2,
+          "pairedPointClass": "OutletConnectionPoint",
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Air",
+          "mediumClasses": [
+            "Fluid-Air"
+          ],
+          "minimum": 2,
+          "pairedPointClass": "InletConnectionPoint",
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [
+        [
+          "air-1-in",
+          "air-1-out"
+        ],
+        [
+          "air-2-in",
+          "air-2-out"
+        ]
+      ],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "air-1-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "air-1-out",
+          "medium": "air",
+          "role": "outlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "air-2-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "air-2-out",
+          "medium": "air",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "AirHeatExchanger",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "hydronic-heat-exchanger",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Mix-Fluid",
+          "mediumClasses": [
+            "Mix-Fluid"
+          ],
+          "minimum": 2,
+          "pairedPointClass": "OutletConnectionPoint",
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Mix-Fluid",
+          "mediumClasses": [
+            "Mix-Fluid"
+          ],
+          "minimum": 2,
+          "pairedPointClass": "InletConnectionPoint",
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [
+        [
+          "fluid-1-in",
+          "fluid-1-out"
+        ],
+        [
+          "fluid-2-in",
+          "fluid-2-out"
+        ]
+      ],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "fluid-1-in",
+          "medium": "mix-fluid",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "fluid-1-out",
+          "medium": "mix-fluid",
+          "role": "outlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "fluid-2-in",
+          "medium": "mix-fluid",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "fluid-2-out",
+          "medium": "mix-fluid",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "HydronicHeatExchanger",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "humidifier",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Humidifier",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [
+        {
+          "class": "Coil",
+          "minimum": 1
+        },
+        {
+          "class": "Fan",
+          "minimum": 1
+        }
+      ],
+      "equipmentRoles": [],
+      "id": "fan-coil-unit",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Air",
+          "mediumClasses": [
+            "Fluid-Air"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Air",
+          "mediumClasses": [
+            "Fluid-Air"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-in",
+          "medium": "water",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-out",
+          "medium": "water",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [
+        {
+          "allowedRoles": [
+            "Role-Cooling",
+            "Role-Heating"
+          ],
+          "minimum": 1
+        }
+      ],
+      "s223_class": "FanCoilUnit",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "variable-frequency-drive",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Constituent-Electricity",
+          "mediumClasses": [
+            "Constituent-Electricity"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Constituent-Electricity",
+          "mediumClasses": [
+            "Constituent-Electricity"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "power-in",
+          "medium": "electricity",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "power-out",
+          "medium": "electricity",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "VariableFrequencyDrive",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": false,
+      "availabilityReason": "Requires an associated ActuatableProperty; the standalone palette recipe does not create that property.",
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "actuator",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Actuator",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "controller",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Controller",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "thermostat",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Thermostat",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        },
+        {
+          "branches": 2,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        }
+      ],
+      "authoringAvailable": false,
+      "availabilityReason": "Requires an observed Property and explicit observation location; the standalone equipment Create operation does not author that measurement descriptor.",
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "temperature-sensor",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [],
+      "quantityKinds": [
+        "http://qudt.org/vocab/quantitykind/Temperature"
+      ],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "TemperatureSensor",
+      "sensor": true
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        },
+        {
+          "branches": 2,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        }
+      ],
+      "authoringAvailable": false,
+      "availabilityReason": "Requires an observed Property and explicit observation location; the standalone equipment Create operation does not author that measurement descriptor.",
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "flow-sensor",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "FlowSensor",
+      "sensor": true
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        },
+        {
+          "branches": 2,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        }
+      ],
+      "authoringAvailable": false,
+      "availabilityReason": "Requires an observed Property and explicit observation location; the standalone equipment Create operation does not author that measurement descriptor.",
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "pressure-sensor",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [],
+      "quantityKinds": [
+        "http://qudt.org/vocab/quantitykind/GaugePressure",
+        "http://qudt.org/vocab/quantitykind/Pressure"
+      ],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "PressureSensor",
+      "sensor": true
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        },
+        {
+          "branches": 2,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        }
+      ],
+      "authoringAvailable": false,
+      "availabilityReason": "Requires an observed Property and explicit observation location and a reference location; the standalone equipment Create operation does not author that measurement descriptor.",
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "differential-pressure-sensor",
+      "measurement": "differential-pressure",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [],
+      "quantityKinds": [
+        "http://qudt.org/vocab/quantitykind/GaugePressure",
+        "http://qudt.org/vocab/quantitykind/Pressure"
+      ],
+      "requiresReferenceLocation": true,
+      "role_constraints": [],
+      "s223_class": "PressureSensor",
+      "sensor": true
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        },
+        {
+          "branches": 2,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        }
+      ],
+      "authoringAvailable": false,
+      "availabilityReason": "Requires an observed Property and explicit observation location; the standalone equipment Create operation does not author that measurement descriptor.",
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "humidity-sensor",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [],
+      "quantityKinds": [
+        "http://qudt.org/vocab/quantitykind/AbsoluteHumidity",
+        "http://qudt.org/vocab/quantitykind/RelativeHumidity"
+      ],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "HumiditySensor",
+      "sensor": true
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        },
+        {
+          "branches": 2,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        }
+      ],
+      "authoringAvailable": false,
+      "availabilityReason": "Requires an observed Property and explicit observation location; the standalone equipment Create operation does not author that measurement descriptor.",
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "occupancy-sensor",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "OccupancySensor",
+      "sensor": true
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        },
+        {
+          "branches": 2,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        }
+      ],
+      "authoringAvailable": false,
+      "availabilityReason": "Requires an observed Property and explicit observation location; the standalone equipment Create operation does not author that measurement descriptor.",
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "occupant-motion-sensor",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "OccupantMotionSensor",
+      "sensor": true
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        },
+        {
+          "branches": 2,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        }
+      ],
+      "authoringAvailable": false,
+      "availabilityReason": "Requires an observed Property and explicit observation location; the standalone equipment Create operation does not author that measurement descriptor.",
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "occupant-presence-sensor",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "OccupantPresenceSensor",
+      "sensor": true
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "junction",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": null,
+          "mediumClasses": [],
+          "minimum": 2,
+          "pairedPointClass": null,
+          "pointClass": "ConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "outside-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "return-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "mixed-out",
+          "medium": "air",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Junction",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "zone-air-space",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "supply-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "return-out",
+          "medium": "air",
+          "role": "outlet"
+        },
+        {
+          "boundaryRole": "exhaust-air",
+          "id": "exhaust-out",
+          "medium": "air",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "DomainSpace",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        },
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "valve",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "water-in",
+          "medium": "water",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-out",
+          "medium": "water",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Valve",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        },
+        {
+          "branches": 2,
+          "operator": "xone"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [
+        "Role-Heating"
+      ],
+      "id": "radiator",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Air",
+          "mediumClasses": [
+            "Fluid-Air"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "BidirectionalConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "air-bidirectional-1",
+          "medium": "air",
+          "role": "bidirectional"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-in",
+          "medium": "water",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-out",
+          "medium": "water",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [
+        {
+          "allowedRoles": [
+            "Role-Heating"
+          ],
+          "minimum": 1
+        }
+      ],
+      "s223_class": "Radiator",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        },
+        {
+          "branches": 2,
+          "operator": "xone"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [
+        "Role-Heating"
+      ],
+      "id": "electric-resistance-element",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Constituent-Electricity",
+          "mediumClasses": [
+            "Constituent-Electricity"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "electricity-inlet-1",
+          "medium": "electricity",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "thermal-side",
+          "medium": "mix-fluid",
+          "role": "bidirectional"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [
+        {
+          "allowedRoles": [
+            "Role-Heating"
+          ],
+          "minimum": 1
+        }
+      ],
+      "s223_class": "ElectricResistanceElement",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        },
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "battery",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "electricity-out",
+          "medium": "electricity",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Battery",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        },
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": false,
+      "availabilityReason": "Requires contained voltage and current sensors sharing an observation location.; Requires contained equipment: ElectricCurrentSensor, VoltageSensor.",
+      "contains_constraints": [
+        {
+          "class": "ElectricCurrentSensor",
+          "minimum": 1
+        },
+        {
+          "class": "VoltageSensor",
+          "minimum": 1
+        }
+      ],
+      "equipmentRoles": [],
+      "id": "electricity-meter",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "ElectricityMeter",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": false,
+      "availabilityReason": "Requires unsupported Electricity-Signal plus electrical-power ConnectionPoints.; Requires at least 1 ConnectionPoint port(s) on an explicitly reviewed medium.",
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "electronic-display",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": null,
+          "mediumClasses": [
+            "Electricity-AC",
+            "Electricity-DC",
+            "Mix-PowerAndSignal"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "ConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": null,
+          "mediumClasses": [
+            "Electricity-Signal",
+            "Mix-PowerAndSignal"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "ConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "ElectronicDisplay",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": false,
+      "availabilityReason": "Requires unsupported Electricity-Signal plus electrical-power ConnectionPoints.; Requires at least 1 ConnectionPoint port(s) on an explicitly reviewed medium.",
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "monitor",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": null,
+          "mediumClasses": [
+            "Electricity-AC",
+            "Electricity-DC",
+            "Mix-PowerAndSignal"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "ConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": null,
+          "mediumClasses": [
+            "Electricity-Signal",
+            "Mix-PowerAndSignal"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "ConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Monitor",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": false,
+      "availabilityReason": "Requires unsupported Electricity-Signal plus electrical-power ConnectionPoints.; Requires at least 1 ConnectionPoint port(s) on an explicitly reviewed medium.",
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "television",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": null,
+          "mediumClasses": [
+            "Electricity-AC",
+            "Electricity-DC",
+            "Mix-PowerAndSignal"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "ConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": null,
+          "mediumClasses": [
+            "Electricity-Signal",
+            "Mix-PowerAndSignal"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "ConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Television",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": false,
+      "availabilityReason": "Requires two ConnectionPoints but the pinned shape does not constrain their medium; the editor has no reviewed recipe.; Requires at least 2 ConnectionPoint port(s) on an explicitly reviewed medium.",
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "thermal-energy-storage-unit",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": null,
+          "mediumClasses": [],
+          "minimum": 2,
+          "pairedPointClass": null,
+          "pointClass": "ConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "ThermalEnergyStorageUnit",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [
+        "Role-Cooling"
+      ],
+      "id": "chilled-beam",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Air",
+          "mediumClasses": [
+            "Fluid-Air"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "BidirectionalConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "air-bidirectional-1",
+          "medium": "air",
+          "role": "bidirectional"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-inlet-1",
+          "medium": "water",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-outlet-1",
+          "medium": "water",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [
+        {
+          "allowedRoles": [
+            "Role-Cooling"
+          ],
+          "minimum": 1
+        }
+      ],
+      "s223_class": "ChilledBeam",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "air-to-air-heat-pump",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Air",
+          "mediumClasses": [
+            "Fluid-Air"
+          ],
+          "minimum": 2,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Air",
+          "mediumClasses": [
+            "Fluid-Air"
+          ],
+          "minimum": 2,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "air-inlet-1",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "air-inlet-2",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "air-outlet-1",
+          "medium": "air",
+          "role": "outlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "air-outlet-2",
+          "medium": "air",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "AirToAirHeatPump",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "bathtub",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "water-inlet-1",
+          "medium": "water",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-outlet-1",
+          "medium": "water",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Bathtub",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "clothes-washer",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Constituent-Electricity",
+          "mediumClasses": [
+            "Constituent-Electricity"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "electricity-inlet-1",
+          "medium": "electricity",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-inlet-1",
+          "medium": "water",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-outlet-1",
+          "medium": "water",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "ClothesWasher",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "coffee-maker",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Constituent-Electricity",
+          "mediumClasses": [
+            "Constituent-Electricity"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "electricity-inlet-1",
+          "medium": "electricity",
+          "role": "inlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "CoffeeMaker",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "computer",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Constituent-Electricity",
+          "mediumClasses": [
+            "Constituent-Electricity"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "electricity-inlet-1",
+          "medium": "electricity",
+          "role": "inlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Computer",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        },
+        {
+          "branches": 2,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        }
+      ],
+      "authoringAvailable": false,
+      "availabilityReason": "Requires an observed Property and explicit observation location; the standalone equipment Create operation does not author that measurement descriptor.",
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "concentration-sensor",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "ConcentrationSensor",
+      "sensor": true
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "copy-machine",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Constituent-Electricity",
+          "mediumClasses": [
+            "Constituent-Electricity"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "electricity-inlet-1",
+          "medium": "electricity",
+          "role": "inlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "CopyMachine",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        },
+        {
+          "branches": 2,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        }
+      ],
+      "authoringAvailable": false,
+      "availabilityReason": "Requires an observed Property and explicit observation location; the standalone equipment Create operation does not author that measurement descriptor.",
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "correlated-color-temperature-sensor",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [],
+      "quantityKinds": [
+        "http://qudt.org/vocab/quantitykind/CorrelatedColorTemperature"
+      ],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "CorrelatedColorTemperatureSensor",
+      "sensor": true
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "dishwasher",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Constituent-Electricity",
+          "mediumClasses": [
+            "Constituent-Electricity"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "electricity-inlet-1",
+          "medium": "electricity",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-inlet-1",
+          "medium": "water",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-outlet-1",
+          "medium": "water",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Dishwasher",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "door",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Air",
+          "mediumClasses": [
+            "Fluid-Air"
+          ],
+          "minimum": 2,
+          "pairedPointClass": null,
+          "pointClass": "BidirectionalConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "air-bidirectional-1",
+          "medium": "air",
+          "role": "bidirectional"
+        },
+        {
+          "boundaryRole": null,
+          "id": "air-bidirectional-2",
+          "medium": "air",
+          "role": "bidirectional"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Door",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        },
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "drain",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "water-inlet-1",
+          "medium": "water",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-outlet-1",
+          "medium": "water",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Drain",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        },
+        {
+          "branches": 2,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        }
+      ],
+      "authoringAvailable": false,
+      "availabilityReason": "Requires an observed Property and explicit observation location; the standalone equipment Create operation does not author that measurement descriptor.",
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "duv-sensor",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [],
+      "quantityKinds": [
+        "http://qudt.org/vocab/quantitykind/Duv"
+      ],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "DuvSensor",
+      "sensor": true
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "electric-clothes-dryer",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Constituent-Electricity",
+          "mediumClasses": [
+            "Constituent-Electricity"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "electricity-inlet-1",
+          "medium": "electricity",
+          "role": "inlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "ElectricClothesDryer",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "electric-cooktop",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Constituent-Electricity",
+          "mediumClasses": [
+            "Constituent-Electricity"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "electricity-inlet-1",
+          "medium": "electricity",
+          "role": "inlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "ElectricCooktop",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        },
+        {
+          "branches": 2,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        }
+      ],
+      "authoringAvailable": false,
+      "availabilityReason": "Requires an observed Property and explicit observation location; the standalone equipment Create operation does not author that measurement descriptor.",
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "electric-current-sensor",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [],
+      "quantityKinds": [
+        "http://qudt.org/vocab/quantitykind/ElectricCurrent"
+      ],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "ElectricCurrentSensor",
+      "sensor": true
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "electric-energy-converter",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Constituent-Electricity",
+          "mediumClasses": [
+            "Constituent-Electricity"
+          ],
+          "minimum": 2,
+          "pairedPointClass": null,
+          "pointClass": "ConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "electricity-bidirectional-1",
+          "medium": "electricity",
+          "role": "bidirectional"
+        },
+        {
+          "boundaryRole": null,
+          "id": "electricity-bidirectional-2",
+          "medium": "electricity",
+          "role": "bidirectional"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "ElectricEnergyConverter",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "electric-oven",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Constituent-Electricity",
+          "mediumClasses": [
+            "Constituent-Electricity"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "electricity-inlet-1",
+          "medium": "electricity",
+          "role": "inlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "ElectricOven",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "electric-water-dispenser",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Constituent-Electricity",
+          "mediumClasses": [
+            "Constituent-Electricity"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "electricity-inlet-1",
+          "medium": "electricity",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-inlet-1",
+          "medium": "water",
+          "role": "inlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "ElectricWaterDispenser",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "electricity-breaker",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Constituent-Electricity",
+          "mediumClasses": [
+            "Constituent-Electricity"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Constituent-Electricity",
+          "mediumClasses": [
+            "Constituent-Electricity"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "electricity-inlet-1",
+          "medium": "electricity",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "electricity-outlet-1",
+          "medium": "electricity",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "ElectricityBreaker",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "electricity-outlet",
+      "ontology_constraints": [
+        {
+          "maximum": 1,
+          "mediumClass": "Constituent-Electricity",
+          "mediumClasses": [
+            "Constituent-Electricity"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Constituent-Electricity",
+          "mediumClasses": [
+            "Constituent-Electricity"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "electricity-inlet-1",
+          "medium": "electricity",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "electricity-outlet-1",
+          "medium": "electricity",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "ElectricityOutlet",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "elevator",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Constituent-Electricity",
+          "mediumClasses": [
+            "Constituent-Electricity"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "electricity-inlet-1",
+          "medium": "electricity",
+          "role": "inlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Elevator",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "escalator",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Constituent-Electricity",
+          "mediumClasses": [
+            "Constituent-Electricity"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "electricity-inlet-1",
+          "medium": "electricity",
+          "role": "inlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Escalator",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        },
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "faucet",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "water-inlet-1",
+          "medium": "water",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-outlet-1",
+          "medium": "water",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Faucet",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "flush-toilet",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "water-inlet-1",
+          "medium": "water",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-outlet-1",
+          "medium": "water",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "FlushToilet",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "freezer",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Constituent-Electricity",
+          "mediumClasses": [
+            "Constituent-Electricity"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "electricity-inlet-1",
+          "medium": "electricity",
+          "role": "inlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Freezer",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "fume-hood",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Air",
+          "mediumClasses": [
+            "Fluid-Air"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Air",
+          "mediumClasses": [
+            "Fluid-Air"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "air-inlet-1",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "air-outlet-1",
+          "medium": "air",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "FumeHood",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "furnace",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Air",
+          "mediumClasses": [
+            "Fluid-Air"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Air",
+          "mediumClasses": [
+            "Fluid-Air"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "air-inlet-1",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "air-outlet-1",
+          "medium": "air",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Furnace",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        },
+        {
+          "branches": 2,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        }
+      ],
+      "authoringAvailable": false,
+      "availabilityReason": "Requires an observed Property and explicit observation location; the standalone equipment Create operation does not author that measurement descriptor.",
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "gauge-pressure-sensor",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [],
+      "quantityKinds": [
+        "http://qudt.org/vocab/quantitykind/GaugePressure"
+      ],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "GaugePressureSensor",
+      "sensor": true
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "generator",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Constituent-Electricity",
+          "mediumClasses": [
+            "Constituent-Electricity"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "electricity-outlet-1",
+          "medium": "electricity",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Generator",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "heat-pump",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "HeatPump",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "humidistat",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Humidistat",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "ice-maker",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Constituent-Electricity",
+          "mediumClasses": [
+            "Constituent-Electricity"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "electricity-inlet-1",
+          "medium": "electricity",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-inlet-1",
+          "medium": "water",
+          "role": "inlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "IceMaker",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        },
+        {
+          "branches": 2,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        }
+      ],
+      "authoringAvailable": false,
+      "availabilityReason": "Requires an observed Property and explicit observation location; the standalone equipment Create operation does not author that measurement descriptor.",
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "illuminance-sensor",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [],
+      "quantityKinds": [
+        "http://qudt.org/vocab/quantitykind/Illuminance"
+      ],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "IlluminanceSensor",
+      "sensor": true
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        },
+        {
+          "branches": 2,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        }
+      ],
+      "authoringAvailable": false,
+      "availabilityReason": "Requires an observed Property and explicit observation location; the standalone equipment Create operation does not author that measurement descriptor.",
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "light-sensor",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "LightSensor",
+      "sensor": true
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "microwave-oven",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Constituent-Electricity",
+          "mediumClasses": [
+            "Constituent-Electricity"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "electricity-inlet-1",
+          "medium": "electricity",
+          "role": "inlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "MicrowaveOven",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "motor",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Constituent-Electricity",
+          "mediumClasses": [
+            "Constituent-Electricity"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "electricity-inlet-1",
+          "medium": "electricity",
+          "role": "inlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Motor",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        },
+        {
+          "branches": 2,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        }
+      ],
+      "authoringAvailable": false,
+      "availabilityReason": "Requires an observed Property and explicit observation location; the standalone equipment Create operation does not author that measurement descriptor.",
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "occupant-count-sensor",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [],
+      "quantityKinds": [
+        "http://qudt.org/vocab/quantitykind/Population"
+      ],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "OccupantCountSensor",
+      "sensor": true
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        },
+        {
+          "branches": 2,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        }
+      ],
+      "authoringAvailable": false,
+      "availabilityReason": "Requires an observed Property and explicit observation location; the standalone equipment Create operation does not author that measurement descriptor.",
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "particulate-sensor",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "ParticulateSensor",
+      "sensor": true
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "personal-computer",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Constituent-Electricity",
+          "mediumClasses": [
+            "Constituent-Electricity"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "electricity-inlet-1",
+          "medium": "electricity",
+          "role": "inlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "PersonalComputer",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "refrigerator",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Constituent-Electricity",
+          "mediumClasses": [
+            "Constituent-Electricity"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "electricity-inlet-1",
+          "medium": "electricity",
+          "role": "inlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Refrigerator",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        },
+        {
+          "branches": 2,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        }
+      ],
+      "authoringAvailable": false,
+      "availabilityReason": "Requires an observed Property and explicit observation location; the standalone equipment Create operation does not author that measurement descriptor.",
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "sensor",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Sensor",
+      "sensor": true
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "server-computer",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Constituent-Electricity",
+          "mediumClasses": [
+            "Constituent-Electricity"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "electricity-inlet-1",
+          "medium": "electricity",
+          "role": "inlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "ServerComputer",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "shower",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "water-inlet-1",
+          "medium": "water",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-outlet-1",
+          "medium": "water",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Shower",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "sink",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "water-inlet-1",
+          "medium": "water",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-outlet-1",
+          "medium": "water",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Sink",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "terminal-unit",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Air",
+          "mediumClasses": [
+            "Fluid-Air"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Air",
+          "mediumClasses": [
+            "Fluid-Air"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "air-inlet-1",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "air-outlet-1",
+          "medium": "air",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "TerminalUnit",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "turbine",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Constituent-Electricity",
+          "mediumClasses": [
+            "Constituent-Electricity"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "electricity-outlet-1",
+          "medium": "electricity",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "Turbine",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        },
+        {
+          "branches": 2,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        },
+        {
+          "branches": 3,
+          "operator": "xone"
+        }
+      ],
+      "authoringAvailable": false,
+      "availabilityReason": "Requires an observed Property and explicit observation location; the standalone equipment Create operation does not author that measurement descriptor.",
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "voltage-sensor",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [],
+      "quantityKinds": [
+        "http://qudt.org/vocab/quantitykind/Voltage"
+      ],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "VoltageSensor",
+      "sensor": true
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "water-outlet",
+      "ontology_constraints": [
+        {
+          "maximum": 1,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "water-inlet-1",
+          "medium": "water",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-outlet-1",
+          "medium": "water",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "WaterOutlet",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "water-to-air-heat-pump",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Air",
+          "mediumClasses": [
+            "Fluid-Air"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Air",
+          "mediumClasses": [
+            "Fluid-Air"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 1,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "air-inlet-1",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-inlet-1",
+          "medium": "water",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "air-outlet-1",
+          "medium": "air",
+          "role": "outlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-outlet-1",
+          "medium": "water",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "WaterToAirHeatPump",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "water-to-water-heat-pump",
+      "ontology_constraints": [
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 2,
+          "pairedPointClass": null,
+          "pointClass": "InletConnectionPoint"
+        },
+        {
+          "maximum": null,
+          "mediumClass": "Fluid-Water",
+          "mediumClasses": [
+            "Fluid-Water"
+          ],
+          "minimum": 2,
+          "pairedPointClass": null,
+          "pointClass": "OutletConnectionPoint"
+        }
+      ],
+      "pairedPorts": [],
+      "ports": [
+        {
+          "boundaryRole": null,
+          "id": "water-inlet-1",
+          "medium": "water",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-inlet-2",
+          "medium": "water",
+          "role": "inlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-outlet-1",
+          "medium": "water",
+          "role": "outlet"
+        },
+        {
+          "boundaryRole": null,
+          "id": "water-outlet-2",
+          "medium": "water",
+          "role": "outlet"
+        }
+      ],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "WaterToWaterHeatPump",
+      "sensor": false
+    },
+    {
+      "alternative_constraints": [
+        {
+          "branches": 2,
+          "operator": "or"
+        }
+      ],
+      "authoringAvailable": true,
+      "availabilityReason": null,
+      "contains_constraints": [],
+      "equipmentRoles": [],
+      "id": "window-shade",
+      "ontology_constraints": [],
+      "pairedPorts": [],
+      "ports": [],
+      "quantityKinds": [],
+      "requiresReferenceLocation": false,
+      "role_constraints": [],
+      "s223_class": "WindowShade",
+      "sensor": false
+    }
+  ]
+}

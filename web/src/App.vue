@@ -1,26 +1,38 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
+import {loadNamedExample,loadPublishedExample} from "./lib/project-examples";
 import { initializeProject } from "./lib/project";
 import LearnPage from "./components/LearnPage.vue";
-import EditorPage from "./components/EditorPage.vue";
-import GeneratedPage from "./components/GeneratedPage.vue";
+import WorkspacePage from "./components/WorkspacePage.vue";
+import {activeLayer,layerOrder,type LayerId} from "./lib/layers";
 import GlossaryPage from "./components/GlossaryPage.vue";
 import QuizPage from "./components/QuizPage.vue";
+import SupportedSubsetPage from "./components/SupportedSubsetPage.vue";
+import { AceBadge, AceField } from "./vendor/ace";
 import aceMark from "./assets/brand/ace-mark.svg";
 
-type Route = "learn" | "editor" | "generated" | "glossary" | "quiz";
+type Route = "learn" | "workspace" | "editor" | "generated" | "glossary" | "quiz" | "supported";
 const nav: { id: Route; label: string }[] = [
-  { id: "learn", label: "Learn" }, { id: "editor", label: "Editor" },
-  { id: "generated", label: "Generated" }, { id: "glossary", label: "Glossary" },
-  { id: "quiz", label: "Quiz" },
+  { id: "learn", label: "Learn" }, { id: "workspace", label: "Workspace" }, { id: "glossary", label: "Glossary" },
+  { id: "quiz", label: "Quiz" }, { id: "supported", label: "Supported subset" },
 ];
 const route = ref<Route>("learn");
-const routeLabel = computed(() => nav.find((n) => n.id === route.value)?.label ?? "Learn");
-watch(route, (next) => { if (next === 'editor' || next === 'generated') void initializeProject(); });
-function syncRoute() {
-  const id = location.hash.slice(1).split("/")[0] as Route;
-  route.value = nav.some((n) => n.id === id) ? id : "learn";
+const appearance = ref(document.documentElement.dataset.aceAppearance ?? 'system');
+function changeAppearance(event: Event) {
+  appearance.value = (event.target as HTMLSelectElement).value;
+  window.dispatchEvent(new CustomEvent('ace-appearance-change', { detail: appearance.value }));
 }
+const isWorkspace=computed(()=>["workspace","editor","generated"].includes(route.value));
+const routeLabel = computed(() => isWorkspace.value?"Workspace":nav.find((n) => n.id === route.value)?.label ?? "Learn");
+watch(route, (next) => { if (['workspace','editor','generated'].includes(next)) void initializeProject(); });
+function syncRoute() {
+  const [path='',query='']=location.hash.slice(1).split('?'),parts=path.split('/'),id=parts[0] as Route;
+  route.value = nav.some(item=>item.id===id)||id==='editor'||id==='generated'?id:'learn';
+  const layer=new URLSearchParams(query).get('layer');if(layer&&layerOrder.includes(layer as LayerId))activeLayer.value=layer as LayerId;
+  if(['workspace','editor','generated'].includes(id)&&parts[1]==='example'&&parts[2])void loadNamedExample(parts[2]);
+  if(['workspace','editor','generated'].includes(id)&&parts[1]==='published'&&parts[2]==='open223-vav')void loadPublishedExample();
+}
+
 function skipToMain() { document.getElementById("main")?.focus({ preventScroll: false }); }
 onMounted(() => { syncRoute(); window.addEventListener("hashchange", syncRoute); });
 onUnmounted(() => window.removeEventListener("hashchange", syncRoute));
@@ -28,23 +40,23 @@ onUnmounted(() => window.removeEventListener("hashchange", syncRoute));
 
 <template>
   <a class="skip-link" href="#main" @click.prevent="skipToMain">Skip to content</a>
-  <header class="site-header">
+  <header class="site-header" :class="{'editor-header':isWorkspace}">
     <a class="brand" href="#learn">
       <img :src="aceMark" alt="" aria-hidden="true" />
       <span><strong>S223 EXPLORER</strong><small>BY ACE IoT</small></span>
     </a>
     <span class="header-caption">SEMANTIC BUILDING SYSTEMS</span>
-    <span class="status-pill">EXPLORER PREVIEW</span>
+    <AceField for="appearance" label="Appearance" class="appearance-field"><select id="appearance" :value="appearance" @change="changeAppearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></AceField>
+    <AceBadge tone="info">EXPLORER PREVIEW</AceBadge>
   </header>
-  <nav class="main-nav" aria-label="Main navigation">
-    <a v-for="item in nav" :key="item.id" :href="`#${item.id}`" :aria-current="route === item.id ? 'page' : undefined">{{ item.label }}</a>
+  <nav class="main-nav" :class="{'editor-nav':isWorkspace}" aria-label="Main navigation">
+    <a v-for="item in nav" :key="item.id" :href="`#${item.id}`" :aria-current="(route===item.id||item.id==='workspace'&&isWorkspace) ? 'page' : undefined">{{ item.label }}</a>
   </nav>
   <main id="main" tabindex="-1" :aria-label="routeLabel">
     <LearnPage v-if="route === 'learn'" />
-    <EditorPage v-else-if="route === 'editor'" />
-    <GeneratedPage v-else-if="route === 'generated'" />
+    <WorkspacePage v-else-if="isWorkspace" />
     <GlossaryPage v-else-if="route === 'glossary'" />
-    <QuizPage v-else />
+    <QuizPage v-else-if="route === 'quiz'" /><SupportedSubsetPage v-else />
   </main>
-  <footer class="site-footer"><span>ACE IoT · S223 Explorer</span><span>Learning content and generated outputs are clearly labeled by availability.</span></footer>
+  <footer v-if="!isWorkspace" class="site-footer"><span>ACE IoT · S223 Explorer</span><span>Learning content and generated outputs are clearly labeled by availability.</span></footer>
 </template>

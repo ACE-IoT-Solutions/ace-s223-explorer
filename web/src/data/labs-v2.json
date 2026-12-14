@@ -1,0 +1,374 @@
+[
+  {
+    "id": "lab-reference-graph",
+    "title": "Trace the reference graph and its interfaces",
+    "summary": "Load the bundled VAV project, compile it, and compare graph topology with the editor layout.",
+    "objective": "Identify the air and water paths, physical containment and assembly aliases, and what the successful graph checks establish.",
+    "lessonIds": [
+      "lesson-2",
+      "lesson-3",
+      "lesson-4"
+    ],
+    "steps": [
+      "Use Open lab model above. In the Model pane expand Choose a model example and confirm Single duct VAV is selected. Its project title is Single duct VAV with chilled water.",
+      "Click **Compile model** in the top toolbar. In the Semantic validation report, record the completion/applicability/conformance status and finding count.",
+      "Open **Project JSON** and save the `connections` array. Close the dialog, select the `coil` card, change **Layout X** to `900`, then open **Project JSON** again and compare `connections`. The `coil` layout changes; connection endpoints should remain identical.",
+      "Inspect the generated S223 Turtle. Follow connections from the outdoor and return dampers through the mixing Junction, filter, coil, fan, VAV damper, and served DomainSpace. Follow the closed water circuit through external pump, mapped AHU inlet, contained valve and coil, and mapped AHU outlet back to the pump.",
+      "Select the physical AHU frame. Inspect **Contained components**. Use the model records to select related properties and control Functions and inspect their owner/bindings. Compare the equipment `containedIn` fields in **Project JSON**: `ahu` contains eight direct components including the valve; the pump, VAV and zone remain outside. Select a child Connection point in the model records and inspect **Maps to parent port**. Find `contains` and child-port `mapsTo` in the compiled graph, including valve water-in to AHU chilled-water-in and coil water-out to AHU chilled-water-out. This frame represents AirHandlingUnit Equipment, not a synthetic logical System; the mixing Junction is a Connectable rather than Equipment.",
+      "Summarise the air and water paths with their actual interfaces, contained components and supply-temperature Property. Use these identities as the starting point for the layer exercises."
+    ],
+    "resources": [
+      {
+        "label": "Open lab model",
+        "href": "#workspace/example/reference?layer=rdf"
+      }
+    ]
+  },
+  {
+    "id": "lab-read-shacl-report",
+    "title": "Read the pinned SHACL report",
+    "summary": "Inspect report status and separately authored, inferred, and report artifacts for the reference project.",
+    "objective": "Explain the difference among completed evaluation, applicability, all-severity conformance, and generator usability.",
+    "lessonIds": [
+      "lesson-1",
+      "lesson-4"
+    ],
+    "steps": [
+      "Open the model workspace and load the reference model. Use Compile model, then open the RDF layer.",
+      "Read Semantic validation report. Record completion, applicability, conformance and the findings for this particular graph and pinned profile.",
+      "Use Authored RDF, Inferred RDF and SHACL report to download the three separate artifacts. Compare asserted connection endpoints with the derived connectedTo paths.",
+      "Use the finding focus and path to inspect one named model relationship. After repairing a finding, compile again and compare its inferred consequences and report."
+    ],
+    "resources": [
+      {
+        "label": "Open lab model",
+        "href": "#workspace/example/reference?layer=rdf"
+      }
+    ]
+  },
+  {
+    "id": "lab-follow-generated-views",
+    "title": "Follow graph evidence into generated views",
+    "summary": "Inspect the Brick projection, P&ID, FDD rule, and generated control bindings from one reference graph.",
+    "objective": "Trace generated identity and bindings back to the S223 graph and identify where each output is only a supported subset or educational artifact.",
+    "lessonIds": [
+      "lesson-5",
+      "lesson-6",
+      "lesson-7",
+      "lesson-8",
+      "lesson-9"
+    ],
+    "steps": [
+      "Open the instrumented AHU with the resource link. Wait for the workspace model, then choose HMI in the layer switcher.",
+      "Select Supply air temperature in the operator display and inspect Where is this used. Record its exact source identity. Switch to Engineering P&ID and locate its observation at the AHU supply outlet.",
+      "Choose Brick. Expand the AHU and inspect its component equipment, Point ownership and equipment feeds. Compare the same source Property identity with HMI.",
+      "Choose Analytics and expand Points read from the model. Follow the supply, return, mixed and outdoor temperature bindings. Expand Published rule definitions and inspect Rule 27.",
+      "Choose Control. Inspect the authored cooling loop and its shared signal Properties. Trace cooling-pi-hold through the PID to cooling-pi-enable and the final cooling-valve-command.",
+      "Summarise the equipment and point facts shared by the views and the context supplied separately for each calculation."
+    ],
+    "resources": [
+      {
+        "label": "Open authored instrumented AHU",
+        "href": "#workspace/example/apar-instrumented-ahu?layer=hmi"
+      }
+    ]
+  },
+  {
+    "id": "lab-run-reference-simulation",
+    "title": "Run and inspect a branched air and water network",
+    "summary": "Run the bundled split/merge example, inspect returned node flows and thermal balances, and perturb a network assumption.",
+    "objective": "Connect returned network behavior to explicit flow, volume, and heat-transfer assumptions while keeping the prescribed return boundary and solver scope clear.",
+    "lessonIds": [
+      "lesson-5",
+      "lesson-9",
+      "lesson-10"
+    ],
+    "steps": [
+      "Use Open lab model above to load Branched air and water in Simulation. Expand the Model pane to inspect its real components and connections.",
+      "In **Air and water network run**, keep the bundled example values and click **Run simulation**. Wait for the status **Simulation complete**.",
+      "Inspect **Bound property traces** when available, then record node temperatures and edge flows, per-node local conservation balances, and named boundary exchanges. System-level trend summaries may be available only when the network resolves to one unambiguous summary property. The returned results come from the Rust physical solver.",
+      "Open **Network assumptions and local overrides**. Inspect **Signed air boundary flows**, **Prescribed air throughflows**, **Air split weights**, **Node volumes**, and **Coil UA/Cmin ratios**. Compare these IDs and values with the branched project connections; positive boundary flow is a source and negative is a sink.",
+      "Enable **Use explicit network inputs** to expose the editable map groups. Inspect **Relative water resistances**, **All-open pump ratings**, and **Explicit ideal pump heads**. The water network uses relative linear conductance with ideal constant-head pumps; it is not a calibrated nonlinear hydraulic model. Multi-pump loops require enough explicit head information.",
+      "Inspect **Latest node temperatures and edge flows**, **Local conservation balances**, and **Named boundary exchanges** in the returned results. The preset computes its branch flows without prescribed-throughflow map rows. Use each group’s identifier, value, and **Add** controls to add **Air split weights** `air-to-coil-a: 3` and `air-to-coil-b: 1`. Add **Prescribed air throughflows (kg/s)** `fan: 0.5`, `fan-2: 0.5`, and `air-merge: 1`, then run once: these equal fan flows conflict with the 3:1 weights and should produce `InconsistentFlowConstraints`. Change the existing `fan` row to `0.75` and `fan-2` to `0.25`; keep `air-merge` at `1`. Relative split weights and absolute throughflows must agree. Rerun and wait for **Simulation complete**. The air-to-coil flows should be `0.75` and `0.25` kg/s, a `3:1` split. Compare the individual bound-property traces, node temperatures and local ledgers. Restore the original weights and throughflows or reload the branched example.",
+      "Read the boundary assumptions: return-air temperature is prescribed and the chilled-water reservoir is fixed at the pump inlet; neither is dynamic room or reservoir storage. Coil Q is signed and each coil couples its local air and water states using UA/Cmin.",
+      "Compare the desired and measured temperature curves with the valve response and balance summary. Describe how changing the selected branch input changed that experiment."
+    ],
+    "resources": [
+      {
+        "label": "Open lab model",
+        "href": "#workspace/example/branched?layer=simulation"
+      }
+    ]
+  },
+  {
+    "id": "lab-lossless-exchange",
+    "title": "Exchange a graph and preserve its dataset",
+    "summary": "Recover supported S223 Turtle for editing, compare it with TriG, and retain unfamiliar assertions.",
+    "objective": "Distinguish editable reconstruction from exact dataset preservation, and verify that supported edits retain unfamiliar statements and source identities.",
+    "lessonIds": [
+      "lesson-1",
+      "lesson-4",
+      "lesson-7"
+    ],
+    "steps": [
+      "Use Open lab model above. Expand Project actions in the Model pane and choose Compile model. Expand Model checks and exports to download Export S223 Turtle and Export editable dataset (.trig).",
+      "Open **Import RDF**. Paste the exported plain Turtle into **Turtle or TriG source**, then click **Import source**. Confirm that the supported model recovers into the editable canvas. Inspect its original source identities and connections; reconstruction does not promise the same drawing positions when layout metadata is absent.",
+      "Import the same supported Turtle again with this extra statement appended: `<urn:lab:source> <urn:lab:note> \"preserve the unfamiliar statement\" .` The supported model can remain editable while the unfamiliar assertion is retained. Select the AHU and change its **Display name**, then **Compile model** and export S223 Turtle. Confirm both the deliberate label edit and the unfamiliar statement survive, with original resource identities.",
+      "Import the original TriG export and inspect the recovered editing status. Compare what the dataset retains with the plain Turtle: named graphs can preserve application information that the default graph does not contain. A model can be editable without every imported statement being a form field.",
+      "Finally, import only `<urn:lab:source> <urn:lab:note> \"preserve the unfamiliar statement\" .` as the complete source. This graph has no supported S223 model to reconstruct. Inspect **Preserved RDF dataset**, click **Validate RDF**, and interpret applicability and findings in that limited scope.",
+      "Use **Download dataset (.trig)**, reload the page and inspect the retained graph. Confirm the downloaded and preserved data still contain the unfamiliar statement. Use **Return to editor** and **Choose a model example → Authored model examples → Single duct VAV** before another exercise."
+    ],
+    "resources": [
+      {
+        "label": "Open lab model",
+        "href": "#workspace/example/reference?layer=rdf"
+      }
+    ]
+  },
+  {
+    "id": "lab-brick-recipe",
+    "title": "Compose a physical AHU with a Brick recipe",
+    "summary": "Create the basic AHU assembly preset, inspect its real components and mapped interfaces, and compare S223 facts with the Brick projection.",
+    "objective": "Show how a Brick class recipe creates a real S223 assembly and how contains/mapsTo differ from projected hasPart.",
+    "lessonIds": [
+      "lesson-2",
+      "lesson-3",
+      "lesson-6"
+    ],
+    "steps": [
+      "Open Workspace and show the Model pane and click **New project**. In the palette choose **Brick**, search for `Air handling`, and choose **Air handling unit**. This optional basic ventilation recipe creates actual S223 content: two dampers, a mixing Junction, a filter and a fan inside the physical AHU.",
+      "Select the physical AHU frame and inspect **Contained components**. Locate the fan child whose ID ends in `-fan`, the filter, the mixing Junction and the two inlet dampers. Follow the four internal air connections from the dampers through the mixing Junction and filter to the fan.",
+      "In the model records select the fan’s `air-out` Connection point and inspect **Maps to parent port**: it exposes the AHU `supply-air-out` interface. Inspect each inlet damper’s `air-in` mapping to the corresponding AHU outdoor/return inlet. Compare the different child and parent interface identities; each retains its own owner.",
+      "Click **Compile model** and inspect the semantic report. Export S223 Turtle. Find the actual AHU `contains` relationships and child-port `mapsTo` assertions. The Junction is a Connectable, not Equipment; the physical components and interfaces remain distinct resources.",
+      "Enable **Brick view**, select the AHU frame, and use **Expand selected**. Compare the contained equipment with the collapsed AHU class view. Click **Export Brick Turtle** and inspect the AHU classification and projected equipment `hasPart` statements, keeping their source identities.",
+      "Inspect the created composition and interface mappings, then choose the next equipment or measurement the task requires. Compare the preset with the running AHU model."
+    ]
+  },
+  {
+    "id": "lab-two-block-control",
+    "title": "Wire two CDL blocks and read their Functions",
+    "summary": "Drive both inputs of a real Add block from one Constant output and inspect shared information in Turtle and CXF.",
+    "objective": "Distinguish a physical host, S223 Functions/properties, typed CDL instances and generated composite wiring.",
+    "lessonIds": [
+      "lesson-5",
+      "lesson-9"
+    ],
+    "steps": [
+      "Use Open lab model above. In the Model pane select AHU AirHandlingUnit with Find model element. Open Palette, choose Controls, search for Reals.Sources.Constant and choose Constant. The selected physical AHU is its execution host.",
+      "In the selected block’s parameter panel, whose heading is its block label followed by **parameters**, set **Constant value** to `3.5`. Search the controls palette for `CDL.Reals.Add` and choose **Add**. Use **Fit control blocks** if necessary to see both new blocks; the existing reference controller remains separate.",
+      "Drag the new Constant’s `y` connector to the new Add’s `u1`, then drag that same `y` connector to `u2`. Inspect both native signal wires. **Project JSON** records two function wires sharing one property identity, rather than two unrelated measurements.",
+      "Click **Update CDL composite**. Read the two generated `connect` statements and Constant parameter. Change **Source format** to `CXF JSON-LD` and use **Download CXF JSON-LD** to inspect the same instances and wiring.",
+      "Click **Compile model**, then **Export S223 Turtle**. Locate the two new Function resources and the shared information property: the Constant hasOutput and the Add hasInput identify the same information. Keep that signal path separate from the air/water ConnectionPoints of the physical AHU.",
+      "Record the implementation classes, execution host, parameter and shared Property. Follow the shared output into both downstream inputs, then restore the running model for the next exercise."
+    ],
+    "resources": [
+      {
+        "label": "Open lab model",
+        "href": "#workspace/example/reference?layer=control"
+      }
+    ]
+  },
+  {
+    "id": "lab-apar-evidence",
+    "title": "Inject a physical sensor fault and trace APAR evidence",
+    "summary": "Compare healthy and biased mixed-air observations using the physical simulation and bound APAR rules.",
+    "objective": "Trace a real modeled sensor from its observation location through simulated samples and APAR applicability, tolerance and timing.",
+    "lessonIds": [
+      "lesson-4",
+      "lesson-5",
+      "lesson-8"
+    ],
+    "resources": [
+      {
+        "label": "Open instrumented AHU simulation",
+        "href": "#workspace/example/apar-instrumented-ahu?layer=simulation"
+      }
+    ],
+    "steps": [
+      "Open the instrumented AHU in Simulation using the resource link. Expand Air boundary and path assumptions and set Duration (s) to 3600. Keep all other baseline assumptions fixed.",
+      "In Run a physical fault experiment, use Run healthy comparison. After the run, open Analytics, expand Points read from the model and Published rule definitions, and record the applicable states and timing evidence.",
+      "Return to Simulation. In Fault target choose the actual Mixed air temperature sensor temperature bias, then set Fault value to 10 and use Run selected fault. This changes the reported observation while retaining its Property and observation location.",
+      "Open HMI and compare the mixed-air reading with the healthy comparison. Open Analytics and use Evaluate APAR after the faulted run. For Rule 27 compare mixed air with max(return,outdoor) plus the configured temperature tolerance. Record its applicability, state and continuous violation duration; the result depends on the run and evaluation context.",
+      "In Analytics expand Evaluation context. Inspect Sampling period (s), Temperature uncertainty (K), Occupied delay (s), Steady mode delay (s) and Rule persistence (s). Keep the defaults or record any deliberate tutorial override alongside the result.",
+      "Use Run healthy comparison in Simulation to remove the injected fault, then compare the same Property readings and rule evidence across HMI and Analytics."
+    ]
+  },
+  {
+    "id": "lab-published-generation",
+    "title": "Generate views from a published S223 graph",
+    "summary": "Load the bundled, pinned Open223 A-2 model and preserve its original graph while generating supported views.",
+    "objective": "Inspect source-preserving editable recovery, original resource identity and generator prerequisite diagnostics on a published model.",
+    "lessonIds": [
+      "lesson-1",
+      "lesson-4",
+      "lesson-6",
+      "lesson-7"
+    ],
+    "resources": [
+      {
+        "label": "Load published VAV RDF",
+        "href": "#workspace/published/open223-vav?layer=rdf"
+      },
+      {
+        "label": "Open published model provenance",
+        "href": "models/published-open223-vav.source.json"
+      }
+    ],
+    "steps": [
+      "In Editor click **Load published VAV RDF**. This loads the pinned Open223 `guideline36-2021-A-2.ttl`; inspect its provenance resource above for commit and checksum. Its filename does not establish Guideline 36 conformance of this portal.",
+      "Inspect the recovered editable canvas and model records. Find the source `VAVWithReheat` resource and its original namespace. Compile and export S223 Turtle and an editable dataset to inspect preserved statements, including facts beyond the available form fields. Recovery keeps the original resources rather than substituting the reference example.",
+      "Choose RDF in the workspace layer switcher. Read the semantic report and retain all severities; published examples can have findings under the current pinned profile. Completion, applicability and conformance answer different questions.",
+      "Inspect the independent system graphic and S223 Turtle panel. Find `VAVWithReheat` and the original source namespace in the retained graph. Use **Download SVG** and inspect the same source identity; the view derives from the imported RDF rather than unrelated cached editor geometry.",
+      "Inspect available Brick, rule and control outputs with their prerequisite diagnostics. Follow each named prerequisite to its relevant model fact, then return to the Model pane to export the recovered dataset again or restore the reference."
+    ]
+  },
+  {
+    "id": "lab-plant-examples",
+    "title": "Compare three authored plant patterns",
+    "summary": "Open hot-water, chilled-water and dual-path economizer examples and connect their graph patterns to the lessons.",
+    "objective": "Compare media, spaces, observations, actuation and topology across distinct examples without assuming identical physical solver support.",
+    "lessonIds": [
+      "lesson-2",
+      "lesson-3",
+      "lesson-5",
+      "lesson-7",
+      "lesson-10"
+    ],
+    "resources": [
+      {
+        "label": "Load hot-water plant",
+        "href": "#workspace/example/hot-water-plant?layer=rdf"
+      },
+      {
+        "label": "Load chilled-water plant",
+        "href": "#workspace/example/chilled-water-plant?layer=rdf"
+      },
+      {
+        "label": "Load dual-path economizer",
+        "href": "#workspace/example/economizer-dual-path?layer=rdf"
+      }
+    ],
+    "steps": [
+      "Use **Load hot-water plant** above, or the **Authored model examples** picker in the Model pane. Compile the model and inspect the boiler/hot-water medium, nested PhysicalSpaces and S223 Zone. Find the differential-pressure observation and its reference location, enumerated occupancy, actuator and BACnet reference; connect these to Things, Assemblies and Points.",
+      "Load the chilled-water plant. Compile and compare cooling equipment, water interfaces and physical paths with the hot-water case. Inspect exact source identities rather than treating every water temperature or pump as interchangeable.",
+      "Load the dual-path economizer. Compile and trace the separate air paths, Junctions, dampers and served space. Compare explicit connectivity and observation locations with the generated graphic and with the HMI lesson.",
+      "For each example, record its project name, checked report status and one exact graph relationship that differs. Explain how the model facts determine available layer coverage."
+    ]
+  },
+  {
+    "id": "lab-move-supply-observation",
+    "title": "Move one observation and inspect its five uses",
+    "summary": "Change the supply-temperature observation location and compare layer coverage.",
+    "objective": "Explain why the exact observed interface matters to several consumers of one Property.",
+    "lessonIds": [
+      "lesson-5",
+      "lesson-7",
+      "lesson-8"
+    ],
+    "resources": [
+      {
+        "label": "Open the running model and HMI",
+        "href": "#workspace/example/apar-instrumented-ahu?layer=hmi"
+      }
+    ],
+    "steps": [
+      "Open the running instrumented AHU. Select its Supply air temperature sensor and record the AHU supply-outlet observation location.",
+      "Use the sensor observation inspector to choose another air interface, such as the return-air inlet, while retaining the selected Property. Inspect any diagnostic that names the inconsistent observation.",
+      "Visit HMI, Analytics and Control in the layer switcher. Expand each coverage list and use “Where is this used” for the temperature Property. Compare the exact model requirements and bindings affected by the changed interface.",
+      "Restore the supply-outlet observation with Undo. Explain which relationship restored the supply-specific interpretation and compare the coverage again."
+    ]
+  },
+  {
+    "id": "lab-remove-setpoint-link",
+    "title": "Remove a setpoint relationship",
+    "summary": "Keep the measured and desired Properties while removing their explicit link.",
+    "objective": "Distinguish two temperature values from a modeled measurement–setpoint relationship.",
+    "lessonIds": [
+      "lesson-5",
+      "lesson-8",
+      "lesson-9"
+    ],
+    "resources": [
+      {
+        "label": "Open setpoint-dependent analytics",
+        "href": "#workspace/example/apar-instrumented-ahu?layer=analytics"
+      }
+    ],
+    "steps": [
+      "Select Supply air temperature in the running AHU and inspect its linked supply-temperature setpoint.",
+      "Clear that Property’s setpoint relationship in the inspector. Keep both Property resources in the model.",
+      "Compare Analytics and Control coverage, then select the temperature in HMI and inspect “Where is this used”. Identify which consumers require the removed relationship and which can still show the measured Property.",
+      "Undo the relationship edit and observe the restored bindings. Explain how the explicit hasSetpoint relationship adds meaning beyond matching unit and quantity kind."
+    ]
+  },
+  {
+    "id": "lab-change-control-context",
+    "title": "Change a PI parameter while keeping the equipment model",
+    "summary": "Adjust a controller value and compare the resulting response with the same physical topology.",
+    "objective": "Separate algorithm context from equipment, connection and observation facts.",
+    "lessonIds": [
+      "lesson-9",
+      "lesson-10"
+    ],
+    "resources": [
+      {
+        "label": "Open the running control layer",
+        "href": "#workspace/example/apar-instrumented-ahu?layer=control"
+      }
+    ],
+    "steps": [
+      "Open the running AHU Control layer. Select its authored cooling PI and record its proportional gain, integration time and supply-temperature bindings.",
+      "Change one PI parameter through the parameter form. Keep the measured and setpoint Properties and the physical connections unchanged.",
+      "Compare the Simulation trend before and after the edit. Follow the same temperature Property in HMI, Analytics and Brick.",
+      "Restore the parameter and describe the changed algorithm context alongside the unchanged equipment and observation facts."
+    ]
+  },
+  {
+    "id": "lab-change-simulation-context",
+    "title": "Change only a physical assumption",
+    "summary": "Use the same model with a different outdoor temperature.",
+    "objective": "Explain how an experiment changes without replacing the building identities.",
+    "lessonIds": [
+      "lesson-10",
+      "lesson-7",
+      "lesson-8"
+    ],
+    "resources": [
+      {
+        "label": "Open simulation assumptions",
+        "href": "#workspace/example/apar-instrumented-ahu?layer=simulation"
+      }
+    ],
+    "steps": [
+      "Open the instrumented AHU Simulation layer. Expand Air boundary and path assumptions and record Outdoor air (°C). Expand All property traces and conservation balances and record the desired supply-temperature setpoint trace; its source is the model’s supply-temperature setpoint Property.",
+      "Change only the outdoor-air temperature. Let the simulation update and compare measured temperature, desired temperature and valve command.",
+      "Visit HMI and Analytics. Select Supply air temperature and follow its unchanged source identity through the generated values and rule bindings.",
+      "Restore the original assumption. Summarise the changed physical input and the model facts reused by all the layers."
+    ]
+  },
+  {
+    "id": "lab-generated-control-coverage",
+    "title": "Change equipment and inspect generated-control coverage",
+    "summary": "Explore the configuration and required points that select a supported sequence.",
+    "objective": "Connect sequence recognition and missing-point coverage to actual equipment facts.",
+    "lessonIds": [
+      "lesson-9",
+      "lesson-3",
+      "lesson-5"
+    ],
+    "resources": [
+      {
+        "label": "Open generated two-zone control recognition",
+        "href": "#workspace/example/guideline36-two-zone?layer=control"
+      }
+    ],
+    "steps": [
+      "Open the two-zone example in Control. Inspect the recognised VAV terminals and AHU sequences. Select a served-room configuration fact and locate its source model element.",
+      "Select the first terminal in System or equipment. In the model pane use Find model element to choose Zone 1 Temperature Sensor. Inspect its observes Property and room observation location before deleting it.",
+      "Read the delete warning and its affected layers, then accept cascade deletion. Compare the missing Zone 1 Temperature requirement in Control with coverage in the other layers. Check that the independently bound terminal remains available.",
+      "Use Add required observation to recreate the Sensor and observed Property at the named location, or Undo to restore the original resources. Wait for regeneration and verify that the named requirement is satisfied again.",
+      "Select the first terminal’s reheat coil in the model pane and remove it. It becomes cooling-only, which this source profile recognises but does not generate automatically. Check that the second terminal and AHU keep their generated sequences. Undo and verify that the first terminal recovers its reheat sequence.",
+      "Explain how the served-room paths, reheat equipment and exact observations determine the selected sequence and its requirements."
+    ]
+  }
+]

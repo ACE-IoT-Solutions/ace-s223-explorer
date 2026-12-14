@@ -8,6 +8,9 @@ mod network_flow_tests {
             id: id.into(),
             medium: FlowMedium::Air,
             template: "junction".into(),
+            service: "air".into(),
+            prescribed_water_c: None,
+            prescribed_water_property: None,
             volume_m3: None,
             boundary_role: role.map(str::to_owned),
             boundary_roles: role.map(str::to_owned).into_iter().collect(),
@@ -314,6 +317,7 @@ mod observation_resolution_tests {
             .find(|p| p.id == "supply-temp")
             .unwrap()
             .owner = "mixing-box".into();
+        project.sensors[0].observation_location = Some("mixing-box".into());
         let graph = pid_model::compile(&project).unwrap();
         assert_eq!(
             inputs(&project, &graph, "supply-temp"),
@@ -326,23 +330,14 @@ mod observation_resolution_tests {
             .find(|p| p.id == "supply-temp")
             .unwrap()
             .owner = "coil".into();
-        let mut graph = pid_model::compile(&project).unwrap();
-        let sensor = format!("{}sensor", crate::topology::graph::base(&project));
-        let predicate = format!("{}hasObservationLocation", s223_rdf::S223_NS);
-        let remove = graph
-            .store()
-            .iter()
-            .filter_map(Result::ok)
-            .filter(|q| {
-                q.subject.to_string() == format!("<{sensor}>") && q.predicate.as_str() == predicate
-            })
-            .collect::<Vec<_>>();
-        assert_eq!(remove.len(), 1);
-        for q in &remove {
-            graph.store_mut().remove(q).unwrap();
-        }
-        let cp = crate::topology::graph::port_iri(&project, "coil", "water-in");
-        graph.add_iri(&sensor, &predicate, &cp).unwrap();
+        project.sensors[0].observation_location = Some("coil:water-in".into());
+        project
+            .properties
+            .iter_mut()
+            .find(|p| p.id == "supply-temp")
+            .unwrap()
+            .of_medium = Some("water".into());
+        let graph = pid_model::compile(&project).unwrap();
         assert_eq!(
             inputs(&project, &graph, "supply-temp"),
             (FlowMedium::Water, "coil".into())
@@ -358,6 +353,7 @@ mod observation_resolution_tests {
             .find(|p| p.id == "supply-temp")
             .unwrap()
             .owner = "coil".into();
+        project.sensors[0].observation_location = Some("coil".into());
         let graph = pid_model::compile(&project).unwrap();
         let network = derive_network(&project, &graph).unwrap();
         let error = resolve_measurement_node(

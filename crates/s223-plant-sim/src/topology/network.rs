@@ -6,9 +6,10 @@ use std::collections::{BTreeMap, BTreeSet};
 mod flow;
 mod linear;
 mod pressure;
+mod valve;
 pub(crate) use flow::solve_flows;
 mod observation;
-pub(crate) use observation::resolve_measurement_node;
+pub(crate) use observation::{resolve_measurement_node, resolve_observation_node};
 #[cfg(test)]
 mod tests;
 /// Build air and water networks from verified S223 connection triples.
@@ -42,20 +43,27 @@ pub(crate) fn derive_network(
     let mut nodes = BTreeMap::<(FlowMedium, String), NetworkNode>::new();
     let mut edges = Vec::new();
     for connection in &project.connections {
+        if connection
+            .branches
+            .as_ref()
+            .is_some_and(|ends| !ends.is_empty())
+        {
+            return Err(vec![graph::diag("UnsupportedNaryFlowConnection","The physical solver requires explicit two-ended connections around a Junction. Preserve this multi-ended RDF connection for authoring, or model its branch junction before simulation.",vec![connection.id.clone()])]);
+        }
         let (Some(fp), Some(tp)) = (
             graph::entity_port(project, &connection.from.equipment, &connection.from.port),
             graph::entity_port(project, &connection.to.equipment, &connection.to.port),
         ) else {
             continue;
         };
-        if fp.medium != tp.medium {
+        if !s223_model::media_compatible(&fp.medium, &tp.medium) {
             return Err(vec![graph::diag(
                 "MixedMediumConnection",
                 "A connection must keep one flow medium",
                 vec![connection.id.clone()],
             )]);
         }
-        let medium = match fp.medium.as_str() {
+        let medium = match s223_model::medium_family(&fp.medium) {
             "air" => FlowMedium::Air,
             "water" => FlowMedium::Water,
             other => {
@@ -100,17 +108,35 @@ pub(crate) fn derive_network(
             "inlet" => "InletConnectionPoint",
             _ => "BidirectionalConnectionPoint",
         };
-        let medium_iri = if medium == FlowMedium::Air {
-            format!("{S223}Fluid-Air")
+        // The compiler propagates one specific water service through generic
+        // valve/pump ports. Validate that exact resolved service, not the raw
+        // generic editor declaration that intentionally remains editable.
+        let resolved =
+            pid_model::connection_medium(project, connection).expect("validated endpoints");
+        let from_medium = if fp.medium == "water" {
+            resolved
         } else {
-            format!("{S223}Fluid-Water")
+            &fp.medium
         };
+        let to_medium = if tp.medium == "water" {
+            resolved
+        } else {
+            &tp.medium
+        };
+        let medium_iri = format!(
+            "{S223}{}",
+            s223_model::medium_class(from_medium).expect("validated medium")
+        );
+        let to_medium_iri = format!(
+            "{S223}{}",
+            s223_model::medium_class(to_medium).expect("validated medium")
+        );
         if !graph::asks(graph,&format!("<{conn_iri}> <{RDF_TYPE}> <{S223}Connection> .")) || !graph::asks(
             graph,
             &format!("<{conn_iri}> <{S223}connectsAt> <{from_iri}>, <{to_iri}> ."),
         ) || graph::asks(graph,&format!("<{conn_iri}> <{S223}connectsAt> ?extra . FILTER(?extra != <{from_iri}> && ?extra != <{to_iri}>)"))
             || !graph::asks(graph,&format!("<{from_iri}> <{RDF_TYPE}> <{S223}{from_class}>; <{S223}hasMedium> <{medium_iri}> ."))
-            || !graph::asks(graph,&format!("<{to_iri}> <{RDF_TYPE}> <{S223}{to_class}>; <{S223}hasMedium> <{medium_iri}> .")) {
+            || !graph::asks(graph,&format!("<{to_iri}> <{RDF_TYPE}> <{S223}{to_class}>; <{S223}hasMedium> <{to_medium_iri}> .")) {
             return Err(vec![graph::diag(
                 "GraphConnectionMismatch",
                 "Compiled S223 graph does not preserve this directed connection",
@@ -144,10 +170,7 @@ pub(crate) fn derive_network(
                 vec![connection.id.clone()],
             )]);
         }
-        for (id, endpoint_role) in [
-            (&from, fp.boundary_role.as_ref()),
-            (&to, tp.boundary_role.as_ref()),
-        ] {
+        for (id, endpoint_role) in [(&from, fp.air_role()), (&to, tp.air_role())] {
             let eq = project
                 .equipment
                 .iter()
@@ -179,6 +202,7 @@ pub(crate) fn derive_network(
                 ),
             ) || catalog.iter().any(|known| {
                 known.s223_class != definition.s223_class
+                    && !s223_model::class_is_a(&definition.s223_class, &known.s223_class)
                     && graph::asks(
                         graph,
                         &format!(
@@ -195,21 +219,50 @@ pub(crate) fn derive_network(
                     vec![eq.id.clone(), eq.template.clone()],
                 )]);
             }
+            let prescribed_water = project
+                .properties
+                .iter()
+                .find(|p| {
+                    p.owner == eq.id
+                        && p.value.is_some()
+                        && [
+                            "http://qudt.org/vocab/quantitykind/Temperature",
+                            "http://qudt.org/vocab/quantitykind/ThermodynamicTemperature",
+                        ]
+                        .contains(&p.quantity_kind.as_str())
+                })
+                .and_then(|p| {
+                    p.value.as_deref()?.parse::<f64>().ok().map(|value| {
+                        (
+                            p.id.clone(),
+                            if p.unit == "http://qudt.org/vocab/unit/K" {
+                                value - 273.15
+                            } else {
+                                value
+                            },
+                        )
+                    })
+                });
             let entry = nodes.entry((medium, id.clone())).or_insert(NetworkNode {
                 id: id.clone(),
                 medium,
                 template: eq.template.clone(),
+                service: pid_model::connection_medium(project, connection)
+                    .unwrap_or("water")
+                    .into(),
+                prescribed_water_c: prescribed_water.as_ref().map(|(_, value)| *value),
+                prescribed_water_property: prescribed_water.map(|(property, _)| property),
                 volume_m3: None,
                 boundary_role: None,
                 boundary_roles: Vec::new(),
             });
             if let Some(role) = endpoint_role {
-                if !entry.boundary_roles.contains(role) {
-                    entry.boundary_roles.push(role.clone());
+                if !entry.boundary_roles.iter().any(|item| item == role) {
+                    entry.boundary_roles.push(role.to_owned());
                 }
             }
             if entry.boundary_role.is_none() {
-                entry.boundary_role = endpoint_role.cloned();
+                entry.boundary_role = endpoint_role.map(str::to_owned);
             }
         }
         edges.push(NetworkEdge {
@@ -227,8 +280,8 @@ pub(crate) fn derive_network(
         )]);
     }
     for equipment in &project.equipment {
-        for port in equipment.ports.iter().filter(|p| p.boundary_role.is_some()) {
-            let medium = match port.medium.as_str() {
+        for port in equipment.ports.iter().filter(|p| p.air_role().is_some()) {
+            let medium = match s223_model::medium_family(&port.medium) {
                 "air" => FlowMedium::Air,
                 "water" => FlowMedium::Water,
                 _ => continue,
@@ -237,20 +290,12 @@ pub(crate) fn derive_network(
             let Some(node) = nodes.get_mut(&(medium, node_id.clone())) else {
                 continue;
             };
-            let role = port.boundary_role.as_deref().unwrap();
+            let role = port.air_role().unwrap();
             let iri = graph::port_iri(project, &equipment.id, &port.id);
+            let standard_role = port.semantic_role_name().expect("known role");
             if !graph::asks(
                 graph,
-                &format!(
-                    "<{iri}> <{}airBoundaryRole> \"{role}\" .",
-                    pid_model::APP_NS
-                ),
-            ) || graph::asks(
-                graph,
-                &format!(
-                    "<{iri}> <{}airBoundaryRole> ?other . FILTER(?other != \"{role}\")",
-                    pid_model::APP_NS
-                ),
+                &format!("<{iri}> <{S223}hasRole> <{S223}{standard_role}> ."),
             ) {
                 return Err(vec![graph::diag(
                     "GraphBoundaryMismatch",
@@ -317,7 +362,9 @@ fn flatten_alias(
                 vec![current.0.clone(), current.1.clone()],
             )]
         })?;
-        if child_port.medium != parent_port.medium || child_port.role != parent_port.role {
+        if !s223_model::media_compatible(&child_port.medium, &parent_port.medium)
+            || child_port.role != parent_port.role
+        {
             return Err(vec![graph::diag(
                 "InvalidPortMapping",
                 "Mapped endpoint medium or direction differs from its parent",

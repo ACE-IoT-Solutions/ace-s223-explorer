@@ -1,0 +1,23 @@
+
+Running 15 tests using 1 worker
+
+(node:36039) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/browser/accessibility.spec.ts:4:1 › published portal views satisfy automated WCAG A/AA checks (4.1s)
+
+  ✓   2 tests/browser/b11-reference-authoring-acceptance.spec.ts:41:1 › B11 builds the full reference AHU from a Brick container and independently validates its exported Brick feed graph (39.8s)
+  ✓   3 tests/browser/canvas-drag.spec.ts:5:2 › native fan ports remain attached during transformed drag, release and undo (2.3s)
+  ✓   4 tests/browser/canvas-drag.spec.ts:5:2 › native zone-air-space ports remain attached during transformed drag, release and undo (3.0s)
+  ✓   5 tests/browser/canvas-drag.spec.ts:5:2 › native coil ports remain attached during transformed drag, release and undo (2.1s)
+  ✓   6 tests/browser/canvas-grid.spec.ts:3:1 › canvas grid covers the visible SVG viewport through pan, zoom, and resize (2.3s)
+  ✓   7 tests/browser/editor.spec.ts:11:1 › author topology with actual Rust worker, export, undo, and restore (3.4s)
+  ✓   8 tests/browser/editor.spec.ts:57:1 › bad imports preserve current project; Rust diagnostics focus a broken connection (1.6s)
+  ✓   9 tests/browser/editor.spec.ts:79:1 › all portal routes work on a narrow screen without horizontal page overflow (219ms)
+  ✓  10 tests/browser/editor.spec.ts:91:1 › editor dialogs keep keyboard focus inside and restore the trigger on Escape (1.2s)
+  ✓  11 tests/browser/physical-assemblies.spec.ts:16:1 › default physical AHU and VAV frames retain exact ports, members, properties and control access (525ms)
+  ✓  12 tests/browser/physical-assemblies.spec.ts:22:1 › physical container drag moves descendants and internal authored routes once with one undo (2.6s)
+  ✓  13 tests/browser/physical-assemblies.spec.ts:30:1 › nested physical alias chooses outer AHU anchor for crossing edge and inner VAV anchor internally (1.3s)
+  ✓  14 tests/browser/physical-assemblies.spec.ts:35:1 › physical membership, mapping and coordinate/keyboard edits preserve semantic records and atomic movement (1.5s)
+  ✓  15 tests/browser/physical-assemblies.spec.ts:43:1 › native telemetry keeps AHU measured and setpoint readings separate from all engineering symbols (2.5s)
+
+  15 passed (1.1m)

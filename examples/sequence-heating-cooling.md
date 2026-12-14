@@ -1,0 +1,1 @@
+Independent heating/cooling PI loops with a 20–22 C deadband, exact shared SAT observation, limiter interoperation, and distinct physical coil/valve circuits. Standalone request supplies explicit temperature samples; no G36 claim.

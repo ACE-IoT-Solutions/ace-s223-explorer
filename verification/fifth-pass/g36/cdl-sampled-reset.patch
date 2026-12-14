@@ -1,0 +1,90 @@
+--- cdl-blocks/src/kernel.rs
++++ cdl-blocks/src/kernel.rs
+@@ -349,6 +349,34 @@
+         }
+     }
+ 
++    /// Whether this periodic sampler will fire on the next step.
++    /// Hosts use this to evaluate continuous pre-reinitialization values once at a clock event.
++    pub fn periodic_sample_event(&self, dt: f64) -> bool {
++        matches!(&self.op, Op::Sampler { elapsed, period, initialized: true, .. } if elapsed + dt + 1e-9 >= *period)
++    }
++
++    /// Suppress a continuous-state reinitialization in an event-preview copy only.
++    /// Modelica samples the left-limit continuous state before applying `reinit`.
++    pub fn suppress_reinitialization(&mut self, slots: &[f64]) {
++        if let Op::PiWithReset { trigger, previous_trigger, trigger_initialized: true, .. } = &mut self.op {
++            *previous_trigger = trigger.is_some_and(|slot| slots[slot] != 0.0);
++        }
++    }
++
++    /// Execute with a periodic sampler's input taken from the continuous event preview.
++    /// All other kernels use their ordinary inputs and update exactly once.
++    pub fn step_with_sample_preview(&mut self, slots: &mut [f64], preview: &[f64], ctx: &StepCtx) -> Result<(), KernelError> {
++        let input = match &self.op {
++            Op::Sampler { a, .. } if self.periodic_sample_event(ctx.dt()) => Some(*a),
++            _ => None,
++        };
++        let saved = input.map(|slot| (slot, slots[slot]));
++        if let Some(slot) = input { slots[slot] = preview[slot]; }
++        let result = self.step(slots, ctx);
++        if let Some((slot, value)) = saved { slots[slot] = value; }
++        result
++    }
++
+     /// Whether initialization permanently determines this kernel's output.
+     /// Compilers may omit such kernels from the stepping loop after initialization.
+     pub fn is_constant(&self) -> bool {
+--- cdl-exec/src/instruction.rs
++++ cdl-exec/src/instruction.rs
+@@ -7,6 +7,23 @@
+     Equations(crate::equations::Equations),
+ }
+ impl Instruction {
++    pub(crate) fn periodic_sample_event(&self, dt: f64) -> bool {
++        match self {
++            Self::Builtin(k) => k.periodic_sample_event(dt),
++            #[cfg(feature = "equations")]
++            Self::Equations(_) => false,
++        }
++    }
++    pub(crate) fn suppress_reinitialization(&mut self, slots: &[f64]) {
++        if let Self::Builtin(k) = self { k.suppress_reinitialization(slots); }
++    }
++    pub(crate) fn step_with_sample_preview(&mut self, slots: &mut [f64], preview: &[f64], ctx: &StepCtx) -> Result<(), KernelError> {
++        match self {
++            Self::Builtin(k) => k.step_with_sample_preview(slots, preview, ctx),
++            #[cfg(feature = "equations")]
++            Self::Equations(e) => e.step(slots),
++        }
++    }
+     pub(crate) fn is_constant(&self) -> bool {
+         match self {
+             Self::Builtin(k) => k.is_constant(),
+--- cdl-exec/src/state.rs
++++ cdl-exec/src/state.rs
+@@ -233,12 +233,22 @@
+         }
+     }
+     fn once(&mut self, ctx: &StepCtx) -> Result<(), Error> {
++        // At a periodic sample event, reinitializing a continuous PID state and
++        // sampling it are simultaneous Modelica events. The sampler captures the
++        // continuous left limit; the public PID output then reflects its reset.
++        let mut preview = self.kernels.iter().any(|k| k.periodic_sample_event(ctx.dt()))
++            .then(|| (self.kernels.clone(), self.slots.clone()));
+         for &index in &self.data.breakers {
+             self.kernels[index].prepare(&mut self.slots, ctx);
++            if let Some((kernels, slots)) = &mut preview { kernels[index].prepare(slots, ctx); }
+         }
+         for (index, kernel) in self.kernels.iter_mut().enumerate() {
+-            kernel
+-                .step(&mut self.slots, ctx)
++            let step = if let Some((kernels, slots)) = &mut preview {
++                kernels[index].suppress_reinitialization(slots);
++                kernels[index].step(slots, ctx).map_err(|e| Error::Kernel { path: self.data.paths[index].clone(), message: e.to_string() })?;
++                kernel.step_with_sample_preview(&mut self.slots, slots, ctx)
++            } else { kernel.step(&mut self.slots, ctx) };
++            step
+                 .map_err(|e| Error::Kernel {
+                     path: self.data.paths[index].clone(),
+                     message: e.to_string(),

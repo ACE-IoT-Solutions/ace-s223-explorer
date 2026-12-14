@@ -14,7 +14,7 @@ fn logical_system_projects_as_collection_with_graph_membership() {
         .iter()
         .find(|container| container.source_id == system)
         .unwrap();
-    assert_eq!(container.class_iri, format!("{BRICK_NS}System"));
+    assert_eq!(container.class_iri, format!("{BRICK_NS}Collection"));
     assert!(container.members.contains(&fan));
     assert!(!artifact
         .entities
@@ -57,11 +57,16 @@ fn projects_graph_and_reports_unmapped() {
     assert!(!a.entities.is_empty());
     assert!(a.entities.iter().all(|e| e.source_id.starts_with("urn:")));
     assert_eq!(a.source_version, "1.5.0");
-    let ahu = "urn:pid:reference-vav:entity:ahu";
-    let coil = "urn:pid:reference-vav:entity:coil";
-    let fan = "urn:pid:reference-vav:entity:fan";
-    let room = "urn:pid:reference-vav:entity:zone-1";
-    let air_space = "urn:pid:reference-vav:entity:zone-air-space";
+    let ahu_owned = format!("urn:pid:{}:entity:ahu", p.project.id);
+    let ahu = ahu_owned.as_str();
+    let coil_owned = format!("urn:pid:{}:entity:coil", p.project.id);
+    let coil = coil_owned.as_str();
+    let fan_owned = format!("urn:pid:{}:entity:fan", p.project.id);
+    let fan = fan_owned.as_str();
+    let room_owned = format!("urn:pid:{}:entity:zone-1", p.project.id);
+    let room = room_owned.as_str();
+    let air_space_owned = format!("urn:pid:{}:entity:zone-air-space", p.project.id);
+    let air_space = air_space_owned.as_str();
     assert!(a
         .containers
         .iter()
@@ -74,11 +79,12 @@ fn projects_graph_and_reports_unmapped() {
         .find(|entity| entity.source_id.ends_with(":vav"))
         .unwrap();
     assert_eq!(terminal.class_iri, format!("{BRICK_NS}VAV"));
-    assert!(a
-        .entities
-        .iter()
-        .any(|entity| entity.source_id == air_space
-            && entity.class_iri == format!("{REC_NS}HVACZone")));
+    assert!(
+        a.entities
+            .iter()
+            .any(|entity| entity.source_id == air_space
+                && entity.class_iri == format!("{REC_NS}Zone"))
+    );
     assert!(a.containers.iter().any(
         |container| container.source_id == ahu && container.members.contains(&coil.to_string())
     ));
@@ -89,37 +95,30 @@ fn projects_graph_and_reports_unmapped() {
             && relation.predicate_iri == format!("{BRICK_NS}hasPart")
             && relation.target_id == coil));
     assert!(a
-        .relationships
+        .leaf_flows
         .iter()
-        .any(|relation| relation.source_id == coil
-            && relation.predicate_iri == format!("{BRICK_NS}feeds")
-            && relation.target_id == fan));
-    let vav_damper = "urn:pid:reference-vav:entity:vav-damper";
+        .any(|flow| flow.source_id == coil && flow.target_id == fan));
+    let vav_damper_owned = format!("urn:pid:{}:entity:vav-damper", p.project.id);
+    let vav_damper = vav_damper_owned.as_str();
     let mapped_flow = a
-        .relationships
+        .leaf_flows
         .iter()
-        .find(|relation| {
-            relation.source_id == fan
-                && relation.predicate_iri == format!("{BRICK_NS}feeds")
-                && relation.target_id == vav_damper
-        })
+        .find(|relation| relation.source_id == fan && relation.target_id == vav_damper)
         .unwrap();
     assert!(mapped_flow
         .source_ids
         .iter()
         .any(|id| id.ends_with(":supply-air-out")));
     assert!(a
-        .relationships
+        .leaf_flows
         .iter()
-        .any(|relation| relation.source_id == air_space
-            && relation.predicate_iri == format!("{BRICK_NS}feeds")
-            && relation.target_id.ends_with(":return-air-damper")));
+        .any(|flow| flow.source_id == air_space && flow.target_id.ends_with(":return-air-damper")));
     assert!(a
         .relationships
         .iter()
         .any(|relation| relation.source_id == room
             && relation.target_id == air_space
-            && relation.predicate_iri == format!("{REC_NS}includes")));
+            && relation.predicate_iri == format!("{REC_NS}hasPart")));
     let brick = s223_rdf::Graph::new().unwrap();
     brick
         .load_turtle(include_str!("../../../ontology/brick/Brick-only-1.5.0.ttl"))
@@ -163,7 +162,9 @@ fn projects_graph_and_reports_unmapped() {
         .map(|relation| relation.predicate_iri.as_str())
         .collect::<std::collections::BTreeSet<_>>()
     {
-        if predicate == format!("{REC_NS}includes") {
+        if predicate == format!("{REC_NS}includes")
+            || predicate == format!("{BRICK_NS}hasSubstance")
+        {
             continue;
         }
         let result = brick
@@ -192,7 +193,7 @@ fn projects_graph_and_reports_unmapped() {
     let generic = pid_model::compile(&p).unwrap();
     remove_predicate(
         &generic,
-        "urn:pid:reference-vav:entity:vav",
+        &format!("urn:pid:{}:entity:vav", p.project.id),
         &format!("{APP_NS}equipmentTemplate"),
     );
     let generic_projection = generate(&generic, &p).unwrap();
@@ -203,13 +204,13 @@ fn projects_graph_and_reports_unmapped() {
             .find(|entity| entity.source_id.ends_with(":vav"))
             .unwrap()
             .class_iri,
-        format!("{BRICK_NS}Terminal_Unit")
+        format!("{BRICK_NS}VAV")
     );
 
     let unknown_domain = pid_model::compile(&p).unwrap();
     remove_predicate(
         &unknown_domain,
-        "urn:pid:reference-vav:entity:zone-air-space",
+        &format!("urn:pid:{}:entity:zone-air-space", p.project.id),
         &format!("{}hasDomain", s223_rdf::S223_NS),
     );
     let unknown_projection = generate(&unknown_domain, &p).unwrap();
@@ -234,7 +235,8 @@ fn multiple_types_never_choose_arbitrary_presentation_identity() {
     ))
     .unwrap();
     let graph = pid_model::compile(&project).unwrap();
-    let source = "urn:pid:reference-vav:entity:fan";
+    let source_owned = format!("urn:pid:{}:entity:fan", project.project.id);
+    let source = source_owned.as_str();
     let rdf_type = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
     graph
         .add_iri(source, rdf_type, &format!("{}Equipment", s223_rdf::S223_NS))

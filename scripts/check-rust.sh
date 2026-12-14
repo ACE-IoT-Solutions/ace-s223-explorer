@@ -10,6 +10,8 @@ fi
 python3 scripts/check-core-dependencies.py
 cargo fmt --all --check
 cargo test --workspace --release --locked
-cargo run --release -p pid-model --bin export-types -- --check
-cargo run --release -p s223-wasm --bin export-artifact-types -- --check
+cargo run --release --locked -p pid-model --bin export-types -- --check
+cargo run --release --locked -p pid-model --bin export-editor-types -- --check
+cargo run --release --locked -p s223-wasm --bin export-artifact-types -- --check
+cargo run --release --locked -p s223-g36 --bin export-g36-types -- --check
 cargo check --workspace --target wasm32-unknown-unknown --locked

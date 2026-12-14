@@ -61,9 +61,10 @@ pub struct SystemFrame {
 pub(super) fn frames(
     graph: &Graph,
     symbols: &[Symbol],
+    independent: bool,
 ) -> Result<Vec<SystemFrame>, Vec<Diagnostic>> {
     let query = format!(
-        "SELECT ?system ?member ?assembly ?label WHERE {{ ?system a <{ns}System>; <{ns}hasMember> ?member. FILTER NOT EXISTS {{ ?system <{app}sourceProject> ?source }} OPTIONAL {{ ?system <{app}assemblyEquipment> ?assembly }} OPTIONAL {{ ?system <http://www.w3.org/2000/01/rdf-schema#label> ?label }} }}",
+        "SELECT ?system ?member ?assembly ?label WHERE {{ ?system a <{ns}System>; <{ns}hasMember> ?member. FILTER NOT EXISTS {{ ?system <{app}projectRoot> true }} OPTIONAL {{ ?system <{app}assemblyEquipment> ?assembly }} OPTIONAL {{ ?system <http://www.w3.org/2000/01/rdf-schema#label> ?label }} }}",
         ns = s223_rdf::S223_NS, app = pid_model::APP_NS
     );
     let QueryResults::Solutions(rows) = graph
@@ -120,6 +121,7 @@ pub(super) fn frames(
         labels.insert(owner.clone(), symbol.label.clone());
         physical.insert(owner, format!("{}{}", s223_rdf::S223_NS, symbol.kind));
     }
+    let padding = if independent { 64.0 } else { 24.0 };
     let mut result = Vec::new();
     let hidden: BTreeSet<_> = assemblies.values().cloned().collect();
     for (id, direct) in &members {
@@ -151,24 +153,28 @@ pub(super) fn frames(
             .iter()
             .map(|symbol| symbol.x)
             .fold(f64::INFINITY, f64::min)
-            - 24.0;
+            - padding;
         let y = children
             .iter()
             .map(|symbol| symbol.y)
             .fold(f64::INFINITY, f64::min)
-            - 48.0;
+            - if independent { 64.0 } else { 48.0 };
         let label = labels.get(id).cloned().unwrap_or_else(|| id.clone());
         let right = (children
             .iter()
-            .map(|symbol| symbol.x + (14.0 * symbol.label.chars().count() as f64).max(48.0))
+            .map(|symbol| {
+                symbol.x
+                    + ((if independent { 8.0 } else { 14.0 }) * symbol.label.chars().count() as f64)
+                        .max(48.0)
+            })
             .fold(f64::NEG_INFINITY, f64::max)
-            + 24.0)
-            .max(x + 24.0 + 16.0 * label.chars().count() as f64);
+            + padding)
+            .max(x + padding + 16.0 * label.chars().count() as f64);
         let bottom = children
             .iter()
             .map(|symbol| symbol.y + 64.0)
             .fold(f64::NEG_INFINITY, f64::max)
-            + 24.0;
+            + padding;
         result.push(SystemFrame {
             kind: if physical.contains_key(id) {
                 FrameKind::PhysicalAssembly
@@ -190,19 +196,21 @@ pub(super) fn frames(
             height: bottom - y,
         });
     }
-    expand_nested(&mut result)?;
+    expand_nested(&mut result, padding)?;
     for frame in &mut result {
-        frame.boundary_anchors = boundaries::boundary_anchors(graph, frame, symbols, &hidden)?;
+        frame.boundary_anchors =
+            boundaries::boundary_anchors(graph, frame, symbols, &hidden, independent)?;
     }
     Ok(result)
 }
 
-fn expand_nested(frames: &mut [SystemFrame]) -> Result<(), Vec<Diagnostic>> {
+fn expand_nested(frames: &mut [SystemFrame], padding: f64) -> Result<(), Vec<Diagnostic>> {
     fn expand(
         index: usize,
         frames: &mut [SystemFrame],
         visiting: &mut BTreeSet<usize>,
         done: &mut BTreeSet<usize>,
+        padding: f64,
     ) -> Result<(), Vec<Diagnostic>> {
         if done.contains(&index) {
             return Ok(());
@@ -221,13 +229,13 @@ fn expand_nested(frames: &mut [SystemFrame]) -> Result<(), Vec<Diagnostic>> {
             .map(|(child, _)| child)
             .collect();
         for child in children {
-            expand(child, frames, visiting, done)?;
-            let left = frames[index].x.min(frames[child].x - 24.0);
+            expand(child, frames, visiting, done, padding)?;
+            let left = frames[index].x.min(frames[child].x - padding);
             let top = frames[index].y.min(frames[child].y - 48.0);
             let right = (frames[index].x + frames[index].width)
-                .max(frames[child].x + frames[child].width + 24.0);
+                .max(frames[child].x + frames[child].width + padding);
             let bottom = (frames[index].y + frames[index].height)
-                .max(frames[child].y + frames[child].height + 24.0);
+                .max(frames[child].y + frames[child].height + padding);
             frames[index].x = left;
             frames[index].y = top;
             frames[index].width = right - left;
@@ -239,7 +247,7 @@ fn expand_nested(frames: &mut [SystemFrame]) -> Result<(), Vec<Diagnostic>> {
     }
     let mut done = BTreeSet::new();
     for index in 0..frames.len() {
-        expand(index, frames, &mut BTreeSet::new(), &mut done)?;
+        expand(index, frames, &mut BTreeSet::new(), &mut done, padding)?;
     }
     Ok(())
 }
@@ -305,23 +313,48 @@ pub(super) fn snap_boundaries(
     }
 }
 
-pub(super) fn frame_svg(frame: &SystemFrame) -> String {
+pub(super) fn frame_svg(frame: &SystemFrame, lines: &[Line]) -> String {
     let frame_class = if frame.kind == FrameKind::PhysicalAssembly {
         "PhysicalAssembly"
     } else {
         "System"
     };
-    let mut svg = format!("<g id=\"{}\" class=\"{frame_class}\" data-class-iri=\"{}\"><rect x=\"{}\" y=\"{}\" width=\"{}\" height=\"{}\" rx=\"8\" fill=\"#eef5fa\" fill-opacity=\"0.5\" stroke=\"#42647b\" stroke-dasharray=\"8 4\"/><text x=\"{}\" y=\"{}\" font-family=\"sans-serif\" font-size=\"16\">{}</text>", escape_svg(&frame.id), escape_svg(&frame.class_iri), frame.x, frame.y, frame.width, frame.height, frame.x+12.0, frame.y+24.0, escape_svg(&frame.label));
+    let mut svg = format!("<g id=\"{}\" class=\"{frame_class}\" data-class-iri=\"{}\"><rect x=\"{}\" y=\"{}\" width=\"{}\" height=\"{}\" rx=\"8\" fill=\"var(--ace-bg-panel,#F1F5FA)\" fill-opacity=\"0.5\" stroke=\"var(--ace-border-strong,#8993A4)\" stroke-dasharray=\"8 4\"/><text x=\"{}\" y=\"{}\" font-family=\"var(--ace-font-heading,Source Sans 3,sans-serif)\" font-size=\"16\" fill=\"var(--ace-text,#2A2E3C)\">{}</text>", escape_svg(&frame.id), escape_svg(&frame.class_iri), frame.x, frame.y, frame.width, frame.height, frame.x+12.0, frame.y+24.0, escape_svg(&frame.label));
     for anchor in &frame.boundary_anchors {
+        // A mapsTo projection continues the actual connected process medium;
+        // it must not look like an instrument's measurement association.
+        let matches = |cp: &Option<String>| {
+            cp.as_ref().is_some_and(|cp| {
+                cp == &anchor.connection_point_id || anchor.member_connection_point_ids.contains(cp)
+            })
+        };
+        let service = lines.iter().find(|line| {
+            matches(&line.from_connection_point_id) || matches(&line.to_connection_point_id)
+        });
+        let class = escape_svg(
+            service
+                .map(|line| line.line_class.as_str())
+                .unwrap_or("unclassified"),
+        );
+        let medium = escape_svg(
+            service
+                .and_then(|line| line.medium_iri.as_deref())
+                .unwrap_or(""),
+        );
+        let unknown = if service.is_none() {
+            " stroke-dasharray=\"3 3\""
+        } else {
+            ""
+        };
         for path in &anchor.member_paths {
             let points = path
                 .iter()
                 .map(|point| format!("{},{}", point.x, point.y))
                 .collect::<Vec<_>>()
                 .join(" ");
-            svg.push_str(&format!("<polyline class=\"boundary-continuation\" points=\"{points}\" fill=\"none\" stroke=\"#42647b\" stroke-dasharray=\"3 3\"><title>Boundary projection: {}</title></polyline>", escape_svg(&anchor.connection_point_id)));
+            svg.push_str(&format!("<polyline class=\"boundary-continuation {class}\" data-medium-iri=\"{medium}\" points=\"{points}\"{unknown}><title>mapsTo boundary projection: {}</title></polyline>", escape_svg(&anchor.connection_point_id)));
         }
-        svg.push_str(&format!("<circle cx=\"{}\" cy=\"{}\" r=\"4\" fill=\"white\" stroke=\"#42647b\"><title>{}</title></circle>", anchor.x, anchor.y, escape_svg(&anchor.connection_point_id)));
+        svg.push_str(&format!("<circle cx=\"{}\" cy=\"{}\" r=\"4\" fill=\"var(--ace-bg-elevated,#FFFFFF)\" stroke=\"var(--ace-border-strong,#8993A4)\"><title>{}</title></circle>", anchor.x, anchor.y, escape_svg(&anchor.connection_point_id)));
     }
     svg.push_str("</g>");
     svg

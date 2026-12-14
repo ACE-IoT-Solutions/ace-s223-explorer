@@ -1,0 +1,37 @@
+{
+  "lesson-2-asserted-inferred": {
+    "caption": "Derived reference statements from the independent inference run; not additional field observations.",
+    "code": "@prefix entity: <urn:pid:reference-vav:entity:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n\n<urn:pid:reference-vav:port:ahu:supply-air-out> s223:cnx entity:ahu,\n        entity:c5 ;\n    s223:connectsThrough entity:c5 .\n\nentity:ahu s223:connected entity:vav ;\n    s223:connectedThrough entity:c5 ;\n    s223:connectedTo entity:vav .\n\nentity:vav s223:connectedFrom entity:ahu .",
+    "sourcePath": "verification/a13-single-duct-vav-topbraid/inferred.ttl"
+  },
+  "lesson-3-roles-domains": {
+    "caption": "A supply role is distinct from outlet direction and air medium.",
+    "code": "@prefix s223: <http://data.ashrae.org/standard223#> .\n\n<urn:pid:reference-vav:port:ahu:supply-air-out> a s223:ConnectionPoint,\n        s223:OutletConnectionPoint ;\n    s223:hasMedium s223:Fluid-Air ;\n    s223:hasRole s223:Role-Supply .",
+    "sourcePath": "verification/corpus/a13-single-duct-vav-7866e8a8775f.ttl"
+  },
+  "lesson-3-space-zone": {
+    "caption": "Supplemental hot-water plant: PhysicalSpace nesting and a real S223 Zone, distinct from the reference label Office zone.",
+    "code": "@prefix plant: <urn:pid:hot-water-plant:entity:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n\nplant:building s223:contains plant:room .\n\nplant:hvac-zone a s223:Zone ;\n    s223:hasDomainSpace plant:space .\n\nplant:room s223:encloses plant:space .",
+    "sourcePath": "verification/corpus/a13-hot-water-plant-f71f4096e069.ttl"
+  },
+  "lesson-4-shacl-reports": {
+    "caption": "Independent reference SHACL report excerpt: conformance belongs to this graph and check.",
+    "code": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .",
+    "sourcePath": "verification/a13-single-duct-vav-topbraid/report.ttl"
+  },
+  "lesson-5-observation-location": {
+    "caption": "Supplemental hot-water plant: the differential pressure sensor identifies both pump interfaces.",
+    "code": "@prefix plant: <urn:pid:hot-water-plant:entity:> .\n@prefix qudt: <http://qudt.org/schema/qudt/> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n\nplant:dp-sensor s223:hasObservationLocation <urn:pid:hot-water-plant:port:pump:water-out> ;\n    s223:hasReferenceLocation <urn:pid:hot-water-plant:port:pump:water-in> ;\n    s223:observes plant:pump-differential-pressure .\n\nplant:pump-differential-pressure qudt:isDeltaQuantity true .",
+    "sourcePath": "verification/corpus/a13-hot-water-plant-f71f4096e069.ttl"
+  },
+  "lesson-6-points-feeds": {
+    "caption": "A versioned branched example: aggregate AHU-to-VAV flow and a source-linked temperature Point.",
+    "code": "@prefix branch: <urn:pid:branched-air-water:entity:> .\n@prefix brick: <https://brickschema.org/schema/Brick#> .\n\nbranch:ahu a brick:AHU ;\n    brick:feeds branch:vav ;\n    brick:hasPoint branch:supply-temp .\n\nbranch:supply-temp a brick:Supply_Air_Temperature_Sensor .",
+    "sourcePath": "verification/followups/generated-current-checkpoint/branched-air-water/brick.ttl"
+  },
+  "lesson-5-actuation-references": {
+    "caption": "Supplemental hot-water plant: physical actuation and an external BACnet telemetry reference.",
+    "code": "@prefix bacnet: <http://data.ashrae.org/bacnet/2020#> .\n@prefix plant: <urn:pid:hot-water-plant:entity:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n\nplant:leaving-water-temperature s223:hasExternalReference <urn:pid:hot-water-plant:reference:leaving-water-temperature:0> .\n\nplant:valve-actuator s223:actuates plant:valve .\n\n<urn:pid:hot-water-plant:reference:leaving-water-temperature:0> a s223:BACnetExternalReference ;\n    bacnet:device-identifier \"device,1001\" ;\n    bacnet:object-identifier \"analog-input,1\" ;\n    bacnet:property-identifier \"present-value\" .",
+    "sourcePath": "verification/corpus/a13-hot-water-plant-f71f4096e069.ttl"
+  }
+}

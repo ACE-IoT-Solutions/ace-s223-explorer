@@ -1,0 +1,38 @@
+
+Running 2 tests using 1 worker
+
+(node:3905) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/browser/native-brick.spec.ts:3:1 › native Brick diagram collapses actual containers, exposes Points and expands exact members (2.5s)
+  ✘  2 tests/browser/native-brick.spec.ts:29:1 › Brick node labels fit actual rendered bounds for long wide-character names (2.7s)
+
+
+  1) tests/browser/native-brick.spec.ts:29:1 › Brick node labels fit actual rendered bounds for long wide-character names 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 8
+    Received:    -73.22393798828125
+
+      33 |  const field=page.getByRole('complementary',{name:'Selection inspector'}).getByRole('textbox',{name:'Name',exact:true});await field.fill(name);await field.press('Tab');await expect(page.locator('.native-editor-status')).toHaveText('Editor ready');
+      34 |  await page.getByRole('button',{name:'Brick view',exact:true}).click();const svg=page.locator('.brick-diagram-svg');const node=svg.locator('.brick-diagram-node[data-source="urn:pid:reference-vav:entity:ahu"]');await expect(node.locator('.brick-name')).toHaveText(name);
+    > 35 |  const padding=await node.evaluate(node=>{const width=Number(node.querySelector(':scope >rect')!.getAttribute('width'));const text=node.querySelector<SVGGraphicsElement>('.brick-name')!.getBBox();return width-text.x-text.width});expect(padding).toBeGreaterThanOrEqual(8);
+         |                                                                                                                                                                                                                                                      ^
+      36 |  await page.getByRole('button',{name:'Native size',exact:true}).click();await expect(svg).toBeVisible();expect(await node.locator('.brick-name').evaluate(text=>text.getBoundingClientRect().height)).toBeGreaterThanOrEqual(12);
+      37 | });
+      38 |
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/native-brick.spec.ts:35:246
+
+    Error Context: ../../../../../tmp/ace-s223-native-playwright/native-brick-Brick-node-la-66a9f-r-long-wide-character-names/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../tmp/ace-s223-native-playwright/native-brick-Brick-node-la-66a9f-r-long-wide-character-names/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../tmp/ace-s223-native-playwright/native-brick-Brick-node-la-66a9f-r-long-wide-character-names/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/native-brick.spec.ts:29:1 › Brick node labels fit actual rendered bounds for long wide-character names 
+  1 passed (5.7s)

@@ -1,0 +1,86 @@
+<urn:pid:sequence-fan-pressure:entity:ahu-controller> a <https://brickschema.org/schema/Brick#Controller> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "AHU controller" .
+<urn:pid:sequence-fan-pressure:entity:ahu> a <https://brickschema.org/schema/Brick#AHU> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "AHU" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:sequence-fan-pressure:entity:vav-damper> , <urn:pid:sequence-fan-pressure:entity:vav> ;
+	<https://brickschema.org/schema/Brick#hasPart> <urn:pid:sequence-fan-pressure:entity:coil> , <urn:pid:sequence-fan-pressure:entity:fan> , <urn:pid:sequence-fan-pressure:entity:filter> , <urn:pid:sequence-fan-pressure:entity:outdoor-air-damper> , <urn:pid:sequence-fan-pressure:entity:return-air-damper> , <urn:pid:sequence-fan-pressure:entity:valve> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:sequence-fan-pressure:entity:duct-static-pressure> , <urn:pid:sequence-fan-pressure:entity:supply-temp-setpoint> , <urn:pid:sequence-fan-pressure:entity:supply-temp> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> , <https://brickschema.org/schema/Brick#Chilled_Water> .
+<urn:pid:sequence-fan-pressure:entity:chw-pump> a <https://brickschema.org/schema/Brick#Pump> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "CHW pump" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:sequence-fan-pressure:entity:valve> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Chilled_Water> .
+<urn:pid:sequence-fan-pressure:entity:coil> a <https://brickschema.org/schema/Brick#Cooling_Coil> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Chilled water coil" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:sequence-fan-pressure:entity:chw-pump> , <urn:pid:sequence-fan-pressure:entity:fan> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> , <https://brickschema.org/schema/Brick#Chilled_Water> .
+<urn:pid:sequence-fan-pressure:entity:cooling-valve-command> a <https://brickschema.org/schema/Brick#Valve_Position_Command> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Cooling valve command" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:sequence-fan-pressure:entity:duct-static-pressure-setpoint> a <https://brickschema.org/schema/Brick#Static_Pressure_Setpoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Duct static pressure setpoint" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Pressure> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/PA> .
+<urn:pid:sequence-fan-pressure:entity:duct-static-pressure> a <https://brickschema.org/schema/Brick#Supply_Air_Static_Pressure_Sensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Duct static pressure" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Pressure> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/PA> .
+<urn:pid:sequence-fan-pressure:entity:fan-enable-command> a <https://brickschema.org/schema/Brick#Start_Stop_Command> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Fan enable command" .
+<urn:pid:sequence-fan-pressure:entity:fan-speed-command> a <https://brickschema.org/schema/Brick#Fan_Speed_Command> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Fan speed command" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:sequence-fan-pressure:entity:fan> a <https://brickschema.org/schema/Brick#Fan> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply fan" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:sequence-fan-pressure:entity:vav-damper> , <urn:pid:sequence-fan-pressure:entity:vav> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:sequence-fan-pressure:entity:duct-static-pressure-setpoint> , <urn:pid:sequence-fan-pressure:entity:fan-enable-command> , <urn:pid:sequence-fan-pressure:entity:fan-speed-command> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:sequence-fan-pressure:entity:filter> a <https://brickschema.org/schema/Brick#Filter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Filter" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:sequence-fan-pressure:entity:coil> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:sequence-fan-pressure:entity:outdoor-air-damper> a <https://brickschema.org/schema/Brick#Damper> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Outdoor air damper" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:sequence-fan-pressure:entity:filter> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:sequence-fan-pressure:entity:return-air-damper> a <https://brickschema.org/schema/Brick#Damper> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Return air damper" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:sequence-fan-pressure:entity:filter> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:sequence-fan-pressure:entity:supply-temp-setpoint> a <https://brickschema.org/schema/Brick#Supply_Air_Temperature_Setpoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply air temperature setpoint" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:sequence-fan-pressure:entity:supply-temp> a <https://brickschema.org/schema/Brick#Supply_Air_Temperature_Sensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply air temperature" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:sequence-fan-pressure:entity:valve> a <https://brickschema.org/schema/Brick#Valve> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "CHW valve" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:sequence-fan-pressure:entity:coil> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:sequence-fan-pressure:entity:cooling-valve-command> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Chilled_Water> .
+<urn:pid:sequence-fan-pressure:entity:vav-damper> a <https://brickschema.org/schema/Brick#Damper> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "VAV internal damper" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:sequence-fan-pressure:entity:zone-air-space> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:sequence-fan-pressure:entity:vav> a <https://brickschema.org/schema/Brick#VAV> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "VAV box" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:sequence-fan-pressure:entity:zone-air-space> ;
+	<https://brickschema.org/schema/Brick#hasPart> <urn:pid:sequence-fan-pressure:entity:vav-damper> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:sequence-fan-pressure:entity:zone-1> a <https://w3id.org/rec#Space> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Office zone" ;
+	<https://w3id.org/rec#hasPart> <urn:pid:sequence-fan-pressure:entity:zone-air-space> .
+<urn:pid:sequence-fan-pressure:entity:zone-air-space-zone> a <https://w3id.org/rec#HVACZone> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Office air domain zone" ;
+	<https://w3id.org/rec#includes> <urn:pid:sequence-fan-pressure:entity:zone-air-space> .
+<urn:pid:sequence-fan-pressure:entity:zone-air-space> a <https://w3id.org/rec#Zone> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Office air domain" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:sequence-fan-pressure:entity:ahu> , <urn:pid:sequence-fan-pressure:entity:return-air-damper> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> ;
+	<https://w3id.org/rec#isPartOf> <urn:pid:sequence-fan-pressure:entity:zone-1> .

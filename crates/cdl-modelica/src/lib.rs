@@ -3,7 +3,7 @@
 //! Unsupported expressions, arrays and declarations are errors, never silent omissions.
 #![deny(missing_docs)]
 
-use cdl_model::{BlockKind, DataType, Document, Endpoint, Value};
+use cdl_model::{BlockKind, DataType, Dimension, Document, Endpoint, Library, Value};
 use std::collections::BTreeSet;
 
 /// A model cannot be represented by this deliberately bounded writer.
@@ -35,6 +35,11 @@ fn identifier(s: &str) -> Result<&str, Error> {
             "when",
             "for",
             "while",
+            "package",
+            "type",
+            "constant",
+            "annotation",
+            "enumeration",
             "true",
             "false",
         ]
@@ -52,30 +57,108 @@ fn class_name(iri: &str) -> Result<String, Error> {
         return Ok("SupplyAirTemperatureControl".into());
     }
     if iri == "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#editor.LimPID" {
-        return Ok("Buildings.Controls.OBC.CDL.Reals.PID".into());
+        return Err(Error(
+            "private editor LimPID has no Modelica lowering".into(),
+        ));
     }
-    // CDL standard classes use an absolute IRI whose final fragment/path is qualified Modelica.
-    let tail = iri.rsplit(['#', '/']).next().unwrap_or(iri);
+    const S231: &str = "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.";
+    let tail = iri
+        .strip_prefix(S231)
+        .map(|path| format!("Buildings.Controls.OBC.CDL.{path}"))
+        .unwrap_or_else(|| iri.rsplit(['#', '/', ':']).next().unwrap_or(iri).to_owned());
     for part in tail.split('.') {
         identifier(part)?;
     }
     if tail.is_empty() {
         return Err(Error("empty class name".into()));
     }
-    Ok(tail.into())
+    Ok(tail)
 }
-fn dtype(t: &DataType) -> Result<&'static str, Error> {
+fn elementary_class_name(iri: &str) -> Result<String, Error> {
+    let name = class_name(iri)?;
+    if !name.starts_with("Buildings.Controls.OBC.CDL.") {
+        return Err(Error(format!(
+            "elementary implementation is not a pinned S231 CDL class: {iri}"
+        )));
+    }
+    Ok(name)
+}
+fn enum_name(iri: &str) -> Result<String, Error> {
+    const S231_TYPES: &str = "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.";
+    if let Some(path) = iri.strip_prefix(S231_TYPES) {
+        let qualified = format!("Buildings.Controls.OBC.CDL.{path}");
+        for part in path.split('.') {
+            identifier(part)?;
+        }
+        return Ok(qualified);
+    }
+    let tail = iri.rsplit(['#', '/', ':']).next().unwrap_or(iri);
+    let name = tail.rsplit('.').next().unwrap_or(tail);
+    identifier(name)?;
+    Ok(name.to_owned())
+}
+fn dtype(t: &DataType) -> Result<String, Error> {
     match t {
-        DataType::Real => Ok("Real"),
-        DataType::Integer => Ok("Integer"),
-        DataType::Boolean => Ok("Boolean"),
-        DataType::String => Ok("String"),
-        _ => Err(Error(
-            "enumerations require an explicit Modelica type mapping".into(),
+        DataType::Real => Ok("Real".into()),
+        DataType::Integer => Ok("Integer".into()),
+        DataType::Boolean => Ok("Boolean".into()),
+        DataType::String => Err(Error(
+            "String requires a supported Modelica connector class".into(),
         )),
+        DataType::Enumeration(id) => enum_name(&id.0),
     }
 }
-fn literal(v: &Value) -> Result<String, Error> {
+fn safe_expr(expr: &str) -> Result<&str, Error> {
+    let mut stack = Vec::new();
+    for c in expr.chars() {
+        if !(c.is_ascii_alphanumeric()
+            || c == '_'
+            || c == ' '
+            || c == '\t'
+            || ".,+-*/^()[]<>=".contains(c))
+        {
+            return Err(Error("unsupported expression token".into()));
+        }
+        match c {
+            '(' | '[' => stack.push(c),
+            ')' if stack.pop() != Some('(') => {
+                return Err(Error("unbalanced expression delimiters".into()));
+            }
+            ']' if stack.pop() != Some('[') => {
+                return Err(Error("unbalanced expression delimiters".into()));
+            }
+            _ => {}
+        }
+    }
+    if !stack.is_empty() || expr.trim().is_empty() {
+        return Err(Error("invalid Modelica expression".into()));
+    }
+    Ok(expr.trim())
+}
+fn assignment_type<'a>(library: &'a Library, class_id: &str, name: &str) -> Option<&'a DataType> {
+    library
+        .classes
+        .get(class_id)?
+        .parameters
+        .iter()
+        .find(|p| p.name == name)
+        .map(|p| &p.data_type)
+}
+fn dimensions(dims: &[Dimension]) -> Result<String, Error> {
+    if dims.is_empty() {
+        return Ok(String::new());
+    }
+    let parts: Result<Vec<_>, Error> = dims
+        .iter()
+        .map(|d| match d {
+            Dimension::Size(n) if *n > 0 => Ok(n.to_string()),
+            Dimension::Size(_) => Err(Error("array dimensions must be positive".into())),
+            Dimension::Expr(e) => Ok(safe_expr(e)?.to_owned()),
+        })
+        .collect();
+    Ok(format!("[{}]", parts?.join(", ")))
+}
+fn literal(v: &Value, library: &Library, expected: Option<&DataType>) -> Result<String, Error> {
     match v {
         Value::Real(v) if v.is_finite() => Ok(format!("{v:?}")),
         Value::Integer(v) => Ok(v.to_string()),
@@ -88,19 +171,86 @@ fn literal(v: &Value) -> Result<String, Error> {
                 .replace('\r', "\\r")
                 .replace('\t', "\\t")
         )),
-        _ => Err(Error(
-            "non-finite numbers, expressions, arrays and enum values require explicit lowering"
-                .into(),
-        )),
+        Value::Enum(member) => {
+            identifier(member)?;
+            if let Some(DataType::Enumeration(id)) = expected {
+                let decl = library
+                    .enumerations
+                    .get(id)
+                    .ok_or_else(|| Error(format!("missing enum declaration: {id}")))?;
+                if !decl.members.iter().any(|m| m == member) {
+                    return Err(Error(format!("{member} is not a member of enum {id}")));
+                }
+                return Ok(format!("{}.{}", enum_name(&id.0)?, member));
+            }
+            let matches: Vec<_> = library
+                .enumerations
+                .values()
+                .filter(|e| e.members.iter().any(|m| m == member))
+                .collect();
+            match matches.as_slice() {
+                [e] => Ok(format!("{}.{}", enum_name(&e.id.0)?, member)),
+                [] => Err(Error(format!("unknown enum member: {member}"))),
+                _ => Err(Error(format!("ambiguous enum member: {member}"))),
+            }
+        }
+        Value::Array(values) => {
+            let items: Result<Vec<_>, Error> = values
+                .iter()
+                .map(|v| literal(v, library, expected))
+                .collect();
+            Ok(format!("{{{}}}", items?.join(", ")))
+        }
+        Value::Expr(expr) => Ok(safe_expr(expr)?.into()),
+        _ => Err(Error("non-finite numbers require explicit lowering".into())),
     }
 }
 fn endpoint(e: &Endpoint) -> Result<String, Error> {
-    identifier(&e.connector)?;
+    let connector = endpoint_connector(&e.connector)?;
     match &e.instance {
-        Some(i) => Ok(format!("{}.{}", identifier(i)?, e.connector)),
-        None => Ok(e.connector.clone()),
+        Some(i) => Ok(format!("{}.{}", identifier(i)?, connector)),
+        None => Ok(connector),
     }
 }
+fn endpoint_connector(text: &str) -> Result<String, Error> {
+    if let Some((name, indices)) = text.split_once('[') {
+        identifier(name)?;
+        let indices = indices
+            .strip_suffix(']')
+            .ok_or_else(|| Error("invalid indexed connector".into()))?;
+        let parts: Vec<_> = indices.split(',').collect();
+        if parts.is_empty()
+            || parts
+                .iter()
+                .any(|x| !matches!(x.trim().parse::<usize>(), Ok(v) if v > 0))
+        {
+            return Err(Error(
+                "connector indices must be positive integer literals".into(),
+            ));
+        }
+        Ok(format!(
+            "{}[{}]",
+            name,
+            parts.iter().map(|x| x.trim()).collect::<Vec<_>>().join(",")
+        ))
+    } else {
+        Ok(identifier(text)?.into())
+    }
+}
+fn connector_class(t: &DataType, direction: &str) -> Result<String, Error> {
+    let scalar = match t {
+        DataType::Real => "Real",
+        DataType::Boolean => "Boolean",
+        DataType::Integer | DataType::Enumeration(_) => "Integer",
+        DataType::String => return Err(Error("String connectors unsupported".into())),
+    };
+    Ok(format!(
+        "Buildings.Controls.OBC.CDL.Interfaces.{scalar}{direction}"
+    ))
+}
+mod units;
+use units::attributes;
+mod temperature;
 
 /// Write the root composite and reachable local composite dependencies as Modelica blocks.
 ///
@@ -138,16 +288,35 @@ pub fn to_modelica(document: &Document) -> Result<String, Error> {
         }
     }
     let mut names = BTreeSet::new();
-    let mut output = String::from("within;\n");
+    let mut output = String::from("within;\npackage S223Generated\n\n");
+    for enumeration in document.library.enumerations.values() {
+        if enumeration
+            .id
+            .0
+            .starts_with("http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.")
+        {
+            continue;
+        }
+        if enumeration.members.is_empty() {
+            return Err(Error(format!("empty enumeration: {}", enumeration.id)));
+        }
+        let name = enum_name(&enumeration.id.0)?;
+        let members: Result<Vec<_>, Error> = enumeration
+            .members
+            .iter()
+            .map(|m| {
+                identifier(m)?;
+                Ok(m.clone())
+            })
+            .collect();
+        output.push_str(&format!(
+            "  type {name} = enumeration({});\n",
+            members?.join(", ")
+        ));
+    }
     for id in needed {
         let class = &document.library.classes[id.as_str()];
         if class.kind == BlockKind::Elementary {
-            continue;
-        }
-        if class.kind == BlockKind::Extension
-            && id == "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#editor.LimPID"
-        {
-            // This known editor alias lowers to the published Buildings CDL class in Modelica.
             continue;
         }
         if class.kind != BlockKind::Composite {
@@ -166,41 +335,51 @@ pub fn to_modelica(document: &Document) -> Result<String, Error> {
         }
         output.push_str(&format!("block {name}\n"));
         for p in &class.parameters {
-            if !p.dimensions.is_empty() {
-                return Err(Error("array parameters unsupported".into()));
-            }
             output.push_str(&format!(
-                "  parameter {} {}",
+                "  parameter {} {}{}{}",
                 dtype(&p.data_type)?,
-                identifier(&p.name)?
+                identifier(&p.name)?,
+                dimensions(&p.dimensions)?,
+                attributes(&p.units, &p.name, !p.dimensions.is_empty(), &p.data_type)?
             ));
             if let Some(v) = &p.default {
-                output.push_str(&format!(" = {}", literal(v)?));
+                output.push_str(&format!(
+                    " = {}",
+                    literal(v, &document.library, Some(&p.data_type))?
+                ));
             }
             output.push_str(";\n");
         }
-        if !class.constants.is_empty() {
-            return Err(Error(
-                "constant declarations require explicit lowering".into(),
+        for p in &class.constants {
+            let value = p
+                .default
+                .as_ref()
+                .ok_or_else(|| Error(format!("constant {} lacks a value", p.name)))?;
+            output.push_str(&format!(
+                "  constant {} {}{}{} = {};\n",
+                dtype(&p.data_type)?,
+                identifier(&p.name)?,
+                dimensions(&p.dimensions)?,
+                attributes(&p.units, &p.name, !p.dimensions.is_empty(), &p.data_type)?,
+                literal(value, &document.library, Some(&p.data_type))?
             ));
         }
         for p in class.inputs.iter().chain(&class.outputs) {
-            if !p.dimensions.is_empty() {
-                return Err(Error("array connectors unsupported".into()));
-            }
             let direction = match p.direction {
                 cdl_model::Direction::Input => "Input",
                 cdl_model::Direction::Output => "Output",
             };
-            let scalar_type = dtype(&p.data_type)?;
-            if scalar_type == "String" {
-                return Err(Error(
-                    "String connectors require an explicit connector class".into(),
-                ));
-            }
+            let connector_type = connector_class(&p.data_type, direction)?;
             output.push_str(&format!(
-                "  Modelica.Blocks.Interfaces.{scalar_type}{direction} {};\n",
-                identifier(&p.name)?
+                "  {connector_type} {}{}{};\n",
+                identifier(&p.name)?,
+                dimensions(&p.dimensions)?,
+                attributes(
+                    &temperature::public_units(p, id == document.root.class.0)?,
+                    &p.name,
+                    !p.dimensions.is_empty(),
+                    &p.data_type,
+                )?
             ));
         }
         let body = class
@@ -214,12 +393,30 @@ pub fn to_modelica(document: &Document) -> Result<String, Error> {
             let bindings: Result<Vec<_>, Error> = i
                 .assignments
                 .iter()
-                .map(|a| Ok(format!("{} = {}", identifier(&a.name)?, literal(&a.value)?)))
+                .map(|a| {
+                    Ok(format!(
+                        "{} = {}",
+                        identifier(&a.name)?,
+                        literal(
+                            &a.value,
+                            &document.library,
+                            assignment_type(&document.library, &i.class.0, &a.name)
+                        )?
+                    ))
+                })
                 .collect();
             let bindings = bindings?;
             output.push_str(&format!(
                 "  {} {}{};\n",
-                class_name(&i.class.0)?,
+                match document.library.classes.get(&i.class).map(|c| c.kind) {
+                    Some(BlockKind::Elementary) => elementary_class_name(&i.class.0)?,
+                    Some(BlockKind::Composite) => class_name(&i.class.0)?,
+                    _ =>
+                        return Err(Error(format!(
+                            "instance class has no supported lowering: {}",
+                            i.class
+                        ))),
+                },
                 identifier(&i.name)?,
                 if bindings.is_empty() {
                     String::new()
@@ -230,6 +427,12 @@ pub fn to_modelica(document: &Document) -> Result<String, Error> {
         }
         output.push_str("equation\n");
         for wire in &body.connections {
+            if id == document.root.class.0 {
+                if let Some(equation) = temperature::connection(class, wire)? {
+                    output.push_str(&format!("  {equation};\n"));
+                    continue;
+                }
+            }
             output.push_str(&format!(
                 "  connect({}, {});\n",
                 endpoint(&wire.a)?,
@@ -238,47 +441,9 @@ pub fn to_modelica(document: &Document) -> Result<String, Error> {
         }
         output.push_str(&format!("end {name};\n\n"));
     }
+    output.push_str("  annotation(uses(Buildings(version=\"15.0.0\")));\nend S223Generated;\n");
     Ok(output)
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-    use cdl_model::*;
-    fn document() -> Document {
-        let mut class = BlockClass::new("https://example.org/Test", BlockKind::Composite);
-        class
-            .inputs
-            .push(Connector::new("u", Direction::Input, DataType::Real));
-        class
-            .outputs
-            .push(Connector::new("y", Direction::Output, DataType::Real));
-        class.body.as_mut().unwrap().connections.push(Connection {
-            a: Endpoint::boundary("u"),
-            b: Endpoint::boundary("y"),
-            meta: Meta::default(),
-        });
-        let mut library = Library::default();
-        library.classes.insert(class.id.clone(), class);
-        Document {
-            library,
-            root: Instance::new("root", "https://example.org/Test"),
-        }
-    }
-    #[test]
-    fn emits_connected_composite() {
-        let result = to_modelica(&document()).unwrap();
-        assert!(result.contains("connect(u, y);"));
-        assert!(result.contains("end Test;"));
-    }
-    #[test]
-    fn rejects_injection_and_unsupported_literals() {
-        assert!(identifier("x); end Test;").is_err());
-        assert!(literal(&Value::Expr("1+2".into())).is_err());
-        assert!(literal(&Value::Real(f64::NAN)).is_err());
-        assert_eq!(
-            literal(&Value::String("a\"\nb".into())).unwrap(),
-            "\"a\\\"\\nb\""
-        );
-    }
-}
+mod tests;

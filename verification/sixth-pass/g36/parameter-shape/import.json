@@ -1,0 +1,129 @@
+{
+  "sourceInstanceSha256": "0a3c87ea147fd14f5f37e2fcfab1af79c244bc26ed7936768ed2ba5a40ab3fee",
+  "coreSha256": "0069e3a0c257ab6822a0a0c503089436aeefd37e790ca25bcb0651e700590e9b",
+  "parameters": {
+    "root.season": {
+      "$kind": "component",
+      "name": "season",
+      "type": {
+        "name": "ParameterShapeFixture.Season",
+        "restriction": "type",
+        "elements": [
+          {
+            "$kind": "extends",
+            "baseClass": "enumeration"
+          },
+          {
+            "$kind": "component",
+            "name": "Heating"
+          },
+          {
+            "$kind": "component",
+            "name": "Cooling"
+          }
+        ],
+        "source": {
+          "filename": "/Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-g36/tests/fixtures/ParameterShapeFixture.mo",
+          "lineStart": 4,
+          "columnStart": 3,
+          "lineEnd": 4,
+          "columnEnd": 46
+        }
+      },
+      "modifiers": "Season.Heating",
+      "value": {
+        "binding": {
+          "$kind": "enum",
+          "name": "Season.Heating",
+          "index": 1
+        }
+      },
+      "prefixes": {
+        "variability": "parameter"
+      }
+    },
+    "root.weights": {
+      "$kind": "component",
+      "name": "weights",
+      "type": "Real",
+      "dims": {
+        "absyn": [
+          "2"
+        ],
+        "typed": [
+          "2"
+        ]
+      },
+      "modifiers": "{1.0, 2.0}",
+      "value": {
+        "binding": [
+          1,
+          2
+        ]
+      },
+      "prefixes": {
+        "variability": "parameter"
+      }
+    },
+    "root.scale": {
+      "$kind": "component",
+      "name": "scale",
+      "type": "Real",
+      "modifiers": "2",
+      "value": {
+        "binding": 2
+      },
+      "prefixes": {
+        "variability": "parameter"
+      }
+    },
+    "root.scaled": {
+      "$kind": "component",
+      "name": "scaled",
+      "type": "Real",
+      "dims": {
+        "absyn": [
+          "2"
+        ],
+        "typed": [
+          "2"
+        ]
+      },
+      "modifiers": "scale*weights",
+      "value": {
+        "binding": {
+          "$kind": "binary_op",
+          "lhs": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "scale"
+              }
+            ]
+          },
+          "op": "*",
+          "rhs": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "weights"
+              }
+            ]
+          }
+        },
+        "value": [
+          2,
+          4
+        ]
+      },
+      "prefixes": {
+        "variability": "parameter"
+      }
+    }
+  },
+  "effectiveParameters": {},
+  "primitiveAssignments": {},
+  "sources": {
+    "ParameterShapeFixture.mo": "847f545bd8e4ede97e861d218abdd4335f22c3401337e83d0475791bbc4329dc"
+  }
+}

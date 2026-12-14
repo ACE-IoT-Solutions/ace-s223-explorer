@@ -1,0 +1,1004 @@
+{
+  "@context": {
+    "S231": "http://data.ashrae.org/S231#",
+    "ace": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#",
+    "q": "http://qudt.org/vocab/quantitykind#",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "unit": "http://qudt.org/vocab/unit#"
+  },
+  "@graph": [
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control",
+      "@type": "urn:ace:s223-cdl:GeneratedControl",
+      "S231:hasInput": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_mixed_2dair_2dpi_u_m"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_mixed_2dair_2dpi_u_s"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_outdoor_2dabove_2dfreeze_u"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_outdoor_2dfavorable_u1"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_outdoor_2dfavorable_u2"
+        }
+      ],
+      "S231:hasInstance": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_mixed_2dair_2dpi_u_m"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_mixed_2dair_2dpi_u_s"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_outdoor_2dabove_2dfreeze_u"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_outdoor_2dfavorable_u1"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_outdoor_2dfavorable_u2"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_outdoor_2dselect_y"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_relief_2dfollow_y"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_return_2dcomplement_y"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_outdoor_2dselect_y"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_relief_2dfollow_y"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_return_2dcomplement_y"
+        }
+      ]
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.f_mixed_2dair_2dpi_u_m",
+      "@type": "S231:RealInput",
+      "S231:description": "Measurement input signal",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.u_m"
+        }
+      ],
+      "S231:label": "u_m",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Temperature"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/DEG_C"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.f_mixed_2dair_2dpi_u_s",
+      "@type": "S231:RealInput",
+      "S231:description": "Setpoint input signal",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.u_s"
+        }
+      ],
+      "S231:label": "u_s",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Temperature"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/DEG_C"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.f_outdoor_2dabove_2dfreeze_u",
+      "@type": "S231:RealInput",
+      "S231:description": "Input to be compared against the threshold",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dabove_2dfreeze.u"
+        }
+      ],
+      "S231:label": "u",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Temperature"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/DEG_C"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.f_outdoor_2dfavorable_u1",
+      "@type": "S231:RealInput",
+      "S231:description": "First input u1",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dfavorable.u1"
+        }
+      ],
+      "S231:label": "u1",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Temperature"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/DEG_C"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.f_outdoor_2dfavorable_u2",
+      "@type": "S231:RealInput",
+      "S231:description": "Second input u2",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dfavorable.u2"
+        }
+      ],
+      "S231:label": "u2",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Temperature"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/DEG_C"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.f_outdoor_2dselect_y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Output with u1 if u2 is true, else u3",
+      "S231:label": "y",
+      "ace:required": false,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/DimensionlessRatio"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.f_relief_2dfollow_y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Product of the parameter times the input",
+      "S231:label": "y",
+      "ace:required": false,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/DimensionlessRatio"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.f_return_2dcomplement_y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Sum of the parameter and the input",
+      "S231:label": "y",
+      "ace:required": false,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/DimensionlessRatio"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_economizer_2denable.u1",
+      "@type": "S231:BooleanInput",
+      "S231:description": "Input signal for logical 'and'",
+      "S231:label": "u1",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_economizer_2denable.u2",
+      "@type": "S231:BooleanInput",
+      "S231:description": "Input signal for logical 'and'",
+      "S231:label": "u2",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_economizer_2denable.y",
+      "@type": "S231:BooleanOutput",
+      "S231:description": "Outputs true if u1 and u2 are both true",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dselect.u2"
+        }
+      ],
+      "S231:label": "y",
+      "ace:required": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_economizer_2denable",
+      "@type": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.And",
+      "S231:hasInput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_economizer_2denable.u1"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_economizer_2denable.u2"
+        }
+      ],
+      "S231:hasInstance": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_economizer_2denable.u1"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_economizer_2denable.u2"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_economizer_2denable.y"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_economizer_2denable.y"
+        }
+      ]
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_minimum_2doutdoor.y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Constant output signal",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dselect.u3"
+        }
+      ],
+      "S231:label": "y",
+      "ace:required": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_minimum_2doutdoor.k",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 0.2
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_minimum_2doutdoor",
+      "@type": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.Constant",
+      "S231:hasInstance": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_minimum_2doutdoor.y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_minimum_2doutdoor.k"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_minimum_2doutdoor.y"
+        }
+      ],
+      "S231:hasParameter": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_minimum_2doutdoor.k"
+        }
+      ]
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.u_m",
+      "@type": "S231:RealInput",
+      "S231:description": "Measurement input signal",
+      "S231:label": "u_m",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.u_s",
+      "@type": "S231:RealInput",
+      "S231:description": "Setpoint input signal",
+      "S231:label": "u_s",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Actuator output signal",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dselect.u1"
+        }
+      ],
+      "S231:label": "y",
+      "ace:required": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.Ti",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 300.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.controllerType",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Types.SimpleController"
+      },
+      "S231:value": {
+        "@type": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#EnumerationMember",
+        "@value": "PI"
+      }
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.k",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 0.1
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.r",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 1.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.reverseActing",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Boolean"
+      },
+      "S231:value": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.yMax",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 1.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.yMin",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 0.2
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi",
+      "@type": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.PID",
+      "S231:hasInput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.u_m"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.u_s"
+        }
+      ],
+      "S231:hasInstance": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.u_m"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.u_s"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.Ti"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.controllerType"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.k"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.r"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.reverseActing"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.yMax"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.yMin"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.y"
+        }
+      ],
+      "S231:hasParameter": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.Ti"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.controllerType"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.k"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.r"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.reverseActing"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.yMax"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi.yMin"
+        }
+      ]
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_negate_2doutdoor.u",
+      "@type": "S231:RealInput",
+      "S231:description": "Input to be multiplied with gain",
+      "S231:label": "u",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_negate_2doutdoor.y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Product of the parameter times the input",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_return_2dcomplement.u"
+        }
+      ],
+      "S231:label": "y",
+      "ace:required": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_negate_2doutdoor.k",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": -1.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_negate_2doutdoor",
+      "@type": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter",
+      "S231:hasInput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_negate_2doutdoor.u"
+        }
+      ],
+      "S231:hasInstance": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_negate_2doutdoor.u"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_negate_2doutdoor.y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_negate_2doutdoor.k"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_negate_2doutdoor.y"
+        }
+      ],
+      "S231:hasParameter": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_negate_2doutdoor.k"
+        }
+      ]
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dabove_2dfreeze.u",
+      "@type": "S231:RealInput",
+      "S231:description": "Input to be compared against the threshold",
+      "S231:label": "u",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dabove_2dfreeze.y",
+      "@type": "S231:BooleanOutput",
+      "S231:description": "Outputs true if u is greater than the threshold with hysteresis",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_economizer_2denable.u2"
+        }
+      ],
+      "S231:label": "y",
+      "ace:required": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dabove_2dfreeze.h",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 0.5
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dabove_2dfreeze.t",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 5.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dabove_2dfreeze",
+      "@type": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.GreaterThreshold",
+      "S231:hasInput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dabove_2dfreeze.u"
+        }
+      ],
+      "S231:hasInstance": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dabove_2dfreeze.u"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dabove_2dfreeze.y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dabove_2dfreeze.h"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dabove_2dfreeze.t"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dabove_2dfreeze.y"
+        }
+      ],
+      "S231:hasParameter": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dabove_2dfreeze.h"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dabove_2dfreeze.t"
+        }
+      ]
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dfavorable.u1",
+      "@type": "S231:RealInput",
+      "S231:description": "First input u1",
+      "S231:label": "u1",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dfavorable.u2",
+      "@type": "S231:RealInput",
+      "S231:description": "Second input u2",
+      "S231:label": "u2",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dfavorable.y",
+      "@type": "S231:BooleanOutput",
+      "S231:description": "Outputs true if u1 is less than u2",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_economizer_2denable.u1"
+        }
+      ],
+      "S231:label": "y",
+      "ace:required": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dfavorable.h",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 0.5
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dfavorable",
+      "@type": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Less",
+      "S231:hasInput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dfavorable.u1"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dfavorable.u2"
+        }
+      ],
+      "S231:hasInstance": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dfavorable.u1"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dfavorable.u2"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dfavorable.y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dfavorable.h"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dfavorable.y"
+        }
+      ],
+      "S231:hasParameter": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dfavorable.h"
+        }
+      ]
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dselect.u1",
+      "@type": "S231:RealInput",
+      "S231:description": "Input u1",
+      "S231:label": "u1",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dselect.u2",
+      "@type": "S231:BooleanInput",
+      "S231:description": "Boolean switch input signal, if true, y=u1, else y=u3",
+      "S231:label": "u2",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dselect.u3",
+      "@type": "S231:RealInput",
+      "S231:description": "Input u3",
+      "S231:label": "u3",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dselect.y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Output with u1 if u2 is true, else u3",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_outdoor_2dselect_y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_negate_2doutdoor.u"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_relief_2dfollow.u"
+        }
+      ],
+      "S231:label": "y",
+      "ace:required": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dselect",
+      "@type": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Switch",
+      "S231:hasInput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dselect.u1"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dselect.u2"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dselect.u3"
+        }
+      ],
+      "S231:hasInstance": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dselect.u1"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dselect.u2"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dselect.u3"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dselect.y"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dselect.y"
+        }
+      ]
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_relief_2dfollow.u",
+      "@type": "S231:RealInput",
+      "S231:description": "Input to be multiplied with gain",
+      "S231:label": "u",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_relief_2dfollow.y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Product of the parameter times the input",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_relief_2dfollow_y"
+        }
+      ],
+      "S231:label": "y",
+      "ace:required": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_relief_2dfollow.k",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 1.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_relief_2dfollow",
+      "@type": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter",
+      "S231:hasInput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_relief_2dfollow.u"
+        }
+      ],
+      "S231:hasInstance": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_relief_2dfollow.u"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_relief_2dfollow.y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_relief_2dfollow.k"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_relief_2dfollow.y"
+        }
+      ],
+      "S231:hasParameter": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_relief_2dfollow.k"
+        }
+      ]
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_return_2dcomplement.u",
+      "@type": "S231:RealInput",
+      "S231:description": "Input to be added to the parameter",
+      "S231:label": "u",
+      "ace:required": true
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_return_2dcomplement.y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Sum of the parameter and the input",
+      "S231:isConnectedTo": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_return_2dcomplement_y"
+        }
+      ],
+      "S231:label": "y",
+      "ace:required": false
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_return_2dcomplement.p",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Real"
+      },
+      "S231:value": 1.0
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_return_2dcomplement",
+      "@type": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.AddParameter",
+      "S231:hasInput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_return_2dcomplement.u"
+        }
+      ],
+      "S231:hasInstance": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_return_2dcomplement.u"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_return_2dcomplement.y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_return_2dcomplement.p"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_return_2dcomplement.y"
+        }
+      ],
+      "S231:hasParameter": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_return_2dcomplement.p"
+        }
+      ]
+    },
+    {
+      "@id": "urn:ace:s223-cdl:GeneratedControl",
+      "@type": "S231:CompositeBlock",
+      "S231:containsBlock": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_economizer_2denable"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_minimum_2doutdoor"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_mixed_2dair_2dpi"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_negate_2doutdoor"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dabove_2dfreeze"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dfavorable"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_outdoor_2dselect"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_relief_2dfollow"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.instance.f_return_2dcomplement"
+        }
+      ],
+      "S231:hasInput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_mixed_2dair_2dpi_u_m"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_mixed_2dair_2dpi_u_s"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_outdoor_2dabove_2dfreeze_u"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_outdoor_2dfavorable_u1"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_outdoor_2dfavorable_u2"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_outdoor_2dselect_y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_relief_2dfollow_y"
+        },
+        {
+          "@id": "urn:ace:s223-cdl:GeneratedControl.f_return_2dcomplement_y"
+        }
+      ]
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_mixed_2dair_2dpi_u_m",
+      "@type": "S231:RealInput",
+      "S231:description": "Measurement input signal",
+      "S231:label": "u_m",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Temperature"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/DEG_C"
+      }
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_mixed_2dair_2dpi_u_s",
+      "@type": "S231:RealInput",
+      "S231:description": "Setpoint input signal",
+      "S231:label": "u_s",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Temperature"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/DEG_C"
+      }
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_outdoor_2dabove_2dfreeze_u",
+      "@type": "S231:RealInput",
+      "S231:description": "Input to be compared against the threshold",
+      "S231:label": "u",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Temperature"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/DEG_C"
+      }
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_outdoor_2dfavorable_u1",
+      "@type": "S231:RealInput",
+      "S231:description": "First input u1",
+      "S231:label": "u1",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Temperature"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/DEG_C"
+      }
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_outdoor_2dfavorable_u2",
+      "@type": "S231:RealInput",
+      "S231:description": "Second input u2",
+      "S231:label": "u2",
+      "ace:required": true,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/Temperature"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/DEG_C"
+      }
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_outdoor_2dselect_y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Output with u1 if u2 is true, else u3",
+      "S231:label": "y",
+      "ace:required": false,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/DimensionlessRatio"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      }
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_relief_2dfollow_y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Product of the parameter times the input",
+      "S231:label": "y",
+      "ace:required": false,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/DimensionlessRatio"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      }
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control.f_return_2dcomplement_y",
+      "@type": "S231:RealOutput",
+      "S231:description": "Sum of the parameter and the input",
+      "S231:label": "y",
+      "ace:required": false,
+      "qudt:hasQuantityKind": {
+        "@id": "http://qudt.org/vocab/quantitykind/DimensionlessRatio"
+      },
+      "qudt:hasUnit": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      }
+    }
+  ],
+  "ace:rootBlock": {
+    "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.control"
+  }
+}

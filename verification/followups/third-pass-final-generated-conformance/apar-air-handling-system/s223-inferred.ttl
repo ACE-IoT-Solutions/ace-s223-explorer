@@ -1,0 +1,401 @@
+<urn:pid:apar-air-handling-system:entity:c4> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:entity:c4" .
+<urn:pid:apar-air-handling-system:entity:half-deadband> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:entity:half deadband" .
+<urn:pid:apar-air-handling-system:port:ahu:chilled-water-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:ahu:chilled water out" .
+<urn:pid:apar-air-handling-system:entity:mixing-box> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:mixing-box:return-in> .
+<urn:pid:apar-air-handling-system:port:mixing-box:return-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:mixing box:return in" .
+<urn:pid:apar-air-handling-system:entity:outdoor-air-damper> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:outdoor-air-damper:air-out> .
+<urn:pid:apar-air-handling-system:entity:valve> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:valve:water-out> .
+<urn:pid:apar-air-handling-system:entity:heating-air> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:coil:air-in> .
+<urn:pid:apar-air-handling-system:entity:mixing-box> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:mixing-box:outside-in> .
+<urn:pid:apar-air-handling-system:entity:c7> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:coil:water-in> .
+<urn:pid:apar-air-handling-system:entity:coil> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:coil:air-out> .
+<urn:pid:apar-air-handling-system:entity:c5> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:vav:air-in> .
+<urn:pid:apar-air-handling-system:entity:c8> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:ahu:chilled-water-out> .
+<urn:pid:apar-air-handling-system:port:chw-pump:water-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:apar-air-handling-system:entity:c8> .
+<urn:pid:apar-air-handling-system:control-signal:heating-pi:f_y> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:control signal:heating pi:f_y" .
+<urn:pid:apar-air-handling-system:port:ahu:hot-water-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:apar-air-handling-system:entity:heating-supply> .
+<urn:pid:apar-air-handling-system:port:filter:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:filter> .
+<urn:pid:apar-air-handling-system:port:filter:air-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:apar-air-handling-system:entity:c2> .
+<urn:pid:apar-air-handling-system:port:zone-air-space:exhaust-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:zone-air-space> .
+<urn:pid:apar-air-handling-system:entity:vav> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:vav:air-in> .
+<urn:pid:apar-air-handling-system:port:chw-pump:water-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:chw pump:water in" .
+<urn:pid:apar-air-handling-system:entity:heating-return> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:entity:heating return" .
+<urn:pid:apar-air-handling-system:entity:c11> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:entity:c11" .
+<urn:pid:apar-air-handling-system:entity:negative-deadband> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:entity:negative deadband" .
+<urn:pid:apar-air-handling-system:entity:heating-valve> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:heating-valve:water-out> .
+<urn:pid:apar-air-handling-system:port:heating-pump:water-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:heating-pump> .
+<urn:pid:apar-air-handling-system:port:coil:air-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:apar-air-handling-system:entity:c4> .
+<urn:pid:apar-air-handling-system:port:heating-valve:water-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:heating-valve> .
+<urn:pid:apar-air-handling-system:port:mixing-box:mixed-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:mixing-box> .
+<urn:pid:apar-air-handling-system:port:return-air-damper:air-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:apar-air-handling-system:entity:c9> .
+<urn:pid:apar-air-handling-system:port:heating-pump:water-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:apar-air-handling-system:entity:heating-supply> .
+<urn:pid:apar-air-handling-system:port:zone-air-space:supply-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:zone-air-space> .
+<urn:pid:apar-air-handling-system:entity:c7> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:entity:c7" .
+<urn:pid:apar-air-handling-system:entity:cooling-limit> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:entity:cooling limit" .
+<urn:pid:apar-air-handling-system:port:chw-pump:water-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:chw pump:water out" .
+<urn:pid:apar-air-handling-system:entity:heating-coil> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:heating-coil:water-in> .
+<urn:pid:apar-air-handling-system:entity:heating-valve-coil> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:heating-coil:water-in> .
+<urn:pid:apar-air-handling-system:entity:coil> <http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-HeatTransfer> .
+<urn:pid:apar-air-handling-system:port:vav:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:vav:air out" .
+<urn:pid:apar-air-handling-system:entity:heating-coil> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:heating-coil:air-out> .
+<urn:pid:apar-air-handling-system:port:heating-pump:water-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:heating pump:water out" .
+<urn:pid:apar-air-handling-system:entity:heating-valve> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:heating-valve:water-in> .
+<urn:pid:apar-air-handling-system:entity:c9> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:return-air-damper:air-out> .
+<urn:pid:apar-air-handling-system:entity:vav> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:vav:air-out> .
+<urn:pid:apar-air-handling-system:port:zone-air-space:return-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:zone air space:return out" .
+<urn:pid:apar-air-handling-system:port:ahu:outdoor-air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:ahu> .
+<urn:pid:apar-air-handling-system:port:heating-coil:water-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:heating coil:water in" .
+<urn:pid:apar-air-handling-system:port:ahu:supply-air-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:apar-air-handling-system:entity:c5> .
+<urn:pid:apar-air-handling-system:port:coil:water-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:coil> .
+<urn:pid:apar-air-handling-system:port:vav:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:vav> .
+<urn:pid:apar-air-handling-system:port:vav:air-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:apar-air-handling-system:entity:c10> .
+<urn:pid:apar-air-handling-system:port:heating-coil:water-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:heating-coil> .
+<urn:pid:apar-air-handling-system:port:ahu:chilled-water-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:apar-air-handling-system:entity:c6> .
+<urn:pid:apar-air-handling-system:port:heating-coil:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:heating-coil> .
+<urn:pid:apar-air-handling-system:port:heating-pump:water-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:apar-air-handling-system:entity:heating-return> .
+<urn:pid:apar-air-handling-system:entity:c8> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:entity:c8" .
+<urn:pid:apar-air-handling-system:port:outdoor-air-damper:air-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:apar-air-handling-system:entity:c1> .
+<urn:pid:apar-air-handling-system:control-signal:cooling-pi:f_y> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:control signal:cooling pi:f_y" .
+<urn:pid:apar-air-handling-system:entity:c1> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:entity:c1" .
+<urn:pid:apar-air-handling-system:port:coil:water-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:coil> .
+<urn:pid:apar-air-handling-system:port:ahu:hot-water-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:ahu:hot water in" .
+<urn:pid:apar-air-handling-system:port:return-air-damper:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:return air damper:air in" .
+<urn:pid:apar-air-handling-system:entity:c9> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:mixing-box:return-in> .
+<urn:pid:apar-air-handling-system:port:coil:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:coil> .
+<urn:pid:apar-air-handling-system:port:fan:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:fan> .
+<urn:pid:apar-air-handling-system:entity:heating-valve-coil> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:entity:heating valve coil" .
+<urn:pid:apar-air-handling-system:port:ahu:hot-water-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:ahu:hot water out" .
+<urn:pid:apar-air-handling-system:port:ahu:hot-water-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:ahu> .
+<urn:pid:apar-air-handling-system:entity:c2> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:entity:c2" .
+<urn:pid:apar-air-handling-system:entity:ahu> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:ahu:supply-air-out> .
+<urn:pid:apar-air-handling-system:entity:ahu> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:ahu:hot-water-out> .
+<urn:pid:apar-air-handling-system:port:vav:air-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:apar-air-handling-system:entity:c5> .
+<urn:pid:apar-air-handling-system:port:mixing-box:return-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:apar-air-handling-system:entity:c9> .
+<urn:pid:apar-air-handling-system:entity:heating-pi> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:entity:heating pi" .
+<urn:pid:apar-air-handling-system:entity:heating-pump> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:heating-pump:water-in> .
+<urn:pid:apar-air-handling-system:entity:c1> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:outdoor-air-damper:air-out> .
+<urn:pid:apar-air-handling-system:entity:c3> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:filter:air-out> .
+<urn:pid:apar-air-handling-system:port:outdoor-air-damper:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:outdoor air damper:air in" .
+<urn:pid:apar-air-handling-system:port:fan:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:fan:air in" .
+<urn:pid:apar-air-handling-system:entity:heating-return> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:heating-pump:water-in> .
+<urn:pid:apar-air-handling-system:port:filter:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:filter> .
+<urn:pid:apar-air-handling-system:port:filter:air-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:apar-air-handling-system:entity:c3> .
+<urn:pid:apar-air-handling-system:port:ahu:outdoor-air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:ahu:outdoor air in" .
+<urn:pid:apar-air-handling-system:entity:c6> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:chw-pump:water-out> .
+<urn:pid:apar-air-handling-system:port:zone-air-space:supply-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:apar-air-handling-system:entity:c10> .
+<urn:pid:apar-air-handling-system:port:valve:water-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:valve> .
+<urn:pid:apar-air-handling-system:port:mixing-box:outside-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:mixing-box> .
+<urn:pid:apar-air-handling-system:entity:cooling-setpoint-block> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:entity:cooling setpoint block" .
+<urn:pid:apar-air-handling-system:port:outdoor-air-damper:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:outdoor air damper:air out" .
+<urn:pid:apar-air-handling-system:port:heating-valve:water-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:heating valve:water in" .
+<urn:pid:apar-air-handling-system:port:mixing-box:return-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:mixing-box> .
+<urn:pid:apar-air-handling-system:port:valve:water-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:apar-air-handling-system:entity:c7> .
+<urn:pid:apar-air-handling-system:port:fan:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:fan> .
+<urn:pid:apar-air-handling-system:port:ahu:return-air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:ahu> .
+<urn:pid:apar-air-handling-system:port:coil:air-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:apar-air-handling-system:entity:heating-air> .
+<urn:pid:apar-air-handling-system:entity:heating-air> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:heating-coil:air-out> .
+<urn:pid:apar-air-handling-system:entity:vav-damper> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:vav-damper:air-out> .
+<urn:pid:apar-air-handling-system:port:return-air-damper:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:return-air-damper> .
+<urn:pid:apar-air-handling-system:entity:sat-deadband> <http://data.ashrae.org/standard223#hasAspect> <http://data.ashrae.org/standard223#Aspect-Deadband> .
+<urn:pid:apar-air-handling-system:port:zone-air-space:return-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:apar-air-handling-system:entity:c11> .
+<urn:pid:apar-air-handling-system:entity:heating-coil> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:heating-coil:air-in> .
+<urn:pid:apar-air-handling-system:entity:heating-coil> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:heating-coil:water-out> .
+<urn:pid:apar-air-handling-system:entity:chw-pump> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:chw-pump:water-in> .
+<urn:pid:apar-air-handling-system:entity:ahu> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:ahu:outdoor-air-in> .
+<urn:pid:apar-air-handling-system:port:return-air-damper:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:return air damper:air out" .
+<urn:pid:apar-air-handling-system:port:ahu:supply-air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:ahu:supply air out" .
+<urn:pid:apar-air-handling-system:entity:zone-air-space> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:zone-air-space:supply-in> .
+<urn:pid:apar-air-handling-system:port:ahu:chilled-water-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:ahu> .
+<urn:pid:apar-air-handling-system:port:heating-coil:air-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:apar-air-handling-system:entity:c3> .
+<urn:pid:apar-air-handling-system:entity:heating-coil> <http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-HeatTransfer> .
+<urn:pid:apar-air-handling-system:port:outdoor-air-damper:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:outdoor-air-damper> .
+<urn:pid:apar-air-handling-system:port:heating-valve:water-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:apar-air-handling-system:entity:heating-valve-coil> .
+<urn:pid:apar-air-handling-system:entity:c4> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:fan:air-in> .
+<urn:pid:apar-air-handling-system:port:coil:water-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:apar-air-handling-system:entity:c7> .
+<urn:pid:apar-air-handling-system:entity:c5> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:ahu:supply-air-out> .
+<urn:pid:apar-air-handling-system:port:zone-air-space:supply-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:zone air space:supply in" .
+<urn:pid:apar-air-handling-system:port:filter:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:filter:air in" .
+<urn:pid:apar-air-handling-system:control-signal:negative-deadband:f_y> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:control signal:negative deadband:f_y" .
+<urn:pid:apar-air-handling-system:port:zone-air-space:exhaust-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:zone air space:exhaust out" .
+<urn:pid:apar-air-handling-system:port:fan:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:fan:air out" .
+<urn:pid:apar-air-handling-system:port:valve:water-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:valve> .
+<urn:pid:apar-air-handling-system:port:mixing-box:outside-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:mixing box:outside in" .
+<urn:pid:apar-air-handling-system:entity:ahu> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:ahu:chilled-water-out> .
+<urn:pid:apar-air-handling-system:entity:ahu> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:ahu:return-air-in> .
+<urn:pid:apar-air-handling-system:port:vav-damper:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:vav damper:air out" .
+<urn:pid:apar-air-handling-system:port:heating-coil:water-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:heating coil:water out" .
+<urn:pid:apar-air-handling-system:entity:heating-supply> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:entity:heating supply" .
+<urn:pid:apar-air-handling-system:port:heating-valve:water-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:heating valve:water out" .
+<urn:pid:apar-air-handling-system:entity:zone-air-space> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:zone-air-space:return-out> .
+<urn:pid:apar-air-handling-system:port:vav-damper:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:vav damper:air in" .
+<urn:pid:apar-air-handling-system:port:coil:water-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:coil:water in" .
+<urn:pid:apar-air-handling-system:entity:zone-air-space> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:zone-air-space:exhaust-out> .
+<urn:pid:apar-air-handling-system:entity:fan> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:fan:air-in> .
+<urn:pid:apar-air-handling-system:entity:chw-pump> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:chw-pump:water-out> .
+<urn:pid:apar-air-handling-system:entity:ahu> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:ahu:chilled-water-in> .
+<urn:pid:apar-air-handling-system:entity:coil> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:coil:water-in> .
+<urn:pid:apar-air-handling-system:entity:ahu> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:ahu:hot-water-in> .
+<urn:pid:apar-air-handling-system:entity:filter> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:filter:air-out> .
+<urn:pid:apar-air-handling-system:port:ahu:return-air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:ahu:return air in" .
+<urn:pid:apar-air-handling-system:entity:heating-pump> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:heating-pump:water-out> .
+<urn:pid:apar-air-handling-system:entity:heating-supply> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:ahu:hot-water-in> .
+<urn:pid:apar-air-handling-system:entity:minimum-outdoor-command> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:entity:minimum outdoor command" .
+<urn:pid:apar-air-handling-system:port:chw-pump:water-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:chw-pump> .
+<urn:pid:apar-air-handling-system:entity:heating-valve-coil> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:heating-valve:water-out> .
+<urn:pid:apar-air-handling-system:entity:cooling-pi> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:entity:cooling pi" .
+<urn:pid:apar-air-handling-system:entity:c8> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:chw-pump:water-in> .
+<urn:pid:apar-air-handling-system:port:valve:water-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:valve:water in" .
+<urn:pid:apar-air-handling-system:entity:return-air-damper> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:return-air-damper:air-out> .
+<urn:pid:apar-air-handling-system:entity:c10> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:zone-air-space:supply-in> .
+<urn:pid:apar-air-handling-system:entity:c2> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:mixing-box:mixed-out> .
+<urn:pid:apar-air-handling-system:port:heating-pump:water-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:heating-pump> .
+<urn:pid:apar-air-handling-system:port:ahu:hot-water-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:apar-air-handling-system:entity:heating-return> .
+<urn:pid:apar-air-handling-system:port:zone-air-space:return-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:zone-air-space> .
+<urn:pid:apar-air-handling-system:entity:c9> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:entity:c9" .
+<urn:pid:apar-air-handling-system:entity:c7> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:valve:water-out> .
+<urn:pid:apar-air-handling-system:port:coil:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:coil> .
+<urn:pid:apar-air-handling-system:port:vav:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:vav> .
+<urn:pid:apar-air-handling-system:port:heating-coil:water-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:apar-air-handling-system:entity:heating-valve-coil> .
+<urn:pid:apar-air-handling-system:entity:c3> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:heating-coil:air-in> .
+<urn:pid:apar-air-handling-system:port:heating-coil:water-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:heating-coil> .
+<urn:pid:apar-air-handling-system:entity:filter> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:filter:air-in> .
+<urn:pid:apar-air-handling-system:port:coil:water-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:coil:water out" .
+<urn:pid:apar-air-handling-system:port:coil:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:coil:air out" .
+<urn:pid:apar-air-handling-system:entity:vav-damper> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:vav-damper:air-in> .
+<urn:pid:apar-air-handling-system:port:vav-damper:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:vav-damper> .
+<urn:pid:apar-air-handling-system:port:heating-coil:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:heating-coil> .
+<urn:pid:apar-air-handling-system:entity:return-air-damper> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:return-air-damper:air-in> .
+<urn:pid:apar-air-handling-system:port:valve:water-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:valve:water out" .
+<urn:pid:apar-air-handling-system:entity:fan> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:fan:air-out> .
+<urn:pid:apar-air-handling-system:entity:c10> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:vav:air-out> .
+<urn:pid:apar-air-handling-system:port:mixing-box:mixed-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:mixing box:mixed out" .
+<urn:pid:apar-air-handling-system:entity:c2> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:filter:air-in> .
+<urn:pid:apar-air-handling-system:entity:c4> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:coil:air-out> .
+<urn:pid:apar-air-handling-system:entity:c11> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:ahu:return-air-in> .
+<urn:pid:apar-air-handling-system:port:mixing-box:mixed-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:apar-air-handling-system:entity:c2> .
+<urn:pid:apar-air-handling-system:port:filter:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:filter:air out" .
+<urn:pid:apar-air-handling-system:entity:c5> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:entity:c5" .
+<urn:pid:apar-air-handling-system:entity:c10> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:entity:c10" .
+<urn:pid:apar-air-handling-system:control-signal:half-deadband:f_y> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:control signal:half deadband:f_y" .
+<urn:pid:apar-air-handling-system:port:ahu:chilled-water-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:apar-air-handling-system:entity:c8> .
+<urn:pid:apar-air-handling-system:port:fan:air-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:apar-air-handling-system:entity:c4> .
+<urn:pid:apar-air-handling-system:port:return-air-damper:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:return-air-damper> .
+<urn:pid:apar-air-handling-system:port:vav:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:vav:air in" .
+<urn:pid:apar-air-handling-system:port:outdoor-air-damper:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:outdoor-air-damper> .
+<urn:pid:apar-air-handling-system:entity:c6> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:ahu:chilled-water-in> .
+<urn:pid:apar-air-handling-system:port:heating-coil:air-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:apar-air-handling-system:entity:heating-air> .
+<urn:pid:apar-air-handling-system:port:chw-pump:water-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:apar-air-handling-system:entity:c6> .
+<urn:pid:apar-air-handling-system:entity:c1> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:mixing-box:outside-in> .
+<urn:pid:apar-air-handling-system:entity:heating-air> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:entity:heating air" .
+<urn:pid:apar-air-handling-system:port:heating-coil:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:heating coil:air out" .
+<urn:pid:apar-air-handling-system:entity:heating-limit> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:entity:heating limit" .
+<urn:pid:apar-air-handling-system:entity:coil> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:coil:air-in> .
+<urn:pid:apar-air-handling-system:port:mixing-box:outside-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:apar-air-handling-system:entity:c1> .
+<urn:pid:apar-air-handling-system:entity:coil> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:coil:water-out> .
+<urn:pid:apar-air-handling-system:port:ahu:chilled-water-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:ahu:chilled water in" .
+<urn:pid:apar-air-handling-system:entity:c11> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:zone-air-space:return-out> .
+<urn:pid:apar-air-handling-system:entity:heating-supply> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:heating-pump:water-out> .
+<urn:pid:apar-air-handling-system:port:ahu:supply-air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:ahu> .
+<urn:pid:apar-air-handling-system:entity:heating-return> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:ahu:hot-water-out> .
+<urn:pid:apar-air-handling-system:entity:c3> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:entity:c3" .
+<urn:pid:apar-air-handling-system:port:ahu:chilled-water-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:ahu> .
+<urn:pid:apar-air-handling-system:port:ahu:hot-water-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:ahu> .
+<urn:pid:apar-air-handling-system:port:heating-valve:water-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:heating-valve> .
+<urn:pid:apar-air-handling-system:entity:mixing-box> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:mixing-box:mixed-out> .
+<urn:pid:apar-air-handling-system:entity:valve> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:valve:water-in> .
+<urn:pid:apar-air-handling-system:port:ahu:return-air-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:apar-air-handling-system:entity:c11> .
+<urn:pid:apar-air-handling-system:port:heating-coil:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:heating coil:air in" .
+<urn:pid:apar-air-handling-system:port:chw-pump:water-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:chw-pump> .
+<urn:pid:apar-air-handling-system:entity:c6> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:entity:c6" .
+<urn:pid:apar-air-handling-system:entity:heating-setpoint-block> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:entity:heating setpoint block" .
+<urn:pid:apar-air-handling-system:port:coil:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:coil:air in" .
+<urn:pid:apar-air-handling-system:entity:outdoor-air-damper> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:port:outdoor-air-damper:air-in> .
+<urn:pid:apar-air-handling-system:port:vav-damper:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:apar-air-handling-system:entity:vav-damper> .
+<urn:pid:apar-air-handling-system:port:heating-pump:water-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:apar air handling system:port:heating pump:water in" .
+<urn:pid:apar-air-handling-system:port:ahu:return-air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:c11> .
+<urn:pid:apar-air-handling-system:port:ahu:supply-air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:ahu> .
+<urn:pid:apar-air-handling-system:port:outdoor-air-damper:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:outdoor-air-damper> .
+<urn:pid:apar-air-handling-system:entity:heating-supply> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:apar-air-handling-system:entity:heating-pump> .
+<urn:pid:apar-air-handling-system:port:heating-coil:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:heating-coil> .
+<urn:pid:apar-air-handling-system:port:ahu:hot-water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:ahu> .
+<urn:pid:apar-air-handling-system:entity:vav> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:apar-air-handling-system:entity:c10> .
+<urn:pid:apar-air-handling-system:entity:c9> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:apar-air-handling-system:entity:mixing-box> .
+<urn:pid:apar-air-handling-system:port:heating-pump:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:heating-pump> .
+<urn:pid:apar-air-handling-system:entity:heating-air> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:apar-air-handling-system:entity:coil> .
+<urn:pid:apar-air-handling-system:entity:c11> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:apar-air-handling-system:entity:zone-air-space> .
+<urn:pid:apar-air-handling-system:port:filter:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:c2> .
+<urn:pid:apar-air-handling-system:entity:c2> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:apar-air-handling-system:entity:mixing-box> .
+<urn:pid:apar-air-handling-system:entity:valve> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:apar-air-handling-system:entity:c7> .
+<urn:pid:apar-air-handling-system:port:chw-pump:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:chw-pump> .
+<urn:pid:apar-air-handling-system:entity:zone-air-space> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:apar-air-handling-system:entity:c10> .
+<urn:pid:apar-air-handling-system:port:return-air-damper:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:return-air-damper> .
+<urn:pid:apar-air-handling-system:port:outdoor-air-damper:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:outdoor-air-damper> .
+<urn:pid:apar-air-handling-system:entity:ahu> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:apar-air-handling-system:entity:c6> .
+<urn:pid:apar-air-handling-system:port:ahu:supply-air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:c5> .
+<urn:pid:apar-air-handling-system:entity:vav> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:apar-air-handling-system:entity:c5> .
+<urn:pid:apar-air-handling-system:port:mixing-box:mixed-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:mixing-box> .
+<urn:pid:apar-air-handling-system:entity:mixing-box> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:apar-air-handling-system:entity:c9> .
+<urn:pid:apar-air-handling-system:entity:c3> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:apar-air-handling-system:entity:filter> .
+<urn:pid:apar-air-handling-system:port:ahu:chilled-water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:c6> .
+<urn:pid:apar-air-handling-system:port:return-air-damper:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:c9> .
+<urn:pid:apar-air-handling-system:port:coil:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:coil> .
+<urn:pid:apar-air-handling-system:port:chw-pump:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:chw-pump> .
+<urn:pid:apar-air-handling-system:entity:c4> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:apar-air-handling-system:entity:fan> .
+<urn:pid:apar-air-handling-system:port:mixing-box:outside-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:c1> .
+<urn:pid:apar-air-handling-system:entity:ahu> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:apar-air-handling-system:entity:heating-return> .
+<urn:pid:apar-air-handling-system:entity:c6> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:apar-air-handling-system:entity:chw-pump> .
+<urn:pid:apar-air-handling-system:port:vav-damper:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:vav-damper> .
+<urn:pid:apar-air-handling-system:port:ahu:chilled-water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:ahu> .
+<urn:pid:apar-air-handling-system:port:heating-coil:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:heating-air> .
+<urn:pid:apar-air-handling-system:port:ahu:chilled-water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:ahu> .
+<urn:pid:apar-air-handling-system:port:coil:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:c4> .
+<urn:pid:apar-air-handling-system:entity:heating-return> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:apar-air-handling-system:entity:ahu> .
+<urn:pid:apar-air-handling-system:port:ahu:outdoor-air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:ahu> .
+<urn:pid:apar-air-handling-system:port:chw-pump:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:c8> .
+<urn:pid:apar-air-handling-system:port:zone-air-space:return-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:zone-air-space> .
+<urn:pid:apar-air-handling-system:entity:heating-return> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:apar-air-handling-system:entity:heating-pump> .
+<urn:pid:apar-air-handling-system:entity:c7> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:apar-air-handling-system:entity:valve> .
+<urn:pid:apar-air-handling-system:port:heating-coil:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:heating-coil> .
+<urn:pid:apar-air-handling-system:entity:heating-coil> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:apar-air-handling-system:entity:c3> .
+<urn:pid:apar-air-handling-system:port:outdoor-air-damper:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:c1> .
+<urn:pid:apar-air-handling-system:port:vav:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:c10> .
+<urn:pid:apar-air-handling-system:entity:coil> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:apar-air-handling-system:entity:heating-air> .
+<urn:pid:apar-air-handling-system:entity:filter> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:apar-air-handling-system:entity:c2> .
+<urn:pid:apar-air-handling-system:entity:heating-air> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:apar-air-handling-system:entity:heating-coil> .
+<urn:pid:apar-air-handling-system:port:mixing-box:outside-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:mixing-box> .
+<urn:pid:apar-air-handling-system:port:fan:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:c4> .
+<urn:pid:apar-air-handling-system:port:heating-valve:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:heating-valve> .
+<urn:pid:apar-air-handling-system:entity:fan> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:apar-air-handling-system:entity:c4> .
+<urn:pid:apar-air-handling-system:port:zone-air-space:return-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:c11> .
+<urn:pid:apar-air-handling-system:entity:coil> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:apar-air-handling-system:entity:c7> .
+<urn:pid:apar-air-handling-system:entity:chw-pump> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:apar-air-handling-system:entity:c6> .
+<urn:pid:apar-air-handling-system:entity:c1> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:apar-air-handling-system:entity:mixing-box> .
+<urn:pid:apar-air-handling-system:port:zone-air-space:supply-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:c10> .
+<urn:pid:apar-air-handling-system:port:zone-air-space:supply-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:zone-air-space> .
+<urn:pid:apar-air-handling-system:entity:c3> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:apar-air-handling-system:entity:heating-coil> .
+<urn:pid:apar-air-handling-system:port:heating-pump:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:heating-pump> .
+<urn:pid:apar-air-handling-system:port:coil:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:heating-air> .
+<urn:pid:apar-air-handling-system:entity:heating-coil> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:apar-air-handling-system:entity:heating-air> .
+<urn:pid:apar-air-handling-system:entity:heating-valve> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:apar-air-handling-system:entity:heating-valve-coil> .
+<urn:pid:apar-air-handling-system:entity:c11> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:apar-air-handling-system:entity:ahu> .
+<urn:pid:apar-air-handling-system:port:filter:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:filter> .
+<urn:pid:apar-air-handling-system:entity:c1> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:apar-air-handling-system:entity:outdoor-air-damper> .
+<urn:pid:apar-air-handling-system:entity:ahu> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:apar-air-handling-system:entity:c11> .
+<urn:pid:apar-air-handling-system:port:heating-coil:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:heating-coil> .
+<urn:pid:apar-air-handling-system:entity:c5> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:apar-air-handling-system:entity:ahu> .
+<urn:pid:apar-air-handling-system:port:vav:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:c5> .
+<urn:pid:apar-air-handling-system:port:mixing-box:mixed-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:c2> .
+<urn:pid:apar-air-handling-system:entity:c10> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:apar-air-handling-system:entity:vav> .
+<urn:pid:apar-air-handling-system:port:valve:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:c7> .
+<urn:pid:apar-air-handling-system:port:valve:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:valve> .
+<urn:pid:apar-air-handling-system:entity:mixing-box> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:apar-air-handling-system:entity:c1> .
+<urn:pid:apar-air-handling-system:port:filter:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:filter> .
+<urn:pid:apar-air-handling-system:port:valve:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:valve> .
+<urn:pid:apar-air-handling-system:port:heating-pump:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:heating-return> .
+<urn:pid:apar-air-handling-system:entity:chw-pump> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:apar-air-handling-system:entity:c8> .
+<urn:pid:apar-air-handling-system:entity:heating-valve-coil> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:apar-air-handling-system:entity:heating-coil> .
+<urn:pid:apar-air-handling-system:port:vav-damper:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:vav-damper> .
+<urn:pid:apar-air-handling-system:entity:heating-valve-coil> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:apar-air-handling-system:entity:heating-valve> .
+<urn:pid:apar-air-handling-system:entity:coil> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:apar-air-handling-system:entity:c4> .
+<urn:pid:apar-air-handling-system:entity:c6> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:apar-air-handling-system:entity:ahu> .
+<urn:pid:apar-air-handling-system:port:heating-coil:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:heating-valve-coil> .
+<urn:pid:apar-air-handling-system:entity:c10> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:apar-air-handling-system:entity:zone-air-space> .
+<urn:pid:apar-air-handling-system:entity:ahu> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:apar-air-handling-system:entity:c8> .
+<urn:pid:apar-air-handling-system:port:coil:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:coil> .
+<urn:pid:apar-air-handling-system:port:ahu:hot-water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:ahu> .
+<urn:pid:apar-air-handling-system:entity:c4> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:apar-air-handling-system:entity:coil> .
+<urn:pid:apar-air-handling-system:port:heating-coil:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:heating-coil> .
+<urn:pid:apar-air-handling-system:port:vav:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:vav> .
+<urn:pid:apar-air-handling-system:port:coil:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:coil> .
+<urn:pid:apar-air-handling-system:entity:c8> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:apar-air-handling-system:entity:chw-pump> .
+<urn:pid:apar-air-handling-system:port:fan:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:fan> .
+<urn:pid:apar-air-handling-system:entity:c7> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:apar-air-handling-system:entity:coil> .
+<urn:pid:apar-air-handling-system:entity:ahu> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:apar-air-handling-system:entity:heating-supply> .
+<urn:pid:apar-air-handling-system:entity:mixing-box> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:apar-air-handling-system:entity:c2> .
+<urn:pid:apar-air-handling-system:entity:ahu> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:apar-air-handling-system:entity:c5> .
+<urn:pid:apar-air-handling-system:entity:zone-air-space> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:apar-air-handling-system:entity:c11> .
+<urn:pid:apar-air-handling-system:entity:heating-pump> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:apar-air-handling-system:entity:heating-return> .
+<urn:pid:apar-air-handling-system:entity:c5> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:apar-air-handling-system:entity:vav> .
+<urn:pid:apar-air-handling-system:port:ahu:chilled-water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:c8> .
+<urn:pid:apar-air-handling-system:port:heating-valve:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:heating-valve-coil> .
+<urn:pid:apar-air-handling-system:entity:filter> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:apar-air-handling-system:entity:c3> .
+<urn:pid:apar-air-handling-system:entity:c2> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:apar-air-handling-system:entity:filter> .
+<urn:pid:apar-air-handling-system:port:heating-pump:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:heating-supply> .
+<urn:pid:apar-air-handling-system:port:coil:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:coil> .
+<urn:pid:apar-air-handling-system:port:chw-pump:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:c6> .
+<urn:pid:apar-air-handling-system:port:coil:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:c7> .
+<urn:pid:apar-air-handling-system:entity:heating-pump> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:apar-air-handling-system:entity:heating-supply> .
+<urn:pid:apar-air-handling-system:entity:heating-coil> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:apar-air-handling-system:entity:heating-valve-coil> .
+<urn:pid:apar-air-handling-system:port:return-air-damper:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:return-air-damper> .
+<urn:pid:apar-air-handling-system:port:zone-air-space:exhaust-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:zone-air-space> .
+<urn:pid:apar-air-handling-system:port:mixing-box:return-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:c9> .
+<urn:pid:apar-air-handling-system:port:heating-coil:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:c3> .
+<urn:pid:apar-air-handling-system:port:mixing-box:return-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:mixing-box> .
+<urn:pid:apar-air-handling-system:entity:outdoor-air-damper> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:apar-air-handling-system:entity:c1> .
+<urn:pid:apar-air-handling-system:port:ahu:hot-water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:heating-supply> .
+<urn:pid:apar-air-handling-system:entity:heating-supply> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:apar-air-handling-system:entity:ahu> .
+<urn:pid:apar-air-handling-system:entity:c9> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:apar-air-handling-system:entity:return-air-damper> .
+<urn:pid:apar-air-handling-system:entity:c8> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:apar-air-handling-system:entity:ahu> .
+<urn:pid:apar-air-handling-system:port:heating-valve:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:heating-valve> .
+<urn:pid:apar-air-handling-system:port:ahu:hot-water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:heating-return> .
+<urn:pid:apar-air-handling-system:port:fan:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:fan> .
+<urn:pid:apar-air-handling-system:entity:return-air-damper> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:apar-air-handling-system:entity:c9> .
+<urn:pid:apar-air-handling-system:port:vav:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:vav> .
+<urn:pid:apar-air-handling-system:port:ahu:return-air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:ahu> .
+<urn:pid:apar-air-handling-system:port:filter:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:apar-air-handling-system:entity:c3> .
+<urn:pid:apar-air-handling-system:entity:heating-valve> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:apar-air-handling-system:entity:heating-coil> .
+<urn:pid:apar-air-handling-system:entity:mixing-box> <http://data.ashrae.org/standard223#connected> <urn:pid:apar-air-handling-system:entity:outdoor-air-damper> .
+<urn:pid:apar-air-handling-system:entity:outdoor-air-damper> <http://data.ashrae.org/standard223#connected> <urn:pid:apar-air-handling-system:entity:mixing-box> .
+<urn:pid:apar-air-handling-system:entity:filter> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:apar-air-handling-system:entity:heating-coil> .
+<urn:pid:apar-air-handling-system:entity:mixing-box> <http://data.ashrae.org/standard223#connected> <urn:pid:apar-air-handling-system:entity:filter> .
+<urn:pid:apar-air-handling-system:entity:mixing-box> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:apar-air-handling-system:entity:return-air-damper> .
+<urn:pid:apar-air-handling-system:entity:ahu> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:apar-air-handling-system:entity:vav> .
+<urn:pid:apar-air-handling-system:entity:return-air-damper> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:apar-air-handling-system:entity:mixing-box> .
+<urn:pid:apar-air-handling-system:entity:heating-pump> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:apar-air-handling-system:entity:ahu> .
+<urn:pid:apar-air-handling-system:entity:ahu> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:apar-air-handling-system:entity:chw-pump> .
+<urn:pid:apar-air-handling-system:entity:valve> <http://data.ashrae.org/standard223#connected> <urn:pid:apar-air-handling-system:entity:coil> .
+<urn:pid:apar-air-handling-system:entity:filter> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:apar-air-handling-system:entity:mixing-box> .
+<urn:pid:apar-air-handling-system:entity:ahu> <http://data.ashrae.org/standard223#connected> <urn:pid:apar-air-handling-system:entity:heating-pump> .
+<urn:pid:apar-air-handling-system:entity:heating-pump> <http://data.ashrae.org/standard223#connected> <urn:pid:apar-air-handling-system:entity:ahu> .
+<urn:pid:apar-air-handling-system:entity:vav> <http://data.ashrae.org/standard223#connected> <urn:pid:apar-air-handling-system:entity:zone-air-space> .
+<urn:pid:apar-air-handling-system:entity:mixing-box> <http://data.ashrae.org/standard223#connected> <urn:pid:apar-air-handling-system:entity:return-air-damper> .
+<urn:pid:apar-air-handling-system:entity:coil> <http://data.ashrae.org/standard223#connected> <urn:pid:apar-air-handling-system:entity:heating-coil> .
+<urn:pid:apar-air-handling-system:entity:ahu> <http://data.ashrae.org/standard223#connected> <urn:pid:apar-air-handling-system:entity:zone-air-space> .
+<urn:pid:apar-air-handling-system:entity:filter> <http://data.ashrae.org/standard223#connected> <urn:pid:apar-air-handling-system:entity:mixing-box> .
+<urn:pid:apar-air-handling-system:entity:vav> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:apar-air-handling-system:entity:ahu> .
+<urn:pid:apar-air-handling-system:entity:outdoor-air-damper> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:apar-air-handling-system:entity:mixing-box> .
+<urn:pid:apar-air-handling-system:entity:heating-coil> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:apar-air-handling-system:entity:filter> .
+<urn:pid:apar-air-handling-system:entity:mixing-box> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:apar-air-handling-system:entity:outdoor-air-damper> .
+<urn:pid:apar-air-handling-system:entity:vav> <http://data.ashrae.org/standard223#connected> <urn:pid:apar-air-handling-system:entity:ahu> .
+<urn:pid:apar-air-handling-system:entity:zone-air-space> <http://data.ashrae.org/standard223#connected> <urn:pid:apar-air-handling-system:entity:ahu> .
+<urn:pid:apar-air-handling-system:entity:ahu> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:apar-air-handling-system:entity:zone-air-space> .
+<urn:pid:apar-air-handling-system:entity:heating-pump> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:apar-air-handling-system:entity:ahu> .
+<urn:pid:apar-air-handling-system:entity:zone-air-space> <http://data.ashrae.org/standard223#connected> <urn:pid:apar-air-handling-system:entity:vav> .
+<urn:pid:apar-air-handling-system:entity:chw-pump> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:apar-air-handling-system:entity:ahu> .
+<urn:pid:apar-air-handling-system:entity:coil> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:apar-air-handling-system:entity:fan> .
+<urn:pid:apar-air-handling-system:entity:heating-coil> <http://data.ashrae.org/standard223#connected> <urn:pid:apar-air-handling-system:entity:filter> .
+<urn:pid:apar-air-handling-system:entity:heating-coil> <http://data.ashrae.org/standard223#connected> <urn:pid:apar-air-handling-system:entity:coil> .
+<urn:pid:apar-air-handling-system:entity:coil> <http://data.ashrae.org/standard223#connected> <urn:pid:apar-air-handling-system:entity:valve> .
+<urn:pid:apar-air-handling-system:entity:fan> <http://data.ashrae.org/standard223#connected> <urn:pid:apar-air-handling-system:entity:coil> .
+<urn:pid:apar-air-handling-system:entity:filter> <http://data.ashrae.org/standard223#connected> <urn:pid:apar-air-handling-system:entity:heating-coil> .
+<urn:pid:apar-air-handling-system:entity:ahu> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:apar-air-handling-system:entity:chw-pump> .
+<urn:pid:apar-air-handling-system:entity:ahu> <http://data.ashrae.org/standard223#connected> <urn:pid:apar-air-handling-system:entity:vav> .
+<urn:pid:apar-air-handling-system:entity:valve> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:apar-air-handling-system:entity:coil> .
+<urn:pid:apar-air-handling-system:entity:fan> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:apar-air-handling-system:entity:coil> .
+<urn:pid:apar-air-handling-system:entity:coil> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:apar-air-handling-system:entity:heating-coil> .
+<urn:pid:apar-air-handling-system:entity:chw-pump> <http://data.ashrae.org/standard223#connected> <urn:pid:apar-air-handling-system:entity:ahu> .
+<urn:pid:apar-air-handling-system:entity:ahu> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:apar-air-handling-system:entity:heating-pump> .
+<urn:pid:apar-air-handling-system:entity:heating-coil> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:apar-air-handling-system:entity:heating-valve> .
+<urn:pid:apar-air-handling-system:entity:heating-coil> <http://data.ashrae.org/standard223#connected> <urn:pid:apar-air-handling-system:entity:heating-valve> .
+<urn:pid:apar-air-handling-system:entity:ahu> <http://data.ashrae.org/standard223#connected> <urn:pid:apar-air-handling-system:entity:chw-pump> .
+<urn:pid:apar-air-handling-system:entity:mixing-box> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:apar-air-handling-system:entity:filter> .
+<urn:pid:apar-air-handling-system:entity:heating-coil> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:apar-air-handling-system:entity:coil> .
+<urn:pid:apar-air-handling-system:entity:zone-air-space> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:apar-air-handling-system:entity:vav> .
+<urn:pid:apar-air-handling-system:entity:coil> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:apar-air-handling-system:entity:valve> .
+<urn:pid:apar-air-handling-system:entity:return-air-damper> <http://data.ashrae.org/standard223#connected> <urn:pid:apar-air-handling-system:entity:mixing-box> .
+<urn:pid:apar-air-handling-system:entity:heating-valve> <http://data.ashrae.org/standard223#connected> <urn:pid:apar-air-handling-system:entity:heating-coil> .
+<urn:pid:apar-air-handling-system:entity:coil> <http://data.ashrae.org/standard223#connected> <urn:pid:apar-air-handling-system:entity:fan> .
+<urn:pid:apar-air-handling-system:entity:vav> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:apar-air-handling-system:entity:zone-air-space> .
+<urn:pid:apar-air-handling-system:entity:chw-pump> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:apar-air-handling-system:entity:ahu> .
+<urn:pid:apar-air-handling-system:entity:ahu> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:apar-air-handling-system:entity:heating-pump> .
+<urn:pid:apar-air-handling-system:entity:zone-air-space> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:apar-air-handling-system:entity:ahu> .

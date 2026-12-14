@@ -1,0 +1,7 @@
+2026-12-03 — Actual served Vite http://127.0.0.1:5173, Chromium, 1920×1100
+Actual WASM SHA256: 71a701774b7b7034901da35b7522aa12471e1626c60719ddcb15fa2d1ae3e7e6
+Focused Playwright native canvas regression:
+PASS brick-drag.spec.ts: Brick overlay stays active and follows current draft through drag, regeneration, undo, redo; no overlay gaps.
+PASS canvas-grid.spec.ts: real rasterized grid reaches all four viewport edges through positive/negative pan, zoom, resize; world/pattern matrices agree.
+2 passed (7.8s)
+Tests adapted to actual NativeCanvas selectors and asynchronous native previews; semantic assertions retained.

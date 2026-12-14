@@ -1,0 +1,4423 @@
+{
+  "sourceInstanceSha256": "a43f4b138ffb98ec493227c01c6fad9f229ecf421e1ca63be772ddb45199d496",
+  "coreSha256": "0069e3a0c257ab6822a0a0c503089436aeefd37e790ca25bcb0651e700590e9b",
+  "parameters": {
+    "root.have_perZonRehBox": {
+      "$kind": "component",
+      "name": "have_perZonRehBox",
+      "type": "Boolean",
+      "modifiers": "false",
+      "value": {
+        "binding": false
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Check if there is any VAV-reheat boxes on perimeter zones",
+      "annotation": {
+        "__cdl": {
+          "ValueInReference": false
+        },
+        "Dialog": {
+          "group": "System configuration"
+        }
+      }
+    },
+    "root.iniSet": {
+      "$kind": "component",
+      "name": "iniSet",
+      "type": "Real",
+      "modifiers": {
+        "unit": {
+          "final": true,
+          "$value": "\"Pa\""
+        },
+        "quantity": {
+          "final": true,
+          "$value": "\"PressureDifference\""
+        },
+        "$value": "120"
+      },
+      "value": {
+        "binding": 120
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Initial setpoint",
+      "annotation": {
+        "__cdl": {
+          "ValueInReference": true
+        },
+        "Dialog": {
+          "group": "Trim and respond for pressure setpoint"
+        }
+      }
+    },
+    "root.minSet": {
+      "$kind": "component",
+      "name": "minSet",
+      "type": "Real",
+      "modifiers": {
+        "unit": {
+          "final": true,
+          "$value": "\"Pa\""
+        },
+        "quantity": {
+          "final": true,
+          "$value": "\"PressureDifference\""
+        },
+        "$value": "25"
+      },
+      "value": {
+        "binding": 25
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Minimum setpoint",
+      "annotation": {
+        "__cdl": {
+          "ValueInReference": true
+        },
+        "Dialog": {
+          "group": "Trim and respond for pressure setpoint"
+        }
+      }
+    },
+    "root.maxSet": {
+      "$kind": "component",
+      "name": "maxSet",
+      "type": "Real",
+      "modifiers": {
+        "unit": {
+          "final": true,
+          "$value": "\"Pa\""
+        },
+        "quantity": {
+          "final": true,
+          "$value": "\"PressureDifference\""
+        }
+      },
+      "value": {
+        "binding": 400
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Duct design maximum static pressure. It is the Max_DSP shown in Section 3.2.1.1 of Guideline 36",
+      "annotation": {
+        "Dialog": {
+          "group": "Trim and respond for pressure setpoint"
+        }
+      }
+    },
+    "root.delTim": {
+      "$kind": "component",
+      "name": "delTim",
+      "type": "Real",
+      "modifiers": {
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "$value": "600"
+      },
+      "value": {
+        "binding": 600
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Delay time after which trim and respond is activated",
+      "annotation": {
+        "__cdl": {
+          "ValueInReference": true
+        },
+        "Dialog": {
+          "group": "Trim and respond for pressure setpoint"
+        }
+      }
+    },
+    "root.samplePeriod": {
+      "$kind": "component",
+      "name": "samplePeriod",
+      "type": "Real",
+      "modifiers": {
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "$value": "120"
+      },
+      "value": {
+        "binding": 120
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Sample period",
+      "annotation": {
+        "__cdl": {
+          "ValueInReference": true
+        },
+        "Dialog": {
+          "group": "Trim and respond for pressure setpoint"
+        }
+      }
+    },
+    "root.numIgnReq": {
+      "$kind": "component",
+      "name": "numIgnReq",
+      "type": "Integer",
+      "modifiers": "2",
+      "value": {
+        "binding": 2
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Number of ignored requests",
+      "annotation": {
+        "__cdl": {
+          "ValueInReference": true
+        },
+        "Dialog": {
+          "group": "Trim and respond for pressure setpoint"
+        }
+      }
+    },
+    "root.triAmo": {
+      "$kind": "component",
+      "name": "triAmo",
+      "type": "Real",
+      "modifiers": {
+        "unit": {
+          "final": true,
+          "$value": "\"Pa\""
+        },
+        "quantity": {
+          "final": true,
+          "$value": "\"PressureDifference\""
+        },
+        "$value": "-12.0"
+      },
+      "value": {
+        "binding": -12
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Trim amount",
+      "annotation": {
+        "__cdl": {
+          "ValueInReference": true
+        },
+        "Dialog": {
+          "group": "Trim and respond for pressure setpoint"
+        }
+      }
+    },
+    "root.resAmo": {
+      "$kind": "component",
+      "name": "resAmo",
+      "type": "Real",
+      "modifiers": {
+        "unit": {
+          "final": true,
+          "$value": "\"Pa\""
+        },
+        "quantity": {
+          "final": true,
+          "$value": "\"PressureDifference\""
+        },
+        "$value": "15"
+      },
+      "value": {
+        "binding": 15
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Respond amount (must be opposite in to triAmo)",
+      "annotation": {
+        "__cdl": {
+          "ValueInReference": true
+        },
+        "Dialog": {
+          "group": "Trim and respond for pressure setpoint"
+        }
+      }
+    },
+    "root.maxRes": {
+      "$kind": "component",
+      "name": "maxRes",
+      "type": "Real",
+      "modifiers": {
+        "unit": {
+          "final": true,
+          "$value": "\"Pa\""
+        },
+        "quantity": {
+          "final": true,
+          "$value": "\"PressureDifference\""
+        },
+        "$value": "32"
+      },
+      "value": {
+        "binding": 32
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Maximum response per time interval (same sign as resAmo)",
+      "annotation": {
+        "__cdl": {
+          "ValueInReference": true
+        },
+        "Dialog": {
+          "group": "Trim and respond for pressure setpoint"
+        }
+      }
+    },
+    "root.controllerType": {
+      "$kind": "component",
+      "name": "controllerType",
+      "type": {
+        "name": "Buildings.Controls.OBC.CDL.Types.SimpleController",
+        "restriction": "type",
+        "comment": "Enumeration defining P, PI, PD, or PID simple controller type",
+        "annotation": {
+          "Evaluate": true,
+          "Documentation": {
+            "info": "<html>\n<p>\nEnumeration to define the type of the controller.\nPossible values are:\n</p>\n<table border=\\\"1\\\" summary=\\\"Explanation of the enumeration\\\">\n<tr>\n<th>Enumeration</th>\n<th>Description</th></tr>\n<tr><td><code>P</code></td>\n<td>\nController with proportional term.\n</td></tr>\n<tr><td><code>PI</code></td>\n<td>\nController with proportional and integral terms.\n</td></tr>\n<tr><td><code>PD</code></td>\n<td>\nController with proportional and derivative term.\n</td></tr>\n<tr><td><code>PID</code></td>\n<td>\nController with proportional, integral and derivative terms.\n</td></tr>\n</table>\n</html>",
+            "revisions": "<html>\n<ul>\n<li>\nMarch 23, 2017, by Jianjun Hu:<br/>\nFirst implementation.\n</li>\n</ul>\n</html>"
+          }
+        },
+        "elements": [
+          {
+            "$kind": "extends",
+            "baseClass": "enumeration"
+          },
+          {
+            "$kind": "component",
+            "name": "P",
+            "comment": "P controller"
+          },
+          {
+            "$kind": "component",
+            "name": "PI",
+            "comment": "PI controller"
+          },
+          {
+            "$kind": "component",
+            "name": "PD",
+            "comment": "PD controller"
+          },
+          {
+            "$kind": "component",
+            "name": "PID",
+            "comment": "PID controller"
+          }
+        ],
+        "source": {
+          "filename": "/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/modelica-buildings-d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7/Buildings/Controls/OBC/CDL/Types/SimpleController.mo",
+          "lineStart": 2,
+          "columnStart": 1,
+          "lineEnd": 41,
+          "columnEnd": 11
+        }
+      },
+      "modifiers": "Buildings.Controls.OBC.CDL.Types.SimpleController.PI",
+      "value": {
+        "binding": {
+          "$kind": "enum",
+          "name": "Buildings.Controls.OBC.CDL.Types.SimpleController.PI",
+          "index": 2
+        }
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Type of controller",
+      "annotation": {
+        "__cdl": {
+          "ValueInReference": false
+        },
+        "Dialog": {
+          "group": "Fan PID controller"
+        }
+      }
+    },
+    "root.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "modifiers": {
+        "unit": {
+          "final": true,
+          "$value": "\"1\""
+        },
+        "$value": "0.1"
+      },
+      "value": {
+        "binding": 0.001
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Gain of controller, normalized using maxSet",
+      "annotation": {
+        "__cdl": {
+          "ValueInReference": false
+        },
+        "Dialog": {
+          "group": "Fan PID controller"
+        }
+      }
+    },
+    "root.Ti": {
+      "$kind": "component",
+      "name": "Ti",
+      "type": "Real",
+      "modifiers": {
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "min": "0",
+        "$value": "60"
+      },
+      "value": {
+        "binding": 10
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Time constant of integrator block",
+      "annotation": {
+        "__cdl": {
+          "ValueInReference": false
+        },
+        "Dialog": {
+          "group": "Fan PID controller",
+          "enable": {
+            "$kind": "binary_op",
+            "lhs": {
+              "$kind": "binary_op",
+              "lhs": {
+                "$kind": "cref",
+                "parts": [
+                  {
+                    "name": "conSupFan"
+                  },
+                  {
+                    "name": "controllerType"
+                  }
+                ]
+              },
+              "op": "==",
+              "rhs": {
+                "$kind": "enum",
+                "name": "Buildings.Controls.OBC.CDL.Types.SimpleController.PI",
+                "index": 2
+              }
+            },
+            "op": "or",
+            "rhs": {
+              "$kind": "binary_op",
+              "lhs": {
+                "$kind": "cref",
+                "parts": [
+                  {
+                    "name": "conSupFan"
+                  },
+                  {
+                    "name": "controllerType"
+                  }
+                ]
+              },
+              "op": "==",
+              "rhs": {
+                "$kind": "enum",
+                "name": "Buildings.Controls.OBC.CDL.Types.SimpleController.PID",
+                "index": 4
+              }
+            }
+          }
+        }
+      }
+    },
+    "root.Td": {
+      "$kind": "component",
+      "name": "Td",
+      "type": "Real",
+      "modifiers": {
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "min": {
+          "final": true,
+          "$value": "0"
+        },
+        "$value": "0.1"
+      },
+      "value": {
+        "binding": 1
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Time constant of derivative block",
+      "annotation": {
+        "__cdl": {
+          "ValueInReference": false
+        },
+        "Dialog": {
+          "group": "Fan PID controller",
+          "enable": {
+            "$kind": "binary_op",
+            "lhs": {
+              "$kind": "binary_op",
+              "lhs": {
+                "$kind": "cref",
+                "parts": [
+                  {
+                    "name": "conSupFan"
+                  },
+                  {
+                    "name": "controllerType"
+                  }
+                ]
+              },
+              "op": "==",
+              "rhs": {
+                "$kind": "enum",
+                "name": "Buildings.Controls.OBC.CDL.Types.SimpleController.PD",
+                "index": 3
+              }
+            },
+            "op": "or",
+            "rhs": {
+              "$kind": "binary_op",
+              "lhs": {
+                "$kind": "cref",
+                "parts": [
+                  {
+                    "name": "conSupFan"
+                  },
+                  {
+                    "name": "controllerType"
+                  }
+                ]
+              },
+              "op": "==",
+              "rhs": {
+                "$kind": "enum",
+                "name": "Buildings.Controls.OBC.CDL.Types.SimpleController.PID",
+                "index": 4
+              }
+            }
+          }
+        }
+      }
+    },
+    "root.maxSpe": {
+      "$kind": "component",
+      "name": "maxSpe",
+      "type": "Real",
+      "modifiers": {
+        "min": "0.1",
+        "max": "1",
+        "unit": "\"1\"",
+        "$value": "1"
+      },
+      "value": {
+        "binding": 1
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Maximum allowed fan speed",
+      "annotation": {
+        "__cdl": {
+          "ValueInReference": false
+        },
+        "Dialog": {
+          "group": "Fan PID controller"
+        }
+      }
+    },
+    "root.minSpe": {
+      "$kind": "component",
+      "name": "minSpe",
+      "type": "Real",
+      "modifiers": {
+        "min": "0.1",
+        "max": "1",
+        "unit": "\"1\"",
+        "$value": "0.1"
+      },
+      "value": {
+        "binding": 0.1
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Lowest allowed fan speed if fan is on",
+      "annotation": {
+        "__cdl": {
+          "ValueInReference": false
+        },
+        "Dialog": {
+          "group": "Fan PID controller"
+        }
+      }
+    },
+    "root.iniSpe": {
+      "$kind": "component",
+      "name": "iniSpe",
+      "type": "Real",
+      "modifiers": {
+        "min": "minSpe",
+        "max": "1",
+        "unit": "\"1\"",
+        "$value": "0.1"
+      },
+      "value": {
+        "binding": 0.1
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Initial speed when fan is enabled. It has to be greater than the lowest allowed speed",
+      "annotation": {
+        "__cdl": {
+          "ValueInReference": false
+        },
+        "Dialog": {
+          "group": "Fan PID controller"
+        }
+      }
+    },
+    "root.staPreSetRes.have_hol": {
+      "$kind": "component",
+      "name": "have_hol",
+      "type": "Boolean",
+      "modifiers": "false",
+      "value": {
+        "binding": false
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Set to true to allow holding the reset, false to continuously reset when enabled",
+      "annotation": {
+        "Evaluate": true
+      }
+    },
+    "root.staPreSetRes.iniSet": {
+      "$kind": "component",
+      "name": "iniSet",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "iniSet"
+            }
+          ]
+        },
+        "value": 120
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Initial setpoint"
+    },
+    "root.staPreSetRes.minSet": {
+      "$kind": "component",
+      "name": "minSet",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "minSet"
+            }
+          ]
+        },
+        "value": 25
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Minimum setpoint"
+    },
+    "root.staPreSetRes.maxSet": {
+      "$kind": "component",
+      "name": "maxSet",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "maxSet"
+            }
+          ]
+        },
+        "value": 400
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Maximum setpoint"
+    },
+    "root.staPreSetRes.delTim": {
+      "$kind": "component",
+      "name": "delTim",
+      "type": "Real",
+      "modifiers": {
+        "min": "100*1E-15",
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        }
+      },
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "delTim"
+            }
+          ]
+        },
+        "value": 600
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Delay time"
+    },
+    "root.staPreSetRes.samplePeriod": {
+      "$kind": "component",
+      "name": "samplePeriod",
+      "type": "Real",
+      "modifiers": {
+        "min": "1E-3",
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        }
+      },
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "samplePeriod"
+            }
+          ]
+        },
+        "value": 120
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Sample period of component"
+    },
+    "root.staPreSetRes.numIgnReq": {
+      "$kind": "component",
+      "name": "numIgnReq",
+      "type": "Integer",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "numIgnReq"
+            }
+          ]
+        },
+        "value": 2
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Number of ignored requests"
+    },
+    "root.staPreSetRes.triAmo": {
+      "$kind": "component",
+      "name": "triAmo",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "triAmo"
+            }
+          ]
+        },
+        "value": -12
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Trim amount"
+    },
+    "root.staPreSetRes.resAmo": {
+      "$kind": "component",
+      "name": "resAmo",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "resAmo"
+            }
+          ]
+        },
+        "value": 15
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Respond amount (must have opposite sign of triAmo)"
+    },
+    "root.staPreSetRes.maxRes": {
+      "$kind": "component",
+      "name": "maxRes",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "maxRes"
+            }
+          ]
+        },
+        "value": 32
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Maximum response per time interval (must have same sign as resAmo)"
+    },
+    "root.staPreSetRes.dtHol": {
+      "$kind": "component",
+      "name": "dtHol",
+      "type": "Real",
+      "modifiers": {
+        "min": "0",
+        "start": "0",
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "$value": "0"
+      },
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Minimum hold time",
+      "annotation": {
+        "Dialog": {
+          "enable": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "conSupFan"
+              },
+              {
+                "name": "staPreSetRes"
+              },
+              {
+                "name": "have_hol"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "root.staPreSetRes.tim.delayTime": {
+      "$kind": "component",
+      "name": "delayTime",
+      "type": "Real",
+      "modifiers": {
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        }
+      },
+      "value": {
+        "binding": {
+          "$kind": "binary_op",
+          "lhs": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "conSupFan"
+              },
+              {
+                "name": "staPreSetRes"
+              },
+              {
+                "name": "delTim"
+              }
+            ]
+          },
+          "op": "+",
+          "rhs": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "conSupFan"
+              },
+              {
+                "name": "staPreSetRes"
+              },
+              {
+                "name": "samplePeriod"
+              }
+            ]
+          }
+        },
+        "value": 720
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Delay time"
+    },
+    "root.staPreSetRes.tim.delayOnInit": {
+      "$kind": "component",
+      "name": "delayOnInit",
+      "type": "Boolean",
+      "modifiers": "false",
+      "value": {
+        "binding": true
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Set to true to delay initial true input"
+    },
+    "root.staPreSetRes.tim.t_past": {
+      "$kind": "component",
+      "name": "t_past",
+      "type": "Real",
+      "modifiers": {
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "fixed": "false"
+      },
+      "prefixes": {
+        "public": false,
+        "variability": "parameter"
+      },
+      "comment": "Time before simulation started"
+    },
+    "root.staPreSetRes.greThr.t": {
+      "$kind": "component",
+      "name": "t",
+      "type": "Real",
+      "modifiers": "0",
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Threshold for comparison"
+    },
+    "root.staPreSetRes.greThr.h": {
+      "$kind": "component",
+      "name": "h",
+      "type": "Real",
+      "modifiers": {
+        "min": {
+          "final": true,
+          "$value": "0"
+        },
+        "$value": "0"
+      },
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Hysteresis",
+      "annotation": {
+        "Evaluate": true
+      }
+    },
+    "root.staPreSetRes.greThr.pre_y_start": {
+      "$kind": "component",
+      "name": "pre_y_start",
+      "type": "Boolean",
+      "modifiers": "false",
+      "value": {
+        "binding": false
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Value of pre(y) at initial time",
+      "annotation": {
+        "Dialog": {
+          "tab": "Advanced"
+        }
+      }
+    },
+    "root.staPreSetRes.greThr.have_hysteresis": {
+      "$kind": "component",
+      "name": "have_hysteresis",
+      "type": "Boolean",
+      "modifiers": "h >= 1E-10",
+      "value": {
+        "binding": {
+          "$kind": "binary_op",
+          "lhs": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "conSupFan"
+              },
+              {
+                "name": "staPreSetRes"
+              },
+              {
+                "name": "greThr"
+              },
+              {
+                "name": "h"
+              }
+            ]
+          },
+          "op": ">=",
+          "rhs": 1e-10
+        },
+        "value": false
+      },
+      "prefixes": {
+        "public": false,
+        "final": true,
+        "variability": "parameter"
+      },
+      "comment": "True if the block has no hysteresis",
+      "annotation": {
+        "Evaluate": true
+      }
+    },
+    "root.staPreSetRes.greThr.greNoHys.t": {
+      "$kind": "component",
+      "name": "t",
+      "type": "Real",
+      "modifiers": "0",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "staPreSetRes"
+            },
+            {
+              "name": "greThr"
+            },
+            {
+              "name": "t"
+            }
+          ]
+        },
+        "value": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Threshold for comparison"
+    },
+    "root.staPreSetRes.resAmoCon.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "staPreSetRes"
+            },
+            {
+              "name": "resAmo"
+            }
+          ]
+        },
+        "value": 15
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.staPreSetRes.uniDel.samplePeriod": {
+      "$kind": "component",
+      "name": "samplePeriod",
+      "type": "Real",
+      "modifiers": {
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "min": "1E-3"
+      },
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "staPreSetRes"
+            },
+            {
+              "name": "samplePeriod"
+            }
+          ]
+        },
+        "value": 120
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Sample period of component"
+    },
+    "root.staPreSetRes.uniDel.y_start": {
+      "$kind": "component",
+      "name": "y_start",
+      "type": "Real",
+      "modifiers": "0",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "staPreSetRes"
+            },
+            {
+              "name": "iniSet"
+            }
+          ]
+        },
+        "value": 120
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Initial value of output signal"
+    },
+    "root.staPreSetRes.uniDel.t0": {
+      "$kind": "component",
+      "name": "t0",
+      "type": "Real",
+      "modifiers": {
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "fixed": "false"
+      },
+      "prefixes": {
+        "public": false,
+        "variability": "parameter"
+      },
+      "comment": "First sample time instant"
+    },
+    "root.staPreSetRes.sampler.samplePeriod": {
+      "$kind": "component",
+      "name": "samplePeriod",
+      "type": "Real",
+      "modifiers": {
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "min": "1E-3"
+      },
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "staPreSetRes"
+            },
+            {
+              "name": "samplePeriod"
+            }
+          ]
+        },
+        "value": 120
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Sample period of component"
+    },
+    "root.staPreSetRes.sampler.t0": {
+      "$kind": "component",
+      "name": "t0",
+      "type": "Real",
+      "modifiers": {
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "fixed": "false"
+      },
+      "prefixes": {
+        "public": false,
+        "variability": "parameter"
+      },
+      "comment": "First sample time instant"
+    },
+    "root.staPreSetRes.lesThr1.t": {
+      "$kind": "component",
+      "name": "t",
+      "type": "Real",
+      "modifiers": "0",
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Threshold for comparison"
+    },
+    "root.staPreSetRes.lesThr1.h": {
+      "$kind": "component",
+      "name": "h",
+      "type": "Real",
+      "modifiers": {
+        "min": {
+          "final": true,
+          "$value": "0"
+        },
+        "$value": "0"
+      },
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Hysteresis",
+      "annotation": {
+        "Evaluate": true
+      }
+    },
+    "root.staPreSetRes.lesThr1.pre_y_start": {
+      "$kind": "component",
+      "name": "pre_y_start",
+      "type": "Boolean",
+      "modifiers": "false",
+      "value": {
+        "binding": false
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Value of pre(y) at initial time",
+      "annotation": {
+        "Dialog": {
+          "tab": "Advanced"
+        }
+      }
+    },
+    "root.staPreSetRes.lesThr1.have_hysteresis": {
+      "$kind": "component",
+      "name": "have_hysteresis",
+      "type": "Boolean",
+      "modifiers": "h >= 1E-10",
+      "value": {
+        "binding": {
+          "$kind": "binary_op",
+          "lhs": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "conSupFan"
+              },
+              {
+                "name": "staPreSetRes"
+              },
+              {
+                "name": "lesThr1"
+              },
+              {
+                "name": "h"
+              }
+            ]
+          },
+          "op": ">=",
+          "rhs": 1e-10
+        },
+        "value": false
+      },
+      "prefixes": {
+        "public": false,
+        "final": true,
+        "variability": "parameter"
+      },
+      "comment": "True if the block has no hysteresis",
+      "annotation": {
+        "Evaluate": true
+      }
+    },
+    "root.staPreSetRes.lesThr1.lesNoHys.t": {
+      "$kind": "component",
+      "name": "t",
+      "type": "Real",
+      "modifiers": "0",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "staPreSetRes"
+            },
+            {
+              "name": "lesThr1"
+            },
+            {
+              "name": "t"
+            }
+          ]
+        },
+        "value": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Threshold for comparison"
+    },
+    "root.staPreSetRes.greThr2.t": {
+      "$kind": "component",
+      "name": "t",
+      "type": "Real",
+      "modifiers": "0",
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Threshold for comparison"
+    },
+    "root.staPreSetRes.greThr2.h": {
+      "$kind": "component",
+      "name": "h",
+      "type": "Real",
+      "modifiers": {
+        "min": {
+          "final": true,
+          "$value": "0"
+        },
+        "$value": "0"
+      },
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Hysteresis",
+      "annotation": {
+        "Evaluate": true
+      }
+    },
+    "root.staPreSetRes.greThr2.pre_y_start": {
+      "$kind": "component",
+      "name": "pre_y_start",
+      "type": "Boolean",
+      "modifiers": "false",
+      "value": {
+        "binding": false
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Value of pre(y) at initial time",
+      "annotation": {
+        "Dialog": {
+          "tab": "Advanced"
+        }
+      }
+    },
+    "root.staPreSetRes.greThr2.have_hysteresis": {
+      "$kind": "component",
+      "name": "have_hysteresis",
+      "type": "Boolean",
+      "modifiers": "h >= 1E-10",
+      "value": {
+        "binding": {
+          "$kind": "binary_op",
+          "lhs": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "conSupFan"
+              },
+              {
+                "name": "staPreSetRes"
+              },
+              {
+                "name": "greThr2"
+              },
+              {
+                "name": "h"
+              }
+            ]
+          },
+          "op": ">=",
+          "rhs": 1e-10
+        },
+        "value": false
+      },
+      "prefixes": {
+        "public": false,
+        "final": true,
+        "variability": "parameter"
+      },
+      "comment": "True if the block has no hysteresis",
+      "annotation": {
+        "Evaluate": true
+      }
+    },
+    "root.staPreSetRes.greThr2.greNoHys.t": {
+      "$kind": "component",
+      "name": "t",
+      "type": "Real",
+      "modifiers": "0",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "staPreSetRes"
+            },
+            {
+              "name": "greThr2"
+            },
+            {
+              "name": "t"
+            }
+          ]
+        },
+        "value": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Threshold for comparison"
+    },
+    "root.staPreSetRes.greThr1.t": {
+      "$kind": "component",
+      "name": "t",
+      "type": "Real",
+      "modifiers": "0",
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Threshold for comparison"
+    },
+    "root.staPreSetRes.greThr1.h": {
+      "$kind": "component",
+      "name": "h",
+      "type": "Real",
+      "modifiers": {
+        "min": {
+          "final": true,
+          "$value": "0"
+        },
+        "$value": "0"
+      },
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Hysteresis",
+      "annotation": {
+        "Evaluate": true
+      }
+    },
+    "root.staPreSetRes.greThr1.pre_y_start": {
+      "$kind": "component",
+      "name": "pre_y_start",
+      "type": "Boolean",
+      "modifiers": "false",
+      "value": {
+        "binding": false
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Value of pre(y) at initial time",
+      "annotation": {
+        "Dialog": {
+          "tab": "Advanced"
+        }
+      }
+    },
+    "root.staPreSetRes.greThr1.have_hysteresis": {
+      "$kind": "component",
+      "name": "have_hysteresis",
+      "type": "Boolean",
+      "modifiers": "h >= 1E-10",
+      "value": {
+        "binding": {
+          "$kind": "binary_op",
+          "lhs": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "conSupFan"
+              },
+              {
+                "name": "staPreSetRes"
+              },
+              {
+                "name": "greThr1"
+              },
+              {
+                "name": "h"
+              }
+            ]
+          },
+          "op": ">=",
+          "rhs": 1e-10
+        },
+        "value": false
+      },
+      "prefixes": {
+        "public": false,
+        "final": true,
+        "variability": "parameter"
+      },
+      "comment": "True if the block has no hysteresis",
+      "annotation": {
+        "Evaluate": true
+      }
+    },
+    "root.staPreSetRes.greThr1.greNoHys.t": {
+      "$kind": "component",
+      "name": "t",
+      "type": "Real",
+      "modifiers": "0",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "staPreSetRes"
+            },
+            {
+              "name": "greThr1"
+            },
+            {
+              "name": "t"
+            }
+          ]
+        },
+        "value": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Threshold for comparison"
+    },
+    "root.staPreSetRes.gai.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": -1
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Factor to be multiplied with input signal"
+    },
+    "root.staPreSetRes.iniSetCon.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "staPreSetRes"
+            },
+            {
+              "name": "iniSet"
+            }
+          ]
+        },
+        "value": 120
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.staPreSetRes.numIgnReqCon.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "staPreSetRes"
+            },
+            {
+              "name": "numIgnReq"
+            }
+          ]
+        },
+        "value": 2
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.staPreSetRes.triAmoCon.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "staPreSetRes"
+            },
+            {
+              "name": "triAmo"
+            }
+          ]
+        },
+        "value": -12
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.staPreSetRes.maxResCon.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "staPreSetRes"
+            },
+            {
+              "name": "maxRes"
+            }
+          ]
+        },
+        "value": 32
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.staPreSetRes.maxSetCon.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "staPreSetRes"
+            },
+            {
+              "name": "maxSet"
+            }
+          ]
+        },
+        "value": 400
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.staPreSetRes.zerTri.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.staPreSetRes.minSetCon.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "staPreSetRes"
+            },
+            {
+              "name": "minSet"
+            }
+          ]
+        },
+        "value": 25
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.staPreSetRes.assMes.message": {
+      "$kind": "component",
+      "name": "message",
+      "type": "String",
+      "value": {
+        "binding": "Trim amount 'triAmo' and respond amount 'resAmo' must have opposite signs."
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Message written when u becomes false"
+    },
+    "root.staPreSetRes.assMes2.message": {
+      "$kind": "component",
+      "name": "message",
+      "type": "String",
+      "value": {
+        "binding": "Respond amount 'resAmo' and maximum respond amount 'maxRes' must have same sign."
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Message written when u becomes false"
+    },
+    "root.staPreSetRes.zer.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.staPreSetRes.fal.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Boolean",
+      "value": {
+        "binding": false
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.staPreSetRes.samTri.period": {
+      "$kind": "component",
+      "name": "period",
+      "type": "Real",
+      "modifiers": {
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "min": {
+          "final": true,
+          "$value": "Constants.small"
+        }
+      },
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "staPreSetRes"
+            },
+            {
+              "name": "samplePeriod"
+            }
+          ]
+        },
+        "value": 120
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Sample period"
+    },
+    "root.staPreSetRes.samTri.shift": {
+      "$kind": "component",
+      "name": "shift",
+      "type": "Real",
+      "modifiers": {
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "$value": "0"
+      },
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Shift time for output"
+    },
+    "root.staPreSetRes.samTri.t0": {
+      "$kind": "component",
+      "name": "t0",
+      "type": "Real",
+      "modifiers": {
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "fixed": "false"
+      },
+      "prefixes": {
+        "public": false,
+        "variability": "parameter"
+      },
+      "comment": "First sample time instant"
+    },
+    "root.conSpe.controllerType": {
+      "$kind": "component",
+      "name": "controllerType",
+      "type": {
+        "name": "Buildings.Controls.OBC.CDL.Types.SimpleController",
+        "restriction": "type",
+        "comment": "Enumeration defining P, PI, PD, or PID simple controller type",
+        "annotation": {
+          "Evaluate": true,
+          "Documentation": {
+            "info": "<html>\n<p>\nEnumeration to define the type of the controller.\nPossible values are:\n</p>\n<table border=\\\"1\\\" summary=\\\"Explanation of the enumeration\\\">\n<tr>\n<th>Enumeration</th>\n<th>Description</th></tr>\n<tr><td><code>P</code></td>\n<td>\nController with proportional term.\n</td></tr>\n<tr><td><code>PI</code></td>\n<td>\nController with proportional and integral terms.\n</td></tr>\n<tr><td><code>PD</code></td>\n<td>\nController with proportional and derivative term.\n</td></tr>\n<tr><td><code>PID</code></td>\n<td>\nController with proportional, integral and derivative terms.\n</td></tr>\n</table>\n</html>",
+            "revisions": "<html>\n<ul>\n<li>\nMarch 23, 2017, by Jianjun Hu:<br/>\nFirst implementation.\n</li>\n</ul>\n</html>"
+          }
+        },
+        "elements": [
+          {
+            "$kind": "extends",
+            "baseClass": "enumeration"
+          },
+          {
+            "$kind": "component",
+            "name": "P",
+            "comment": "P controller"
+          },
+          {
+            "$kind": "component",
+            "name": "PI",
+            "comment": "PI controller"
+          },
+          {
+            "$kind": "component",
+            "name": "PD",
+            "comment": "PD controller"
+          },
+          {
+            "$kind": "component",
+            "name": "PID",
+            "comment": "PID controller"
+          }
+        ],
+        "source": {
+          "filename": "/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/modelica-buildings-d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7/Buildings/Controls/OBC/CDL/Types/SimpleController.mo",
+          "lineStart": 2,
+          "columnStart": 1,
+          "lineEnd": 41,
+          "columnEnd": 11
+        }
+      },
+      "modifiers": "Buildings.Controls.OBC.CDL.Types.SimpleController.PI",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "controllerType"
+            }
+          ]
+        },
+        "value": {
+          "$kind": "enum",
+          "name": "Buildings.Controls.OBC.CDL.Types.SimpleController.PI",
+          "index": 2
+        }
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Type of controller"
+    },
+    "root.conSpe.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "modifiers": {
+        "min": "100*Constants.eps",
+        "$value": "1"
+      },
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "k"
+            }
+          ]
+        },
+        "value": 0.001
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Gain of controller",
+      "annotation": {
+        "Dialog": {
+          "group": "Control gains"
+        }
+      }
+    },
+    "root.conSpe.Ti": {
+      "$kind": "component",
+      "name": "Ti",
+      "type": "Real",
+      "modifiers": {
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "min": "100*Constants.eps",
+        "$value": "0.5"
+      },
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "Ti"
+            }
+          ]
+        },
+        "value": 10
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Time constant of integrator block",
+      "annotation": {
+        "Dialog": {
+          "group": "Control gains",
+          "enable": {
+            "$kind": "binary_op",
+            "lhs": {
+              "$kind": "binary_op",
+              "lhs": {
+                "$kind": "cref",
+                "parts": [
+                  {
+                    "name": "conSupFan"
+                  },
+                  {
+                    "name": "conSpe"
+                  },
+                  {
+                    "name": "controllerType"
+                  }
+                ]
+              },
+              "op": "==",
+              "rhs": {
+                "$kind": "enum",
+                "name": "Buildings.Controls.OBC.CDL.Types.SimpleController.PI",
+                "index": 2
+              }
+            },
+            "op": "or",
+            "rhs": {
+              "$kind": "binary_op",
+              "lhs": {
+                "$kind": "cref",
+                "parts": [
+                  {
+                    "name": "conSupFan"
+                  },
+                  {
+                    "name": "conSpe"
+                  },
+                  {
+                    "name": "controllerType"
+                  }
+                ]
+              },
+              "op": "==",
+              "rhs": {
+                "$kind": "enum",
+                "name": "Buildings.Controls.OBC.CDL.Types.SimpleController.PID",
+                "index": 4
+              }
+            }
+          }
+        }
+      }
+    },
+    "root.conSpe.Td": {
+      "$kind": "component",
+      "name": "Td",
+      "type": "Real",
+      "modifiers": {
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "min": "100*Constants.eps",
+        "$value": "0.1"
+      },
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "Td"
+            }
+          ]
+        },
+        "value": 1
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Time constant of derivative block",
+      "annotation": {
+        "Dialog": {
+          "group": "Control gains",
+          "enable": {
+            "$kind": "binary_op",
+            "lhs": {
+              "$kind": "binary_op",
+              "lhs": {
+                "$kind": "cref",
+                "parts": [
+                  {
+                    "name": "conSupFan"
+                  },
+                  {
+                    "name": "conSpe"
+                  },
+                  {
+                    "name": "controllerType"
+                  }
+                ]
+              },
+              "op": "==",
+              "rhs": {
+                "$kind": "enum",
+                "name": "Buildings.Controls.OBC.CDL.Types.SimpleController.PD",
+                "index": 3
+              }
+            },
+            "op": "or",
+            "rhs": {
+              "$kind": "binary_op",
+              "lhs": {
+                "$kind": "cref",
+                "parts": [
+                  {
+                    "name": "conSupFan"
+                  },
+                  {
+                    "name": "conSpe"
+                  },
+                  {
+                    "name": "controllerType"
+                  }
+                ]
+              },
+              "op": "==",
+              "rhs": {
+                "$kind": "enum",
+                "name": "Buildings.Controls.OBC.CDL.Types.SimpleController.PID",
+                "index": 4
+              }
+            }
+          }
+        }
+      }
+    },
+    "root.conSpe.r": {
+      "$kind": "component",
+      "name": "r",
+      "type": "Real",
+      "modifiers": {
+        "min": "100*Constants.eps",
+        "$value": "1"
+      },
+      "value": {
+        "binding": 1
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Typical range of control error, used for scaling the control error"
+    },
+    "root.conSpe.yMax": {
+      "$kind": "component",
+      "name": "yMax",
+      "type": "Real",
+      "modifiers": "1",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "maxSpe"
+            }
+          ]
+        },
+        "value": 1
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Upper limit of output",
+      "annotation": {
+        "Dialog": {
+          "group": "Limits"
+        }
+      }
+    },
+    "root.conSpe.yMin": {
+      "$kind": "component",
+      "name": "yMin",
+      "type": "Real",
+      "modifiers": "0",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "minSpe"
+            }
+          ]
+        },
+        "value": 0.1
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Lower limit of output",
+      "annotation": {
+        "Dialog": {
+          "group": "Limits"
+        }
+      }
+    },
+    "root.conSpe.Ni": {
+      "$kind": "component",
+      "name": "Ni",
+      "type": "Real",
+      "modifiers": {
+        "min": "100*Constants.eps",
+        "$value": "0.9"
+      },
+      "value": {
+        "binding": 0.9
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Ni*Ti is time constant of anti-windup compensation",
+      "annotation": {
+        "Dialog": {
+          "tab": "Advanced",
+          "group": "Integrator anti-windup",
+          "enable": {
+            "$kind": "binary_op",
+            "lhs": {
+              "$kind": "binary_op",
+              "lhs": {
+                "$kind": "cref",
+                "parts": [
+                  {
+                    "name": "conSupFan"
+                  },
+                  {
+                    "name": "conSpe"
+                  },
+                  {
+                    "name": "controllerType"
+                  }
+                ]
+              },
+              "op": "==",
+              "rhs": {
+                "$kind": "enum",
+                "name": "Buildings.Controls.OBC.CDL.Types.SimpleController.PI",
+                "index": 2
+              }
+            },
+            "op": "or",
+            "rhs": {
+              "$kind": "binary_op",
+              "lhs": {
+                "$kind": "cref",
+                "parts": [
+                  {
+                    "name": "conSupFan"
+                  },
+                  {
+                    "name": "conSpe"
+                  },
+                  {
+                    "name": "controllerType"
+                  }
+                ]
+              },
+              "op": "==",
+              "rhs": {
+                "$kind": "enum",
+                "name": "Buildings.Controls.OBC.CDL.Types.SimpleController.PID",
+                "index": 4
+              }
+            }
+          }
+        }
+      }
+    },
+    "root.conSpe.Nd": {
+      "$kind": "component",
+      "name": "Nd",
+      "type": "Real",
+      "modifiers": {
+        "min": "100*Constants.eps",
+        "$value": "10"
+      },
+      "value": {
+        "binding": 10
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "The higher Nd, the more ideal the derivative block",
+      "annotation": {
+        "Dialog": {
+          "tab": "Advanced",
+          "group": "Derivative block",
+          "enable": {
+            "$kind": "binary_op",
+            "lhs": {
+              "$kind": "binary_op",
+              "lhs": {
+                "$kind": "cref",
+                "parts": [
+                  {
+                    "name": "conSupFan"
+                  },
+                  {
+                    "name": "conSpe"
+                  },
+                  {
+                    "name": "controllerType"
+                  }
+                ]
+              },
+              "op": "==",
+              "rhs": {
+                "$kind": "enum",
+                "name": "Buildings.Controls.OBC.CDL.Types.SimpleController.PD",
+                "index": 3
+              }
+            },
+            "op": "or",
+            "rhs": {
+              "$kind": "binary_op",
+              "lhs": {
+                "$kind": "cref",
+                "parts": [
+                  {
+                    "name": "conSupFan"
+                  },
+                  {
+                    "name": "conSpe"
+                  },
+                  {
+                    "name": "controllerType"
+                  }
+                ]
+              },
+              "op": "==",
+              "rhs": {
+                "$kind": "enum",
+                "name": "Buildings.Controls.OBC.CDL.Types.SimpleController.PID",
+                "index": 4
+              }
+            }
+          }
+        }
+      }
+    },
+    "root.conSpe.xi_start": {
+      "$kind": "component",
+      "name": "xi_start",
+      "type": "Real",
+      "modifiers": "0",
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Initial value of integrator state",
+      "annotation": {
+        "Dialog": {
+          "tab": "Advanced",
+          "group": "Initialization",
+          "enable": {
+            "$kind": "binary_op",
+            "lhs": {
+              "$kind": "binary_op",
+              "lhs": {
+                "$kind": "cref",
+                "parts": [
+                  {
+                    "name": "conSupFan"
+                  },
+                  {
+                    "name": "conSpe"
+                  },
+                  {
+                    "name": "controllerType"
+                  }
+                ]
+              },
+              "op": "==",
+              "rhs": {
+                "$kind": "enum",
+                "name": "Buildings.Controls.OBC.CDL.Types.SimpleController.PI",
+                "index": 2
+              }
+            },
+            "op": "or",
+            "rhs": {
+              "$kind": "binary_op",
+              "lhs": {
+                "$kind": "cref",
+                "parts": [
+                  {
+                    "name": "conSupFan"
+                  },
+                  {
+                    "name": "conSpe"
+                  },
+                  {
+                    "name": "controllerType"
+                  }
+                ]
+              },
+              "op": "==",
+              "rhs": {
+                "$kind": "enum",
+                "name": "Buildings.Controls.OBC.CDL.Types.SimpleController.PID",
+                "index": 4
+              }
+            }
+          }
+        }
+      }
+    },
+    "root.conSpe.yd_start": {
+      "$kind": "component",
+      "name": "yd_start",
+      "type": "Real",
+      "modifiers": "0",
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Initial value of derivative output",
+      "annotation": {
+        "Dialog": {
+          "tab": "Advanced",
+          "group": "Initialization",
+          "enable": {
+            "$kind": "binary_op",
+            "lhs": {
+              "$kind": "binary_op",
+              "lhs": {
+                "$kind": "cref",
+                "parts": [
+                  {
+                    "name": "conSupFan"
+                  },
+                  {
+                    "name": "conSpe"
+                  },
+                  {
+                    "name": "controllerType"
+                  }
+                ]
+              },
+              "op": "==",
+              "rhs": {
+                "$kind": "enum",
+                "name": "Buildings.Controls.OBC.CDL.Types.SimpleController.PD",
+                "index": 3
+              }
+            },
+            "op": "or",
+            "rhs": {
+              "$kind": "binary_op",
+              "lhs": {
+                "$kind": "cref",
+                "parts": [
+                  {
+                    "name": "conSupFan"
+                  },
+                  {
+                    "name": "conSpe"
+                  },
+                  {
+                    "name": "controllerType"
+                  }
+                ]
+              },
+              "op": "==",
+              "rhs": {
+                "$kind": "enum",
+                "name": "Buildings.Controls.OBC.CDL.Types.SimpleController.PID",
+                "index": 4
+              }
+            }
+          }
+        }
+      }
+    },
+    "root.conSpe.reverseActing": {
+      "$kind": "component",
+      "name": "reverseActing",
+      "type": "Boolean",
+      "modifiers": "true",
+      "value": {
+        "binding": true
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Set to true for reverse acting, or false for direct acting control action"
+    },
+    "root.conSpe.y_reset": {
+      "$kind": "component",
+      "name": "y_reset",
+      "type": "Real",
+      "modifiers": "xi_start",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "iniSpe"
+            }
+          ]
+        },
+        "value": 0.1
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Value to which the controller output is reset if the boolean trigger has a rising edge",
+      "annotation": {
+        "Dialog": {
+          "enable": {
+            "$kind": "binary_op",
+            "lhs": {
+              "$kind": "binary_op",
+              "lhs": {
+                "$kind": "cref",
+                "parts": [
+                  {
+                    "name": "conSupFan"
+                  },
+                  {
+                    "name": "conSpe"
+                  },
+                  {
+                    "name": "controllerType"
+                  }
+                ]
+              },
+              "op": "==",
+              "rhs": {
+                "$kind": "enum",
+                "name": "Buildings.Controls.OBC.CDL.Types.SimpleController.PI",
+                "index": 2
+              }
+            },
+            "op": "or",
+            "rhs": {
+              "$kind": "binary_op",
+              "lhs": {
+                "$kind": "cref",
+                "parts": [
+                  {
+                    "name": "conSupFan"
+                  },
+                  {
+                    "name": "conSpe"
+                  },
+                  {
+                    "name": "controllerType"
+                  }
+                ]
+              },
+              "op": "==",
+              "rhs": {
+                "$kind": "enum",
+                "name": "Buildings.Controls.OBC.CDL.Types.SimpleController.PID",
+                "index": 4
+              }
+            }
+          },
+          "group": "Integrator reset"
+        }
+      }
+    },
+    "root.conSpe.P.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "conSpe"
+            },
+            {
+              "name": "k"
+            }
+          ]
+        },
+        "value": 0.001
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Factor to be multiplied with input signal"
+    },
+    "root.conSpe.I.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "modifiers": "1",
+      "value": {
+        "binding": {
+          "$kind": "binary_op",
+          "lhs": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "conSupFan"
+              },
+              {
+                "name": "conSpe"
+              },
+              {
+                "name": "k"
+              }
+            ]
+          },
+          "op": "/",
+          "rhs": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "conSupFan"
+              },
+              {
+                "name": "conSpe"
+              },
+              {
+                "name": "Ti"
+              }
+            ]
+          }
+        },
+        "value": 0.0001
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Integrator gain"
+    },
+    "root.conSpe.I.y_start": {
+      "$kind": "component",
+      "name": "y_start",
+      "type": "Real",
+      "modifiers": "0",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "conSpe"
+            },
+            {
+              "name": "xi_start"
+            }
+          ]
+        },
+        "value": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Initial or guess value of output (= state)",
+      "annotation": {
+        "Dialog": {
+          "group": "Initialization"
+        }
+      }
+    },
+    "root.conSpe.lim.uMax": {
+      "$kind": "component",
+      "name": "uMax",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "conSpe"
+            },
+            {
+              "name": "yMax"
+            }
+          ]
+        },
+        "value": 1
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Upper limit of input signal"
+    },
+    "root.conSpe.lim.uMin": {
+      "$kind": "component",
+      "name": "uMin",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "conSpe"
+            },
+            {
+              "name": "yMin"
+            }
+          ]
+        },
+        "value": 0.1
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Lower limit of input signal"
+    },
+    "root.conSpe.revAct": {
+      "$kind": "component",
+      "name": "revAct",
+      "type": "Real",
+      "modifiers": "if reverseActing then 1 else -1",
+      "value": {
+        "binding": {
+          "$kind": "if",
+          "condition": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "conSupFan"
+              },
+              {
+                "name": "conSpe"
+              },
+              {
+                "name": "reverseActing"
+              }
+            ]
+          },
+          "true": 1,
+          "false": -1
+        },
+        "value": 1
+      },
+      "prefixes": {
+        "public": false,
+        "final": true,
+        "variability": "parameter"
+      },
+      "comment": "Switch for sign for reverse or direct acting controller"
+    },
+    "root.conSpe.with_I": {
+      "$kind": "component",
+      "name": "with_I",
+      "type": "Boolean",
+      "modifiers": "controllerType == Buildings.Controls.OBC.CDL.Types.SimpleController.PI or controllerType == Buildings.Controls.OBC.CDL.Types.SimpleController.PID",
+      "value": {
+        "binding": {
+          "$kind": "binary_op",
+          "lhs": {
+            "$kind": "binary_op",
+            "lhs": {
+              "$kind": "cref",
+              "parts": [
+                {
+                  "name": "conSupFan"
+                },
+                {
+                  "name": "conSpe"
+                },
+                {
+                  "name": "controllerType"
+                }
+              ]
+            },
+            "op": "==",
+            "rhs": {
+              "$kind": "enum",
+              "name": "Buildings.Controls.OBC.CDL.Types.SimpleController.PI",
+              "index": 2
+            }
+          },
+          "op": "or",
+          "rhs": {
+            "$kind": "binary_op",
+            "lhs": {
+              "$kind": "cref",
+              "parts": [
+                {
+                  "name": "conSupFan"
+                },
+                {
+                  "name": "conSpe"
+                },
+                {
+                  "name": "controllerType"
+                }
+              ]
+            },
+            "op": "==",
+            "rhs": {
+              "$kind": "enum",
+              "name": "Buildings.Controls.OBC.CDL.Types.SimpleController.PID",
+              "index": 4
+            }
+          }
+        },
+        "value": true
+      },
+      "prefixes": {
+        "public": false,
+        "final": true,
+        "variability": "parameter"
+      },
+      "comment": "Boolean flag to enable integral action",
+      "annotation": {
+        "Evaluate": true,
+        "HideResult": true
+      }
+    },
+    "root.conSpe.with_D": {
+      "$kind": "component",
+      "name": "with_D",
+      "type": "Boolean",
+      "modifiers": "controllerType == Buildings.Controls.OBC.CDL.Types.SimpleController.PD or controllerType == Buildings.Controls.OBC.CDL.Types.SimpleController.PID",
+      "value": {
+        "binding": {
+          "$kind": "binary_op",
+          "lhs": {
+            "$kind": "binary_op",
+            "lhs": {
+              "$kind": "cref",
+              "parts": [
+                {
+                  "name": "conSupFan"
+                },
+                {
+                  "name": "conSpe"
+                },
+                {
+                  "name": "controllerType"
+                }
+              ]
+            },
+            "op": "==",
+            "rhs": {
+              "$kind": "enum",
+              "name": "Buildings.Controls.OBC.CDL.Types.SimpleController.PD",
+              "index": 3
+            }
+          },
+          "op": "or",
+          "rhs": {
+            "$kind": "binary_op",
+            "lhs": {
+              "$kind": "cref",
+              "parts": [
+                {
+                  "name": "conSupFan"
+                },
+                {
+                  "name": "conSpe"
+                },
+                {
+                  "name": "controllerType"
+                }
+              ]
+            },
+            "op": "==",
+            "rhs": {
+              "$kind": "enum",
+              "name": "Buildings.Controls.OBC.CDL.Types.SimpleController.PID",
+              "index": 4
+            }
+          }
+        },
+        "value": false
+      },
+      "prefixes": {
+        "public": false,
+        "final": true,
+        "variability": "parameter"
+      },
+      "comment": "Boolean flag to enable derivative action",
+      "annotation": {
+        "Evaluate": true,
+        "HideResult": true
+      }
+    },
+    "root.conSpe.Dzero.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.conSpe.uS_revAct.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "binary_op",
+          "lhs": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "conSupFan"
+              },
+              {
+                "name": "conSpe"
+              },
+              {
+                "name": "revAct"
+              }
+            ]
+          },
+          "op": "/",
+          "rhs": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "conSupFan"
+              },
+              {
+                "name": "conSpe"
+              },
+              {
+                "name": "r"
+              }
+            ]
+          }
+        },
+        "value": 1
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Factor to be multiplied with input signal"
+    },
+    "root.conSpe.uMea_revAct.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "binary_op",
+          "lhs": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "conSupFan"
+              },
+              {
+                "name": "conSpe"
+              },
+              {
+                "name": "revAct"
+              }
+            ]
+          },
+          "op": "/",
+          "rhs": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "conSupFan"
+              },
+              {
+                "name": "conSpe"
+              },
+              {
+                "name": "r"
+              }
+            ]
+          }
+        },
+        "value": 1
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Factor to be multiplied with input signal"
+    },
+    "root.conSpe.antWinGai.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "binary_op",
+          "lhs": 1,
+          "op": "/",
+          "rhs": {
+            "$kind": "binary_op",
+            "lhs": {
+              "$kind": "cref",
+              "parts": [
+                {
+                  "name": "conSupFan"
+                },
+                {
+                  "name": "conSpe"
+                },
+                {
+                  "name": "k"
+                }
+              ]
+            },
+            "op": "*",
+            "rhs": {
+              "$kind": "cref",
+              "parts": [
+                {
+                  "name": "conSupFan"
+                },
+                {
+                  "name": "conSpe"
+                },
+                {
+                  "name": "Ni"
+                }
+              ]
+            }
+          }
+        },
+        "value": 1111.111111111111
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Factor to be multiplied with input signal"
+    },
+    "root.conSpe.yResSig.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "conSpe"
+            },
+            {
+              "name": "y_reset"
+            }
+          ]
+        },
+        "value": 0.1
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.conSpe.cheYMinMax.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Boolean",
+      "value": {
+        "binding": {
+          "$kind": "binary_op",
+          "lhs": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "conSupFan"
+              },
+              {
+                "name": "conSpe"
+              },
+              {
+                "name": "yMin"
+              }
+            ]
+          },
+          "op": "<",
+          "rhs": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "conSupFan"
+              },
+              {
+                "name": "conSpe"
+              },
+              {
+                "name": "yMax"
+              }
+            ]
+          }
+        },
+        "value": true
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.conSpe.assMesYMinMax.message": {
+      "$kind": "component",
+      "name": "message",
+      "type": "String",
+      "value": {
+        "binding": "LimPID: Limits must be yMin < yMax"
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Message written when u becomes false"
+    },
+    "root.zerSpe.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.con.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Boolean",
+      "value": {
+        "binding": false
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.conInt.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Integer",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "Buildings"
+            },
+            {
+              "name": "Controls"
+            },
+            {
+              "name": "OBC"
+            },
+            {
+              "name": "ASHRAE"
+            },
+            {
+              "name": "G36"
+            },
+            {
+              "name": "Types"
+            },
+            {
+              "name": "OperationModes"
+            },
+            {
+              "name": "coolDown"
+            }
+          ]
+        },
+        "value": 2
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "Buildings.Controls.OBC.ASHRAE.G36.Types.OperationModes.coolDown": {
+      "type": "Integer",
+      "value": {
+        "binding": 2
+      },
+      "compilerResolvedConstant": true,
+      "sourceReference": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "Buildings"
+          },
+          {
+            "name": "Controls"
+          },
+          {
+            "name": "OBC"
+          },
+          {
+            "name": "ASHRAE"
+          },
+          {
+            "name": "G36"
+          },
+          {
+            "name": "Types"
+          },
+          {
+            "name": "OperationModes"
+          },
+          {
+            "name": "coolDown"
+          }
+        ]
+      }
+    },
+    "root.conInt4.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Integer",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "Buildings"
+            },
+            {
+              "name": "Controls"
+            },
+            {
+              "name": "OBC"
+            },
+            {
+              "name": "ASHRAE"
+            },
+            {
+              "name": "G36"
+            },
+            {
+              "name": "Types"
+            },
+            {
+              "name": "OperationModes"
+            },
+            {
+              "name": "warmUp"
+            }
+          ]
+        },
+        "value": 4
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "Buildings.Controls.OBC.ASHRAE.G36.Types.OperationModes.warmUp": {
+      "type": "Integer",
+      "value": {
+        "binding": 4
+      },
+      "compilerResolvedConstant": true,
+      "sourceReference": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "Buildings"
+          },
+          {
+            "name": "Controls"
+          },
+          {
+            "name": "OBC"
+          },
+          {
+            "name": "ASHRAE"
+          },
+          {
+            "name": "G36"
+          },
+          {
+            "name": "Types"
+          },
+          {
+            "name": "OperationModes"
+          },
+          {
+            "name": "warmUp"
+          }
+        ]
+      }
+    },
+    "root.conInt1.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Integer",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "Buildings"
+            },
+            {
+              "name": "Controls"
+            },
+            {
+              "name": "OBC"
+            },
+            {
+              "name": "ASHRAE"
+            },
+            {
+              "name": "G36"
+            },
+            {
+              "name": "Types"
+            },
+            {
+              "name": "OperationModes"
+            },
+            {
+              "name": "setUp"
+            }
+          ]
+        },
+        "value": 3
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "Buildings.Controls.OBC.ASHRAE.G36.Types.OperationModes.setUp": {
+      "type": "Integer",
+      "value": {
+        "binding": 3
+      },
+      "compilerResolvedConstant": true,
+      "sourceReference": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "Buildings"
+          },
+          {
+            "name": "Controls"
+          },
+          {
+            "name": "OBC"
+          },
+          {
+            "name": "ASHRAE"
+          },
+          {
+            "name": "G36"
+          },
+          {
+            "name": "Types"
+          },
+          {
+            "name": "OperationModes"
+          },
+          {
+            "name": "setUp"
+          }
+        ]
+      }
+    },
+    "root.conInt2.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Integer",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "Buildings"
+            },
+            {
+              "name": "Controls"
+            },
+            {
+              "name": "OBC"
+            },
+            {
+              "name": "ASHRAE"
+            },
+            {
+              "name": "G36"
+            },
+            {
+              "name": "Types"
+            },
+            {
+              "name": "OperationModes"
+            },
+            {
+              "name": "occupied"
+            }
+          ]
+        },
+        "value": 1
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "Buildings.Controls.OBC.ASHRAE.G36.Types.OperationModes.occupied": {
+      "type": "Integer",
+      "value": {
+        "binding": 1
+      },
+      "compilerResolvedConstant": true,
+      "sourceReference": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "Buildings"
+          },
+          {
+            "name": "Controls"
+          },
+          {
+            "name": "OBC"
+          },
+          {
+            "name": "ASHRAE"
+          },
+          {
+            "name": "G36"
+          },
+          {
+            "name": "Types"
+          },
+          {
+            "name": "OperationModes"
+          },
+          {
+            "name": "occupied"
+          }
+        ]
+      }
+    },
+    "root.conInt3.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Integer",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "Buildings"
+            },
+            {
+              "name": "Controls"
+            },
+            {
+              "name": "OBC"
+            },
+            {
+              "name": "ASHRAE"
+            },
+            {
+              "name": "G36"
+            },
+            {
+              "name": "Types"
+            },
+            {
+              "name": "OperationModes"
+            },
+            {
+              "name": "setBack"
+            }
+          ]
+        },
+        "value": 5
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "Buildings.Controls.OBC.ASHRAE.G36.Types.OperationModes.setBack": {
+      "type": "Integer",
+      "value": {
+        "binding": 5
+      },
+      "compilerResolvedConstant": true,
+      "sourceReference": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "Buildings"
+          },
+          {
+            "name": "Controls"
+          },
+          {
+            "name": "OBC"
+          },
+          {
+            "name": "ASHRAE"
+          },
+          {
+            "name": "G36"
+          },
+          {
+            "name": "Types"
+          },
+          {
+            "name": "OperationModes"
+          },
+          {
+            "name": "setBack"
+          }
+        ]
+      }
+    },
+    "root.gaiNor.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "maxSet"
+            }
+          ]
+        },
+        "value": 400
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.firOrdHol.samplePeriod": {
+      "$kind": "component",
+      "name": "samplePeriod",
+      "type": "Real",
+      "modifiers": {
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "min": "1E-3"
+      },
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "samplePeriod"
+            }
+          ]
+        },
+        "value": 120
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Sample period of component"
+    },
+    "root.firOrdHol.t0": {
+      "$kind": "component",
+      "name": "t0",
+      "type": "Real",
+      "modifiers": {
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "fixed": "false"
+      },
+      "prefixes": {
+        "public": false,
+        "variability": "parameter"
+      },
+      "comment": "First sample time instant"
+    }
+  },
+  "effectiveParameters": {
+    "root.staPreSetRes.tim.delayOnInit": true,
+    "root.delTim": 600,
+    "root.staPreSetRes.delTim": 600,
+    "root.samplePeriod": 120,
+    "root.staPreSetRes.samplePeriod": 120,
+    "root.staPreSetRes.tim.delayTime": 720,
+    "root.staPreSetRes.greThr.h": 0,
+    "root.staPreSetRes.greThr.pre_y_start": false,
+    "root.staPreSetRes.greThr.t": 0,
+    "root.resAmo": 15,
+    "root.staPreSetRes.resAmo": 15,
+    "root.staPreSetRes.resAmoCon.k": 15,
+    "root.staPreSetRes.uniDel.samplePeriod": 120,
+    "root.iniSet": 120,
+    "root.staPreSetRes.iniSet": 120,
+    "root.staPreSetRes.uniDel.y_start": 120,
+    "root.staPreSetRes.sampler.samplePeriod": 120,
+    "root.staPreSetRes.lesThr1.h": 0,
+    "root.staPreSetRes.lesThr1.pre_y_start": false,
+    "root.staPreSetRes.lesThr1.t": 0,
+    "root.staPreSetRes.greThr2.h": 0,
+    "root.staPreSetRes.greThr2.pre_y_start": false,
+    "root.staPreSetRes.greThr2.t": 0,
+    "root.staPreSetRes.greThr1.h": 0,
+    "root.staPreSetRes.greThr1.pre_y_start": false,
+    "root.staPreSetRes.greThr1.t": 0,
+    "root.staPreSetRes.gai.k": -1,
+    "root.staPreSetRes.iniSetCon.k": 120,
+    "root.numIgnReq": 2,
+    "root.staPreSetRes.numIgnReq": 2,
+    "root.staPreSetRes.numIgnReqCon.k": 2,
+    "root.triAmo": -12,
+    "root.staPreSetRes.triAmo": -12,
+    "root.staPreSetRes.triAmoCon.k": -12,
+    "root.maxRes": 32,
+    "root.staPreSetRes.maxRes": 32,
+    "root.staPreSetRes.maxResCon.k": 32,
+    "root.maxSet": 400,
+    "root.staPreSetRes.maxSet": 400,
+    "root.staPreSetRes.maxSetCon.k": 400,
+    "root.staPreSetRes.zerTri.k": 0,
+    "root.minSet": 25,
+    "root.staPreSetRes.minSet": 25,
+    "root.staPreSetRes.minSetCon.k": 25,
+    "root.staPreSetRes.assMes.message": "Trim amount 'triAmo' and respond amount 'resAmo' must have opposite signs.",
+    "root.staPreSetRes.assMes2.message": "Respond amount 'resAmo' and maximum respond amount 'maxRes' must have same sign.",
+    "root.staPreSetRes.zer.k": 0,
+    "root.staPreSetRes.fal.k": false,
+    "root.staPreSetRes.samTri.period": 120,
+    "root.staPreSetRes.samTri.shift": 0,
+    "root.controllerType": "Buildings.Controls.OBC.CDL.Types.SimpleController.PI",
+    "root.conSpe.controllerType": "Buildings.Controls.OBC.CDL.Types.SimpleController.PI",
+    "root.k": 0.001,
+    "root.conSpe.k": 0.001,
+    "root.conSpe.Nd": 10,
+    "root.conSpe.Ni": 0.9,
+    "root.conSpe.r": 1,
+    "root.conSpe.reverseActing": true,
+    "root.Td": 1,
+    "root.conSpe.Td": 1,
+    "root.Ti": 10,
+    "root.conSpe.Ti": 10,
+    "root.conSpe.xi_start": 0,
+    "root.iniSpe": 0.1,
+    "root.conSpe.y_reset": 0.1,
+    "root.conSpe.yd_start": 0,
+    "root.maxSpe": 1,
+    "root.conSpe.yMax": 1,
+    "root.minSpe": 0.1,
+    "root.conSpe.yMin": 0.1,
+    "root.zerSpe.k": 0,
+    "root.con.k": false,
+    "Buildings.Controls.OBC.ASHRAE.G36.Types.OperationModes.coolDown": 2,
+    "root.conInt.k": 2,
+    "Buildings.Controls.OBC.ASHRAE.G36.Types.OperationModes.warmUp": 4,
+    "root.conInt4.k": 4,
+    "Buildings.Controls.OBC.ASHRAE.G36.Types.OperationModes.setUp": 3,
+    "root.conInt1.k": 3,
+    "Buildings.Controls.OBC.ASHRAE.G36.Types.OperationModes.occupied": 1,
+    "root.conInt2.k": 1,
+    "Buildings.Controls.OBC.ASHRAE.G36.Types.OperationModes.setBack": 5,
+    "root.conInt3.k": 5,
+    "root.gaiNor.k": 400,
+    "root.firOrdHol.samplePeriod": 120
+  },
+  "primitiveAssignments": {
+    "root.staPreSetRes.tim.delayOnInit": {
+      "binding": true
+    },
+    "root.staPreSetRes.tim.delayTime": {
+      "binding": {
+        "$kind": "binary_op",
+        "lhs": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "staPreSetRes"
+            },
+            {
+              "name": "delTim"
+            }
+          ]
+        },
+        "op": "+",
+        "rhs": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conSupFan"
+            },
+            {
+              "name": "staPreSetRes"
+            },
+            {
+              "name": "samplePeriod"
+            }
+          ]
+        }
+      },
+      "value": 720
+    },
+    "root.staPreSetRes.greThr.h": {
+      "binding": 0
+    },
+    "root.staPreSetRes.greThr.pre_y_start": {
+      "binding": false
+    },
+    "root.staPreSetRes.greThr.t": {
+      "binding": 0
+    },
+    "root.staPreSetRes.resAmoCon.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conSupFan"
+          },
+          {
+            "name": "staPreSetRes"
+          },
+          {
+            "name": "resAmo"
+          }
+        ]
+      },
+      "value": 15
+    },
+    "root.staPreSetRes.uniDel.samplePeriod": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conSupFan"
+          },
+          {
+            "name": "staPreSetRes"
+          },
+          {
+            "name": "samplePeriod"
+          }
+        ]
+      },
+      "value": 120
+    },
+    "root.staPreSetRes.uniDel.y_start": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conSupFan"
+          },
+          {
+            "name": "staPreSetRes"
+          },
+          {
+            "name": "iniSet"
+          }
+        ]
+      },
+      "value": 120
+    },
+    "root.staPreSetRes.sampler.samplePeriod": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conSupFan"
+          },
+          {
+            "name": "staPreSetRes"
+          },
+          {
+            "name": "samplePeriod"
+          }
+        ]
+      },
+      "value": 120
+    },
+    "root.staPreSetRes.lesThr1.h": {
+      "binding": 0
+    },
+    "root.staPreSetRes.lesThr1.pre_y_start": {
+      "binding": false
+    },
+    "root.staPreSetRes.lesThr1.t": {
+      "binding": 0
+    },
+    "root.staPreSetRes.greThr2.h": {
+      "binding": 0
+    },
+    "root.staPreSetRes.greThr2.pre_y_start": {
+      "binding": false
+    },
+    "root.staPreSetRes.greThr2.t": {
+      "binding": 0
+    },
+    "root.staPreSetRes.greThr1.h": {
+      "binding": 0
+    },
+    "root.staPreSetRes.greThr1.pre_y_start": {
+      "binding": false
+    },
+    "root.staPreSetRes.greThr1.t": {
+      "binding": 0
+    },
+    "root.staPreSetRes.gai.k": {
+      "binding": -1
+    },
+    "root.staPreSetRes.iniSetCon.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conSupFan"
+          },
+          {
+            "name": "staPreSetRes"
+          },
+          {
+            "name": "iniSet"
+          }
+        ]
+      },
+      "value": 120
+    },
+    "root.staPreSetRes.numIgnReqCon.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conSupFan"
+          },
+          {
+            "name": "staPreSetRes"
+          },
+          {
+            "name": "numIgnReq"
+          }
+        ]
+      },
+      "value": 2
+    },
+    "root.staPreSetRes.triAmoCon.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conSupFan"
+          },
+          {
+            "name": "staPreSetRes"
+          },
+          {
+            "name": "triAmo"
+          }
+        ]
+      },
+      "value": -12
+    },
+    "root.staPreSetRes.maxResCon.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conSupFan"
+          },
+          {
+            "name": "staPreSetRes"
+          },
+          {
+            "name": "maxRes"
+          }
+        ]
+      },
+      "value": 32
+    },
+    "root.staPreSetRes.maxSetCon.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conSupFan"
+          },
+          {
+            "name": "staPreSetRes"
+          },
+          {
+            "name": "maxSet"
+          }
+        ]
+      },
+      "value": 400
+    },
+    "root.staPreSetRes.zerTri.k": {
+      "binding": 0
+    },
+    "root.staPreSetRes.minSetCon.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conSupFan"
+          },
+          {
+            "name": "staPreSetRes"
+          },
+          {
+            "name": "minSet"
+          }
+        ]
+      },
+      "value": 25
+    },
+    "root.staPreSetRes.assMes.message": {
+      "binding": "Trim amount 'triAmo' and respond amount 'resAmo' must have opposite signs."
+    },
+    "root.staPreSetRes.assMes2.message": {
+      "binding": "Respond amount 'resAmo' and maximum respond amount 'maxRes' must have same sign."
+    },
+    "root.staPreSetRes.zer.k": {
+      "binding": 0
+    },
+    "root.staPreSetRes.fal.k": {
+      "binding": false
+    },
+    "root.staPreSetRes.samTri.period": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conSupFan"
+          },
+          {
+            "name": "staPreSetRes"
+          },
+          {
+            "name": "samplePeriod"
+          }
+        ]
+      },
+      "value": 120
+    },
+    "root.staPreSetRes.samTri.shift": {
+      "binding": 0
+    },
+    "root.conSpe.controllerType": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conSupFan"
+          },
+          {
+            "name": "controllerType"
+          }
+        ]
+      },
+      "value": {
+        "$kind": "enum",
+        "name": "Buildings.Controls.OBC.CDL.Types.SimpleController.PI",
+        "index": 2
+      }
+    },
+    "root.conSpe.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conSupFan"
+          },
+          {
+            "name": "k"
+          }
+        ]
+      },
+      "value": 0.001
+    },
+    "root.conSpe.Nd": {
+      "binding": 10
+    },
+    "root.conSpe.Ni": {
+      "binding": 0.9
+    },
+    "root.conSpe.r": {
+      "binding": 1
+    },
+    "root.conSpe.reverseActing": {
+      "binding": true
+    },
+    "root.conSpe.Td": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conSupFan"
+          },
+          {
+            "name": "Td"
+          }
+        ]
+      },
+      "value": 1
+    },
+    "root.conSpe.Ti": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conSupFan"
+          },
+          {
+            "name": "Ti"
+          }
+        ]
+      },
+      "value": 10
+    },
+    "root.conSpe.xi_start": {
+      "binding": 0
+    },
+    "root.conSpe.y_reset": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conSupFan"
+          },
+          {
+            "name": "iniSpe"
+          }
+        ]
+      },
+      "value": 0.1
+    },
+    "root.conSpe.yd_start": {
+      "binding": 0
+    },
+    "root.conSpe.yMax": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conSupFan"
+          },
+          {
+            "name": "maxSpe"
+          }
+        ]
+      },
+      "value": 1
+    },
+    "root.conSpe.yMin": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conSupFan"
+          },
+          {
+            "name": "minSpe"
+          }
+        ]
+      },
+      "value": 0.1
+    },
+    "root.zerSpe.k": {
+      "binding": 0
+    },
+    "root.con.k": {
+      "binding": false
+    },
+    "root.conInt.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "Buildings"
+          },
+          {
+            "name": "Controls"
+          },
+          {
+            "name": "OBC"
+          },
+          {
+            "name": "ASHRAE"
+          },
+          {
+            "name": "G36"
+          },
+          {
+            "name": "Types"
+          },
+          {
+            "name": "OperationModes"
+          },
+          {
+            "name": "coolDown"
+          }
+        ]
+      },
+      "value": 2
+    },
+    "root.conInt4.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "Buildings"
+          },
+          {
+            "name": "Controls"
+          },
+          {
+            "name": "OBC"
+          },
+          {
+            "name": "ASHRAE"
+          },
+          {
+            "name": "G36"
+          },
+          {
+            "name": "Types"
+          },
+          {
+            "name": "OperationModes"
+          },
+          {
+            "name": "warmUp"
+          }
+        ]
+      },
+      "value": 4
+    },
+    "root.conInt1.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "Buildings"
+          },
+          {
+            "name": "Controls"
+          },
+          {
+            "name": "OBC"
+          },
+          {
+            "name": "ASHRAE"
+          },
+          {
+            "name": "G36"
+          },
+          {
+            "name": "Types"
+          },
+          {
+            "name": "OperationModes"
+          },
+          {
+            "name": "setUp"
+          }
+        ]
+      },
+      "value": 3
+    },
+    "root.conInt2.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "Buildings"
+          },
+          {
+            "name": "Controls"
+          },
+          {
+            "name": "OBC"
+          },
+          {
+            "name": "ASHRAE"
+          },
+          {
+            "name": "G36"
+          },
+          {
+            "name": "Types"
+          },
+          {
+            "name": "OperationModes"
+          },
+          {
+            "name": "occupied"
+          }
+        ]
+      },
+      "value": 1
+    },
+    "root.conInt3.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "Buildings"
+          },
+          {
+            "name": "Controls"
+          },
+          {
+            "name": "OBC"
+          },
+          {
+            "name": "ASHRAE"
+          },
+          {
+            "name": "G36"
+          },
+          {
+            "name": "Types"
+          },
+          {
+            "name": "OperationModes"
+          },
+          {
+            "name": "setBack"
+          }
+        ]
+      },
+      "value": 5
+    },
+    "root.gaiNor.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conSupFan"
+          },
+          {
+            "name": "maxSet"
+          }
+        ]
+      },
+      "value": 400
+    },
+    "root.firOrdHol.samplePeriod": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conSupFan"
+          },
+          {
+            "name": "samplePeriod"
+          }
+        ]
+      },
+      "value": 120
+    }
+  },
+  "sources": {
+    "Buildings/Controls/OBC/ASHRAE/G36/Generic/TrimAndRespond.mo": "10fbf404cbfba7b762b65095014d3def871dbd6fa1763794e5999397c5486df4",
+    "Buildings/Controls/OBC/ASHRAE/G36/AHUs/MultiZone/VAV/SetPoints/SupplyFan.mo": "fe4a06660159acb0f9cfce2fd938604950eab75add5504dc21a2cb937aedcd45"
+  }
+}

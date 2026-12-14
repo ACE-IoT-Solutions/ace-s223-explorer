@@ -1,0 +1,98 @@
+<urn:pid:branched-air-water:entity:ahu-controller> a <https://brickschema.org/schema/Brick#Controller> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "AHU controller" .
+<urn:pid:branched-air-water:entity:ahu> a <https://brickschema.org/schema/Brick#AHU> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "AHU" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:branched-air-water:entity:vav-damper> , <urn:pid:branched-air-water:entity:vav> ;
+	<https://brickschema.org/schema/Brick#hasPart> <urn:pid:branched-air-water:entity:coil-2> , <urn:pid:branched-air-water:entity:coil> , <urn:pid:branched-air-water:entity:fan-2> , <urn:pid:branched-air-water:entity:fan> , <urn:pid:branched-air-water:entity:filter> , <urn:pid:branched-air-water:entity:outdoor-air-damper> , <urn:pid:branched-air-water:entity:return-air-damper> , <urn:pid:branched-air-water:entity:valve-2> , <urn:pid:branched-air-water:entity:valve> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:branched-air-water:entity:branch-2-setpoint> , <urn:pid:branched-air-water:entity:supply-temp-setpoint> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> , <https://brickschema.org/schema/Brick#Chilled_Water> .
+<urn:pid:branched-air-water:entity:branch-2-setpoint> a <https://brickschema.org/schema/Brick#Supply_Air_Temperature_Setpoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Parallel branch setpoint" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:branched-air-water:entity:branch-2-temp> a <https://brickschema.org/schema/Brick#Supply_Air_Temperature_Sensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Parallel branch supply temperature" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:branched-air-water:entity:chw-pump> a <https://brickschema.org/schema/Brick#Pump> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "CHW pump" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:branched-air-water:entity:valve-2> , <urn:pid:branched-air-water:entity:valve> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Chilled_Water> .
+<urn:pid:branched-air-water:entity:coil-2> a <https://brickschema.org/schema/Brick#Cooling_Coil> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Parallel chilled water coil" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:branched-air-water:entity:chw-pump> , <urn:pid:branched-air-water:entity:fan-2> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> , <https://brickschema.org/schema/Brick#Chilled_Water> .
+<urn:pid:branched-air-water:entity:coil> a <https://brickschema.org/schema/Brick#Cooling_Coil> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Chilled water coil" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:branched-air-water:entity:chw-pump> , <urn:pid:branched-air-water:entity:fan> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> , <https://brickschema.org/schema/Brick#Chilled_Water> .
+<urn:pid:branched-air-water:entity:cooling-valve-command> a <https://brickschema.org/schema/Brick#Valve_Position_Command> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Cooling valve command" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:branched-air-water:entity:fan-2> a <https://brickschema.org/schema/Brick#Fan> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Parallel branch supply fan" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:branched-air-water:entity:vav-damper> , <urn:pid:branched-air-water:entity:vav> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:branched-air-water:entity:branch-2-temp> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:branched-air-water:entity:fan> a <https://brickschema.org/schema/Brick#Fan> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply fan" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:branched-air-water:entity:vav-damper> , <urn:pid:branched-air-water:entity:vav> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:branched-air-water:entity:supply-temp> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:branched-air-water:entity:filter> a <https://brickschema.org/schema/Brick#Filter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Filter" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:branched-air-water:entity:coil-2> , <urn:pid:branched-air-water:entity:coil> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:branched-air-water:entity:outdoor-air-damper> a <https://brickschema.org/schema/Brick#Damper> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Outdoor air damper" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:branched-air-water:entity:filter> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:branched-air-water:entity:return-air-damper> a <https://brickschema.org/schema/Brick#Damper> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Return air damper" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:branched-air-water:entity:filter> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:branched-air-water:entity:supply-temp-setpoint> a <https://brickschema.org/schema/Brick#Supply_Air_Temperature_Setpoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply air temperature setpoint" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:branched-air-water:entity:supply-temp> a <https://brickschema.org/schema/Brick#Supply_Air_Temperature_Sensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply air temperature" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:branched-air-water:entity:valve-2-command> a <https://brickschema.org/schema/Brick#Valve_Position_Command> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Parallel coil valve command" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:branched-air-water:entity:valve-2> a <https://brickschema.org/schema/Brick#Valve> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Parallel coil valve" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:branched-air-water:entity:coil-2> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:branched-air-water:entity:valve-2-command> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Chilled_Water> .
+<urn:pid:branched-air-water:entity:valve> a <https://brickschema.org/schema/Brick#Valve> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "CHW valve" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:branched-air-water:entity:coil> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:branched-air-water:entity:cooling-valve-command> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Chilled_Water> .
+<urn:pid:branched-air-water:entity:vav-damper> a <https://brickschema.org/schema/Brick#Damper> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "VAV internal damper" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:branched-air-water:entity:zone-air-space> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:branched-air-water:entity:vav> a <https://brickschema.org/schema/Brick#VAV> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "VAV box" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:branched-air-water:entity:zone-air-space> ;
+	<https://brickschema.org/schema/Brick#hasPart> <urn:pid:branched-air-water:entity:vav-damper> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:branched-air-water:entity:zone-1> a <https://w3id.org/rec#Space> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Office zone" ;
+	<https://w3id.org/rec#hasPart> <urn:pid:branched-air-water:entity:zone-air-space> .
+<urn:pid:branched-air-water:entity:zone-air-space-zone> a <https://w3id.org/rec#HVACZone> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Office air domain zone" ;
+	<https://w3id.org/rec#includes> <urn:pid:branched-air-water:entity:zone-air-space> .
+<urn:pid:branched-air-water:entity:zone-air-space> a <https://w3id.org/rec#Zone> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Office air domain" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:branched-air-water:entity:ahu> , <urn:pid:branched-air-water:entity:return-air-damper> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> ;
+	<https://w3id.org/rec#isPartOf> <urn:pid:branched-air-water:entity:zone-1> .

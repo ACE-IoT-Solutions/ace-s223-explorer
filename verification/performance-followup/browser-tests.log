@@ -1,0 +1,94 @@
+
+Running 13 tests using 1 worker
+
+(node:20014) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/browser/sixth-workspace.spec.ts:6:32 › workspace uses readable docked canvases at 1440px (10.0s)
+  ✓   2 tests/browser/sixth-workspace.spec.ts:6:32 › workspace uses readable docked canvases at 1024px (10.4s)
+  ✓   3 tests/browser/sixth-workspace.spec.ts:22:1 › required observation repair preserves its Property and restores the Sensor in one action (13.3s)
+  ✓   4 tests/browser/sixth-workspace.spec.ts:38:1 › palette adds real equipment with one reversible model change (11.1s)
+  ✓   5 tests/browser/sixth-workspace.spec.ts:49:1 › detaching a terminal keeps its real generated Functions as editable authored control (11.1s)
+  ✘   6 tests/browser/sixth-workspace.spec.ts:57:1 › charts, APAR and Brick select the same model Property and RDF remains available (16.1s)
+(node:20565) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 tests/browser/sixth-workspace.spec.ts:66:1 › native solver samples update request values on actual model connections before completion (14.8s)
+  ✓   8 tests/browser/sixth-workspace.spec.ts:76:1 › authored control repairs its required Sensor through native manifest context without changing its Property (2.3s)
+  ✓   9 tests/browser/sixth-workspace.spec.ts:85:1 › Sensor selection traces its measured Property, delete names affected layers, and the tour resets (10.3s)
+  ✓  10 tests/browser/sixth-workspace.spec.ts:94:1 › source-driven APAR minima show actual controller Properties instead of ignored overrides (7.0s)
+  ✓  11 tests/browser/sixth-workspace.spec.ts:99:1 › a blank model gives each layer its own prerequisite without claiming evaluation (11.7s)
+  ✓  12 tests/browser/sixth-workspace.spec.ts:104:1 › New project supersedes an example import that is still awaiting its native result (8.4s)
+  ✘  13 tests/browser/sixth-workspace.spec.ts:108:1 › a readable equipment rename and reheat deletion update generated control and Undo restores it (45.6s)
+
+
+  1) tests/browser/sixth-workspace.spec.ts:57:1 › charts, APAR and Brick select the same model Property and RDF remains available 
+
+    Error: expect(locator).toBeInViewport() failed
+
+    Locator:  locator('#layer-panel-brick .brick-diagram-svg').locator('.brick-point-row[data-source="urn:pid:apar-instrumented-ahu:entity:supply-temp"]')
+    Expected: in viewport
+    Received: viewport ratio 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeInViewport" locator('#layer-panel-brick .brick-diagram-svg').locator('.brick-point-row[data-source="urn:pid:apar-instrumented-ahu:entity:supply-temp"]') with timeout 5000ms
+      - waiting for locator('#layer-panel-brick .brick-diagram-svg').locator('.brick-point-row[data-source="urn:pid:apar-instrumented-ahu:entity:supply-temp"]')
+        14 × locator resolved to <g tabindex="0" role="button" data-v-7aebc775="" class="brick-point-row" aria-label="Point Supply air temperature" data-source="urn:pid:apar-instrumented-ahu:entity:supply-temp">…</g>
+           - unexpected value "viewport ratio 0"
+
+
+      60 |  await trends.getByRole('button',{name:'Supply air temperature',exact:true}).first().click();await expect(page.locator('.native-source')).toHaveText(iri,{timeout:60000});
+      61 |  await page.getByRole('tab',{name:/^Analytics/}).click();const apar=page.getByRole('article',{name:'AHU performance assessment'});await expect(apar).toBeVisible({timeout:120000});await apar.getByText('Points read from the model',{exact:true}).click();await apar.locator(`[data-property-id="${iri}"]`).click();await expect(page.locator('.native-source')).toHaveText(iri);
+    > 62 |  await page.getByRole('tab',{name:/^Brick/}).click();const brick=page.locator('#layer-panel-brick .brick-diagram-svg');await expect(brick).toBeVisible({timeout:120000});const point=brick.locator(`.brick-point-row[data-source="${iri}"]`);await expect(point).toBeVisible();await expect(point).toBeInViewport();await point.focus();await point.press('Enter');await expect(page.locator('.native-source')).toHaveText(iri);
+         |                                                                                                                                                                                                                                                                                                    ^
+      63 |  await page.getByRole('tab',{name:/^RDF/}).click();await expect(page.locator('#layer-panel-rdf')).toContainText('Compiled S223 dataset');await expect(page.locator('#layer-panel-rdf')).toContainText('supply-temp');
+      64 |  await page.screenshot({path:info.outputPath('same-property-rdf-lineage.png')});
+      65 | });
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/sixth-workspace.spec.ts:62:292
+
+    Error Context: ../verification/performance-followup/browser/sixth-workspace-charts-APA-80696-y-and-RDF-remains-available/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../verification/performance-followup/browser/sixth-workspace-charts-APA-80696-y-and-RDF-remains-available/trace.zip
+    Usage:
+
+        npx playwright show-trace ../verification/performance-followup/browser/sixth-workspace-charts-APA-80696-y-and-RDF-remains-available/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/browser/sixth-workspace.spec.ts:108:1 › a readable equipment rename and reheat deletion update generated control and Undo restores it 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('dialog', { name: 'Delete model element' })
+    Expected substring: "Vav 1 Reheat"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('dialog', { name: 'Delete model element' }) with timeout 5000ms
+      - waiting for getByRole('dialog', { name: 'Delete model element' })
+
+
+      110 |  const zoneSensor=page.locator('.native-node[data-target="zone-1-temperature-sensor"]');await zoneSensor.focus();await zoneSensor.press('Enter');await expect(page.locator('.native-source')).toHaveText('urn:pid:guideline36-two-zone:entity:zone-1-temperature-sensor');await zoneSensor.press('Delete');const sensorDialog=page.getByRole('dialog',{name:'Delete model element'});await expect(sensorDialog).toContainText('Zone 1 Temperature Sensor');await expect(sensorDialog).toContainText('Control');await sensorDialog.getByRole('button',{name:'Delete with dependent records',exact:true}).click();await expect(card.getByRole('button',{name:'Add required observation',exact:true}).first()).toBeVisible({timeout:120000});const missingRoom=card.locator('.required-points li').filter({has:page.getByRole('button',{name:'Zone 1 Temperature',exact:true})});await expect(missingRoom).toContainText('Needs zone air temperature sensor in the served DomainSpace');await expect(missingRoom.getByRole('button',{name:'Add required observation',exact:true})).toBeVisible();await page.locator('.project-tools>summary').click();await page.getByRole('button',{name:'Undo',exact:true}).click();await expect(card.getByText('Generated · read-only',{exact:true})).toBeVisible({timeout:120000});await page.locator('.project-tools>summary').click();
+      111 |  const terminal=page.locator('.native-frame[data-target="vav-1"]>.native-frame-hit');await terminal.focus();await terminal.press('Enter');const name=page.getByRole('complementary',{name:'Selection inspector'}).getByRole('textbox',{name:'Name',exact:true});await name.fill('East office VAV');await name.press('Tab');await expect(owners.locator('option:checked')).toContainText('East office VAV',{timeout:120000});
+    > 112 |  const coil=page.locator('.native-node[data-target="vav-1-reheat"]');await coil.focus();await coil.press('Enter');await coil.press('Delete');const dialog=page.getByRole('dialog',{name:'Delete model element'});await expect(dialog).toContainText('Vav 1 Reheat');await dialog.getByRole('button',{name:'Delete with dependent records',exact:true}).click();await expect(card.locator('h3').first()).toContainText('vav cooling only',{timeout:120000});await expect(card).toContainText('authored control remains available for cooling-only terminals');await expect(card.getByText('Model prerequisites remain',{exact:true})).toBeVisible();await expect(card).not.toContainText('0 / 0 required points bound');await expect(card).not.toContainText('uZonTemResReq');for(const other of ['vav-2','ahu']){await owners.selectOption(`urn:pid:guideline36-two-zone:entity:${other}`);await expect(card.getByText('Generated · read-only',{exact:true})).toBeVisible();await expect(card.getByRole('region',{name:'Paused automatic control generation'})).toHaveCount(0)}await owners.selectOption(owner!);
+          |                                                                                                                                                                                                                                       ^
+      113 |  await page.locator('.project-tools>summary').click();await page.getByRole('button',{name:'Undo',exact:true}).click();await expect(card.locator('h3').first()).toContainText('vav reheat',{timeout:120000});await expect(owners.locator('option:checked')).toContainText('East office VAV');await page.screenshot({path:info.outputPath('rename-reheat-delete-undo.png')});
+      114 | });
+      115 |
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/sixth-workspace.spec.ts:112:231
+
+    Error Context: ../verification/performance-followup/browser/sixth-workspace-a-readable-cc745-ontrol-and-Undo-restores-it/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../verification/performance-followup/browser/sixth-workspace-a-readable-cc745-ontrol-and-Undo-restores-it/trace.zip
+    Usage:
+
+        npx playwright show-trace ../verification/performance-followup/browser/sixth-workspace-a-readable-cc745-ontrol-and-Undo-restores-it/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests/browser/sixth-workspace.spec.ts:57:1 › charts, APAR and Brick select the same model Property and RDF remains available 
+    tests/browser/sixth-workspace.spec.ts:108:1 › a readable equipment rename and reheat deletion update generated control and Undo restores it 
+  11 passed (2.9m)

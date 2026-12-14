@@ -10,11 +10,10 @@ fn nested_system_frames_include_child_frame_with_separate_boundaries() {
         id: "a-outer-system".into(),
         name: "Outer system".into(),
         members: vec!["ahu-system".into()],
-        boundary_connection_points: vec![pid_model::Endpoint {
-            equipment: "ahu".into(),
-            port: "supply-air-out".into(),
-        }],
+        boundary_connection_points: vec![],
         assembly_equipment_id: None,
+        brick_class_iri: None,
+        layout: None,
     });
     let scene = generate(&pid_model::compile(&project).unwrap(), &project).unwrap();
     let outer = scene
@@ -30,7 +29,11 @@ fn nested_system_frames_include_child_frame_with_separate_boundaries() {
     assert!(outer.x < inner.x && outer.y < inner.y);
     assert!(outer.x + outer.width > inner.x + inner.width);
     assert!(outer.y + outer.height > inner.y + inner.height);
-    let anchor = &outer.boundary_anchors[0];
+    let anchor = outer
+        .boundary_anchors
+        .iter()
+        .find(|anchor| anchor.connection_point_id.ends_with(":ahu:supply-air-out"))
+        .unwrap();
     let external = scene
         .lines
         .iter()
@@ -47,16 +50,10 @@ fn nested_system_frames_include_child_frame_with_separate_boundaries() {
 
 #[test]
 fn system_owned_points_and_boundary_continuations_keep_physical_members_connected() {
-    let mut project = pid_model::parse(include_str!(
+    let project = pid_model::parse(include_str!(
         "../../../examples/system-only-air-handler.json"
     ))
     .unwrap();
-    project.systems.as_mut().unwrap()[0]
-        .boundary_connection_points
-        .push(pid_model::Endpoint {
-            equipment: "fan".into(),
-            port: "air-in".into(),
-        });
     let scene = generate(&pid_model::compile(&project).unwrap(), &project).unwrap();
     let frame = scene
         .groups
@@ -98,11 +95,13 @@ fn system_owned_points_and_boundary_continuations_keep_physical_members_connecte
     assert_eq!(
         internal.path.last(),
         Some(&Point {
-            x: fan.x + 24.0,
+            x: fan.x,
             y: fan.y + 16.0
         })
     );
-    assert!(to_svg(&scene).contains("class=\"boundary-continuation\""));
+    let svg = to_svg(&scene);
+    assert!(svg.contains("class=\"boundary-continuation duct-air\""));
+    assert!(svg.contains("class=\"boundary-continuation pipe-chilled-water\""));
 }
 
 #[test]
@@ -115,11 +114,10 @@ fn a_logical_system_frame_does_not_require_an_aggregate_equipment() {
         id: "component-system".into(),
         name: "Logical component system".into(),
         members: vec!["coil".into(), "fan".into()],
-        boundary_connection_points: vec![pid_model::Endpoint {
-            equipment: "fan".into(),
-            port: "air-out".into(),
-        }],
+        boundary_connection_points: vec![],
         assembly_equipment_id: None,
+        brick_class_iri: None,
+        layout: None,
     }]);
     let graph = pid_model::compile(&project).unwrap();
     let scene = generate(&graph, &project).unwrap();
@@ -139,9 +137,13 @@ fn a_logical_system_frame_does_not_require_an_aggregate_equipment() {
     assert!(frame.id.ends_with(":component-system"));
     assert!(frame.assembly_symbol_id.is_none());
     assert_eq!(frame.members.len(), 2);
-    assert_eq!(frame.boundary_anchors.len(), 1);
+    assert_eq!(frame.boundary_anchors.len(), 4);
+    assert!(frame
+        .boundary_anchors
+        .iter()
+        .any(|anchor| anchor.connection_point_id.ends_with(":fan:air-out")));
     let svg = to_svg(&scene);
-    for kind in ["Coil", "Fan"] {
+    for kind in ["CoolingCoil", "Fan"] {
         assert!(svg.contains(&format!("class=\"{kind}\"")));
     }
 }
@@ -270,14 +272,17 @@ fn system_frame_uses_graph_members_and_replaces_only_the_assembly_glyph() {
         .find(|group| group.id == system)
         .unwrap();
     assert_eq!(frame.members.len(), 3);
-    let width = frame.width;
+    let (width, height) = (frame.width, frame.height);
     let svg = to_svg(&scene);
     assert!(svg.contains("AHU &lt;System&gt;"));
     assert!(!svg.contains(&format!(
         "<g id=\"{}\" class=\"AirHandlingUnit\"",
         entity("ahu")
     )));
-    assert!(svg.contains(&format!("<g id=\"{}\" class=\"Coil\"", entity("coil"))));
+    assert!(svg.contains(&format!(
+        "<g id=\"{}\" class=\"CoolingCoil\"",
+        entity("coil")
+    )));
     // RDF membership changes affect frame geometry without changing the project.
     graph
         .add_iri(
@@ -287,14 +292,12 @@ fn system_frame_uses_graph_members_and_replaces_only_the_assembly_glyph() {
         )
         .unwrap();
     let changed = generate(&graph, &project).unwrap();
-    assert!(
-        changed
-            .groups
-            .iter()
-            .find(|group| group.id == system)
-            .unwrap()
-            .width
-            > width
-    );
+    let expanded = changed
+        .groups
+        .iter()
+        .find(|group| group.id == system)
+        .unwrap();
+    assert!(expanded.width > width || expanded.height > height);
+    assert!(expanded.members.iter().any(|id| id == &entity("chw-pump")));
     assert_eq!(changed.lines.len(), scene.lines.len());
 }

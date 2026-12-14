@@ -14,9 +14,12 @@ public class ReferenceRunner {
         Path out = Path.of(args[1]);
         Files.createDirectories(out);
         Model shapes = ModelFactory.createDefaultModel();
-        for (String path : List.of("ontology/223p.ttl",
+        List<String> sources = args.length > 3 && args[3].equals("brick")
+            ? List.of("ontology/brick/Brick-imports-1.5.0.ttl")
+            : List.of("ontology/223p.ttl",
                 "ontology/imports/qudt-all-3.4.0.ttl", "ontology/imports/shacl-2017.ttl",
-                "ontology/imports/vaem.rdf", "ontology/imports/skos.rdf")) {
+                "ontology/imports/vaem.rdf", "ontology/imports/skos.rdf");
+        for (String path : sources) {
             RDFDataMgr.read(shapes, path);
         }
         Model model = ModelFactory.createDefaultModel();

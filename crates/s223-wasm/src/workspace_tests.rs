@@ -1,0 +1,149 @@
+//! Lazy native stage evidence must equal the original complete-generation contract.
+use super::*;
+use serde_json::Value;
+#[test]
+fn lazy_workspace_current_layers_equal_complete_exports_and_native_stages_are_exact() {
+    let project =
+        pid_model::parse(include_str!("../../../examples/apar-instrumented-ahu.json")).unwrap();
+    let graph = pid_model::compile(&project).unwrap();
+    let dataset = graph.to_trig().unwrap();
+    let complete: Value = serde_json::from_str(&generate_from_graph(&dataset, "")).unwrap();
+    let current: Value = serde_json::from_str(&generate_workspace_layers(&dataset, "")).unwrap();
+    for key in [
+        "brick",
+        "scene",
+        "svg",
+        "fdd",
+        "cdl",
+        "layers",
+        "lineage",
+        "semantic",
+        "diagnostics",
+    ] {
+        assert_eq!(
+            current[key], complete[key],
+            "Current {key} must not change when baseline evidence is deferred"
+        );
+    }
+    assert_eq!(current["stages"], serde_json::json!([]));
+    let staged: Value = serde_json::from_str(&generate_workspace_stages(&dataset)).unwrap();
+    assert_eq!(staged["stages"], complete["stages"]);
+    let mut changed = project.clone();
+    changed.project.id = "another-workspace-model".into();
+    let changed_dataset = pid_model::compile(&changed).unwrap().to_trig().unwrap();
+    let other: Value = serde_json::from_str(&generate_workspace_stages(&changed_dataset)).unwrap();
+    assert!(
+        other["stages"][0]["layers"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .flat_map(|layer| layer["added"].as_array().unwrap())
+            .any(|iri| iri
+                .as_str()
+                .unwrap()
+                .starts_with("urn:pid:another-workspace-model:")),
+        "A different dataset cannot inherit cached stages from the previous model"
+    );
+}
+
+#[test]
+fn requested_consumers_accumulate_without_evaluating_pending_views() {
+    let project =
+        pid_model::parse(include_str!("../../../examples/apar-instrumented-ahu.json")).unwrap();
+    let dataset = pid_model::compile(&project).unwrap().to_trig().unwrap();
+    crate::static_layers::clear();
+    let partial: Value =
+        serde_json::from_str(&generate_workspace_layer(&dataset, "hmi", "")).unwrap();
+    assert_eq!(crate::static_layers::evaluations(), [0, 1, 1]);
+    assert!(partial["scene"].is_object());
+    assert!(partial["fdd"].is_object());
+    assert!(partial["cdl"].is_null());
+    assert!(partial["brick"].is_null());
+    for layer in partial["layers"].as_array().unwrap() {
+        let ready = matches!(layer["id"].as_str().unwrap(), "hmi" | "analytics" | "rdf");
+        assert_eq!(layer["pending"], !ready, "{}", layer["id"]);
+        if !ready {
+            assert_eq!(layer["coverage"]["required"], serde_json::json!([]));
+            assert_eq!(layer["diagnostics"], serde_json::json!([]));
+        }
+    }
+    let repeated: Value =
+        serde_json::from_str(&generate_workspace_layer(&dataset, "hmi", "")).unwrap();
+    assert_eq!(partial, repeated);
+    assert_eq!(crate::static_layers::evaluations(), [0, 1, 1]);
+    for layer in ["brick", "control", "simulation"] {
+        generate_workspace_layer(&dataset, layer, "");
+    }
+    let accumulated: Value =
+        serde_json::from_str(&generate_workspace_layers(&dataset, "")).unwrap();
+    assert_eq!(crate::static_layers::evaluations(), [1, 1, 1]);
+    let complete: Value = serde_json::from_str(&generate_from_graph(&dataset, "")).unwrap();
+    for key in [
+        "brick",
+        "scene",
+        "svg",
+        "fdd",
+        "cdl",
+        "layers",
+        "lineage",
+        "semantic",
+        "diagnostics",
+    ] {
+        assert_eq!(accumulated[key], complete[key], "accumulated {key}");
+    }
+    let mut changed = project;
+    changed.project.id = "new-demand-driven-model".into();
+    let changed_dataset = pid_model::compile(&changed).unwrap().to_trig().unwrap();
+    let reset: Value =
+        serde_json::from_str(&generate_workspace_layer(&changed_dataset, "rdf", "")).unwrap();
+    assert!(reset["scene"].is_null());
+    assert!(reset["layers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|l| l["id"] != "rdf")
+        .all(|l| l["pending"] == true));
+    let unknown: Value =
+        serde_json::from_str(&generate_workspace_layer(&dataset, "invented", "")).unwrap();
+    assert_eq!(unknown["diagnostics"][0]["code"], "UnknownLayer");
+}
+
+#[test]
+fn reverse_navigation_matches_full_generation_for_distinct_topologies_and_failures() {
+    for source in [
+        include_str!("../../../examples/single-duct-vav.json"),
+        include_str!("../../../examples/branched-air-water.json"),
+        include_str!("../../../examples/hot-water-plant.json"),
+        include_str!("../../../examples/guideline36-two-zone.json"),
+    ] {
+        let project = pid_model::parse(source).unwrap();
+        let dataset = pid_model::compile(&project).unwrap().to_trig().unwrap();
+        for layer in ["control", "simulation", "brick", "hmi"] {
+            generate_workspace_layer(&dataset, layer, "");
+        }
+        let accumulated: Value =
+            serde_json::from_str(&generate_workspace_layers(&dataset, "")).unwrap();
+        let full: Value = serde_json::from_str(&generate_from_graph(&dataset, "")).unwrap();
+        for key in [
+            "brick",
+            "scene",
+            "svg",
+            "fdd",
+            "cdl",
+            "layers",
+            "lineage",
+            "diagnostics",
+        ] {
+            assert_eq!(accumulated[key], full[key], "{}: {key}", project.project.id);
+        }
+    }
+    let dataset =
+        "@prefix s223:<http://data.ashrae.org/standard223#>. <urn:unknown> a s223:Function.";
+    generate_workspace_layer(dataset, "control", "");
+    generate_workspace_layer(dataset, "hmi", "");
+    let accumulated: Value = serde_json::from_str(&generate_workspace_layers(dataset, "")).unwrap();
+    let full: Value = serde_json::from_str(&generate_from_graph(dataset, "")).unwrap();
+    for key in ["layers", "lineage", "diagnostics"] {
+        assert_eq!(accumulated[key], full[key], "unsupported Function: {key}");
+    }
+}

@@ -1,0 +1,35 @@
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, rename = "availabilityReason", skip_serializing_if =
+"Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, rename = "boundaryRole", skip_serializing_if =
+"Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+   Compiling cdl-modelica v0.1.0 (/Users/acedrew/aceiot-projects/ace-s223-explorer/crates/cdl-modelica)
+    Finished `release` profile [optimized] target(s) in 0.98s
+     Running unittests src/lib.rs (target/release/deps/cdl_modelica-08ebc8488c449a68)
+
+running 9 tests
+test tests::rejects_private_elementary_substitutions ... ok
+test tests::rejects_injection_and_unsupported_literals ... ok
+test tests::emits_declared_enums_and_qname_parameter_literals ... ok
+test tests::resolves_same_enum_member_from_assignment_parameter_type ... ok
+test tests::emits_connected_composite ... ok
+test tests::unknown_temperature_context_is_not_given_a_guessed_absolute_shift ... ok
+test tests::emits_standard_classes_and_native_cdl_connectors ... ok
+test tests::emits_vector_parameters_connectors_and_indexed_endpoints ... ok
+test tests::public_temperature_lowering_preserves_the_document_and_handles_absolute_vs_difference ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests cdl_modelica
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

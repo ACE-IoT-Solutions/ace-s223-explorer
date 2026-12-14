@@ -1,0 +1,70 @@
+{"residualComparison":{"residualComparisons":69,"maximumResidualDifferenceJ":2.9802322387695312e-8,"maximumResidualConditioningAllowanceJ":0.00000430462518804776,"maximumOtherToleranceRatio":0.000013530843112618985}}
+{
+  "wasmSha256": "6ec92a8773bf6b9d558ab47950ad313abb39a0de7b45eac2928d51f1e40246a9",
+  "nativeCliSha256": "f07cc4b31d32288f9fc8c7b5b3c081a9bd2932ddaea8f24d5fa7fbc16cecfa91",
+  "scriptSha256": "e68d60fae06fae45cfc1a4da17b45dc39100b7ed695ffe4fade9a91e531592f5",
+  "projectSha256": "9b4c522f7d0c6eb8160903d9ba2849ceeea8831bc8f61aaf3f63ceaf7962accc",
+  "requestSha256": "6d8e0476614d2d182759adc276015159b331a2205c7320fed392dbe568548e13",
+  "traceSha256": "80caf2c306ed40ff30eb50d7e2966b6de3d6ec4476e2999734466833f51cab3e",
+  "capabilities": {
+    "generators": [
+      "brick",
+      "graphics",
+      "fdd",
+      "cdl",
+      "modelica"
+    ],
+    "projectContractFingerprint": "e3cf01bb027bb8aa",
+    "schema": "pid-project-v1",
+    "semanticConformance": "reported-per-graph",
+    "shaclSupported": [
+      "SHACL Core",
+      "SHACL-SPARQL",
+      "SHACL-AF rules"
+    ],
+    "shaclUnsupported": [],
+    "simulation": true,
+    "simulationScope": "graph-derived-branched-air-water-networks-with-explicit-flow-and-thermal-boundaries",
+    "validation": "official-shacl-core-sparql-shacl-af",
+    "workerProtocolRevision": 8
+  },
+  "fullNativeTraceParity": true,
+  "samples": 1441,
+  "explicitOutdoorFlowKgS": 0.2,
+  "explicitReliefFlowKgS": 0.2,
+  "recirculationFlowKgS": 0.8,
+  "supplyFlowKgS": 1,
+  "combinedEnergyResidualJ": 5.960464477539063e-8,
+  "unsupported": [
+    {
+      "project": "hot-water-plant",
+      "diagnostics": [
+        {
+          "layer": "simulation",
+          "code": "UnsupportedPhysicalEquipment",
+          "severity": "error",
+          "message": "No thermal/actuation model is implemented for Boiler (boiler)",
+          "targets": [
+            "urn:pid:hot-water-plant:entity:source",
+            "urn:pid:hot-water-plant:entity:boiler"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "chilled-water-plant",
+      "diagnostics": [
+        {
+          "layer": "simulation",
+          "code": "UnsupportedPhysicalEquipment",
+          "severity": "error",
+          "message": "No thermal/actuation model is implemented for Chiller (chiller)",
+          "targets": [
+            "urn:pid:chilled-water-plant:entity:source",
+            "urn:pid:chilled-water-plant:entity:chiller"
+          ]
+        }
+      ]
+    }
+  ]
+}

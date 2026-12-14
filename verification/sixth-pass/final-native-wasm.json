@@ -1,0 +1,102 @@
+{
+  "native": {
+    "scope": "Final full scripts/check-rust.sh plus fresh release CLI build",
+    "passedTests": 567,
+    "failedTests": 0,
+    "ignoredTests": 6,
+    "resultBlocks": 60,
+    "rustToolchain": "1.85.0",
+    "nativeCliSha256": "366c1d45f96ee78233d5e8b60ed34a4c4d971759dff67b403016afe7f581738f",
+    "wasmSha256": "c3b354152f7c1516e02f84eb4afd99cc8cb016b4e4d746d4bb22791c09e82a7e"
+  },
+  "smallFixtureWasm": {
+    "compileMs": 1388,
+    "validateTurtleMs": 404,
+    "generationMs": 497,
+    "simulationMs": 350,
+    "nativeParity": true,
+    "fullSimulationTraceParity": true,
+    "simulationSamples": 1441,
+    "gzipBytes": 6569636
+  },
+  "branchedWasm": {
+    "runtime": "Actual Rust1.85 native + WASM branched network",
+    "wasmSha256": "c3b354152f7c1516e02f84eb4afd99cc8cb016b4e4d746d4bb22791c09e82a7e",
+    "projectSha256": "8928e32b645c752a42ff178c9004061ef2f907a851bb370a6cd56656be0201c3",
+    "requestSha256": "c7a614d4d9a18e34683788154ca5e29a115ba3d6d67a58ec1171434607d60c5d",
+    "inferredTriples": 519,
+    "findings": 0,
+    "controllerCount": 2,
+    "propertySeries": 6,
+    "samples": 1441,
+    "nodeBalances": 19,
+    "boundaryExchanges": 3,
+    "nativeParity": true,
+    "volumeMutation": true,
+    "combinedEnergyResidualJ": 4.738569259643555e-05
+  },
+  "defaultWasm": {
+    "scope": "Actual final Node WASM ABI and native default artifact parity; no browser latency or whole physical-trace claim",
+    "wasmSha256": "c3b354152f7c1516e02f84eb4afd99cc8cb016b4e4d746d4bb22791c09e82a7e",
+    "nativeCliSha256": "366c1d45f96ee78233d5e8b60ed34a4c4d971759dff67b403016afe7f581738f",
+    "projectSha256": "35fdc885e60bc60429b13ab112c2d2a1b15de2cf6d2817edaf3da7710ada3507",
+    "compileMs": 23410.486834,
+    "generationMs": 16027.961083999999,
+    "semanticConforms": true,
+    "nativeArtifactParity": true,
+    "symbols": 43,
+    "physicalRoutes": 28,
+    "controlBindings": 2304,
+    "aparInstances": 1,
+    "allThreeDynamicMinimumTargets": true
+  },
+  "learning": {
+    "assertedTriples": 708,
+    "nativeCliSha256": "366c1d45f96ee78233d5e8b60ed34a4c4d971759dff67b403016afe7f581738f",
+    "sourceCurrentCheck": true,
+    "lessons": 10
+  },
+  "layout": {
+    "scope": "Water comparison covers the same eight physical Scene.lines as baseline, excluding boundary continuations and observation leaders. Separate full-scene lengths include continuations, but not leaders. No globally optimal or crossing-free claim.",
+    "modelSha256": "8928e32b645c752a42ff178c9004061ef2f907a851bb370a6cd56656be0201c3",
+    "nativeCliSha256": "366c1d45f96ee78233d5e8b60ed34a4c4d971759dff67b403016afe7f581738f",
+    "artifactSha256": "5ae3799cc60b59ed445ee2eab72ad5712f297f8c259723cc39fe5fdde8c826c9",
+    "baseline": {
+      "width": 2736.0,
+      "height": 1076.0,
+      "area": 2943936.0,
+      "waterLength": 5396.02
+    },
+    "after": {
+      "width": 2692.0,
+      "height": 814.0,
+      "area": 2191288.0,
+      "waterLength": 3437.3733333333334,
+      "waterConnections": 8,
+      "physicalConnections": 21,
+      "continuationPaths": 7,
+      "physicalAndContinuationLength": 10598.766666666666,
+      "routeDiagnostics": 0,
+      "pump": {
+        "x": 558.0,
+        "y": 714.0
+      },
+      "ahuFrame": {
+        "x": 58.0,
+        "y": 92.0,
+        "width": 1864.0,
+        "height": 554.0
+      }
+    },
+    "reductions": {
+      "waterLengthFraction": 0.3629798752908008,
+      "heightFraction": 0.2434944237918215,
+      "areaFraction": 0.2556604491401987
+    },
+    "preserved": {
+      "allEightOriginalWaterConnectionIds": true,
+      "allPhysicalRoutesOrthogonalAndPresent": true,
+      "pumpOutsidePhysicalAHU": true
+    }
+  }
+}

@@ -3,53 +3,34 @@ use std::{env, fs, process};
 
 fn run() -> Result<bool, String> {
     let arguments: Vec<_> = env::args().skip(1).collect();
-    if !(arguments.len() == 2 || (arguments.len() == 3 && arguments[0] == "simulate-project")) {
-        return Err("usage: s223-cli <validate-project|validate-turtle|compile-project|generate-project|import-turtle|normalize-project|turtle-to-jsonld|jsonld-to-turtle|simulate-project> <file> [simulation-request-file]".into());
+    let valid = match arguments.first().map(String::as_str) {
+        Some(
+            "simulate-project" | "simulate-graph" | "simulate-controls" | "simulate-controls-graph",
+        ) => arguments.len() == 3,
+        Some("generate-brick") => (2..=3).contains(&arguments.len()),
+        _ => arguments.len() == 2,
+    };
+    if !valid {
+        return Err("usage: s223-cli <validate-project|validate-turtle|compile-project|compile-asserted|compile-dataset|generate-project|generate-graph|generate-brick|simulate-graph|simulate-controls|simulate-controls-graph|import-turtle|normalize-project|turtle-to-jsonld|jsonld-to-turtle|simulate-project> <file> [simulation-request-file]".into());
     }
     let input = fs::read_to_string(&arguments[1]).map_err(|error| error.to_string())?;
     match arguments[0].as_str() {
         "validate-project" => {
-            let project = match pid_model::parse(&input) {
-                Ok(project) => project,
-                Err(message) => {
-                    println!(
-                        "{}",
-                        serde_json::to_string_pretty(&[pid_model::Diagnostic {
-                            code: "InvalidProject".into(),
-                            severity: pid_model::Severity::Error,
-                            message,
-                            targets: vec![]
-                        }])
-                        .map_err(|e| e.to_string())?
-                    );
-                    return Ok(false);
-                }
-            };
-            let graph = match pid_model::compile(&project) {
-                Ok(graph) => graph,
-                Err(diagnostics) => {
-                    println!(
-                        "{}",
-                        serde_json::to_string_pretty(&diagnostics).map_err(|e| e.to_string())?
-                    );
-                    return Ok(false);
-                }
-            };
-            let report = s223_shacl::Engine::official()
-                .and_then(|engine| engine.validate_infer(&graph))
-                .map_err(|e| e.to_string())?;
-            let mut diagnostics = pid_model::validate(&project);
-            diagnostics.extend(s223_wasm::semantic_diagnostics_for_cli(&project, &report));
+            // Use the identical layer-aware preparation boundary as browser
+            // compilation; named S231/application context is not foreign RDF.
+            let output: serde_json::Value =
+                serde_json::from_str(&s223_wasm::compile_project(&input))
+                    .map_err(|e| e.to_string())?;
             println!(
                 "{}",
-                serde_json::to_string_pretty(&diagnostics).map_err(|e| e.to_string())?
+                serde_json::to_string_pretty(&output["diagnostics"]).map_err(|e| e.to_string())?
             );
-            Ok(report.conforms
-                && report.complete
-                && report.applicable
-                && !diagnostics
-                    .iter()
-                    .any(|d| d.severity == pid_model::Severity::Error))
+            Ok(output["semantic"]["conforms"] == true
+                && output["semantic"]["complete"] == true
+                && output["semantic"]["applicable"] == true
+                && !output["diagnostics"]
+                    .as_array()
+                    .is_some_and(|items| items.iter().any(|d| d["severity"] == "error")))
         }
         "validate-turtle" => {
             let graph = match s223_rdf::Graph::new()
@@ -73,22 +54,59 @@ fn run() -> Result<bool, String> {
             );
             Ok(report.conforms && report.complete && report.applicable)
         }
-        "compile-project" => {
+        "compile-asserted" | "compile-dataset" => {
             let project = pid_model::parse(&input)?;
             let graph =
                 pid_model::compile(&project).map_err(|d| serde_json::to_string(&d).unwrap())?;
-            let report = s223_shacl::Engine::official()
-                .and_then(|engine| engine.validate_infer(&graph))
-                .map_err(|e| e.to_string())?;
-            if !s223_wasm::semantic_report_usable(&report) {
+            if arguments[0] == "compile-asserted" {
+                println!("{}", graph.to_turtle().map_err(|e| e.to_string())?);
+            } else {
+                println!("{}", graph.to_trig().map_err(|e| e.to_string())?);
+            }
+            Ok(true)
+        }
+        "compile-project" => {
+            let output: serde_json::Value =
+                serde_json::from_str(&s223_wasm::compile_project(&input))
+                    .map_err(|e| e.to_string())?;
+            if let Some(turtle) = output["turtle"].as_str() {
+                println!("{turtle}");
+                Ok(true)
+            } else {
                 println!(
                     "{}",
-                    serde_json::to_string_pretty(&report).map_err(|e| e.to_string())?
+                    serde_json::to_string_pretty(&output).map_err(|e| e.to_string())?
                 );
-                return Ok(false);
+                Ok(false)
             }
-            println!("{}", report.model_turtle);
+        }
+        "generate-brick" => {
+            let turtle = s223_wasm::export_brick(&input)?;
+            if let Some(destination) = arguments.get(2) {
+                fs::write(destination, turtle).map_err(|e| e.to_string())?;
+            } else {
+                println!("{turtle}");
+            }
             Ok(true)
+        }
+        "generate-graph" => {
+            let output = s223_wasm::generate_from_graph(&input, "");
+            let value: serde_json::Value =
+                serde_json::from_str(&output).map_err(|e| e.to_string())?;
+            println!("{output}");
+            Ok(value["semantic"]["complete"] == true
+                && value["semantic"]["applicable"] == true
+                && !value["diagnostics"]
+                    .as_array()
+                    .is_some_and(|items| items.iter().any(|item| item["severity"] == "error")))
+        }
+        "simulate-graph" => {
+            let request = fs::read_to_string(&arguments[2]).map_err(|e| e.to_string())?;
+            let output = s223_wasm::simulate_from_graph(&input, &request);
+            let value: serde_json::Value =
+                serde_json::from_str(&output).map_err(|e| e.to_string())?;
+            println!("{output}");
+            Ok(!value["result"].is_null())
         }
         "generate-project" => {
             let output = s223_wasm::generate_artifacts(&input);
@@ -100,6 +118,18 @@ fn run() -> Result<bool, String> {
                 && !value["diagnostics"]
                     .as_array()
                     .is_some_and(|d| d.iter().any(|item| item["severity"] == "error")))
+        }
+        "simulate-controls" | "simulate-controls-graph" => {
+            let request = fs::read_to_string(&arguments[2]).map_err(|e| e.to_string())?;
+            let output = if arguments[0] == "simulate-controls" {
+                s223_wasm::simulate_controls_project(&input, &request)
+            } else {
+                s223_wasm::simulate_controls_from_graph(&input, &request)
+            };
+            let value: serde_json::Value =
+                serde_json::from_str(&output).map_err(|e| e.to_string())?;
+            println!("{output}");
+            Ok(!value["result"].is_null())
         }
         "simulate-project" => {
             let request = fs::read_to_string(&arguments[2]).map_err(|e| e.to_string())?;

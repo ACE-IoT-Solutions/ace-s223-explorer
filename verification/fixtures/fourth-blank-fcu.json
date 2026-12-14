@@ -1,0 +1,253 @@
+{
+  "schema": "pid-project-v1",
+  "project": {
+    "id": "untitled",
+    "name": "Untitled project"
+  },
+  "equipment": [
+    {
+      "roles": [
+        "Role-Cooling"
+      ],
+      "id": "fan-coil-unit",
+      "template": "fan-coil-unit",
+      "name": "FanCoilUnit",
+      "layout": {
+        "x": 88,
+        "y": 176
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet"
+        },
+        {
+          "id": "water-in",
+          "medium": "chilled-water",
+          "role": "inlet"
+        },
+        {
+          "id": "water-out",
+          "medium": "chilled-water",
+          "role": "outlet"
+        }
+      ]
+    },
+    {
+      "roles": [
+        "Role-Cooling"
+      ],
+      "id": "fan-coil-unit-coil",
+      "template": "cooling-coil",
+      "name": "CoolingCoil",
+      "containedIn": "fan-coil-unit",
+      "layout": {
+        "x": 88,
+        "y": 176
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet",
+          "mapsTo": {
+            "equipment": "fan-coil-unit",
+            "port": "air-in"
+          }
+        },
+        {
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet"
+        },
+        {
+          "id": "water-in",
+          "medium": "chilled-water",
+          "role": "inlet",
+          "mapsTo": {
+            "equipment": "fan-coil-unit",
+            "port": "water-in"
+          }
+        },
+        {
+          "id": "water-out",
+          "medium": "chilled-water",
+          "role": "outlet",
+          "mapsTo": {
+            "equipment": "fan-coil-unit",
+            "port": "water-out"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fan-coil-unit-fan",
+      "template": "fan",
+      "name": "Fan",
+      "containedIn": "fan-coil-unit",
+      "layout": {
+        "x": 318,
+        "y": 176
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet",
+          "mapsTo": {
+            "equipment": "fan-coil-unit",
+            "port": "air-out"
+          }
+        }
+      ]
+    },
+    {
+      "roles": [],
+      "id": "pump",
+      "template": "pump",
+      "name": "Pump",
+      "layout": {
+        "x": 700,
+        "y": 80
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "water-in",
+          "medium": "water",
+          "role": "inlet"
+        },
+        {
+          "id": "water-out",
+          "medium": "water",
+          "role": "outlet"
+        }
+      ]
+    },
+    {
+      "roles": [],
+      "id": "zone-air-space",
+      "template": "zone-air-space",
+      "name": "DomainSpace",
+      "layout": {
+        "x": 954,
+        "y": 176
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "port",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "id": "port-2",
+          "medium": "air",
+          "role": "outlet"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "fan-coil-unit-coil-fan",
+      "from": {
+        "equipment": "fan-coil-unit-coil",
+        "port": "air-out"
+      },
+      "to": {
+        "equipment": "fan-coil-unit-fan",
+        "port": "air-in"
+      },
+      "route": []
+    },
+    {
+      "id": "connection-fan-coil-unit-pump",
+      "from": {
+        "equipment": "fan-coil-unit",
+        "port": "water-out"
+      },
+      "to": {
+        "equipment": "pump",
+        "port": "water-in"
+      },
+      "route": []
+    },
+    {
+      "id": "connection-pump-fan-coil-unit",
+      "from": {
+        "equipment": "pump",
+        "port": "water-out"
+      },
+      "to": {
+        "equipment": "fan-coil-unit",
+        "port": "water-in"
+      },
+      "route": []
+    },
+    {
+      "id": "connection-fan-coil-unit-zone-air-space",
+      "from": {
+        "equipment": "fan-coil-unit",
+        "port": "air-out"
+      },
+      "to": {
+        "equipment": "zone-air-space",
+        "port": "port"
+      },
+      "route": []
+    },
+    {
+      "id": "connection-zone-air-space-fan-coil-unit",
+      "from": {
+        "equipment": "zone-air-space",
+        "port": "port-2"
+      },
+      "to": {
+        "equipment": "fan-coil-unit",
+        "port": "air-in"
+      },
+      "route": []
+    }
+  ],
+  "zones": [
+    {
+      "airSpace": "zone-air-space",
+      "id": "zone-air-space-physical-space",
+      "name": "DomainSpace physical space"
+    }
+  ],
+  "properties": [],
+  "sensors": [],
+  "functionBlocks": [],
+  "brickContainers": [],
+  "semanticZones": [
+    {
+      "layout": {
+        "x": 922,
+        "y": 112
+      },
+      "id": "zone-air-space-zone",
+      "name": "DomainSpace zone",
+      "domain": "Domain-HVAC",
+      "domainSpaces": [
+        "zone-air-space"
+      ]
+    }
+  ],
+  "systems": []
+}

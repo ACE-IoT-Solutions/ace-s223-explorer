@@ -1,0 +1,1364 @@
+{
+  "sourceInstanceSha256": "abd8a84d91c810777ad65aa6060d78a5a0374e870fb4b1e384728ecc8491ad64",
+  "coreSha256": "0069e3a0c257ab6822a0a0c503089436aeefd37e790ca25bcb0651e700590e9b",
+  "parameters": {
+    "root.have_hol": {
+      "$kind": "component",
+      "name": "have_hol",
+      "type": "Boolean",
+      "modifiers": "false",
+      "value": {
+        "binding": false
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Set to true to allow holding the reset, false to continuously reset when enabled",
+      "annotation": {
+        "Evaluate": true
+      }
+    },
+    "root.iniSet": {
+      "$kind": "component",
+      "name": "iniSet",
+      "type": "Real",
+      "value": {
+        "binding": 0.35
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Initial setpoint"
+    },
+    "root.minSet": {
+      "$kind": "component",
+      "name": "minSet",
+      "type": "Real",
+      "value": {
+        "binding": 0.1
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Minimum setpoint"
+    },
+    "root.maxSet": {
+      "$kind": "component",
+      "name": "maxSet",
+      "type": "Real",
+      "value": {
+        "binding": 1
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Maximum setpoint"
+    },
+    "root.delTim": {
+      "$kind": "component",
+      "name": "delTim",
+      "type": "Real",
+      "modifiers": {
+        "min": "100*1E-15",
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        }
+      },
+      "value": {
+        "binding": 600
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Delay time"
+    },
+    "root.samplePeriod": {
+      "$kind": "component",
+      "name": "samplePeriod",
+      "type": "Real",
+      "modifiers": {
+        "min": "1E-3",
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        }
+      },
+      "value": {
+        "binding": 120
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Sample period of component"
+    },
+    "root.numIgnReq": {
+      "$kind": "component",
+      "name": "numIgnReq",
+      "type": "Integer",
+      "value": {
+        "binding": 2
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Number of ignored requests"
+    },
+    "root.triAmo": {
+      "$kind": "component",
+      "name": "triAmo",
+      "type": "Real",
+      "value": {
+        "binding": -0.02
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Trim amount"
+    },
+    "root.resAmo": {
+      "$kind": "component",
+      "name": "resAmo",
+      "type": "Real",
+      "value": {
+        "binding": 0.03
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Respond amount (must have opposite sign of triAmo)"
+    },
+    "root.maxRes": {
+      "$kind": "component",
+      "name": "maxRes",
+      "type": "Real",
+      "value": {
+        "binding": 0.1
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Maximum response per time interval (must have same sign as resAmo)"
+    },
+    "root.dtHol": {
+      "$kind": "component",
+      "name": "dtHol",
+      "type": "Real",
+      "modifiers": {
+        "min": "0",
+        "start": "0",
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "$value": "0"
+      },
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Minimum hold time",
+      "annotation": {
+        "Dialog": {
+          "enable": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "have_hol"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "root.tim.delayTime": {
+      "$kind": "component",
+      "name": "delayTime",
+      "type": "Real",
+      "modifiers": {
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        }
+      },
+      "value": {
+        "binding": {
+          "$kind": "binary_op",
+          "lhs": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "delTim"
+              }
+            ]
+          },
+          "op": "+",
+          "rhs": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "samplePeriod"
+              }
+            ]
+          }
+        },
+        "value": 720
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Delay time"
+    },
+    "root.tim.delayOnInit": {
+      "$kind": "component",
+      "name": "delayOnInit",
+      "type": "Boolean",
+      "modifiers": "false",
+      "value": {
+        "binding": true
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Set to true to delay initial true input"
+    },
+    "root.tim.t_past": {
+      "$kind": "component",
+      "name": "t_past",
+      "type": "Real",
+      "modifiers": {
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "fixed": "false"
+      },
+      "prefixes": {
+        "public": false,
+        "variability": "parameter"
+      },
+      "comment": "Time before simulation started"
+    },
+    "root.greThr.t": {
+      "$kind": "component",
+      "name": "t",
+      "type": "Real",
+      "modifiers": "0",
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Threshold for comparison"
+    },
+    "root.greThr.h": {
+      "$kind": "component",
+      "name": "h",
+      "type": "Real",
+      "modifiers": {
+        "min": {
+          "final": true,
+          "$value": "0"
+        },
+        "$value": "0"
+      },
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Hysteresis",
+      "annotation": {
+        "Evaluate": true
+      }
+    },
+    "root.greThr.pre_y_start": {
+      "$kind": "component",
+      "name": "pre_y_start",
+      "type": "Boolean",
+      "modifiers": "false",
+      "value": {
+        "binding": false
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Value of pre(y) at initial time",
+      "annotation": {
+        "Dialog": {
+          "tab": "Advanced"
+        }
+      }
+    },
+    "root.greThr.have_hysteresis": {
+      "$kind": "component",
+      "name": "have_hysteresis",
+      "type": "Boolean",
+      "modifiers": "h >= 1E-10",
+      "value": {
+        "binding": {
+          "$kind": "binary_op",
+          "lhs": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "greThr"
+              },
+              {
+                "name": "h"
+              }
+            ]
+          },
+          "op": ">=",
+          "rhs": 1e-10
+        },
+        "value": false
+      },
+      "prefixes": {
+        "public": false,
+        "final": true,
+        "variability": "parameter"
+      },
+      "comment": "True if the block has no hysteresis",
+      "annotation": {
+        "Evaluate": true
+      }
+    },
+    "root.greThr.greNoHys.t": {
+      "$kind": "component",
+      "name": "t",
+      "type": "Real",
+      "modifiers": "0",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "greThr"
+            },
+            {
+              "name": "t"
+            }
+          ]
+        },
+        "value": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Threshold for comparison"
+    },
+    "root.resAmoCon.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "resAmo"
+            }
+          ]
+        },
+        "value": 0.03
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.uniDel.samplePeriod": {
+      "$kind": "component",
+      "name": "samplePeriod",
+      "type": "Real",
+      "modifiers": {
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "min": "1E-3"
+      },
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "samplePeriod"
+            }
+          ]
+        },
+        "value": 120
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Sample period of component"
+    },
+    "root.uniDel.y_start": {
+      "$kind": "component",
+      "name": "y_start",
+      "type": "Real",
+      "modifiers": "0",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "iniSet"
+            }
+          ]
+        },
+        "value": 0.35
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Initial value of output signal"
+    },
+    "root.uniDel.t0": {
+      "$kind": "component",
+      "name": "t0",
+      "type": "Real",
+      "modifiers": {
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "fixed": "false"
+      },
+      "prefixes": {
+        "public": false,
+        "variability": "parameter"
+      },
+      "comment": "First sample time instant"
+    },
+    "root.sampler.samplePeriod": {
+      "$kind": "component",
+      "name": "samplePeriod",
+      "type": "Real",
+      "modifiers": {
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "min": "1E-3"
+      },
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "samplePeriod"
+            }
+          ]
+        },
+        "value": 120
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Sample period of component"
+    },
+    "root.sampler.t0": {
+      "$kind": "component",
+      "name": "t0",
+      "type": "Real",
+      "modifiers": {
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "fixed": "false"
+      },
+      "prefixes": {
+        "public": false,
+        "variability": "parameter"
+      },
+      "comment": "First sample time instant"
+    },
+    "root.lesThr1.t": {
+      "$kind": "component",
+      "name": "t",
+      "type": "Real",
+      "modifiers": "0",
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Threshold for comparison"
+    },
+    "root.lesThr1.h": {
+      "$kind": "component",
+      "name": "h",
+      "type": "Real",
+      "modifiers": {
+        "min": {
+          "final": true,
+          "$value": "0"
+        },
+        "$value": "0"
+      },
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Hysteresis",
+      "annotation": {
+        "Evaluate": true
+      }
+    },
+    "root.lesThr1.pre_y_start": {
+      "$kind": "component",
+      "name": "pre_y_start",
+      "type": "Boolean",
+      "modifiers": "false",
+      "value": {
+        "binding": false
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Value of pre(y) at initial time",
+      "annotation": {
+        "Dialog": {
+          "tab": "Advanced"
+        }
+      }
+    },
+    "root.lesThr1.have_hysteresis": {
+      "$kind": "component",
+      "name": "have_hysteresis",
+      "type": "Boolean",
+      "modifiers": "h >= 1E-10",
+      "value": {
+        "binding": {
+          "$kind": "binary_op",
+          "lhs": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "lesThr1"
+              },
+              {
+                "name": "h"
+              }
+            ]
+          },
+          "op": ">=",
+          "rhs": 1e-10
+        },
+        "value": false
+      },
+      "prefixes": {
+        "public": false,
+        "final": true,
+        "variability": "parameter"
+      },
+      "comment": "True if the block has no hysteresis",
+      "annotation": {
+        "Evaluate": true
+      }
+    },
+    "root.lesThr1.lesNoHys.t": {
+      "$kind": "component",
+      "name": "t",
+      "type": "Real",
+      "modifiers": "0",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "lesThr1"
+            },
+            {
+              "name": "t"
+            }
+          ]
+        },
+        "value": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Threshold for comparison"
+    },
+    "root.greThr2.t": {
+      "$kind": "component",
+      "name": "t",
+      "type": "Real",
+      "modifiers": "0",
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Threshold for comparison"
+    },
+    "root.greThr2.h": {
+      "$kind": "component",
+      "name": "h",
+      "type": "Real",
+      "modifiers": {
+        "min": {
+          "final": true,
+          "$value": "0"
+        },
+        "$value": "0"
+      },
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Hysteresis",
+      "annotation": {
+        "Evaluate": true
+      }
+    },
+    "root.greThr2.pre_y_start": {
+      "$kind": "component",
+      "name": "pre_y_start",
+      "type": "Boolean",
+      "modifiers": "false",
+      "value": {
+        "binding": false
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Value of pre(y) at initial time",
+      "annotation": {
+        "Dialog": {
+          "tab": "Advanced"
+        }
+      }
+    },
+    "root.greThr2.have_hysteresis": {
+      "$kind": "component",
+      "name": "have_hysteresis",
+      "type": "Boolean",
+      "modifiers": "h >= 1E-10",
+      "value": {
+        "binding": {
+          "$kind": "binary_op",
+          "lhs": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "greThr2"
+              },
+              {
+                "name": "h"
+              }
+            ]
+          },
+          "op": ">=",
+          "rhs": 1e-10
+        },
+        "value": false
+      },
+      "prefixes": {
+        "public": false,
+        "final": true,
+        "variability": "parameter"
+      },
+      "comment": "True if the block has no hysteresis",
+      "annotation": {
+        "Evaluate": true
+      }
+    },
+    "root.greThr2.greNoHys.t": {
+      "$kind": "component",
+      "name": "t",
+      "type": "Real",
+      "modifiers": "0",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "greThr2"
+            },
+            {
+              "name": "t"
+            }
+          ]
+        },
+        "value": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Threshold for comparison"
+    },
+    "root.greThr1.t": {
+      "$kind": "component",
+      "name": "t",
+      "type": "Real",
+      "modifiers": "0",
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Threshold for comparison"
+    },
+    "root.greThr1.h": {
+      "$kind": "component",
+      "name": "h",
+      "type": "Real",
+      "modifiers": {
+        "min": {
+          "final": true,
+          "$value": "0"
+        },
+        "$value": "0"
+      },
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Hysteresis",
+      "annotation": {
+        "Evaluate": true
+      }
+    },
+    "root.greThr1.pre_y_start": {
+      "$kind": "component",
+      "name": "pre_y_start",
+      "type": "Boolean",
+      "modifiers": "false",
+      "value": {
+        "binding": false
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Value of pre(y) at initial time",
+      "annotation": {
+        "Dialog": {
+          "tab": "Advanced"
+        }
+      }
+    },
+    "root.greThr1.have_hysteresis": {
+      "$kind": "component",
+      "name": "have_hysteresis",
+      "type": "Boolean",
+      "modifiers": "h >= 1E-10",
+      "value": {
+        "binding": {
+          "$kind": "binary_op",
+          "lhs": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "greThr1"
+              },
+              {
+                "name": "h"
+              }
+            ]
+          },
+          "op": ">=",
+          "rhs": 1e-10
+        },
+        "value": false
+      },
+      "prefixes": {
+        "public": false,
+        "final": true,
+        "variability": "parameter"
+      },
+      "comment": "True if the block has no hysteresis",
+      "annotation": {
+        "Evaluate": true
+      }
+    },
+    "root.greThr1.greNoHys.t": {
+      "$kind": "component",
+      "name": "t",
+      "type": "Real",
+      "modifiers": "0",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "greThr1"
+            },
+            {
+              "name": "t"
+            }
+          ]
+        },
+        "value": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Threshold for comparison"
+    },
+    "root.gai.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": -1
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Factor to be multiplied with input signal"
+    },
+    "root.iniSetCon.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "iniSet"
+            }
+          ]
+        },
+        "value": 0.35
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.numIgnReqCon.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "numIgnReq"
+            }
+          ]
+        },
+        "value": 2
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.triAmoCon.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "triAmo"
+            }
+          ]
+        },
+        "value": -0.02
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.maxResCon.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "maxRes"
+            }
+          ]
+        },
+        "value": 0.1
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.maxSetCon.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "maxSet"
+            }
+          ]
+        },
+        "value": 1
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.zerTri.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.minSetCon.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "minSet"
+            }
+          ]
+        },
+        "value": 0.1
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.assMes.message": {
+      "$kind": "component",
+      "name": "message",
+      "type": "String",
+      "value": {
+        "binding": "Trim amount 'triAmo' and respond amount 'resAmo' must have opposite signs."
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Message written when u becomes false"
+    },
+    "root.assMes2.message": {
+      "$kind": "component",
+      "name": "message",
+      "type": "String",
+      "value": {
+        "binding": "Respond amount 'resAmo' and maximum respond amount 'maxRes' must have same sign."
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Message written when u becomes false"
+    },
+    "root.zer.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.fal.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Boolean",
+      "value": {
+        "binding": false
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.samTri.period": {
+      "$kind": "component",
+      "name": "period",
+      "type": "Real",
+      "modifiers": {
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "min": {
+          "final": true,
+          "$value": "Constants.small"
+        }
+      },
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "samplePeriod"
+            }
+          ]
+        },
+        "value": 120
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Sample period"
+    },
+    "root.samTri.shift": {
+      "$kind": "component",
+      "name": "shift",
+      "type": "Real",
+      "modifiers": {
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "$value": "0"
+      },
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Shift time for output"
+    },
+    "root.samTri.t0": {
+      "$kind": "component",
+      "name": "t0",
+      "type": "Real",
+      "modifiers": {
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "fixed": "false"
+      },
+      "prefixes": {
+        "public": false,
+        "variability": "parameter"
+      },
+      "comment": "First sample time instant"
+    }
+  },
+  "effectiveParameters": {
+    "root.tim.delayOnInit": true,
+    "root.delTim": 600,
+    "root.samplePeriod": 120,
+    "root.tim.delayTime": 720,
+    "root.greThr.h": 0,
+    "root.greThr.pre_y_start": false,
+    "root.greThr.t": 0,
+    "root.resAmo": 0.03,
+    "root.resAmoCon.k": 0.03,
+    "root.uniDel.samplePeriod": 120,
+    "root.iniSet": 0.35,
+    "root.uniDel.y_start": 0.35,
+    "root.sampler.samplePeriod": 120,
+    "root.lesThr1.h": 0,
+    "root.lesThr1.pre_y_start": false,
+    "root.lesThr1.t": 0,
+    "root.greThr2.h": 0,
+    "root.greThr2.pre_y_start": false,
+    "root.greThr2.t": 0,
+    "root.greThr1.h": 0,
+    "root.greThr1.pre_y_start": false,
+    "root.greThr1.t": 0,
+    "root.gai.k": -1,
+    "root.iniSetCon.k": 0.35,
+    "root.numIgnReq": 2,
+    "root.numIgnReqCon.k": 2,
+    "root.triAmo": -0.02,
+    "root.triAmoCon.k": -0.02,
+    "root.maxRes": 0.1,
+    "root.maxResCon.k": 0.1,
+    "root.maxSet": 1,
+    "root.maxSetCon.k": 1,
+    "root.zerTri.k": 0,
+    "root.minSet": 0.1,
+    "root.minSetCon.k": 0.1,
+    "root.assMes.message": "Trim amount 'triAmo' and respond amount 'resAmo' must have opposite signs.",
+    "root.assMes2.message": "Respond amount 'resAmo' and maximum respond amount 'maxRes' must have same sign.",
+    "root.zer.k": 0,
+    "root.fal.k": false,
+    "root.samTri.period": 120,
+    "root.samTri.shift": 0
+  },
+  "primitiveAssignments": {
+    "root.tim.delayOnInit": {
+      "binding": true
+    },
+    "root.tim.delayTime": {
+      "binding": {
+        "$kind": "binary_op",
+        "lhs": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "delTim"
+            }
+          ]
+        },
+        "op": "+",
+        "rhs": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "samplePeriod"
+            }
+          ]
+        }
+      },
+      "value": 720
+    },
+    "root.greThr.h": {
+      "binding": 0
+    },
+    "root.greThr.pre_y_start": {
+      "binding": false
+    },
+    "root.greThr.t": {
+      "binding": 0
+    },
+    "root.resAmoCon.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "resAmo"
+          }
+        ]
+      },
+      "value": 0.03
+    },
+    "root.uniDel.samplePeriod": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "samplePeriod"
+          }
+        ]
+      },
+      "value": 120
+    },
+    "root.uniDel.y_start": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "iniSet"
+          }
+        ]
+      },
+      "value": 0.35
+    },
+    "root.sampler.samplePeriod": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "samplePeriod"
+          }
+        ]
+      },
+      "value": 120
+    },
+    "root.lesThr1.h": {
+      "binding": 0
+    },
+    "root.lesThr1.pre_y_start": {
+      "binding": false
+    },
+    "root.lesThr1.t": {
+      "binding": 0
+    },
+    "root.greThr2.h": {
+      "binding": 0
+    },
+    "root.greThr2.pre_y_start": {
+      "binding": false
+    },
+    "root.greThr2.t": {
+      "binding": 0
+    },
+    "root.greThr1.h": {
+      "binding": 0
+    },
+    "root.greThr1.pre_y_start": {
+      "binding": false
+    },
+    "root.greThr1.t": {
+      "binding": 0
+    },
+    "root.gai.k": {
+      "binding": -1
+    },
+    "root.iniSetCon.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "iniSet"
+          }
+        ]
+      },
+      "value": 0.35
+    },
+    "root.numIgnReqCon.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "numIgnReq"
+          }
+        ]
+      },
+      "value": 2
+    },
+    "root.triAmoCon.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "triAmo"
+          }
+        ]
+      },
+      "value": -0.02
+    },
+    "root.maxResCon.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "maxRes"
+          }
+        ]
+      },
+      "value": 0.1
+    },
+    "root.maxSetCon.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "maxSet"
+          }
+        ]
+      },
+      "value": 1
+    },
+    "root.zerTri.k": {
+      "binding": 0
+    },
+    "root.minSetCon.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "minSet"
+          }
+        ]
+      },
+      "value": 0.1
+    },
+    "root.assMes.message": {
+      "binding": "Trim amount 'triAmo' and respond amount 'resAmo' must have opposite signs."
+    },
+    "root.assMes2.message": {
+      "binding": "Respond amount 'resAmo' and maximum respond amount 'maxRes' must have same sign."
+    },
+    "root.zer.k": {
+      "binding": 0
+    },
+    "root.fal.k": {
+      "binding": false
+    },
+    "root.samTri.period": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "samplePeriod"
+          }
+        ]
+      },
+      "value": 120
+    },
+    "root.samTri.shift": {
+      "binding": 0
+    }
+  },
+  "sources": {
+    "Buildings/Controls/OBC/ASHRAE/G36/Generic/TrimAndRespond.mo": "10fbf404cbfba7b762b65095014d3def871dbd6fa1763794e5999397c5486df4"
+  }
+}

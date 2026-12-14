@@ -1,0 +1,1738 @@
+<https://brickschema.org/schema/BrickTag#Setpoint>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:zone-2-cooling-setpoint> , <urn:pid:guideline36-two-zone:entity:zone-1-cooling-setpoint> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.ductStaticPressureSetpoint> , <urn:pid:guideline36-two-zone:entity:supply-temp-setpoint> .
+
+<urn:pid:guideline36-two-zone:entity:occupied-proof>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Occupancy> , <https://brickschema.org/schema/BrickTag#Status> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:vav-1-damper>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Equipment> , <https://brickschema.org/schema/BrickTag#HVAC> , <https://brickschema.org/schema/BrickTag#Damper>;
+        <https://brickschema.org/schema/Brick#isFedBy>
+                <urn:pid:guideline36-two-zone:entity:fan> , <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://brickschema.org/schema/Brick#isPartOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#feeds>    <urn:pid:guideline36-two-zone:entity:vav-1-reheat>;
+        <https://w3id.org/rec#hasPoint>
+                <urn:pid:guideline36-two-zone:entity:vav-1-damper-command>;
+        <https://w3id.org/rec#isFedBy>  <urn:pid:guideline36-two-zone:entity:ahu> , <urn:pid:guideline36-two-zone:entity:fan> .
+
+<https://brickschema.org/schema/BrickTag#Flow>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:outdoor-airflow> , <urn:pid:guideline36-two-zone:entity:vav-2-discharge-airflow> , <urn:pid:guideline36-two-zone:entity:vav-1-discharge-airflow> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.TSup>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<https://brickschema.org/schema/BrickTag#Variable>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> , <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<https://brickschema.org/schema/BrickTag#ICT>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:ahu-controller> .
+
+<urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.VUncDesOutAir_flow>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<https://brickschema.org/schema/BrickTag#Damper>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:outdoor-damper-command> , <urn:pid:guideline36-two-zone:entity:outdoor-air-damper> , <urn:pid:guideline36-two-zone:entity:vav-1-damper-command> , <urn:pid:guideline36-two-zone:entity:vav-1-damper> , <urn:pid:guideline36-two-zone:entity:vav-2-damper-command> , <urn:pid:guideline36-two-zone:entity:vav-2-damper> , <urn:pid:guideline36-two-zone:entity:return-air-damper> , <urn:pid:guideline36-two-zone:entity:return-damper-command> .
+
+<urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.TSupCoo_max>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:vav-2-discharge-airflow>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Air> , <https://brickschema.org/schema/BrickTag#Sensor> , <https://brickschema.org/schema/BrickTag#Flow>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.TSupCoo_min>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.TZon>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.VAdjAreBreZon_flow>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:ahu-controller>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#ICT> , <https://brickschema.org/schema/BrickTag#Equipment> , <https://brickschema.org/schema/BrickTag#Controller> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.VDis_flow>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.TDis>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:vav-1-pump-supply-temperature>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1-pump>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1-pump> .
+
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.conSupFan.intEqu3.unconsumed-output.y>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yLeaDamAla>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Dimensionless>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.VSet_flow>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:outdoor-airflow>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Air> , <https://brickschema.org/schema/BrickTag#Sensor> , <https://brickschema.org/schema/BrickTag#Flow>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<https://brickschema.org/schema/BrickTag#Position>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:heating-valve-command> , <urn:pid:guideline36-two-zone:entity:return-damper-command> , <urn:pid:guideline36-two-zone:entity:vav-2-damper-command> , <urn:pid:guideline36-two-zone:entity:cooling-valve-command> , <urn:pid:guideline36-two-zone:entity:outdoor-damper-command> , <urn:pid:guideline36-two-zone:entity:vav-1-valve-command> , <urn:pid:guideline36-two-zone:entity:vav-2-valve-command> , <urn:pid:guideline36-two-zone:entity:vav-1-damper-command> .
+
+<https://brickschema.org/schema/BrickTag#Volume>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> , <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:mixed-temperature>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Mixed> , <https://brickschema.org/schema/BrickTag#Temperature> , <https://brickschema.org/schema/BrickTag#Air> , <https://brickschema.org/schema/BrickTag#Sensor> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.1.safe-primary.value>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.VDesTotOutAir_flow>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.source-unit.TAirSup>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.TiVal>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Time>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.THeaSet>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.TCooSet>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<https://brickschema.org/schema/BrickTag#Off>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:fan-enable-command> .
+
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.VSumAdjAreBreZon_flow.0.aggregate.value>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.VSumZonPri_flow.0.aggregate.value>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:supply-temp>
+        a       <https://brickschema.org/schema/Brick#Discharge_Air_Temperature_Sensor>;
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Temperature> , <https://brickschema.org/schema/BrickTag#Air> , <https://brickschema.org/schema/BrickTag#Sensor> , <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Discharge> , <https://brickschema.org/schema/BrickTag#Supply>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<https://brickschema.org/schema/BrickTag#Handling>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:filter>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#HVAC> , <https://brickschema.org/schema/BrickTag#Equipment> , <https://brickschema.org/schema/BrickTag#Filter>;
+        <https://brickschema.org/schema/Brick#isFedBy>
+                <urn:pid:guideline36-two-zone:entity:return-air-damper> , <urn:pid:guideline36-two-zone:entity:outdoor-air-damper>;
+        <https://brickschema.org/schema/Brick#isPartOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#feeds>    <urn:pid:guideline36-two-zone:entity:heating-coil>;
+        <https://w3id.org/rec#isFedBy>  <urn:pid:guideline36-two-zone:entity:return-air-damper> , <urn:pid:guideline36-two-zone:entity:outdoor-air-damper> .
+
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.ductStaticPressureSetpoint>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Pressure>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Static> , <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Setpoint> , <https://brickschema.org/schema/BrickTag#Pressure>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:zone-1-cooling-setpoint>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Setpoint> , <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Temperature>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VCooMax_flow>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yLeaValAla>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Dimensionless>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:outdoor-damper-command>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/DimensionlessRatio>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Damper> , <https://brickschema.org/schema/BrickTag#Position> , <https://brickschema.org/schema/BrickTag#Command> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:outdoor-air-damper>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:outdoor-air-damper> .
+
+<https://brickschema.org/schema/BrickTag#Coil>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1-reheat> , <urn:pid:guideline36-two-zone:entity:heating-coil> , <urn:pid:guideline36-two-zone:entity:coil> , <urn:pid:guideline36-two-zone:entity:vav-2-reheat> .
+
+<urn:pid:guideline36-two-zone:entity:fan-enable-command>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#On> , <https://brickschema.org/schema/BrickTag#Off> , <https://brickschema.org/schema/BrickTag#Start> , <https://brickschema.org/schema/BrickTag#Stop> , <https://brickschema.org/schema/BrickTag#Command> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:fan>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:fan> .
+
+<urn:pid:guideline36-two-zone:entity:vav-2>
+        a                               <https://brickschema.org/schema/Brick#Variable_Air_Volume_Box>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Terminal> , <https://brickschema.org/schema/BrickTag#VAV> , <https://brickschema.org/schema/BrickTag#Variable> , <https://brickschema.org/schema/BrickTag#Volume> , <https://brickschema.org/schema/BrickTag#Equipment> , <https://brickschema.org/schema/BrickTag#Unit> , <https://brickschema.org/schema/BrickTag#Box> , <https://brickschema.org/schema/BrickTag#HVAC>;
+        <https://brickschema.org/schema/Brick#isFedBy>
+                <urn:pid:guideline36-two-zone:entity:fan> , <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#feeds>    <urn:pid:guideline36-two-zone:entity:zone-2>;
+        <https://w3id.org/rec#hasPoint>
+                <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.TZon> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VHeaMax_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.VSet_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VPopBreZon_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.VAdjAreBreZon_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yHeaValResReq> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yZonPreResReq> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yFloSenAla> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.TCooSet> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.timSup.tim.unconsumed-output.passed> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.VMinOA_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.VDis_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yLeaValAla> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.TiDam> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VHeaMin_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VAreBreZon_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yLeaDamAla> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.TiHeaCon> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.THeaSet> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yLowFloAla> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.TDis> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VCooMax_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VMin_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.TiVal> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.TiCooCon> , <urn:pid:guideline36-two-zone:entity:zone-2-heating-setpoint> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.VAdjPopBreZon_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.TSup> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yZonTemResReq> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yHotWatPlaReq> , <urn:pid:guideline36-two-zone:entity:vav-2-discharge-temperature> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.TSupSet> , <urn:pid:guideline36-two-zone:entity:zone-2-cooling-setpoint> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yLowTemAla> , <urn:pid:guideline36-two-zone:entity:vav-2-discharge-airflow>;
+        <https://w3id.org/rec#isFedBy>  <urn:pid:guideline36-two-zone:entity:ahu> , <urn:pid:guideline36-two-zone:entity:fan> .
+
+<urn:pid:guideline36-two-zone:entity:heating-pump>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Pump> , <https://brickschema.org/schema/BrickTag#HVAC> , <https://brickschema.org/schema/BrickTag#Equipment>;
+        <https://brickschema.org/schema/Brick#isFedBy>
+                <urn:pid:guideline36-two-zone:entity:heating-coil>;
+        <https://w3id.org/rec#feeds>    <urn:pid:guideline36-two-zone:entity:heating-valve>;
+        <https://w3id.org/rec#hasPoint>
+                <urn:pid:guideline36-two-zone:entity:heating-pump-supply-temperature>;
+        <https://w3id.org/rec#isFedBy>  <urn:pid:guideline36-two-zone:entity:heating-coil> .
+
+<urn:pid:guideline36-two-zone:entity:zone-1-heating-setpoint>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.0.safe-primary.value>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.pMaxSet>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Pressure>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VHeaMax_flow>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:vav-1-pump-running>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Status>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1-pump>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1-pump> .
+
+<urn:pid:guideline36-two-zone:entity:vav-1-damper-command>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/DimensionlessRatio>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Position> , <https://brickschema.org/schema/BrickTag#Damper> , <https://brickschema.org/schema/BrickTag#Command> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1-damper>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1-damper> .
+
+<https://brickschema.org/schema/BrickTag#Exchanger>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:heating-coil> , <urn:pid:guideline36-two-zone:entity:vav-2-reheat> , <urn:pid:guideline36-two-zone:entity:coil> , <urn:pid:guideline36-two-zone:entity:vav-1-reheat> .
+
+<https://brickschema.org/schema/BrickTag#Zone>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:zone-1-temperature> , <urn:pid:guideline36-two-zone:entity:zone-2-temperature> .
+
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.TiHeaCon>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Time>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.TiCooCon>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Time>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VPopBreZon_flow>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:entity:vav-2-damper>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Damper> , <https://brickschema.org/schema/BrickTag#HVAC> , <https://brickschema.org/schema/BrickTag#Equipment>;
+        <https://brickschema.org/schema/Brick#isFedBy>
+                <urn:pid:guideline36-two-zone:entity:fan> , <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://brickschema.org/schema/Brick#isPartOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#feeds>    <urn:pid:guideline36-two-zone:entity:vav-2-reheat>;
+        <https://w3id.org/rec#hasPoint>
+                <urn:pid:guideline36-two-zone:entity:vav-2-damper-command>;
+        <https://w3id.org/rec#isFedBy>  <urn:pid:guideline36-two-zone:entity:ahu> , <urn:pid:guideline36-two-zone:entity:fan> .
+
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.TiVal>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Time>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VHeaMin_flow>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:cooling-valve-command>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/DimensionlessRatio>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Command> , <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Valve> , <https://brickschema.org/schema/BrickTag#Position>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:valve>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:valve> .
+
+<urn:pid:guideline36-two-zone:entity:vav-2-valve-command>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/DimensionlessRatio>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Position> , <https://brickschema.org/schema/BrickTag#Valve> , <https://brickschema.org/schema/BrickTag#Command> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2-valve>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2-valve> .
+
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.yChiPlaReq>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Dimensionless>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VPopBreZon_flow>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<https://brickschema.org/schema/BrickTag#Filter>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:filter> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yLeaValAla>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Dimensionless>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:entity:zone-2-cooling-setpoint>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Setpoint> , <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Temperature>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:entity:coil>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#HX> , <https://brickschema.org/schema/BrickTag#Cool> , <https://brickschema.org/schema/BrickTag#Coil> , <https://brickschema.org/schema/BrickTag#Exchanger> , <https://brickschema.org/schema/BrickTag#Heat> , <https://brickschema.org/schema/BrickTag#HVAC> , <https://brickschema.org/schema/BrickTag#Equipment>;
+        <https://brickschema.org/schema/Brick#isFedBy>
+                <urn:pid:guideline36-two-zone:entity:heating-coil> , <urn:pid:guideline36-two-zone:entity:valve>;
+        <https://brickschema.org/schema/Brick#isPartOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#feeds>    <urn:pid:guideline36-two-zone:entity:fan> , <urn:pid:guideline36-two-zone:entity:chw-pump>;
+        <https://w3id.org/rec#isFedBy>  <urn:pid:guideline36-two-zone:entity:heating-coil> , <urn:pid:guideline36-two-zone:entity:valve> .
+
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.source-unit.TAirSupSet>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:vav-1-valve>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Valve> , <https://brickschema.org/schema/BrickTag#Equipment>;
+        <https://brickschema.org/schema/Brick#isFedBy>
+                <urn:pid:guideline36-two-zone:entity:vav-1-pump>;
+        <https://brickschema.org/schema/Brick#isPartOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#feeds>    <urn:pid:guideline36-two-zone:entity:vav-1-reheat>;
+        <https://w3id.org/rec#hasPoint>
+                <urn:pid:guideline36-two-zone:entity:vav-1-valve-command>;
+        <https://w3id.org/rec#isFedBy>  <urn:pid:guideline36-two-zone:entity:vav-1-pump> .
+
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VCooMax_flow>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.conSupFan.intEqu4.unconsumed-output.y>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.ecoCon.ecoHigLim.difEntFixDryBul.unconsumed-output.y>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.yHotWatResReq>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Dimensionless>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:heating-valve-command>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/DimensionlessRatio>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Position> , <https://brickschema.org/schema/BrickTag#Valve> , <https://brickschema.org/schema/BrickTag#Command> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:heating-valve>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:heating-valve> .
+
+<urn:pid:guideline36-two-zone:entity:zone-2-heating-setpoint>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.source-unit.TOut>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.1.fraction.value>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/DimensionlessRatio>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VMin_flow>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yLowTemAla>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Dimensionless>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<https://brickschema.org/schema/BrickTag#AHU>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:vav-1-discharge-temperature>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Temperature> , <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Sensor> , <https://brickschema.org/schema/BrickTag#Air>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:vav-1-discharge-airflow>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Flow> , <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Air> , <https://brickschema.org/schema/BrickTag#Sensor>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yZonTemResReq>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Dimensionless>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:room-2>
+        <https://brickschema.org/schema/Brick#hasPart>
+                <urn:pid:guideline36-two-zone:entity:zone-2> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.THeaSet>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.TCooSet>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:entity:heating-pump-supply-temperature>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:heating-pump>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:heating-pump> .
+
+<urn:pid:guideline36-two-zone:entity:vav-1-valve-command>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/DimensionlessRatio>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Valve> , <https://brickschema.org/schema/BrickTag#Command> , <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Position>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1-valve>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1-valve> .
+
+<urn:pid:guideline36-two-zone:entity:chw-pump>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Equipment> , <https://brickschema.org/schema/BrickTag#HVAC> , <https://brickschema.org/schema/BrickTag#Pump>;
+        <https://brickschema.org/schema/Brick#isFedBy>
+                <urn:pid:guideline36-two-zone:entity:coil>;
+        <https://w3id.org/rec#feeds>    <urn:pid:guideline36-two-zone:entity:valve>;
+        <https://w3id.org/rec#isFedBy>  <urn:pid:guideline36-two-zone:entity:coil> .
+
+<urn:pid:guideline36-two-zone:entity:vav-1>
+        a                               <https://brickschema.org/schema/Brick#Variable_Air_Volume_Box>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Unit> , <https://brickschema.org/schema/BrickTag#Box> , <https://brickschema.org/schema/BrickTag#HVAC> , <https://brickschema.org/schema/BrickTag#Terminal> , <https://brickschema.org/schema/BrickTag#VAV> , <https://brickschema.org/schema/BrickTag#Variable> , <https://brickschema.org/schema/BrickTag#Volume> , <https://brickschema.org/schema/BrickTag#Equipment>;
+        <https://brickschema.org/schema/Brick#isFedBy>
+                <urn:pid:guideline36-two-zone:entity:fan> , <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#feeds>    <urn:pid:guideline36-two-zone:entity:zone-1>;
+        <https://w3id.org/rec#hasPoint>
+                <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.THeaSet> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.TSupSet> , <urn:pid:guideline36-two-zone:entity:vav-1-discharge-temperature> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VCooMax_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VHeaMin_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.TZon> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yLeaValAla> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yZonTemResReq> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yHeaValResReq> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.timSup.tim.unconsumed-output.passed> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.TCooSet> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VMin_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.TiVal> , <urn:pid:guideline36-two-zone:entity:vav-1-discharge-airflow> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.TDis> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.VMinOA_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yLeaDamAla> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yZonPreResReq> , <urn:pid:guideline36-two-zone:entity:zone-1-heating-setpoint> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yHotWatPlaReq> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yFloSenAla> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.VAdjPopBreZon_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yLowTemAla> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.VDis_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VAreBreZon_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VHeaMax_flow> , <urn:pid:guideline36-two-zone:entity:zone-1-cooling-setpoint> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.VSet_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.TSup> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.VAdjAreBreZon_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VPopBreZon_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.TiDam> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yLowFloAla> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.TiHeaCon> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.TiCooCon>;
+        <https://w3id.org/rec#isFedBy>  <urn:pid:guideline36-two-zone:entity:ahu> , <urn:pid:guideline36-two-zone:entity:fan> .
+
+<urn:pid:guideline36-two-zone:entity:outdoor-temperature>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Sensor> , <https://brickschema.org/schema/BrickTag#Air> , <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Outside> , <https://brickschema.org/schema/BrickTag#Temperature>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yZonTemResReq>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Dimensionless>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:entity:duct-static-pressure>
+        a       <https://brickschema.org/schema/Brick#Discharge_Air_Static_Pressure_Sensor>;
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Pressure>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Air> , <https://brickschema.org/schema/BrickTag#Sensor> , <https://brickschema.org/schema/BrickTag#Static> , <https://brickschema.org/schema/BrickTag#Discharge> , <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Pressure> , <https://brickschema.org/schema/BrickTag#Supply>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.TiDam>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Time>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.ignReqSupTem>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/DimensionlessRatio>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.timSup.tim.unconsumed-output.passed>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.0.fraction.value>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/DimensionlessRatio>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:zone-1-temperature>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Temperature> , <https://brickschema.org/schema/BrickTag#Zone> , <https://brickschema.org/schema/BrickTag#Air> , <https://brickschema.org/schema/BrickTag#Sensor> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:zone-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:zone-1> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yLowTemAla>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Dimensionless>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:entity:return-air-damper>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Damper> , <https://brickschema.org/schema/BrickTag#HVAC> , <https://brickschema.org/schema/BrickTag#Equipment>;
+        <https://brickschema.org/schema/Brick#isFedBy>
+                <urn:pid:guideline36-two-zone:entity:zone-1> , <urn:pid:guideline36-two-zone:entity:zone-2>;
+        <https://brickschema.org/schema/Brick#isPartOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#feeds>    <urn:pid:guideline36-two-zone:entity:filter>;
+        <https://w3id.org/rec#hasPoint>
+                <urn:pid:guideline36-two-zone:entity:return-damper-command>;
+        <https://w3id.org/rec#isFedBy>  <urn:pid:guideline36-two-zone:entity:zone-2> , <urn:pid:guideline36-two-zone:entity:zone-1> .
+
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.TiHeaCon>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Time>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:entity:vav-2-pump-running>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Status>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2-pump>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2-pump> .
+
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.TiCooCon>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Time>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:entity:supply-temp-setpoint>
+        a       <https://brickschema.org/schema/Brick#Discharge_Air_Temperature_Setpoint>;
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Temperature> , <https://brickschema.org/schema/BrickTag#Air> , <https://brickschema.org/schema/BrickTag#Setpoint> , <https://brickschema.org/schema/BrickTag#Discharge> , <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Supply>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<https://brickschema.org/schema/BrickTag#Box>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> , <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<https://brickschema.org/schema/BrickTag#Discharge>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:supply-temp-setpoint> , <urn:pid:guideline36-two-zone:entity:supply-temp> , <urn:pid:guideline36-two-zone:entity:duct-static-pressure> .
+
+<https://brickschema.org/schema/BrickTag#Mixed>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:mixed-temperature> .
+
+<urn:pid:guideline36-two-zone:entity:vav-2-reheat>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Equipment> , <https://brickschema.org/schema/BrickTag#HX> , <https://brickschema.org/schema/BrickTag#HVAC> , <https://brickschema.org/schema/BrickTag#Heat> , <https://brickschema.org/schema/BrickTag#Exchanger> , <https://brickschema.org/schema/BrickTag#Coil>;
+        <https://brickschema.org/schema/Brick#isFedBy>
+                <urn:pid:guideline36-two-zone:entity:vav-2-valve> , <urn:pid:guideline36-two-zone:entity:vav-2-damper>;
+        <https://brickschema.org/schema/Brick#isPartOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#feeds>    <urn:pid:guideline36-two-zone:entity:zone-2> , <urn:pid:guideline36-two-zone:entity:vav-2-pump>;
+        <https://w3id.org/rec#isFedBy>  <urn:pid:guideline36-two-zone:entity:vav-2-damper> , <urn:pid:guideline36-two-zone:entity:vav-2-valve> .
+
+<https://brickschema.org/schema/BrickTag#On>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:fan-enable-command> .
+
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.minimumOutdoorDamperPosition>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Dimensionless>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.VAdjPopBreZon_flow>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<https://brickschema.org/schema/BrickTag#Command>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:fan-enable-command> , <urn:pid:guideline36-two-zone:entity:supply-fan-speed> , <urn:pid:guideline36-two-zone:entity:vav-2-damper-command> , <urn:pid:guideline36-two-zone:entity:outdoor-damper-command> , <urn:pid:guideline36-two-zone:entity:vav-1-valve-command> , <urn:pid:guideline36-two-zone:entity:return-damper-command> , <urn:pid:guideline36-two-zone:entity:vav-2-valve-command> , <urn:pid:guideline36-two-zone:entity:cooling-valve-command> , <urn:pid:guideline36-two-zone:entity:vav-1-damper-command> , <urn:pid:guideline36-two-zone:entity:heating-valve-command> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yLowFloAla>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Dimensionless>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.VSumAdjPopBreZon_flow.0.aggregate.value>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:return-temperature>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Air> , <https://brickschema.org/schema/BrickTag#Sensor> , <https://brickschema.org/schema/BrickTag#Return> , <https://brickschema.org/schema/BrickTag#Temperature>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:supply-fan-speed>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/DimensionlessRatio>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Fan> , <https://brickschema.org/schema/BrickTag#Speed> , <https://brickschema.org/schema/BrickTag#Command> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:fan>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:fan> .
+
+<https://brickschema.org/schema/BrickTag#Heat>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:heating-coil> , <urn:pid:guideline36-two-zone:entity:coil> , <urn:pid:guideline36-two-zone:entity:vav-2-reheat> , <urn:pid:guideline36-two-zone:entity:vav-1-reheat> .
+
+<urn:pid:guideline36-two-zone:entity:room-1>
+        <https://brickschema.org/schema/Brick#hasPart>
+                <urn:pid:guideline36-two-zone:entity:zone-1> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yHeaValResReq>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Dimensionless>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:zone-2>
+        <https://brickschema.org/schema/Brick#isFedBy>
+                <urn:pid:guideline36-two-zone:entity:vav-2> , <urn:pid:guideline36-two-zone:entity:vav-2-reheat>;
+        <https://brickschema.org/schema/Brick#isPartOf>
+                <urn:pid:guideline36-two-zone:entity:room-2>;
+        <https://w3id.org/rec#feeds>    <urn:pid:guideline36-two-zone:entity:ahu> , <urn:pid:guideline36-two-zone:entity:return-air-damper>;
+        <https://w3id.org/rec#hasPoint>
+                <urn:pid:guideline36-two-zone:entity:zone-2-temperature>;
+        <https://w3id.org/rec#isFedBy>  <urn:pid:guideline36-two-zone:entity:vav-2> , <urn:pid:guideline36-two-zone:entity:vav-2-reheat> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.VMinOA_flow>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.0.aggregate.value>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/DimensionlessRatio>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.TiDam>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Time>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:entity:vav-2-discharge-temperature>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Air> , <https://brickschema.org/schema/BrickTag#Sensor> , <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Temperature>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yFloSenAla>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Dimensionless>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yZonPreResReq>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Dimensionless>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VHeaMax_flow>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yHeaValResReq>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Dimensionless>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<https://brickschema.org/schema/BrickTag#Equipment>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1-reheat> , <urn:pid:guideline36-two-zone:entity:vav-2-valve> , <urn:pid:guideline36-two-zone:entity:ahu> , <urn:pid:guideline36-two-zone:entity:filter> , <urn:pid:guideline36-two-zone:entity:outdoor-air-damper> , <urn:pid:guideline36-two-zone:entity:vav-1-pump> , <urn:pid:guideline36-two-zone:entity:return-air-damper> , <urn:pid:guideline36-two-zone:entity:coil> , <urn:pid:guideline36-two-zone:entity:vav-1-valve> , <urn:pid:guideline36-two-zone:entity:vav-1> , <urn:pid:guideline36-two-zone:entity:heating-pump> , <urn:pid:guideline36-two-zone:entity:vav-2-pump> , <urn:pid:guideline36-two-zone:entity:vav-2-reheat> , <urn:pid:guideline36-two-zone:entity:chw-pump> , <urn:pid:guideline36-two-zone:entity:heating-valve> , <urn:pid:guideline36-two-zone:entity:heating-coil> , <urn:pid:guideline36-two-zone:entity:ahu-controller> , <urn:pid:guideline36-two-zone:entity:vav-2-damper> , <urn:pid:guideline36-two-zone:entity:vav-2> , <urn:pid:guideline36-two-zone:entity:vav-1-damper> , <urn:pid:guideline36-two-zone:entity:fan> , <urn:pid:guideline36-two-zone:entity:valve> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yZonPreResReq>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Dimensionless>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.1.zero-flow-floor.value>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.VEffAirOut_flow_min>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.TSupSet>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:vav-2-pump>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Equipment> , <https://brickschema.org/schema/BrickTag#HVAC> , <https://brickschema.org/schema/BrickTag#Pump>;
+        <https://brickschema.org/schema/Brick#isFedBy>
+                <urn:pid:guideline36-two-zone:entity:vav-2-reheat>;
+        <https://w3id.org/rec#feeds>    <urn:pid:guideline36-two-zone:entity:vav-2-valve>;
+        <https://w3id.org/rec#hasPoint>
+                <urn:pid:guideline36-two-zone:entity:vav-2-pump-running> , <urn:pid:guideline36-two-zone:entity:vav-2-pump-supply-temperature>;
+        <https://w3id.org/rec#isFedBy>  <urn:pid:guideline36-two-zone:entity:vav-2-reheat> .
+
+<https://brickschema.org/schema/BrickTag#Fan>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:supply-fan-speed> , <urn:pid:guideline36-two-zone:entity:fan> , <urn:pid:guideline36-two-zone:entity:fan-running> .
+
+<urn:pid:guideline36-two-zone:entity:vav-2-damper-command>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/DimensionlessRatio>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Command> , <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Damper> , <https://brickschema.org/schema/BrickTag#Position>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2-damper>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2-damper> .
+
+<urn:pid:guideline36-two-zone:entity:heating-coil>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#HX> , <https://brickschema.org/schema/BrickTag#Exchanger> , <https://brickschema.org/schema/BrickTag#HVAC> , <https://brickschema.org/schema/BrickTag#Coil> , <https://brickschema.org/schema/BrickTag#Heat> , <https://brickschema.org/schema/BrickTag#Equipment>;
+        <https://brickschema.org/schema/Brick#isFedBy>
+                <urn:pid:guideline36-two-zone:entity:heating-valve> , <urn:pid:guideline36-two-zone:entity:filter>;
+        <https://brickschema.org/schema/Brick#isPartOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#feeds>    <urn:pid:guideline36-two-zone:entity:coil> , <urn:pid:guideline36-two-zone:entity:heating-pump>;
+        <https://w3id.org/rec#isFedBy>  <urn:pid:guideline36-two-zone:entity:filter> , <urn:pid:guideline36-two-zone:entity:heating-valve> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yLowFloAla>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Dimensionless>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<https://brickschema.org/schema/BrickTag#Start>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:fan-enable-command> .
+
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VHeaMin_flow>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yLeaDamAla>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Dimensionless>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:entity:system-operating-mode>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/DimensionlessRatio>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yHotWatPlaReq>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Dimensionless>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<https://brickschema.org/schema/BrickTag#Controller>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:ahu-controller> .
+
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.yChiWatResReq>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Dimensionless>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:vav-1-reheat>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Coil> , <https://brickschema.org/schema/BrickTag#HVAC> , <https://brickschema.org/schema/BrickTag#Heat> , <https://brickschema.org/schema/BrickTag#HX> , <https://brickschema.org/schema/BrickTag#Equipment> , <https://brickschema.org/schema/BrickTag#Exchanger>;
+        <https://brickschema.org/schema/Brick#isFedBy>
+                <urn:pid:guideline36-two-zone:entity:vav-1-valve> , <urn:pid:guideline36-two-zone:entity:vav-1-damper>;
+        <https://brickschema.org/schema/Brick#isPartOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#feeds>    <urn:pid:guideline36-two-zone:entity:vav-1-pump> , <urn:pid:guideline36-two-zone:entity:zone-1>;
+        <https://w3id.org/rec#isFedBy>  <urn:pid:guideline36-two-zone:entity:vav-1-damper> , <urn:pid:guideline36-two-zone:entity:vav-1-valve> .
+
+<https://brickschema.org/schema/BrickTag#Parameter>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yLowTemAla> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.TiVal> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.VMinOA_flow> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.VSumZonPri_flow.0.aggregate.value> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yHeaValResReq> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.TSup> , <urn:pid:guideline36-two-zone:entity:zone-2-heating-setpoint> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.TiHeaCon> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.VSumAdjAreBreZon_flow.0.aggregate.value> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VPopBreZon_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VHeaMax_flow> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.yHotWatResReq> , <urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.pMaxSet> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.TiCooCon> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yLeaValAla> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.0.zero-flow-floor.value> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.TiVal> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.TiDam> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VHeaMax_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.THeaSet> , <urn:pid:guideline36-two-zone:entity:vav-1-pump-supply-temperature> , <urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.TSupCoo_min> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yFloSenAla> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.yHotWatPlaReq> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.TSupSet> , <urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.pNumIgnReq> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.VDis_flow> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uZonTemResReq.0.aggregate.value> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yLeaDamAla> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VMin_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yLeaValAla> , <urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.VUncDesOutAir_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.TZon> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.THeaSet> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yLowFloAla> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.VAdjPopBreZon_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.VDis_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yZonPreResReq> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.conSupFan.intEqu4.unconsumed-output.y> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VHeaMin_flow> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.1.fraction.value> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.TDis> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.VAdjPopBreZon_flow> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uZonPreResReq.0.aggregate.value> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.VSet_flow> , <urn:pid:guideline36-two-zone:entity:vav-2-pump-supply-temperature> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.source-unit.TAirMix> , <urn:pid:guideline36-two-zone:entity:zone-1-heating-setpoint> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.TiDam> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yZonTemResReq> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.TSup> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VAreBreZon_flow> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.minimumOutdoorDamperPosition> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yFloSenAla> , <urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.TSupCoo_max> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.source-unit.TOut> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yZonPreResReq> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.ecoCon.ecoHigLim.swi4.unconsumed-output.y> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VCooMax_flow> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.1.safe-primary.value> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yLowFloAla> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yHotWatPlaReq> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yLowTemAla> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.source-unit.TAirSup> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.timSup.tim.unconsumed-output.passed> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.timSup.tim.unconsumed-output.passed> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.yChiWatResReq> , <urn:pid:guideline36-two-zone:entity:heating-pump-supply-temperature> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.conSupFan.intEqu3.unconsumed-output.y> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.0.safe-primary.value> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.TiHeaCon> , <urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.VDesTotOutAir_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.TCooSet> , <urn:pid:guideline36-two-zone:entity:system-operating-mode> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yHotWatPlaReq> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.VEffAirOut_flow_min> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.VSumAdjPopBreZon_flow.0.aggregate.value> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.0.fraction.value> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.TiCooCon> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.source-unit.TAirSupSet> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VMin_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.VMinOA_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.TSupSet> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.VSet_flow> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.ecoCon.ecoHigLim.difEntFixDryBul.unconsumed-output.y> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.TCooSet> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.VAdjAreBreZon_flow> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.1.zero-flow-floor.value> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.VAdjAreBreZon_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yLeaDamAla> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.TZon> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VHeaMin_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.TDis> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.yChiPlaReq> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yHeaValResReq> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VAreBreZon_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VPopBreZon_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VCooMax_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.ignReqSupTem> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yZonTemResReq> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.0.aggregate.value> .
+
+<https://brickschema.org/schema/BrickTag#HX>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:heating-coil> , <urn:pid:guideline36-two-zone:entity:vav-2-reheat> , <urn:pid:guideline36-two-zone:entity:coil> , <urn:pid:guideline36-two-zone:entity:vav-1-reheat> .
+
+<https://brickschema.org/schema/BrickTag#Stop>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:fan-enable-command> .
+
+<urn:pid:guideline36-two-zone:entity:ahu>
+        a                               <https://brickschema.org/schema/Brick#Air_Handling_Unit> , <https://brickschema.org/schema/Brick#Air_Handler_Unit>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Handling> , <https://brickschema.org/schema/BrickTag#Equipment> , <https://brickschema.org/schema/BrickTag#AHU> , <https://brickschema.org/schema/BrickTag#HVAC> , <https://brickschema.org/schema/BrickTag#Air> , <https://brickschema.org/schema/BrickTag#Handler> , <https://brickschema.org/schema/BrickTag#Unit>;
+        <https://brickschema.org/schema/Brick#isFedBy>
+                <urn:pid:guideline36-two-zone:entity:zone-2> , <urn:pid:guideline36-two-zone:entity:zone-1>;
+        <https://w3id.org/rec#feeds>    <urn:pid:guideline36-two-zone:entity:vav-1> , <urn:pid:guideline36-two-zone:entity:vav-1-damper> , <urn:pid:guideline36-two-zone:entity:vav-2-damper> , <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#hasPoint>
+                <urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.pMaxSet> , <urn:pid:guideline36-two-zone:entity:return-temperature> , <urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.TSupCoo_min> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.1.zero-flow-floor.value> , <urn:pid:guideline36-two-zone:entity:occupied-proof> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.conSupFan.intEqu4.unconsumed-output.y> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.ecoCon.ecoHigLim.swi4.unconsumed-output.y> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.VSumZonPri_flow.0.aggregate.value> , <urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.VDesTotOutAir_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.TSupCoo_max> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.source-unit.TAirSup> , <urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.VUncDesOutAir_flow> , <urn:pid:guideline36-two-zone:entity:supply-temp> , <urn:pid:guideline36-two-zone:entity:duct-static-pressure> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.0.fraction.value> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.1.fraction.value> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.conSupFan.intEqu3.unconsumed-output.y> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.ecoCon.ecoHigLim.difEntFixDryBul.unconsumed-output.y> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.source-unit.TAirSupSet> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.source-unit.TOut> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.0.aggregate.value> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.ductStaticPressureSetpoint> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.yChiPlaReq> , <urn:pid:guideline36-two-zone:entity:outdoor-temperature> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.yChiWatResReq> , <urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.ignReqSupTem> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uZonPreResReq.0.aggregate.value> , <urn:pid:guideline36-two-zone:entity:outdoor-airflow> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.yHotWatPlaReq> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.minimumOutdoorDamperPosition> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.VEffAirOut_flow_min> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uZonTemResReq.0.aggregate.value> , <urn:pid:guideline36-two-zone:entity:mixed-temperature> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.0.safe-primary.value> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.0.zero-flow-floor.value> , <urn:pid:guideline36-two-zone:entity:system-operating-mode> , <urn:pid:guideline36-two-zone:entity:supply-temp-setpoint> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.VSumAdjPopBreZon_flow.0.aggregate.value> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.1.safe-primary.value> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.source-unit.TAirMix> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.yHotWatResReq> , <urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.pNumIgnReq> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.VSumAdjAreBreZon_flow.0.aggregate.value>;
+        <https://w3id.org/rec#isFedBy>  <urn:pid:guideline36-two-zone:entity:zone-2> , <urn:pid:guideline36-two-zone:entity:zone-1> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yHotWatPlaReq>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Dimensionless>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<https://brickschema.org/schema/BrickTag#Occupancy>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:occupied-proof> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yFloSenAla>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Dimensionless>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<https://brickschema.org/schema/BrickTag#Pump>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:chw-pump> , <urn:pid:guideline36-two-zone:entity:vav-2-pump> , <urn:pid:guideline36-two-zone:entity:vav-1-pump> , <urn:pid:guideline36-two-zone:entity:heating-pump> .
+
+<https://brickschema.org/schema/BrickTag#Temperature>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:mixed-temperature> , <urn:pid:guideline36-two-zone:entity:zone-2-cooling-setpoint> , <urn:pid:guideline36-two-zone:entity:supply-temp> , <urn:pid:guideline36-two-zone:entity:return-temperature> , <urn:pid:guideline36-two-zone:entity:zone-2-temperature> , <urn:pid:guideline36-two-zone:entity:zone-1-cooling-setpoint> , <urn:pid:guideline36-two-zone:entity:vav-1-discharge-temperature> , <urn:pid:guideline36-two-zone:entity:supply-temp-setpoint> , <urn:pid:guideline36-two-zone:entity:zone-1-temperature> , <urn:pid:guideline36-two-zone:entity:vav-2-discharge-temperature> , <urn:pid:guideline36-two-zone:entity:outdoor-temperature> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.VMinOA_flow>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<https://brickschema.org/schema/BrickTag#Terminal>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> , <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uZonTemResReq.0.aggregate.value>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/DimensionlessRatio>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<https://brickschema.org/schema/BrickTag#Sensor>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2-discharge-airflow> , <urn:pid:guideline36-two-zone:entity:zone-1-temperature> , <urn:pid:guideline36-two-zone:entity:return-temperature> , <urn:pid:guideline36-two-zone:entity:supply-temp> , <urn:pid:guideline36-two-zone:entity:mixed-temperature> , <urn:pid:guideline36-two-zone:entity:outdoor-temperature> , <urn:pid:guideline36-two-zone:entity:vav-1-discharge-airflow> , <urn:pid:guideline36-two-zone:entity:vav-1-discharge-temperature> , <urn:pid:guideline36-two-zone:entity:outdoor-airflow> , <urn:pid:guideline36-two-zone:entity:zone-2-temperature> , <urn:pid:guideline36-two-zone:entity:vav-2-discharge-temperature> , <urn:pid:guideline36-two-zone:entity:duct-static-pressure> .
+
+<urn:pid:guideline36-two-zone:entity:zone-2-temperature>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Temperature> , <https://brickschema.org/schema/BrickTag#Zone> , <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Sensor> , <https://brickschema.org/schema/BrickTag#Air>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:zone-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:zone-2> .
+
+<https://brickschema.org/schema/BrickTag#Speed>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:supply-fan-speed> .
+
+<urn:pid:guideline36-two-zone:entity:fan>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Fan> , <https://brickschema.org/schema/BrickTag#Equipment> , <https://brickschema.org/schema/BrickTag#HVAC>;
+        <https://brickschema.org/schema/Brick#isFedBy>
+                <urn:pid:guideline36-two-zone:entity:coil>;
+        <https://brickschema.org/schema/Brick#isPartOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#feeds>    <urn:pid:guideline36-two-zone:entity:vav-2> , <urn:pid:guideline36-two-zone:entity:vav-2-damper> , <urn:pid:guideline36-two-zone:entity:vav-1-damper> , <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#hasPoint>
+                <urn:pid:guideline36-two-zone:entity:fan-enable-command> , <urn:pid:guideline36-two-zone:entity:supply-fan-speed> , <urn:pid:guideline36-two-zone:entity:fan-running>;
+        <https://w3id.org/rec#isFedBy>  <urn:pid:guideline36-two-zone:entity:coil> .
+
+<urn:pid:guideline36-two-zone:entity:outdoor-air-damper>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Damper> , <https://brickschema.org/schema/BrickTag#HVAC> , <https://brickschema.org/schema/BrickTag#Equipment>;
+        <https://brickschema.org/schema/Brick#isPartOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#feeds>  <urn:pid:guideline36-two-zone:entity:filter>;
+        <https://w3id.org/rec#hasPoint>
+                <urn:pid:guideline36-two-zone:entity:outdoor-damper-command> .
+
+<urn:pid:guideline36-two-zone:entity:zone-1>
+        <https://brickschema.org/schema/Brick#isFedBy>
+                <urn:pid:guideline36-two-zone:entity:vav-1-reheat> , <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://brickschema.org/schema/Brick#isPartOf>
+                <urn:pid:guideline36-two-zone:entity:room-1>;
+        <https://w3id.org/rec#feeds>    <urn:pid:guideline36-two-zone:entity:ahu> , <urn:pid:guideline36-two-zone:entity:return-air-damper>;
+        <https://w3id.org/rec#hasPoint>
+                <urn:pid:guideline36-two-zone:entity:zone-1-temperature>;
+        <https://w3id.org/rec#isFedBy>  <urn:pid:guideline36-two-zone:entity:vav-1-reheat> , <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<https://brickschema.org/schema/BrickTag#Valve>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:heating-valve-command> , <urn:pid:guideline36-two-zone:entity:vav-2-valve> , <urn:pid:guideline36-two-zone:entity:vav-1-valve-command> , <urn:pid:guideline36-two-zone:entity:heating-valve> , <urn:pid:guideline36-two-zone:entity:vav-2-valve-command> , <urn:pid:guideline36-two-zone:entity:vav-1-valve> , <urn:pid:guideline36-two-zone:entity:valve> , <urn:pid:guideline36-two-zone:entity:cooling-valve-command> .
+
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VAreBreZon_flow>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<https://brickschema.org/schema/BrickTag#Point>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.TiHeaCon> , <urn:pid:guideline36-two-zone:entity:fan-enable-command> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.conSupFan.intEqu4.unconsumed-output.y> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.yChiPlaReq> , <urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.pMaxSet> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.yHotWatPlaReq> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.TDis> , <urn:pid:guideline36-two-zone:entity:zone-2-heating-setpoint> , <urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.pNumIgnReq> , <urn:pid:guideline36-two-zone:entity:zone-1-cooling-setpoint> , <urn:pid:guideline36-two-zone:entity:return-damper-command> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.source-unit.TAirSupSet> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yHotWatPlaReq> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yZonTemResReq> , <urn:pid:guideline36-two-zone:entity:zone-1-temperature> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.timSup.tim.unconsumed-output.passed> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.source-unit.TOut> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.VAdjPopBreZon_flow> , <urn:pid:guideline36-two-zone:entity:cooling-valve-command> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.VAdjPopBreZon_flow> , <urn:pid:guideline36-two-zone:entity:zone-2-temperature> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.TiVal> , <urn:pid:guideline36-two-zone:entity:vav-2-discharge-temperature> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VCooMax_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.TiDam> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.ecoCon.ecoHigLim.swi4.unconsumed-output.y> , <urn:pid:guideline36-two-zone:entity:return-temperature> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.TSupSet> , <urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.VDesTotOutAir_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.VMinOA_flow> , <urn:pid:guideline36-two-zone:entity:vav-1-discharge-temperature> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.VSet_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.TiVal> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yZonPreResReq> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.TDis> , <urn:pid:guideline36-two-zone:entity:duct-static-pressure> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uZonPreResReq.0.aggregate.value> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VMin_flow> , <urn:pid:guideline36-two-zone:entity:vav-2-valve-command> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.conSupFan.intEqu3.unconsumed-output.y> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.TZon> , <urn:pid:guideline36-two-zone:entity:system-operating-mode> , <urn:pid:guideline36-two-zone:entity:vav-2-pump-supply-temperature> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.ductStaticPressureSetpoint> , <urn:pid:guideline36-two-zone:entity:vav-1-pump-supply-temperature> , <urn:pid:guideline36-two-zone:entity:zone-1-heating-setpoint> , <urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.TSupCoo_min> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VHeaMin_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yZonPreResReq> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VCooMax_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VAreBreZon_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.VUncDesOutAir_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yHeaValResReq> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.TSup> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.THeaSet> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VMin_flow> , <urn:pid:guideline36-two-zone:entity:vav-1-pump-running> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.VSet_flow> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.VSumAdjAreBreZon_flow.0.aggregate.value> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.TiHeaCon> , <urn:pid:guideline36-two-zone:entity:vav-2-discharge-airflow> , <urn:pid:guideline36-two-zone:entity:heating-pump-supply-temperature> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yFloSenAla> , <urn:pid:guideline36-two-zone:entity:vav-1-discharge-airflow> , <urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.TSupCoo_max> , <urn:pid:guideline36-two-zone:entity:occupied-proof> , <urn:pid:guideline36-two-zone:entity:heating-valve-command> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.source-unit.TAirMix> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.1.safe-primary.value> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VPopBreZon_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VHeaMax_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.TCooSet> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VPopBreZon_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yZonTemResReq> , <urn:pid:guideline36-two-zone:entity:vav-2-pump-running> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uZonTemResReq.0.aggregate.value> , <urn:pid:guideline36-two-zone:entity:fan-running> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yLeaValAla> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yLowTemAla> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.0.safe-primary.value> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.0.zero-flow-floor.value> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.TiCooCon> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.ecoCon.ecoHigLim.difEntFixDryBul.unconsumed-output.y> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yLeaDamAla> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.TZon> , <urn:pid:guideline36-two-zone:entity:supply-fan-speed> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yLeaValAla> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VHeaMax_flow> , <urn:pid:guideline36-two-zone:entity:vav-2-damper-command> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.0.fraction.value> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.VMinOA_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yLowTemAla> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.VAdjAreBreZon_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.VDis_flow> , <urn:pid:guideline36-two-zone:entity:outdoor-temperature> , <urn:pid:guideline36-two-zone:entity:supply-temp> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yHeaValResReq> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.THeaSet> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VHeaMin_flow> , <urn:pid:guideline36-two-zone:entity:outdoor-airflow> , <urn:pid:guideline36-two-zone:entity:mixed-temperature> , <urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.ignReqSupTem> , <urn:pid:guideline36-two-zone:entity:vav-1-damper-command> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.TiCooCon> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.TSup> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yHotWatPlaReq> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yFloSenAla> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yLowFloAla> , <urn:pid:guideline36-two-zone:entity:outdoor-damper-command> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.timSup.tim.unconsumed-output.passed> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.1.fraction.value> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.minimumOutdoorDamperPosition> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.VSumZonPri_flow.0.aggregate.value> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.VDis_flow> , <urn:pid:guideline36-two-zone:entity:zone-2-cooling-setpoint> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.yChiWatResReq> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VAreBreZon_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.VAdjAreBreZon_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.TiDam> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.source-unit.TAirSup> , <urn:pid:guideline36-two-zone:entity:vav-1-valve-command> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.TSupSet> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.VSumAdjPopBreZon_flow.0.aggregate.value> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.1.zero-flow-floor.value> , <urn:pid:guideline36-two-zone:entity:supply-temp-setpoint> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.TCooSet> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.0.aggregate.value> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.VEffAirOut_flow_min> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yLowFloAla> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yLeaDamAla> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.yHotWatResReq> .
+
+<urn:pid:guideline36-two-zone:entity:vav-1-pump>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Equipment> , <https://brickschema.org/schema/BrickTag#Pump> , <https://brickschema.org/schema/BrickTag#HVAC>;
+        <https://brickschema.org/schema/Brick#isFedBy>
+                <urn:pid:guideline36-two-zone:entity:vav-1-reheat>;
+        <https://w3id.org/rec#feeds>    <urn:pid:guideline36-two-zone:entity:vav-1-valve>;
+        <https://w3id.org/rec#hasPoint>
+                <urn:pid:guideline36-two-zone:entity:vav-1-pump-running> , <urn:pid:guideline36-two-zone:entity:vav-1-pump-supply-temperature>;
+        <https://w3id.org/rec#isFedBy>  <urn:pid:guideline36-two-zone:entity:vav-1-reheat> .
+
+<https://brickschema.org/schema/BrickTag#Static>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.ductStaticPressureSetpoint> , <urn:pid:guideline36-two-zone:entity:duct-static-pressure> .
+
+<https://brickschema.org/schema/BrickTag#Air>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1-discharge-temperature> , <urn:pid:guideline36-two-zone:entity:vav-2-discharge-airflow> , <urn:pid:guideline36-two-zone:entity:zone-2-temperature> , <urn:pid:guideline36-two-zone:entity:outdoor-temperature> , <urn:pid:guideline36-two-zone:entity:ahu> , <urn:pid:guideline36-two-zone:entity:supply-temp-setpoint> , <urn:pid:guideline36-two-zone:entity:supply-temp> , <urn:pid:guideline36-two-zone:entity:outdoor-airflow> , <urn:pid:guideline36-two-zone:entity:vav-2-discharge-temperature> , <urn:pid:guideline36-two-zone:entity:zone-1-temperature> , <urn:pid:guideline36-two-zone:entity:return-temperature> , <urn:pid:guideline36-two-zone:entity:vav-1-discharge-airflow> , <urn:pid:guideline36-two-zone:entity:duct-static-pressure> , <urn:pid:guideline36-two-zone:entity:mixed-temperature> .
+
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VAreBreZon_flow>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:vav-2-valve>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Valve> , <https://brickschema.org/schema/BrickTag#Equipment>;
+        <https://brickschema.org/schema/Brick#isFedBy>
+                <urn:pid:guideline36-two-zone:entity:vav-2-pump>;
+        <https://brickschema.org/schema/Brick#isPartOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#feeds>    <urn:pid:guideline36-two-zone:entity:vav-2-reheat>;
+        <https://w3id.org/rec#hasPoint>
+                <urn:pid:guideline36-two-zone:entity:vav-2-valve-command>;
+        <https://w3id.org/rec#isFedBy>  <urn:pid:guideline36-two-zone:entity:vav-2-pump> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.TSup>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<https://brickschema.org/schema/BrickTag#Return>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:return-temperature> .
+
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.ecoCon.ecoHigLim.swi4.unconsumed-output.y>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Dimensionless>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.VAdjAreBreZon_flow>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<https://brickschema.org/schema/BrickTag#VAV>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> , <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:heating-valve>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Equipment> , <https://brickschema.org/schema/BrickTag#Valve>;
+        <https://brickschema.org/schema/Brick#isFedBy>
+                <urn:pid:guideline36-two-zone:entity:heating-pump>;
+        <https://brickschema.org/schema/Brick#isPartOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#feeds>    <urn:pid:guideline36-two-zone:entity:heating-coil>;
+        <https://w3id.org/rec#hasPoint>
+                <urn:pid:guideline36-two-zone:entity:heating-valve-command>;
+        <https://w3id.org/rec#isFedBy>  <urn:pid:guideline36-two-zone:entity:heating-pump> .
+
+<https://brickschema.org/schema/BrickTag#Pressure>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:duct-static-pressure> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.ductStaticPressureSetpoint> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.VAdjPopBreZon_flow>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.source-unit.TAirMix>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.TZon>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VMin_flow>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.TDis>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.TSupSet>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<https://brickschema.org/schema/BrickTag#Cool>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:coil> .
+
+<https://brickschema.org/schema/BrickTag#Outside>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:outdoor-temperature> .
+
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uZonPreResReq.0.aggregate.value>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/DimensionlessRatio>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<https://brickschema.org/schema/BrickTag#Handler>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:vav-2-pump-supply-temperature>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2-pump>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2-pump> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.timSup.tim.unconsumed-output.passed>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.pNumIgnReq>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/DimensionlessRatio>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<https://brickschema.org/schema/BrickTag#HVAC>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:heating-coil> , <urn:pid:guideline36-two-zone:entity:vav-1-pump> , <urn:pid:guideline36-two-zone:entity:heating-pump> , <urn:pid:guideline36-two-zone:entity:fan> , <urn:pid:guideline36-two-zone:entity:chw-pump> , <urn:pid:guideline36-two-zone:entity:vav-2> , <urn:pid:guideline36-two-zone:entity:return-air-damper> , <urn:pid:guideline36-two-zone:entity:coil> , <urn:pid:guideline36-two-zone:entity:outdoor-air-damper> , <urn:pid:guideline36-two-zone:entity:vav-2-damper> , <urn:pid:guideline36-two-zone:entity:ahu> , <urn:pid:guideline36-two-zone:entity:filter> , <urn:pid:guideline36-two-zone:entity:vav-2-reheat> , <urn:pid:guideline36-two-zone:entity:vav-2-pump> , <urn:pid:guideline36-two-zone:entity:vav-1> , <urn:pid:guideline36-two-zone:entity:vav-1-reheat> , <urn:pid:guideline36-two-zone:entity:vav-1-damper> .
+
+<https://brickschema.org/schema/BrickTag#Status>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1-pump-running> , <urn:pid:guideline36-two-zone:entity:fan-running> , <urn:pid:guideline36-two-zone:entity:occupied-proof> , <urn:pid:guideline36-two-zone:entity:vav-2-pump-running> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.VSet_flow>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<https://brickschema.org/schema/BrickTag#Supply>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:duct-static-pressure> , <urn:pid:guideline36-two-zone:entity:supply-temp-setpoint> , <urn:pid:guideline36-two-zone:entity:supply-temp> .
+
+<urn:pid:guideline36-two-zone:entity:fan-running>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Fan> , <https://brickschema.org/schema/BrickTag#Status> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:fan>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:fan> .
+
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.VDis_flow>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.0.zero-flow-floor.value>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/VolumeFlowRate>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Parameter>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:valve>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Valve> , <https://brickschema.org/schema/BrickTag#Equipment>;
+        <https://brickschema.org/schema/Brick#isFedBy>
+                <urn:pid:guideline36-two-zone:entity:chw-pump>;
+        <https://brickschema.org/schema/Brick#isPartOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#feeds>    <urn:pid:guideline36-two-zone:entity:coil>;
+        <https://w3id.org/rec#hasPoint>
+                <urn:pid:guideline36-two-zone:entity:cooling-valve-command>;
+        <https://w3id.org/rec#isFedBy>  <urn:pid:guideline36-two-zone:entity:chw-pump> .
+
+<https://brickschema.org/schema/BrickTag#Unit>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> , <urn:pid:guideline36-two-zone:entity:vav-1> , <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.yHotWatPlaReq>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Dimensionless>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Parameter> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:return-damper-command>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/DimensionlessRatio>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Command> , <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Damper> , <https://brickschema.org/schema/BrickTag#Position>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:return-air-damper>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:guideline36-two-zone:entity:return-air-damper> .

@@ -1,0 +1,695 @@
+{
+  "status": "candidate-tuning-required",
+  "scope": "Physical command/measurement/flow/heat scenarios. All commands execute actual CDL blocks; no replacement APAR bindings or series. Rule28 closed-loop unstable/healthy regulator cases separate.",
+  "parameters": {
+    "minimumOutdoorFraction": 0.2,
+    "minimumDamperPosition": 0.0,
+    "coolingChangeoverC": 20.0,
+    "samplePeriodSeconds": 15,
+    "smoothing": 0.025996253574703254
+  },
+  "cases": [
+    {
+      "rule": 1,
+      "healthy": {
+        "heating": 0.05,
+        "cooling": 0.0,
+        "damper": 0.0,
+        "outdoorC": 0.0,
+        "returnC": 25.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 1.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      },
+      "fault": {
+        "heating": 0.05,
+        "cooling": 0.0,
+        "damper": 0.0,
+        "outdoorC": 0.0,
+        "returnC": 25.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 1.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6,
+        "stuckCoolingValve": 1.0
+      }
+    },
+    {
+      "rule": 2,
+      "healthy": {
+        "heating": 0.5,
+        "cooling": 0.0,
+        "damper": 0.0,
+        "outdoorC": 0.0,
+        "returnC": 25.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      },
+      "fault": {
+        "heating": 0.5,
+        "cooling": 0.0,
+        "damper": 0.0,
+        "outdoorC": 0.0,
+        "returnC": 25.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6,
+        "stuckDamper": 1.0
+      }
+    },
+    {
+      "rule": 3,
+      "healthy": {
+        "heating": 1.0,
+        "cooling": 0.0,
+        "damper": 0.0,
+        "outdoorC": 0.0,
+        "returnC": 25.0,
+        "hotWaterC": 60.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      },
+      "fault": {
+        "heating": 1.0,
+        "cooling": 0.0,
+        "damper": 0.0,
+        "outdoorC": 0.0,
+        "returnC": 25.0,
+        "hotWaterC": 10.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      }
+    },
+    {
+      "rule": 4,
+      "healthy": {
+        "heating": 0.5,
+        "cooling": 0.0,
+        "damper": 0.0,
+        "outdoorC": 0.0,
+        "returnC": 25.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      },
+      "fault": {
+        "heating": 1.0,
+        "cooling": 0.0,
+        "damper": 0.0,
+        "outdoorC": 0.0,
+        "returnC": 25.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      }
+    },
+    {
+      "rule": 5,
+      "healthy": {
+        "heating": 0.0,
+        "cooling": 0.0,
+        "damper": 0.5,
+        "outdoorC": 10.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      },
+      "fault": {
+        "heating": 0.0,
+        "cooling": 0.0,
+        "damper": 0.5,
+        "outdoorC": 30.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      }
+    },
+    {
+      "rule": 6,
+      "healthy": {
+        "heating": 0.0,
+        "cooling": 0.0,
+        "damper": 0.5,
+        "outdoorC": 10.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      },
+      "fault": {
+        "heating": 0.0,
+        "cooling": 0.0,
+        "damper": 0.5,
+        "outdoorC": 30.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      }
+    },
+    {
+      "rule": 7,
+      "healthy": {
+        "heating": 0.0,
+        "cooling": 0.0,
+        "damper": 0.5,
+        "outdoorC": 10.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      },
+      "fault": {
+        "heating": 0.0,
+        "cooling": 0.0,
+        "damper": 0.5,
+        "outdoorC": 10.0,
+        "returnC": 24.0,
+        "hotWaterC": 60.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6,
+        "stuckHeatingValve": 1.0
+      }
+    },
+    {
+      "rule": 8,
+      "healthy": {
+        "heating": 0.0,
+        "cooling": 0.5,
+        "damper": 1.0,
+        "outdoorC": 25.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      },
+      "fault": {
+        "heating": 0.0,
+        "cooling": 0.5,
+        "damper": 1.0,
+        "outdoorC": 5.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      }
+    },
+    {
+      "rule": 9,
+      "healthy": {
+        "heating": 0.0,
+        "cooling": 0.5,
+        "damper": 1.0,
+        "outdoorC": 15.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      },
+      "fault": {
+        "heating": 0.0,
+        "cooling": 0.5,
+        "damper": 1.0,
+        "outdoorC": 30.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      }
+    },
+    {
+      "rule": 10,
+      "healthy": {
+        "heating": 0.0,
+        "cooling": 0.5,
+        "damper": 1.0,
+        "outdoorC": 5.0,
+        "returnC": 25.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      },
+      "fault": {
+        "heating": 0.0,
+        "cooling": 0.5,
+        "damper": 1.0,
+        "outdoorC": 5.0,
+        "returnC": 25.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6,
+        "stuckDamper": 0.0
+      }
+    },
+    {
+      "rule": 11,
+      "healthy": {
+        "heating": 0.0,
+        "cooling": 0.5,
+        "damper": 1.0,
+        "outdoorC": 20.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      },
+      "fault": {
+        "heating": 0.0,
+        "cooling": 0.5,
+        "damper": 1.0,
+        "outdoorC": 5.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 45.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      }
+    },
+    {
+      "rule": 12,
+      "healthy": {
+        "heating": 0.0,
+        "cooling": 0.5,
+        "damper": 1.0,
+        "outdoorC": 10.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      },
+      "fault": {
+        "heating": 0.0,
+        "cooling": 0.5,
+        "damper": 1.0,
+        "outdoorC": 40.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      }
+    },
+    {
+      "rule": 13,
+      "healthy": {
+        "heating": 0.0,
+        "cooling": 1.0,
+        "damper": 1.0,
+        "outdoorC": 20.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      },
+      "fault": {
+        "heating": 0.0,
+        "cooling": 1.0,
+        "damper": 1.0,
+        "outdoorC": 35.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 30.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      }
+    },
+    {
+      "rule": 14,
+      "healthy": {
+        "heating": 0.0,
+        "cooling": 0.5,
+        "damper": 1.0,
+        "outdoorC": 20.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      },
+      "fault": {
+        "heating": 0.0,
+        "cooling": 1.0,
+        "damper": 1.0,
+        "outdoorC": 20.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      }
+    },
+    {
+      "rule": 15,
+      "healthy": {
+        "heating": 0.0,
+        "cooling": 0.5,
+        "damper": 0.0,
+        "outdoorC": 30.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      },
+      "fault": {
+        "heating": 0.0,
+        "cooling": 0.5,
+        "damper": 0.0,
+        "outdoorC": 5.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      }
+    },
+    {
+      "rule": 16,
+      "healthy": {
+        "heating": 0.0,
+        "cooling": 0.5,
+        "damper": 0.0,
+        "outdoorC": 30.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      },
+      "fault": {
+        "heating": 0.0,
+        "cooling": 0.5,
+        "damper": 0.0,
+        "outdoorC": 30.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 45.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      }
+    },
+    {
+      "rule": 17,
+      "healthy": {
+        "heating": 0.0,
+        "cooling": 0.5,
+        "damper": 0.0,
+        "outdoorC": 30.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      },
+      "fault": {
+        "heating": 0.0,
+        "cooling": 0.5,
+        "damper": 0.0,
+        "outdoorC": 35.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 45.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      }
+    },
+    {
+      "rule": 18,
+      "healthy": {
+        "heating": 0.0,
+        "cooling": 0.5,
+        "damper": 0.0,
+        "outdoorC": 5.0,
+        "returnC": 25.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      },
+      "fault": {
+        "heating": 0.0,
+        "cooling": 0.5,
+        "damper": 0.0,
+        "outdoorC": 5.0,
+        "returnC": 25.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6,
+        "stuckDamper": 1.0
+      }
+    },
+    {
+      "rule": 19,
+      "healthy": {
+        "heating": 0.0,
+        "cooling": 1.0,
+        "damper": 0.0,
+        "outdoorC": 30.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      },
+      "fault": {
+        "heating": 0.0,
+        "cooling": 1.0,
+        "damper": 0.0,
+        "outdoorC": 35.0,
+        "returnC": 30.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 30.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      }
+    },
+    {
+      "rule": 20,
+      "healthy": {
+        "heating": 0.0,
+        "cooling": 0.5,
+        "damper": 0.0,
+        "outdoorC": 30.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      },
+      "fault": {
+        "heating": 0.0,
+        "cooling": 1.0,
+        "damper": 0.0,
+        "outdoorC": 30.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      }
+    },
+    {
+      "rule": 21,
+      "healthy": {
+        "heating": 0.0,
+        "cooling": 0.0,
+        "damper": 0.0,
+        "outdoorC": 30.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      },
+      "fault": {
+        "heating": 0.5,
+        "cooling": 0.5,
+        "damper": 0.5,
+        "outdoorC": 30.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      }
+    },
+    {
+      "rule": 22,
+      "healthy": {
+        "heating": 0.0,
+        "cooling": 0.0,
+        "damper": 0.0,
+        "outdoorC": 30.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      },
+      "fault": {
+        "heating": 0.5,
+        "cooling": 0.5,
+        "damper": 0.0,
+        "outdoorC": 30.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      }
+    },
+    {
+      "rule": 23,
+      "healthy": {
+        "heating": 0.0,
+        "cooling": 0.0,
+        "damper": 0.0,
+        "outdoorC": 30.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      },
+      "fault": {
+        "heating": 0.5,
+        "cooling": 0.0,
+        "damper": 0.5,
+        "outdoorC": 30.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      }
+    },
+    {
+      "rule": 24,
+      "healthy": {
+        "heating": 0.0,
+        "cooling": 0.0,
+        "damper": 0.0,
+        "outdoorC": 30.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      },
+      "fault": {
+        "heating": 0.0,
+        "cooling": 0.5,
+        "damper": 0.5,
+        "outdoorC": 30.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      }
+    },
+    {
+      "rule": 25,
+      "healthy": {
+        "heating": 0.0,
+        "cooling": 0.5,
+        "damper": 0.0,
+        "outdoorC": 30.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      },
+      "fault": {
+        "heating": 0.0,
+        "cooling": 0.5,
+        "damper": 0.0,
+        "outdoorC": 30.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 30.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      }
+    },
+    {
+      "rule": 26,
+      "healthy": {
+        "heating": 0.0,
+        "cooling": 0.5,
+        "damper": 0.0,
+        "outdoorC": 30.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      },
+      "fault": {
+        "heating": 0.0,
+        "cooling": 0.5,
+        "damper": 0.0,
+        "outdoorC": 30.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6,
+        "mixedBiasC": -10.0
+      }
+    },
+    {
+      "rule": 27,
+      "healthy": {
+        "heating": 0.0,
+        "cooling": 0.5,
+        "damper": 0.0,
+        "outdoorC": 30.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6
+      },
+      "fault": {
+        "heating": 0.0,
+        "cooling": 0.5,
+        "damper": 0.0,
+        "outdoorC": 30.0,
+        "returnC": 24.0,
+        "hotWaterC": 45.0,
+        "coldWaterC": 6.0,
+        "setpointC": 21.0,
+        "fanHeatW": 1106.6,
+        "mixedBiasC": 10.0
+      }
+    }
+  ]
+}

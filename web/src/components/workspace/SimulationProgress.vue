@@ -1,0 +1,5 @@
+<script setup lang="ts">defineProps<{elapsed?:number|null}>();</script>
+<template><span class="simulation-progress" role="progressbar" aria-label="Simulation running" :aria-valuetext="elapsed==null?'Solving physical model':`${elapsed} seconds solved`"><span class="simulation-progress-wheel" aria-hidden="true"></span><span>Simulation running<span v-if="elapsed!=null" class="simulation-progress-time"> · {{elapsed}} s solved</span></span></span></template>
+<style scoped>
+.simulation-progress{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--ace-secondary);min-height:1.5em}.simulation-progress-time{font-variant-numeric:tabular-nums}.simulation-progress-wheel{width:1em;height:1em;flex:none;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:simulation-progress-spin 800ms linear infinite}@keyframes simulation-progress-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.simulation-progress-wheel{animation:none}}
+</style>

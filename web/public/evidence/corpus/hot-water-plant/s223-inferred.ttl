@@ -1,0 +1,152 @@
+<urn:pid:hot-water-plant:port:coil:water-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:hot water plant:port:coil:water out" .
+<urn:pid:hot-water-plant:port:space:return-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:hot-water-plant:entity:space> .
+<urn:pid:hot-water-plant:entity:valve> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:port:valve:water-in> .
+<urn:pid:hot-water-plant:port:pump:water-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:hot-water-plant:entity:water-2> .
+<urn:pid:hot-water-plant:port:pump:water-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:hot water plant:port:pump:water out" .
+<urn:pid:hot-water-plant:entity:water-4> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:hot water plant:entity:water 4" .
+<urn:pid:hot-water-plant:port:space:exhaust-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:hot water plant:port:space:exhaust out" .
+<urn:pid:hot-water-plant:entity:source> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:port:source:water-out> .
+<urn:pid:hot-water-plant:entity:space> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:port:space:return-out> .
+<urn:pid:hot-water-plant:port:valve:water-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:hot-water-plant:entity:valve> .
+<urn:pid:hot-water-plant:entity:water-3> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:port:coil:water-in> .
+<urn:pid:hot-water-plant:port:space:return-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:hot water plant:port:space:return out" .
+<urn:pid:hot-water-plant:port:coil:water-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:hot-water-plant:entity:coil> .
+<urn:pid:hot-water-plant:port:coil:air-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:hot-water-plant:entity:air-1> .
+<urn:pid:hot-water-plant:entity:water-3> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:port:valve:water-out> .
+<urn:pid:hot-water-plant:entity:water-1> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:hot water plant:entity:water 1" .
+<urn:pid:hot-water-plant:port:coil:air-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:hot-water-plant:entity:air-2> .
+<urn:pid:hot-water-plant:port:fan:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:hot water plant:port:fan:air in" .
+<urn:pid:hot-water-plant:entity:coil> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:port:coil:water-in> .
+<urn:pid:hot-water-plant:port:valve:water-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:hot water plant:port:valve:water in" .
+<urn:pid:hot-water-plant:entity:water-1> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:port:source:water-out> .
+<urn:pid:hot-water-plant:entity:source> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:port:source:water-in> .
+<urn:pid:hot-water-plant:entity:pump> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:port:pump:water-in> .
+<urn:pid:hot-water-plant:entity:air-1> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:port:fan:air-out> .
+<urn:pid:hot-water-plant:entity:water-1> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:port:pump:water-in> .
+<urn:pid:hot-water-plant:port:source:water-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:hot-water-plant:entity:source> .
+<urn:pid:hot-water-plant:port:source:water-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:hot-water-plant:entity:water-4> .
+<urn:pid:hot-water-plant:port:coil:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:hot-water-plant:entity:coil> .
+<urn:pid:hot-water-plant:entity:air-2> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:hot water plant:entity:air 2" .
+<urn:pid:hot-water-plant:port:valve:water-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:hot-water-plant:entity:water-3> .
+<urn:pid:hot-water-plant:entity:water-4> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:port:coil:water-out> .
+<urn:pid:hot-water-plant:port:source:water-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:hot-water-plant:entity:source> .
+<urn:pid:hot-water-plant:port:pump:water-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:hot-water-plant:entity:pump> .
+<urn:pid:hot-water-plant:port:fan:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:hot-water-plant:entity:fan> .
+<urn:pid:hot-water-plant:port:source:water-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:hot water plant:port:source:water in" .
+<urn:pid:hot-water-plant:port:coil:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:hot water plant:port:coil:air out" .
+<urn:pid:hot-water-plant:port:pump:water-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:hot water plant:port:pump:water in" .
+<urn:pid:hot-water-plant:reference:leaving-water-temperature:0> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:hot water plant:reference:leaving water temperature:0" .
+<urn:pid:hot-water-plant:entity:valve> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:port:valve:water-out> .
+<urn:pid:hot-water-plant:entity:fan> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:port:fan:air-out> .
+<urn:pid:hot-water-plant:entity:fan> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:port:fan:air-in> .
+<urn:pid:hot-water-plant:port:space:supply-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:hot water plant:port:space:supply in" .
+<urn:pid:hot-water-plant:entity:pump> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:port:pump:water-out> .
+<urn:pid:hot-water-plant:port:coil:water-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:hot-water-plant:entity:water-3> .
+<urn:pid:hot-water-plant:entity:space> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:port:space:exhaust-out> .
+<urn:pid:hot-water-plant:port:pump:water-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:hot-water-plant:entity:water-1> .
+<urn:pid:hot-water-plant:port:source:water-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:hot-water-plant:entity:water-1> .
+<urn:pid:hot-water-plant:port:fan:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:hot-water-plant:entity:fan> .
+<urn:pid:hot-water-plant:port:fan:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:hot water plant:port:fan:air out" .
+<urn:pid:hot-water-plant:port:fan:air-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:hot-water-plant:entity:air-1> .
+<urn:pid:hot-water-plant:entity:space> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:port:space:supply-in> .
+<urn:pid:hot-water-plant:port:space:exhaust-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:hot-water-plant:entity:space> .
+<urn:pid:hot-water-plant:entity:water-2> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:hot water plant:entity:water 2" .
+<urn:pid:hot-water-plant:port:valve:water-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:hot-water-plant:entity:water-2> .
+<urn:pid:hot-water-plant:port:space:supply-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:hot-water-plant:entity:air-2> .
+<urn:pid:hot-water-plant:port:coil:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:hot water plant:port:coil:air in" .
+<urn:pid:hot-water-plant:entity:water-4> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:port:source:water-in> .
+<urn:pid:hot-water-plant:entity:coil> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:port:coil:air-in> .
+<urn:pid:hot-water-plant:port:pump:water-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:hot-water-plant:entity:pump> .
+<urn:pid:hot-water-plant:port:valve:water-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:hot water plant:port:valve:water out" .
+<urn:pid:hot-water-plant:entity:water-3> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:hot water plant:entity:water 3" .
+<urn:pid:hot-water-plant:port:valve:water-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:hot-water-plant:entity:valve> .
+<urn:pid:hot-water-plant:entity:water-2> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:port:pump:water-out> .
+<urn:pid:hot-water-plant:entity:coil> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:port:coil:air-out> .
+<urn:pid:hot-water-plant:entity:air-1> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:port:coil:air-in> .
+<urn:pid:hot-water-plant:port:coil:water-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:hot-water-plant:entity:coil> .
+<urn:pid:hot-water-plant:entity:coil> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:port:coil:water-out> .
+<urn:pid:hot-water-plant:entity:air-2> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:port:coil:air-out> .
+<urn:pid:hot-water-plant:entity:air-1> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:hot water plant:entity:air 1" .
+<urn:pid:hot-water-plant:port:source:water-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:hot water plant:port:source:water out" .
+<urn:pid:hot-water-plant:entity:coil> <http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-HeatTransfer> .
+<urn:pid:hot-water-plant:port:coil:water-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:hot-water-plant:entity:water-4> .
+<urn:pid:hot-water-plant:entity:water-2> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:port:valve:water-in> .
+<urn:pid:hot-water-plant:entity:air-2> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:port:space:supply-in> .
+<urn:pid:hot-water-plant:port:coil:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:hot-water-plant:entity:coil> .
+<urn:pid:hot-water-plant:port:space:supply-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:hot-water-plant:entity:space> .
+<urn:pid:hot-water-plant:port:coil:water-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:hot water plant:port:coil:water in" .
+<urn:pid:hot-water-plant:entity:water-2> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:hot-water-plant:entity:pump> .
+<urn:pid:hot-water-plant:entity:valve> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:hot-water-plant:entity:water-3> .
+<urn:pid:hot-water-plant:entity:pump> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:hot-water-plant:entity:water-2> .
+<urn:pid:hot-water-plant:port:pump:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:entity:pump> .
+<urn:pid:hot-water-plant:port:valve:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:entity:valve> .
+<urn:pid:hot-water-plant:port:fan:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:entity:fan> .
+<urn:pid:hot-water-plant:port:coil:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:entity:water-3> .
+<urn:pid:hot-water-plant:entity:air-1> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:hot-water-plant:entity:fan> .
+<urn:pid:hot-water-plant:entity:coil> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:hot-water-plant:entity:air-1> .
+<urn:pid:hot-water-plant:entity:coil> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:hot-water-plant:entity:water-4> .
+<urn:pid:hot-water-plant:port:coil:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:entity:air-2> .
+<urn:pid:hot-water-plant:port:coil:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:entity:water-4> .
+<urn:pid:hot-water-plant:entity:source> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:hot-water-plant:entity:water-1> .
+<urn:pid:hot-water-plant:entity:water-4> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:hot-water-plant:entity:coil> .
+<urn:pid:hot-water-plant:entity:air-2> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:hot-water-plant:entity:space> .
+<urn:pid:hot-water-plant:port:source:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:entity:source> .
+<urn:pid:hot-water-plant:entity:water-2> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:hot-water-plant:entity:valve> .
+<urn:pid:hot-water-plant:entity:water-1> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:hot-water-plant:entity:source> .
+<urn:pid:hot-water-plant:port:fan:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:entity:fan> .
+<urn:pid:hot-water-plant:port:coil:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:entity:air-1> .
+<urn:pid:hot-water-plant:entity:fan> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:hot-water-plant:entity:air-1> .
+<urn:pid:hot-water-plant:entity:source> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:hot-water-plant:entity:water-4> .
+<urn:pid:hot-water-plant:entity:space> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:hot-water-plant:entity:air-2> .
+<urn:pid:hot-water-plant:port:valve:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:entity:valve> .
+<urn:pid:hot-water-plant:port:valve:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:entity:water-2> .
+<urn:pid:hot-water-plant:entity:water-3> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:hot-water-plant:entity:valve> .
+<urn:pid:hot-water-plant:entity:air-1> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:hot-water-plant:entity:coil> .
+<urn:pid:hot-water-plant:port:space:exhaust-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:entity:space> .
+<urn:pid:hot-water-plant:port:space:supply-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:entity:space> .
+<urn:pid:hot-water-plant:port:coil:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:entity:coil> .
+<urn:pid:hot-water-plant:port:pump:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:entity:water-2> .
+<urn:pid:hot-water-plant:entity:water-3> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:hot-water-plant:entity:coil> .
+<urn:pid:hot-water-plant:entity:air-2> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:hot-water-plant:entity:coil> .
+<urn:pid:hot-water-plant:entity:coil> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:hot-water-plant:entity:water-3> .
+<urn:pid:hot-water-plant:entity:water-4> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:hot-water-plant:entity:source> .
+<urn:pid:hot-water-plant:port:pump:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:entity:pump> .
+<urn:pid:hot-water-plant:port:pump:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:entity:water-1> .
+<urn:pid:hot-water-plant:port:source:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:entity:water-1> .
+<urn:pid:hot-water-plant:port:coil:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:entity:coil> .
+<urn:pid:hot-water-plant:entity:water-1> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:hot-water-plant:entity:pump> .
+<urn:pid:hot-water-plant:entity:valve> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:hot-water-plant:entity:water-2> .
+<urn:pid:hot-water-plant:entity:pump> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:hot-water-plant:entity:water-1> .
+<urn:pid:hot-water-plant:port:space:supply-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:entity:air-2> .
+<urn:pid:hot-water-plant:port:space:return-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:entity:space> .
+<urn:pid:hot-water-plant:port:coil:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:entity:coil> .
+<urn:pid:hot-water-plant:port:source:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:entity:water-4> .
+<urn:pid:hot-water-plant:port:valve:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:entity:water-3> .
+<urn:pid:hot-water-plant:port:source:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:entity:source> .
+<urn:pid:hot-water-plant:port:fan:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:entity:air-1> .
+<urn:pid:hot-water-plant:port:coil:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:hot-water-plant:entity:coil> .
+<urn:pid:hot-water-plant:entity:coil> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:hot-water-plant:entity:air-2> .
+<urn:pid:hot-water-plant:entity:source> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:hot-water-plant:entity:coil> .
+<urn:pid:hot-water-plant:entity:coil> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:hot-water-plant:entity:fan> .
+<urn:pid:hot-water-plant:entity:valve> <http://data.ashrae.org/standard223#connected> <urn:pid:hot-water-plant:entity:pump> .
+<urn:pid:hot-water-plant:entity:coil> <http://data.ashrae.org/standard223#connected> <urn:pid:hot-water-plant:entity:fan> .
+<urn:pid:hot-water-plant:entity:coil> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:hot-water-plant:entity:source> .
+<urn:pid:hot-water-plant:entity:valve> <http://data.ashrae.org/standard223#connected> <urn:pid:hot-water-plant:entity:coil> .
+<urn:pid:hot-water-plant:entity:pump> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:hot-water-plant:entity:valve> .
+<urn:pid:hot-water-plant:entity:source> <http://data.ashrae.org/standard223#connected> <urn:pid:hot-water-plant:entity:coil> .
+<urn:pid:hot-water-plant:entity:coil> <http://data.ashrae.org/standard223#connected> <urn:pid:hot-water-plant:entity:valve> .
+<urn:pid:hot-water-plant:entity:pump> <http://data.ashrae.org/standard223#connected> <urn:pid:hot-water-plant:entity:valve> .
+<urn:pid:hot-water-plant:entity:space> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:hot-water-plant:entity:coil> .
+<urn:pid:hot-water-plant:entity:fan> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:hot-water-plant:entity:coil> .
+<urn:pid:hot-water-plant:entity:fan> <http://data.ashrae.org/standard223#connected> <urn:pid:hot-water-plant:entity:coil> .
+<urn:pid:hot-water-plant:entity:valve> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:hot-water-plant:entity:pump> .
+<urn:pid:hot-water-plant:entity:source> <http://data.ashrae.org/standard223#connected> <urn:pid:hot-water-plant:entity:pump> .
+<urn:pid:hot-water-plant:entity:coil> <http://data.ashrae.org/standard223#connected> <urn:pid:hot-water-plant:entity:space> .
+<urn:pid:hot-water-plant:entity:space> <http://data.ashrae.org/standard223#connected> <urn:pid:hot-water-plant:entity:coil> .
+<urn:pid:hot-water-plant:entity:coil> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:hot-water-plant:entity:space> .
+<urn:pid:hot-water-plant:entity:coil> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:hot-water-plant:entity:valve> .
+<urn:pid:hot-water-plant:entity:pump> <http://data.ashrae.org/standard223#connected> <urn:pid:hot-water-plant:entity:source> .
+<urn:pid:hot-water-plant:entity:pump> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:hot-water-plant:entity:source> .
+<urn:pid:hot-water-plant:entity:coil> <http://data.ashrae.org/standard223#connected> <urn:pid:hot-water-plant:entity:source> .
+<urn:pid:hot-water-plant:entity:valve> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:hot-water-plant:entity:coil> .
+<urn:pid:hot-water-plant:entity:source> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:hot-water-plant:entity:pump> .

@@ -1,0 +1,138 @@
+{
+  "model": "apar-instrumented-ahu",
+  "propertyIri": "urn:pid:apar-instrumented-ahu:entity:supply-temp",
+  "label": "Supply air temperature",
+  "snippets": {
+    "lesson-1": {
+      "caption": "Selected triples from the running instrumented AHU model",
+      "code": "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix inst: <urn:pid:apar-instrumented-ahu:entity:> .\n@prefix port: <urn:pid:apar-instrumented-ahu:port:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n@prefix qudt: <http://qudt.org/schema/qudt/> .\n@prefix qk: <http://qudt.org/vocab/quantitykind/> .\n@prefix unit: <http://qudt.org/vocab/unit/> .\n\ninst:sensor s223:hasObservationLocation <urn:pid:apar-instrumented-ahu:port:ahu:supply-air-out> .\ninst:sensor s223:observes inst:supply-temp .\n<urn:pid:apar-instrumented-ahu:port:ahu:supply-air-out> s223:hasProperty inst:supply-temp .",
+      "sourcePath": "web/public/models/one-model-running.ttl",
+      "format": "turtle"
+    },
+    "lesson-2": {
+      "caption": "Selected triples from the running instrumented AHU model",
+      "code": "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix inst: <urn:pid:apar-instrumented-ahu:entity:> .\n@prefix port: <urn:pid:apar-instrumented-ahu:port:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n@prefix qudt: <http://qudt.org/schema/qudt/> .\n@prefix qk: <http://qudt.org/vocab/quantitykind/> .\n@prefix unit: <http://qudt.org/vocab/unit/> .\n\ninst:c5 s223:connectsAt <urn:pid:apar-instrumented-ahu:port:ahu:supply-air-out> .\ninst:c5 s223:connectsAt <urn:pid:apar-instrumented-ahu:port:vav:air-in> .\n<urn:pid:apar-instrumented-ahu:port:fan:air-out> s223:hasMedium s223:Fluid-Air .\n<urn:pid:apar-instrumented-ahu:port:fan:air-out> s223:mapsTo <urn:pid:apar-instrumented-ahu:port:ahu:supply-air-out> .\n<urn:pid:apar-instrumented-ahu:port:fan:air-out> rdf:type s223:ConnectionPoint .\n<urn:pid:apar-instrumented-ahu:port:fan:air-out> rdf:type s223:OutletConnectionPoint .",
+      "sourcePath": "web/public/models/one-model-running.ttl",
+      "format": "turtle"
+    },
+    "lesson-3": {
+      "caption": "Selected triples from the running instrumented AHU model",
+      "code": "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix inst: <urn:pid:apar-instrumented-ahu:entity:> .\n@prefix port: <urn:pid:apar-instrumented-ahu:port:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n@prefix qudt: <http://qudt.org/schema/qudt/> .\n@prefix qk: <http://qudt.org/vocab/quantitykind/> .\n@prefix unit: <http://qudt.org/vocab/unit/> .\n\ninst:ahu s223:contains inst:coil .\ninst:ahu s223:contains inst:fan .\ninst:zone-1 s223:encloses inst:zone-air-space .\ninst:zone-air-space s223:hasDomain s223:Domain-HVAC .",
+      "sourcePath": "web/public/models/one-model-running.ttl",
+      "format": "turtle"
+    },
+    "lesson-4": {
+      "caption": "Selected triples from the running instrumented AHU model",
+      "code": "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix inst: <urn:pid:apar-instrumented-ahu:entity:> .\n@prefix port: <urn:pid:apar-instrumented-ahu:port:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n@prefix qudt: <http://qudt.org/schema/qudt/> .\n@prefix qk: <http://qudt.org/vocab/quantitykind/> .\n@prefix unit: <http://qudt.org/vocab/unit/> .\n\ninst:c4 s223:connectsAt <urn:pid:apar-instrumented-ahu:port:coil:air-out> .\ninst:c4 s223:connectsAt <urn:pid:apar-instrumented-ahu:port:fan:air-in> .\n<urn:pid:apar-instrumented-ahu:port:fan:air-in> s223:hasMedium s223:Fluid-Air .\n<urn:pid:apar-instrumented-ahu:port:fan:air-in> rdf:type s223:ConnectionPoint .\n<urn:pid:apar-instrumented-ahu:port:fan:air-in> rdf:type s223:InletConnectionPoint .",
+      "sourcePath": "web/public/models/one-model-running.ttl",
+      "format": "turtle"
+    },
+    "lesson-5": {
+      "caption": "Selected triples from the running instrumented AHU model",
+      "code": "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix inst: <urn:pid:apar-instrumented-ahu:entity:> .\n@prefix port: <urn:pid:apar-instrumented-ahu:port:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n@prefix qudt: <http://qudt.org/schema/qudt/> .\n@prefix qk: <http://qudt.org/vocab/quantitykind/> .\n@prefix unit: <http://qudt.org/vocab/unit/> .\n\ninst:sat-deadband s223:hasValue \"1\"^^xsd:double .\ninst:sat-deadband rdf:type s223:Property .\ninst:sat-deadband rdf:type s223:QuantifiableProperty .\ninst:supply-temp s223:hasSetpoint inst:supply-temp-setpoint .\ninst:supply-temp qudt:hasQuantityKind qk:Temperature .\ninst:supply-temp qudt:hasUnit unit:DEG_C .\ninst:supply-temp rdf:type s223:Property .\ninst:supply-temp rdf:type s223:QuantifiableObservableProperty .\ninst:supply-temp rdf:type s223:QuantifiableProperty .\ninst:supply-temp-setpoint s223:hasDeadband inst:sat-deadband .",
+      "sourcePath": "web/public/models/one-model-running.ttl",
+      "format": "turtle"
+    },
+    "lesson-6": {
+      "caption": "Selected triples from the running instrumented AHU model",
+      "code": "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix inst: <urn:pid:apar-instrumented-ahu:entity:> .\n@prefix port: <urn:pid:apar-instrumented-ahu:port:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n@prefix qudt: <http://qudt.org/schema/qudt/> .\n@prefix qk: <http://qudt.org/vocab/quantitykind/> .\n@prefix unit: <http://qudt.org/vocab/unit/> .\n\ninst:sensor s223:hasObservationLocation <urn:pid:apar-instrumented-ahu:port:ahu:supply-air-out> .\ninst:sensor s223:observes inst:supply-temp .\n<urn:pid:apar-instrumented-ahu:port:ahu:supply-air-out> s223:hasProperty inst:supply-temp .",
+      "sourcePath": "web/public/models/one-model-running.ttl",
+      "format": "turtle"
+    },
+    "lesson-7": {
+      "caption": "Selected triples from the running instrumented AHU model",
+      "code": "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix inst: <urn:pid:apar-instrumented-ahu:entity:> .\n@prefix port: <urn:pid:apar-instrumented-ahu:port:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n@prefix qudt: <http://qudt.org/schema/qudt/> .\n@prefix qk: <http://qudt.org/vocab/quantitykind/> .\n@prefix unit: <http://qudt.org/vocab/unit/> .\n\ninst:sensor s223:observes inst:supply-temp .\n<urn:pid:apar-instrumented-ahu:port:ahu:supply-air-out> s223:hasProperty inst:supply-temp .\n<urn:pid:apar-instrumented-ahu:port:ahu:supply-air-out> s223:hasRole s223:Role-Supply .",
+      "sourcePath": "web/public/models/one-model-running.ttl",
+      "format": "turtle"
+    },
+    "lesson-8": {
+      "caption": "Selected triples from the running instrumented AHU model",
+      "code": "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix inst: <urn:pid:apar-instrumented-ahu:entity:> .\n@prefix port: <urn:pid:apar-instrumented-ahu:port:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n@prefix qudt: <http://qudt.org/schema/qudt/> .\n@prefix qk: <http://qudt.org/vocab/quantitykind/> .\n@prefix unit: <http://qudt.org/vocab/unit/> .\n\ninst:sensor s223:hasObservationLocation <urn:pid:apar-instrumented-ahu:port:ahu:supply-air-out> .\ninst:sensor s223:observes inst:supply-temp .\ninst:supply-temp s223:hasSetpoint inst:supply-temp-setpoint .",
+      "sourcePath": "web/public/models/one-model-running.ttl",
+      "format": "turtle"
+    },
+    "lesson-9": {
+      "caption": "Selected triples from the running instrumented AHU model",
+      "code": "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix inst: <urn:pid:apar-instrumented-ahu:entity:> .\n@prefix port: <urn:pid:apar-instrumented-ahu:port:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n@prefix qudt: <http://qudt.org/schema/qudt/> .\n@prefix qk: <http://qudt.org/vocab/quantitykind/> .\n@prefix unit: <http://qudt.org/vocab/unit/> .\n\ninst:ahu-controller s223:executes inst:cooling-pi .\ninst:ahu-controller s223:executes inst:cooling-pi-enable .\ninst:ahu-controller s223:executes inst:cooling-pi-hold .\ninst:ahu-controller s223:executes inst:cooling-setpoint-block .\ninst:cooling-pi s223:hasInput <urn:pid:apar-instrumented-ahu:control-signal:cooling-pi-hold:f_y> .\ninst:cooling-pi s223:hasInput inst:cooling-setpoint .\ninst:cooling-pi s223:hasOutput <urn:pid:apar-instrumented-ahu:control-signal:cooling-pi:f_y> .\ninst:cooling-pi-enable s223:hasInput <urn:pid:apar-instrumented-ahu:control-signal:air-handler-enable:f_y> .\ninst:cooling-pi-enable s223:hasInput <urn:pid:apar-instrumented-ahu:control-signal:cooling-pi:f_y> .\ninst:cooling-pi-enable s223:hasInput <urn:pid:apar-instrumented-ahu:control-signal:disabled-command:f_y> .\ninst:cooling-pi-enable s223:hasOutput inst:cooling-valve-command .\ninst:cooling-pi-hold s223:hasInput <urn:pid:apar-instrumented-ahu:control-signal:air-handler-enable:f_y> .\ninst:cooling-pi-hold s223:hasInput inst:cooling-setpoint .\ninst:cooling-pi-hold s223:hasInput inst:supply-temp .\ninst:cooling-pi-hold s223:hasOutput <urn:pid:apar-instrumented-ahu:control-signal:cooling-pi-hold:f_y> .\ninst:cooling-setpoint-block s223:hasInput <urn:pid:apar-instrumented-ahu:control-signal:half-deadband:f_y> .\ninst:cooling-setpoint-block s223:hasInput inst:supply-temp-setpoint .\ninst:cooling-setpoint-block s223:hasOutput inst:cooling-setpoint .",
+      "sourcePath": "web/public/models/one-model-running.ttl",
+      "format": "turtle"
+    },
+    "lesson-10": {
+      "caption": "Selected triples from the running instrumented AHU model",
+      "code": "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix inst: <urn:pid:apar-instrumented-ahu:entity:> .\n@prefix port: <urn:pid:apar-instrumented-ahu:port:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n@prefix qudt: <http://qudt.org/schema/qudt/> .\n@prefix qk: <http://qudt.org/vocab/quantitykind/> .\n@prefix unit: <http://qudt.org/vocab/unit/> .\n\ninst:cooling-valve-command qudt:hasUnit unit:UNITLESS .\ninst:cooling-valve-command rdf:type s223:Property .\ninst:cooling-valve-command rdf:type s223:QuantifiableActuatableProperty .\ninst:cooling-valve-command rdf:type s223:QuantifiableProperty .\ninst:valve s223:actuatedByProperty inst:cooling-valve-command .",
+      "sourcePath": "web/public/models/one-model-running.ttl",
+      "format": "turtle"
+    }
+  },
+  "layerCounts": {
+    "hmi": {
+      "reads": 60,
+      "adds": 0,
+      "supported": 60,
+      "required": 60
+    },
+    "brick": {
+      "reads": 98,
+      "adds": 0,
+      "supported": 95,
+      "required": 98
+    },
+    "analytics": {
+      "reads": 14,
+      "adds": 38,
+      "supported": 14,
+      "required": 14
+    },
+    "simulation": {
+      "reads": 36,
+      "adds": 16,
+      "supported": 36,
+      "required": 36
+    },
+    "control": {
+      "reads": 18,
+      "adds": 27,
+      "supported": 18,
+      "required": 18
+    },
+    "guideline36": {
+      "reads": 0,
+      "adds": 0,
+      "supported": 0,
+      "required": 0
+    },
+    "rdf": {
+      "reads": 228,
+      "adds": 0,
+      "supported": 228,
+      "required": 228
+    }
+  },
+  "trace": [
+    {
+      "layer": "control",
+      "use": "Measured temperature entering the heating and cooling controller",
+      "source": "urn:pid:apar-instrumented-ahu:entity:supply-temp"
+    },
+    {
+      "layer": "simulation",
+      "use": "Temperature sample at the AHU supply-air interface",
+      "source": "urn:pid:apar-instrumented-ahu:entity:supply-temp"
+    },
+    {
+      "layer": "hmi",
+      "use": "Supply air temperature reading at its sensor",
+      "source": "urn:pid:apar-instrumented-ahu:entity:supply-temp"
+    },
+    {
+      "layer": "analytics",
+      "use": "APAR supply-temperature signal for this AHU",
+      "source": "urn:pid:apar-instrumented-ahu:entity:supply-temp"
+    },
+    {
+      "layer": "brick",
+      "use": "Supply-air temperature Point derived from the same Property",
+      "source": "urn:pid:apar-instrumented-ahu:entity:supply-temp"
+    }
+  ]
+}

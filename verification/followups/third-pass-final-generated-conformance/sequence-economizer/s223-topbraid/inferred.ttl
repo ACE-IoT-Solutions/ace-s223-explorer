@@ -1,0 +1,689 @@
+<urn:pid:economizer-dual-path:port:chw-pump:water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:chw pump:water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:chw-pump> , <urn:pid:economizer-dual-path:entity:c8>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:economizer-dual-path:entity:c8>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:chw-pump> .
+
+<urn:pid:economizer-dual-path:port:outdoor-air-damper:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:outdoor air damper:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:outdoor-air-damper> , <urn:pid:economizer-dual-path:entity:c1>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:economizer-dual-path:entity:c1>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:outdoor-air-damper> .
+
+<urn:pid:economizer-dual-path:entity:c4>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:entity:c4";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:port:fan:air-in> , <urn:pid:economizer-dual-path:port:coil:air-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:economizer-dual-path:entity:coil>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:economizer-dual-path:entity:fan> .
+
+<urn:pid:economizer-dual-path:port:vav-damper:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:vav damper:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:vav-damper>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:vav-damper> .
+
+<urn:pid:economizer-dual-path:port:ahu:relief-air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:ahu:relief air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:ahu>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:ahu> .
+
+<urn:pid:economizer-dual-path:entity:outdoor-above-freeze>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:entity:outdoor above freeze" .
+
+<urn:pid:economizer-dual-path:port:coil:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:coil:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:coil> , <urn:pid:economizer-dual-path:entity:c4>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:economizer-dual-path:entity:c4>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:coil> .
+
+<urn:pid:economizer-dual-path:port:ahu:chilled-water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:ahu:chilled water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:c8> , <urn:pid:economizer-dual-path:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:economizer-dual-path:entity:c8>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:ahu> .
+
+<urn:pid:economizer-dual-path:port:ahu:supply-air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:ahu:supply air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:ahu> , <urn:pid:economizer-dual-path:entity:c5>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:economizer-dual-path:entity:c5>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:ahu> .
+
+<urn:pid:economizer-dual-path:port:coil:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:coil:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:coil> , <urn:pid:economizer-dual-path:entity:c3>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:economizer-dual-path:entity:c3>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:coil> .
+
+<urn:pid:economizer-dual-path:port:fan:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:fan:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:c4> , <urn:pid:economizer-dual-path:entity:fan>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:economizer-dual-path:entity:c4>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:fan> .
+
+<urn:pid:economizer-dual-path:port:mixing-box:outside-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:mixing box:outside in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:c1> , <urn:pid:economizer-dual-path:entity:mixing-box>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:economizer-dual-path:entity:c1>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:mixing-box> .
+
+<urn:pid:economizer-dual-path:port:chw-pump:water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:chw pump:water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:chw-pump> , <urn:pid:economizer-dual-path:entity:c6>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:economizer-dual-path:entity:c6>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:chw-pump> .
+
+<urn:pid:economizer-dual-path:port:return-split:relief-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:return split:relief out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:return-split> , <urn:pid:economizer-dual-path:entity:return-relief>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:economizer-dual-path:entity:return-relief>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:return-split> .
+
+<urn:pid:economizer-dual-path:entity:c6>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:entity:c6";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:port:ahu:chilled-water-in> , <urn:pid:economizer-dual-path:port:chw-pump:water-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:economizer-dual-path:entity:chw-pump>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:economizer-dual-path:entity:ahu> .
+
+<urn:pid:economizer-dual-path:port:vav-damper:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:vav damper:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:vav-damper>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:vav-damper> .
+
+<urn:pid:economizer-dual-path:port:relief-damper:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:relief damper:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:relief-damper> , <urn:pid:economizer-dual-path:entity:return-relief>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:economizer-dual-path:entity:return-relief>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:relief-damper> .
+
+<urn:pid:economizer-dual-path:port:ahu:return-air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:ahu:return air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:c11> , <urn:pid:economizer-dual-path:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:economizer-dual-path:entity:c11>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:ahu> .
+
+<urn:pid:economizer-dual-path:entity:outdoor-favorable>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:entity:outdoor favorable" .
+
+<urn:pid:economizer-dual-path:entity:minimum-outdoor>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:entity:minimum outdoor" .
+
+<urn:pid:economizer-dual-path:entity:filter>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:port:filter:air-out> , <urn:pid:economizer-dual-path:port:filter:air-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:economizer-dual-path:entity:mixing-box> , <urn:pid:economizer-dual-path:entity:coil>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:economizer-dual-path:entity:mixing-box>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:economizer-dual-path:entity:c3> , <urn:pid:economizer-dual-path:entity:c2>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:economizer-dual-path:entity:coil> .
+
+<urn:pid:economizer-dual-path:entity:c11>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:entity:c11";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:port:ahu:return-air-in> , <urn:pid:economizer-dual-path:port:zone-air-space:return-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:economizer-dual-path:entity:zone-air-space>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:economizer-dual-path:entity:ahu> .
+
+<urn:pid:economizer-dual-path:control-signal:mixed-air-pi:f_y>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:control signal:mixed air pi:f_y" .
+
+<urn:pid:economizer-dual-path:entity:relief-damper>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:port:relief-damper:air-out> , <urn:pid:economizer-dual-path:port:relief-damper:air-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:economizer-dual-path:entity:return-split>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:economizer-dual-path:entity:return-split>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:economizer-dual-path:entity:return-relief> .
+
+<urn:pid:economizer-dual-path:entity:c1>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:entity:c1";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:port:mixing-box:outside-in> , <urn:pid:economizer-dual-path:port:outdoor-air-damper:air-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:economizer-dual-path:entity:outdoor-air-damper>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:economizer-dual-path:entity:mixing-box> .
+
+<urn:pid:economizer-dual-path:entity:vav-damper>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:port:vav-damper:air-out> , <urn:pid:economizer-dual-path:port:vav-damper:air-in> .
+
+<urn:pid:economizer-dual-path:entity:return-relief>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:entity:return relief";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:port:return-split:relief-out> , <urn:pid:economizer-dual-path:port:relief-damper:air-in>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:economizer-dual-path:entity:return-split>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:economizer-dual-path:entity:relief-damper> .
+
+<urn:pid:economizer-dual-path:port:valve:water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:valve:water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:c7> , <urn:pid:economizer-dual-path:entity:valve>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:economizer-dual-path:entity:c7>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:valve> .
+
+<urn:pid:economizer-dual-path:entity:c8>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:entity:c8";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:port:chw-pump:water-in> , <urn:pid:economizer-dual-path:port:ahu:chilled-water-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:economizer-dual-path:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:economizer-dual-path:entity:chw-pump> .
+
+<urn:pid:economizer-dual-path:control-signal:outdoor-above-freeze:f_y>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:control signal:outdoor above freeze:f_y" .
+
+<urn:pid:economizer-dual-path:control-signal:economizer-enable:f_y>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:control signal:economizer enable:f_y" .
+
+<urn:pid:economizer-dual-path:entity:zone-air-space>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:port:zone-air-space:supply-in> , <urn:pid:economizer-dual-path:port:zone-air-space:exhaust-out> , <urn:pid:economizer-dual-path:port:zone-air-space:return-out>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:economizer-dual-path:entity:ahu> , <urn:pid:economizer-dual-path:entity:vav>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:economizer-dual-path:entity:vav>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:economizer-dual-path:entity:c11> , <urn:pid:economizer-dual-path:entity:c10>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:economizer-dual-path:entity:ahu> .
+
+<urn:pid:economizer-dual-path:port:filter:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:filter:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:filter> , <urn:pid:economizer-dual-path:entity:c3>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:economizer-dual-path:entity:c3>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:filter> .
+
+<urn:pid:economizer-dual-path:entity:c3>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:entity:c3";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:port:filter:air-out> , <urn:pid:economizer-dual-path:port:coil:air-in>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:economizer-dual-path:entity:filter>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:economizer-dual-path:entity:coil> .
+
+<urn:pid:economizer-dual-path:port:relief-damper:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:relief damper:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:relief-damper>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:relief-damper> .
+
+<urn:pid:economizer-dual-path:entity:return-complement>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:entity:return complement" .
+
+<urn:pid:economizer-dual-path:port:mixing-box:return-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:mixing box:return in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:c9> , <urn:pid:economizer-dual-path:entity:mixing-box>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:economizer-dual-path:entity:c9>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:mixing-box> .
+
+<urn:pid:economizer-dual-path:port:return-split:recirculated-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:return split:recirculated out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:return-split> , <urn:pid:economizer-dual-path:entity:return-recirculation>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:economizer-dual-path:entity:return-recirculation>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:return-split> .
+
+<urn:pid:economizer-dual-path:port:coil:water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:coil:water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:coil>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:coil> .
+
+<urn:pid:economizer-dual-path:entity:relief-follow>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:entity:relief follow" .
+
+<urn:pid:economizer-dual-path:entity:return-air-damper>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:port:return-air-damper:air-in> , <urn:pid:economizer-dual-path:port:return-air-damper:air-out>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:economizer-dual-path:entity:return-split> , <urn:pid:economizer-dual-path:entity:mixing-box>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:economizer-dual-path:entity:return-split>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:economizer-dual-path:entity:return-recirculation> , <urn:pid:economizer-dual-path:entity:c9>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:economizer-dual-path:entity:mixing-box> .
+
+<urn:pid:economizer-dual-path:entity:c5>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:entity:c5";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:port:ahu:supply-air-out> , <urn:pid:economizer-dual-path:port:vav:air-in>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:economizer-dual-path:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:economizer-dual-path:entity:vav> .
+
+<urn:pid:economizer-dual-path:port:zone-air-space:return-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:zone air space:return out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:c11> , <urn:pid:economizer-dual-path:entity:zone-air-space>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:economizer-dual-path:entity:c11>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:zone-air-space> .
+
+<urn:pid:economizer-dual-path:port:return-air-damper:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:return air damper:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:c9> , <urn:pid:economizer-dual-path:entity:return-air-damper>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:economizer-dual-path:entity:c9>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:return-air-damper> .
+
+<urn:pid:economizer-dual-path:entity:c10>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:entity:c10";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:port:vav:air-out> , <urn:pid:economizer-dual-path:port:zone-air-space:supply-in>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:economizer-dual-path:entity:vav>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:economizer-dual-path:entity:zone-air-space> .
+
+<urn:pid:economizer-dual-path:entity:negate-outdoor>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:entity:negate outdoor" .
+
+<urn:pid:economizer-dual-path:port:zone-air-space:supply-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:zone air space:supply in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:zone-air-space> , <urn:pid:economizer-dual-path:entity:c10>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:economizer-dual-path:entity:c10>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:zone-air-space> .
+
+<urn:pid:economizer-dual-path:entity:chw-pump>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:port:chw-pump:water-out> , <urn:pid:economizer-dual-path:port:chw-pump:water-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:economizer-dual-path:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:economizer-dual-path:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:economizer-dual-path:entity:c8> , <urn:pid:economizer-dual-path:entity:c6>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:economizer-dual-path:entity:ahu> .
+
+<urn:pid:economizer-dual-path:port:coil:water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:coil:water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:c7> , <urn:pid:economizer-dual-path:entity:coil>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:economizer-dual-path:entity:c7>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:coil> .
+
+<urn:pid:economizer-dual-path:port:return-air-damper:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:return air damper:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:return-recirculation> , <urn:pid:economizer-dual-path:entity:return-air-damper>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:economizer-dual-path:entity:return-recirculation>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:return-air-damper> .
+
+<urn:pid:economizer-dual-path:port:outdoor-air-damper:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:outdoor air damper:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:outdoor-air-damper>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:outdoor-air-damper> .
+
+<urn:pid:economizer-dual-path:control-signal:minimum-outdoor:f_y>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:control signal:minimum outdoor:f_y" .
+
+<urn:pid:economizer-dual-path:entity:return-split>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:port:return-split:recirculated-out> , <urn:pid:economizer-dual-path:port:return-split:relief-out> , <urn:pid:economizer-dual-path:port:return-split:return-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:economizer-dual-path:entity:return-air-damper> , <urn:pid:economizer-dual-path:entity:relief-damper>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:economizer-dual-path:entity:return-recirculation> , <urn:pid:economizer-dual-path:entity:return-relief>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:economizer-dual-path:entity:relief-damper> , <urn:pid:economizer-dual-path:entity:return-air-damper> .
+
+<urn:pid:economizer-dual-path:port:valve:water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:valve:water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:valve>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:valve> .
+
+<urn:pid:economizer-dual-path:entity:vav>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:port:vav:air-in> , <urn:pid:economizer-dual-path:port:vav:air-out>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:economizer-dual-path:entity:zone-air-space> , <urn:pid:economizer-dual-path:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:economizer-dual-path:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:economizer-dual-path:entity:c5> , <urn:pid:economizer-dual-path:entity:c10>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:economizer-dual-path:entity:zone-air-space> .
+
+<urn:pid:economizer-dual-path:port:mixing-box:mixed-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:mixing box:mixed out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:mixing-box> , <urn:pid:economizer-dual-path:entity:c2>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:economizer-dual-path:entity:c2>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:mixing-box> .
+
+<urn:pid:economizer-dual-path:port:return-split:return-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:return split:return in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:return-split>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:return-split> .
+
+<urn:pid:economizer-dual-path:port:zone-air-space:exhaust-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:zone air space:exhaust out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:zone-air-space>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:zone-air-space> .
+
+<urn:pid:economizer-dual-path:port:fan:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:fan:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:fan>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:fan> .
+
+<urn:pid:economizer-dual-path:control-signal:negate-outdoor:f_y>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:control signal:negate outdoor:f_y" .
+
+<urn:pid:economizer-dual-path:entity:c7>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:entity:c7";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:port:valve:water-out> , <urn:pid:economizer-dual-path:port:coil:water-in>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:economizer-dual-path:entity:valve>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:economizer-dual-path:entity:coil> .
+
+<urn:pid:economizer-dual-path:entity:outdoor-air-damper>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:port:outdoor-air-damper:air-out> , <urn:pid:economizer-dual-path:port:outdoor-air-damper:air-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:economizer-dual-path:entity:mixing-box>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:economizer-dual-path:entity:c1>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:economizer-dual-path:entity:mixing-box> .
+
+<urn:pid:economizer-dual-path:entity:fan>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:port:fan:air-out> , <urn:pid:economizer-dual-path:port:fan:air-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:economizer-dual-path:entity:coil>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:economizer-dual-path:entity:coil>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:economizer-dual-path:entity:c4> .
+
+<urn:pid:economizer-dual-path:port:vav:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:vav:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:vav> , <urn:pid:economizer-dual-path:entity:c10>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:economizer-dual-path:entity:c10>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:vav> .
+
+<urn:pid:economizer-dual-path:entity:coil>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:port:coil:water-out> , <urn:pid:economizer-dual-path:port:coil:water-in> , <urn:pid:economizer-dual-path:port:coil:air-out> , <urn:pid:economizer-dual-path:port:coil:air-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:economizer-dual-path:entity:valve> , <urn:pid:economizer-dual-path:entity:filter> , <urn:pid:economizer-dual-path:entity:fan>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:economizer-dual-path:entity:filter> , <urn:pid:economizer-dual-path:entity:valve>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:economizer-dual-path:entity:c3> , <urn:pid:economizer-dual-path:entity:c4> , <urn:pid:economizer-dual-path:entity:c7>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:economizer-dual-path:entity:fan>;
+        <http://data.ashrae.org/standard223#hasRole>
+                <http://data.ashrae.org/standard223#Role-HeatTransfer> .
+
+<urn:pid:economizer-dual-path:entity:c2>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:entity:c2";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:port:filter:air-in> , <urn:pid:economizer-dual-path:port:mixing-box:mixed-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:economizer-dual-path:entity:mixing-box>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:economizer-dual-path:entity:filter> .
+
+<urn:pid:economizer-dual-path:port:filter:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:filter:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:filter> , <urn:pid:economizer-dual-path:entity:c2>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:economizer-dual-path:entity:c2>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:filter> .
+
+<urn:pid:economizer-dual-path:port:ahu:outdoor-air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:ahu:outdoor air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:ahu>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:ahu> .
+
+<urn:pid:economizer-dual-path:entity:mixed-air-pi>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:entity:mixed air pi" .
+
+<urn:pid:economizer-dual-path:port:ahu:chilled-water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:ahu:chilled water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:ahu> , <urn:pid:economizer-dual-path:entity:c6>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:economizer-dual-path:entity:c6>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:ahu> .
+
+<urn:pid:economizer-dual-path:entity:ahu>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:port:ahu:outdoor-air-in> , <urn:pid:economizer-dual-path:port:ahu:supply-air-out> , <urn:pid:economizer-dual-path:port:ahu:chilled-water-in> , <urn:pid:economizer-dual-path:port:ahu:relief-air-out> , <urn:pid:economizer-dual-path:port:ahu:return-air-in> , <urn:pid:economizer-dual-path:port:ahu:chilled-water-out>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:economizer-dual-path:entity:chw-pump> , <urn:pid:economizer-dual-path:entity:vav> , <urn:pid:economizer-dual-path:entity:zone-air-space>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:economizer-dual-path:entity:chw-pump> , <urn:pid:economizer-dual-path:entity:zone-air-space>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:economizer-dual-path:entity:c8> , <urn:pid:economizer-dual-path:entity:c11> , <urn:pid:economizer-dual-path:entity:c5> , <urn:pid:economizer-dual-path:entity:c6>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:economizer-dual-path:entity:vav> , <urn:pid:economizer-dual-path:entity:chw-pump> .
+
+<urn:pid:economizer-dual-path:entity:valve>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:port:valve:water-in> , <urn:pid:economizer-dual-path:port:valve:water-out>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:economizer-dual-path:entity:coil>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:economizer-dual-path:entity:c7>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:economizer-dual-path:entity:coil> .
+
+<urn:pid:economizer-dual-path:entity:outdoor-select>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:entity:outdoor select" .
+
+<urn:pid:economizer-dual-path:entity:return-recirculation>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:entity:return recirculation";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:port:return-air-damper:air-in> , <urn:pid:economizer-dual-path:port:return-split:recirculated-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:economizer-dual-path:entity:return-split>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:economizer-dual-path:entity:return-air-damper> .
+
+<urn:pid:economizer-dual-path:entity:mixing-box>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:port:mixing-box:outside-in> , <urn:pid:economizer-dual-path:port:mixing-box:return-in> , <urn:pid:economizer-dual-path:port:mixing-box:mixed-out>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:economizer-dual-path:entity:return-air-damper> , <urn:pid:economizer-dual-path:entity:filter> , <urn:pid:economizer-dual-path:entity:outdoor-air-damper>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:economizer-dual-path:entity:return-air-damper> , <urn:pid:economizer-dual-path:entity:outdoor-air-damper>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:economizer-dual-path:entity:c1> , <urn:pid:economizer-dual-path:entity:c9> , <urn:pid:economizer-dual-path:entity:c2>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:economizer-dual-path:entity:filter> .
+
+<urn:pid:economizer-dual-path:port:vav:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:port:vav:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:entity:c5> , <urn:pid:economizer-dual-path:entity:vav>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:economizer-dual-path:entity:c5>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:economizer-dual-path:entity:vav> .
+
+<urn:pid:economizer-dual-path:control-signal:outdoor-favorable:f_y>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:control signal:outdoor favorable:f_y" .
+
+<urn:pid:economizer-dual-path:entity:economizer-enable>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:entity:economizer enable" .
+
+<urn:pid:economizer-dual-path:entity:c9>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:economizer dual path:entity:c9";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:economizer-dual-path:port:mixing-box:return-in> , <urn:pid:economizer-dual-path:port:return-air-damper:air-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:economizer-dual-path:entity:return-air-damper>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:economizer-dual-path:entity:mixing-box> .

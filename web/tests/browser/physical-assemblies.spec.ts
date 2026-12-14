@@ -1,290 +1,80 @@
-import { expect, test, type Page } from '@playwright/test'
-
-type Endpoint = { equipment: string; port: string }
-type Equipment = {
-  id: string
-  layout: { x: number; y: number }
-  containedIn?: string | null
-  ports: { id: string; mapsTo?: Endpoint | null }[]
-}
-type Project = {
-  equipment: Equipment[]
-  connections: { id: string; from: Endpoint; to: Endpoint; route: { x: number; y: number }[] }[]
-}
-
-async function projectFromCanvas(page: Page): Promise<Project> {
-  await page.getByRole('button', { name: 'Project JSON', exact: true }).click()
-  const document = JSON.parse(await page.getByRole('textbox', { name: 'Project JSON', exact: true }).inputValue())
-  await page.getByRole('button', { name: 'Close', exact: true }).click()
-  return document
+import {expect,test,type Page} from '@playwright/test';
+import type {ProjectDocument} from '../../../contracts/generated';
+import {assertNativeAttachments} from './native-geometry';
+async function document(page:Page):Promise<ProjectDocument>{await page.getByRole('button',{name:'Project JSON',exact:true}).click();const value=JSON.parse(await page.getByRole('textbox',{name:'Project JSON',exact:true}).inputValue());await page.getByRole('button',{name:'Close dialog',exact:true}).click();return value}
+async function ready(page:Page){await expect(page.locator('.native-editor-status')).toHaveText('Editor ready')}
+async function load(page:Page){await page.goto('./#editor');await ready(page)}
+async function importDocument(page:Page,value:ProjectDocument){await page.getByRole('button',{name:'Project JSON',exact:true}).click();await page.getByRole('textbox',{name:'Project JSON',exact:true}).fill(JSON.stringify(value));await page.getByRole('button',{name:'Import JSON',exact:true}).click();await expect(page.getByRole('dialog')).toHaveCount(0);await ready(page)}
+function descendants(doc:ProjectDocument,root:string){const ids=new Set([root]);let count=0;while(count!==ids.size){count=ids.size;for(const item of doc.equipment)if(item.containedIn&&ids.has(item.containedIn))ids.add(item.id)}return ids}
+const frame=(page:Page,id:string)=>page.locator(`.native-frame.frame-physicalAssembly[data-target="${id}"]`);
+async function selectFrame(page:Page,id:string){await frame(page,id).locator('.native-frame-hit').focus();await frame(page,id).locator('.native-frame-hit').press('Enter');await ready(page)}
+function translated(before:ProjectDocument,after:ProjectDocument,ids:Set<string>,delta:{x:number;y:number}){
+ for(const item of before.equipment){const next=after.equipment.find(row=>row.id===item.id)!;expect(next.layout.x).toBeCloseTo(item.layout.x+(ids.has(item.id)?delta.x:0),4);expect(next.layout.y).toBeCloseTo(item.layout.y+(ids.has(item.id)?delta.y:0),4)}
+ for(const connection of before.connections){const next=after.connections.find(row=>row.id===connection.id)!;expect(next.from).toEqual(connection.from);expect(next.to).toEqual(connection.to);const internal=ids.has(connection.from.equipment)&&ids.has(connection.to.equipment);expect(next.route??[]).toHaveLength((connection.route??[]).length);(connection.route??[]).forEach((point,index)=>{expect(next.route[index].x).toBeCloseTo(point.x+(internal?delta.x:0),8);expect(next.route[index].y).toBeCloseTo(point.y+(internal?delta.y:0),8)})}
 }
 
-async function importProjectJson(page: Page, json: string) {
-  await page.getByRole('button', { name: 'Project JSON', exact: true }).click()
-  await page.getByRole('textbox', { name: 'Project JSON', exact: true }).fill(json)
-  await page.getByRole('button', { name: 'Import JSON', exact: true }).click()
-  await expect(page.getByRole('dialog')).toHaveCount(0)
-  await expect(page.getByText('Compiler ready', { exact: true }).first()).toBeVisible()
-}
+test('default physical AHU and VAV frames retain exact ports, members, properties and control access',async({page})=>{
+ await load(page);const doc=await document(page);await expect(frame(page,'ahu')).toBeVisible();await expect(frame(page,'vav')).toBeVisible();await expect(frame(page,'ahu')).toContainText('AirHandlingUnit');await expect(page.locator('.native-node[data-target="ahu"],.native-node[data-target="vav"]')).toHaveCount(0);
+ for(const parent of ['ahu','vav']){const bounds=(await frame(page,parent).locator('.native-frame-hit').boundingBox())!;const members=doc.equipment.filter(item=>item.containedIn===parent);expect(members.length).toBeGreaterThan(0);for(const member of members){const box=(await page.locator(`.native-node[data-target="${member.id}"] .symbol-body`).boundingBox())!;expect(box.x).toBeGreaterThanOrEqual(bounds.x);expect(box.y).toBeGreaterThan(bounds.y);expect(box.x+box.width).toBeLessThanOrEqual(bounds.x+bounds.width);expect(box.y+box.height).toBeLessThanOrEqual(bounds.y+bounds.height)}}
+ await selectFrame(page,'ahu');const inspector=page.getByRole('complementary',{name:'Selection inspector'});await expect(inspector).toContainText('AirHandlingUnit');await expect(inspector).toContainText('Supply air temperature setpoint');await expect(inspector).toContainText('AHU controller');await expect(frame(page,'ahu').locator('.native-frame-port')).toHaveCount(5);await assertNativeAttachments(page);
+ const controller=doc.equipment.find(item=>item.id===doc.functionBlocks[0].equipment)!;expect(controller).toMatchObject({template:'controller',containedIn:'ahu'});
+ await page.locator('.model-records button').filter({has:page.locator('strong').getByText(controller.name,{exact:true})}).click();await ready(page);await expect(inspector.locator('.related-records')).toContainText('cooling-loop');
+ await page.getByRole('button',{name:'Control diagram',exact:true}).click();await expect(page.locator('.control-node[data-target="cooling-loop"] .control-block')).toBeVisible();await page.getByRole('button',{name:'System diagram',exact:true}).click();await assertNativeAttachments(page);
+});
 
-function descendants(document: Project, root: string) {
-  const ids = new Set([root])
-  let added = true
-  while (added) {
-    added = false
-    for (const item of document.equipment) if (item.containedIn && ids.has(item.containedIn) && !ids.has(item.id)) {
-      ids.add(item.id)
-      added = true
-    }
-  }
-  return ids
-}
+test('physical container drag moves descendants and internal authored routes once with one undo',async({page},info)=>{
+ const measurements:unknown[]=[];const stamp=async(label:string)=>measurements.push(await page.evaluate(label=>{const svg=document.querySelector('.native-canvas-svg')!,r=svg.getBoundingClientRect(),m=(document.querySelector('.native-world') as SVGGraphicsElement).getScreenCTM()!;return{label,scrollY,top:r.top,height:r.height,matrix:[m.a,m.d,m.e,m.f],status:document.querySelector('.native-editor-status')?.textContent,save:document.querySelector('.save-state')?.textContent,header:document.querySelector('.topbar')?.getBoundingClientRect().height,toolbar:document.querySelector('.canvas-toolbar')?.getBoundingClientRect().height,blocked:document.querySelector('.blocked-routes')?.getBoundingClientRect().height??0}},label));
+ await load(page);const doc=await document(page);const safeWaypoint=await page.locator('.native-connection[data-target="c3"] .native-connection-path').evaluate((line:SVGPolylineElement)=>{const points=[...line.points];let a=points[0],b=points[1];for(let i=1;i<points.length;i++)if(Math.hypot(points[i].x-points[i-1].x,points[i].y-points[i-1].y)>Math.hypot(b.x-a.x,b.y-a.y)){a=points[i-1];b=points[i]}return{x:(a.x+b.x)/2,y:(a.y+b.y)/2}});doc.connections.find(item=>item.id==='c3')!.route=[safeWaypoint];await importDocument(page,doc);await page.getByRole('spinbutton',{name:'Zoom percent',exact:true}).fill('180');await page.getByRole('spinbutton',{name:'Zoom percent',exact:true}).press('Enter');await page.getByRole('button',{name:'Pan left',exact:true}).click();
+ for(let attempt=0;attempt<40;attempt++){const header=await frame(page,'ahu').locator('.native-frame-hit').evaluate(rect=>{const point=new DOMPoint(Number(rect.getAttribute('x'))+15,Number(rect.getAttribute('y'))+15).matrixTransform(rect.getScreenCTM()!);return{x:point.x,y:point.y}}),view=(await page.locator('.native-canvas-svg').boundingBox())!;const direction=header.x<view.x+20?'left':header.x>view.x+view.width-20?'right':header.y<view.y+20?'up':header.y>view.y+view.height-20?'down':null;if(!direction)break;await page.getByRole('button',{name:`Pan ${direction}`,exact:true}).click()}
+ const before=await document(page),ids=descendants(before,'ahu');await page.locator('.native-canvas-svg').scrollIntoViewIfNeeded();await frame(page,'ahu').locator('.native-frame-hit').evaluate(rect=>{const p=new DOMPoint(Number(rect.getAttribute('x'))+15,Number(rect.getAttribute('y'))+15).matrixTransform(rect.getScreenCTM()!);window.scrollBy({top:p.y-innerHeight/2,behavior:'instant'})});await page.evaluate(()=>document.fonts.ready);const points=await frame(page,'ahu').locator('.native-frame-hit').evaluate(rect=>{const matrix=rect.getScreenCTM()!,x=Number(rect.getAttribute('x'))+15,y=Number(rect.getAttribute('y'))+15;const start=new DOMPoint(x,y).matrixTransform(matrix),end=new DOMPoint(x+20.375,y+10.125).matrixTransform(matrix);return{start:{x:start.x,y:start.y},end:{x:end.x,y:end.y}}});
+ const hit=await page.evaluate(point=>!!document.elementFromPoint(point.x,point.y)?.closest('.native-frame-hit'),points.start);expect(hit).toBe(true);await page.mouse.move(points.start.x,points.start.y);await stamp('before down');await page.mouse.down();await stamp('after down');await page.mouse.move(points.end.x,points.end.y,{steps:8});await stamp('after move');await expect.poll(()=>page.locator('.native-node[data-target="coil"]').getAttribute('transform')).not.toBe(`translate(${before.equipment.find(e=>e.id==='coil')!.layout.x} ${before.equipment.find(e=>e.id==='coil')!.layout.y})`);await assertNativeAttachments(page);await page.mouse.up();await ready(page);
+ const after=await document(page),coil=after.equipment.find(e=>e.id==='coil')!,old=before.equipment.find(e=>e.id==='coil')!;const delta={x:coil.layout.x-old.layout.x,y:coil.layout.y-old.layout.y};await stamp('after commit');await info.attach('drag-transform-measurements',{body:JSON.stringify({points,delta,measurements}),contentType:'application/json'});expect(delta.x).toBeCloseTo(20.375,2);expect(delta.y).toBeCloseTo(10.125,2);translated(before,after,ids,delta);await assertNativeAttachments(page);await page.getByRole('button',{name:'Undo',exact:true}).click();await expect.poll(()=>document(page)).toEqual(before);await assertNativeAttachments(page);
+});
 
-async function assertPhysicalConnectionAnchors(page: Page, document: Project) {
-  const aligned = await page.evaluate(doc => {
-    const screenPoint = (element: SVGGraphicsElement) => {
-      const point = new DOMPoint(0, 0).matrixTransform(element.getScreenCTM()!)
-      return { x: point.x, y: point.y }
-    }
-    const connectionPoints = (connectionId: string) => {
-      const path = document.querySelector<SVGPathElement>(`.connection[data-target="${connectionId}"] .connection-line`)
-      if (!path) return null
-      const commands = path.getAttribute('d')!.match(/[ML]\s*-?[\d.]+\s+-?[\d.]+/g)!
-      return commands.map(command => {
-        const [, x, y] = command.match(/[ML]\s*(-?[\d.]+)\s+(-?[\d.]+)/)!
-        const point = new DOMPoint(Number(x), Number(y)).matrixTransform(path.getScreenCTM()!)
-        return { x: point.x, y: point.y }
-      })
-    }
-    const isInside = (owner: string, child: string) => {
-      let current = doc.equipment.find(item => item.id === child)
-      while (current?.containedIn) {
-        if (current.containedIn === owner) return true
-        current = doc.equipment.find(item => item.id === current!.containedIn)
-      }
-      return false
-    }
-    const checks: boolean[] = []
-    for (const connection of doc.connections) {
-      const points = connectionPoints(connection.id)
-      if (!points?.length) continue
-      for (const [endpoint, opposite, point] of [[connection.from, connection.to, points[0]], [connection.to, connection.from, points.at(-1)!]] as const) {
-        const item = doc.equipment.find(candidate => candidate.id === endpoint.equipment)
-        let current = endpoint
-        let mapped: SVGGElement | null = null
-        const seen = new Set<string>()
-        while (!seen.has(`${current.equipment}:${current.port}`)) {
-          seen.add(`${current.equipment}:${current.port}`)
-          const mapping = doc.equipment.find(owner => owner.id === current.equipment)?.ports.find(port => port.id === current.port)?.mapsTo
-          if (!mapping) break
-          if (opposite.equipment !== mapping.equipment && !isInside(mapping.equipment, opposite.equipment)) {
-            mapped = document.querySelector<SVGGElement>(`.assembly-frame[data-equipment-id="${mapping.equipment}"] .system-boundary-port[data-equipment="${mapping.equipment}"][data-port="${mapping.port}"]`)
-          }
-          current = mapping
-        }
-        const ownBoundary = document.querySelector<SVGGElement>(`.assembly-frame[data-equipment-id="${endpoint.equipment}"] .system-boundary-port[data-equipment="${endpoint.equipment}"][data-port="${endpoint.port}"]`)
-        const port = document.querySelector<SVGGElement>(`.equipment-card[data-target="${endpoint.equipment}"] .port-hit[aria-label*="${endpoint.port},"]`)
-        const target = mapped ?? ownBoundary ?? port
-        const anchor = target && screenPoint(target)
-        checks.push(!!anchor && Math.hypot(point.x - anchor.x, point.y - anchor.y) < 1)
-      }
-    }
-    return checks
-  }, document)
-  expect(aligned.length).toBeGreaterThan(0)
-  expect(aligned.every(Boolean)).toBe(true)
-}
+test('nested physical alias chooses outer AHU anchor for crossing edge and inner VAV anchor internally',async({page})=>{
+ await load(page);const doc=await document(page),vav=doc.equipment.find(e=>e.id==='vav')!;vav.containedIn='ahu';vav.ports.find(p=>p.id==='air-out')!.mapsTo={equipment:'ahu',port:'supply-air-out'};doc.connections.find(c=>c.id==='c4')!.from={equipment:'vav',port:'air-out'};await importDocument(page,doc);await expect(frame(page,'vav')).toBeVisible();await assertNativeAttachments(page);
+ const distances=await page.locator('.native-canvas-svg').evaluate(svg=>{const point=(element:SVGGraphicsElement,x:number,y:number)=>new DOMPoint(x,y).matrixTransform(element.getScreenCTM()!);const anchor=(owner:string)=>{const circle=svg.querySelector<SVGCircleElement>(`.native-frame[data-target="${owner}"] .native-frame-port[data-endpoint-port="${owner==='ahu'?'supply-air-out':'air-out'}"] circle`)!;return point(circle,circle.cx.baseVal.value,circle.cy.baseVal.value)};return['c10','c4'].map((id,index)=>{const path=svg.querySelector<SVGPolylineElement>(`.native-connection[data-target="${id}"] .native-connection-path`)!;const start=point(path,path.points[0].x,path.points[0].y),end=anchor(index===0?'ahu':'vav');return Math.hypot(start.x-end.x,start.y-end.y)})});expect(distances.every(distance=>distance<.1)).toBe(true);
+});
 
-test('default AHU physical frame owns real ports, semantic data, and the nested VAV assembly', async ({ page }) => {
-  await page.goto('./#editor')
-  await expect(page.getByText('Compiler ready', { exact: true }).first()).toBeVisible()
-  await page.getByRole('button', { name: 'Load reference', exact: true }).click()
+test('physical membership, mapping and coordinate/keyboard edits preserve semantic records and atomic movement',async({page})=>{
+ await load(page);await selectFrame(page,'ahu');const before=await document(page),ids=descendants(before,'ahu'),x=page.getByRole('spinbutton',{name:'Layout X',exact:true}),origin=Number(await x.inputValue());
+ await frame(page,'ahu').locator('.native-frame-hit').focus();await frame(page,'ahu').locator('.native-frame-hit').press('ArrowRight');await ready(page);translated(before,await document(page),ids,{x:10,y:0});await page.getByRole('button',{name:'Undo',exact:true}).click();await expect.poll(()=>document(page)).toEqual(before);
+ await x.fill(String(origin+40));await x.press('Enter');await ready(page);translated(before,await document(page),ids,{x:40,y:0});await page.getByRole('button',{name:'Undo',exact:true}).click();await expect.poll(()=>document(page)).toEqual(before);
+ const members=page.getByRole('complementary',{name:'Selection inspector'}).locator('.native-field').filter({has:page.getByText('Contained components',{exact:true})});const valve=members.getByRole('button').filter({has:page.locator('strong').getByText('CHW valve (valve)',{exact:true})});await valve.click();await ready(page);const released=await document(page);expect(released.equipment.find(e=>e.id==='valve')!.containedIn).toBeFalsy();expect(released.equipment.find(e=>e.id==='valve')!.ports.find(p=>p.id==='water-in')!.mapsTo).toBeFalsy();await valve.click();await ready(page);
+ const valvePort=page.locator('.native-port[data-endpoint-equipment="valve"][data-endpoint-port="water-in"]');await valvePort.focus();await valvePort.press('Enter');const mapping=page.getByRole('combobox',{name:'Maps to parent port',exact:true});await mapping.selectOption(JSON.stringify({equipment:'ahu',port:'chilled-water-in'}));await ready(page);const restored=await document(page);expect(restored.equipment.find(e=>e.id==='valve')!.containedIn).toBe('ahu');expect(restored.equipment.find(e=>e.id==='valve')!.ports.find(p=>p.id==='water-in')!.mapsTo).toEqual({equipment:'ahu',port:'chilled-water-in'});expect(restored.connections).toEqual(before.connections);expect(restored.properties).toEqual(before.properties);expect(restored.functionBlocks).toEqual(before.functionBlocks);await assertNativeAttachments(page);
+});
 
-  const document = await projectFromCanvas(page)
-  const ahu = page.locator('.assembly-frame[data-equipment-id="ahu"]')
-  const vav = page.locator('.assembly-frame[data-equipment-id="vav"]')
-  await expect(ahu).toBeVisible()
-  await expect(vav).toBeVisible()
-  await expect(ahu).toContainText('AirHandlingUnit')
-  await expect(page.locator('.equipment-card[data-target="ahu"]')).toHaveCount(0)
-  await expect(page.locator('.equipment-card[data-target="vav"]')).toHaveCount(0)
-
-  const ahuMembers = document.equipment.filter(item => item.containedIn === 'ahu')
-  const vavMembers = document.equipment.filter(item => item.containedIn === 'vav')
-  expect(ahuMembers.map(item => item.id)).toContain('coil')
-  expect(ahuMembers.map(item => item.id)).toContain('valve')
-  expect(vavMembers.map(item => item.id)).toContain('vav-damper')
-  for (const item of [...ahuMembers, ...vavMembers].filter(item => !['ahu', 'vav'].includes(item.id))) {
-    await expect(page.locator(`.equipment-card[data-target="${item.id}"]`)).toBeVisible()
-  }
-
-  const handle = ahu.locator('.assembly-frame-handle')
-  const handleBox = await handle.boundingBox()
-  if (!handleBox) throw new Error('AHU assembly header has no bounds')
-  await handle.click({ position: { x: handleBox.width * .28, y: handleBox.height / 2 } })
-  const inspector = page.locator('.inspector')
-  await expect(inspector).toContainText('AirHandlingUnit')
-  await expect(inspector).toContainText('supply-temp-setpoint')
-  await expect(inspector).toContainText('cooling-loop')
-  await expect(ahu.locator('.system-boundary-port')).toHaveCount(5)
-  await assertPhysicalConnectionAnchors(page, document)
-})
-
-test('physical assembly drag moves nested descendants once and one undo restores all geometry', async ({ page }) => {
-  await page.goto('./#editor')
-  await expect(page.getByText('Compiler ready', { exact: true }).first()).toBeVisible()
-  await page.getByRole('button', { name: 'Load reference', exact: true }).click()
-  const routed = await projectFromCanvas(page)
-  routed.connections.find(item => item.id === 'c4')!.route = [{ x: 1030, y: 225 }]
-  await importProjectJson(page, JSON.stringify(routed))
-  await page.getByRole('button', { name: 'Zoom in', exact: true }).click()
-  await page.getByRole('button', { name: 'Pan left', exact: true }).click()
-  const before = await projectFromCanvas(page)
-  const movedIds = descendants(before, 'ahu')
-  const card = page.locator('.equipment-card[data-target="coil"] .card-shell')
-  const outside = page.locator('.equipment-card[data-target="zone-air-space"] .card-shell')
-  const originalCard = await card.boundingBox()
-  const originalOutside = await outside.boundingBox()
-  const originalFrame = await page.locator('.assembly-frame[data-equipment-id="ahu"] .system-border').boundingBox()
-  const header = page.locator('.assembly-frame[data-equipment-id="ahu"] .assembly-frame-handle')
-  const headerBox = await header.boundingBox()
-  const cameraScale = await page.locator('.diagram-world').evaluate((element: SVGGraphicsElement) => element.getScreenCTM()!.a)
-  if (!originalCard || !originalOutside || !originalFrame || !headerBox) throw new Error('AHU physical assembly geometry is incomplete')
-
-  const start = { x: headerBox.x + headerBox.width * .28, y: headerBox.y + headerBox.height / 2 }
-  const delta = { x: 61, y: 39 }
-  await page.mouse.move(start.x, start.y)
-  await page.mouse.down()
-  await page.mouse.move(start.x + delta.x, start.y + delta.y, { steps: 5 })
-  const heldCard = await card.boundingBox()
-  const heldFrame = await page.locator('.assembly-frame[data-equipment-id="ahu"] .system-border').boundingBox()
-  if (!heldCard || !heldFrame) throw new Error('Physical assembly preview disappeared during drag')
-  expect(Math.abs(heldCard.x - originalCard.x - delta.x)).toBeLessThan(2)
-  expect(Math.abs(heldCard.y - originalCard.y - delta.y)).toBeLessThan(2)
-  expect(Math.abs(heldFrame.x - originalFrame.x - delta.x)).toBeLessThan(2)
-  expect(Math.abs(heldFrame.y - originalFrame.y - delta.y)).toBeLessThan(2)
-  await assertPhysicalConnectionAnchors(page, before)
-  await page.mouse.up()
-
-  const after = await projectFromCanvas(page)
-  const next = new Map(after.equipment.map(item => [item.id, item.layout]))
-  const previous = new Map(before.equipment.map(item => [item.id, item.layout]))
-  const deltaModel = { x: next.get('coil')!.x - previous.get('coil')!.x, y: next.get('coil')!.y - previous.get('coil')!.y }
-  expect(deltaModel.x).toBe(Math.round((delta.x / cameraScale) / 10) * 10)
-  expect(deltaModel.y).toBe(Math.round((delta.y / cameraScale) / 10) * 10)
-  for (const item of before.equipment) {
-    const expected = movedIds.has(item.id) ? { x: item.layout.x + deltaModel.x, y: item.layout.y + deltaModel.y } : item.layout
-    expect(next.get(item.id)).toEqual(expected)
-  }
-  expect(after.connections).toEqual(before.connections.map(connection => movedIds.has(connection.from.equipment) && movedIds.has(connection.to.equipment)
-    ? { ...connection, route: connection.route.map(point => ({ x: point.x + deltaModel.x, y: point.y + deltaModel.y })) } : connection))
-  const movedOutside = await outside.boundingBox()
-  if (!movedOutside) throw new Error('External equipment geometry disappeared')
-  expect(movedOutside.x).toBeCloseTo(originalOutside.x, 2)
-  expect(movedOutside.y).toBeCloseTo(originalOutside.y, 2)
-  await assertPhysicalConnectionAnchors(page, after)
-
-  await page.getByRole('button', { name: 'Undo', exact: true }).click()
-  expect(await projectFromCanvas(page)).toEqual(before)
-})
-
-test('nested VAV maps an external endpoint to the AHU frame and an internal endpoint to the VAV frame', async ({ page }) => {
-  await page.goto('./#editor')
-  await expect(page.getByText('Compiler ready', { exact: true }).first()).toBeVisible()
-  await page.getByRole('button', { name: 'Load reference', exact: true }).click()
-  const edited = await projectFromCanvas(page)
-  const document = JSON.parse(JSON.stringify(edited))
-  const vav = document.equipment.find((item: Equipment) => item.id === 'vav')!
-  vav.containedIn = 'ahu'
-  vav.ports.find((port: Equipment['ports'][number]) => port.id === 'air-out')!.mapsTo = { equipment: 'ahu', port: 'supply-air-out' }
-  const internal = document.connections.find((item: { id: string }) => item.id === 'c4')!
-  internal.from = { equipment: 'vav', port: 'air-out' }
-  await importProjectJson(page, JSON.stringify(document))
-
-  const current = await projectFromCanvas(page)
-  expect(current.connections.find(item => item.id === 'c10')!.from).toEqual({ equipment: 'vav', port: 'air-out' })
-  expect(current.connections.find(item => item.id === 'c10')!.to).toEqual({ equipment: 'zone-air-space', port: 'supply-in' })
-  expect(current.connections.find(item => item.id === 'c4')!.from).toEqual({ equipment: 'vav', port: 'air-out' })
-  await expect(page.locator('.assembly-frame[data-equipment-id="vav"]')).toBeVisible()
-  await assertPhysicalConnectionAnchors(page, current)
-})
-
-test('physical containment and mapsTo authoring retain semantic data and provide keyboard and coordinate movement', async ({ page }) => {
-  await page.goto('./#editor')
-  await expect(page.getByText('Compiler ready', { exact: true }).first()).toBeVisible()
-  await page.getByRole('button', { name: 'Load reference', exact: true }).click()
-  const frame = page.locator('.assembly-frame[data-equipment-id="ahu"]')
-  const handle = frame.locator('.assembly-frame-handle')
-  const box = await handle.boundingBox()
-  if (!box) throw new Error('Physical AHU header is unavailable')
-  await handle.click({ position: { x: box.width / 3, y: box.height / 2 } })
-  const before = await projectFromCanvas(page), ids = descendants(before, 'ahu')
-  const x = page.getByRole('spinbutton', { name: 'Layout X', exact: true })
-  const frameX = Number(await frame.locator('.system-border').getAttribute('x'))
-  await expect(x).toHaveValue(String(frameX))
-  const checkDelta = async (dx: number) => {
-    const moved = await projectFromCanvas(page)
-    for (const item of before.equipment) expect(moved.equipment.find(other => other.id === item.id)!.layout).toEqual(ids.has(item.id) ? { x: item.layout.x + dx, y: item.layout.y } : item.layout)
-    expect(moved.connections).toEqual(before.connections.map(connection => ids.has(connection.from.equipment) && ids.has(connection.to.equipment) ? { ...connection, route: connection.route.map(point => ({ x: point.x + dx, y: point.y })) } : connection))
-  }
-  await handle.focus()
-  await handle.press('ArrowRight')
-  await checkDelta(10)
-  await page.getByRole('button', { name: 'Undo', exact: true }).click()
-  expect(await projectFromCanvas(page)).toEqual(before)
-  await x.fill(String(frameX + 40)); await x.press('Tab')
-  await checkDelta(40)
-  await expect(x).toHaveValue(String(frameX + 40))
-  await page.getByRole('button', { name: 'Undo', exact: true }).click()
-  expect(await projectFromCanvas(page)).toEqual(before)
-
-  const physical = page.getByRole('region', { name: 'Physical containment and port mapping' })
-  await expect(physical.getByRole('combobox', { name: 'Contained in', exact: true })).toHaveValue('')
-  const valve = physical.getByRole('checkbox', { name: /^CHW valve · TwoWayValve/ })
-  await valve.uncheck()
-  const released = await projectFromCanvas(page)
-  expect(released.equipment.find(item => item.id === 'valve')!.containedIn).toBeNull()
-  expect(released.equipment.find(item => item.id === 'valve')!.ports.find(port => port.id === 'water-in')!.mapsTo).toBeUndefined()
-  expect(released.connections).toEqual(before.connections)
-  await valve.check()
-  await physical.getByRole('button', { name: 'Open CHW valve inspector', exact: true }).click()
-  const mapping = page.getByRole('combobox', { name: /^Map CHW valve port water-in/ })
-  const target = await mapping.locator('option').filter({ hasText: 'chilled-water-in' }).getAttribute('value')
-  if (!target) throw new Error('AHU matching water inlet is not available for mapping')
-  await mapping.selectOption(target)
-  const restored = await projectFromCanvas(page)
-  expect(restored.equipment.find(item => item.id === 'valve')!.containedIn).toBe('ahu')
-  expect(restored.equipment.find(item => item.id === 'valve')!.ports.find(port => port.id === 'water-in')!.mapsTo).toEqual({ equipment: 'ahu', port: 'chilled-water-in' })
-  expect(restored.connections).toEqual(before.connections)
-  expect((restored as unknown as { properties: unknown }).properties).toEqual((before as unknown as { properties: unknown }).properties)
-  expect((restored as unknown as { functionBlocks: unknown }).functionBlocks).toEqual((before as unknown as { functionBlocks: unknown }).functionBlocks)
-})
-
-test('native physical graphic keeps measured and setpoint header readings clear of its first contained symbol', async ({ page }) => {
-  await page.goto('./#editor')
-  await expect(page.getByText('Compiler ready', { exact: true }).first()).toBeVisible()
-  await page.getByRole('button', { name: 'Load reference', exact: true }).click()
-  await page.getByRole('link', { name: 'Generated', exact: true }).click()
-  await expect(page.locator('.engine-banner')).toContainText('Generated views ready')
-  const owner = 'urn:pid:reference-vav:entity:ahu'
-  const frame = page.locator(`.generated-svg g.PhysicalAssembly[id="${owner}"]`)
-  await expect(frame).toHaveAttribute('data-class-iri', 'http://data.ashrae.org/standard223#AirHandlingUnit')
-  await expect(page.locator(`.generated-svg g.AirHandlingUnit[id="${owner}"]`)).toHaveCount(0)
-  await page.getByRole('button', { name: 'Run simulation', exact: true }).click()
-  await expect(page.locator('.simulation-panel [role="status"]')).toHaveText('Simulation complete')
-  const readings = page.locator(`.generated-svg text[data-display-equipment-id="${owner}"]`)
-  await expect(readings).toHaveCount(2)
-  const child = await page.locator('.generated-svg g.Damper[id="urn:pid:reference-vav:entity:outdoor-air-damper"]').boundingBox()
-  if (!child) throw new Error('First contained damper symbol has no bounds')
-  const boxes = []
-  for (const id of ['supply-temp', 'supply-temp-setpoint']) {
-    const reading = page.locator(`.generated-svg text[data-display-equipment-id="${owner}"][data-property-id="urn:pid:reference-vav:entity:${id}"]`)
-    const expected = await page.locator(`.binding-list li[data-property-id="urn:pid:reference-vav:entity:${id}"][data-symbol-id="${owner}"] .binding-reading > strong`).textContent()
-    expect(await reading.evaluate(element => element.childNodes[0]?.textContent)).toBe(`${expected} °C`)
-    const box = await reading.boundingBox()
-    if (!box) throw new Error(`Physical AHU reading ${id} is not visible`)
-    expect(box.y + box.height).toBeLessThan(child.y + 1)
-    boxes.push(box)
-  }
-  expect(Math.min(boxes[0].x + boxes[0].width, boxes[1].x + boxes[1].width) - Math.max(boxes[0].x, boxes[1].x)).toBeLessThanOrEqual(0)
-})
+test('operator telemetry keeps AHU measured and setpoint readings separate from engineering symbols',async({page})=>{
+ await load(page);
+ await page.getByRole('link',{name:'Generated',exact:true}).click();
+ await expect(page.locator('.engine-banner')).toContainText('Generated views ready');
+ const owner='urn:pid:reference-vav:entity:ahu';
+ const assembly=page.locator(`.generated-svg g.PhysicalAssembly[id="${owner}"]`);
+ await page.getByRole('button',{name:'Engineering P&ID',exact:true}).click();
+ await expect(assembly).toHaveAttribute('data-class-iri','http://data.ashrae.org/standard223#AirHandlingUnit');
+ await expect(page.locator('.generated-svg .operator-card')).toHaveCount(0);
+ await page.getByRole('button',{name:'Run simulation',exact:true}).click();
+ await expect(page.locator('.simulation-panel [role="status"]')).toHaveText('Simulation complete');
+ await page.getByRole('button',{name:'Operator display',exact:true}).click();
+ const card=page.locator(`.operator-card[data-owner-id="${owner}"]`);
+ await expect(card.locator('.operator-reading')).toHaveCount(3);
+ await expect(card.locator('.operator-reading[data-quality="good"]')).toHaveCount(3);
+ await expect(card.locator(`.operator-reading[data-property-id="urn:pid:reference-vav:entity:supply-temp"][data-symbol-id="${owner}"]`)).toHaveCount(0);
+ await expect(assembly).toHaveCount(0);
+ const cardBox=(await card.boundingBox())!,boxes=[];
+ for(const [id,symbol] of [['supply-temp','urn:pid:reference-vav:entity:sensor'],['supply-temp-setpoint',owner]]){
+  const reading=card.locator(`.operator-reading[data-property-id="urn:pid:reference-vav:entity:${id}"][data-symbol-id="${symbol}"]`);
+  const value=await page.locator(`.binding-list li[data-property-id="urn:pid:reference-vav:entity:${id}"][data-symbol-id="${symbol}"] .binding-reading>strong`).textContent();
+  expect((await reading.textContent())!.replace(/\s+/g,'')).toContain(value!.replace(/\s+/g,''));
+  const box=(await reading.boundingBox())!;
+  expect(box.x).toBeGreaterThanOrEqual(cardBox.x);
+  expect(box.y).toBeGreaterThanOrEqual(cardBox.y);
+  expect(box.x+box.width).toBeLessThanOrEqual(cardBox.x+cardBox.width);
+  expect(box.y+box.height).toBeLessThanOrEqual(cardBox.y+cardBox.height);
+  boxes.push(box);
+ }
+ expect(boxes[1].y>=boxes[0].y+boxes[0].height || boxes[0].y>=boxes[1].y+boxes[1].height).toBe(true);
+ await page.getByRole('button',{name:'Engineering P&ID',exact:true}).click();
+ await expect(assembly).toHaveAttribute('data-class-iri','http://data.ashrae.org/standard223#AirHandlingUnit');
+ await expect(page.locator('.generated-svg .operator-card')).toHaveCount(0);
+});

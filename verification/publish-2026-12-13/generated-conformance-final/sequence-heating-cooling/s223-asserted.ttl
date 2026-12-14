@@ -1,0 +1,296 @@
+<urn:pid:sequence-heating-cooling:control-signal:half-deadband:f_y> <http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/UNITLESS> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "half-deadband y signal" .
+<urn:pid:sequence-heating-cooling:control-signal:negative-deadband:f_y> <http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/UNITLESS> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "negative-deadband y signal" .
+<urn:pid:sequence-heating-cooling:entity:ahu-controller> <http://data.ashrae.org/standard223#executes> <urn:pid:sequence-heating-cooling:entity:cooling-pi> , <urn:pid:sequence-heating-cooling:entity:cooling-setpoint-block> , <urn:pid:sequence-heating-cooling:entity:half-deadband> , <urn:pid:sequence-heating-cooling:entity:heating-pi> , <urn:pid:sequence-heating-cooling:entity:heating-setpoint-block> , <urn:pid:sequence-heating-cooling:entity:negative-deadband> ;
+	a <http://data.ashrae.org/standard223#Controller> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "AHU controller" .
+<urn:pid:sequence-heating-cooling:entity:ahu> <http://data.ashrae.org/standard223#contains> <urn:pid:sequence-heating-cooling:entity:ahu-controller> , <urn:pid:sequence-heating-cooling:entity:coil> , <urn:pid:sequence-heating-cooling:entity:fan> , <urn:pid:sequence-heating-cooling:entity:filter> , <urn:pid:sequence-heating-cooling:entity:heating-coil> , <urn:pid:sequence-heating-cooling:entity:heating-valve> , <urn:pid:sequence-heating-cooling:entity:mixing-box> , <urn:pid:sequence-heating-cooling:entity:outdoor-air-damper> , <urn:pid:sequence-heating-cooling:entity:return-air-damper> , <urn:pid:sequence-heating-cooling:entity:sensor> , <urn:pid:sequence-heating-cooling:entity:valve> ;
+	<http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-heating-cooling:port:ahu:chilled-water-in> , <urn:pid:sequence-heating-cooling:port:ahu:chilled-water-out> , <urn:pid:sequence-heating-cooling:port:ahu:hot-water-in> , <urn:pid:sequence-heating-cooling:port:ahu:hot-water-out> , <urn:pid:sequence-heating-cooling:port:ahu:outdoor-air-in> , <urn:pid:sequence-heating-cooling:port:ahu:return-air-in> , <urn:pid:sequence-heating-cooling:port:ahu:supply-air-out> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:sequence-heating-cooling:entity:cooling-setpoint> , <urn:pid:sequence-heating-cooling:entity:heating-setpoint> , <urn:pid:sequence-heating-cooling:entity:sat-deadband> , <urn:pid:sequence-heating-cooling:entity:supply-temp-setpoint> ;
+	a <http://data.ashrae.org/standard223#AirHandlingUnit> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "AHU" .
+<urn:pid:sequence-heating-cooling:entity:c10> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-heating-cooling:port:vav:air-out> , <urn:pid:sequence-heating-cooling:port:zone-air-space:supply-in> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:sequence-heating-cooling:entity:c11> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-heating-cooling:port:ahu:return-air-in> , <urn:pid:sequence-heating-cooling:port:zone-air-space:return-out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:sequence-heating-cooling:entity:c1> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-heating-cooling:port:mixing-box:outside-in> , <urn:pid:sequence-heating-cooling:port:outdoor-air-damper:air-out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:sequence-heating-cooling:entity:c2> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-heating-cooling:port:filter:air-in> , <urn:pid:sequence-heating-cooling:port:mixing-box:mixed-out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:sequence-heating-cooling:entity:c3> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-heating-cooling:port:filter:air-out> , <urn:pid:sequence-heating-cooling:port:heating-coil:air-in> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:sequence-heating-cooling:entity:c4> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-heating-cooling:port:coil:air-out> , <urn:pid:sequence-heating-cooling:port:fan:air-in> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:sequence-heating-cooling:entity:c5> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-heating-cooling:port:ahu:supply-air-out> , <urn:pid:sequence-heating-cooling:port:vav:air-in> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:sequence-heating-cooling:entity:c6> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-heating-cooling:port:ahu:chilled-water-in> , <urn:pid:sequence-heating-cooling:port:chw-pump:water-out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Pipe> .
+<urn:pid:sequence-heating-cooling:entity:c7> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-heating-cooling:port:coil:water-in> , <urn:pid:sequence-heating-cooling:port:valve:water-out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Pipe> .
+<urn:pid:sequence-heating-cooling:entity:c8> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-heating-cooling:port:ahu:chilled-water-out> , <urn:pid:sequence-heating-cooling:port:chw-pump:water-in> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Pipe> .
+<urn:pid:sequence-heating-cooling:entity:c9> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-heating-cooling:port:mixing-box:return-in> , <urn:pid:sequence-heating-cooling:port:return-air-damper:air-out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:sequence-heating-cooling:entity:chw-pump> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-heating-cooling:port:chw-pump:water-in> , <urn:pid:sequence-heating-cooling:port:chw-pump:water-out> ;
+	a <http://data.ashrae.org/standard223#Pump> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "CHW pump" .
+<urn:pid:sequence-heating-cooling:entity:coil> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-heating-cooling:port:coil:air-in> , <urn:pid:sequence-heating-cooling:port:coil:air-out> , <urn:pid:sequence-heating-cooling:port:coil:water-in> , <urn:pid:sequence-heating-cooling:port:coil:water-out> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Cooling> ;
+	a <http://data.ashrae.org/standard223#CoolingCoil> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Chilled water coil" .
+<urn:pid:sequence-heating-cooling:entity:cooling-pi> <http://data.ashrae.org/standard223#hasInput> <urn:pid:sequence-heating-cooling:entity:cooling-setpoint> , <urn:pid:sequence-heating-cooling:entity:supply-temp> ;
+	<http://data.ashrae.org/standard223#hasOutput> <urn:pid:sequence-heating-cooling:entity:cooling-valve-command> ;
+	a <http://data.ashrae.org/standard223#Function> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "cooling pi" .
+<urn:pid:sequence-heating-cooling:entity:cooling-setpoint-block> <http://data.ashrae.org/standard223#hasInput> <urn:pid:sequence-heating-cooling:control-signal:half-deadband:f_y> , <urn:pid:sequence-heating-cooling:entity:supply-temp-setpoint> ;
+	<http://data.ashrae.org/standard223#hasOutput> <urn:pid:sequence-heating-cooling:entity:cooling-setpoint> ;
+	a <http://data.ashrae.org/standard223#Function> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "cooling setpoint block" .
+<urn:pid:sequence-heating-cooling:entity:cooling-setpoint> <http://data.ashrae.org/standard223#hasAspect> <http://data.ashrae.org/standard223#Aspect-Setpoint> ;
+	<http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/DEG_C> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Cooling setpoint" .
+<urn:pid:sequence-heating-cooling:entity:cooling-valve-command> <http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/UNITLESS> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableActuatableProperty> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Cooling valve command" .
+<urn:pid:sequence-heating-cooling:entity:fan> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-heating-cooling:port:fan:air-in> , <urn:pid:sequence-heating-cooling:port:fan:air-out> ;
+	a <http://data.ashrae.org/standard223#Fan> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply fan" .
+<urn:pid:sequence-heating-cooling:entity:filter> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-heating-cooling:port:filter:air-in> , <urn:pid:sequence-heating-cooling:port:filter:air-out> ;
+	a <http://data.ashrae.org/standard223#Filter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Filter" .
+<urn:pid:sequence-heating-cooling:entity:half-deadband> <http://data.ashrae.org/standard223#hasInput> <urn:pid:sequence-heating-cooling:entity:sat-deadband> ;
+	<http://data.ashrae.org/standard223#hasOutput> <urn:pid:sequence-heating-cooling:control-signal:half-deadband:f_y> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:sequence-heating-cooling:control-signal:half-deadband:f_y> ;
+	a <http://data.ashrae.org/standard223#Function> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "half deadband" .
+<urn:pid:sequence-heating-cooling:entity:heating-air> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-heating-cooling:port:coil:air-in> , <urn:pid:sequence-heating-cooling:port:heating-coil:air-out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:sequence-heating-cooling:entity:heating-coil> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-heating-cooling:port:heating-coil:air-in> , <urn:pid:sequence-heating-cooling:port:heating-coil:air-out> , <urn:pid:sequence-heating-cooling:port:heating-coil:water-in> , <urn:pid:sequence-heating-cooling:port:heating-coil:water-out> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Heating> ;
+	a <http://data.ashrae.org/standard223#HeatingCoil> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Heating coil" .
+<urn:pid:sequence-heating-cooling:entity:heating-pi> <http://data.ashrae.org/standard223#hasInput> <urn:pid:sequence-heating-cooling:entity:heating-setpoint> , <urn:pid:sequence-heating-cooling:entity:supply-temp> ;
+	<http://data.ashrae.org/standard223#hasOutput> <urn:pid:sequence-heating-cooling:entity:heating-valve-command> ;
+	a <http://data.ashrae.org/standard223#Function> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "heating pi" .
+<urn:pid:sequence-heating-cooling:entity:heating-pump-supply-temperature> <http://data.ashrae.org/standard223#hasValue> "45"^^<http://www.w3.org/2001/XMLSchema#double> ;
+	<http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/DEG_C> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Hot water supply boundary temperature" .
+<urn:pid:sequence-heating-cooling:entity:heating-pump> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-heating-cooling:port:heating-pump:water-in> , <urn:pid:sequence-heating-cooling:port:heating-pump:water-out> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:sequence-heating-cooling:entity:heating-pump-supply-temperature> ;
+	a <http://data.ashrae.org/standard223#Pump> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Heating loop pump" .
+<urn:pid:sequence-heating-cooling:entity:heating-return> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-heating-cooling:port:ahu:hot-water-out> , <urn:pid:sequence-heating-cooling:port:heating-pump:water-in> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-HotWater> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Pipe> .
+<urn:pid:sequence-heating-cooling:entity:heating-setpoint-block> <http://data.ashrae.org/standard223#hasInput> <urn:pid:sequence-heating-cooling:control-signal:negative-deadband:f_y> , <urn:pid:sequence-heating-cooling:entity:supply-temp-setpoint> ;
+	<http://data.ashrae.org/standard223#hasOutput> <urn:pid:sequence-heating-cooling:entity:heating-setpoint> ;
+	a <http://data.ashrae.org/standard223#Function> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "heating setpoint block" .
+<urn:pid:sequence-heating-cooling:entity:heating-setpoint> <http://data.ashrae.org/standard223#hasAspect> <http://data.ashrae.org/standard223#Aspect-Setpoint> ;
+	<http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/DEG_C> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Heating setpoint" .
+<urn:pid:sequence-heating-cooling:entity:heating-supply> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-heating-cooling:port:ahu:hot-water-in> , <urn:pid:sequence-heating-cooling:port:heating-pump:water-out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-HotWater> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Pipe> .
+<urn:pid:sequence-heating-cooling:entity:heating-valve-coil> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-heating-cooling:port:heating-coil:water-in> , <urn:pid:sequence-heating-cooling:port:heating-valve:water-out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-HotWater> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Pipe> .
+<urn:pid:sequence-heating-cooling:entity:heating-valve-command> <http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/UNITLESS> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableActuatableProperty> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Heating valve command" .
+<urn:pid:sequence-heating-cooling:entity:heating-valve> <http://data.ashrae.org/standard223#actuatedByProperty> <urn:pid:sequence-heating-cooling:entity:heating-valve-command> ;
+	<http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-heating-cooling:port:heating-valve:water-in> , <urn:pid:sequence-heating-cooling:port:heating-valve:water-out> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:sequence-heating-cooling:entity:heating-valve-command> ;
+	a <http://data.ashrae.org/standard223#TwoWayValve> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Heating valve" .
+<urn:pid:sequence-heating-cooling:entity:mixing-box> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-heating-cooling:port:mixing-box:mixed-out> , <urn:pid:sequence-heating-cooling:port:mixing-box:outside-in> , <urn:pid:sequence-heating-cooling:port:mixing-box:return-in> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Junction> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Mixing box junction" .
+<urn:pid:sequence-heating-cooling:entity:negative-deadband> <http://data.ashrae.org/standard223#hasInput> <urn:pid:sequence-heating-cooling:control-signal:half-deadband:f_y> ;
+	<http://data.ashrae.org/standard223#hasOutput> <urn:pid:sequence-heating-cooling:control-signal:negative-deadband:f_y> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:sequence-heating-cooling:control-signal:negative-deadband:f_y> ;
+	a <http://data.ashrae.org/standard223#Function> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "negative deadband" .
+<urn:pid:sequence-heating-cooling:entity:outdoor-air-damper> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-heating-cooling:port:outdoor-air-damper:air-in> , <urn:pid:sequence-heating-cooling:port:outdoor-air-damper:air-out> ;
+	a <http://data.ashrae.org/standard223#Damper> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Outdoor air damper" .
+<urn:pid:sequence-heating-cooling:entity:return-air-damper> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-heating-cooling:port:return-air-damper:air-in> , <urn:pid:sequence-heating-cooling:port:return-air-damper:air-out> ;
+	a <http://data.ashrae.org/standard223#Damper> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Return air damper" .
+<urn:pid:sequence-heating-cooling:entity:sat-deadband> <http://data.ashrae.org/standard223#hasValue> "1"^^<http://www.w3.org/2001/XMLSchema#double> ;
+	<http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/TemperatureDifference> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/DEG_C> ;
+	<http://qudt.org/schema/qudt/isDeltaQuantity> true ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Sat deadband" .
+<urn:pid:sequence-heating-cooling:entity:sensor> <http://data.ashrae.org/standard223#hasObservationLocation> <urn:pid:sequence-heating-cooling:port:ahu:supply-air-out> ;
+	<http://data.ashrae.org/standard223#observes> <urn:pid:sequence-heating-cooling:entity:supply-temp> ;
+	a <http://data.ashrae.org/standard223#TemperatureSensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply air temperature sensor" .
+<urn:pid:sequence-heating-cooling:entity:supply-temp-setpoint> <http://data.ashrae.org/standard223#hasAspect> <http://data.ashrae.org/standard223#Aspect-Setpoint> ;
+	<http://data.ashrae.org/standard223#hasValue> "13"^^<http://www.w3.org/2001/XMLSchema#double> ;
+	<http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/DEG_C> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply air temperature setpoint" .
+<urn:pid:sequence-heating-cooling:entity:supply-temp> <http://data.ashrae.org/standard223#hasDeadband> <urn:pid:sequence-heating-cooling:entity:sat-deadband> ;
+	<http://data.ashrae.org/standard223#hasSetpoint> <urn:pid:sequence-heating-cooling:entity:supply-temp-setpoint> ;
+	<http://data.ashrae.org/standard223#ofMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/DEG_C> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableObservableProperty> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply air temperature" .
+<urn:pid:sequence-heating-cooling:entity:valve> <http://data.ashrae.org/standard223#actuatedByProperty> <urn:pid:sequence-heating-cooling:entity:cooling-valve-command> ;
+	<http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-heating-cooling:port:valve:water-in> , <urn:pid:sequence-heating-cooling:port:valve:water-out> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:sequence-heating-cooling:entity:cooling-valve-command> ;
+	a <http://data.ashrae.org/standard223#TwoWayValve> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "CHW valve" .
+<urn:pid:sequence-heating-cooling:entity:vav-damper> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-heating-cooling:port:vav-damper:air-in> , <urn:pid:sequence-heating-cooling:port:vav-damper:air-out> ;
+	a <http://data.ashrae.org/standard223#Damper> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "VAV internal damper" .
+<urn:pid:sequence-heating-cooling:entity:vav> <http://data.ashrae.org/standard223#contains> <urn:pid:sequence-heating-cooling:entity:vav-damper> ;
+	<http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-heating-cooling:port:vav:air-in> , <urn:pid:sequence-heating-cooling:port:vav:air-out> ;
+	a <http://data.ashrae.org/standard223#SingleDuctTerminal> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "VAV box" .
+<urn:pid:sequence-heating-cooling:entity:zone-1> <http://data.ashrae.org/standard223#encloses> <urn:pid:sequence-heating-cooling:entity:zone-air-space> ;
+	a <http://data.ashrae.org/standard223#PhysicalSpace> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Office zone" .
+<urn:pid:sequence-heating-cooling:entity:zone-air-space-zone> <http://data.ashrae.org/standard223#hasDomain> <http://data.ashrae.org/standard223#Domain-HVAC> ;
+	<http://data.ashrae.org/standard223#hasDomainSpace> <urn:pid:sequence-heating-cooling:entity:zone-air-space> ;
+	a <http://data.ashrae.org/standard223#Zone> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Office air domain zone" .
+<urn:pid:sequence-heating-cooling:entity:zone-air-space> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-heating-cooling:port:zone-air-space:exhaust-out> , <urn:pid:sequence-heating-cooling:port:zone-air-space:return-out> , <urn:pid:sequence-heating-cooling:port:zone-air-space:supply-in> ;
+	<http://data.ashrae.org/standard223#hasDomain> <http://data.ashrae.org/standard223#Domain-HVAC> ;
+	<http://data.ashrae.org/standard223#hasOptionalConnectionPoint> <urn:pid:sequence-heating-cooling:port:zone-air-space:exhaust-out> ;
+	a <http://data.ashrae.org/standard223#DomainSpace> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Office air domain" .
+<urn:pid:sequence-heating-cooling:port:ahu:chilled-water-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:ahu:chilled-water-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:ahu:hot-water-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-HotWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:ahu:hot-water-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-HotWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:ahu:outdoor-air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-OutdoorAirIntake> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:ahu:return-air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Return> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:ahu:supply-air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:sequence-heating-cooling:entity:supply-temp> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Supply> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:chw-pump:water-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:chw-pump:water-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:coil:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:coil:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:coil:water-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:coil:water-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:sequence-heating-cooling:port:ahu:chilled-water-out> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:fan:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:fan:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Supply> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:sequence-heating-cooling:port:ahu:supply-air-out> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:filter:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:filter:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:heating-coil:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:heating-coil:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:heating-coil:water-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-HotWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:heating-coil:water-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-HotWater> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:sequence-heating-cooling:port:ahu:hot-water-out> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:heating-pump:water-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-HotWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:heating-pump:water-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-HotWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:heating-valve:water-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-HotWater> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:sequence-heating-cooling:port:ahu:hot-water-in> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:heating-valve:water-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-HotWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:mixing-box:mixed-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:mixing-box:outside-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:mixing-box:return-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:outdoor-air-damper:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-OutdoorAirIntake> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:sequence-heating-cooling:port:ahu:outdoor-air-in> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:outdoor-air-damper:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:return-air-damper:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Return> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:sequence-heating-cooling:port:ahu:return-air-in> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:return-air-damper:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:valve:water-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:sequence-heating-cooling:port:ahu:chilled-water-in> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:valve:water-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:vav-damper:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:sequence-heating-cooling:port:vav:air-in> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:vav-damper:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:sequence-heating-cooling:port:vav:air-out> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:vav:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:vav:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:zone-air-space:exhaust-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Exhaust> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:zone-air-space:return-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:port:zone-air-space:supply-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-heating-cooling:system> <http://data.ashrae.org/standard223#hasBoundaryConnectionPoint> <urn:pid:sequence-heating-cooling:port:ahu:outdoor-air-in> ;
+	<http://data.ashrae.org/standard223#hasMember> <urn:pid:sequence-heating-cooling:entity:ahu> , <urn:pid:sequence-heating-cooling:entity:chw-pump> , <urn:pid:sequence-heating-cooling:entity:heating-pump> , <urn:pid:sequence-heating-cooling:entity:vav> ;
+	a <http://data.ashrae.org/standard223#System> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Heating and cooling valve sequencing" .

@@ -1,3 +1,4 @@
+use crate::semantic_messages::semantic_message;
 use pid_model::{Diagnostic, ProjectDocument, Severity};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -34,11 +35,21 @@ pub struct GeneratedArtifacts {
     pub fdd: Option<s223_fdd::RuleSet>,
     /// Executable control exports.
     pub cdl: Option<CdlArtifact>,
+    /// Per-layer source resources, context, coverage and failures.
+    pub layers: Vec<crate::LayerManifest>,
+    /// Joined source-IRI uses across all generated layers.
+    pub lineage: Vec<crate::LineageEntry>,
+    /// Pure S223 stage followed by measured context deltas.
+    pub stages: Vec<crate::GenerationStage>,
 }
 /// Simulation result envelope.
 #[derive(Clone, Debug, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct SimulationEnvelope {
+    /// Exact requirements and context for this submitted physical run.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub manifest: Option<crate::LayerManifest>,
     /// Property-bound trace data ready for generated graphics and FDD evaluation.
     pub series: Vec<s223_fdd::PointSeries>,
     /// Physical trace, absent on invalid topology/input.
@@ -49,18 +60,24 @@ pub struct SimulationEnvelope {
     pub semantic: Option<s223_shacl::SemanticReport>,
     /// Honest conformance profile for the project graph.
     pub semantic_conformance: String,
+    /// Known injected physical faults; distinct from detected APAR alarms.
+    pub injected_faults: Vec<crate::InjectedFault>,
 }
-fn project(input: &str) -> Result<(ProjectDocument, s223_rdf::Graph), Vec<Diagnostic>> {
+fn project(
+    input: &str,
+) -> Result<(ProjectDocument, s223_rdf::Graph, Vec<Diagnostic>), Vec<Diagnostic>> {
     let document = pid_model::parse(input).map_err(|message| {
         vec![Diagnostic {
+            layer: None,
             code: "InvalidProject".into(),
             severity: Severity::Error,
             message,
             targets: vec![],
         }]
     })?;
-    let graph = pid_model::compile(&document)?;
-    Ok((document, graph))
+    let (document, diagnostics) = crate::project_refresh::refresh(document);
+    let graph = pid_model::compile_layers(&document)?;
+    Ok((document, graph, diagnostics))
 }
 
 pub(crate) fn conformance_label(report: &s223_shacl::SemanticReport) -> &'static str {
@@ -76,7 +93,7 @@ pub(crate) fn conformance_label(report: &s223_shacl::SemanticReport) -> &'static
 }
 
 pub(crate) fn semantic_diagnostics(
-    document: &ProjectDocument,
+    _document: &ProjectDocument,
     report: &s223_shacl::SemanticReport,
 ) -> Vec<Diagnostic> {
     let mut diagnostics = report
@@ -95,36 +112,33 @@ pub(crate) fn semantic_diagnostics(
                 "warning" => Severity::Warning,
                 _ => Severity::Info,
             };
-            let mut targets = Vec::new();
-            localize_target(
-                &format!("urn:pid:{}:entity:", document.project.id),
-                &issue.focus,
-                &mut targets,
-            );
-            localize_target(
-                &format!("urn:pid:{}:port:", document.project.id),
-                &issue.focus,
-                &mut targets,
-            );
+            let focus = issue.focus.trim_start_matches('<').trim_end_matches('>');
+            let mut targets = if focus.is_empty() {
+                vec![]
+            } else {
+                vec![focus.to_string()]
+            };
             targets.sort();
             targets.dedup();
             Diagnostic {
+                layer: None,
                 code: issue.code.clone(),
                 severity,
-                message: format!("{} [{}]", issue.message, issue.component),
+                message: semantic_message(issue),
                 targets,
             }
         })
         .collect::<Vec<_>>();
     if !report.complete {
         diagnostics.push(Diagnostic {
+            layer: None,
             code: "SemanticIncomplete".into(),
             severity: Severity::Error,
             message: "Official semantic evaluation did not complete".into(),
             targets: vec![],
         });
     } else if !report.applicable {
-        diagnostics.push(Diagnostic {code:"NoApplicableShapes".into(),severity:Severity::Warning,message:"No supported typed S223 model was identified. Applicable imported constraints still ran; an empty report does not establish a building model.".into(),targets:vec![]});
+        diagnostics.push(Diagnostic {layer: None,code:"NoApplicableShapes".into(),severity:Severity::Warning,message:"No supported typed S223 model was identified. Applicable imported constraints still ran; an empty report does not establish a building model.".into(),targets:vec![]});
     }
     diagnostics
 }
@@ -162,7 +176,7 @@ pub(crate) fn semantic_diagnostics_for_rdf(
 ) -> Vec<serde_json::Value> {
     let mut diagnostics = report.issues.iter().map(|issue| {
         let severity = match issue.severity.rsplit(['#', '/']).next().unwrap_or(&issue.severity).to_ascii_lowercase().as_str() { "violation" | "error" => "error", "warning" => "warning", _ => "info" };
-        serde_json::json!({"code":issue.code,"severity":severity,"message":issue.message,"targets":[],"focus":issue.focus,"path":issue.path,"value":issue.value,"component":issue.component})
+        serde_json::json!({"code":issue.code,"severity":severity,"message":semantic_message(issue),"targets":[issue.focus.trim_start_matches('<').trim_end_matches('>')],"focus":issue.focus,"path":issue.path,"value":issue.value,"component":issue.component})
     }).collect::<Vec<_>>();
     if !report.complete {
         diagnostics.push(serde_json::json!({"code":"SemanticIncomplete","severity":"error","message":"Official semantic evaluation did not complete","targets":[]}));
@@ -172,43 +186,6 @@ pub(crate) fn semantic_diagnostics_for_rdf(
     diagnostics
 }
 
-fn localize_target(prefix: &str, target: &str, targets: &mut Vec<String>) {
-    let target = target
-        .strip_prefix('<')
-        .and_then(|value| value.strip_suffix('>'))
-        .unwrap_or(target);
-    if let Some(local) = target.strip_prefix(prefix) {
-        targets.push(if prefix.contains(":port:") {
-            local.split(':').next().unwrap_or(local).to_string()
-        } else {
-            local.to_string()
-        });
-    }
-}
-fn artifact<T>(value: Result<T, Vec<Diagnostic>>, diagnostics: &mut Vec<Diagnostic>) -> Option<T> {
-    match value {
-        Ok(value) => Some(value),
-        Err(errors) => {
-            diagnostics.extend(errors);
-            None
-        }
-    }
-}
-fn local_targets(document: &ProjectDocument, diagnostics: &mut [Diagnostic]) {
-    let entity = format!("urn:pid:{}:entity:", document.project.id);
-    let port = format!("urn:pid:{}:port:", document.project.id);
-    for diagnostic in diagnostics {
-        for target in &mut diagnostic.targets {
-            if let Some(local) = target.strip_prefix(&entity) {
-                *target = local.to_string();
-            } else if let Some(local) = target.strip_prefix(&port) {
-                *target = local.split(':').next().unwrap_or(local).to_string();
-            }
-        }
-        diagnostic.targets.sort();
-        diagnostic.targets.dedup();
-    }
-}
 fn encode(value: &impl Serialize) -> String {
     serde_json::to_string(value).expect("artifact serializes")
 }
@@ -218,113 +195,33 @@ fn encode(value: &impl Serialize) -> String {
 /// available. This function does not assert official ontology conformance.
 #[wasm_bindgen]
 pub fn generate_artifacts(input: &str) -> String {
-    let (document, graph) = match project(input) {
+    let (document, graph, refresh_diagnostics) = match project(input) {
         Ok(value) => value,
-        Err(diagnostics) => {
-            return encode(&GeneratedArtifacts {
-                diagnostics,
-                semantic: None,
-                semantic_conformance: "incomplete".into(),
-                brick: None,
-                scene: None,
-                svg: None,
-                fdd: None,
-                cdl: None,
-            })
-        }
+        Err(diagnostics) => return encode(&crate::graph_api::empty(diagnostics)),
     };
-    let semantic =
-        match s223_shacl::Engine::official().and_then(|engine| engine.validate_infer(&graph)) {
-            Ok(report) => report,
-            Err(error) => {
-                return encode(&GeneratedArtifacts {
-                    diagnostics: vec![Diagnostic {
-                        code: "SemanticEngineFailure".into(),
-                        severity: Severity::Error,
-                        message: error.to_string(),
-                        targets: vec![],
-                    }],
-                    semantic: None,
-                    semantic_conformance: "incomplete".into(),
-                    brick: None,
-                    scene: None,
-                    svg: None,
-                    fdd: None,
-                    cdl: None,
-                })
+    let (graph, semantic) = match crate::prepared_model::prepare(&graph) {
+        Ok(value) => value,
+        Err(error) => return encode(&crate::graph_api::empty(vec![error])),
+    };
+    let mut output = crate::graph_api::artifacts(&graph, semantic, None);
+    output.diagnostics.extend(refresh_diagnostics);
+    for mut diagnostic in pid_model::validate(&document)
+        .into_iter()
+        .filter(|d| pid_model::control_context_error(&d.code))
+    {
+        for target in &mut diagnostic.targets {
+            if document.function_blocks.iter().any(|f| f.id == *target)
+                || document.properties.iter().any(|p| p.id == *target)
+            {
+                *target = pid_model::resource_iri(&document, target);
             }
-        };
-    let semantic_diagnostics = semantic_diagnostics(&document, &semantic);
-    if !semantic_report_usable(&semantic)
-        || semantic_diagnostics
-            .iter()
-            .any(|diagnostic| diagnostic.severity == Severity::Error)
-    {
-        return encode(&GeneratedArtifacts {
-            diagnostics: semantic_diagnostics,
-            semantic_conformance: conformance_label(&semantic).into(),
-            semantic: Some(semantic),
-            brick: None,
-            scene: None,
-            svg: None,
-            fdd: None,
-            cdl: None,
-        });
-    }
-    let graph = match s223_rdf::Graph::new()
-        .and_then(|graph| graph.load_turtle(&semantic.model_turtle).map(|_| graph))
-    {
-        Ok(graph) => graph,
-        Err(error) => {
-            return encode(&GeneratedArtifacts {
-                diagnostics: vec![Diagnostic {
-                    code: "InferredGraphParseFailure".into(),
-                    severity: Severity::Error,
-                    message: error.to_string(),
-                    targets: vec![],
-                }],
-                semantic_conformance: conformance_label(&semantic).into(),
-                semantic: Some(semantic),
-                brick: None,
-                scene: None,
-                svg: None,
-                fdd: None,
-                cdl: None,
-            })
         }
-    };
-    let mut diagnostics = semantic_diagnostics;
-    let mut brick = artifact(brick_view::generate(&graph, &document), &mut diagnostics);
-    let mut scene = artifact(s223_graphics::generate(&graph, &document), &mut diagnostics);
-    let svg = scene.as_ref().map(s223_graphics::to_svg);
-    let mut fdd = artifact(s223_fdd::generate(&graph, &document), &mut diagnostics);
-    let cdl = artifact(s223_cdl::generate(&graph, &document), &mut diagnostics).map(|control| {
-        CdlArtifact {
-            cxf_json: control.cxf_json,
-            modelica: control.modelica,
-            bindings: control.bindings,
+        if !output.diagnostics.contains(&diagnostic) {
+            output.diagnostics.push(diagnostic);
         }
-    });
-    local_targets(&document, &mut diagnostics);
-    if let Some(artifact) = &mut brick {
-        local_targets(&document, &mut artifact.diagnostics);
     }
-    if let Some(artifact) = &mut scene {
-        local_targets(&document, &mut artifact.diagnostics);
-    }
-    if let Some(artifact) = &mut fdd {
-        local_targets(&document, &mut artifact.diagnostics);
-    }
-    encode(&GeneratedArtifacts {
-        diagnostics,
-        semantic_conformance: conformance_label(&semantic).into(),
-        semantic: Some(semantic),
-        brick,
-        scene,
-        svg,
-        fdd,
-        cdl,
-    })
+    crate::project_refresh::qualify(&document, &mut output.diagnostics);
+    encode(&output)
 }
 
 /// Evaluate caller-provided bound fault rules against timestamped property series.
@@ -343,135 +240,42 @@ pub fn evaluate_fdd(rules_json: &str, series_json: &str) -> String {
 pub fn simulate_project(input: &str, request_json: &str) -> String {
     let document = match pid_model::parse(input) {
         Ok(document) => document,
-        Err(message) => {
-            return serde_json::json!({"result":null,"series":[],"diagnostics":[super::error(message)],"semantic":null,"semanticConformance":"incomplete"})
-                .to_string()
-        }
+        Err(message) => return serde_json::json!({"result":null,"series":[],"diagnostics":[super::error(message)],"semantic":null,"semanticConformance":"incomplete","injectedFaults":[]}).to_string(),
     };
-    let asserted_graph = match pid_model::compile(&document) {
-        Ok(graph) => graph,
-        Err(diagnostics) => {
-            return encode(&SimulationEnvelope {
-                result: None,
-                series: vec![],
-                diagnostics,
-                semantic: None,
-                semantic_conformance: "incomplete".into(),
-            })
-        }
-    };
-    let semantic = match s223_shacl::Engine::official()
-        .and_then(|engine| engine.validate_infer(&asserted_graph))
-    {
-        Ok(report) => report,
-        Err(error) => {
-            return encode(&SimulationEnvelope {
-                result: None,
-                series: vec![],
-                diagnostics: vec![Diagnostic {
-                    code: "SemanticEngineFailure".into(),
-                    severity: Severity::Error,
-                    message: error.to_string(),
-                    targets: vec![],
-                }],
-                semantic: None,
-                semantic_conformance: "incomplete".into(),
-            })
-        }
-    };
-    let semantic_errors = semantic_diagnostics(&document, &semantic);
-    if !semantic_report_usable(&semantic)
-        || semantic_errors
-            .iter()
-            .any(|item| item.severity == Severity::Error)
-    {
+    let (document, refresh_diagnostics) = crate::project_refresh::refresh(document);
+    if !refresh_diagnostics.is_empty() {
         return encode(&SimulationEnvelope {
+            manifest: None,
             result: None,
             series: vec![],
-            diagnostics: semantic_errors,
-            semantic_conformance: conformance_label(&semantic).into(),
-            semantic: Some(semantic),
+            diagnostics: refresh_diagnostics,
+            semantic: None,
+            semantic_conformance: "incomplete".into(),
+            injected_faults: vec![],
         });
     }
-    let inferred_graph = match s223_rdf::Graph::new()
-        .and_then(|graph| graph.load_turtle(&semantic.model_turtle).map(|_| graph))
-    {
-        Ok(graph) => graph,
-        Err(error) => {
-            return encode(&SimulationEnvelope {
-                result: None,
-                series: vec![],
-                diagnostics: vec![Diagnostic {
-                    code: "InferredGraphParseFailure".into(),
-                    severity: Severity::Error,
-                    message: error.to_string(),
-                    targets: vec![],
-                }],
-                semantic_conformance: conformance_label(&semantic).into(),
-                semantic: Some(semantic),
-            })
-        }
-    };
-    let request = match serde_json::from_str::<s223_plant_sim::SimulationRequest>(request_json) {
-        Ok(request) => request,
-        Err(message) => {
-            let status = conformance_label(&semantic);
-            return serde_json::json!({"result":null,"series":[],"diagnostics":[super::error(message.to_string())],"semantic":semantic,"semanticConformance":status}).to_string();
-        }
-    };
-    match s223_plant_sim::simulate_validated(&document, &inferred_graph, request) {
-        Ok(result) => {
-            let series = trace_series(&document, &result);
-            encode(&SimulationEnvelope {
-                result: Some(result),
-                diagnostics: vec![],
-                series,
-                semantic_conformance: conformance_label(&semantic).into(),
-                semantic: Some(semantic),
-            })
-        }
+    match pid_model::compile_layers(&document).and_then(|graph| {
+        graph.to_trig().map_err(|e| {
+            vec![Diagnostic {
+                layer: None,
+                code: "RdfError".into(),
+                severity: Severity::Error,
+                message: e.to_string(),
+                targets: vec![],
+            }]
+        })
+    }) {
+        Ok(dataset) => crate::graph_api::simulate_from_graph(&dataset, request_json),
         Err(diagnostics) => encode(&SimulationEnvelope {
+            manifest: None,
             result: None,
-            diagnostics,
             series: vec![],
-            semantic_conformance: conformance_label(&semantic).into(),
-            semantic: Some(semantic),
+            diagnostics,
+            semantic: None,
+            semantic_conformance: "incomplete".into(),
+            injected_faults: vec![],
         }),
     }
 }
 
-fn trace_series(
-    document: &ProjectDocument,
-    result: &s223_plant_sim::SimulationResult,
-) -> Vec<s223_fdd::PointSeries> {
-    let mut series = result
-        .property_metadata
-        .iter()
-        .map(|property| {
-            let samples = result
-                .samples
-                .iter()
-                .filter_map(|sample| {
-                    sample
-                        .property_values
-                        .get(&property.property_id)
-                        .map(|value| s223_fdd::Sample {
-                            timestamp: sample.time_seconds.round() as i64,
-                            value: *value,
-                        })
-                })
-                .collect();
-            s223_fdd::PointSeries {
-                property_id: format!(
-                    "urn:pid:{}:entity:{}",
-                    document.project.id, property.property_id
-                ),
-                unit_iri: property.unit.clone(),
-                samples,
-            }
-        })
-        .collect::<Vec<_>>();
-    series.sort_by(|a, b| a.property_id.cmp(&b.property_id));
-    series.dedup_by(|a, b| a.property_id == b.property_id);
-    series
-}
+pub(crate) use crate::trace_series::trace_series;

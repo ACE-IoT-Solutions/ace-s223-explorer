@@ -7,6 +7,8 @@ fn reference() -> ProjectDocument {
 }
 fn request() -> SimulationRequest {
     SimulationRequest {
+        faults: None,
+        occupied: None,
         duration_seconds: 900.0,
         timestep_seconds: 15.0,
         outdoor_air_c: 28.0,
@@ -113,8 +115,28 @@ fn prefixed(mut p: ProjectDocument, prefix: &str) -> ProjectDocument {
             *space = ids[space].clone()
         }
     }
+    let remap_resource = |key: &str| -> String {
+        if let Some((owner, port)) = key.split_once(':') {
+            if let Some(id) = ids.get(owner) {
+                return format!("{id}:{port}");
+            }
+        }
+        ids.get(key)
+            .or_else(|| links.get(key))
+            .or_else(|| zones.get(key))
+            .or_else(|| systems.get(key))
+            .cloned()
+            .unwrap_or_else(|| key.into())
+    };
     for x in &mut p.properties {
         x.id = props[&x.id].clone();
+        x.owner = remap_resource(&x.owner);
+        if let Some(id) = x.setpoint.as_mut() {
+            *id = props[id].clone();
+        }
+        if let Some(id) = x.deadband.as_mut() {
+            *id = props[id].clone();
+        }
         if let Some(id) = ids.get(&x.owner).or_else(|| systems.get(&x.owner)) {
             x.owner = id.clone()
         } else if let Some(id) = zones.get(&x.owner) {
@@ -122,6 +144,12 @@ fn prefixed(mut p: ProjectDocument, prefix: &str) -> ProjectDocument {
         }
     }
     for x in &mut p.sensors {
+        if let Some(location) = x.observation_location.as_mut() {
+            *location = remap_resource(location);
+        }
+        if let Some(location) = x.reference_location.as_mut() {
+            *location = remap_resource(location);
+        }
         x.id = format!("{prefix}-{}", x.id);
         x.equipment = ids
             .get(&x.equipment)

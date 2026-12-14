@@ -1,0 +1,36 @@
+import {expect,test} from '@playwright/test';
+test.setTimeout(180000);
+test('instrumented APAR runs healthy and selected physical fault without JSON edits',async({page},info)=>{
+ await page.setViewportSize({width:1600,height:1000});await page.goto('./#editor');
+ await expect(page.locator('.native-editor-status')).toHaveText('Editor ready',{timeout:60000});
+ await page.getByRole('combobox',{name:'Load authored example',exact:true}).selectOption('apar-air-handling-system');
+ await expect(page.getByRole('status').filter({hasText:'Authored example loaded'})).toBeVisible({timeout:60000});
+ await page.goto('./#generated');
+ const results=page.getByRole('region',{name:'APAR results',exact:true});
+ await expect(results).toContainText('0 faults reported',{timeout:120000});
+ expect(await results.locator('li').filter({hasText:'Applicable'}).count()).toBeGreaterThan(0);
+ const graphic=page.getByRole('img',{name:'Equipment operator display with sampled values',exact:true});
+ await expect(graphic).toBeVisible();await expect(page.locator('.binding-list [data-quality="good"]').first()).toBeVisible();
+ await expect(page.locator('.trend-chart').first()).toContainText('Time (s)');
+ await page.getByRole('combobox',{name:'APAR parameter set',exact:true}).selectOption('native');await page.getByRole('button',{name:'Load APAR parameters',exact:true}).click();await page.getByText('APAR evaluation parameters',{exact:true}).click();await expect(page.getByLabel('APAR parameters JSON',{exact:true})).toHaveValue('{}');await page.getByRole('combobox',{name:'APAR parameter set',exact:true}).selectOption('tutorial');expect(JSON.parse(await page.getByLabel('APAR parameters JSON',{exact:true}).inputValue()).ruleDelaySeconds).toBe(120);await page.getByRole('combobox',{name:'APAR parameter set',exact:true}).selectOption('physical');await page.getByRole('button',{name:'Load APAR parameters',exact:true}).click();
+ const target=page.getByRole('combobox',{name:'Fault target',exact:true});
+ const valve=target.locator('option').filter({hasText:/CHW valve/}).first();
+ await target.selectOption((await valve.getAttribute('value'))!);
+ await page.getByRole('spinbutton',{name:/^Fault value/}).fill('0.5');await page.getByRole('button',{name:'Run selected fault',exact:true}).click();
+ await expect(results.locator('li.fault').filter({hasText:'Rule 19'})).toBeVisible({timeout:120000});
+ await page.locator('.graphics-panel').screenshot({path:info.outputPath('faulted-operator.png')});
+ await page.getByRole('button',{name:'Run healthy comparison',exact:true}).click();
+ await expect(results).toContainText('0 faults reported',{timeout:120000});
+ await page.getByRole('button',{name:'Symbols only',exact:true}).click();
+ await expect(page.getByRole('img',{name:'Generated process and instrumentation diagram',exact:true})).toBeVisible();
+ await expect(page.getByLabel('Model Turtle graph',{exact:true})).toContainText('@prefix');
+ await page.getByText('View inferred RDF',{exact:true}).click();await expect(page.getByLabel('Inferred RDF graph',{exact:true})).toContainText('@prefix');await page.getByText('View SHACL report',{exact:true}).click();await expect(page.getByLabel('SHACL validation report',{exact:true})).toContainText('ValidationReport');
+});
+test('unsupported physical examples are identified before simulation',async({page})=>{
+ await page.goto('./#editor');await expect(page.locator('.native-editor-status')).toHaveText('Editor ready',{timeout:60000});
+ await page.getByRole('combobox',{name:'Load authored example',exact:true}).selectOption('chilled-water-plant');
+ await expect(page.getByRole('status').filter({hasText:'Authored example loaded'})).toBeVisible({timeout:60000});
+ await page.goto('./#generated');
+ await expect(page.getByRole('region',{name:'Physical fault experiment'})).toContainText('physical plant is not supported',{timeout:60000});
+ await expect(page.getByRole('button',{name:'Run healthy comparison',exact:true})).toBeDisabled();
+});

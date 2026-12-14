@@ -1,0 +1,196 @@
+    Finished `release` profile [optimized] target(s) in 0.22s
+     Running unittests src/lib.rs (target/release/build/s223-shacl/824dccebc89f0436/out/s223_shacl-824dccebc89f0436)
+
+running 1 test
+SEMANTIC_PHASE official_shapes 223225us
+SEMANTIC_PHASE parse_model 21084us
+SEMANTIC_PHASE session_inference 507147us
+SEMANTIC_PHASE validation_report 794383us
+SEMANTIC_RESULT conforms=true findings=0
+SEMANTIC_PHASE drop_session 5379us
+profile: storage: 0 Store build(s), 1 source build(s) / 141904 row(s), 1 dataset build(s), 11279 encoded row(s), 706 committed row(s), 12 index build(s) / 3848128 byte(s), 0 declined
+profile: storage time: 3286 µs access catalog, 55734 µs shared source encode, 9755 µs session encode, 498 µs across 4 commit batch(es)
+profile: primary pair buffers: 1614944 source byte(s), 113528 session byte(s)
+profile: graph materialization: 0 union build(s) / 0 row(s), 0 compatibility projection(s) / 0 row(s)
+profile: index: source reverse <http://www.w3.org/2000/01/rdf-schema#subClassOf>: compiled demand, 962 row(s), 7696 estimated byte(s), 7696 allocated byte(s), 67108864 byte budget, 21 µs build, built
+profile: index: session reverse <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>: compiled demand, 3178 row(s), 25424 estimated byte(s), 25424 allocated byte(s), 33554432 byte budget, 67 µs build, built
+profile: index: source reverse <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>: compiled demand, 15102 row(s), 120816 estimated byte(s), 120816 allocated byte(s), 67108864 byte budget, 290 µs build, built
+profile: index: session subject: compiled demand, 11279 row(s), 135348 estimated byte(s), 135348 allocated byte(s), 33554432 byte budget, 1419 µs build, built
+profile: index: source subject: compiled demand, 141904 row(s), 1702848 estimated byte(s), 1702848 allocated byte(s), 67108864 byte budget, 4915 µs build, built
+profile: index: session object: compiled demand, 11279 row(s), 135348 estimated byte(s), 135348 allocated byte(s), 33554432 byte budget, 266 µs build, built
+profile: index: source object: compiled demand, 141904 row(s), 1702848 estimated byte(s), 1702848 allocated byte(s), 67108864 byte budget, 4111 µs build, built
+profile: index: session reverse <http://data.ashrae.org/standard223#hasProperty>: compiled demand, 979 row(s), 7832 estimated byte(s), 7832 allocated byte(s), 33554432 byte budget, 12 µs build, built
+profile: index: session reverse <http://data.ashrae.org/standard223#isConnectionPointOf>: compiled demand, 72 row(s), 576 estimated byte(s), 576 allocated byte(s), 33554432 byte budget, 3 µs build, built
+profile: index: session reverse <http://data.ashrae.org/standard223#hasConnectionPoint>: compiled demand, 72 row(s), 576 estimated byte(s), 576 allocated byte(s), 33554432 byte budget, 3 µs build, built
+profile: index: session reverse <http://data.ashrae.org/standard223#hasOutput>: compiled demand, 929 row(s), 7432 estimated byte(s), 7432 allocated byte(s), 33554432 byte budget, 13 µs build, built
+profile: index: source reverse <http://qudt.org/schema/qudt/deprecated>: compiled demand, 173 row(s), 1384 estimated byte(s), 1384 allocated byte(s), 67108864 byte budget, 0 µs build, built
+profile: scan: source ---: 4 call(s), 567616 candidate row(s)
+profile: scan: source S--: 53811 call(s), 50238 candidate row(s)
+profile: scan: source -P-: 4660 call(s), 44580 candidate row(s)
+profile: scan: source SP-: 798643 call(s), 789116 candidate row(s)
+profile: scan: source --O: 72116 call(s), 154846 candidate row(s)
+profile: scan: source -PO: 17337 call(s), 147194 candidate row(s)
+profile: scan: session ---: 4 call(s), 47234 candidate row(s)
+profile: scan: session S--: 53811 call(s), 128099 candidate row(s)
+profile: scan: session -P-: 4660 call(s), 11150 candidate row(s)
+profile: scan: session SP-: 798643 call(s), 270268 candidate row(s)
+profile: scan: session --O: 72116 call(s), 27510 candidate row(s)
+profile: scan: session -PO: 17337 call(s), 50384 candidate row(s)
+profile: scan: session SPO: 523822 call(s), 31794 candidate row(s)
+profile: reach cache: 92110 hit(s), 226 miss(es), 226 insertion(s), 0 declined result id(s)
+profile: 52 distinct shape(s)/rule(s)
+  rule[1]: 2 call(s), 306851µs total, 153425µs avg
+  rule[34]: 2 call(s), 80965µs total, 40482µs avg
+  rule[37]: 4 call(s), 7666µs total, 1916µs avg
+  rule[35]: 4 call(s), 7411µs total, 1852µs avg
+  rule[31]: 2 call(s), 1724µs total, 862µs avg
+  rule[36]: 2 call(s), 1612µs total, 806µs avg
+  rule[5]: 3 call(s), 413µs total, 137µs avg
+  rule[32]: 2 call(s), 397µs total, 198µs avg
+  rule[33]: 2 call(s), 390µs total, 195µs avg
+  rule[7]: 3 call(s), 228µs total, 76µs avg
+  rule[19]: 2 call(s), 214µs total, 107µs avg
+  rule[3]: 3 call(s), 197µs total, 65µs avg
+  rule[10]: 3 call(s), 189µs total, 63µs avg
+  rule[12]: 3 call(s), 179µs total, 59µs avg
+  rule[42]: 2 call(s), 151µs total, 75µs avg
+  rule[9]: 2 call(s), 138µs total, 69µs avg
+  rule[21]: 2 call(s), 134µs total, 67µs avg
+  rule[6]: 2 call(s), 129µs total, 64µs avg
+  rule[22]: 2 call(s), 120µs total, 60µs avg
+  rule[14]: 3 call(s), 118µs total, 39µs avg
+  rule[17]: 2 call(s), 117µs total, 58µs avg
+  rule[16]: 2 call(s), 116µs total, 58µs avg
+  rule[18]: 2 call(s), 102µs total, 51µs avg
+  rule[43]: 2 call(s), 101µs total, 50µs avg
+  rule[13]: 2 call(s), 100µs total, 50µs avg
+  rule[48]: 2 call(s), 97µs total, 48µs avg
+  rule[4]: 2 call(s), 95µs total, 47µs avg
+  rule[45]: 2 call(s), 94µs total, 47µs avg
+  rule[8]: 3 call(s), 90µs total, 30µs avg
+  rule[11]: 3 call(s), 83µs total, 27µs avg
+  rule[15]: 2 call(s), 73µs total, 36µs avg
+  rule[20]: 2 call(s), 73µs total, 36µs avg
+  rule[49]: 2 call(s), 70µs total, 35µs avg
+  rule[38]: 2 call(s), 61µs total, 30µs avg
+  rule[46]: 2 call(s), 56µs total, 28µs avg
+  rule[41]: 3 call(s), 31µs total, 10µs avg
+  rule[47]: 3 call(s), 16µs total, 5µs avg
+  rule[25]: 2 call(s), 6µs total, 3µs avg
+  rule[30]: 2 call(s), 5µs total, 2µs avg
+  rule[0]: 2 call(s), 0µs total, 0µs avg
+  rule[2]: 3 call(s), 0µs total, 0µs avg
+  rule[23]: 2 call(s), 0µs total, 0µs avg
+  rule[24]: 2 call(s), 0µs total, 0µs avg
+  rule[26]: 2 call(s), 0µs total, 0µs avg
+  rule[27]: 2 call(s), 0µs total, 0µs avg
+  rule[28]: 2 call(s), 0µs total, 0µs avg
+  rule[29]: 2 call(s), 0µs total, 0µs avg
+  rule[39]: 2 call(s), 0µs total, 0µs avg
+  rule[40]: 2 call(s), 0µs total, 0µs avg
+  rule[44]: 2 call(s), 0µs total, 0µs avg
+  rule[50]: 2 call(s), 0µs total, 0µs avg
+  rule[51]: 2 call(s), 0µs total, 0µs avg
+profile: shape cache: 173 evaluator(s), 236 hit(s), 958 miss(es), 19.8% hit rate
+  958 insertion(s), 0 recursion back-edge(s), 0 non-cacheable result(s)
+  peak: 112 entries, ~20877 bytes
+profile: 89 distinct SPARQL query/queries
+  [fallback] CONSTRUCT { ?this <http://www.w3.org/2000/01/rdf-schema#label> ?newLabel . } WHERE { SELECT ?localName ?localNameWithoutHash ?newLabel WHERE { BIND(REPLACE(STR: 2 call(s), 306313µs total, 153156µs avg
+  [native] SELECT ?this ?p ?o WHERE { ?this ?p ?o . FILTER(((((STRSTARTS(STR(?p), "http://qudt.org/schema/qudt") && NOT EXISTS { ?this <http://www.w3.org/1999/02/22-rdf-sy: 2124 call(s), 137241µs total, 64µs avg
+  [fallback] CONSTRUCT { ?this <http://qudt.org/schema/qudt/hasQuantityKind> ?uniqueqk . } WHERE { SELECT ?count ?this ?uniqueqk WHERE { { SELECT ?this (?2dd38418477b4805c67: 2 call(s), 80920µs total, 40460µs avg
+  [native] SELECT ?this ?p ?o WHERE { ?p <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> _:b5c7a889cbfd415f1d7de89768ef8609 . _:b5c7a889cbfd415f1d7de89768ef8609 (<http:/: 2124 call(s), 79875µs total, 37µs avg
+  [fallback] SELECT ?this WHERE { ?this ((<http://data.ashrae.org/standard223#hasConnectionPoint>)? | (<http://data.ashrae.org/standard223#connectedThrough>)?) ?junc_cp_conn: 4 call(s), 72688µs total, 18172µs avg
+  [native] CONSTRUCT { ?o ?p ?this . } WHERE { SELECT ?o ?p ?this WHERE { ?this ?p ?o .?p <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.ashrae.org/standar: 4 call(s), 7475µs total, 1868µs avg
+  [native] CONSTRUCT { ?o ?invP ?this . } WHERE { SELECT ?invP ?o ?p ?this WHERE { ?this ?p ?o .?p <http://data.ashrae.org/standard223#inverseOf> ?invP . } }: 3 call(s), 7190µs total, 2396µs avg
+  [native] SELECT ?this ?m1 ?prop ?m2 WHERE { ?this <http://data.ashrae.org/standard223#hasMedium> ?m1 .?this ?p ?prop .?prop <http://www.w3.org/1999/02/22-rdf-syntax-ns#t: 6372 call(s), 4145µs total, 0µs avg
+  [native] SELECT ?this ?cp1 ?m1 ?cp2 ?m2 WHERE { ?this <http://data.ashrae.org/standard223#cnx> ?cp1 .?cp1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> _:b49977a363d: 28 call(s), 2368µs total, 84µs avg
+  [native] SELECT ?this ?c WHERE { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?c .?c <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.ashrae.org: 2074 call(s), 2194µs total, 1µs avg
+  [native] SELECT ?this ?cp1 ?m1 ?cp2 ?m2 WHERE { ?this <http://data.ashrae.org/standard223#cnx> ?cp1 .?cp1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> _:ea31584f693: 28 call(s), 1729µs total, 61µs avg
+  [native] CONSTRUCT { ?y <http://data.ashrae.org/standard223#hasAspect> <http://data.ashrae.org/standard223#Aspect-Setpoint> . } WHERE { SELECT ?prop ?y WHERE { ?prop <ht: 2 call(s), 1683µs total, 841µs avg
+  [fallback] CONSTRUCT { ?this <http://data.ashrae.org/standard223#hasObservationLocation> ?something . } WHERE { SELECT ?count ?prop ?something ?this WHERE { { SELECT ?prop: 2 call(s), 1606µs total, 803µs avg
+  [native] SELECT ?this WHERE { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> _:cd73564f468ecf3fa8f7816823385e99 . _:cd73564f468ecf3fa8f7816823385e99 (<http://ww: 979 call(s), 1058µs total, 1µs avg
+  [native] SELECT ?this ?cp1 ?m1 ?cp2 ?m2 WHERE { ?this <http://data.ashrae.org/standard223#cnx> ?cp1 .?cp1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> _:b0989813341: 28 call(s), 888µs total, 31µs avg
+  [native] SELECT ?this ?m1 ?prop ?m2 WHERE { ?this <http://data.ashrae.org/standard223#hasMedium> ?m2 .?this ?p ?prop .?prop <http://www.w3.org/1999/02/22-rdf-syntax-ns#t: 2124 call(s), 862µs total, 0µs avg
+  [native] SELECT ?this ?cpa ?cpb ?mediuma ?mediumb WHERE { ?this <http://data.ashrae.org/standard223#hasConnectionPoint> ?cpa .?this <http://data.ashrae.org/standard223#h: 4 call(s), 799µs total, 199µs avg
+  [native] SELECT ?this WHERE { ?this <http://qudt.org/schema/qudt/hasQuantityKind> _:a8f7e676fec85c6af0d5d8154d002924 ._:a8f7e676fec85c6af0d5d8154d002924 <http://qudt.org: 576 call(s), 687µs total, 1µs avg
+  [native] CONSTRUCT { ?this <http://data.ashrae.org/standard223#connected> ?d2 . } WHERE { SELECT ?d2 ?this WHERE { ?this <http://data.ashrae.org/standard223#connectedThr: 6 call(s), 566µs total, 94µs avg
+  [native] SELECT ?this ?m2 ?cp ?m1 WHERE { ?this <http://data.ashrae.org/standard223#cnx> ?cp .?cp <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> _:c338e93c06199ab394d: 28 call(s), 460µs total, 16µs avg
+  [native] SELECT ?this ?m2 ?cp ?m1 WHERE { ?this <http://data.ashrae.org/standard223#cnx> ?cp .?cp <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> _:fc869ffdebf44c5fc89: 28 call(s), 428µs total, 15µs avg
+  [native] CONSTRUCT { ?y <http://data.ashrae.org/standard223#hasAspect> <http://data.ashrae.org/standard223#Aspect-Threshold> . } WHERE { SELECT ?prop ?y WHERE { ?prop <h: 2 call(s), 360µs total, 180µs avg
+  [native] CONSTRUCT { ?y <http://data.ashrae.org/standard223#hasAspect> <http://data.ashrae.org/standard223#Aspect-Deadband> . } WHERE { SELECT ?prop ?y WHERE { ?prop <ht: 2 call(s), 354µs total, 177µs avg
+  [native] SELECT ?this ?cp1 ?m1 ?cp2 ?m2 WHERE { ?this <http://data.ashrae.org/standard223#cnx> ?cp1 .?cp1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> _:d42a479ec17: 3 call(s), 344µs total, 114µs avg
+  [native] SELECT ?this ?otherC WHERE { ?this <http://data.ashrae.org/standard223#connected> ?otherC . FILTER(NOT EXISTS { ?this (<http://data.ashrae.org/standard223#cnx>): 43 call(s), 288µs total, 6µs avg
+  [fallback] SELECT ?s ?this ?replacementMessage WHERE { ?this <http://qudt.org/schema/qudt/deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .?s ?p ?this . OPT: 14 call(s), 222µs total, 15µs avg
+  [native] SELECT ?this ?m2 ?cp ?m1 WHERE { ?this <http://data.ashrae.org/standard223#cnx> ?cp .?cp <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> _:bcc89172d3554e3c128: 28 call(s), 221µs total, 7µs avg
+  [native] SELECT ?this ?cp1 ?m1 ?cp2 ?m2 WHERE { ?this <http://data.ashrae.org/standard223#cnx> ?cp1 .?cp1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> _:a97f542efec: 3 call(s), 217µs total, 72µs avg
+  [native] SELECT ?this ?m2 ?cp ?m1 WHERE { ?this <http://data.ashrae.org/standard223#cnx> ?cp .?cp <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> _:f8563769d690da65d84: 28 call(s), 213µs total, 7µs avg
+  [native] CONSTRUCT { ?this <http://data.ashrae.org/standard223#connectedTo> ?equipment . } WHERE { SELECT ?cp ?equipment ?this WHERE { ?this <http://data.ashrae.org/stan: 3 call(s), 210µs total, 70µs avg
+  [native] CONSTRUCT { ?this <http://data.ashrae.org/standard223#hasConnectionPoint> ?thing . } WHERE { SELECT ?thing ?this WHERE { ?this <http://data.ashrae.org/standard2: 3 call(s), 184µs total, 61µs avg
+  [native] CONSTRUCT { ?this <http://data.ashrae.org/standard223#connectedFrom> ?equipment . } WHERE { SELECT ?cp ?equipment ?this WHERE { ?this <http://data.ashrae.org/st: 3 call(s), 168µs total, 56µs avg
+  [native] SELECT ?this ?m2 ?m1 WHERE { ?this <http://data.ashrae.org/standard223#cnx> ?cp1 .?this <http://data.ashrae.org/standard223#cnx> ?cp2 .?cp1 <http://www.w3.org/1: 3 call(s), 166µs total, 55µs avg
+  [native] CONSTRUCT { ?this <http://data.ashrae.org/standard223#connected> ?thing . } WHERE { SELECT ?thing ?this WHERE { ?this <http://data.ashrae.org/standard223#connec: 6 call(s), 157µs total, 26µs avg
+  [native] SELECT DISTINCT ?this ?a ?b ?target WHERE { ?this <http://data.ashrae.org/standard223#hasMedium> ?a . ?this (<http://data.ashrae.org/standard223#mapsTo>)+ ?targ: 72 call(s), 156µs total, 2µs avg
+  [native] SELECT ?this ?setpoint ?punit ?sunit WHERE { ?this <http://qudt.org/schema/qudt/hasUnit> ?punit .?this <http://data.ashrae.org/standard223#hasSetpoint> ?setpoin: 1152 call(s), 148µs total, 0µs avg
+  [native] SELECT ?this ?subclass1 ?subclass2 WHERE { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?subclass1 .?this <http://www.w3.org/1999/02/22-rdf-syntax-ns: 72 call(s), 146µs total, 2µs avg
+  [native] SELECT ?this WHERE { ?this <http://data.ashrae.org/standard223#isConnectionPointOf> ?equipment . FILTER(((((NOT EXISTS { ?sys1 <http://data.ashrae.org/standard2: 72 call(s), 132µs total, 1µs avg
+  [native] CONSTRUCT { ?parentCp <http://data.ashrae.org/standard223#hasMedium> ?medium . } WHERE { SELECT ?connection ?cp ?medium ?parentCp ?this WHERE { ?this <http://da: 2 call(s), 126µs total, 63µs avg
+  [native] SELECT ?this ?subEquip ?type1 ?type2 WHERE { ?this (<http://data.ashrae.org/standard223#contains>)+ ?subEquip . ?this <http://www.w3.org/1999/02/22-rdf-syntax-n: 38 call(s), 123µs total, 3µs avg
+  [native] CONSTRUCT { ?this <http://data.ashrae.org/standard223#cnx> ?thing . } WHERE { SELECT ?thing ?this WHERE { ?this <http://data.ashrae.org/standard223#hasConnectio: 2 call(s), 119µs total, 59µs avg
+  [native] CONSTRUCT { ?this <http://data.ashrae.org/standard223#connectedThrough> ?connection . } WHERE { SELECT ?connection ?this WHERE { ?this <http://data.ashrae.org/s: 2 call(s), 114µs total, 57µs avg
+  [native] CONSTRUCT { ?childCp <http://data.ashrae.org/standard223#hasMedium> ?medium . } WHERE { SELECT ?childCp ?connection ?cp ?medium ?this WHERE { ?this <http://data: 2 call(s), 113µs total, 56µs avg
+  [native] CONSTRUCT { ?this <http://data.ashrae.org/standard223#connectsAt> ?thing . } WHERE { SELECT ?thing ?this WHERE { ?this <http://data.ashrae.org/standard223#cnx>: 3 call(s), 110µs total, 36µs avg
+  [native] CONSTRUCT { ?this <http://data.ashrae.org/standard223#connectsFrom> ?equipment . } WHERE { SELECT ?cp ?equipment ?this WHERE { ?this <http://data.ashrae.org/sta: 2 call(s), 107µs total, 53µs avg
+  [native] SELECT ?this ?cp1 ?m1 ?cp2 ?m2 WHERE { ?this <http://data.ashrae.org/standard223#cnx> ?cp1 .?cp1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> _:ae07be83ddc: 3 call(s), 100µs total, 33µs avg
+  [native] CONSTRUCT { ?this <http://data.ashrae.org/standard223#connectsTo> ?equipment . } WHERE { SELECT ?cp ?equipment ?this WHERE { ?this <http://data.ashrae.org/stand: 2 call(s), 96µs total, 48µs avg
+  [native] SELECT ?this ?path WHERE { ?this <http://www.w3.org/ns/shacl#property> ?propshape .?propshape <http://www.w3.org/ns/shacl#sparql> ?sparqlconstraint .?propshape: 51 call(s), 94µs total, 1µs avg
+  [native] CONSTRUCT { ?this <http://data.ashrae.org/standard223#hasElectricalPhase> ?phase . } WHERE { SELECT ?phase ?this WHERE { ?this <http://data.ashrae.org/standard2: 2 call(s), 91µs total, 45µs avg
+  [native] CONSTRUCT { ?this <http://data.ashrae.org/standard223#cnx> ?thing . } WHERE { SELECT ?thing ?this WHERE { ?this <http://data.ashrae.org/standard223#connectsAt>: 2 call(s), 91µs total, 45µs avg
+  [native] CONSTRUCT { ?this <http://data.ashrae.org/standard223#cnx> ?thing . } WHERE { SELECT ?thing ?this WHERE { ?thing <http://data.ashrae.org/standard223#isConnectio: 2 call(s), 90µs total, 45µs avg
+  [native] SELECT ?this ?something WHERE { ?this <http://data.ashrae.org/standard223#cnx> ?something . FILTER(NOT EXISTS { ?something <http://www.w3.org/1999/02/22-rdf-syn: 28 call(s), 87µs total, 3µs avg
+  [native] SELECT ?this ?v ?subject WHERE { ?this <http://data.ashrae.org/standard223#hasValue> ?v .?subject ?p ?this . FILTER(NOT EXISTS { ?this <http://qudt.org/schema/q: 576 call(s), 87µs total, 0µs avg
+  [native] SELECT ?this ?threshold ?punit ?tunit WHERE { ?this <http://qudt.org/schema/qudt/hasUnit> ?punit .?this <http://data.ashrae.org/standard223#hasThreshold> ?thres: 1152 call(s), 84µs total, 0µs avg
+  [native] SELECT ?this ?path WHERE { ?this <http://www.w3.org/ns/shacl#property> ?propshape .?propshape <http://www.w3.org/ns/shacl#path> ?path . FILTER(NOT EXISTS { ?pro: 51 call(s), 80µs total, 1µs avg
+  [native] SELECT ?this ?deadband ?punit ?dunit WHERE { ?this <http://qudt.org/schema/qudt/hasUnit> ?punit .?this <http://data.ashrae.org/standard223#hasDeadband> ?deadban: 1152 call(s), 77µs total, 0µs avg
+  [native] SELECT ?this ?container ?otherDev WHERE { ?this <http://data.ashrae.org/standard223#connectedFrom> ?otherDev .?container <http://data.ashrae.org/standard223#con: 38 call(s), 74µs total, 1µs avg
+  [native] CONSTRUCT { ?this <http://data.ashrae.org/standard223#cnx> ?thing . } WHERE { SELECT ?thing ?this WHERE { ?thing <http://data.ashrae.org/standard223#connectsThr: 2 call(s), 68µs total, 34µs avg
+  [native] CONSTRUCT { ?this <http://data.ashrae.org/standard223#hasDomain> ?domain . } WHERE { SELECT ?domain ?this WHERE { _:bee9e3ba4113a7d5f37a52585ecc4bea <http://dat: 2 call(s), 68µs total, 34µs avg
+  [native] CONSTRUCT { ?this <http://data.ashrae.org/standard223#hasBoundaryConnectionPoint> ?thing . } WHERE { SELECT ?thing ?this WHERE { ?this <http://data.ashrae.org/s: 2 call(s), 56µs total, 28µs avg
+  [native] SELECT ?this ?m2 ?cp ?m1 WHERE { ?this <http://data.ashrae.org/standard223#cnx> ?cp .?cp <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> _:b1eae264081429c576b: 3 call(s), 54µs total, 18µs avg
+  [native] SELECT ?this WHERE { FILTER((NOT EXISTS { ?this (<http://www.w3.org/2000/01/rdf-schema#subClassOf>)* <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> . }: 51 call(s), 52µs total, 1µs avg
+  [native] SELECT ?this ?threshold ?pqk ?sqk ?pdv ?sdv WHERE { ?this <http://qudt.org/schema/qudt/hasQuantityKind> ?pqk .?this <http://data.ashrae.org/standard223#hasThres: 576 call(s), 51µs total, 0µs avg
+  [native] SELECT ?this ?containerEquipment WHERE { ?this <http://data.ashrae.org/standard223#isConnectionPointOf> ?equipment .?containerEquipment <http://data.ashrae.org/: 72 call(s), 45µs total, 0µs avg
+  [native] SELECT ?this WHERE { ?this <http://data.ashrae.org/standard223#hasExternalReference> ?ext .?this <http://data.ashrae.org/standard223#hasValue> ?val . }: 979 call(s), 43µs total, 0µs avg
+  [native] SELECT ?this ?parentEquipment ?sourceEquipment WHERE { ?equipment <http://data.ashrae.org/standard223#hasConnectionPoint> ?this .?parentEquipment <http://data.a: 37 call(s), 41µs total, 1µs avg
+  [native] SELECT ?this ?parentEquipment ?destinationEquipment WHERE { ?equipment <http://data.ashrae.org/standard223#hasConnectionPoint> ?this .?parentEquipment <http://d: 35 call(s), 38µs total, 1µs avg
+  [native] SELECT ?this ?m2 ?cp ?m1 WHERE { ?this <http://data.ashrae.org/standard223#cnx> ?cp .?cp <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> _:c159ce2142c4752ba56: 3 call(s), 36µs total, 12µs avg
+  [native] SELECT ?this ?container ?otherDev WHERE { ?this <http://data.ashrae.org/standard223#connectedTo> ?otherDev .?container <http://data.ashrae.org/standard223#conta: 38 call(s), 35µs total, 0µs avg
+  [native] SELECT ?this ?setpoint ?pqk ?sqk ?pdv ?sdv WHERE { ?this <http://qudt.org/schema/qudt/hasQuantityKind> ?pqk .?this <http://data.ashrae.org/standard223#hasSetpoi: 576 call(s), 30µs total, 0µs avg
+  [native] SELECT ?this ?x WHERE { ?this <http://data.ashrae.org/standard223#observes> _:b07184a891339e6c76785c464d669404 ._:b07184a891339e6c76785c464d669404 <http://qudt.: 16 call(s), 28µs total, 1µs avg
+  [native] SELECT ?this ?deadband ?pqk ?dqk ?pdv ?ddv WHERE { ?this <http://qudt.org/schema/qudt/hasQuantityKind> ?pqk .?this <http://data.ashrae.org/standard223#hasDeadba: 576 call(s), 25µs total, 0µs avg
+  [native] SELECT ?this ?equipment ?otherEquipment WHERE { ?this <http://data.ashrae.org/standard223#mapsTo> ?otherCP .?equipment <http://data.ashrae.org/standard223#hasCo: 72 call(s), 23µs total, 0µs avg
+  [native] SELECT ?this ?something WHERE { ?something <http://data.ashrae.org/standard223#composedOf> ?this . FILTER(NOT EXISTS { ?this <http://data.ashrae.org/standard223: 979 call(s), 21µs total, 0µs avg
+  [native] SELECT ?this ?uppercp ?connection WHERE { ?this <http://data.ashrae.org/standard223#mapsTo> ?uppercp .?this <http://data.ashrae.org/standard223#connectsThrough>: 72 call(s), 19µs total, 0µs avg
+  [native] SELECT ?this ?m2 ?cp ?m1 WHERE { ?this <http://data.ashrae.org/standard223#cnx> ?cp .?cp <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> _:bdc5ad5807989a5b348: 3 call(s), 18µs total, 6µs avg
+  [native] SELECT ?this ?m2 ?cp ?m1 WHERE { ?this <http://data.ashrae.org/standard223#cnx> ?cp .?cp <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> _:ef092edd8084e45ec0c: 3 call(s), 17µs total, 5µs avg
+  [native] SELECT ?this WHERE { ?this <http://data.ashrae.org/standard223#hasReferenceLocation> ?y .?this <http://data.ashrae.org/standard223#observes> ?x .?x <http://www.: 16 call(s), 14µs total, 0µs avg
+  [native] SELECT ?this WHERE { ?this <http://data.ashrae.org/standard223#ofSubstance> ?substance . FILTER(NOT EXISTS { ?this <http://data.ashrae.org/standard223#ofMedium>: 979 call(s), 13µs total, 0µs avg
+  [native] SELECT ?this ?cp ?con WHERE { ?this <http://data.ashrae.org/standard223#hasBoundaryConnectionPoint> ?cp .?cp <http://data.ashrae.org/standard223#isConnectionPoi: 1 call(s), 12µs total, 12µs avg
+  [native] SELECT ?this WHERE { ?this (<http://data.ashrae.org/standard223#contains>)+ ?this . }: 3 call(s), 9µs total, 3µs avg
+  [native] SELECT ?this ?constituent ?nextConstituent WHERE { ?this <http://data.ashrae.org/standard223#composedOf> _:cb8ef1e27f0f270025508b2642c0e7c ._:cb8ef1e27f0f270025: 3 call(s), 9µs total, 3µs avg
+  [native] SELECT ?this WHERE { ?this <http://data.ashrae.org/standard223#hasInternalReference> ?int .?this <http://data.ashrae.org/standard223#hasExternalReference> ?ext: 979 call(s), 6µs total, 0µs avg
+  [native] SELECT ?this WHERE { FILTER(NOT EXISTS { ?this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> . }) }: 51 call(s), 6µs total, 0µs avg
+  [native] SELECT ?this ?value ?kind WHERE { ?this <http://data.ashrae.org/standard223#hasValue> ?value .?this <http://data.ashrae.org/standard223#hasEnumerationKind> ?kin: 403 call(s), 4µs total, 0µs avg
+  [native] SELECT ?this WHERE { ?this <http://data.ashrae.org/standard223#hasInternalReference> ?int .?this <http://data.ashrae.org/standard223#hasValue> ?val . }: 979 call(s), 3µs total, 0µs avg
+  [native] SELECT ?this WHERE { FILTER(NOT EXISTS { ?this <http://www.w3.org/2000/01/rdf-schema#comment> ?comment . }) }: 51 call(s), 3µs total, 0µs avg
+  [native] SELECT ?this WHERE { ?this <http://www.w3.org/ns/shacl#rule> ?rule .?rule <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#SPARQLRu: 51 call(s), 1µs total, 0µs avg
+  [native] SELECT ?this ?pred WHERE { ?this <http://www.w3.org/ns/shacl#rule> ?rule .?rule <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#Tr: 51 call(s), 1µs total, 0µs avg
+test performance_tests::official_stage_profile ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 1.55s
+
+     Running unittests src/bin/export-shapes.rs (target/release/build/s223-shacl/7ea19185a62f425d/out/export_shapes-7ea19185a62f425d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,633 @@
+<urn:pid:guideline36-two-zone:entity:ahu-controller> a <https://brickschema.org/schema/Brick#Controller> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "AHU controller" .
+<urn:pid:guideline36-two-zone:entity:ahu> a <https://brickschema.org/schema/Brick#AHU> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "AHU" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:guideline36-two-zone:entity:vav-1-damper> , <urn:pid:guideline36-two-zone:entity:vav-1> , <urn:pid:guideline36-two-zone:entity:vav-2-damper> , <urn:pid:guideline36-two-zone:entity:vav-2> ;
+	<https://brickschema.org/schema/Brick#hasPart> <urn:pid:guideline36-two-zone:entity:coil> , <urn:pid:guideline36-two-zone:entity:fan> , <urn:pid:guideline36-two-zone:entity:filter> , <urn:pid:guideline36-two-zone:entity:heating-coil> , <urn:pid:guideline36-two-zone:entity:heating-valve> , <urn:pid:guideline36-two-zone:entity:outdoor-air-damper> , <urn:pid:guideline36-two-zone:entity:return-air-damper> , <urn:pid:guideline36-two-zone:entity:valve> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:guideline36-two-zone:entity:duct-static-pressure> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.conSupFan.intEqu3.unconsumed-output.y> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.conSupFan.intEqu4.unconsumed-output.y> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.ductStaticPressureSetpoint> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.ecoCon.ecoHigLim.difEntFixDryBul.unconsumed-output.y> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.ecoCon.ecoHigLim.swi4.unconsumed-output.y> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.minimumOutdoorDamperPosition> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.VEffAirOut_flow_min> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.yChiPlaReq> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.yChiWatResReq> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.yHotWatPlaReq> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.yHotWatResReq> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.VSumAdjAreBreZon_flow.0.aggregate.value> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.VSumAdjPopBreZon_flow.0.aggregate.value> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.VSumZonPri_flow.0.aggregate.value> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.0.aggregate.value> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.0.fraction.value> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.0.safe-primary.value> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.0.zero-flow-floor.value> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.1.fraction.value> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.1.safe-primary.value> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.1.zero-flow-floor.value> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uZonPreResReq.0.aggregate.value> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uZonTemResReq.0.aggregate.value> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.source-unit.TAirMix> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.source-unit.TAirSup> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.source-unit.TAirSupSet> , <urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.source-unit.TOut> , <urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.TSupCoo_max> , <urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.TSupCoo_min> , <urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.VDesTotOutAir_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.VUncDesOutAir_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.ignReqSupTem> , <urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.pMaxSet> , <urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.pNumIgnReq> , <urn:pid:guideline36-two-zone:entity:mixed-temperature> , <urn:pid:guideline36-two-zone:entity:occupied-proof> , <urn:pid:guideline36-two-zone:entity:outdoor-airflow> , <urn:pid:guideline36-two-zone:entity:outdoor-temperature> , <urn:pid:guideline36-two-zone:entity:return-temperature> , <urn:pid:guideline36-two-zone:entity:supply-temp-setpoint> , <urn:pid:guideline36-two-zone:entity:supply-temp> , <urn:pid:guideline36-two-zone:entity:system-operating-mode> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> , <https://brickschema.org/schema/Brick#Chilled_Water> , <https://brickschema.org/schema/Brick#Hot_Water> .
+<urn:pid:guideline36-two-zone:entity:chw-pump> a <https://brickschema.org/schema/Brick#Pump> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "CHW pump" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:guideline36-two-zone:entity:valve> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Chilled_Water> .
+<urn:pid:guideline36-two-zone:entity:coil> a <https://brickschema.org/schema/Brick#Cooling_Coil> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Chilled water coil" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:guideline36-two-zone:entity:chw-pump> , <urn:pid:guideline36-two-zone:entity:fan> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> , <https://brickschema.org/schema/Brick#Chilled_Water> .
+<urn:pid:guideline36-two-zone:entity:cooling-valve-command> a <https://brickschema.org/schema/Brick#Valve_Position_Command> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Cooling valve command" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:duct-static-pressure> a <https://brickschema.org/schema/Brick#Supply_Air_Static_Pressure_Sensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Duct Static Pressure" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Pressure> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/PA> .
+<urn:pid:guideline36-two-zone:entity:fan-enable-command> a <https://brickschema.org/schema/Brick#Start_Stop_Command> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Fan Enable Command" .
+<urn:pid:guideline36-two-zone:entity:fan-running> a <https://brickschema.org/schema/Brick#Fan_Status> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Fan Running" .
+<urn:pid:guideline36-two-zone:entity:fan> a <https://brickschema.org/schema/Brick#Fan> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply fan" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:guideline36-two-zone:entity:vav-1-damper> , <urn:pid:guideline36-two-zone:entity:vav-1> , <urn:pid:guideline36-two-zone:entity:vav-2-damper> , <urn:pid:guideline36-two-zone:entity:vav-2> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:guideline36-two-zone:entity:fan-enable-command> , <urn:pid:guideline36-two-zone:entity:fan-running> , <urn:pid:guideline36-two-zone:entity:supply-fan-speed> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:guideline36-two-zone:entity:filter> a <https://brickschema.org/schema/Brick#Filter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Filter" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:guideline36-two-zone:entity:heating-coil> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.conSupFan.intEqu3.unconsumed-output.y> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "y" .
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.conSupFan.intEqu4.unconsumed-output.y> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "y" .
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.ductStaticPressureSetpoint> a <https://brickschema.org/schema/Brick#Static_Pressure_Setpoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Source-generated duct static pressure setpoint" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Pressure> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/PA> .
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.ecoCon.ecoHigLim.difEntFixDryBul.unconsumed-output.y> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "y" .
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.ecoCon.ecoHigLim.swi4.unconsumed-output.y> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "y" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.minimumOutdoorDamperPosition> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Minimum outdoor damper position" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.VEffAirOut_flow_min> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Minimum outdoor airflow target" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.yChiPlaReq> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Chiller plant request" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.yChiWatResReq> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Chilled water reset request" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.yHotWatPlaReq> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Hot water plant request" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.output.yHotWatResReq> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Hot water reset request" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.VSumAdjAreBreZon_flow.0.aggregate.value> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "requests VSumAdjAreBreZon_flow 0 aggregate" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.VSumAdjPopBreZon_flow.0.aggregate.value> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "requests VSumAdjPopBreZon_flow 0 aggregate" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.VSumZonPri_flow.0.aggregate.value> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Total supply airflow" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.0.aggregate.value> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "requests uOutAirFra_max 0 aggregate" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.0.fraction.value> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "requests uOutAirFra_max 0 fraction" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.0.safe-primary.value> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "requests uOutAirFra_max 0 safe-primary" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.0.zero-flow-floor.value> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "requests uOutAirFra_max 0 zero-flow-floor" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.1.fraction.value> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "requests uOutAirFra_max 1 fraction" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.1.safe-primary.value> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "requests uOutAirFra_max 1 safe-primary" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uOutAirFra_max.1.zero-flow-floor.value> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "requests uOutAirFra_max 1 zero-flow-floor" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uZonPreResReq.0.aggregate.value> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "requests uZonPreResReq 0 aggregate" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.requests.uZonTemResReq.0.aggregate.value> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "requests uZonTemResReq 0 aggregate" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.source-unit.TAirMix> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Mixed Temperature · source sequence units" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/K> .
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.source-unit.TAirSup> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply air temperature · source sequence units" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/K> .
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.source-unit.TAirSupSet> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply air temperature setpoint · source sequence units" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/K> .
+<urn:pid:guideline36-two-zone:entity:g36.ahu.ahu-controller.source-unit.TOut> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Outdoor Temperature · source sequence units" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/K> .
+<urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.TSupCoo_max> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Highest cooling supply air temperature setpoint. It is typically 18 degC (65 degF)\n    in mild and dry climates, 16 degC (60 degF) or lower in humid climates" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/K> .
+<urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.TSupCoo_min> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Lowest cooling supply air temperature setpoint when the outdoor air temperature is at the higher value of the reset range and above" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/K> .
+<urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.VDesTotOutAir_flow> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Design total outdoor airflow rate. It can be determined using the 62MZCalc spreadsheet from ASHRAE 62.1 User's Manual" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.VUncDesOutAir_flow> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Uncorrected design outdoor airflow rate, including diversity where applicable. It can be determined using the 62MZCalc spreadsheet from ASHRAE 62.1 User's Manual" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.ignReqSupTem> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Number of ignorable requests for TrimResponse logic" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.pMaxSet> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Duct design maximum static pressure. It is the Max_DSP shown in Section 3.2.1.1 of Guideline 36" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Pressure> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/PA> .
+<urn:pid:guideline36-two-zone:entity:g36.design.ahu.ahu-controller.pNumIgnReq> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Number of ignored requests" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.TiCooCon> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Time constant of integrator block for cooling control loop" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Time> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.TiDam> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Time constant of integrator block for damper control" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Time> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.TiHeaCon> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Time constant of integrator block for heating control loop" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Time> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.TiVal> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Time constant of integrator block for valve control" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Time> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VAreBreZon_flow> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Design area component of the breathing zone outdoor airflow" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VCooMax_flow> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Design zone cooling maximum airflow rate" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VHeaMax_flow> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Design zone heating maximum airflow rate" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VHeaMin_flow> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Design zone heating minimum airflow rate, for the reheat box with water hot coil, it should be zero" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VMin_flow> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Design zone minimum airflow setpoint" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VPopBreZon_flow> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Design population component of the breathing zone outdoor airflow" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.TiCooCon> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Time constant of integrator block for cooling control loop" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Time> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.TiDam> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Time constant of integrator block for damper control" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Time> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.TiHeaCon> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Time constant of integrator block for heating control loop" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Time> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.TiVal> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Time constant of integrator block for valve control" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Time> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VAreBreZon_flow> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Design area component of the breathing zone outdoor airflow" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VCooMax_flow> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Design zone cooling maximum airflow rate" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VHeaMax_flow> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Design zone heating maximum airflow rate" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VHeaMin_flow> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Design zone heating minimum airflow rate, for the reheat box with water hot coil, it should be zero" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VMin_flow> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Design zone minimum airflow setpoint" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VPopBreZon_flow> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Design population component of the breathing zone outdoor airflow" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.VAdjAreBreZon_flow> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Adjusted area component breathing zone flow rate" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.VAdjPopBreZon_flow> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Adjusted population component breathing zone flow rate" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.VMinOA_flow> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Minimum outdoor airflow setpoint" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.VSet_flow> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Airflow setpoint after considering override" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yFloSenAla> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Airflow sensor calibration alarm" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yHeaValResReq> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Hot water reset requests" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yHotWatPlaReq> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Request to heating hot-water plant" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yLeaDamAla> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Leaking damper alarm" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yLeaValAla> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Leaking valve alarm" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yLowFloAla> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Low airflow alarms" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yLowTemAla> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Low discharge air temperature alarms" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yZonPreResReq> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Zone static pressure reset requests" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yZonTemResReq> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Zone cooling supply air temperature reset request" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.TCooSet> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Zone 1 Cooling Setpoint · source sequence units" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/K> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.TDis> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Vav 1 Discharge Temperature · source sequence units" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/K> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.THeaSet> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Zone 1 Heating Setpoint · source sequence units" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/K> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.TSup> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply air temperature · source sequence units" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/K> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.TSupSet> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply air temperature setpoint · source sequence units" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/K> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.TZon> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Zone 1 Temperature · source sequence units" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/K> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.VDis_flow> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Vav 1 Discharge Airflow · source sequence units" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.timSup.tim.unconsumed-output.passed> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "passed" .
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.VAdjAreBreZon_flow> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Adjusted area component breathing zone flow rate" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.VAdjPopBreZon_flow> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Adjusted population component breathing zone flow rate" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.VMinOA_flow> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Minimum outdoor airflow setpoint" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.VSet_flow> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Airflow setpoint after considering override" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yFloSenAla> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Airflow sensor calibration alarm" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yHeaValResReq> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Hot water reset requests" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yHotWatPlaReq> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Request to heating hot-water plant" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yLeaDamAla> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Leaking damper alarm" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yLeaValAla> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Leaking valve alarm" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yLowFloAla> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Low airflow alarms" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yLowTemAla> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Low discharge air temperature alarms" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yZonPreResReq> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Zone static pressure reset requests" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yZonTemResReq> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Zone cooling supply air temperature reset request" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.TCooSet> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Zone 2 Cooling Setpoint · source sequence units" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/K> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.TDis> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Vav 2 Discharge Temperature · source sequence units" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/K> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.THeaSet> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Zone 2 Heating Setpoint · source sequence units" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/K> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.TSup> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply air temperature · source sequence units" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/K> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.TSupSet> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply air temperature setpoint · source sequence units" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/K> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.TZon> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Zone 2 Temperature · source sequence units" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/K> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.VDis_flow> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Vav 2 Discharge Airflow · source sequence units" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.timSup.tim.unconsumed-output.passed> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "passed" .
+<urn:pid:guideline36-two-zone:entity:heating-coil> a <https://brickschema.org/schema/Brick#Heating_Coil> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Heating coil" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:guideline36-two-zone:entity:coil> , <urn:pid:guideline36-two-zone:entity:heating-pump> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> , <https://brickschema.org/schema/Brick#Hot_Water> .
+<urn:pid:guideline36-two-zone:entity:heating-pump-supply-temperature> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Hot water supply boundary temperature" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:guideline36-two-zone:entity:heating-pump> a <https://brickschema.org/schema/Brick#Pump> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Heating loop pump" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:guideline36-two-zone:entity:heating-valve> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:guideline36-two-zone:entity:heating-pump-supply-temperature> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Hot_Water> .
+<urn:pid:guideline36-two-zone:entity:heating-valve-command> a <https://brickschema.org/schema/Brick#Valve_Position_Command> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Heating valve command" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:heating-valve> a <https://brickschema.org/schema/Brick#Valve> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Heating valve" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:guideline36-two-zone:entity:heating-coil> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:guideline36-two-zone:entity:heating-valve-command> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Hot_Water> .
+<urn:pid:guideline36-two-zone:entity:mixed-temperature> a <https://brickschema.org/schema/Brick#Mixed_Air_Temperature_Sensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Mixed Temperature" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:guideline36-two-zone:entity:occupied-proof> a <https://brickschema.org/schema/Brick#Occupancy_Status> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Occupied operating boundary" .
+<urn:pid:guideline36-two-zone:entity:outdoor-air-damper> a <https://brickschema.org/schema/Brick#Damper> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Outdoor air damper" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:guideline36-two-zone:entity:filter> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:guideline36-two-zone:entity:outdoor-damper-command> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:guideline36-two-zone:entity:outdoor-airflow> a <https://brickschema.org/schema/Brick#Air_Flow_Sensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Outdoor Airflow" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/M3-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:outdoor-damper-command> a <https://brickschema.org/schema/Brick#Damper_Position_Command> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Declared minimum outdoor damper command" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:outdoor-temperature> a <https://brickschema.org/schema/Brick#Outside_Air_Temperature_Sensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Outdoor Temperature" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:guideline36-two-zone:entity:return-air-damper> a <https://brickschema.org/schema/Brick#Damper> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Return air damper" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:guideline36-two-zone:entity:filter> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:guideline36-two-zone:entity:return-damper-command> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:guideline36-two-zone:entity:return-damper-command> a <https://brickschema.org/schema/Brick#Damper_Position_Command> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Return Damper Command" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:return-temperature> a <https://brickschema.org/schema/Brick#Return_Air_Temperature_Sensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Return Temperature" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:guideline36-two-zone:entity:room-1> a <https://w3id.org/rec#Space> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Room 1" ;
+	<https://w3id.org/rec#hasPart> <urn:pid:guideline36-two-zone:entity:zone-1> .
+<urn:pid:guideline36-two-zone:entity:room-2> a <https://w3id.org/rec#Space> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Room 2" ;
+	<https://w3id.org/rec#hasPart> <urn:pid:guideline36-two-zone:entity:zone-2> .
+<urn:pid:guideline36-two-zone:entity:supply-fan-speed> a <https://brickschema.org/schema/Brick#Fan_Speed_Command> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply Fan Speed" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:supply-temp-setpoint> a <https://brickschema.org/schema/Brick#Supply_Air_Temperature_Setpoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply air temperature setpoint" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:guideline36-two-zone:entity:supply-temp> a <https://brickschema.org/schema/Brick#Supply_Air_Temperature_Sensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply air temperature" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:guideline36-two-zone:entity:system-operating-mode> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "System Operating Mode" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:valve> a <https://brickschema.org/schema/Brick#Valve> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "CHW valve" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:guideline36-two-zone:entity:coil> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:guideline36-two-zone:entity:cooling-valve-command> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Chilled_Water> .
+<urn:pid:guideline36-two-zone:entity:vav-1-damper-command> a <https://brickschema.org/schema/Brick#Damper_Position_Command> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Vav 1 Damper Command" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:vav-1-damper> a <https://brickschema.org/schema/Brick#Damper> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Vav 1 Damper" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:guideline36-two-zone:entity:vav-1-reheat> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:guideline36-two-zone:entity:vav-1-damper-command> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:guideline36-two-zone:entity:vav-1-discharge-airflow> a <https://brickschema.org/schema/Brick#Air_Flow_Sensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Vav 1 Discharge Airflow" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/L-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:vav-1-discharge-temperature> a <https://brickschema.org/schema/Brick#Air_Temperature_Sensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Vav 1 Discharge Temperature" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:guideline36-two-zone:entity:vav-1-pump-running> a <https://brickschema.org/schema/Brick#Status> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Vav 1 Pump Running" .
+<urn:pid:guideline36-two-zone:entity:vav-1-pump-supply-temperature> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Vav 1 Pump Supply Temperature" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:guideline36-two-zone:entity:vav-1-pump> a <https://brickschema.org/schema/Brick#Pump> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Vav 1 Pump" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:guideline36-two-zone:entity:vav-1-valve> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:guideline36-two-zone:entity:vav-1-pump-running> , <urn:pid:guideline36-two-zone:entity:vav-1-pump-supply-temperature> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Hot_Water> .
+<urn:pid:guideline36-two-zone:entity:vav-1-reheat> a <https://brickschema.org/schema/Brick#Heating_Coil> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Vav 1 Reheat" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:guideline36-two-zone:entity:vav-1-pump> , <urn:pid:guideline36-two-zone:entity:zone-1> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> , <https://brickschema.org/schema/Brick#Hot_Water> .
+<urn:pid:guideline36-two-zone:entity:vav-1-valve-command> a <https://brickschema.org/schema/Brick#Valve_Position_Command> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Vav 1 Valve Command" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:vav-1-valve> a <https://brickschema.org/schema/Brick#Valve> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Vav 1 Valve" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:guideline36-two-zone:entity:vav-1-reheat> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:guideline36-two-zone:entity:vav-1-valve-command> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Hot_Water> .
+<urn:pid:guideline36-two-zone:entity:vav-1> a <https://brickschema.org/schema/Brick#VAV> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Vav 1" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:guideline36-two-zone:entity:zone-1> ;
+	<https://brickschema.org/schema/Brick#hasPart> <urn:pid:guideline36-two-zone:entity:vav-1-damper> , <urn:pid:guideline36-two-zone:entity:vav-1-reheat> , <urn:pid:guideline36-two-zone:entity:vav-1-valve> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.TiCooCon> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.TiDam> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.TiHeaCon> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.TiVal> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VAreBreZon_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VCooMax_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VHeaMax_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VHeaMin_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VMin_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-1.vav-reheat.VPopBreZon_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.VAdjAreBreZon_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.VAdjPopBreZon_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.VMinOA_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.VSet_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yFloSenAla> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yHeaValResReq> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yHotWatPlaReq> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yLeaDamAla> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yLeaValAla> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yLowFloAla> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yLowTemAla> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yZonPreResReq> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.output.yZonTemResReq> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.TCooSet> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.TDis> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.THeaSet> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.TSup> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.TSupSet> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.TZon> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.source-unit.VDis_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-1.vav-reheat.timSup.tim.unconsumed-output.passed> , <urn:pid:guideline36-two-zone:entity:vav-1-discharge-airflow> , <urn:pid:guideline36-two-zone:entity:vav-1-discharge-temperature> , <urn:pid:guideline36-two-zone:entity:zone-1-cooling-setpoint> , <urn:pid:guideline36-two-zone:entity:zone-1-heating-setpoint> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> , <https://brickschema.org/schema/Brick#Hot_Water> .
+<urn:pid:guideline36-two-zone:entity:vav-2-damper-command> a <https://brickschema.org/schema/Brick#Damper_Position_Command> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Vav 2 Damper Command" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:vav-2-damper> a <https://brickschema.org/schema/Brick#Damper> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Vav 2 Damper" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:guideline36-two-zone:entity:vav-2-reheat> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:guideline36-two-zone:entity:vav-2-damper-command> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> .
+<urn:pid:guideline36-two-zone:entity:vav-2-discharge-airflow> a <https://brickschema.org/schema/Brick#Air_Flow_Sensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Vav 2 Discharge Airflow" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/VolumeFlowRate> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/L-PER-SEC> .
+<urn:pid:guideline36-two-zone:entity:vav-2-discharge-temperature> a <https://brickschema.org/schema/Brick#Air_Temperature_Sensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Vav 2 Discharge Temperature" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:guideline36-two-zone:entity:vav-2-pump-running> a <https://brickschema.org/schema/Brick#Status> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Vav 2 Pump Running" .
+<urn:pid:guideline36-two-zone:entity:vav-2-pump-supply-temperature> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Vav 2 Pump Supply Temperature" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:guideline36-two-zone:entity:vav-2-pump> a <https://brickschema.org/schema/Brick#Pump> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Vav 2 Pump" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:guideline36-two-zone:entity:vav-2-valve> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:guideline36-two-zone:entity:vav-2-pump-running> , <urn:pid:guideline36-two-zone:entity:vav-2-pump-supply-temperature> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Hot_Water> .
+<urn:pid:guideline36-two-zone:entity:vav-2-reheat> a <https://brickschema.org/schema/Brick#Heating_Coil> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Vav 2 Reheat" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:guideline36-two-zone:entity:vav-2-pump> , <urn:pid:guideline36-two-zone:entity:zone-2> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> , <https://brickschema.org/schema/Brick#Hot_Water> .
+<urn:pid:guideline36-two-zone:entity:vav-2-valve-command> a <https://brickschema.org/schema/Brick#Valve_Position_Command> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Vav 2 Valve Command" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/UNITLESS> .
+<urn:pid:guideline36-two-zone:entity:vav-2-valve> a <https://brickschema.org/schema/Brick#Valve> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Vav 2 Valve" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:guideline36-two-zone:entity:vav-2-reheat> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:guideline36-two-zone:entity:vav-2-valve-command> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Hot_Water> .
+<urn:pid:guideline36-two-zone:entity:vav-2> a <https://brickschema.org/schema/Brick#VAV> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Vav 2" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:guideline36-two-zone:entity:zone-2> ;
+	<https://brickschema.org/schema/Brick#hasPart> <urn:pid:guideline36-two-zone:entity:vav-2-damper> , <urn:pid:guideline36-two-zone:entity:vav-2-reheat> , <urn:pid:guideline36-two-zone:entity:vav-2-valve> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.TiCooCon> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.TiDam> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.TiHeaCon> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.TiVal> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VAreBreZon_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VCooMax_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VHeaMax_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VHeaMin_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VMin_flow> , <urn:pid:guideline36-two-zone:entity:g36.design.vav-2.vav-reheat.VPopBreZon_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.VAdjAreBreZon_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.VAdjPopBreZon_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.VMinOA_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.VSet_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yFloSenAla> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yHeaValResReq> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yHotWatPlaReq> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yLeaDamAla> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yLeaValAla> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yLowFloAla> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yLowTemAla> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yZonPreResReq> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.output.yZonTemResReq> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.TCooSet> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.TDis> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.THeaSet> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.TSup> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.TSupSet> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.TZon> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.source-unit.VDis_flow> , <urn:pid:guideline36-two-zone:entity:g36.vav-2.vav-reheat.timSup.tim.unconsumed-output.passed> , <urn:pid:guideline36-two-zone:entity:vav-2-discharge-airflow> , <urn:pid:guideline36-two-zone:entity:vav-2-discharge-temperature> , <urn:pid:guideline36-two-zone:entity:zone-2-cooling-setpoint> , <urn:pid:guideline36-two-zone:entity:zone-2-heating-setpoint> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> , <https://brickschema.org/schema/Brick#Hot_Water> .
+<urn:pid:guideline36-two-zone:entity:zone-1-cooling-setpoint> a <https://brickschema.org/schema/Brick#Temperature_Setpoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Zone 1 Cooling Setpoint" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:guideline36-two-zone:entity:zone-1-heating-setpoint> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Zone 1 Heating Setpoint" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:guideline36-two-zone:entity:zone-1-temperature> a <https://brickschema.org/schema/Brick#Zone_Air_Temperature_Sensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Zone 1 Temperature" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:guideline36-two-zone:entity:zone-1> a <https://w3id.org/rec#Zone> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Zone 1" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:guideline36-two-zone:entity:ahu> , <urn:pid:guideline36-two-zone:entity:return-air-damper> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:guideline36-two-zone:entity:zone-1-temperature> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> ;
+	<https://w3id.org/rec#isPartOf> <urn:pid:guideline36-two-zone:entity:room-1> .
+<urn:pid:guideline36-two-zone:entity:zone-2-cooling-setpoint> a <https://brickschema.org/schema/Brick#Temperature_Setpoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Zone 2 Cooling Setpoint" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:guideline36-two-zone:entity:zone-2-heating-setpoint> a <https://brickschema.org/schema/Brick#Parameter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Zone 2 Heating Setpoint" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:guideline36-two-zone:entity:zone-2-temperature> a <https://brickschema.org/schema/Brick#Zone_Air_Temperature_Sensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Zone 2 Temperature" ;
+	<https://brickschema.org/schema/Brick#hasQuantity> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<https://brickschema.org/schema/Brick#hasUnit> <http://qudt.org/vocab/unit/DEG_C> .
+<urn:pid:guideline36-two-zone:entity:zone-2> a <https://w3id.org/rec#Zone> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Zone 2" ;
+	<https://brickschema.org/schema/Brick#feeds> <urn:pid:guideline36-two-zone:entity:ahu> , <urn:pid:guideline36-two-zone:entity:return-air-damper> ;
+	<https://brickschema.org/schema/Brick#hasPoint> <urn:pid:guideline36-two-zone:entity:zone-2-temperature> ;
+	<https://brickschema.org/schema/Brick#hasSubstance> <https://brickschema.org/schema/Brick#Air> ;
+	<https://w3id.org/rec#isPartOf> <urn:pid:guideline36-two-zone:entity:room-2> .

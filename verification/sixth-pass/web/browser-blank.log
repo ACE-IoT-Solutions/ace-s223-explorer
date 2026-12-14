@@ -1,0 +1,45 @@
+
+Running 1 test using 1 worker
+
+(node:20223) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/browser/sixth-workspace.spec.ts:99:1 › a blank model gives each layer its own prerequisite without claiming evaluation (39.9s)
+
+
+  1) tests/browser/sixth-workspace.spec.ts:99:1 › a blank model gives each layer its own prerequisite without claiming evaluation 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('#layer-panel-brick')
+    Expected pattern: /model content/i
+    Received string:  "Brick diagram readyPan leftPan right−%+Fit Brick diagramNative sizeExpand selectedCollapse allEdit compositionMapped classes and relationshipsBRICK PROJECTIONMapped building viewExpand membersMapped from S223 sources using https://brickschema.org/schema/Brick · 1.5.0. Source IDs remain visible for traceability.No Brick entities or containers were generated for this model."
+    Timeout: 20000ms
+
+    Call log:
+      - Expect "toContainText" locator('#layer-panel-brick') with timeout 20000ms
+      - waiting for locator('#layer-panel-brick')
+        44 × locator resolved to <section role="tabpanel" data-v-5179a043="" id="layer-panel-brick" aria-labelledby="layer-tab-brick">…</section>
+           - unexpected value "Brick diagram readyPan leftPan right−%+Fit Brick diagramNative sizeExpand selectedCollapse allEdit compositionMapped classes and relationshipsBRICK PROJECTIONMapped building viewExpand membersMapped from S223 sources using https://brickschema.org/schema/Brick · 1.5.0. Source IDs remain visible for traceability.No Brick entities or containers were generated for this model."
+
+
+       99 | test('a blank model gives each layer its own prerequisite without claiming evaluation',async({page},info)=>{
+      100 |  await page.goto('./#workspace/example/apar-instrumented-ahu?layer=hmi');await expect(page.getByRole('textbox',{name:'Project name',exact:true})).toHaveValue('Instrumented heating/cooling AHU with graph-bound APAR',{timeout:120000});await expect(page.locator('.layer-summary')).toBeVisible({timeout:120000});await page.locator('.project-tools>summary').click();await page.getByRole('button',{name:'New project',exact:true}).click();await expect.poll(async()=>JSON.parse(await page.evaluate(()=>localStorage.getItem('ace-s223-project-v1'))??'{}').equipment?.length,{timeout:20000}).toBe(0);
+    > 101 |  for(const [layer,needs] of [['HMI','connected equipment'],['Analytics','observation'],['Simulation','equipment'],['Control','control'],['Brick','model content']] as const){await page.getByRole('tab',{name:new RegExp(`^${layer}`)}).click();const panel=page.locator(`#layer-panel-${layer.toLowerCase()}`);await expect(panel).toContainText(new RegExp(needs,'i'),{timeout:20000});await expect(panel).not.toContainText('evaluation complete');}
+          |                                                                                                                                                                                                                                                                                                                                     ^
+      102 |  await page.screenshot({path:info.outputPath('blank-layer-prerequisites.png')});
+      103 | });
+      104 |
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/sixth-workspace.spec.ts:101:325
+
+    Error Context: ../verification/sixth-pass/web/browser-blank/sixth-workspace-a-blank-mo-ff61c-without-claiming-evaluation/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../verification/sixth-pass/web/browser-blank/sixth-workspace-a-blank-mo-ff61c-without-claiming-evaluation/trace.zip
+    Usage:
+
+        npx playwright show-trace ../verification/sixth-pass/web/browser-blank/sixth-workspace-a-blank-mo-ff61c-without-claiming-evaluation/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/sixth-workspace.spec.ts:99:1 › a blank model gives each layer its own prerequisite without claiming evaluation 

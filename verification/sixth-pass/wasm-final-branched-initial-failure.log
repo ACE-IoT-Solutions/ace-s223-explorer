@@ -1,0 +1,9 @@
+file:///Users/acedrew/aceiot-projects/ace-s223-explorer/scripts/check-branched-wasm.mjs:31
+  if (!Number.isFinite(actual) || !Number.isFinite(expected) || Math.abs(actual - expected) > tolerance) throw new Error(`${label}: ${actual} != ${expected}`);
+                                                                                                               ^
+
+Error: branchA rated throughflow: undefined != 0.5
+    at near (file:///Users/acedrew/aceiot-projects/ace-s223-explorer/scripts/check-branched-wasm.mjs:31:112)
+    at file:///Users/acedrew/aceiot-projects/ace-s223-explorer/scripts/check-branched-wasm.mjs:44:3
+
+Node.js v26.13.1

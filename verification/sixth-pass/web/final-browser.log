@@ -1,0 +1,53 @@
+
+Running 13 tests using 1 worker
+
+(node:24396) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/browser/sixth-workspace.spec.ts:6:32 › workspace uses readable docked canvases at 1440px (15.2s)
+  ✓   2 tests/browser/sixth-workspace.spec.ts:6:32 › workspace uses readable docked canvases at 1024px (13.3s)
+  ✓   3 tests/browser/sixth-workspace.spec.ts:22:1 › required observation repair preserves its Property and restores the Sensor in one action (15.1s)
+  ✓   4 tests/browser/sixth-workspace.spec.ts:38:1 › palette adds real equipment with one reversible model change (13.9s)
+  ✓   5 tests/browser/sixth-workspace.spec.ts:49:1 › detaching a terminal keeps its real generated Functions as editable authored control (17.0s)
+  ✓   6 tests/browser/sixth-workspace.spec.ts:57:1 › charts, APAR and Brick select the same model Property and RDF remains available (17.6s)
+  ✓   7 tests/browser/sixth-workspace.spec.ts:66:1 › native solver samples update request values on actual model connections before completion (24.2s)
+  ✓   8 tests/browser/sixth-workspace.spec.ts:76:1 › authored control repairs its required Sensor through native manifest context without changing its Property (2.8s)
+  ✓   9 tests/browser/sixth-workspace.spec.ts:85:1 › Sensor selection traces its measured Property, delete names affected layers, and the tour resets (14.5s)
+  ✓  10 tests/browser/sixth-workspace.spec.ts:94:1 › source-driven APAR minima show actual controller Properties instead of ignored overrides (13.1s)
+  ✓  11 tests/browser/sixth-workspace.spec.ts:99:1 › a blank model gives each layer its own prerequisite without claiming evaluation (14.4s)
+  ✓  12 tests/browser/sixth-workspace.spec.ts:104:1 › New project supersedes an example import that is still awaiting its native result (13.5s)
+  ✘  13 tests/browser/sixth-workspace.spec.ts:108:1 › a readable equipment rename and reheat deletion update generated control and Undo restores it (2.6m)
+
+
+  1) tests/browser/sixth-workspace.spec.ts:108:1 › a readable equipment rename and reheat deletion update generated control and Undo restores it 
+
+    Test was interrupted.
+
+    Error: locator.fill: Test ended.
+    Call log:
+      - waiting for getByRole('complementary', { name: 'Selection inspector' }).getByRole('textbox', { name: 'Display name', exact: true })
+
+
+      109 |  await page.goto('./#workspace/example/guideline36-two-zone?layer=control');const card=page.getByRole('article',{name:'Equipment-generated control'}),owners=card.getByRole('combobox',{name:'System or equipment'});await expect(owners).toBeVisible({timeout:120000});const owner=await owners.locator('option').filter({hasText:/Vav 1/i}).first().getAttribute('value');await owners.selectOption(owner!);await expect(card.locator('h3').first()).toContainText('vav reheat');
+      110 |  const zoneSensor=page.locator('.native-node[data-target="zone-1-temperature-sensor"]');await zoneSensor.focus();await zoneSensor.press('Enter');await zoneSensor.press('Delete');const sensorDialog=page.getByRole('dialog',{name:'Delete model element'});await expect(sensorDialog).toContainText('Zone 1 Temperature Sensor');await expect(sensorDialog).toContainText('Control');await sensorDialog.getByRole('button',{name:'Delete with dependent records',exact:true}).click();await expect(card.getByRole('button',{name:'Add required observation',exact:true}).first()).toBeVisible({timeout:120000});await expect(card.locator('.required-points').getByRole('button',{name:'Room temperature',exact:true})).toBeVisible();await page.locator('.project-tools>summary').click();await page.getByRole('button',{name:'Undo',exact:true}).click();await expect(card.getByText('Generated · read-only',{exact:true})).toBeVisible({timeout:120000});await page.locator('.project-tools>summary').click();
+    > 111 |  const terminal=page.locator('.native-frame[data-target="vav-1"]>.native-frame-hit');await terminal.focus();await terminal.press('Enter');const name=page.getByRole('complementary',{name:'Selection inspector'}).getByRole('textbox',{name:'Name',exact:true});await name.fill('East office VAV');await name.press('Tab');await expect(owners.locator('option:checked')).toContainText('East office VAV',{timeout:120000});
+          |                                                                                                                                                                                                                                                                                    ^
+      112 |  const coil=page.locator('.native-node[data-target="vav-1-reheat"]');await coil.focus();await coil.press('Enter');await coil.press('Delete');const dialog=page.getByRole('dialog',{name:'Delete model element'});await expect(dialog).toContainText('Vav 1 Reheat');await dialog.getByRole('button',{name:'Delete with dependent records',exact:true}).click();await expect(card.locator('h3').first()).toContainText('vav cooling only',{timeout:120000});await expect(card.getByRole('region',{name:'Paused automatic control generation'})).toHaveCount(0);await expect(card.getByText('Generated · read-only',{exact:true})).toBeVisible();await expect(card).not.toContainText('uZonTemResReq');
+      113 |  await page.locator('.project-tools>summary').click();await page.getByRole('button',{name:'Undo',exact:true}).click();await expect(card.locator('h3').first()).toContainText('vav reheat',{timeout:120000});await expect(owners.locator('option:checked')).toContainText('East office VAV');await page.screenshot({path:info.outputPath('rename-reheat-delete-undo.png')});
+      114 | });
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/sixth-workspace.spec.ts:111:276
+
+    Error Context: ../verification/sixth-pass/web/browser-artifacts/sixth-workspace-a-readable-cc745-ontrol-and-Undo-restores-it/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../verification/sixth-pass/web/browser-artifacts/sixth-workspace-a-readable-cc745-ontrol-and-Undo-restores-it/trace.zip
+    Usage:
+
+        npx playwright show-trace ../verification/sixth-pass/web/browser-artifacts/sixth-workspace-a-readable-cc745-ontrol-and-Undo-restores-it/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Slow test file: tests/browser/sixth-workspace.spec.ts (5.5m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 interrupted
+    tests/browser/sixth-workspace.spec.ts:108:1 › a readable equipment rename and reheat deletion update generated control and Undo restores it 
+  12 passed (5.5m)

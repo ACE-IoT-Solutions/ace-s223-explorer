@@ -1,0 +1,43 @@
+[
+  {
+    "id": "reference-full-open",
+    "command": 1
+  },
+  {
+    "id": "partial-valve",
+    "command": 0.25
+  },
+  {
+    "id": "closed-valve",
+    "command": 0
+  },
+  {
+    "id": "zero-conductance",
+    "command": 1,
+    "ratio": 0
+  },
+  {
+    "id": "reverse-heat",
+    "command": 1,
+    "waterBoundaryC": 45,
+    "initialWaterC": 45
+  },
+  {
+    "id": "slow-storage-convergence",
+    "command": 1,
+    "airVolume": 1200,
+    "waterVolume": 1.5,
+    "durationSeconds": 36000,
+    "requireConvergence": true
+  },
+  {
+    "id": "regulated-reference",
+    "closedLoop": true,
+    "targetC": 21
+  },
+  {
+    "id": "unreachable-target",
+    "closedLoop": true,
+    "targetC": 13
+  }
+]

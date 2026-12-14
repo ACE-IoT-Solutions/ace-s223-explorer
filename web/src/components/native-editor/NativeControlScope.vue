@@ -1,0 +1,13 @@
+<script setup lang="ts">
+import {computed,ref,useId} from 'vue';
+import {AceButton,AceField,AceTextInput} from '../../vendor/ace';
+import type {EditorControlScope,EditorEntity,EditorTarget} from '../../../../contracts/editor-generated';
+const props=defineProps<{scope:EditorControlScope;entities:EditorEntity[];functionIds?:string[]}>();
+const emit=defineEmits<{select:[target:EditorTarget]}>();
+const query=ref(''),id=useId();
+const functions=computed(()=>props.entities.filter(entity=>entity.target.kind==='control'&&(!props.functionIds||props.functionIds.includes(entity.target.id))&&`${entity.label} ${entity.sourceId}`.toLowerCase().includes(query.value.toLowerCase())));
+const wires=computed(()=>props.scope.connectionIds.map(id=>props.entities.find(entity=>entity.target.kind==='controlWire'&&(entity.target.id===id||entity.sourceId===id))).filter((entity):entity is EditorEntity=>!!entity));
+function select(value:string){const entity=functions.value.find(item=>item.target.id===value);if(entity)emit('select',entity.target)}
+</script>
+<template><section class="native-control-scope" aria-label="Native primitive control scope"><p>{{scope.explanation}}</p><small>{{scope.visibleFunctions}} / {{scope.totalFunctions}} native Functions shown</small><div class="scope-fields"><AceField :for="`${id}-search`" label="Find a primitive Function"><AceTextInput :id="`${id}-search`" v-model="query" type="search"/></AceField><AceField :for="`${id}-function`" label="Primitive Function"><select :id="`${id}-function`" :value="scope.selectedFunctionId??''" @change="select(($event.target as HTMLSelectElement).value)"><option value="">Choose an actual model Function</option><option v-for="entity in functions" :key="entity.target.id" :value="entity.target.id">{{entity.label}}</option></select></AceField></div><details v-if="scope.connectionIds.length"><summary>Connected model wires · {{scope.connectionIds.length}}</summary><ul><li v-for="wire in wires" :key="wire.sourceId"><AceButton variant="link" @click="emit('select',wire.target)">{{wire.label}}</AceButton></li></ul></details></section></template>
+<style scoped>.native-control-scope{padding:10px;border-bottom:1px solid var(--ace-border);font-size:13px}.native-control-scope p{font-size:13px;margin:0 0 4px}.native-control-scope small{color:var(--ace-text-muted)}.scope-fields{display:grid;grid-template-columns:minmax(120px,1fr) minmax(180px,2fr);gap:10px;align-items:end;margin-top:8px}.scope-fields select{max-width:100%;width:100%;font-size:13px}.native-control-scope details{margin-top:6px}.native-control-scope summary{cursor:pointer}.native-control-scope ul{list-style:none;padding:0;max-height:150px;overflow:auto}@media(max-width:600px){.scope-fields{grid-template-columns:1fr}}</style>

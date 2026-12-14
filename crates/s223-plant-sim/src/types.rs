@@ -34,16 +34,90 @@ pub struct SimulationRequest {
     /// This is a conductance ratio, not heat-exchanger epsilon effectiveness.
     #[serde(alias = "coilEffectiveness")]
     pub coil_conductance_ratio: f64,
+    /// Explicit physical faults. The legacy network.faults field is accepted only when this is absent.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub faults: Option<PhysicalFaults>,
+    /// Occupied operating boundary for this run, independent of authored property constants.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub occupied: Option<bool>,
     /// Optional explicit network flow/thermal inputs. Missing means legacy reference inputs.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub network: Option<NetworkParameters>,
 }
 
+/// Explicit faults acting on actual measurements or physical valve positions.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, TS)]
+#[serde(deny_unknown_fields, rename_all = "camelCase")]
+pub struct PhysicalFaults {
+    /// Calibration offsets in Celsius differences, keyed by actual scalar Temperature Sensor Property.
+    #[serde(default)]
+    pub temperature_sensor_bias_c: BTreeMap<String, f64>,
+    /// Actual stuck positions in [0,1], keyed by connected water control valves; commands remain unchanged.
+    #[serde(default)]
+    pub stuck_valve_positions: BTreeMap<String, f64>,
+    /// Actual stuck outdoor-damper positions; requires the declared mixing model.
+    #[serde(default)]
+    pub stuck_damper_positions: BTreeMap<String, f64>,
+    /// Actual fan speed fraction relative to command/rated flow, keyed by one connected fan.
+    /// Zero is a failed/stopped fan; command and measured operating proof remain separate.
+    #[serde(default)]
+    pub fan_speed_multipliers: BTreeMap<String, f64>,
+}
+
+/// Declared linear outdoor-fraction model at the request's rated supply mass flow.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
+#[serde(deny_unknown_fields, rename_all = "camelCase")]
+pub struct MixingDamperModel {
+    /// Actual connected outdoor-air Damper identifier.
+    pub damper_id: String,
+    /// Actual dimensionless actuation Property providing position from zero to one.
+    pub command_property: String,
+    /// Outdoor fraction at zero position; fraction(p)=minimum+(1-minimum)*p.
+    pub minimum_outdoor_fraction: f64,
+}
+
 /// Explicit educational flow and thermal assumptions for a composable branched network.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, TS)]
 #[serde(deny_unknown_fields, rename_all = "camelCase")]
 pub struct NetworkParameters {
+    /// Optional explicit whole-second control/physics cadence within the requested output interval.
+    /// Useful for fast source controllers; output samples retain request.timestepSeconds.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub control_timestep_seconds: Option<f64>,
+    /// Optional pressure-coupled parallel VAV duct model; replaces fixed rated airflow.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub air_duct_model: Option<crate::AirDuctModel>,
+    /// Air DomainSpaces with finite thermal storage rather than prescribed return temperatures.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[ts(as = "Option<Vec<String>>", optional)]
+    pub dynamic_zone_ids: Vec<String>,
+    /// Explicit signed sensible heat loads in watts at dynamic DomainSpaces, with no mass source.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    #[ts(as = "Option<BTreeMap<String, f64>>", optional)]
+    pub zone_heat_loads_w: BTreeMap<String, f64>,
+    /// Explicit full-speed static pressure in Pa for each actuated Fan. The educational model uses pressure=rated*speed² and flow=ratedFlow*speed.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub fan_rated_pressures_pa: BTreeMap<String, f64>,
+    /// Optional rated-flow mixing model. When enabled, replaces the global fixed outdoor fraction; conflicts with explicit boundary/throughflow maps are errors.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub mixing_damper: Option<MixingDamperModel>,
+    /// Explicit nonnegative sensible fan heat in watts at connected Fan nodes. This does not model fan pressure or motor efficiency.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub fan_sensible_heat_w: Option<BTreeMap<String, f64>>,
+    /// Optional explicitly configured measurement and actuator faults.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub faults: Option<PhysicalFaults>,
+    /// Celsius overrides for actual ideal pump/zone temperature reservoirs. Qualify shared IDs as air:ID or water:ID.
+    #[serde(default)]
+    pub boundary_temperatures_c: BTreeMap<String, f64>,
     /// Per-node signed flow injection in kg/s; sources are positive and sinks negative. Keys must name a node in the derived fluid network. Qualify a physical ID shared by air and water as `air:ID` or `water:ID`; valid qualifiers are only `air` and `water`.
     #[serde(default)]
     pub boundary_flows_kg_s: BTreeMap<String, f64>,
@@ -77,6 +151,9 @@ pub struct NetworkParameters {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct PropertyTraceMetadata {
+    /// Pinned human-readable QUDT symbol or label, absent for unknown/non-numeric units.
+    #[serde(default)]
+    pub unit_label: Option<String>,
     /// Local property identifier.
     pub property_id: String,
     /// Owning physical or logical entity.
@@ -150,6 +227,9 @@ pub struct Sample {
     /// Resolved values keyed by actual bound property identifiers.
     #[serde(default)]
     pub property_values: BTreeMap<String, f64>,
+    /// Typed controller inputs and outputs; arrays and Boolean values retain their types.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub typed_control_values: BTreeMap<String, s223_model::ControlValue>,
     /// Finite-volume temperatures keyed by physical node identifiers.
     #[serde(default)]
     pub node_temperatures_c: BTreeMap<String, f64>,
@@ -159,12 +239,21 @@ pub struct Sample {
     /// Executed controller outputs keyed by function identifiers.
     #[serde(default)]
     pub controller_commands: BTreeMap<String, f64>,
+    /// Actual water-valve positions used by the hydraulic solve; kept separate from commands.
+    #[serde(default)]
+    pub actual_valve_positions: BTreeMap<String, f64>,
+    /// Actual outdoor-damper positions used by an explicitly enabled mixing model.
+    #[serde(default)]
+    pub actual_damper_positions: BTreeMap<String, f64>,
 }
 
 /// Simulation trace and conservation summary.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct SimulationResult {
+    /// Nonfatal declared-model assumptions, retained in the simulation envelope.
+    #[serde(default)]
+    pub diagnostics: Vec<pid_model::Diagnostic>,
     /// Label of the actual air-temperature aggregate; null when no air network exists.
     pub air_summary_label: Option<String>,
     /// Label of the actual water-temperature aggregate; null when no water network exists.
@@ -194,6 +283,9 @@ pub struct SimulationResult {
     /// Function-bound properties and their physical meaning.
     #[serde(default)]
     pub property_metadata: Vec<PropertyTraceMetadata>,
+    /// Native comparisons following actual S223 hasSetpoint relationships, independent of CDL wiring.
+    #[serde(default)]
+    pub paired_trends: Vec<crate::PairedTrend>,
     /// Local finite-volume conservation summaries.
     #[serde(default)]
     pub node_balances: Vec<NodeBalance>,

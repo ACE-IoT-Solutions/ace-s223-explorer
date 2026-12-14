@@ -60,7 +60,7 @@ pub(crate) fn solve_flows(
         if sources.len() != 1 {
             return Err(vec![graph::diag(
                 "AmbiguousFlowBoundary",
-                "Default flow requires exactly one declared source boundary",
+                "Connect the air path to its served DomainSpace and declare the open intake as a System boundary. For multiple sources, enter explicit signed boundary flows in Network assumptions.",
                 sources.iter().map(|x| x.id.clone()).collect(),
             )]);
         }
@@ -292,7 +292,7 @@ fn solve_water_flows(
                 .filter(|(_, e)| e.from == valve.id || e.to == valve.id)
                 .min_by_key(|(_, e)| &e.id)
             {
-                conductance[i] *= *command;
+                conductance[i] *= super::valve::characteristic(*command);
             }
         }
     }

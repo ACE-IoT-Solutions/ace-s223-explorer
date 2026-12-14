@@ -8,7 +8,11 @@ fn fixture() -> (ProjectDocument, s223_rdf::Graph) {
 
 #[test]
 fn generated_document_roundtrips_and_lowers_to_supported_modelica() {
-    let (project, graph) = fixture();
+    let (mut project, _) = fixture();
+    // Explicit legacy compatibility witness; primary examples author the standard PID.
+    project.function_blocks[0].class_iri = s223_model::SUPPLY_AIR_CONTROL.into();
+    project.function_blocks[0].parameters = None;
+    let graph = pid_model::compile(&project).unwrap();
     let artifacts = generate(&graph, &project).unwrap();
     let read = cxf::from_json(&artifacts.cxf_json, &artifacts.document.library).unwrap();
     assert_eq!(read, artifacts.document);
@@ -24,7 +28,7 @@ fn generated_document_roundtrips_and_lowers_to_supported_modelica() {
             .iter()
             .map(|port| port.name.as_str())
             .collect::<Vec<_>>(),
-        vec!["u_s", "u_m"]
+        vec!["u_m", "u_s"]
     );
     assert_eq!(
         implementation
@@ -46,9 +50,19 @@ fn generated_document_roundtrips_and_lowers_to_supported_modelica() {
     assert_eq!(pid.name, "pid");
     assert_eq!(
         pid.class.0,
-        "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#editor.LimPID"
+        "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.PID"
     );
-    assert_eq!(pid.assignments.len(), 5);
+    assert_eq!(pid.assignments.len(), 7);
+    let body = implementation.body.as_ref().unwrap();
+    assert_eq!(
+        body.instances.len(),
+        1,
+        "Published PID needs no synthetic reset interface"
+    );
+    assert!(!body
+        .connections
+        .iter()
+        .any(|wire| wire.a.connector == "trigger" || wire.b.connector == "trigger"));
     let root = artifacts
         .document
         .library
@@ -60,7 +74,7 @@ fn generated_document_roundtrips_and_lowers_to_supported_modelica() {
             .iter()
             .map(|port| port.name.as_str())
             .collect::<Vec<_>>(),
-        vec!["f_cooling_2dloop_u_s", "f_cooling_2dloop_u_m"]
+        vec!["f_cooling_2dloop_u_m", "f_cooling_2dloop_u_s"]
     );
     assert_eq!(
         root.outputs
@@ -178,25 +192,31 @@ fn hotter_measurement_increases_cooling_output() {
 }
 
 #[test]
-fn system_hosts_the_function_without_becoming_physical_equipment() {
+fn logical_system_contains_a_controller_host_without_becoming_physical_equipment() {
     let project = pid_model::parse(include_str!(
         "../../../examples/system-only-air-handler.json"
     ))
     .unwrap();
     let graph = pid_model::compile(&project).unwrap();
     let artifacts = generate(&graph, &project).unwrap();
-    assert!(graph_asks(&graph, "<urn:pid:system-only-ahu:entity:cooling-loop> <urn:ace:s223-portal:hostedBy> <urn:pid:system-only-ahu:entity:ahu>"));
+    let function = &project.function_blocks[0];
+    let host = pid_model::resource_iri(&project, &function.equipment);
+    let function_id = pid_model::resource_iri(&project, &function.id);
+    assert!(graph_asks(&graph,&format!("<{host}> a <http://data.ashrae.org/standard223#Controller>; <http://data.ashrae.org/standard223#executes> <{function_id}>")));
     assert!(!graph_asks(
         &graph,
-        "<urn:pid:system-only-ahu:entity:ahu> a <http://data.ashrae.org/standard223#Equipment>"
+        &format!(
+            "<{}> a <http://data.ashrae.org/standard223#Equipment>",
+            pid_model::resource_iri(&project, "ahu")
+        )
     ));
     assert_eq!(artifacts.bindings.len(), 3);
 
     graph
         .add_iri(
-            "urn:pid:system-only-ahu:entity:cooling-loop",
+            &function_id,
             "urn:ace:s223-portal:hostedBy",
-            "urn:pid:system-only-ahu:entity:fan",
+            &pid_model::resource_iri(&project, "fan"),
         )
         .unwrap();
     assert!(generate(&graph, &project)

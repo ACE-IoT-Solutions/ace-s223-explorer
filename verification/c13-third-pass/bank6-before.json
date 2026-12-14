@@ -1,0 +1,2323 @@
+[
+  {
+    "id": "rdf-triple-order",
+    "revision": 2,
+    "prompt": "Which ordering describes an RDF statement?",
+    "choices": [
+      "Subject, predicate, object",
+      "Predicate, subject, object",
+      "Object, subject, predicate",
+      "Subject, object, predicate"
+    ],
+    "correctIndex": 0,
+    "explanation": "The subject identifies what the statement concerns, the predicate identifies the relationship, and the object is its value or target.",
+    "sourceIds": [
+      "w3c-rdf"
+    ],
+    "lessonIds": [
+      "lesson-1"
+    ],
+    "sectionIds": [
+      "lesson-1-rdf-identity"
+    ],
+    "topic": "foundations",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "rdf-type-purpose",
+    "revision": 3,
+    "prompt": "What does `ahu rdf:type s223:AirHandlingUnit` assert?",
+    "choices": [
+      "The resource ahu defines the AirHandlingUnit class",
+      "The resource ahu is an AirHandlingUnit instance",
+      "AirHandlingUnit is an individual named ahu",
+      "The resource ahu is physically inside another AHU"
+    ],
+    "correctIndex": 1,
+    "explanation": "rdf:type asserts class membership. It does not create a subclass relationship or verify an installed asset.",
+    "sourceIds": [
+      "w3c-rdf",
+      "pinned-ontology"
+    ],
+    "lessonIds": [
+      "lesson-1"
+    ],
+    "sectionIds": [
+      "lesson-1-rdf-identity"
+    ],
+    "topic": "foundations",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "iri-vs-label",
+    "revision": 3,
+    "prompt": "Two sensors have the label SAT. What establishes that they are distinct modeled resources?",
+    "choices": [
+      "Their display labels",
+      "Their quantity kinds",
+      "Their different IRIs",
+      "Their source files"
+    ],
+    "correctIndex": 2,
+    "explanation": "An IRI identifies a resource. Labels, units and source file names can provide context but do not replace resource identity.",
+    "sourceIds": [
+      "w3c-rdf"
+    ],
+    "lessonIds": [
+      "lesson-1"
+    ],
+    "sectionIds": [
+      "lesson-1-rdf-identity"
+    ],
+    "topic": "foundations",
+    "difficulty": "applied"
+  },
+  {
+    "id": "standard-status-edition",
+    "revision": 2,
+    "prompt": "The pinned model has a revision date and an ontology IRI containing 1.0. Which statement is justified?",
+    "choices": [
+      "The ontology IRI identifies a published 2026 edition",
+      "The ontology IRI records completion of advisory review",
+      "The revision date makes earlier public-review models invalid",
+      "Those identify the model revision, not a published edition year"
+    ],
+    "correctIndex": 3,
+    "explanation": "A model revision and ontology IRI identify the chosen publication. The vocabulary namespace is http://data.ashrae.org/standard223#; none of these identifies a published edition year.",
+    "sourceIds": [
+      "open223-status",
+      "pinned-ontology"
+    ],
+    "lessonIds": [
+      "lesson-1"
+    ],
+    "sectionIds": [
+      "lesson-1-standard-status"
+    ],
+    "topic": "foundations",
+    "difficulty": "analysis"
+  },
+  {
+    "id": "source-authority-open223",
+    "revision": 2,
+    "prompt": "Which source is the accepted Standard 223 vocabulary basis for this course?",
+    "choices": [
+      "The pinned open223.info model publication",
+      "The latest third-party diagram of an AHU",
+      "The current editor equipment labels and forms",
+      "The site-specific names in a BACnet export"
+    ],
+    "correctIndex": 0,
+    "explanation": "The accepted source is the open223.info publication at the pinned commit. Explanatory guides and editor labels are different evidence categories.",
+    "sourceIds": [
+      "pinned-ontology",
+      "open223-status"
+    ],
+    "lessonIds": [
+      "lesson-1"
+    ],
+    "sectionIds": [
+      "lesson-1-standard-status"
+    ],
+    "topic": "foundations",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "physical-v-semantic",
+    "revision": 3,
+    "prompt": "A submitted graph passes its declared shape checks. What has that established?",
+    "choices": [
+      "The installed sensors are calibrated to their declared units",
+      "The graph satisfies that check, within its stated scope",
+      "The control sequence has been commissioned for the building",
+      "The modeled topology matches the installed connections"
+    ],
+    "correctIndex": 1,
+    "explanation": "Graph validation concerns the submitted statements and the selected checks. Calibration, commissioning and field topology need their own evidence.",
+    "sourceIds": [
+      "w3c-shacl",
+      "pinned-ontology"
+    ],
+    "lessonIds": [
+      "lesson-1"
+    ],
+    "sectionIds": [
+      "lesson-1-rdf-identity"
+    ],
+    "topic": "foundations",
+    "difficulty": "applied"
+  },
+  {
+    "id": "semantic-ecosystem-bacnet",
+    "revision": 3,
+    "prompt": "A BACnet object address is known, but its measured location is unclear. Which additional model evidence resolves that location?",
+    "choices": [
+      "A quantity kind and unit attached to the value",
+      "An external reference to the BACnet device",
+      "An observation-location link to the intended interface",
+      "A timestamp and quality flag on the sample"
+    ],
+    "correctIndex": 2,
+    "explanation": "The observation-location relationship identifies the physical interface being measured. Units describe the value, the protocol reference locates its source, and timestamps/quality describe samples; those facts do not identify the measurement location.",
+    "sourceIds": [
+      "bacnet",
+      "pinned-ontology"
+    ],
+    "lessonIds": [
+      "lesson-1"
+    ],
+    "sectionIds": [
+      "lesson-1-semantic-ecosystem"
+    ],
+    "topic": "foundations",
+    "difficulty": "applied"
+  },
+  {
+    "id": "semantic-ecosystem-haystack",
+    "revision": 2,
+    "prompt": "Which description fits Project Haystack in the lesson?",
+    "choices": [
+      "A tag vocabulary with no exchange stack",
+      "Data formats and APIs without ontology terms",
+      "An equipment taxonomy replacing protocol addresses",
+      "An ontology plus data types, formats and APIs"
+    ],
+    "correctIndex": 3,
+    "explanation": "Haystack supplies ontology terms alongside a broader data exchange stack. It is not simply a transport protocol or drawing format.",
+    "sourceIds": [
+      "haystack"
+    ],
+    "lessonIds": [
+      "lesson-1"
+    ],
+    "sectionIds": [
+      "lesson-1-semantic-ecosystem"
+    ],
+    "topic": "foundations",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "semantic-ecosystem-alignment",
+    "revision": 2,
+    "prompt": "Two resources in different ontologies share the label Room. What follows?",
+    "choices": [
+      "Definitions still need a mapping review",
+      "Labels establish shared identity",
+      "Matching classes share predicate direction",
+      "Shared names fix the property mappings"
+    ],
+    "correctIndex": 0,
+    "explanation": "Shared labels do not establish formal equivalence. Check definitions, alignments and the intended application before mapping classes.",
+    "sourceIds": [
+      "pinned-ontology",
+      "brick-schema",
+      "rec-model"
+    ],
+    "lessonIds": [
+      "lesson-1"
+    ],
+    "sectionIds": [
+      "lesson-1-semantic-ecosystem"
+    ],
+    "topic": "foundations",
+    "difficulty": "analysis"
+  },
+  {
+    "id": "ports-purpose",
+    "revision": 3,
+    "prompt": "What does an S223 ConnectionPoint describe?",
+    "choices": [
+      "An entire conveying Connection",
+      "An interface on one Connectable",
+      "A collection of Equipment for one task",
+      "A property carrying a measured value"
+    ],
+    "correctIndex": 1,
+    "explanation": "ConnectionPoint models where a Connectable connects. Connection describes the conveying path, while System and Property have different roles.",
+    "sourceIds": [
+      "s223-interfaces"
+    ],
+    "lessonIds": [
+      "lesson-2"
+    ],
+    "sectionIds": [
+      "lesson-2-interfaces"
+    ],
+    "topic": "interfaces",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "direction-evidence",
+    "revision": 2,
+    "prompt": "Which fact specifies that an interface is expected to receive a medium?",
+    "choices": [
+      "Its functional return role",
+      "Its declared air medium",
+      "Its InletConnectionPoint class",
+      "Its observed supply value"
+    ],
+    "correctIndex": 2,
+    "explanation": "Direction is expressed by the connection-point class. A functional role, medium or measured property does not replace that class.",
+    "sourceIds": [
+      "s223-interfaces",
+      "s223-roles"
+    ],
+    "lessonIds": [
+      "lesson-2"
+    ],
+    "sectionIds": [
+      "lesson-2-interfaces"
+    ],
+    "topic": "interfaces",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "connection-point-medium",
+    "revision": 1,
+    "prompt": "Which relation states that an S223 ConnectionPoint carries Fluid-Air?",
+    "choices": [
+      "hasRole",
+      "ofMedium",
+      "hasDomain",
+      "hasMedium"
+    ],
+    "correctIndex": 3,
+    "explanation": "hasMedium associates a ConnectionPoint or Connection with its conveyed medium. ofMedium qualifies a Property; hasDomain and hasRole describe different contexts.",
+    "sourceIds": [
+      "s223-interfaces",
+      "s223-media"
+    ],
+    "lessonIds": [
+      "lesson-2"
+    ],
+    "sectionIds": [
+      "lesson-2-medium-paths"
+    ],
+    "topic": "interfaces",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "connection-resource-purpose",
+    "revision": 2,
+    "prompt": "Which resource represents the conveying path from the AHU outlet to the VAV inlet?",
+    "choices": [
+      "A Duct connection",
+      "An outlet port",
+      "An Equipment instance",
+      "A membership relation"
+    ],
+    "correctIndex": 0,
+    "explanation": "Duct specializes a physical connection for the air path. The outlet and inlet are interfaces rather than the conveying path itself.",
+    "sourceIds": [
+      "s223-interfaces",
+      "s223-path-relations"
+    ],
+    "lessonIds": [
+      "lesson-2"
+    ],
+    "sectionIds": [
+      "lesson-2-interfaces"
+    ],
+    "topic": "interfaces",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "port-owner",
+    "revision": 3,
+    "prompt": "A child fan outlet maps to an AHU outlet. Which ownership interpretation is correct?",
+    "choices": [
+      "The fan outlet is owned simultaneously by fan and AHU",
+      "Each connection point retains its own single Connectable owner",
+      "The mapping transfers both interfaces to the AHU owner",
+      "The mapping merges the two resource identities"
+    ],
+    "correctIndex": 1,
+    "explanation": "mapsTo relates corresponding child and parent interfaces. It does not remove each ConnectionPoint's single-owner identity.",
+    "sourceIds": [
+      "s223-interfaces",
+      "pinned-ontology"
+    ],
+    "lessonIds": [
+      "lesson-2"
+    ],
+    "sectionIds": [
+      "lesson-2-interfaces"
+    ],
+    "topic": "interfaces",
+    "difficulty": "applied"
+  },
+  {
+    "id": "media-mixture",
+    "revision": 3,
+    "prompt": "What distinguishes a modeled glycol mixture from a path merely labeled glycol?",
+    "choices": [
+      "The shared equipment labels along the pipe",
+      "A shared ConnectionPoint resource for water and glycol",
+      "Explicit constituent information in the substance model",
+      "The engineering unit of the loop temperature"
+    ],
+    "correctIndex": 2,
+    "explanation": "Mixtures have constituent semantics, including composedOf/ofConstituent information. A label alone supplies neither composition nor compatibility evidence.",
+    "sourceIds": [
+      "s223-media"
+    ],
+    "lessonIds": [
+      "lesson-2"
+    ],
+    "sectionIds": [
+      "lesson-2-medium-paths"
+    ],
+    "topic": "interfaces",
+    "difficulty": "applied"
+  },
+  {
+    "id": "cnx-inference-purpose",
+    "revision": 2,
+    "prompt": "Which statement about cnx is accurate?",
+    "choices": [
+      "Directed flow between two Connectables",
+      "The owner-to-interface association",
+      "A ConnectionPoint\u2019s conveying Connection",
+      "Symmetric adjacency for connection inference"
+    ],
+    "correctIndex": 3,
+    "explanation": "cnx records symmetric connection-model adjacency. Directed connectedTo, owner-to-interface hasConnectionPoint and interface-to-Connection connectsThrough describe different perspectives.",
+    "sourceIds": [
+      "s223-path-relations"
+    ],
+    "lessonIds": [
+      "lesson-2"
+    ],
+    "sectionIds": [
+      "lesson-2-asserted-inferred"
+    ],
+    "topic": "interfaces",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "connected-to-direction",
+    "revision": 2,
+    "prompt": "A model derives AHU connectedTo VAV. What is a supported interpretation?",
+    "choices": [
+      "A directed modeled relationship from the AHU toward the VAV",
+      "An undirected physical containment relation between both assets",
+      "A numeric air-flow measurement taken at the VAV inlet",
+      "A transfer of AHU property ownership to the VAV"
+    ],
+    "correctIndex": 0,
+    "explanation": "connectedTo supplies direction in the modeled topology. A flow rate, property transfer or containment claim requires different facts.",
+    "sourceIds": [
+      "s223-path-relations"
+    ],
+    "lessonIds": [
+      "lesson-2"
+    ],
+    "sectionIds": [
+      "lesson-2-asserted-inferred"
+    ],
+    "topic": "interfaces",
+    "difficulty": "applied"
+  },
+  {
+    "id": "connects-through-perspective",
+    "revision": 1,
+    "prompt": "What is the direction of the connectsThrough relation?",
+    "choices": [
+      "From a Function to its output Property",
+      "From a ConnectionPoint to its Connection",
+      "From a System to its member Equipment",
+      "From a PhysicalSpace to its DomainSpace"
+    ],
+    "correctIndex": 1,
+    "explanation": "connectsThrough expresses the connection-point perspective of a path. The other pairs correspond to distinct information or organization relationships.",
+    "sourceIds": [
+      "pinned-ontology"
+    ],
+    "lessonIds": [
+      "lesson-2"
+    ],
+    "sectionIds": [
+      "lesson-2-asserted-inferred"
+    ],
+    "topic": "interfaces",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "inference-and-source-graph",
+    "revision": 3,
+    "prompt": "Why keep authored and inferred statements distinguishable?",
+    "choices": [
+      "To prevent derived triples from participating in RDF queries",
+      "To make inferred identities independent of source resources",
+      "To trace what the author supplied and what rules concluded",
+      "To treat inferred paths as field observations"
+    ],
+    "correctIndex": 2,
+    "explanation": "Separating statement provenance makes the reasoning path inspectable. Inference does not create new field measurements.",
+    "sourceIds": [
+      "open223-inference",
+      "w3c-rdf"
+    ],
+    "lessonIds": [
+      "lesson-2"
+    ],
+    "sectionIds": [
+      "lesson-2-asserted-inferred"
+    ],
+    "topic": "interfaces",
+    "difficulty": "analysis"
+  },
+  {
+    "id": "editor-construct-boundary",
+    "revision": 4,
+    "prompt": "The reference frame represents physical AirHandlingUnit equipment. How is its fan related to it?",
+    "choices": [
+      "AHU hasMember fan",
+      "Fan encloses AHU",
+      "Fan hasDomainSpace AHU",
+      "AHU contains fan"
+    ],
+    "correctIndex": 3,
+    "explanation": "Physical assembly containment uses contains. Logical System membership and space-domain relationships have different meanings.",
+    "sourceIds": [
+      "pinned-ontology"
+    ],
+    "lessonIds": [
+      "lesson-3"
+    ],
+    "sectionIds": [
+      "lesson-3-assemblies-systems"
+    ],
+    "topic": "organization",
+    "difficulty": "applied"
+  },
+  {
+    "id": "connectivity-vs-containment",
+    "revision": 2,
+    "prompt": "Two devices are physically contained in one AHU. What additional fact is needed to identify an air path between them?",
+    "choices": [
+      "Their connection interfaces and conveying connection",
+      "Their membership in the same maintenance System",
+      "Their use of the same quantity kind on properties",
+      "Their placement within the same physical room"
+    ],
+    "correctIndex": 0,
+    "explanation": "Containment does not specify every internal connection. The path requires interfaces, compatible media and actual connection relationships.",
+    "sourceIds": [
+      "s223-interfaces",
+      "pinned-ontology"
+    ],
+    "lessonIds": [
+      "lesson-3"
+    ],
+    "sectionIds": [
+      "lesson-3-assemblies-systems"
+    ],
+    "topic": "organization",
+    "difficulty": "applied"
+  },
+  {
+    "id": "logical-system-membership",
+    "revision": 1,
+    "prompt": "A task-oriented System groups an AHU and a remote pump. Which relation expresses that grouping?",
+    "choices": [
+      "contains",
+      "hasMember",
+      "encloses",
+      "hasDomainSpace"
+    ],
+    "correctIndex": 1,
+    "explanation": "System membership expresses a logical collection. It does not assert that the pump is physically inside the AHU enclosure.",
+    "sourceIds": [
+      "pinned-ontology"
+    ],
+    "lessonIds": [
+      "lesson-3"
+    ],
+    "sectionIds": [
+      "lesson-3-assemblies-systems"
+    ],
+    "topic": "organization",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "ahu-class-system-distinction",
+    "revision": 1,
+    "prompt": "Which statement distinguishes AirHandlingUnit and System in the pinned model?",
+    "choices": [
+      "AirHandlingUnit is a System subclass whenever it contains a fan",
+      "System is Equipment with an unspecified physical enclosure",
+      "AirHandlingUnit is Equipment; System is a logical grouping",
+      "AirHandlingUnit and System become equivalent when labels match"
+    ],
+    "correctIndex": 2,
+    "explanation": "The physical equipment class and the logical collection are distinct ontology concepts. A shared drawing frame or label does not equate them.",
+    "sourceIds": [
+      "pinned-ontology"
+    ],
+    "lessonIds": [
+      "lesson-3"
+    ],
+    "sectionIds": [
+      "lesson-3-assemblies-systems"
+    ],
+    "topic": "organization",
+    "difficulty": "analysis"
+  },
+  {
+    "id": "junction-class-distinction",
+    "revision": 2,
+    "prompt": "How is the reference mixing Junction classified?",
+    "choices": [
+      "Equipment within an assembly",
+      "A DomainSpace class",
+      "A Property qualifying the air medium",
+      "A Connectable, not Equipment"
+    ],
+    "correctIndex": 3,
+    "explanation": "Junction is a Connectable specialization for a branching or mixing point. Physical containment does not turn it into Equipment.",
+    "sourceIds": [
+      "pinned-ontology",
+      "s223-interfaces"
+    ],
+    "lessonIds": [
+      "lesson-3"
+    ],
+    "sectionIds": [
+      "lesson-3-assemblies-systems"
+    ],
+    "topic": "organization",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "roles-vs-direction",
+    "revision": 1,
+    "prompt": "An air interface is both an inlet and a return interface. How should those meanings be represented?",
+    "choices": [
+      "Inlet class plus a functional return role",
+      "An inlet class without a role",
+      "A return role without a direction class",
+      "A bidirectional class with two owners"
+    ],
+    "correctIndex": 0,
+    "explanation": "The connection-point class expresses direction and hasRole expresses functional context. Both can qualify the same interface without duplicate ownership.",
+    "sourceIds": [
+      "s223-roles",
+      "s223-interfaces"
+    ],
+    "lessonIds": [
+      "lesson-3"
+    ],
+    "sectionIds": [
+      "lesson-3-roles-domains"
+    ],
+    "topic": "organization",
+    "difficulty": "applied"
+  },
+  {
+    "id": "space-domain-multiple-services",
+    "revision": 1,
+    "prompt": "One room has HVAC and lighting service regions. Which model keeps architectural and service meaning separate?",
+    "choices": [
+      "Two PhysicalSpaces solely because the services differ",
+      "One PhysicalSpace with distinct service DomainSpaces",
+      "One DomainSpace whose domain changes with operating mode",
+      "A System substituted for the room and both service regions"
+    ],
+    "correctIndex": 1,
+    "explanation": "DomainSpaces distinguish service context within a physical region. A second service does not by itself require a second architectural room.",
+    "sourceIds": [
+      "s223-zone",
+      "pinned-ontology"
+    ],
+    "lessonIds": [
+      "lesson-3"
+    ],
+    "sectionIds": [
+      "lesson-3-roles-domains"
+    ],
+    "topic": "organization",
+    "difficulty": "analysis"
+  },
+  {
+    "id": "zone-domainspace",
+    "revision": 2,
+    "prompt": "What does an S223 Zone group for a service or control purpose?",
+    "choices": [
+      "Equipment or other Systems",
+      "Interfaces with matching media",
+      "DomainSpaces or other Zones",
+      "Properties with matching units"
+    ],
+    "correctIndex": 2,
+    "explanation": "Zone is a logical service/control grouping, distinct from a PhysicalSpace or an equipment assembly.",
+    "sourceIds": [
+      "s223-zone"
+    ],
+    "lessonIds": [
+      "lesson-3"
+    ],
+    "sectionIds": [
+      "lesson-3-space-zone"
+    ],
+    "topic": "organization",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "physicalspace-nesting",
+    "revision": 2,
+    "prompt": "Which relationship pair matches a floor, room and HVAC air domain?",
+    "choices": [
+      "Floor encloses room and its DomainSpace",
+      "Floor hasDomainSpace room; room contains its System",
+      "Floor mapsTo room; room connectedTo its PhysicalSpace",
+      "Floor contains room; room encloses the DomainSpace"
+    ],
+    "correctIndex": 3,
+    "explanation": "PhysicalSpace nesting uses contains, while encloses links a PhysicalSpace to a DomainSpace. These are not interchangeable relationships.",
+    "sourceIds": [
+      "pinned-ontology"
+    ],
+    "lessonIds": [
+      "lesson-3"
+    ],
+    "sectionIds": [
+      "lesson-3-space-zone"
+    ],
+    "topic": "organization",
+    "difficulty": "applied"
+  },
+  {
+    "id": "zone-label-class",
+    "revision": 2,
+    "prompt": "The reference resource labeled Office zone is typed PhysicalSpace. How should its modeled meaning be read?",
+    "choices": [
+      "Use the declared class, not the word zone in its label",
+      "Treat the label as overriding the declared RDF class",
+      "Classify the resource as Zone from its display label",
+      "Replace the PhysicalSpace IRI with its enclosed DomainSpace"
+    ],
+    "correctIndex": 0,
+    "explanation": "Labels are human-readable text. The declared RDF class and relations establish whether the resource is a PhysicalSpace, Zone or another concept.",
+    "sourceIds": [
+      "w3c-rdf",
+      "s223-zone"
+    ],
+    "lessonIds": [
+      "lesson-3"
+    ],
+    "sectionIds": [
+      "lesson-3-space-zone"
+    ],
+    "topic": "organization",
+    "difficulty": "analysis"
+  },
+  {
+    "id": "model-review-order",
+    "revision": 2,
+    "prompt": "Before adding an unfamiliar point to a model, what should an author establish?",
+    "choices": [
+      "The available template catalog",
+      "The application question and supporting source evidence",
+      "The target serialization format",
+      "The expected inference count"
+    ],
+    "correctIndex": 1,
+    "explanation": "A modeling question and source evidence determine which identities and relationships are needed. Expected counts or a permissive class do not establish accurate meaning.",
+    "sourceIds": [
+      "pinned-ontology",
+      "buildingmotif"
+    ],
+    "lessonIds": [
+      "lesson-4"
+    ],
+    "sectionIds": [
+      "lesson-4-authoring-workflow"
+    ],
+    "topic": "validation",
+    "difficulty": "applied"
+  },
+  {
+    "id": "template-review-responsibility",
+    "revision": 2,
+    "prompt": "A reusable template generates an AHU graph. What remains the model author's responsibility?",
+    "choices": [
+      "Accept template-supplied locations without checking the site",
+      "Treat template completion as evidence of commissioned controls",
+      "Review the supplied identities and relationships for the installation",
+      "Use generated labels instead of checking the actual point sources"
+    ],
+    "correctIndex": 2,
+    "explanation": "Templates express reusable patterns; the author must bind and review them against the particular installation and modeling purpose.",
+    "sourceIds": [
+      "buildingmotif"
+    ],
+    "lessonIds": [
+      "lesson-4"
+    ],
+    "sectionIds": [
+      "lesson-4-authoring-workflow"
+    ],
+    "topic": "validation",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "shacl-shapes-purpose",
+    "revision": 3,
+    "prompt": "Which description fits SHACL shapes in their graph-validation role?",
+    "choices": [
+      "Rules deriving extra graph statements",
+      "Results of an earlier validation run",
+      "The imports chosen for an application profile",
+      "Constraints applied to RDF graph data"
+    ],
+    "correctIndex": 3,
+    "explanation": "Shapes describe graph constraints; rules derive statements and validation reports record check results. A profile\u2019s selected imports do not themselves constitute the constraint definitions.",
+    "sourceIds": [
+      "w3c-shacl"
+    ],
+    "lessonIds": [
+      "lesson-4"
+    ],
+    "sectionIds": [
+      "lesson-4-shacl-reports"
+    ],
+    "topic": "validation",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "shacl-validation-not-repair",
+    "revision": 2,
+    "prompt": "A finding identifies a fan inlet without a medium. What is the sound repair?",
+    "choices": [
+      "Verify the real path medium and add it at that interface",
+      "Copy the medium of the nearest displayed property without review",
+      "Change the interface class to bypass the medium constraint",
+      "Remove the focus node so that the finding cannot be targeted"
+    ],
+    "correctIndex": 0,
+    "explanation": "Repair should reflect the actual modeled interface and process. Hiding the node or weakening the class does not establish a correct model.",
+    "sourceIds": [
+      "w3c-shacl",
+      "s223-media"
+    ],
+    "lessonIds": [
+      "lesson-4"
+    ],
+    "sectionIds": [
+      "lesson-4-shacl-reports"
+    ],
+    "topic": "validation",
+    "difficulty": "applied"
+  },
+  {
+    "id": "shacl-report-severities",
+    "revision": 2,
+    "prompt": "How should a reader handle warning and informational findings?",
+    "choices": [
+      "Ignore them whenever a generator still produces an artifact",
+      "Inspect them alongside violations and evaluation scope",
+      "Promote them to evidence of a failed installed component",
+      "Treat them as proof that no further data can be modeled"
+    ],
+    "correctIndex": 1,
+    "explanation": "All reported severities are useful model-review evidence. Their presence does not directly diagnose installed equipment.",
+    "sourceIds": [
+      "w3c-shacl"
+    ],
+    "lessonIds": [
+      "lesson-4"
+    ],
+    "sectionIds": [
+      "lesson-4-shacl-reports"
+    ],
+    "topic": "validation",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "semantic-report-separation",
+    "revision": 3,
+    "prompt": "Unrelated RDF yields no findings under a building-model check. What must still be established?",
+    "choices": [
+      "That resource labels follow equipment naming conventions",
+      "That inferred triples outnumber the authored statements",
+      "That evaluation completed and the model was applicable",
+      "That the same graph serializes with a shorter prefix list"
+    ],
+    "correctIndex": 2,
+    "explanation": "An empty report is not enough when the submitted graph is outside the relevant profile or evaluation did not finish.",
+    "sourceIds": [
+      "w3c-shacl"
+    ],
+    "lessonIds": [
+      "lesson-4"
+    ],
+    "sectionIds": [
+      "lesson-4-shacl-reports"
+    ],
+    "topic": "validation",
+    "difficulty": "analysis"
+  },
+  {
+    "id": "trig-named-graph-exchange",
+    "revision": 1,
+    "prompt": "A dataset separates standards facts and application metadata into named graphs. Which format can preserve that structure?",
+    "choices": [
+      "Turtle graph syntax",
+      "RDF/XML graph syntax",
+      "N-Triples line syntax",
+      "TriG dataset syntax"
+    ],
+    "correctIndex": 3,
+    "explanation": "TriG represents RDF datasets including named graphs. A default-graph-only Turtle serialization does not preserve every graph name and its statements.",
+    "sourceIds": [
+      "w3c-rdf"
+    ],
+    "lessonIds": [
+      "lesson-4"
+    ],
+    "sectionIds": [
+      "lesson-4-model-exchange"
+    ],
+    "topic": "validation",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "rdf-preserve-unfamiliar",
+    "revision": 2,
+    "prompt": "An application cannot edit an unfamiliar RDF statement. Which exchange behavior preserves its information?",
+    "choices": [
+      "Keep the statement available in a read-only graph",
+      "Drop its unsupported predicate",
+      "Convert it into the closest editable field",
+      "Replace its predicate with the closest supported authoring field"
+    ],
+    "correctIndex": 0,
+    "explanation": "Preservation avoids losing source statements. Editable recovery needs a supported faithful representation rather than guessed replacement semantics.",
+    "sourceIds": [
+      "w3c-rdf"
+    ],
+    "lessonIds": [
+      "lesson-4"
+    ],
+    "sectionIds": [
+      "lesson-4-model-exchange"
+    ],
+    "topic": "validation",
+    "difficulty": "applied"
+  },
+  {
+    "id": "inference-rule-scope",
+    "revision": 4,
+    "prompt": "A rule derives a connection relationship from asserted model facts. What does that derivation establish?",
+    "choices": [
+      "A new field observation",
+      "A conclusion within that graph and rule set",
+      "A conclusion independent of the selected shape set",
+      "A replacement for the originally asserted graph"
+    ],
+    "correctIndex": 1,
+    "explanation": "Inference derives statements from modeled premises. It does not independently survey, measure or contact the installed building.",
+    "sourceIds": [
+      "open223-inference",
+      "w3c-rdf"
+    ],
+    "lessonIds": [
+      "lesson-4"
+    ],
+    "sectionIds": [
+      "lesson-4-shacl-reports"
+    ],
+    "topic": "validation",
+    "difficulty": "analysis"
+  },
+  {
+    "id": "observed-property",
+    "revision": 2,
+    "prompt": "Which property kind fits a temperature qualified by quantity kind and unit?",
+    "choices": [
+      "EnumerableProperty",
+      "ConnectionPoint",
+      "QuantifiableProperty",
+      "PhysicalSpace"
+    ],
+    "correctIndex": 2,
+    "explanation": "A quantifiable value is described with quantity kind and unit. An enumeration-valued property represents a different kind of information.",
+    "sourceIds": [
+      "s223-properties"
+    ],
+    "lessonIds": [
+      "lesson-5"
+    ],
+    "sectionIds": [
+      "lesson-5-property-kinds"
+    ],
+    "topic": "properties",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "enumerated-occupancy",
+    "revision": 2,
+    "prompt": "A point reports occupied or unoccupied. Which value model fits that information?",
+    "choices": [
+      "A unitless quantifiable temperature value",
+      "A quantifiable property carrying a continuous count",
+      "A DomainSpace re-identified whenever occupancy changes",
+      "An EnumerableProperty with an enumeration value"
+    ],
+    "correctIndex": 3,
+    "explanation": "Occupancy is an enumerated state rather than a continuous temperature quantity. Preserve the state vocabulary and resource identity separately.",
+    "sourceIds": [
+      "s223-enumerations"
+    ],
+    "lessonIds": [
+      "lesson-5"
+    ],
+    "sectionIds": [
+      "lesson-5-property-kinds"
+    ],
+    "topic": "properties",
+    "difficulty": "applied"
+  },
+  {
+    "id": "measured-property-setpoint-link",
+    "revision": 1,
+    "prompt": "Which relation links a controlled Property to the Property carrying its desired setpoint?",
+    "choices": [
+      "hasSetpoint",
+      "hasDeadband",
+      "hasAspect",
+      "hasValue"
+    ],
+    "correctIndex": 0,
+    "explanation": "hasSetpoint makes the measured-to-desired relationship explicit. hasDeadband links a setpoint to a range; hasAspect adds context and hasValue supplies a value.",
+    "sourceIds": [
+      "pinned-ontology"
+    ],
+    "lessonIds": [
+      "lesson-5"
+    ],
+    "sectionIds": [
+      "lesson-5-property-kinds"
+    ],
+    "topic": "properties",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "property-aspect-context",
+    "revision": 1,
+    "prompt": "What does hasAspect add to a modeled property?",
+    "choices": [
+      "The physical inlet/outlet direction of its owner",
+      "Context such as a setpoint or deadband interpretation",
+      "The network credentials for its external source",
+      "The geometric location of its display badge"
+    ],
+    "correctIndex": 1,
+    "explanation": "hasAspect qualifies the property meaning using enumerations. Direction, transport configuration and geometry are separate concerns.",
+    "sourceIds": [
+      "pinned-ontology"
+    ],
+    "lessonIds": [
+      "lesson-5"
+    ],
+    "sectionIds": [
+      "lesson-5-property-kinds"
+    ],
+    "topic": "properties",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "sensor-location-inference",
+    "revision": 3,
+    "prompt": "Which resource is the reference supply sensor's exact observation location?",
+    "choices": [
+      "The AHU Equipment resource",
+      "The VAV\u2019s served DomainSpace",
+      "The AHU supply outlet ConnectionPoint",
+      "The setpoint property at the outlet"
+    ],
+    "correctIndex": 2,
+    "explanation": "The emitted reference identifies the AHU supply outlet as hasObservationLocation. An equipment label or downstream region is not a substitute for that interface.",
+    "sourceIds": [
+      "pinned-ontology",
+      "s223-interfaces"
+    ],
+    "lessonIds": [
+      "lesson-5"
+    ],
+    "sectionIds": [
+      "lesson-5-observation-location"
+    ],
+    "topic": "properties",
+    "difficulty": "applied"
+  },
+  {
+    "id": "differential-sensor-reference",
+    "revision": 1,
+    "prompt": "A differential sensor observes pump outlet pressure relative to pump inlet pressure. What identifies the baseline?",
+    "choices": [
+      "hasSetpoint pointing to the outlet pressure value",
+      "hasMedium pointing to the inlet temperature unit",
+      "hasPhysicalLocation pointing to the mechanical room",
+      "hasReferenceLocation pointing to the inlet"
+    ],
+    "correctIndex": 3,
+    "explanation": "The reference location defines the baseline of a differential observation. It is distinct from a setpoint, medium and architectural location.",
+    "sourceIds": [
+      "pinned-ontology"
+    ],
+    "lessonIds": [
+      "lesson-5"
+    ],
+    "sectionIds": [
+      "lesson-5-observation-location"
+    ],
+    "topic": "properties",
+    "difficulty": "applied"
+  },
+  {
+    "id": "sensor-role",
+    "revision": 2,
+    "prompt": "What does the sensor observes relationship identify?",
+    "choices": [
+      "The property the sensor measures",
+      "The equipment the actuator moves",
+      "The algorithm that transforms the signal",
+      "The external network object transport"
+    ],
+    "correctIndex": 0,
+    "explanation": "observes relates a Sensor to its observed property. Physical action, transformation and protocol references use other concepts.",
+    "sourceIds": [
+      "pinned-ontology"
+    ],
+    "lessonIds": [
+      "lesson-5"
+    ],
+    "sectionIds": [
+      "lesson-5-observation-location"
+    ],
+    "topic": "properties",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "actuator-equipment-target",
+    "revision": 1,
+    "prompt": "Which pair is related by actuates?",
+    "choices": [
+      "A Sensor and the Property it observes",
+      "An Actuator and the Equipment it acts on",
+      "A Zone and its grouped DomainSpace",
+      "A Function and its typed input Property"
+    ],
+    "correctIndex": 1,
+    "explanation": "actuates describes the physical actuator-to-equipment relationship. A command property remains a separate information resource.",
+    "sourceIds": [
+      "pinned-ontology"
+    ],
+    "lessonIds": [
+      "lesson-5"
+    ],
+    "sectionIds": [
+      "lesson-5-actuation-references"
+    ],
+    "topic": "properties",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "bacnet-property-reference",
+    "revision": 1,
+    "prompt": "A property has a BACnetExternalReference. What does that add?",
+    "choices": [
+      "A fresh measured sample whenever the model is exported",
+      "An installed BACnet network with verified credentials",
+      "A link to the property's external telemetry source",
+      "An automatic guarantee that the sample unit is correct"
+    ],
+    "correctIndex": 2,
+    "explanation": "The reference identifies protocol source information. Reading values, authenticating and checking freshness or unit quality require additional behavior.",
+    "sourceIds": [
+      "s223-external",
+      "bacnet"
+    ],
+    "lessonIds": [
+      "lesson-5"
+    ],
+    "sectionIds": [
+      "lesson-5-actuation-references"
+    ],
+    "topic": "properties",
+    "difficulty": "applied"
+  },
+  {
+    "id": "missing-data-meaning",
+    "revision": 2,
+    "prompt": "A temperature property has a unit but no supplied sample. Which interpretation is supported?",
+    "choices": [
+      "Its current temperature equals the zero of that unit",
+      "Its setpoint is the last inferred measurement",
+      "Its sensor is necessarily reporting a hardware fault",
+      "Its value is absent, not a zero-degree measurement"
+    ],
+    "correctIndex": 3,
+    "explanation": "Unit metadata gives a scale, not a current sample. Missing data cannot be silently converted into zero, a setpoint or a diagnosed equipment fault.",
+    "sourceIds": [
+      "s223-properties",
+      "qudt-units"
+    ],
+    "lessonIds": [
+      "lesson-5"
+    ],
+    "sectionIds": [
+      "lesson-5-property-kinds"
+    ],
+    "topic": "properties",
+    "difficulty": "analysis"
+  },
+  {
+    "id": "brick-s223-distinction",
+    "revision": 3,
+    "prompt": "A Brick air-handling entity is aligned with an S223 AHU. What should a reader preserve when moving between views?",
+    "choices": [
+      "Source identity and each ontology\u2019s meaning",
+      "A shared label as proof of resource identity",
+      "The Brick class as a replacement for the S223 class",
+      "One shared namespace replacing the source identities"
+    ],
+    "correctIndex": 0,
+    "explanation": "Alignment supports a useful cross-view, but it does not make the ontologies identical. Retain the source resource and check the declared mapping.",
+    "sourceIds": [
+      "brick-schema",
+      "brick-relationships",
+      "pinned-ontology"
+    ],
+    "lessonIds": [
+      "lesson-6"
+    ],
+    "sectionIds": [
+      "lesson-6-brick-alignment"
+    ],
+    "topic": "brick",
+    "difficulty": "applied"
+  },
+  {
+    "id": "brick-space-deprecation",
+    "revision": 2,
+    "prompt": "A model uses Brick Space and Brick HVAC_Zone under the pinned Brick 1.5 file. Which review is accurate?",
+    "choices": [
+      "Introduced as new nondeprecated classes in 1.5.0",
+      "Deprecated since 1.4.0, with REC replacements",
+      "Deprecated as a consequence of importing S223",
+      "Mapped to S223 Zone based on the space label"
+    ],
+    "correctIndex": 1,
+    "explanation": "The pinned Brick file marks both deprecated since 1.4.0 and recommends REC replacements. A replacement still needs an intentional mapping.",
+    "sourceIds": [
+      "brick-pinned",
+      "rec-model"
+    ],
+    "lessonIds": [
+      "lesson-6"
+    ],
+    "sectionIds": [
+      "lesson-6-brick-alignment"
+    ],
+    "topic": "brick",
+    "difficulty": "analysis"
+  },
+  {
+    "id": "brick-alignment-imports",
+    "revision": 2,
+    "prompt": "A Brick file has no S223 alignment import. What is a careful conclusion?",
+    "choices": [
+      "Infer the alignment axioms from Brick class labels",
+      "Infer formal equivalence from matching labels",
+      "Inspect the actual imports and mappings",
+      "Treat the absence of an import as invalid RDF"
+    ],
+    "correctIndex": 2,
+    "explanation": "Brick files can use different versions and imports. Check the actual vocabulary and mappings instead of assuming alignment is universally present.",
+    "sourceIds": [
+      "brick-schema",
+      "brick-relationships",
+      "pinned-ontology"
+    ],
+    "lessonIds": [
+      "lesson-6"
+    ],
+    "sectionIds": [
+      "lesson-6-brick-alignment"
+    ],
+    "topic": "brick",
+    "difficulty": "applied"
+  },
+  {
+    "id": "brick-haspoint",
+    "revision": 2,
+    "prompt": "A temperature measurement Point belongs to the AHU in an application view. Which relationship expresses that?",
+    "choices": [
+      "brick:hasPart",
+      "s223:hasConnectionPoint",
+      "brick:feeds",
+      "brick:hasPoint"
+    ],
+    "correctIndex": 3,
+    "explanation": "Brick hasPoint associates an information Point with the entity it describes. An S223 physical Sensor or ConnectionPoint plays a different role.",
+    "sourceIds": [
+      "brick-schema",
+      "brick-relationships",
+      "s223-connections"
+    ],
+    "lessonIds": [
+      "lesson-6"
+    ],
+    "sectionIds": [
+      "lesson-6-points-feeds"
+    ],
+    "topic": "brick",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "brick-feeds-direction",
+    "revision": 2,
+    "prompt": "An AHU supplies air to a VAV terminal. How should Brick feeds be read in this application relationship?",
+    "choices": [
+      "From the AHU toward the VAV",
+      "From the VAV toward the AHU",
+      "As an undirected adjacency relation",
+      "From the AHU to its contained fan"
+    ],
+    "correctIndex": 0,
+    "explanation": "feeds is oriented from the upstream entity toward the downstream entity. It does not itself state a measured flow rate or physical containment.",
+    "sourceIds": [
+      "brick-schema",
+      "brick-relationships",
+      "s223-connections"
+    ],
+    "lessonIds": [
+      "lesson-6"
+    ],
+    "sectionIds": [
+      "lesson-6-points-feeds"
+    ],
+    "topic": "brick",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "brick-point-v-sensor",
+    "revision": 2,
+    "prompt": "In the view taught here, a Brick temperature Point appears beside an S223 physical Sensor. Which distinction matters?",
+    "choices": [
+      "A Point describes physical equipment; a Sensor is its value",
+      "A Point describes information; a Sensor observes a property",
+      "Both represent the same physical sensor and require one IRI",
+      "A Point defines a connection; a Sensor defines its medium"
+    ],
+    "correctIndex": 1,
+    "explanation": "In this view, the Brick Point describes measurement information while the physical S223 Sensor observes a property. This example does not imply that every Brick Point has a Sensor counterpart or that both must share an identity.",
+    "sourceIds": [
+      "brick-schema",
+      "brick-relationships",
+      "s223-connections"
+    ],
+    "lessonIds": [
+      "lesson-6"
+    ],
+    "sectionIds": [
+      "lesson-6-points-feeds"
+    ],
+    "topic": "brick",
+    "difficulty": "applied"
+  },
+  {
+    "id": "brick-haspart",
+    "revision": 2,
+    "prompt": "A physical S223 AHU contains its fan. Which Brick composition relation can represent that containment in a view?",
+    "choices": [
+      "brick:hasPoint",
+      "brick:feeds",
+      "brick:hasPart",
+      "brick:hasLocation"
+    ],
+    "correctIndex": 2,
+    "explanation": "Brick hasPart expresses composition in the application view. The mapping should be based on the source contains relationship, not visual proximity.",
+    "sourceIds": [
+      "brick-relationships",
+      "pinned-ontology",
+      "rec-model"
+    ],
+    "lessonIds": [
+      "lesson-6"
+    ],
+    "sectionIds": [
+      "lesson-6-container-views"
+    ],
+    "topic": "brick",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "brick-system-membership",
+    "revision": 1,
+    "prompt": "A System groups a remote pump with an AHU for an operational purpose. Which view should represent this?",
+    "choices": [
+      "Brick hasPart for a physical assembly",
+      "Brick feeds for a process path",
+      "Brick hasPoint for an information Point",
+      "REC includes for logical membership"
+    ],
+    "correctIndex": 3,
+    "explanation": "Logical System membership is distinct from physical contains. A view may use REC includes for that grouping rather than assert a physical part.",
+    "sourceIds": [
+      "brick-relationships",
+      "pinned-ontology",
+      "rec-model"
+    ],
+    "lessonIds": [
+      "lesson-6"
+    ],
+    "sectionIds": [
+      "lesson-6-container-views"
+    ],
+    "topic": "brick",
+    "difficulty": "applied"
+  },
+  {
+    "id": "brick-aggregate-flow-export",
+    "revision": 1,
+    "prompt": "Which flow scale does the portal\u2019s default Brick Turtle assert?",
+    "choices": [
+      "Aggregate equipment feeds",
+      "Internal leaf adjacency alone",
+      "A transitive closure of reachable paths",
+      "Leaf and aggregate feeds together"
+    ],
+    "correctIndex": 0,
+    "explanation": "The default relationships and Turtle assert aggregate feeds. Internal equipment adjacency remains available separately in leafFlows, with medium and source evidence.",
+    "sourceIds": [
+      "portal-model-basis",
+      "brick-relationships"
+    ],
+    "lessonIds": [
+      "lesson-6"
+    ],
+    "sectionIds": [
+      "lesson-6-container-views"
+    ],
+    "topic": "brick",
+    "difficulty": "analysis"
+  },
+  {
+    "id": "graphic-point-binding",
+    "revision": 2,
+    "prompt": "A supply-temperature badge appears on an AHU graphic. Which evidence identifies what it measures?",
+    "choices": [
+      "The equipment class and its nearest displayed value",
+      "The bound property and its exact observation location",
+      "The sensor\u2019s architectural room without its observed interface",
+      "The property label without checking its source identity"
+    ],
+    "correctIndex": 1,
+    "explanation": "Trace the binding to the property and its observation location. For the reference supply measurement, that location is the AHU supply outlet.",
+    "sourceIds": [
+      "pinned-ontology",
+      "s223-properties",
+      "s223-interfaces"
+    ],
+    "lessonIds": [
+      "lesson-7"
+    ],
+    "sectionIds": [
+      "lesson-7-graphic-identity"
+    ],
+    "topic": "graphics",
+    "difficulty": "applied"
+  },
+  {
+    "id": "graphic-symbol-class",
+    "revision": 1,
+    "prompt": "A fan-shaped symbol appears on a generated graphic. What establishes that it represents the modeled fan?",
+    "choices": [
+      "The equipment label used as a globally unique identifier",
+      "A matching icon chosen from the equipment palette",
+      "Source identity resolved to its declared graph class",
+      "The port medium used as the equipment classification"
+    ],
+    "correctIndex": 2,
+    "explanation": "Symbols aid recognition, while graph identity and class provide the modeled evidence. Geometry alone does not establish resource meaning.",
+    "sourceIds": [
+      "pinned-ontology",
+      "s223-properties",
+      "s223-interfaces"
+    ],
+    "lessonIds": [
+      "lesson-7"
+    ],
+    "sectionIds": [
+      "lesson-7-graphic-identity"
+    ],
+    "topic": "graphics",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "graphic-leader-endpoint",
+    "revision": 1,
+    "prompt": "A sensor leader ends at the nearest equipment box, but the graph says its observation location is an outlet ConnectionPoint. Which reading is justified?",
+    "choices": [
+      "Move the observation to the nearest equipment resource",
+      "Treat the whole equipment assembly as the observed interface",
+      "Infer a new observation location from the leader geometry",
+      "Use the modeled location and repair the misleading leader"
+    ],
+    "correctIndex": 3,
+    "explanation": "A leader should point to the observed location. When it does not, inspect the binding and treat the graphic as misleading rather than changing semantic meaning.",
+    "sourceIds": [
+      "pinned-ontology",
+      "s223-properties",
+      "s223-interfaces"
+    ],
+    "lessonIds": [
+      "lesson-7"
+    ],
+    "sectionIds": [
+      "lesson-7-graphic-identity"
+    ],
+    "topic": "graphics",
+    "difficulty": "analysis"
+  },
+  {
+    "id": "graphic-derived-route",
+    "revision": 3,
+    "prompt": "An editor fan moves, but the RDF model is unchanged. How should independently generated P&ID placement respond?",
+    "choices": [
+      "Keep generated layout unchanged when RDF is unchanged",
+      "Move the generated fan to the editor\u2019s new position",
+      "Copy the editor\u2019s authored waypoints into the generated route",
+      "Regroup generated equipment from the editor\u2019s new proximity"
+    ],
+    "correctIndex": 0,
+    "explanation": "The editor drawing and generated P&ID have separate geometry. Generated placement and routes derive from RDF, so editor-only coordinate or waypoint changes are not generated-layout input.",
+    "sourceIds": [
+      "portal-model-basis",
+      "w3c-rdf",
+      "s223-connections"
+    ],
+    "lessonIds": [
+      "lesson-7"
+    ],
+    "sectionIds": [
+      "lesson-7-route-presentation"
+    ],
+    "topic": "graphics",
+    "difficulty": "applied"
+  },
+  {
+    "id": "graphic-coil-interfaces",
+    "revision": 1,
+    "prompt": "A generated coil symbol has distinct air and water terminals. What identifies the correct terminal for a line?",
+    "choices": [
+      "The symbol\u2019s nearest geometric edge",
+      "The exact ConnectionPoint identity and medium",
+      "The containing Equipment label and unit",
+      "The most recently displayed property value"
+    ],
+    "correctIndex": 1,
+    "explanation": "A coil participates in separate media circuits. The source connection-point identity and medium identify its air or water interface; screen proximity and point values do not choose that interface.",
+    "sourceIds": [
+      "s223-interfaces",
+      "s223-media",
+      "portal-model-basis"
+    ],
+    "lessonIds": [
+      "lesson-7"
+    ],
+    "sectionIds": [
+      "lesson-7-route-presentation"
+    ],
+    "topic": "graphics",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "graphic-route-repair",
+    "revision": 2,
+    "prompt": "On the editor canvas, the modeled Connection is correct but its drawn path obscures a label. What is the appropriate repair?",
+    "choices": [
+      "Reassign endpoints to make the existing route shorter",
+      "Change containment so the route avoids the label",
+      "Adjust geometry while preserving the endpoints",
+      "Split the Connection into two new paths at the label"
+    ],
+    "correctIndex": 2,
+    "explanation": "Repair the authoring drawing\u2019s geometry without changing its semantic endpoints. The generated P&ID independently derives its own placement and routes from RDF.",
+    "sourceIds": [
+      "portal-model-basis",
+      "w3c-rdf",
+      "s223-connections"
+    ],
+    "lessonIds": [
+      "lesson-7"
+    ],
+    "sectionIds": [
+      "lesson-7-route-presentation"
+    ],
+    "topic": "graphics",
+    "difficulty": "applied"
+  },
+  {
+    "id": "graphic-stale-value",
+    "revision": 3,
+    "prompt": "A badge displays the last sample from an hour ago. Which context should accompany it?",
+    "choices": [
+      "Current observation with the latest graphic-render time",
+      "Healthy observation because a finite number is present",
+      "A replacement zero retaining the temperature unit",
+      "Retained sample with its original time and stale status"
+    ],
+    "correctIndex": 3,
+    "explanation": "A retained sample can remain useful if its age is clear. It should not be presented as a newly observed condition.",
+    "sourceIds": [
+      "pinned-ontology",
+      "doe-fdd-overview"
+    ],
+    "lessonIds": [
+      "lesson-7"
+    ],
+    "sectionIds": [
+      "lesson-7-value-quality"
+    ],
+    "topic": "graphics",
+    "difficulty": "applied"
+  },
+  {
+    "id": "graphic-abnormal-not-fault",
+    "revision": 1,
+    "prompt": "A temperature badge is outside its usual range. What can the graphic alone establish?",
+    "choices": [
+      "A value needing investigation and operating context",
+      "A confirmed fault independent of the operating mode",
+      "A faulty sensor independent of related measurements",
+      "A commissioning failure independent of a rule window"
+    ],
+    "correctIndex": 0,
+    "explanation": "An unusual value is evidence to inspect, not a diagnosis by itself. Rules may require mode, other measurements and persistence.",
+    "sourceIds": [
+      "pinned-ontology",
+      "doe-fdd-overview"
+    ],
+    "lessonIds": [
+      "lesson-7"
+    ],
+    "sectionIds": [
+      "lesson-7-value-quality"
+    ],
+    "topic": "graphics",
+    "difficulty": "analysis"
+  },
+  {
+    "id": "graphic-quality-fields",
+    "revision": 1,
+    "prompt": "Which context makes a displayed telemetry value easier to interpret?",
+    "choices": [
+      "The label and assigned Equipment class",
+      "Source, unit, sample time and data quality",
+      "The sample unit without a timestamp",
+      "The graph source without sample quality"
+    ],
+    "correctIndex": 1,
+    "explanation": "The bound source, unit, sample time and quality explain how to interpret a displayed value; geometry or a render timestamp does not replace observation metadata.",
+    "sourceIds": [
+      "pinned-ontology",
+      "doe-fdd-overview"
+    ],
+    "lessonIds": [
+      "lesson-7"
+    ],
+    "sectionIds": [
+      "lesson-7-value-quality"
+    ],
+    "topic": "graphics",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "fdd-topology",
+    "revision": 3,
+    "prompt": "An AHU cooling rule needs a coil, airflow path and supply measurement. What should bind those inputs?",
+    "choices": [
+      "A label search selecting temperature-named points",
+      "A selection of properties having the same engineering unit",
+      "A graph pattern joining topology and property locations",
+      "A resource list ordered by the editor insertion sequence"
+    ],
+    "correctIndex": 2,
+    "explanation": "A topology pattern reproducibly selects the intended coil, path and property. Labels alone can match unrelated assets.",
+    "sourceIds": [
+      "doe-fdd-overview",
+      "pinned-ontology",
+      "open223-patterns"
+    ],
+    "lessonIds": [
+      "lesson-8"
+    ],
+    "sectionIds": [
+      "lesson-8-rule-patterns"
+    ],
+    "topic": "fdd",
+    "difficulty": "applied"
+  },
+  {
+    "id": "fdd-pattern-is-query",
+    "revision": 2,
+    "prompt": "A SPARQL pattern binds a rule to a particular coil. What kind of evidence is that pattern?",
+    "choices": [
+      "An asserted coil operating state",
+      "A measured coil temperature sample",
+      "An executed control-sequence trace",
+      "A query selecting resources from graph facts"
+    ],
+    "correctIndex": 3,
+    "explanation": "The pattern is a query used to bind resources. Preserve the matched source facts separately from the query.",
+    "sourceIds": [
+      "w3c-sparql"
+    ],
+    "lessonIds": [
+      "lesson-8"
+    ],
+    "sectionIds": [
+      "lesson-8-rule-patterns"
+    ],
+    "topic": "fdd",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "fdd-apar-mixed-high",
+    "revision": 1,
+    "prompt": "What condition does APAR rule27 test in the taught NIST rule set?",
+    "choices": [
+      "Mixed air exceeds both inlet temperatures plus tolerance",
+      "Supply air exceeds its setpoint plus temperature tolerance",
+      "Mixed air falls below both inlet temperatures minus tolerance",
+      "Outdoor air is below economizer changeover minus tolerance"
+    ],
+    "correctIndex": 0,
+    "explanation": "TN1924 Table2 rule27 is Tma > max(Tra,Toa) + epsilonT. It compares mixed-air temperature with the warmer inlet and a temperature-difference tolerance; applicability and persistence are checked separately.",
+    "sourceIds": [
+      "nist-apar-rules"
+    ],
+    "lessonIds": [
+      "lesson-8"
+    ],
+    "sectionIds": [
+      "lesson-8-rule-patterns"
+    ],
+    "topic": "fdd",
+    "difficulty": "applied"
+  },
+  {
+    "id": "fdd-units",
+    "revision": 3,
+    "prompt": "A rule compares temperatures in Celsius and Fahrenheit. What must happen before comparison?",
+    "choices": [
+      "Compare raw numbers because quantity kinds agree",
+      "Convert correctly, or report unit incompatibility",
+      "Scale the readings but omit the temperature offset",
+      "Use the threshold unit as the assumed incoming unit"
+    ],
+    "correctIndex": 1,
+    "explanation": "Celsius and Fahrenheit conversions include an offset. Raw-number comparison is invalid; an unsupported conversion should be explicit.",
+    "sourceIds": [
+      "qudt-units",
+      "nist-apar-operation"
+    ],
+    "lessonIds": [
+      "lesson-8"
+    ],
+    "sectionIds": [
+      "lesson-8-operating-context"
+    ],
+    "topic": "fdd",
+    "difficulty": "applied"
+  },
+  {
+    "id": "fdd-mode-prerequisite",
+    "revision": 2,
+    "prompt": "A cooling performance rule requires cooling-mode evidence, but the mode samples are missing. How should its result be interpreted?",
+    "choices": [
+      "Healthy because cooling has not been shown enabled",
+      "Not applicable because missing mode proves cooling is off",
+      "Unknown until required mode evidence is available",
+      "Fault because the operating-state prerequisite is missing"
+    ],
+    "correctIndex": 2,
+    "explanation": "Missing required operating evidence makes the evaluation unknown. A known incompatible mode is a different case and can make the rule not applicable.",
+    "sourceIds": [
+      "nist-apar-operation"
+    ],
+    "lessonIds": [
+      "lesson-8"
+    ],
+    "sectionIds": [
+      "lesson-8-operating-context"
+    ],
+    "topic": "fdd",
+    "difficulty": "analysis"
+  },
+  {
+    "id": "fdd-persistence",
+    "revision": 2,
+    "prompt": "A threshold is exceeded for one brief sample but not during the rest of the evaluation window. Why include persistence?",
+    "choices": [
+      "To replace the need for operating-mode prerequisites",
+      "To convert a threshold excursion into a shape violation",
+      "To determine the engineering unit of the sample series",
+      "To separate sustained behavior from a short transient"
+    ],
+    "correctIndex": 3,
+    "explanation": "A time window or persistence requirement prevents a brief transient from being treated as sustained behavior.",
+    "sourceIds": [
+      "nist-apar-operation"
+    ],
+    "lessonIds": [
+      "lesson-8"
+    ],
+    "sectionIds": [
+      "lesson-8-operating-context"
+    ],
+    "topic": "fdd",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "fdd-missing-data",
+    "revision": 3,
+    "prompt": "Required sensor samples are missing during a rule window. Which outcome fits the evidence?",
+    "choices": [
+      "Unknown: required evidence is insufficient",
+      "Healthy: no fault was observed",
+      "Fault: missing samples prove a failure",
+      "Not applicable: the asset is excluded"
+    ],
+    "correctIndex": 0,
+    "explanation": "Unknown indicates insufficient or unusable evidence. It is distinct from a supported healthy result or a rule that does not apply.",
+    "sourceIds": [
+      "nist-apar-operation"
+    ],
+    "lessonIds": [
+      "lesson-8"
+    ],
+    "sectionIds": [
+      "lesson-8-evaluation-evidence"
+    ],
+    "topic": "fdd",
+    "difficulty": "applied"
+  },
+  {
+    "id": "fdd-temperature-difference",
+    "revision": 1,
+    "prompt": "An APAR temperature tolerance is a difference of 2\u00b0C. What is the equivalent Fahrenheit difference?",
+    "choices": [
+      "35.6\u00b0F as an absolute temperature",
+      "3.6\u00b0F as a temperature difference",
+      "2\u00b0F as a temperature difference",
+      "33.8\u00b0F after an absolute offset"
+    ],
+    "correctIndex": 1,
+    "explanation": "Temperature differences use the scale factor 1.8, so 2\u00b0C corresponds to a 3.6\u00b0F difference. An absolute-temperature offset is not applied to a tolerance.",
+    "sourceIds": [
+      "qudt-units",
+      "nist-apar-operation"
+    ],
+    "lessonIds": [
+      "lesson-8"
+    ],
+    "sectionIds": [
+      "lesson-8-operating-context"
+    ],
+    "topic": "fdd",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "fdd-explanation-evidence",
+    "revision": 2,
+    "prompt": "What should a useful rule explanation expose?",
+    "choices": [
+      "The threshold and outcome without matched point IDs",
+      "The asset label and outcome without the time window",
+      "Matched inputs and the evaluated conditions",
+      "The final number without units or operating context"
+    ],
+    "correctIndex": 2,
+    "explanation": "Matched property IDs, time window, units, threshold, mode context and unmet prerequisites allow a reader to trace a rule conclusion to its evaluated evidence.",
+    "sourceIds": [
+      "nist-apar-rules",
+      "nist-apar-operation"
+    ],
+    "lessonIds": [
+      "lesson-8"
+    ],
+    "sectionIds": [
+      "lesson-8-evaluation-evidence"
+    ],
+    "topic": "fdd",
+    "difficulty": "analysis"
+  },
+  {
+    "id": "function-not-block",
+    "revision": 2,
+    "prompt": "An S223 Function consumes an input property and produces an output property. What does this describe?",
+    "choices": [
+      "A physical medium path between two Equipment interfaces",
+      "An elementary algorithm defined by the Function class name",
+      "An architectural grouping of input and output equipment",
+      "Information relationships, distinct from the algorithm"
+    ],
+    "correctIndex": 3,
+    "explanation": "S223 Function with hasInput/hasOutput describes information relationships. The algorithm implementation is a separate concern.",
+    "sourceIds": [
+      "s223-functions",
+      "pinned-ontology"
+    ],
+    "lessonIds": [
+      "lesson-9"
+    ],
+    "sectionIds": [
+      "lesson-9-functions-blocks"
+    ],
+    "topic": "controls",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "function-controller-executes",
+    "revision": 1,
+    "prompt": "A Controller is modeled as executing a Function. Which relationship expresses that association?",
+    "choices": [
+      "executes",
+      "hasInput",
+      "observes",
+      "contains"
+    ],
+    "correctIndex": 0,
+    "explanation": "Controller and Function are distinct resources; executes associates the controller with the Function it runs.",
+    "sourceIds": [
+      "s223-functions",
+      "pinned-ontology"
+    ],
+    "lessonIds": [
+      "lesson-9"
+    ],
+    "sectionIds": [
+      "lesson-9-functions-blocks"
+    ],
+    "topic": "controls",
+    "difficulty": "applied"
+  },
+  {
+    "id": "function-binding-separation",
+    "revision": 2,
+    "prompt": "A Function input is bound to an observed property. Which resources should remain distinguishable?",
+    "choices": [
+      "One shared resource replacing host and Function identity",
+      "Host, Function, properties and implementation reference",
+      "The implementation name and its latest numeric output",
+      "The Equipment class and its physical interfaces"
+    ],
+    "correctIndex": 1,
+    "explanation": "Keep the executing host, information bindings and algorithm reference separate so each role can be traced.",
+    "sourceIds": [
+      "s223-functions",
+      "pinned-ontology"
+    ],
+    "lessonIds": [
+      "lesson-9"
+    ],
+    "sectionIds": [
+      "lesson-9-functions-blocks"
+    ],
+    "topic": "controls",
+    "difficulty": "analysis"
+  },
+  {
+    "id": "cdl-elementary-composite",
+    "revision": 1,
+    "prompt": "Which description distinguishes elementary and composite CDL blocks?",
+    "choices": [
+      "Elementary: complete plant; composite: one measured value",
+      "Elementary: untyped inputs; composite: no exposed interface",
+      "Elementary: defined operation; composite: wired instances",
+      "Elementary: S223 topology; composite: an RDF namespace"
+    ],
+    "correctIndex": 2,
+    "explanation": "An elementary block supplies an operation; a composite connects block instances and exposes an interface. Parameters and wiring affect behavior.",
+    "sourceIds": [
+      "cdl-vocabulary",
+      "obc-cdl",
+      "cdl"
+    ],
+    "lessonIds": [
+      "lesson-9"
+    ],
+    "sectionIds": [
+      "lesson-9-cdl-cxf"
+    ],
+    "topic": "controls",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "cxf-exchange",
+    "revision": 1,
+    "prompt": "What is CXF in the course vocabulary?",
+    "choices": [
+      "A control execution runtime",
+      "A physical topology graph syntax",
+      "A BACnet messaging protocol",
+      "A JSON-LD control exchange representation"
+    ],
+    "correctIndex": 3,
+    "explanation": "CXF is the Control eXchange Format, an exchange representation. Exporting it does not mean the sequence is running.",
+    "sourceIds": [
+      "cdl-vocabulary",
+      "obc-cdl",
+      "cdl"
+    ],
+    "lessonIds": [
+      "lesson-9"
+    ],
+    "sectionIds": [
+      "lesson-9-cdl-cxf"
+    ],
+    "topic": "controls",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "cdl-231-distinction",
+    "revision": 1,
+    "prompt": "A project uses CDL blocks from the Standard 231 vocabulary. What does that say about Standard 223?",
+    "choices": [
+      "Separate control-language and building-model roles",
+      "One common class hierarchy for blocks and Equipment",
+      "Automatic conformance of both the model and sequence",
+      "Replacement of physical paths by control connectors"
+    ],
+    "correctIndex": 0,
+    "explanation": "CDL/231 and S223 have related but distinct roles. The building graph and control block vocabulary should not be conflated.",
+    "sourceIds": [
+      "cdl-vocabulary",
+      "obc-cdl",
+      "cdl"
+    ],
+    "lessonIds": [
+      "lesson-9"
+    ],
+    "sectionIds": [
+      "lesson-9-cdl-cxf"
+    ],
+    "topic": "controls",
+    "difficulty": "analysis"
+  },
+  {
+    "id": "cdl-signal-units",
+    "revision": 2,
+    "prompt": "A CDL connector emits 0\u2013100 percent, while the receiving interface expects 0\u20131. What is needed?",
+    "choices": [
+      "A direct connection because both signals are dimensionless",
+      "Explicit compatible scaling at the interface",
+      "A changed connector name without a numeric transformation",
+      "An implicit assumption that each input uses percent"
+    ],
+    "correctIndex": 1,
+    "explanation": "Signal interfaces need compatible type and scale. A percentage range cannot be silently consumed as a unit interval.",
+    "sourceIds": [
+      "cdl-vocabulary",
+      "s223-functions",
+      "qudt-units"
+    ],
+    "lessonIds": [
+      "lesson-9"
+    ],
+    "sectionIds": [
+      "lesson-9-control-execution"
+    ],
+    "topic": "controls",
+    "difficulty": "applied"
+  },
+  {
+    "id": "cdl-sequence-evidence",
+    "revision": 2,
+    "prompt": "A CXF export passes structural checks. What has that established?",
+    "choices": [
+      "A numerically regulated plant under its current boundaries",
+      "An executed sequence on the target physical Controller",
+      "The checked structure, with execution still unproven",
+      "A conformance result beyond the selected structural checks"
+    ],
+    "correctIndex": 2,
+    "explanation": "Exchange validity and runtime execution are different evidence. Structural checks do not demonstrate controller execution or plant response.",
+    "sourceIds": [
+      "cdl-vocabulary",
+      "s223-functions",
+      "qudt-units"
+    ],
+    "lessonIds": [
+      "lesson-9"
+    ],
+    "sectionIds": [
+      "lesson-9-control-execution"
+    ],
+    "topic": "controls",
+    "difficulty": "analysis"
+  },
+  {
+    "id": "cdl-control-action",
+    "revision": 3,
+    "prompt": "Bindings, units and implementation identity have been checked for a valve loop. Which remaining details are needed to interpret its dynamic response?",
+    "choices": [
+      "Connector names and the successful structure check",
+      "The measured unit and the desired setpoint value",
+      "The Function name and exported algorithm reference",
+      "Action, limits, timing, initialization and plant assumptions"
+    ],
+    "correctIndex": 3,
+    "explanation": "Control action, limits, timing, initialization and the declared plant shape the dynamic response. Connector names, units and implementation identity are necessary checks, but they are already established in this scenario and do not specify those execution conditions.",
+    "sourceIds": [
+      "cdl-vocabulary",
+      "s223-functions",
+      "qudt-units"
+    ],
+    "lessonIds": [
+      "lesson-9"
+    ],
+    "sectionIds": [
+      "lesson-9-control-execution"
+    ],
+    "topic": "controls",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "simulation-boundary-input",
+    "revision": 1,
+    "prompt": "The model prescribes return-air and reservoir temperatures. How should they be interpreted?",
+    "choices": [
+      "Boundary inputs to the experiment",
+      "Dynamic room and chiller states",
+      "Calibrated sensor observations",
+      "Valve-driven control outputs"
+    ],
+    "correctIndex": 0,
+    "explanation": "Prescribed temperatures are boundary conditions, not predictions of room or chiller dynamics.",
+    "sourceIds": [
+      "portal-model-basis",
+      "lbl-mixing-volumes",
+      "pinned-ontology"
+    ],
+    "lessonIds": [
+      "lesson-10"
+    ],
+    "sectionIds": [
+      "lesson-10-model-boundaries"
+    ],
+    "topic": "simulation",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "simulation-unsupported-class",
+    "revision": 2,
+    "prompt": "A graph contains an equipment class outside the simulator component set. What is needed before predicting its behavior?",
+    "choices": [
+      "An ideal component inferred from its class label",
+      "A supported physical component model, or a diagnostic",
+      "The nearest supported component substituted without review",
+      "A zero-flow replacement that suppresses unsupported status"
+    ],
+    "correctIndex": 1,
+    "explanation": "Semantic presence does not supply a physical model. Unsupported components should be mapped deliberately or reported rather than guessed.",
+    "sourceIds": [
+      "portal-model-basis",
+      "lbl-mixing-volumes",
+      "pinned-ontology"
+    ],
+    "lessonIds": [
+      "lesson-10"
+    ],
+    "sectionIds": [
+      "lesson-10-model-boundaries"
+    ],
+    "topic": "simulation",
+    "difficulty": "applied"
+  },
+  {
+    "id": "simulation-flow-boundary",
+    "revision": 2,
+    "prompt": "A branched air model has no flow split or boundary information. What is the sound conclusion?",
+    "choices": [
+      "Assign equal flow solely because both branches exist",
+      "Infer hydraulic resistance from the equipment labels",
+      "Specify enough flow and boundary information",
+      "Treat different unspecified splits as one solution"
+    ],
+    "correctIndex": 2,
+    "explanation": "A branch needs enough hydraulic information to determine behavior. Missing boundary data should not be replaced with an unstated assumption.",
+    "sourceIds": [
+      "portal-model-basis",
+      "lbl-mixing-volumes",
+      "pinned-ontology"
+    ],
+    "lessonIds": [
+      "lesson-10"
+    ],
+    "sectionIds": [
+      "lesson-10-model-boundaries"
+    ],
+    "topic": "simulation",
+    "difficulty": "analysis"
+  },
+  {
+    "id": "simulation-loop-path",
+    "revision": 1,
+    "prompt": "A closed loop changes valve command based on supply temperature. Which path should be traced?",
+    "choices": [
+      "Setpoint \u2192 geometry \u2192 class inference \u2192 measured value",
+      "Measurement \u2192 property rename \u2192 topology \u2192 fixed output",
+      "Command \u2192 namespace selection \u2192 label \u2192 sensor reading",
+      "Measurement \u2192 decision \u2192 command \u2192 physical response"
+    ],
+    "correctIndex": 3,
+    "explanation": "A loop links a measured property and desired value through control logic and an actuator to a later process response.",
+    "sourceIds": [
+      "portal-model-basis",
+      "cdl-vocabulary",
+      "pinned-ontology"
+    ],
+    "lessonIds": [
+      "lesson-10"
+    ],
+    "sectionIds": [
+      "lesson-10-feedback-response"
+    ],
+    "topic": "simulation",
+    "difficulty": "applied"
+  },
+  {
+    "id": "simulation-achievable-target",
+    "revision": 1,
+    "prompt": "A requested temperature target remains unmet while the valve is fully open. What should be examined?",
+    "choices": [
+      "Capacity, action, bindings and model assumptions",
+      "A field-fault conclusion from saturation alone",
+      "A larger plot range so the error appears smaller",
+      "A new setpoint property without reviewing capacity"
+    ],
+    "correctIndex": 0,
+    "explanation": "Saturation can reflect an unreachable target, wrong action or binding, or assumptions that need review. A plot scale cannot correct the cause.",
+    "sourceIds": [
+      "portal-model-basis",
+      "cdl-vocabulary",
+      "pinned-ontology"
+    ],
+    "lessonIds": [
+      "lesson-10"
+    ],
+    "sectionIds": [
+      "lesson-10-feedback-response"
+    ],
+    "topic": "simulation",
+    "difficulty": "analysis"
+  },
+  {
+    "id": "simulation-binding-substitution",
+    "revision": 2,
+    "prompt": "A supply-temperature loop is accidentally bound to mixed-air temperature. What can change?",
+    "choices": [
+      "The point label, because the temperature unit agrees",
+      "The loop response, despite unchanged controller code",
+      "The AHU equipment class used by the shape constraints",
+      "Nothing, because matching temperature units make signals interchangeable"
+    ],
+    "correctIndex": 1,
+    "explanation": "Using a different observed location changes what the loop measures and can alter its response without changing controller code.",
+    "sourceIds": [
+      "portal-model-basis",
+      "cdl-vocabulary",
+      "pinned-ontology"
+    ],
+    "lessonIds": [
+      "lesson-10"
+    ],
+    "sectionIds": [
+      "lesson-10-feedback-response"
+    ],
+    "topic": "simulation",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "simulation-energy-sign",
+    "revision": 2,
+    "prompt": "A coil transfers heat between air and water in an energy-balance model. How should that transfer enter the two fluid balances?",
+    "choices": [
+      "The same sign in both fluids",
+      "In the air-side balance without a water-side term",
+      "Opposite signs for the two fluids",
+      "As a boundary term outside storage"
+    ],
+    "correctIndex": 2,
+    "explanation": "Energy transferred out of one fluid enters the other with the opposite sign under a consistent convention.",
+    "sourceIds": [
+      "lbl-mixing-volumes",
+      "portal-model-basis"
+    ],
+    "lessonIds": [
+      "lesson-10"
+    ],
+    "sectionIds": [
+      "lesson-10-interpret-results"
+    ],
+    "topic": "simulation",
+    "difficulty": "applied"
+  },
+  {
+    "id": "simulation-command-headroom",
+    "revision": 2,
+    "prompt": "An achievable cooling target is met with the valve command between its limits. What does that command headroom mean?",
+    "choices": [
+      "The measurement location moves with valve position",
+      "Flow equals the command\u2019s numeric value",
+      "The setpoint defines the plant capacity limit",
+      "The command can move higher or lower within its limits"
+    ],
+    "correctIndex": 3,
+    "explanation": "An intermediate command has room to move in either direction within its configured limits. The resulting flow and cooling response depend on the declared plant, operating conditions and actuator behavior; command-space headroom does not guarantee physical cooling headroom.",
+    "sourceIds": [
+      "portal-model-basis",
+      "cdl-vocabulary"
+    ],
+    "lessonIds": [
+      "lesson-10"
+    ],
+    "sectionIds": [
+      "lesson-10-feedback-response"
+    ],
+    "topic": "simulation",
+    "difficulty": "foundation"
+  },
+  {
+    "id": "simulation-repeatability",
+    "revision": 1,
+    "prompt": "What should be recorded to repeat and interpret an experiment?",
+    "choices": [
+      "Inputs, boundaries and model/source revisions",
+      "Controller name, plot scales and source label",
+      "The equipment template and plotted axis limits",
+      "The final result and its current display unit"
+    ],
+    "correctIndex": 0,
+    "explanation": "Recording inputs and revisions makes the experiment repeatable and clarifies which assumptions produced the result.",
+    "sourceIds": [
+      "lbl-mixing-volumes",
+      "portal-model-basis"
+    ],
+    "lessonIds": [
+      "lesson-10"
+    ],
+    "sectionIds": [
+      "lesson-10-interpret-results"
+    ],
+    "topic": "simulation",
+    "difficulty": "analysis"
+  }
+]

@@ -1,0 +1,26 @@
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:   <http://www.w3.org/ns/shacl#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  <urn:pid:reference-vav:entity:ahu>;
+                 sh:resultMessage              "A piece of Equipment's parts should always be other Equipment.";
+                 sh:resultPath                 <https://brickschema.org/schema/Brick#hasPart>;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:ClassConstraintComponent;
+                 sh:sourceShape                [] ;
+                 sh:value                      <urn:ace:verification:invalid-brick-part>
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  <urn:pid:reference-vav:entity:ahu>;
+                 sh:resultMessage              "Or at focusNode <urn:ace:verification:invalid-brick-part>";
+                 sh:resultPath                 <https://brickschema.org/schema/Brick#hasPart>;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:OrConstraintComponent;
+                 sh:sourceShape                [] ;
+                 sh:value                      <urn:ace:verification:invalid-brick-part>
+               ]
+] .

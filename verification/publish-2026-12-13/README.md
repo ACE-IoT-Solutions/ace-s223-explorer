@@ -1,0 +1,27 @@
+# Publication verification — 2026-12-13
+
+This release migrates CDL/CXF inspection, layout, routing and Vue rendering to
+the published ACE packages. S223 authoring and graph-derived physical graphics
+remain native Rust/WASM features. Package versions and local gate results are in
+[local-verification.json](local-verification.json).
+
+Independent RDF validators and OpenModelica validated all 15 current examples,
+including 13 control exports. The [selected corpus](generated-conformance-final/result.json)
+contains the actual inputs, generated artifacts and complete external reports.
+Fresh native and WASM artifacts match that corpus; keyed context records are
+compared as multisets while opaque values, other arrays and numeric RDF lexical
+forms retain their exact meaning and ordering.
+
+The [current simulation receipt](closed-loop-native-current/result.json) executes
+16 scenarios across two physical AHUs with unchanged controllers and exact
+reviewed fault/mode expectations. [Actual WASM replay](closed-loop-wasm/result.json)
+compares every result, observation series and APAR outcome. Declared undetected
+faults, educational model bounds and outstanding human paper review remain
+explicit; these checks do not establish field calibration or universal coverage.
+
+[Local logs](local-checks/) distinguish development, production remote-mode and
+isolated mocked retry checks. No browser acceptance run submits real quiz rows.
+The workbook-bound receiver and current-sheet-only OAuth scope remain unchanged.
+
+Publication status and hosted verification are recorded separately after GitHub
+Actions completes the required build and independent conformance gates.

@@ -6,6 +6,7 @@ pub(super) const RDF_TYPE: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#ty
 
 pub(super) fn diag(code: &str, message: impl Into<String>, targets: Vec<String>) -> Diagnostic {
     Diagnostic {
+        layer: Some("simulation".into()),
         code: code.into(),
         severity: Severity::Error,
         message: message.into(),

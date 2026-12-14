@@ -1,0 +1,7 @@
+setModelicaPath("/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/OpenModelica-ModelicaStandardLibrary-8df0769a9cee6ad04ddfff95faee64cd70f662ec:" + getModelicaPath());
+loadModel(Modelica, {"4.1.0"});
+loadFile("/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/modelica-buildings-d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7/Buildings/package.mo");
+loadFile("/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/fixtures/independent-physics/ReferenceBalances.mo");
+loadFile("/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/followups/third-pass-simulation/independent-current-reference/regulated-reference/Harness-fine.mo");
+simulate(PhysicsHarness, startTime=0, stopTime=14400, numberOfIntervals=14400, method="dassl", tolerance=1e-09, outputFormat="csv", variableFilter="time|supplyAirC|waterFlow|command|energyResidualJ|coilHeatW|air.*T|water.*T");
+getErrorString();

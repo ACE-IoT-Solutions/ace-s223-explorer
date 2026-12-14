@@ -12,7 +12,7 @@ pub(super) struct Prepared {
     pub assumptions: FlowAssumptions,
     pub volumes: BTreeMap<String, f64>,
     pub temperatures: BTreeMap<String, f64>,
-    pub controller: Option<cdl_exec::State>,
+    pub controller: Option<control::ControlSession>,
     pub dt: f64,
     pub count: f64,
 }
@@ -47,11 +47,25 @@ pub(super) fn prepare_network(
         return Err(vec![error("InvalidNetworkParameters","Network flow, volume, pump, and coil overrides must be finite with physically valid signs",vec![])]);
     }
     let network = derive_network(project, graph)?;
+    for node in network
+        .nodes
+        .iter()
+        .filter(|n| n.template == "pump" && n.service == "hot-water")
+    {
+        if prescribed_temperature(node, request).is_none() {
+            return Err(vec![error("MissingHotWaterSupplyTemperature","Add a valued Temperature Property to the hot-water pump, or specify its supply boundary temperature in Simulation context. Chilled-water temperature cannot supply a hot-water loop.",vec![node.id.clone()])]);
+        }
+    }
+    super::physics_support::validate(project, &network)?;
     super::parameters::validate_flow_targets(&network, params)?;
+    super::thermal_sources::validate(&network, params)?;
     for id in params.coil_conductance_ratios.keys() {
         if ![FlowMedium::Air, FlowMedium::Water].iter().all(|medium| {
             network.nodes.iter().any(|node| {
-                node.id == *id && node.template == "water-coil" && node.medium == *medium
+                node.id == *id
+                    && ["water-coil", "cooling-coil", "heating-coil"]
+                        .contains(&node.template.as_str())
+                    && node.medium == *medium
             })
         }) {
             return Err(vec![error(
@@ -78,55 +92,6 @@ pub(super) fn prepare_network(
             return Err(vec![error("AmbiguousNodeVolume","Node volume keys must identify a network node; qualify dual-medium equipment as air:ID or water:ID",vec![raw.clone()])]);
         }
     }
-    let mut actuator_owners = BTreeMap::<String, Vec<String>>::new();
-    for f in &project.function_blocks {
-        if let Some(b) = f.bindings.iter().find(|b| b.port == "y") {
-            if let Some(p) = project.properties.iter().find(|p| p.id == b.property) {
-                actuator_owners
-                    .entry(p.owner.clone())
-                    .or_default()
-                    .push(f.id.clone());
-            }
-        }
-    }
-    if let Some((owner, functions)) = actuator_owners.iter().find(|(_, fs)| fs.len() > 1) {
-        return Err(vec![error(
-            "ConflictingControllerActuation",
-            "Multiple controller instances command the same physical valve",
-            std::iter::once(owner.clone())
-                .chain(functions.clone())
-                .collect(),
-        )]);
-    }
-    for (owner, functions) in &actuator_owners {
-        let Some(valve) = network.nodes.iter().find(|n| {
-            n.id == *owner && n.template == "control-valve" && n.medium == FlowMedium::Water
-        }) else {
-            return Err(vec![error(
-                "UnconnectedActuator",
-                "Controller output must actuate a water control valve in the derived network",
-                std::iter::once(owner.clone())
-                    .chain(functions.clone())
-                    .collect(),
-            )]);
-        };
-        if !network
-            .edges
-            .iter()
-            .any(|e| e.medium == FlowMedium::Water && e.to == valve.id)
-            || !network
-                .edges
-                .iter()
-                .any(|e| e.medium == FlowMedium::Water && e.from == valve.id)
-        {
-            return Err(vec![error(
-                "UnconnectedActuator",
-                "Actuated valve must have connected water inlet and outlet edges",
-                vec![owner.clone()],
-            )]);
-        }
-    }
-    validate_control_paths(project, graph, &network)?;
     let mut assumptions = FlowAssumptions {
         boundary_flows_kg_s: params.boundary_flows_kg_s.clone(),
         split_weights: params.split_weights.clone(),
@@ -156,37 +121,35 @@ pub(super) fn prepare_network(
         .filter(|systems| !systems.is_empty())
     {
         for system in systems {
-            for endpoint in &system.boundary_connection_points {
-                let Some(port) = project
-                    .equipment
-                    .iter()
-                    .find(|equipment| equipment.id == endpoint.equipment)
-                    .and_then(|equipment| {
-                        equipment.ports.iter().find(|port| port.id == endpoint.port)
+            // Flow roles describe physical interfaces, including connected ports.
+            // hasBoundaryConnectionPoint qualifies dangling ports only.
+            let system_iri = format!("urn:pid:{}:entity:{}", project.project.id, system.id);
+            // Logical collections do not create extra physical flow drivers from
+            // every internal fan. Actual AHUs below use their own mapped interfaces.
+            if graph_asks(graph,&format!("<{system_iri}> (<http://data.ashrae.org/standard223#hasMember>|<http://data.ashrae.org/standard223#contains>)+ ?ahu . ?ahu a <http://data.ashrae.org/standard223#AirHandlingUnit>")) {continue;}
+            let endpoints = project
+                .equipment
+                .iter()
+                .flat_map(|equipment| {
+                    equipment.ports.iter().filter_map(|port| {
+                        port.air_role().map(|role| {
+                            (
+                                pid_model::Endpoint {
+                                    equipment: equipment.id.clone(),
+                                    port: port.id.clone(),
+                                },
+                                role.to_owned(),
+                            )
+                        })
                     })
-                else {
-                    continue;
-                };
-                let Some(role) = port.boundary_role.as_ref() else {
-                    continue;
-                };
-                let system_iri = format!("urn:pid:{}:entity:{}", project.project.id, system.id);
-                let point_iri = format!(
-                    "urn:pid:{}:port:{}:{}",
-                    project.project.id, endpoint.equipment, endpoint.port
+                })
+                .collect::<Vec<_>>();
+            for (endpoint, role) in endpoints {
+                let owner_iri = format!(
+                    "urn:pid:{}:entity:{}",
+                    project.project.id, endpoint.equipment
                 );
-                if !graph_asks(
-                    graph,
-                    &format!(
-                        "<{system_iri}> <http://data.ashrae.org/standard223#hasBoundaryConnectionPoint> <{point_iri}>"
-                    ),
-                ) {
-                    return Err(vec![error(
-                        "SystemBoundaryGraphMismatch",
-                        "Declared System boundary connection point is absent from the supplied S223 graph",
-                        vec![system.id.clone(), endpoint.equipment.clone(), endpoint.port.clone()],
-                    )]);
-                }
+                if !graph_asks(graph, &format!("<{system_iri}> (<http://data.ashrae.org/standard223#hasMember>|<http://data.ashrae.org/standard223#contains>)+ <{owner_iri}>")) { continue; }
                 let node = mapped_component(project, &endpoint.equipment, &endpoint.port)
                     .ok_or_else(|| {
                         vec![error(
@@ -199,7 +162,7 @@ pub(super) fn prepare_network(
                             ],
                         )]
                     })?;
-                system_boundaries.push((system.id.clone(), role.clone(), node));
+                system_boundaries.push((system.id.clone(), role, node));
             }
         }
     }
@@ -213,12 +176,12 @@ pub(super) fn prepare_network(
         for port in equipment
             .ports
             .iter()
-            .filter(|port| port.boundary_role.is_some())
+            .filter(|port| port.air_role().is_some())
         {
             if let Some(node) = mapped_component(project, &equipment.id, &port.id) {
                 system_boundaries.push((
                     equipment.id.clone(),
-                    port.boundary_role.clone().unwrap(),
+                    port.air_role().unwrap().to_owned(),
                     node,
                 ));
             }
@@ -230,7 +193,10 @@ pub(super) fn prepare_network(
     }
     let mut handled_boundaries = std::collections::BTreeSet::new();
     let mut served_spaces = std::collections::BTreeSet::new();
-    for (system, boundaries) in groups {
+    for (system, boundaries) in groups
+        .into_iter()
+        .filter(|_| params.air_duct_model.is_none())
+    {
         let supplies = boundaries
             .iter()
             .filter(|(role, _)| role == "supply-air")
@@ -315,7 +281,7 @@ pub(super) fn prepare_network(
                     .filter(|space| reachable_air(&network, node, space))
                     .collect::<Vec<_>>();
                 if zones.len() != 1 || !served_spaces.insert(zones[0].clone()) {
-                    return Err(vec![error("AmbiguousAirBoundary","Each automatic System flow adapter must reach exactly one unique zone; provide explicit boundary flows for shared or multi-zone systems",std::iter::once(system.clone()).chain(zones.into_iter().cloned()).collect())]);
+                    return Err(vec![error("AmbiguousAirBoundary","Connect each automatic air path to one served DomainSpace. For shared or multiple spaces, declare each intake/extract boundary and enter explicit signed boundary flows in Network assumptions.",std::iter::once(system.clone()).chain(zones.into_iter().cloned()).collect())]);
                 }
                 assumptions
                     .boundary_flows_kg_s
@@ -331,6 +297,7 @@ pub(super) fn prepare_network(
             }
         }
     }
+    super::closed_circuit::anchor(&network, &mut assumptions, request.air_mass_flow_kg_s);
     let mut temperatures = BTreeMap::<String, f64>::new();
     let mut declared_volumes = BTreeMap::<String, f64>::new();
     for node in &network.nodes {
@@ -364,6 +331,10 @@ pub(super) fn prepare_network(
         }
         let initial = if let Some(value) = prescribed_temperature(node, request) {
             value
+        } else if node.medium == FlowMedium::Air && params.dynamic_zone_ids.contains(&node.id) {
+            // The room starts at the explicit room/return-air initial condition,
+            // independently of the duct supply-air initial condition.
+            request.return_air_c
         } else if node.boundary_roles.iter().any(|r| r == "outdoor-air") {
             request.outdoor_air_c
         } else if node.boundary_roles.iter().any(|r| r == "return-air") {
@@ -377,11 +348,20 @@ pub(super) fn prepare_network(
         temperatures.insert(key, initial);
     }
     let mut volumes = BTreeMap::<String, f64>::new();
+    // Explicit room volumes are additional storage, not part of the legacy duct-volume budget.
+    for id in &params.dynamic_zone_ids {
+        let key = qualified(FlowMedium::Air, id);
+        volumes.insert(key.clone(), declared_volumes[&key]);
+    }
     for medium in [FlowMedium::Air, FlowMedium::Water] {
         let ids = network
             .nodes
             .iter()
-            .filter(|n| n.medium == medium && prescribed_temperature(n, request).is_none())
+            .filter(|n| {
+                n.medium == medium
+                    && prescribed_temperature(n, request).is_none()
+                    && !(medium == FlowMedium::Air && params.dynamic_zone_ids.contains(&n.id))
+            })
             .map(|n| n.id.clone())
             .collect::<Vec<_>>();
         if ids.is_empty() {
@@ -427,19 +407,38 @@ pub(super) fn prepare_network(
     {
         volumes.insert(qualified(pump.medium, &pump.id), 0.0);
     }
+    if let Some(step) = params.control_timestep_seconds {
+        if !step.is_finite()
+            || step < 1.
+            || step.fract() != 0.
+            || step > request.timestep_seconds
+            || project.function_blocks.is_empty()
+        {
+            return Err(vec![error("InvalidControlSubstep","Control cadence requires an executable controller and positive whole seconds no greater than the output interval",vec![])]);
+        }
+    }
     let (controller, dt) = if project.function_blocks.is_empty() {
         (None, request.timestep_seconds)
     } else {
-        let artifacts = s223_cdl::generate(graph, project)?;
-        let registry = cdl_blocks::Registry::new(artifacts.document.library.clone());
-        let program = cdl_exec::Program::compile(&artifacts.document, &registry)
-            .map_err(|e| vec![error("CdlCompile", e.to_string(), vec![])])?;
-        let dt = program
-            .aligned_step(request.timestep_seconds as u64)
-            .map_err(|e| vec![error("UnalignedTimestep", e.to_string(), vec![])])?
-            as f64;
-        (Some(program.instantiate()), dt)
+        let session = control::ControlSession::prepare(graph, project, &network)?;
+        session.validate_paths(project, graph, &network)?;
+        let dt = session.aligned_step(
+            params
+                .control_timestep_seconds
+                .unwrap_or(request.timestep_seconds),
+        )?;
+        (Some(session), dt)
     };
+    if params.control_timestep_seconds.is_some()
+        && ((request.timestep_seconds / dt).fract() != 0.
+            || (request.duration_seconds / request.timestep_seconds).fract() != 0.)
+    {
+        return Err(vec![error(
+            "UnalignedOutputInterval",
+            "Output interval and duration must align with the explicit control cadence",
+            vec![],
+        )]);
+    }
     let count = (request.duration_seconds / dt).round();
     if (count * dt - request.duration_seconds).abs() > 1e-9 || count < 1.0 || count > 20_000.0 {
         return Err(vec![error("UnalignedDuration", "Duration must be a positive multiple of the aligned control step (maximum 20,000 steps)",vec![])]);

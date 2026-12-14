@@ -1,0 +1,64 @@
+
+Running 15 tests using 1 worker
+
+(node:10665) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/browser/generated.spec.ts:15:1 › learning loads without WASM and direct generated startup restores the saved model first (4.3s)
+  ✓   2 tests/browser/generated.spec.ts:33:1 › graph-derived Brick, graphic, and control exports track model edits (3.7s)
+  ✓   3 tests/browser/generated.spec.ts:63:1 › actual simulation drives trends and point bindings; APAR preserves missing prerequisites (3.3s)
+  ✓   4 tests/browser/generated.spec.ts:90:1 › unsupported water topology reports diagnostics instead of a fabricated trend (3.3s)
+  ✓   5 tests/browser/generated.spec.ts:108:1 › stopping a pending simulation terminates it and permits a fresh run (2.9s)
+  ✓   6 tests/browser/labs.spec.ts:21:1 › lab: recover the supported model and preserve an arbitrary imported graph (3.4s)
+  ✓   7 tests/browser/labs.spec.ts:54:1 › lab: load the reference and trace graph topology independently of layout (3.8s)
+  ✓   8 tests/browser/labs.spec.ts:84:1 › lab: inspect authored, inferred, and report RDF as separate downloads (1.8s)
+  ✓   9 tests/browser/labs.spec.ts:111:1 › lab: trace Brick, FDD, graphics, and function bindings to the loaded graph (1.8s)
+  ✓  10 tests/browser/labs.spec.ts:136:1 › lab: run the physical reference simulation and change the outdoor-air fraction (3.8s)
+  ✘  11 tests/browser/labs.spec.ts:160:1 › lab: run the branched example and change an explicit air split (9.3s)
+(node:10814) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  12 tests/browser/native-brick.spec.ts:3:1 › native Brick diagram collapses actual containers, exposes Points and expands exact members (2.5s)
+  ✓  13 tests/browser/native-brick.spec.ts:31:1 › Brick node labels fit actual rendered bounds for long wide-character names (2.0s)
+  ✓  14 tests/browser/native-waypoints.spec.ts:7:1 › native authored waypoint drag stays attached and orthogonal through transformed cameras and one undo (2.4s)
+  ✓  15 tests/browser/native-waypoints.spec.ts:18:1 › control palette filters the authoritative registry by family and search (488ms)
+
+
+  1) tests/browser/labs.spec.ts:160:1 › lab: run the branched example and change an explicit air split 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('.simulation-panel').getByRole('status')
+    Expected: "Simulation complete"
+    Received: "Simulation needs attention"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" locator('.simulation-panel').getByRole('status') with timeout 5000ms
+      - waiting for locator('.simulation-panel').getByRole('status')
+        6 × locator resolved to <span role="status" data-v-3589db51="" class="ace-badge ace-badge--info">Running simulation</span>
+          - unexpected value "Running simulation"
+        8 × locator resolved to <span role="status" data-v-3589db51="" class="ace-badge ace-badge--info">Simulation needs attention</span>
+          - unexpected value "Simulation needs attention"
+
+
+      182 |   await simulation.getByRole('spinbutton', { name: 'Air split weights: air-to-coil-a', exact: true }).press('Tab');
+      183 |   await simulation.getByRole('button', { name: 'Run simulation', exact: true }).click();
+    > 184 |   await expect(simulation.getByRole('status')).toHaveText('Simulation complete');
+          |                                                ^
+      185 |   const latestFlows = network.getByText('Latest node temperatures and edge flows', { exact: true });
+      186 |   if (!(await latestFlows.locator('..').evaluate(element => (element as HTMLDetailsElement).open))) await latestFlows.click();
+      187 |   await expect.poll(async () => await flow('air-to-coil-a') / await flow('air-to-coil-b')).toBeCloseTo(2, 3);
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/labs.spec.ts:184:48
+
+    Error Context: ../../../../../tmp/ace-s223-native-playwright/labs-lab-run-the-branched--b6300-hange-an-explicit-air-split/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../tmp/ace-s223-native-playwright/labs-lab-run-the-branched--b6300-hange-an-explicit-air-split/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../tmp/ace-s223-native-playwright/labs-lab-run-the-branched--b6300-hange-an-explicit-air-split/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/labs.spec.ts:160:1 › lab: run the branched example and change an explicit air split 
+  14 passed (49.8s)

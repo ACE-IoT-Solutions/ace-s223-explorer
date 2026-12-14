@@ -12,19 +12,46 @@ pub(crate) fn resolve_measurement_node(
     function: &pid_model::FunctionBlock,
     property_id: &str,
 ) -> Result<(FlowMedium, String), Vec<Diagnostic>> {
-    let sensors = project
+    resolve_observation_node(project, graph, network, &function.id, property_id)
+}
+/// Resolve a Sensor observation independently of whether a control Function consumes it.
+pub(crate) fn resolve_observation_node(
+    project: &ProjectDocument,
+    graph: &Graph,
+    network: &Network,
+    context: &str,
+    property_id: &str,
+) -> Result<(FlowMedium, String), Vec<Diagnostic>> {
+    let base = graph::base(project);
+    let requested = pid_model::resource_iri(project, property_id);
+    let mut sensors = project
         .sensors
         .iter()
-        .filter(|s| s.property == property_id)
+        .filter(|s| {
+            s.property == property_id
+                || s.observes == property_id
+                || graph::asks(
+                    graph,
+                    &format!(
+                        "<{requested}> <{S223}hasInternalReference>+ <{}> .",
+                        pid_model::resource_iri(project, &s.observes)
+                    ),
+                )
+        })
         .collect::<Vec<_>>();
+    sensors.sort_by_key(|s| (&s.equipment, &s.observes));
+    sensors.dedup_by(|a, b| a.equipment == b.equipment && a.observes == b.observes);
     if sensors.len() != 1 {
         return Err(vec![graph::diag(
             "MissingObservationBinding",
             "Controller measurement needs exactly one physical sensor binding",
-            vec![function.id.clone(), property_id.into()],
+            vec![context.to_owned(), property_id.into()],
         )]);
     }
     let sensor = sensors[0];
+    if sensor.reference_location.is_some() {
+        return Err(vec![graph::diag("UnsupportedDifferentialObservation", &format!("{}: differential thermal observations require a two-location model; an absolute temperature cannot stand in for the difference", project.equipment.iter().find(|e| e.id == sensor.equipment).map(|e| e.name.as_str()).unwrap_or(&sensor.equipment)), vec![sensor.equipment.clone(), sensor.id.clone()])]);
+    }
     let observed = project
         .properties
         .iter()
@@ -36,11 +63,31 @@ pub(crate) fn resolve_measurement_node(
                 vec![sensor.id.clone(), sensor.observes.clone()],
             )]
         })?;
-    let base = graph::base(project);
     let sensor_iri = format!("{base}{}", sensor.equipment);
     let property_iri = format!("{base}{}", observed.id);
-    let owner_iri = format!("{base}{}", observed.owner);
-    if !graph::asks(graph,&format!("<{sensor_iri}> <{RDF_TYPE}> <{S223}TemperatureSensor>; <{S223}observes> <{property_iri}> ."))
+    let owner_iri = pid_model::resource_iri(project, &observed.owner);
+    static SENSOR_CLASSES: std::sync::OnceLock<std::collections::BTreeMap<String, String>> =
+        std::sync::OnceLock::new();
+    let classes = SENSOR_CLASSES.get_or_init(|| {
+        s223_model::equipment_catalog()
+            .into_iter()
+            .filter(|t| t.sensor)
+            .map(|t| (t.id, t.s223_class))
+            .collect()
+    });
+    let sensor_class = project
+        .equipment
+        .iter()
+        .find(|e| e.id == sensor.equipment)
+        .and_then(|e| classes.get(&e.template))
+        .ok_or_else(|| {
+            vec![graph::diag(
+                "UnsupportedPhysicalObservation",
+                "Measurement must identify an actual Sensor",
+                vec![sensor.equipment.clone()],
+            )]
+        })?;
+    if !graph::asks(graph,&format!("<{sensor_iri}> <{RDF_TYPE}> <{S223}{sensor_class}>; <{S223}observes> <{property_iri}> ."))
         || graph::asks(graph,&format!("<{sensor_iri}> <{S223}observes> ?other . FILTER(?other != <{property_iri}>)"))
         || graph::asks(graph,&format!("?other <{S223}observes> <{property_iri}> . FILTER(?other != <{sensor_iri}>)"))
         || !graph::asks(graph,&format!("<{owner_iri}> <{S223}hasProperty> <{property_iri}> .")) {
@@ -82,19 +129,16 @@ pub(crate) fn resolve_measurement_node(
         )]);
     }
     let loc = &locations[0];
-    let expected_owner = project
-        .equipment
-        .iter()
-        .any(|e| e.id == observed.owner)
-        .then(|| format!("{base}{}", observed.owner))
-        .or_else(|| {
-            project
-                .zones
-                .iter()
-                .find(|z| z.id == observed.owner)
-                .and_then(|z| z.air_space.as_ref())
-                .map(|id| format!("{base}{id}"))
-        });
+    let expected_owner = if pid_model::observation_resource_exists(project, &observed.owner) {
+        Some(pid_model::resource_iri(project, &observed.owner))
+    } else {
+        project
+            .zones
+            .iter()
+            .find(|z| z.id == observed.owner)
+            .and_then(|z| z.air_space.as_ref())
+            .map(|id| pid_model::resource_iri(project, id))
+    };
     if Some(loc.as_str()) != expected_owner.as_deref()
         && !loc.starts_with(&format!("urn:pid:{}:port:", project.project.id))
     {
@@ -106,7 +150,8 @@ pub(crate) fn resolve_measurement_node(
             .find(|p| graph::port_iri(project, &e.id, &p.id) == *loc)
             .map(|p| (e, p))
     }) {
-        if equipment.id != observed.owner
+        if loc != &owner_iri
+            && equipment.id != observed.owner
             && !maps_to_owner(
                 project,
                 equipment.id.as_str(),
@@ -126,11 +171,10 @@ pub(crate) fn resolve_measurement_node(
             )]);
         }
         let class = format!("<{loc}> <{RDF_TYPE}> <{S223}ConnectionPoint> .");
-        let medium_iri = if port.medium == "air" {
-            format!("{S223}Fluid-Air")
-        } else {
-            format!("{S223}Fluid-Water")
-        };
+        let medium_iri = format!(
+            "{S223}{}",
+            s223_model::medium_class(&port.medium).expect("validated medium")
+        );
         if !graph::asks(graph, &class)
             || !graph::asks(
                 graph,
@@ -151,7 +195,7 @@ pub(crate) fn resolve_measurement_node(
             )]
         })?;
         let node = flatten_alias(project, graph, &equipment.id, &port.id)?;
-        return require_observation_node(network, medium, node, function, property_id);
+        return require_observation_node(network, medium, node, context, property_id);
     }
     let id = loc.strip_prefix(&base).ok_or_else(|| {
         vec![graph::diag(
@@ -168,7 +212,7 @@ pub(crate) fn resolve_measurement_node(
                 vec![zone.id.clone()],
             )]
         })?;
-        return require_observation_node(network, FlowMedium::Air, space, function, property_id);
+        return require_observation_node(network, FlowMedium::Air, space, context, property_id);
     }
     let owner = project
         .equipment
@@ -184,7 +228,7 @@ pub(crate) fn resolve_measurement_node(
     let boundary_ports = owner
         .ports
         .iter()
-        .filter(|p| p.boundary_role.as_deref() == Some("supply-air"))
+        .filter(|p| p.air_role() == Some("supply-air"))
         .collect::<Vec<_>>();
     if !boundary_ports.is_empty() {
         if boundary_ports.len() != 1 {
@@ -196,7 +240,7 @@ pub(crate) fn resolve_measurement_node(
         }
         let p = boundary_ports[0];
         let node = flatten_alias(project, graph, &owner.id, &p.id)?;
-        return require_observation_node(network, FlowMedium::Air, node, function, property_id);
+        return require_observation_node(network, FlowMedium::Air, node, context, property_id);
     }
     let media = owner
         .ports
@@ -210,7 +254,7 @@ pub(crate) fn resolve_measurement_node(
             .iter()
             .any(|n| n.id == id && n.medium == medium)
         {
-            return require_observation_node(network, medium, id.into(), function, property_id);
+            return require_observation_node(network, medium, id.into(), context, property_id);
         }
         let outlets = owner
             .ports
@@ -223,10 +267,10 @@ pub(crate) fn resolve_measurement_node(
             .collect::<Result<BTreeSet<_>, _>>()?;
         if mapped.len() == 1 {
             let (m, id) = mapped.into_iter().next().unwrap();
-            return require_observation_node(network, m, id, function, property_id);
+            return require_observation_node(network, m, id, context, property_id);
         }
     }
-    Err(vec![graph::diag("AmbiguousObservationLocation","Property owner does not identify one flowing node and medium; bind the observation to a physical ConnectionPoint",vec![function.id.clone(),property_id.into(),owner.id.clone()])])
+    Err(vec![graph::diag("AmbiguousObservationLocation","Property owner does not identify one flowing node and medium; bind the observation to a physical ConnectionPoint",vec![context.to_owned(),property_id.into(),owner.id.clone()])])
 }
 
 fn maps_to_owner(project: &ProjectDocument, equipment: &str, port: &str, owner: &str) -> bool {
@@ -248,7 +292,7 @@ fn maps_to_owner(project: &ProjectDocument, equipment: &str, port: &str, owner: 
 }
 
 fn medium_of(key: &str) -> Option<FlowMedium> {
-    match key {
+    match s223_model::medium_family(key) {
         "air" => Some(FlowMedium::Air),
         "water" => Some(FlowMedium::Water),
         _ => None,
@@ -259,7 +303,7 @@ fn require_observation_node(
     network: &Network,
     medium: FlowMedium,
     id: String,
-    function: &pid_model::FunctionBlock,
+    context: &str,
     property: &str,
 ) -> Result<(FlowMedium, String), Vec<Diagnostic>> {
     if network
@@ -272,7 +316,7 @@ fn require_observation_node(
         Err(vec![graph::diag(
             "UnresolvedMeasurementLocation",
             "Observation location does not resolve to a node in the derived flow network",
-            vec![function.id.clone(), property.into(), id],
+            vec![context.to_owned(), property.into(), id],
         )])
     }
 }

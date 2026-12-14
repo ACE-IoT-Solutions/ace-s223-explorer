@@ -3,7 +3,13 @@ use std::collections::{BTreeMap, BTreeSet};
 
 /// Validate ids, references, ports, medium compatibility, and directed roles.
 pub fn validate(doc: &ProjectDocument) -> Vec<Diagnostic> {
-    let mut out = Vec::new();
+    match crate::brick_authoring::materialize_legacy(doc) {
+        Ok(canonical) => validate_current(&canonical),
+        Err(diagnostics) => diagnostics,
+    }
+}
+pub(crate) fn validate_current(doc: &ProjectDocument) -> Vec<Diagnostic> {
+    let mut out = crate::brick_groups::validate(doc);
     let mut ids = BTreeSet::new();
     let mut eq = BTreeMap::new();
     if doc.schema != SCHEMA {
@@ -35,7 +41,7 @@ pub fn validate(doc: &ProjectDocument) -> Vec<Diagnostic> {
         eq.insert(e.id.as_str(), e);
         let mut p = BTreeSet::new();
         for port in &e.ports {
-            if !matches!(port.medium.as_str(), "air" | "water") {
+            if !s223_model::accepted_media().contains(&port.medium.as_str()) {
                 out.push(diag(
                     "UnknownMedium",
                     Severity::Error,
@@ -106,7 +112,7 @@ pub fn validate(doc: &ProjectDocument) -> Vec<Diagnostic> {
                 vec![p.id.clone()],
             ));
         }
-        if !known.contains(p.owner.as_str()) {
+        if !resource_exists(doc, &p.owner) {
             out.push(diag(
                 "MissingPropertyOwner",
                 Severity::Error,
@@ -238,7 +244,7 @@ pub fn validate(doc: &ProjectDocument) -> Vec<Diagnostic> {
             ));
             continue;
         };
-        if a.medium != b.medium {
+        if !s223_model::media_compatible(&a.medium, &b.medium) {
             out.push(diag(
                 "MediumMismatch",
                 Severity::Error,
@@ -249,6 +255,28 @@ pub fn validate(doc: &ProjectDocument) -> Vec<Diagnostic> {
                     c.to.equipment.clone(),
                 ],
             ));
+        }
+        for branch in c.branches.iter().flatten() {
+            match find(branch) {
+                None => out.push(diag(
+                    "MissingEndpoint",
+                    Severity::Error,
+                    "Connection branch names a missing endpoint".into(),
+                    vec![c.id.clone(), branch.equipment.clone(), branch.port.clone()],
+                )),
+                Some(port) if !s223_model::media_compatible(&a.medium, &port.medium) => {
+                    out.push(diag(
+                        "MediumMismatch",
+                        Severity::Error,
+                        "Connection branches require compatible media".into(),
+                        vec![c.id.clone(), branch.equipment.clone()],
+                    ))
+                }
+                _ => {}
+            }
+        }
+        if a.medium == "water" && crate::service_media::services(doc, &c.from).len() > 1 {
+            out.push(diag("ConflictingWaterServices",Severity::Error,"Generic water circuit reaches multiple incompatible declared services; separate its hydraulic circuits.".into(),vec![c.id.clone()]));
         }
         if a.role == "inlet" || b.role == "outlet" {
             out.push(diag(
@@ -269,9 +297,13 @@ pub fn validate(doc: &ProjectDocument) -> Vec<Diagnostic> {
             ));
         }
     }
+    out.extend(crate::design_values::validate(doc));
     out.extend(crate::systems::validate_systems(doc));
     out.extend(crate::semantic::validate_semantics(doc));
     out.extend(crate::hierarchy::validate(doc));
+    out.extend(crate::port_semantics::validate(doc));
+    out.extend(crate::resources::validate(doc));
+    out.extend(crate::brick_authoring::validate_presets(doc));
     out.extend(crate::observation::validate(doc));
     out
 }

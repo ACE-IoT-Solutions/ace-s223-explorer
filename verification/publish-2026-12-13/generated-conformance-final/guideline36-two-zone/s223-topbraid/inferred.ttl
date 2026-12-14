@@ -1,0 +1,1266 @@
+<urn:pid:guideline36-two-zone:port:vav-1-reheat:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:vav 1 reheat:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-1-reheat> , <urn:pid:guideline36-two-zone:entity:vav-1-damper-coil>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-1-damper-coil>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1-reheat> .
+
+<urn:pid:guideline36-two-zone:port:return-air-damper:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:return air damper:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:c9> , <urn:pid:guideline36-two-zone:entity:return-air-damper>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:c9>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:return-air-damper> .
+
+<urn:pid:guideline36-two-zone:entity:vav-2-water-2>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:entity:vav 2 water 2";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:vav-2-valve:water-out> , <urn:pid:guideline36-two-zone:port:vav-2-reheat:water-in>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:guideline36-two-zone:entity:vav-2-valve>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:guideline36-two-zone:entity:vav-2-reheat> .
+
+<urn:pid:guideline36-two-zone:port:vav-2:hot-water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:vav 2:hot water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-2> , <urn:pid:guideline36-two-zone:entity:vav-2-water-3>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-2-water-3>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:port:vav-1-reheat:water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:vav 1 reheat:water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-1-reheat> , <urn:pid:guideline36-two-zone:entity:vav-1-water-2>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-1-water-2>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1-reheat> .
+
+<urn:pid:guideline36-two-zone:port:vav-2-reheat:water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:vav 2 reheat:water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-2-water-2> , <urn:pid:guideline36-two-zone:entity:vav-2-reheat>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-2-water-2>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2-reheat> .
+
+<urn:pid:guideline36-two-zone:port:vav-1:hot-water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:vav 1:hot water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-1-water-1> , <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-1-water-1>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:vav-2-damper-coil>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:entity:vav 2 damper coil";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:vav-2-damper:air-out> , <urn:pid:guideline36-two-zone:port:vav-2-reheat:air-in>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:guideline36-two-zone:entity:vav-2-damper>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:guideline36-two-zone:entity:vav-2-reheat> .
+
+<urn:pid:guideline36-two-zone:entity:c1>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:entity:c1";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:mixing-box:outside-in> , <urn:pid:guideline36-two-zone:port:outdoor-air-damper:air-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:guideline36-two-zone:entity:outdoor-air-damper>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:guideline36-two-zone:entity:mixing-box> .
+
+<urn:pid:guideline36-two-zone:port:vav-1:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:vav 1:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-1-supply> , <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-1-supply>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:port:outdoor-air-damper:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:outdoor air damper:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:outdoor-air-damper>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:outdoor-air-damper> .
+
+<urn:pid:guideline36-two-zone:port:filter:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:filter:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:c2> , <urn:pid:guideline36-two-zone:entity:filter>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:c2>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:filter> .
+
+<urn:pid:guideline36-two-zone:port:filter:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:filter:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:filter> , <urn:pid:guideline36-two-zone:entity:c3>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:c3>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:filter> .
+
+<urn:pid:guideline36-two-zone:port:ahu:chilled-water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:ahu:chilled water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:c6> , <urn:pid:guideline36-two-zone:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:c6>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:vav-2-damper>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:vav-2-damper:air-out> , <urn:pid:guideline36-two-zone:port:vav-2-damper:air-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:guideline36-two-zone:entity:vav-2-reheat>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-2-damper-coil>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:guideline36-two-zone:entity:vav-2-reheat> .
+
+<urn:pid:guideline36-two-zone:port:vav-1-pump:water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:vav 1 pump:water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-1-water-1> , <urn:pid:guideline36-two-zone:entity:vav-1-pump>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-1-water-1>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1-pump> .
+
+<urn:pid:guideline36-two-zone:port:ahu:outdoor-air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:ahu:outdoor air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:vav-1-damper-coil>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:entity:vav 1 damper coil";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:vav-1-reheat:air-in> , <urn:pid:guideline36-two-zone:port:vav-1-damper:air-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:guideline36-two-zone:entity:vav-1-damper>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:guideline36-two-zone:entity:vav-1-reheat> .
+
+<urn:pid:guideline36-two-zone:port:heating-pump:water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:heating pump:water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:heating-pump> , <urn:pid:guideline36-two-zone:entity:heating-supply>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:heating-supply>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:heating-pump> .
+
+<urn:pid:guideline36-two-zone:port:vav-2:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:vav 2:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-2> , <urn:pid:guideline36-two-zone:entity:vav-2-zone>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-2-zone>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:port:vav-2-reheat:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:vav 2 reheat:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-2-reheat>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2-reheat> .
+
+<urn:pid:guideline36-two-zone:port:vav-2-valve:water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:vav 2 valve:water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-2-valve>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2-valve> .
+
+<urn:pid:guideline36-two-zone:port:vav-1-damper:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:vav 1 damper:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-1-damper> , <urn:pid:guideline36-two-zone:entity:vav-1-damper-coil>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-1-damper-coil>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1-damper> .
+
+<urn:pid:guideline36-two-zone:entity:c8>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:entity:c8";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:ahu:chilled-water-out> , <urn:pid:guideline36-two-zone:port:chw-pump:water-in>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:guideline36-two-zone:entity:chw-pump> .
+
+<urn:pid:guideline36-two-zone:entity:vav-1>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:vav-1:air-in> , <urn:pid:guideline36-two-zone:port:vav-1:hot-water-out> , <urn:pid:guideline36-two-zone:port:vav-1:air-out> , <urn:pid:guideline36-two-zone:port:vav-1:hot-water-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:guideline36-two-zone:entity:supply-branches> , <urn:pid:guideline36-two-zone:entity:zone-1> , <urn:pid:guideline36-two-zone:entity:vav-1-pump>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:guideline36-two-zone:entity:vav-1-pump> , <urn:pid:guideline36-two-zone:entity:supply-branches>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-1-zone> , <urn:pid:guideline36-two-zone:entity:vav-1-supply> , <urn:pid:guideline36-two-zone:entity:vav-1-water-1> , <urn:pid:guideline36-two-zone:entity:vav-1-water-3>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:guideline36-two-zone:entity:zone-1> , <urn:pid:guideline36-two-zone:entity:vav-1-pump> .
+
+<urn:pid:guideline36-two-zone:port:heating-coil:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:heating coil:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:c3> , <urn:pid:guideline36-two-zone:entity:heating-coil>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:c3>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:heating-coil> .
+
+<urn:pid:guideline36-two-zone:port:vav-1-pump:water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:vav 1 pump:water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-1-water-3> , <urn:pid:guideline36-two-zone:entity:vav-1-pump>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-1-water-3>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1-pump> .
+
+<urn:pid:guideline36-two-zone:entity:return-air-damper>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:return-air-damper:air-in> , <urn:pid:guideline36-two-zone:port:return-air-damper:air-out>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:guideline36-two-zone:entity:mixing-box>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:guideline36-two-zone:entity:c9>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:guideline36-two-zone:entity:mixing-box> .
+
+<urn:pid:guideline36-two-zone:port:vav-2-damper:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:vav 2 damper:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-2-damper>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2-damper> .
+
+<urn:pid:guideline36-two-zone:port:supply-branches:zone-1>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:supply branches:zone 1";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-1-supply> , <urn:pid:guideline36-two-zone:entity:supply-branches>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-1-supply>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:supply-branches> .
+
+<urn:pid:guideline36-two-zone:entity:supply-branches>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:supply-branches:zone-1> , <urn:pid:guideline36-two-zone:port:supply-branches:air-in> , <urn:pid:guideline36-two-zone:port:supply-branches:zone-2>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:guideline36-two-zone:entity:vav-1> , <urn:pid:guideline36-two-zone:entity:ahu> , <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-1-supply> , <urn:pid:guideline36-two-zone:entity:fan-supply-branches> , <urn:pid:guideline36-two-zone:entity:vav-2-supply>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:guideline36-two-zone:entity:vav-2> , <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:port:vav-2-reheat:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:vav 2 reheat:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-2-reheat> , <urn:pid:guideline36-two-zone:entity:vav-2-damper-coil>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-2-damper-coil>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2-reheat> .
+
+<urn:pid:guideline36-two-zone:entity:c3>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:entity:c3";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:heating-coil:air-in> , <urn:pid:guideline36-two-zone:port:filter:air-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:guideline36-two-zone:entity:filter>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:guideline36-two-zone:entity:heating-coil> .
+
+<urn:pid:guideline36-two-zone:entity:vav-1-water-2>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:entity:vav 1 water 2";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:vav-1-valve:water-out> , <urn:pid:guideline36-two-zone:port:vav-1-reheat:water-in>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:guideline36-two-zone:entity:vav-1-valve>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:guideline36-two-zone:entity:vav-1-reheat> .
+
+<urn:pid:guideline36-two-zone:entity:vav-2-pump>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:vav-2-pump:water-in> , <urn:pid:guideline36-two-zone:port:vav-2-pump:water-out>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-2-water-1> , <urn:pid:guideline36-two-zone:entity:vav-2-water-3>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:port:vav-2-pump:water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:vav 2 pump:water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-2-pump> , <urn:pid:guideline36-two-zone:entity:vav-2-water-1>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-2-water-1>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2-pump> .
+
+<urn:pid:guideline36-two-zone:port:fan:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:fan:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:fan>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:fan> .
+
+<urn:pid:guideline36-two-zone:port:return-branches:zone-1>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:return branches:zone 1";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:return-branches> , <urn:pid:guideline36-two-zone:entity:vav-1-return>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-1-return>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:return-branches> .
+
+<urn:pid:guideline36-two-zone:entity:vav-1-reheat>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:vav-1-reheat:water-out> , <urn:pid:guideline36-two-zone:port:vav-1-reheat:air-out> , <urn:pid:guideline36-two-zone:port:vav-1-reheat:air-in> , <urn:pid:guideline36-two-zone:port:vav-1-reheat:water-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:guideline36-two-zone:entity:vav-1-valve> , <urn:pid:guideline36-two-zone:entity:vav-1-damper>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:guideline36-two-zone:entity:vav-1-damper> , <urn:pid:guideline36-two-zone:entity:vav-1-valve>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-1-water-2> , <urn:pid:guideline36-two-zone:entity:vav-1-damper-coil>;
+        <http://data.ashrae.org/standard223#hasRole>
+                <http://data.ashrae.org/standard223#Role-HeatTransfer> .
+
+<urn:pid:guideline36-two-zone:port:vav-2-damper:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:vav 2 damper:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-2-damper> , <urn:pid:guideline36-two-zone:entity:vav-2-damper-coil>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-2-damper-coil>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2-damper> .
+
+<urn:pid:guideline36-two-zone:port:ahu:supply-air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:ahu:supply air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:ahu> , <urn:pid:guideline36-two-zone:entity:fan-supply-branches>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:fan-supply-branches>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:port:heating-pump:water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:heating pump:water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:heating-pump> , <urn:pid:guideline36-two-zone:entity:heating-return>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:heating-return>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:heating-pump> .
+
+<urn:pid:guideline36-two-zone:port:chw-pump:water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:chw pump:water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:chw-pump> , <urn:pid:guideline36-two-zone:entity:c8>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:c8>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:chw-pump> .
+
+<urn:pid:guideline36-two-zone:port:fan:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:fan:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:fan> , <urn:pid:guideline36-two-zone:entity:c4>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:c4>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:fan> .
+
+<urn:pid:guideline36-two-zone:entity:vav-1-pump>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:vav-1-pump:water-out> , <urn:pid:guideline36-two-zone:port:vav-1-pump:water-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-1-water-1> , <urn:pid:guideline36-two-zone:entity:vav-1-water-3>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:mixing-box>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:mixing-box:outside-in> , <urn:pid:guideline36-two-zone:port:mixing-box:mixed-out> , <urn:pid:guideline36-two-zone:port:mixing-box:return-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:guideline36-two-zone:entity:filter> , <urn:pid:guideline36-two-zone:entity:return-air-damper> , <urn:pid:guideline36-two-zone:entity:outdoor-air-damper>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:guideline36-two-zone:entity:outdoor-air-damper> , <urn:pid:guideline36-two-zone:entity:return-air-damper>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:guideline36-two-zone:entity:c9> , <urn:pid:guideline36-two-zone:entity:c2> , <urn:pid:guideline36-two-zone:entity:c1>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:guideline36-two-zone:entity:filter> .
+
+<urn:pid:guideline36-two-zone:port:chw-pump:water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:chw pump:water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:chw-pump> , <urn:pid:guideline36-two-zone:entity:c6>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:c6>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:chw-pump> .
+
+<urn:pid:guideline36-two-zone:entity:zone-1>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:zone-1:return-out> , <urn:pid:guideline36-two-zone:port:zone-1:supply-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:guideline36-two-zone:entity:return-branches> , <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-1-zone> , <urn:pid:guideline36-two-zone:entity:vav-1-return>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:guideline36-two-zone:entity:return-branches> .
+
+<urn:pid:guideline36-two-zone:port:vav-1:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:vav 1:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-1> , <urn:pid:guideline36-two-zone:entity:vav-1-zone>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-1-zone>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:heating-valve>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:heating-valve:water-in> , <urn:pid:guideline36-two-zone:port:heating-valve:water-out>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:guideline36-two-zone:entity:heating-coil>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:guideline36-two-zone:entity:heating-valve-coil>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:guideline36-two-zone:entity:heating-coil> .
+
+<urn:pid:guideline36-two-zone:port:vav-2-reheat:water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:vav 2 reheat:water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-2-reheat>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2-reheat> .
+
+<urn:pid:guideline36-two-zone:entity:heating-valve-coil>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:entity:heating valve coil";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:heating-coil:water-in> , <urn:pid:guideline36-two-zone:port:heating-valve:water-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:guideline36-two-zone:entity:heating-valve>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:guideline36-two-zone:entity:heating-coil> .
+
+<urn:pid:guideline36-two-zone:port:valve:water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:valve:water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:valve>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:valve> .
+
+<urn:pid:guideline36-two-zone:port:vav-2-pump:water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:vav 2 pump:water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-2-water-3> , <urn:pid:guideline36-two-zone:entity:vav-2-pump>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-2-water-3>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2-pump> .
+
+<urn:pid:guideline36-two-zone:port:mixing-box:return-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:mixing box:return in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:c9> , <urn:pid:guideline36-two-zone:entity:mixing-box>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:c9>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:mixing-box> .
+
+<urn:pid:guideline36-two-zone:entity:vav-1-damper>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:vav-1-damper:air-out> , <urn:pid:guideline36-two-zone:port:vav-1-damper:air-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:guideline36-two-zone:entity:vav-1-reheat>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-1-damper-coil>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:guideline36-two-zone:entity:vav-1-reheat> .
+
+<urn:pid:guideline36-two-zone:entity:vav-2-water-1>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:entity:vav 2 water 1";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:vav-2-pump:water-out> , <urn:pid:guideline36-two-zone:port:vav-2:hot-water-in>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:guideline36-two-zone:entity:vav-2-pump>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:port:ahu:chilled-water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:ahu:chilled water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:c8> , <urn:pid:guideline36-two-zone:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:c8>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:filter>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:filter:air-in> , <urn:pid:guideline36-two-zone:port:filter:air-out>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:guideline36-two-zone:entity:heating-coil> , <urn:pid:guideline36-two-zone:entity:mixing-box>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:guideline36-two-zone:entity:mixing-box>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:guideline36-two-zone:entity:c3> , <urn:pid:guideline36-two-zone:entity:c2>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:guideline36-two-zone:entity:heating-coil> .
+
+<urn:pid:guideline36-two-zone:entity:vav-1-return>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:entity:vav 1 return";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:zone-1:return-out> , <urn:pid:guideline36-two-zone:port:return-branches:zone-1>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:guideline36-two-zone:entity:zone-1>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:guideline36-two-zone:entity:return-branches> .
+
+<urn:pid:guideline36-two-zone:port:ahu:hot-water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:ahu:hot water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:heating-supply> , <urn:pid:guideline36-two-zone:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:heating-supply>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:port:mixing-box:outside-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:mixing box:outside in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:c1> , <urn:pid:guideline36-two-zone:entity:mixing-box>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:c1>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:mixing-box> .
+
+<urn:pid:guideline36-two-zone:entity:vav-2-valve>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:vav-2-valve:water-in> , <urn:pid:guideline36-two-zone:port:vav-2-valve:water-out>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:guideline36-two-zone:entity:vav-2-reheat>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-2-water-2>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:guideline36-two-zone:entity:vav-2-reheat> .
+
+<urn:pid:guideline36-two-zone:port:coil:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:coil:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:c4> , <urn:pid:guideline36-two-zone:entity:coil>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:c4>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:coil> .
+
+<urn:pid:guideline36-two-zone:port:heating-coil:water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:heating coil:water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:heating-coil>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:heating-coil> .
+
+<urn:pid:guideline36-two-zone:port:return-air-damper:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:return air damper:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:return-air-damper>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:return-air-damper> .
+
+<urn:pid:guideline36-two-zone:entity:return-to-damper>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:entity:return to damper";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:ahu:return-air-in> , <urn:pid:guideline36-two-zone:port:return-branches:air-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:guideline36-two-zone:entity:return-branches>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:vav-2-supply>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:entity:vav 2 supply";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:vav-2:air-in> , <urn:pid:guideline36-two-zone:port:supply-branches:zone-2>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:guideline36-two-zone:entity:supply-branches>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:entity:heating-return>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:entity:heating return";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:heating-pump:water-in> , <urn:pid:guideline36-two-zone:port:ahu:hot-water-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:guideline36-two-zone:entity:heating-pump> .
+
+<urn:pid:guideline36-two-zone:port:return-branches:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:return branches:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:return-to-damper> , <urn:pid:guideline36-two-zone:entity:return-branches>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:return-to-damper>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:return-branches> .
+
+<urn:pid:guideline36-two-zone:port:ahu:return-air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:ahu:return air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:ahu> , <urn:pid:guideline36-two-zone:entity:return-to-damper>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:return-to-damper>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:c7>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:entity:c7";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:valve:water-out> , <urn:pid:guideline36-two-zone:port:coil:water-in>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:guideline36-two-zone:entity:valve>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:guideline36-two-zone:entity:coil> .
+
+<urn:pid:guideline36-two-zone:port:coil:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:coil:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:coil> , <urn:pid:guideline36-two-zone:entity:heating-air>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:heating-air>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:coil> .
+
+<urn:pid:guideline36-two-zone:port:zone-2:return-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:zone 2:return out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:zone-2> , <urn:pid:guideline36-two-zone:entity:vav-2-return>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-2-return>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:zone-2> .
+
+<urn:pid:guideline36-two-zone:entity:vav-2-water-3>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:entity:vav 2 water 3";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:vav-2-pump:water-in> , <urn:pid:guideline36-two-zone:port:vav-2:hot-water-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:guideline36-two-zone:entity:vav-2-pump> .
+
+<urn:pid:guideline36-two-zone:port:zone-1:supply-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:zone 1:supply in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-1-zone> , <urn:pid:guideline36-two-zone:entity:zone-1>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-1-zone>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:zone-1> .
+
+<urn:pid:guideline36-two-zone:entity:vav-2-zone>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:entity:vav 2 zone";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:zone-2:supply-in> , <urn:pid:guideline36-two-zone:port:vav-2:air-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:guideline36-two-zone:entity:zone-2> .
+
+<urn:pid:guideline36-two-zone:entity:fan-supply-branches>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:entity:fan supply branches";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:ahu:supply-air-out> , <urn:pid:guideline36-two-zone:port:supply-branches:air-in>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:guideline36-two-zone:entity:supply-branches> .
+
+<urn:pid:guideline36-two-zone:entity:c2>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:entity:c2";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:filter:air-in> , <urn:pid:guideline36-two-zone:port:mixing-box:mixed-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:guideline36-two-zone:entity:mixing-box>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:guideline36-two-zone:entity:filter> .
+
+<urn:pid:guideline36-two-zone:entity:vav-1-water-1>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:entity:vav 1 water 1";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:vav-1-pump:water-out> , <urn:pid:guideline36-two-zone:port:vav-1:hot-water-in>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:guideline36-two-zone:entity:vav-1-pump>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:entity:vav-1-valve>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:vav-1-valve:water-out> , <urn:pid:guideline36-two-zone:port:vav-1-valve:water-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:guideline36-two-zone:entity:vav-1-reheat>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-1-water-2>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:guideline36-two-zone:entity:vav-1-reheat> .
+
+<urn:pid:guideline36-two-zone:entity:coil>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:coil:water-in> , <urn:pid:guideline36-two-zone:port:coil:water-out> , <urn:pid:guideline36-two-zone:port:coil:air-out> , <urn:pid:guideline36-two-zone:port:coil:air-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:guideline36-two-zone:entity:heating-coil> , <urn:pid:guideline36-two-zone:entity:fan> , <urn:pid:guideline36-two-zone:entity:valve>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:guideline36-two-zone:entity:valve> , <urn:pid:guideline36-two-zone:entity:heating-coil>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:guideline36-two-zone:entity:c4> , <urn:pid:guideline36-two-zone:entity:heating-air> , <urn:pid:guideline36-two-zone:entity:c7>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:guideline36-two-zone:entity:fan>;
+        <http://data.ashrae.org/standard223#hasRole>
+                <http://data.ashrae.org/standard223#Role-HeatTransfer> .
+
+<urn:pid:guideline36-two-zone:port:vav-1-reheat:water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:vav 1 reheat:water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-1-reheat>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1-reheat> .
+
+<urn:pid:guideline36-two-zone:port:heating-valve:water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:heating valve:water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:heating-valve>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:heating-valve> .
+
+<urn:pid:guideline36-two-zone:port:vav-2:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:vav 2:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-2> , <urn:pid:guideline36-two-zone:entity:vav-2-supply>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-2-supply>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:entity:vav-1-zone>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:entity:vav 1 zone";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:zone-1:supply-in> , <urn:pid:guideline36-two-zone:port:vav-1:air-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:guideline36-two-zone:entity:zone-1> .
+
+<urn:pid:guideline36-two-zone:entity:vav-2-reheat>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:vav-2-reheat:water-out> , <urn:pid:guideline36-two-zone:port:vav-2-reheat:water-in> , <urn:pid:guideline36-two-zone:port:vav-2-reheat:air-out> , <urn:pid:guideline36-two-zone:port:vav-2-reheat:air-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:guideline36-two-zone:entity:vav-2-valve> , <urn:pid:guideline36-two-zone:entity:vav-2-damper>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:guideline36-two-zone:entity:vav-2-valve> , <urn:pid:guideline36-two-zone:entity:vav-2-damper>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-2-water-2> , <urn:pid:guideline36-two-zone:entity:vav-2-damper-coil>;
+        <http://data.ashrae.org/standard223#hasRole>
+                <http://data.ashrae.org/standard223#Role-HeatTransfer> .
+
+<urn:pid:guideline36-two-zone:entity:heating-coil>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:heating-coil:water-out> , <urn:pid:guideline36-two-zone:port:heating-coil:water-in> , <urn:pid:guideline36-two-zone:port:heating-coil:air-out> , <urn:pid:guideline36-two-zone:port:heating-coil:air-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:guideline36-two-zone:entity:heating-valve> , <urn:pid:guideline36-two-zone:entity:filter> , <urn:pid:guideline36-two-zone:entity:coil>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:guideline36-two-zone:entity:heating-valve> , <urn:pid:guideline36-two-zone:entity:filter>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:guideline36-two-zone:entity:c3> , <urn:pid:guideline36-two-zone:entity:heating-valve-coil> , <urn:pid:guideline36-two-zone:entity:heating-air>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:guideline36-two-zone:entity:coil>;
+        <http://data.ashrae.org/standard223#hasRole>
+                <http://data.ashrae.org/standard223#Role-HeatTransfer> .
+
+<urn:pid:guideline36-two-zone:entity:c9>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:entity:c9";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:mixing-box:return-in> , <urn:pid:guideline36-two-zone:port:return-air-damper:air-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:guideline36-two-zone:entity:return-air-damper>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:guideline36-two-zone:entity:mixing-box> .
+
+<urn:pid:guideline36-two-zone:entity:vav-2>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:vav-2:hot-water-out> , <urn:pid:guideline36-two-zone:port:vav-2:air-in> , <urn:pid:guideline36-two-zone:port:vav-2:hot-water-in> , <urn:pid:guideline36-two-zone:port:vav-2:air-out>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:guideline36-two-zone:entity:zone-2> , <urn:pid:guideline36-two-zone:entity:vav-2-pump> , <urn:pid:guideline36-two-zone:entity:supply-branches>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:guideline36-two-zone:entity:vav-2-pump> , <urn:pid:guideline36-two-zone:entity:supply-branches>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-2-zone> , <urn:pid:guideline36-two-zone:entity:vav-2-water-1> , <urn:pid:guideline36-two-zone:entity:vav-2-supply> , <urn:pid:guideline36-two-zone:entity:vav-2-water-3>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:guideline36-two-zone:entity:zone-2> , <urn:pid:guideline36-two-zone:entity:vav-2-pump> .
+
+<urn:pid:guideline36-two-zone:entity:heating-air>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:entity:heating air";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:coil:air-in> , <urn:pid:guideline36-two-zone:port:heating-coil:air-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:guideline36-two-zone:entity:heating-coil>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:guideline36-two-zone:entity:coil> .
+
+<urn:pid:guideline36-two-zone:port:zone-1:return-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:zone 1:return out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-1-return> , <urn:pid:guideline36-two-zone:entity:zone-1>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-1-return>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:zone-1> .
+
+<urn:pid:guideline36-two-zone:port:supply-branches:zone-2>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:supply branches:zone 2";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-2-supply> , <urn:pid:guideline36-two-zone:entity:supply-branches>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-2-supply>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:supply-branches> .
+
+<urn:pid:guideline36-two-zone:port:heating-valve:water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:heating valve:water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:heating-valve> , <urn:pid:guideline36-two-zone:entity:heating-valve-coil>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:heating-valve-coil>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:heating-valve> .
+
+<urn:pid:guideline36-two-zone:entity:c4>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:entity:c4";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:fan:air-in> , <urn:pid:guideline36-two-zone:port:coil:air-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:guideline36-two-zone:entity:coil>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:guideline36-two-zone:entity:fan> .
+
+<urn:pid:guideline36-two-zone:port:vav-1:hot-water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:vav 1:hot water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-1> , <urn:pid:guideline36-two-zone:entity:vav-1-water-3>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-1-water-3>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:port:ahu:hot-water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:ahu:hot water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:heating-return> , <urn:pid:guideline36-two-zone:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:heating-return>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:vav-1-water-3>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:entity:vav 1 water 3";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:vav-1:hot-water-out> , <urn:pid:guideline36-two-zone:port:vav-1-pump:water-in>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:guideline36-two-zone:entity:vav-1>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:guideline36-two-zone:entity:vav-1-pump> .
+
+<urn:pid:guideline36-two-zone:port:heating-coil:water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:heating coil:water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:heating-valve-coil> , <urn:pid:guideline36-two-zone:entity:heating-coil>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:heating-valve-coil>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:heating-coil> .
+
+<urn:pid:guideline36-two-zone:port:coil:water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:coil:water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:coil> , <urn:pid:guideline36-two-zone:entity:c7>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:c7>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:coil> .
+
+<urn:pid:guideline36-two-zone:entity:vav-2-return>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:entity:vav 2 return";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:return-branches:zone-2> , <urn:pid:guideline36-two-zone:port:zone-2:return-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:guideline36-two-zone:entity:zone-2>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:guideline36-two-zone:entity:return-branches> .
+
+<urn:pid:guideline36-two-zone:port:supply-branches:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:supply branches:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:supply-branches> , <urn:pid:guideline36-two-zone:entity:fan-supply-branches>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:fan-supply-branches>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:supply-branches> .
+
+<urn:pid:guideline36-two-zone:entity:fan>
+        a       <http://data.ashrae.org/standard223/1.0/extensions/g36#FanWithVFD> , <http://data.ashrae.org/standard223/1.0/extensions/g36#Fan>;
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:fan:air-in> , <urn:pid:guideline36-two-zone:port:fan:air-out>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:guideline36-two-zone:entity:coil>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:guideline36-two-zone:entity:coil>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:guideline36-two-zone:entity:c4> .
+
+<urn:pid:guideline36-two-zone:port:return-branches:zone-2>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:return branches:zone 2";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:return-branches> , <urn:pid:guideline36-two-zone:entity:vav-2-return>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-2-return>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:return-branches> .
+
+<urn:pid:guideline36-two-zone:entity:vav-1-supply>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:entity:vav 1 supply";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:vav-1:air-in> , <urn:pid:guideline36-two-zone:port:supply-branches:zone-1>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:guideline36-two-zone:entity:supply-branches>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:guideline36-two-zone:entity:vav-1> .
+
+<urn:pid:guideline36-two-zone:port:zone-2:supply-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:zone 2:supply in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-2-zone> , <urn:pid:guideline36-two-zone:entity:zone-2>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-2-zone>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:zone-2> .
+
+<urn:pid:guideline36-two-zone:port:coil:water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:coil:water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:coil>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:coil> .
+
+<urn:pid:guideline36-two-zone:entity:chw-pump>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:chw-pump:water-in> , <urn:pid:guideline36-two-zone:port:chw-pump:water-out>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:guideline36-two-zone:entity:c8> , <urn:pid:guideline36-two-zone:entity:c6>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:entity:return-branches>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:return-branches:zone-2> , <urn:pid:guideline36-two-zone:port:return-branches:air-out> , <urn:pid:guideline36-two-zone:port:return-branches:zone-1>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:guideline36-two-zone:entity:zone-2> , <urn:pid:guideline36-two-zone:entity:ahu> , <urn:pid:guideline36-two-zone:entity:zone-1>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:guideline36-two-zone:entity:zone-1> , <urn:pid:guideline36-two-zone:entity:zone-2>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-2-return> , <urn:pid:guideline36-two-zone:entity:vav-1-return> , <urn:pid:guideline36-two-zone:entity:return-to-damper>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:port:mixing-box:mixed-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:mixing box:mixed out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:mixing-box> , <urn:pid:guideline36-two-zone:entity:c2>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:c2>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:mixing-box> .
+
+<urn:pid:guideline36-two-zone:port:vav-1-valve:water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:vav 1 valve:water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-1-water-2> , <urn:pid:guideline36-two-zone:entity:vav-1-valve>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-1-water-2>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1-valve> .
+
+<urn:pid:guideline36-two-zone:port:outdoor-air-damper:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:outdoor air damper:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:outdoor-air-damper> , <urn:pid:guideline36-two-zone:entity:c1>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:c1>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:outdoor-air-damper> .
+
+<urn:pid:guideline36-two-zone:port:heating-coil:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:heating coil:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:heating-air> , <urn:pid:guideline36-two-zone:entity:heating-coil>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:heating-air>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:heating-coil> .
+
+<urn:pid:guideline36-two-zone:port:valve:water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:valve:water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:c7> , <urn:pid:guideline36-two-zone:entity:valve>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:c7>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:valve> .
+
+<urn:pid:guideline36-two-zone:entity:ahu>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:ahu:chilled-water-in> , <urn:pid:guideline36-two-zone:port:ahu:chilled-water-out> , <urn:pid:guideline36-two-zone:port:ahu:hot-water-out> , <urn:pid:guideline36-two-zone:port:ahu:return-air-in> , <urn:pid:guideline36-two-zone:port:ahu:supply-air-out> , <urn:pid:guideline36-two-zone:port:ahu:hot-water-in> , <urn:pid:guideline36-two-zone:port:ahu:outdoor-air-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:guideline36-two-zone:entity:supply-branches> , <urn:pid:guideline36-two-zone:entity:return-branches> , <urn:pid:guideline36-two-zone:entity:chw-pump> , <urn:pid:guideline36-two-zone:entity:heating-pump>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:guideline36-two-zone:entity:heating-pump> , <urn:pid:guideline36-two-zone:entity:chw-pump> , <urn:pid:guideline36-two-zone:entity:return-branches>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:guideline36-two-zone:entity:heating-supply> , <urn:pid:guideline36-two-zone:entity:fan-supply-branches> , <urn:pid:guideline36-two-zone:entity:c6> , <urn:pid:guideline36-two-zone:entity:return-to-damper> , <urn:pid:guideline36-two-zone:entity:c8> , <urn:pid:guideline36-two-zone:entity:heating-return>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:guideline36-two-zone:entity:heating-pump> , <urn:pid:guideline36-two-zone:entity:chw-pump> , <urn:pid:guideline36-two-zone:entity:supply-branches> .
+
+<urn:pid:guideline36-two-zone:entity:valve>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:valve:water-in> , <urn:pid:guideline36-two-zone:port:valve:water-out>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:guideline36-two-zone:entity:coil>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:guideline36-two-zone:entity:c7>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:guideline36-two-zone:entity:coil> .
+
+<urn:pid:guideline36-two-zone:entity:zone-2>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:zone-2:supply-in> , <urn:pid:guideline36-two-zone:port:zone-2:return-out>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:guideline36-two-zone:entity:return-branches> , <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-2-zone> , <urn:pid:guideline36-two-zone:entity:vav-2-return>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:guideline36-two-zone:entity:return-branches> .
+
+<urn:pid:guideline36-two-zone:port:vav-2-valve:water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:vav 2 valve:water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-2-valve> , <urn:pid:guideline36-two-zone:entity:vav-2-water-2>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-2-water-2>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2-valve> .
+
+<urn:pid:guideline36-two-zone:entity:heating-supply>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:entity:heating supply";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:heating-pump:water-out> , <urn:pid:guideline36-two-zone:port:ahu:hot-water-in>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:guideline36-two-zone:entity:heating-pump>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:port:vav-1-reheat:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:vav 1 reheat:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-1-reheat>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1-reheat> .
+
+<urn:pid:guideline36-two-zone:port:vav-1-valve:water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:vav 1 valve:water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-1-valve>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1-valve> .
+
+<urn:pid:guideline36-two-zone:entity:heating-pump>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:heating-pump:water-out> , <urn:pid:guideline36-two-zone:port:heating-pump:water-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:guideline36-two-zone:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:guideline36-two-zone:entity:heating-supply> , <urn:pid:guideline36-two-zone:entity:heating-return>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:guideline36-two-zone:entity:ahu> .
+
+<urn:pid:guideline36-two-zone:port:vav-2:hot-water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:vav 2:hot water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-2-water-1> , <urn:pid:guideline36-two-zone:entity:vav-2>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:guideline36-two-zone:entity:vav-2-water-1>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-2> .
+
+<urn:pid:guideline36-two-zone:entity:outdoor-air-damper>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:outdoor-air-damper:air-out> , <urn:pid:guideline36-two-zone:port:outdoor-air-damper:air-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:guideline36-two-zone:entity:mixing-box>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:guideline36-two-zone:entity:c1>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:guideline36-two-zone:entity:mixing-box> .
+
+<urn:pid:guideline36-two-zone:port:vav-1-damper:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:port:vav 1 damper:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:entity:vav-1-damper>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:guideline36-two-zone:entity:vav-1-damper> .
+
+<urn:pid:guideline36-two-zone:entity:c6>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:guideline36 two zone:entity:c6";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:guideline36-two-zone:port:chw-pump:water-out> , <urn:pid:guideline36-two-zone:port:ahu:chilled-water-in>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:guideline36-two-zone:entity:chw-pump>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:guideline36-two-zone:entity:ahu> .

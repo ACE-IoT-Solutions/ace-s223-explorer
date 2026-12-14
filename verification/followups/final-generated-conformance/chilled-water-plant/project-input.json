@@ -1,0 +1,384 @@
+{
+  "schema": "pid-project-v1",
+  "project": {
+    "id": "chilled-water-plant",
+    "name": "Chilled Water Plant"
+  },
+  "equipment": [
+    {
+      "id": "source",
+      "template": "chiller",
+      "name": "Chiller",
+      "layout": {
+        "x": 80,
+        "y": 320
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "water-in",
+          "medium": "chilled-water",
+          "role": "inlet"
+        },
+        {
+          "id": "water-out",
+          "medium": "chilled-water",
+          "role": "outlet"
+        }
+      ]
+    },
+    {
+      "id": "pump",
+      "template": "pump",
+      "name": "Plant pump",
+      "layout": {
+        "x": 320,
+        "y": 320
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "water-in",
+          "medium": "chilled-water",
+          "role": "inlet"
+        },
+        {
+          "id": "water-out",
+          "medium": "chilled-water",
+          "role": "outlet"
+        }
+      ]
+    },
+    {
+      "id": "valve",
+      "template": "control-valve",
+      "name": "Coil control valve",
+      "layout": {
+        "x": 560,
+        "y": 320
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "water-in",
+          "medium": "chilled-water",
+          "role": "inlet"
+        },
+        {
+          "id": "water-out",
+          "medium": "chilled-water",
+          "role": "outlet"
+        }
+      ]
+    },
+    {
+      "id": "coil",
+      "template": "cooling-coil",
+      "name": "Air coil",
+      "layout": {
+        "x": 800,
+        "y": 120
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet"
+        },
+        {
+          "id": "water-in",
+          "medium": "chilled-water",
+          "role": "inlet"
+        },
+        {
+          "id": "water-out",
+          "medium": "chilled-water",
+          "role": "outlet"
+        }
+      ],
+      "roles": [
+        "Role-Cooling"
+      ]
+    },
+    {
+      "id": "fan",
+      "template": "fan",
+      "name": "Supply fan",
+      "layout": {
+        "x": 560,
+        "y": 80
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet",
+          "isBoundary": true
+        },
+        {
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet"
+        }
+      ]
+    },
+    {
+      "id": "space",
+      "template": "zone-air-space",
+      "name": "Served air domain",
+      "layout": {
+        "x": 1080,
+        "y": 80
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "supply-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "id": "return-out",
+          "medium": "air",
+          "role": "outlet",
+          "isOptional": true
+        },
+        {
+          "id": "exhaust-out",
+          "medium": "air",
+          "role": "outlet",
+          "semanticRole": "Role-Exhaust",
+          "isOptional": true
+        }
+      ]
+    },
+    {
+      "id": "water-sensor",
+      "template": "temperature-sensor",
+      "name": "Plant outlet water temperature",
+      "layout": {
+        "x": 120,
+        "y": 520
+      },
+      "brickContainer": null,
+      "ports": []
+    },
+    {
+      "id": "dp-sensor",
+      "template": "differential-pressure-sensor",
+      "name": "Pump differential pressure",
+      "layout": {
+        "x": 360,
+        "y": 520
+      },
+      "brickContainer": null,
+      "ports": []
+    },
+    {
+      "id": "occupancy-sensor",
+      "template": "occupancy-sensor",
+      "name": "Room occupancy sensor",
+      "layout": {
+        "x": 1080,
+        "y": 300
+      },
+      "brickContainer": null,
+      "ports": []
+    },
+    {
+      "id": "valve-actuator",
+      "template": "actuator",
+      "name": "Valve actuator",
+      "layout": {
+        "x": 600,
+        "y": 520
+      },
+      "brickContainer": null,
+      "ports": [],
+      "actuates": "valve"
+    }
+  ],
+  "connections": [
+    {
+      "id": "water-1",
+      "from": {
+        "equipment": "source",
+        "port": "water-out"
+      },
+      "to": {
+        "equipment": "pump",
+        "port": "water-in"
+      },
+      "route": []
+    },
+    {
+      "id": "water-2",
+      "from": {
+        "equipment": "pump",
+        "port": "water-out"
+      },
+      "to": {
+        "equipment": "valve",
+        "port": "water-in"
+      },
+      "route": []
+    },
+    {
+      "id": "water-3",
+      "from": {
+        "equipment": "valve",
+        "port": "water-out"
+      },
+      "to": {
+        "equipment": "coil",
+        "port": "water-in"
+      },
+      "route": []
+    },
+    {
+      "id": "water-4",
+      "from": {
+        "equipment": "coil",
+        "port": "water-out"
+      },
+      "to": {
+        "equipment": "source",
+        "port": "water-in"
+      },
+      "route": []
+    },
+    {
+      "id": "air-1",
+      "from": {
+        "equipment": "fan",
+        "port": "air-out"
+      },
+      "to": {
+        "equipment": "coil",
+        "port": "air-in"
+      },
+      "route": []
+    },
+    {
+      "id": "air-2",
+      "from": {
+        "equipment": "coil",
+        "port": "air-out"
+      },
+      "to": {
+        "equipment": "space",
+        "port": "supply-in"
+      },
+      "route": []
+    }
+  ],
+  "zones": [
+    {
+      "id": "building",
+      "name": "Building"
+    },
+    {
+      "id": "room",
+      "name": "Served room",
+      "containedIn": "building",
+      "airSpace": "space"
+    }
+  ],
+  "properties": [
+    {
+      "id": "leaving-water-temperature",
+      "owner": "source:water-out",
+      "name": "Leaving water temperature",
+      "quantityKind": "http://qudt.org/vocab/quantitykind/Temperature",
+      "unit": "http://qudt.org/vocab/unit/DEG_C",
+      "value": null,
+      "ofMedium": "chilled-water",
+      "externalReferences": [
+        {
+          "deviceIdentifier": "device,1001",
+          "objectIdentifier": "analog-input,1",
+          "propertyIdentifier": "present-value"
+        }
+      ]
+    },
+    {
+      "id": "pump-differential-pressure",
+      "owner": "pump:water-out",
+      "name": "Pump differential pressure",
+      "quantityKind": "http://qudt.org/vocab/quantitykind/Pressure",
+      "unit": "http://qudt.org/vocab/unit/PA",
+      "value": "25000",
+      "ofMedium": "chilled-water"
+    },
+    {
+      "id": "pump-enable-command",
+      "owner": "pump",
+      "name": "Pump enable command",
+      "enumerationKind": "Binary-OnOff",
+      "enumerationValue": "OnOff-On",
+      "behavior": "actuatable",
+      "value": null
+    },
+    {
+      "id": "room-occupancy",
+      "owner": "space",
+      "name": "Room occupancy",
+      "enumerationKind": "Occupancy-Occupied",
+      "enumerationValue": "Occupied-True",
+      "behavior": "observable",
+      "value": null
+    },
+    {
+      "id": "valve-position-command",
+      "owner": "valve-actuator",
+      "name": "Valve position command",
+      "quantityKind": "http://qudt.org/vocab/quantitykind/DimensionlessRatio",
+      "unit": "http://qudt.org/vocab/unit/UNITLESS",
+      "behavior": "actuatable",
+      "value": "0.5"
+    }
+  ],
+  "sensors": [
+    {
+      "id": "occupancy-observation",
+      "equipment": "occupancy-sensor",
+      "observes": "room-occupancy",
+      "property": "room-occupancy",
+      "observationLocation": "space"
+    },
+    {
+      "id": "water-observation",
+      "equipment": "water-sensor",
+      "observes": "leaving-water-temperature",
+      "property": "leaving-water-temperature",
+      "observationLocation": "source:water-out"
+    },
+    {
+      "id": "dp-observation",
+      "equipment": "dp-sensor",
+      "observes": "pump-differential-pressure",
+      "property": "pump-differential-pressure",
+      "observationLocation": "pump:water-out",
+      "referenceLocation": "pump:water-in"
+    }
+  ],
+  "functionBlocks": [],
+  "brickContainers": [],
+  "semanticZones": [
+    {
+      "id": "hvac-zone",
+      "name": "Served HVAC zone",
+      "domain": "Domain-HVAC",
+      "domainSpaces": [
+        "space"
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { existsSync, readFileSync } from 'node:fs';
-import { glossary, labs, lessons, questions, contentStatus, questionBankVersion } from '../src/data/content';
+import { glossary, labs, lessons, questions, contentStatus, questionBankVersion, quizTopicTitles } from '../src/data/content';
 import { sourceCatalog } from '../src/data/sources';
 
 function uniqueIds(items: { id: string }[], kind: string) {
@@ -59,6 +59,7 @@ test('revisioned practice bank has resolvable sources, explanations and distinct
   assert.ok(questions.length >= 60, 'Launch requires at least 60 questions');
   uniqueIds(questions, 'question');
   const lessonIds = new Set(lessons.map(lesson => lesson.id));
+  const sectionOwners = new Map(lessons.flatMap(lesson => lesson.sections.map(section => [section.id, lesson.id] as const)));
   const normalizedPrompts = new Set<string>();
   const answerPositions = new Set<number>();
   const answerCounts = [0, 0, 0, 0];
@@ -79,6 +80,13 @@ test('revisioned practice bank has resolvable sources, explanations and distinct
     assert.ok(question.explanation.trim().length >= 30, `${question.id} needs an explanation`);
     assert.ok(question.sourceIds?.length, `${question.id} needs a source basis`);
     assert.ok(question.lessonIds?.length, `${question.id} needs a lesson relationship`);
+    assert.ok(question.sectionIds?.length, `${question.id} needs a specific taught section`);
+    assert.ok(question.topic && quizTopicTitles[question.topic], `${question.id} needs a known learner topic`);
+    assert.ok(['foundation', 'applied', 'analysis'].includes(question.difficulty ?? ''), `${question.id} needs an authored difficulty`);
+    for (const id of question.sectionIds ?? []) {
+      assert.ok(sectionOwners.has(id), `${question.id}: unknown teaching section ${id}`);
+      assert.ok(question.lessonIds?.includes(sectionOwners.get(id)!), `${question.id}: section does not belong to tagged lesson`);
+    }
     for (const id of question.sourceIds ?? []) assert.ok(id in sourceCatalog, `Unknown source ${id}`);
     for (const id of question.lessonIds ?? []) {
       assert.ok(lessonIds.has(id), `Unknown lesson ${id}`);
@@ -90,4 +98,56 @@ test('revisioned practice bank has resolvable sources, explanations and distinct
   assert.equal(answerPositions.size, 4, 'Correct choices must not always occupy the same position');
   assert.ok(answerCounts.every(count => count / questions.length <= 0.35), 'Answer-key position should not give an easy bank-wide guessing strategy');
   for (const [id, count] of lessonCoverage) assert.ok(count >= 6, `${id} needs meaningful practice coverage`);
+});
+
+test('every standards lesson has source-linked RDF, an accessible figure and a worked example', () => {
+  const sections = lessons.flatMap(lesson => lesson.sections);
+  uniqueIds(sections, 'section');
+  for (const lesson of lessons) {
+    assert.ok(lesson.sections.some(section => section.turtleExample), `${lesson.id}: missing emitted Turtle`);
+    assert.ok(lesson.sections.some(section => section.figure), `${lesson.id}: missing figure`);
+    assert.ok(lesson.sections.some(section => section.workedExample), `${lesson.id}: missing worked example`);
+    for (const section of lesson.sections) {
+      for (const example of [...(section.turtleExample ? [section.turtleExample] : []), ...(section.additionalExamples ?? [])]) {
+        const { caption, code, sourcePath } = example;
+        assert.ok(['turtle','trig','sparql'].includes(example.format ?? 'turtle'));
+        assert.ok(caption.trim() && code.trim().length > 30);
+        assert.ok(!sourcePath.startsWith('/') && !sourcePath.split('/').includes('..'));
+        assert.ok(existsSync(new URL(`../../${sourcePath}`, import.meta.url)), `${lesson.id}: missing RDF witness`);
+      }
+      if (section.demo) {
+        assert.equal(section.demo.kind, 'validate-rdf');
+        assert.ok(section.demo.title.trim());
+        assert.ok(!section.demo.src.startsWith('/') && !section.demo.src.split('/').includes('..'));
+        const packaged = readFileSync(new URL(`../public/${section.demo.src}`, import.meta.url), 'utf8');
+        const witness = readFileSync(new URL(`../../${section.demo.sourcePath}`, import.meta.url), 'utf8');
+        assert.equal(packaged, witness, `${lesson.id}: demo fixture differs from emitted witness`);
+      }
+      if (section.figure) {
+        assert.ok(section.figure.alt.trim().length > 30 && section.figure.caption.trim());
+        assert.ok(!section.figure.src.startsWith('/') && !section.figure.src.split('/').includes('..'));
+        assert.ok(existsSync(new URL(`../public/${section.figure.src}`, import.meta.url)), `${lesson.id}: missing figure asset`);
+      }
+      if (section.workedExample) {
+        assert.ok(section.workedExample.prompt.trim() && section.workedExample.answer.trim());
+        assert.ok(section.workedExample.reasoning.length >= 2, `${lesson.id}: explain the worked reasoning`);
+      }
+    }
+  }
+});
+
+test('guided lab resources resolve to packaged assets or supported model routes', () => {
+  const routes = new Set(['reference', 'branched', 'guideline36-two-zone', 'apar-instrumented-ahu', 'hot-water-plant', 'chilled-water-plant', 'economizer-dual-path']);
+  for (const lab of labs) for (const resource of lab.resources ?? []) {
+    assert.ok(resource.label.trim());
+    if (resource.href.startsWith('#editor/example/')) assert.ok(routes.has(resource.href.split('/')[2]));
+    else if(resource.href.startsWith('#workspace/example/')) { const [example,query]=resource.href.slice('#workspace/example/'.length).split('?'); assert.ok(routes.has(example!)); assert.ok(['hmi','brick','analytics','simulation','control','rdf'].includes(new URLSearchParams(query).get('layer')??'')); }
+    else if (resource.href.startsWith('#')) assert.equal(resource.href, '#workspace/published/open223-vav?layer=rdf');
+    else {
+      assert.ok(!resource.href.startsWith('/') && !resource.href.split('/').includes('..'));
+      const file = new URL(`../public/${resource.href}`, import.meta.url);
+      assert.ok(existsSync(file), `${lab.id}: missing ${resource.href}`);
+      if (resource.href.endsWith('.json')) assert.doesNotThrow(() => JSON.parse(readFileSync(file, 'utf8')));
+    }
+  }
 });

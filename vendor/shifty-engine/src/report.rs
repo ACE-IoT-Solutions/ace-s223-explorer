@@ -31,6 +31,7 @@ use shifty_parse::vocab;
 use std::cell::RefCell;
 use std::cmp::Ordering;
 use std::collections::{HashMap, HashSet};
+use std::rc::Rc;
 
 /// One `sh:ValidationResult`.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
@@ -328,6 +329,7 @@ fn build_reporter<'a>(
         needs_sparql,
         class_index,
         path_cache: RefCell::new(HashMap::new()),
+        sparql_constraints: RefCell::new(HashMap::new()),
         components: build_components(shapes, options.engine.unsupported),
         entry_shape_names: &options.entry_shape_names,
     }
@@ -639,6 +641,10 @@ struct Reporter<'a> {
     /// Parsed `sh:path` per shape node, so `collect` does not re-parse the path
     /// RDF on every (shape, focus) visit. `None` = shape has no/invalid path.
     path_cache: RefCell<HashMap<NamedOrBlankNode, PathCacheEntry>>,
+    // Declarations depend on immutable shapes/prefixes/path, never on a focus
+    // node or its results. Avoid reparsing the same SPARQL once per focus.
+    sparql_constraints:
+        RefCell<HashMap<(NamedOrBlankNode, NamedOrBlankNode), Option<Rc<SparqlConstraint>>>>,
     /// SPARQL-based custom constraint components declared in the shapes graph
     /// (empty for the common case of no custom components).
     components: Vec<CustomComponent>,
@@ -1326,6 +1332,25 @@ impl Reporter<'_> {
     /// neither `sh:select` nor `sh:ask`, or when canonicalization fails (matching
     /// the lowering path, which omits such constraints with a diagnostic).
     fn build_sparql_constraint(
+        &self,
+        shape: &NamedOrBlankNode,
+        constraint_node: &NamedOrBlankNode,
+        parsed_path: &Option<Path>,
+    ) -> Option<Rc<SparqlConstraint>> {
+        let key = (shape.clone(), constraint_node.clone());
+        if let Some(cached) = self.sparql_constraints.borrow().get(&key) {
+            return cached.clone();
+        }
+        let result = self
+            .parse_sparql_constraint(shape, constraint_node, parsed_path)
+            .map(Rc::new);
+        self.sparql_constraints
+            .borrow_mut()
+            .insert(key, result.clone());
+        result
+    }
+
+    fn parse_sparql_constraint(
         &self,
         shape: &NamedOrBlankNode,
         constraint_node: &NamedOrBlankNode,

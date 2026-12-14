@@ -1,0 +1,45 @@
+
+Running 6 tests using 1 worker
+
+(node:3858) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/browser/c10-authoring.spec.ts:12:1 › C10 Brick lab creates one physical AHU identity, contains a fan, maps boundaries and exports both vocabularies (2.7s)
+  ✘  2 tests/browser/c10-authoring.spec.ts:30:1 › C10 control lab wires Constant to two Add inputs and reads the real Function/shared-property and composite exports (6.3s)
+(node:3915) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 tests/browser/c10-authoring.spec.ts:45:1 › C10 APAR lab traces graph bindings then distinguishes a healthy, persistent synthetic fault and missing evidence (4.9s)
+  ✓  4 tests/browser/c10-authoring.spec.ts:60:1 › C10 published lab preserves pinned A-2 source and generates artifacts retaining original identities (2.0s)
+  ✓  5 tests/browser/c10-authoring.spec.ts:69:1 › C10 plant examples load through authored routes with taught space, property and equipment context (3.9s)
+  ✓  6 tests/browser/c10-authoring.spec.ts:78:1 › C10 learner cards expose actual packaged evidence and working model links on a narrow screen (1.5s)
+
+
+  1) tests/browser/c10-authoring.spec.ts:30:1 › C10 control lab wires Constant to two Add inputs and reads the real Function/shared-property and composite exports 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.control-wire')
+    Expected: 2
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('.control-wire') with timeout 5000ms
+      - waiting for locator('.control-wire')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      36 |  await add(page,'CDL.Reals.Add','Add');const a=(await document(page)).functionBlocks.find((item:{classIri:string})=>item.classIri.endsWith('CDL.Reals.Add'));
+      37 |  for(const input of ['u1','u2'])await drag(page,`[data-control-function="${c.id}"][data-control-port="y"] rect`,`[data-control-function="${a.id}"][data-control-port="${input}"] rect`);
+    > 38 |  await expect(page.locator('.control-wire')).toHaveCount(2);const wired=await document(page);expect(new Set(wired.functionWires.map((wire:{property:string})=>wire.property)).size).toBe(1);
+         |                                              ^
+      39 |  await page.getByRole('button',{name:'Update CDL composite',exact:true}).click();const composite=page.getByRole('region',{name:'Generated control composite',exact:true});await expect(composite).toContainText('Generated views ready');await expect(composite).toContainText('connect(');
+      40 |  await page.getByRole('button',{name:'Compile model',exact:true}).click();const turtle=await download(page,'Export S223 Turtle');for(const term of ['standard223#Function','standard223#hasInput','standard223#hasOutput',c.id,a.id])expect(turtle).toContain(term);
+      41 |  await composite.getByRole('combobox',{name:'Source format',exact:true}).selectOption('CXF JSON-LD');const cxf=await download(page,'Download CXF JSON-LD');expect(cxf).toContain('Reals.Sources.Constant');expect(cxf).toContain('Reals.Add');
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/c10-authoring.spec.ts:38:46
+
+    Error Context: ../../../../../tmp/ace-s223-c10-protocol5/c10-authoring-C10-control--7f1be-perty-and-composite-exports/error-context.md
+
+  1 failed
+    tests/browser/c10-authoring.spec.ts:30:1 › C10 control lab wires Constant to two Add inputs and reads the real Function/shared-property and composite exports 
+  5 passed (22.1s)

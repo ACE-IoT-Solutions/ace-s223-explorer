@@ -1,0 +1,6 @@
+import {expect,test} from '@playwright/test';
+test.setTimeout(120000);
+test('primitive scope stays inside the fixed workspace',async({page},info)=>{
+ await page.goto('./#workspace/example/guideline36-two-zone?layer=control');const card=page.getByRole('article',{name:'Equipment-generated control'});await expect(card).toContainText('Generated · read-only',{timeout:60000});await card.getByRole('button',{name:'Open primitive Functions in editor'}).click();const choices=page.getByRole('combobox',{name:'Primitive Function',exact:true});await expect(choices).toBeVisible({timeout:60000});await choices.selectOption((await choices.locator('option').nth(1).getAttribute('value'))!);await expect(page.locator('.control-node[data-read-only="true"]').first()).toBeAttached({timeout:60000});
+ const metrics=await page.evaluate(()=>({height:document.documentElement.scrollHeight,width:document.documentElement.scrollWidth,viewportHeight:innerHeight,controlCheckboxes:document.querySelectorAll('.control-simulation input[type=checkbox]').length}));await info.attach('layout-dimensions',{body:JSON.stringify(metrics,null,2),contentType:'application/json'});await page.screenshot({path:info.outputPath('primitive-scope-viewport.png')});expect(metrics.controlCheckboxes).toBeGreaterThan(0);expect(metrics.height).toBeLessThan(1900);
+});

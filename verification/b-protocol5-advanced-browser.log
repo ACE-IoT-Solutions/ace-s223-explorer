@@ -1,0 +1,48 @@
+
+Running 1 test using 1 worker
+
+(node:6925) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/browser/editor-advanced.spec.ts:11:1 › author properties, typed control bindings, spaces, connections and routes through native operations (6.7s)
+
+
+  1) tests/browser/editor-advanced.spec.ts:11:1 › author properties, typed control bindings, spaces, connections and routes through native operations 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('.native-editor-status')
+    Expected: "Editor ready"
+    Received: "Requires enclosure by a PhysicalSpace; the standalone Create operation cannot author that containing context."
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" locator('.native-editor-status') with timeout 5000ms
+      - waiting for locator('.native-editor-status')
+        - locator resolved to <span role="status" data-v-39fd6205="" class="native-editor-status">Applying edit</span>
+        - unexpected value "Applying edit"
+        13 × locator resolved to <span role="status" data-v-39fd6205="" class="native-editor-status">Requires enclosure by a PhysicalSpace; the standa…</span>
+           - unexpected value "Requires enclosure by a PhysicalSpace; the standalone Create operation cannot author that containing context."
+
+
+      10 |
+      11 | test('author properties, typed control bindings, spaces, connections and routes through native operations',async({page})=>{
+    > 12 |  const ready=()=>expect(page.locator('.native-editor-status')).toHaveText('Editor ready');
+         |                                                                ^
+      13 |  await page.goto('./#editor');await ready();await page.getByRole('button',{name:'New project',exact:true}).click();await ready();
+      14 |  for(const name of ['Fan','Damper']){await page.getByRole('searchbox',{name:'Search palette'}).fill(name);await page.locator('.native-palette-list button').filter({has:page.locator('strong').getByText(name,{exact:true})}).click();await ready()}
+      15 |  await page.locator('.native-canvas-svg').scrollIntoViewIfNeeded();const from=page.locator('.native-port[data-endpoint-equipment="fan"][data-endpoint-port="air-out"] circle').first(),to=page.locator('.native-port[data-endpoint-equipment="damper"][data-endpoint-port="air-in"] circle').first(),a=(await from.boundingBox())!,b=(await to.boundingBox())!;await page.mouse.move(a.x+a.width/2,a.y+a.height/2);await page.mouse.down();await page.mouse.move(b.x+b.width/2,b.y+b.height/2,{steps:10});await page.mouse.up();await ready();await expect(page.locator('.native-connection')).toHaveCount(1);
+        at ready (/Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/editor-advanced.spec.ts:12:64)
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/editor-advanced.spec.ts:18:85
+
+    Error Context: ../../../../../tmp/ace-s223-native-playwright/editor-advanced-author-pro-5f770-s-through-native-operations/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../tmp/ace-s223-native-playwright/editor-advanced-author-pro-5f770-s-through-native-operations/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../tmp/ace-s223-native-playwright/editor-advanced-author-pro-5f770-s-through-native-operations/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/editor-advanced.spec.ts:11:1 › author properties, typed control bindings, spaces, connections and routes through native operations 

@@ -1,0 +1,42 @@
+{
+  "durationSeconds": 28800,
+  "timestepSeconds": 15,
+  "outdoorAirC": 30,
+  "initialSupplyAirC": 30,
+  "chilledWaterC": 6,
+  "airMassFlowKgS": 1,
+  "airVolumeM3": 120,
+  "waterMassFlowKgS": 0.8,
+  "outdoorAirFraction": 0.2,
+  "returnAirC": 24,
+  "waterVolumeM3": 0.15,
+  "initialWaterC": 6,
+  "coilConductanceRatio": 6,
+  "network": {
+    "boundaryTemperaturesC": {
+      "chw-pump": 6.0
+    },
+    "boundaryFlowsKgS": {},
+    "splitWeights": {},
+    "nodeVolumesM3": {},
+    "coilConductanceRatios": {},
+    "defaultFlowKgS": null,
+    "pumpRatedFlowsKgS": {
+      "heating-pump": 0.1,
+      "chw-pump": 0.8
+    },
+    "edgeResistances": {},
+    "pumpHeads": {},
+    "nodeThroughflowsKgS": {},
+    "mixingDamper": {
+      "damperId": "outdoor-air-damper",
+      "commandProperty": "outdoor-damper-command",
+      "minimumOutdoorFraction": 0
+    },
+    "fanRatedPressuresPa": {},
+    "fanSensibleHeatW": {
+      "fan": 1106.6
+    }
+  },
+  "occupied": true
+}

@@ -1,0 +1,152 @@
+<urn:pid:chilled-water-plant:entity:air-2> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:port:space:supply-in> .
+<urn:pid:chilled-water-plant:entity:water-3> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:chilled water plant:entity:water 3" .
+<urn:pid:chilled-water-plant:entity:water-3> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:port:valve:water-out> .
+<urn:pid:chilled-water-plant:entity:water-1> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:port:pump:water-in> .
+<urn:pid:chilled-water-plant:port:space:return-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:chilled-water-plant:entity:space> .
+<urn:pid:chilled-water-plant:port:fan:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:chilled water plant:port:fan:air in" .
+<urn:pid:chilled-water-plant:port:coil:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:chilled water plant:port:coil:air in" .
+<urn:pid:chilled-water-plant:entity:pump> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:port:pump:water-out> .
+<urn:pid:chilled-water-plant:entity:source> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:port:source:water-out> .
+<urn:pid:chilled-water-plant:port:source:water-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:chilled-water-plant:entity:water-1> .
+<urn:pid:chilled-water-plant:port:space:supply-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:chilled-water-plant:entity:air-2> .
+<urn:pid:chilled-water-plant:port:fan:air-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:chilled-water-plant:entity:air-1> .
+<urn:pid:chilled-water-plant:port:coil:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:chilled water plant:port:coil:air out" .
+<urn:pid:chilled-water-plant:port:space:exhaust-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:chilled water plant:port:space:exhaust out" .
+<urn:pid:chilled-water-plant:entity:water-1> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:chilled water plant:entity:water 1" .
+<urn:pid:chilled-water-plant:reference:leaving-water-temperature:0> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:chilled water plant:reference:leaving water temperature:0" .
+<urn:pid:chilled-water-plant:entity:air-1> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:chilled water plant:entity:air 1" .
+<urn:pid:chilled-water-plant:port:coil:air-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:chilled-water-plant:entity:air-2> .
+<urn:pid:chilled-water-plant:entity:water-4> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:port:source:water-in> .
+<urn:pid:chilled-water-plant:entity:space> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:port:space:exhaust-out> .
+<urn:pid:chilled-water-plant:entity:fan> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:port:fan:air-in> .
+<urn:pid:chilled-water-plant:port:coil:air-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:chilled-water-plant:entity:air-1> .
+<urn:pid:chilled-water-plant:entity:water-2> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:port:pump:water-out> .
+<urn:pid:chilled-water-plant:port:coil:water-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:chilled-water-plant:entity:coil> .
+<urn:pid:chilled-water-plant:entity:water-2> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:port:valve:water-in> .
+<urn:pid:chilled-water-plant:port:valve:water-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:chilled-water-plant:entity:water-3> .
+<urn:pid:chilled-water-plant:port:coil:water-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:chilled-water-plant:entity:coil> .
+<urn:pid:chilled-water-plant:entity:water-3> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:port:coil:water-in> .
+<urn:pid:chilled-water-plant:entity:air-1> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:port:coil:air-in> .
+<urn:pid:chilled-water-plant:entity:water-2> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:chilled water plant:entity:water 2" .
+<urn:pid:chilled-water-plant:port:fan:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:chilled-water-plant:entity:fan> .
+<urn:pid:chilled-water-plant:port:space:exhaust-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:chilled-water-plant:entity:space> .
+<urn:pid:chilled-water-plant:port:pump:water-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:chilled-water-plant:entity:pump> .
+<urn:pid:chilled-water-plant:port:valve:water-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:chilled-water-plant:entity:valve> .
+<urn:pid:chilled-water-plant:entity:coil> <http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-HeatTransfer> .
+<urn:pid:chilled-water-plant:entity:valve> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:port:valve:water-out> .
+<urn:pid:chilled-water-plant:port:space:supply-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:chilled water plant:port:space:supply in" .
+<urn:pid:chilled-water-plant:port:valve:water-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:chilled-water-plant:entity:valve> .
+<urn:pid:chilled-water-plant:port:fan:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:chilled-water-plant:entity:fan> .
+<urn:pid:chilled-water-plant:entity:space> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:port:space:supply-in> .
+<urn:pid:chilled-water-plant:port:coil:water-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:chilled water plant:port:coil:water in" .
+<urn:pid:chilled-water-plant:port:valve:water-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:chilled water plant:port:valve:water out" .
+<urn:pid:chilled-water-plant:entity:space> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:port:space:return-out> .
+<urn:pid:chilled-water-plant:port:coil:water-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:chilled-water-plant:entity:water-3> .
+<urn:pid:chilled-water-plant:port:pump:water-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:chilled-water-plant:entity:water-2> .
+<urn:pid:chilled-water-plant:port:source:water-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:chilled-water-plant:entity:source> .
+<urn:pid:chilled-water-plant:entity:water-4> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:port:coil:water-out> .
+<urn:pid:chilled-water-plant:entity:source> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:port:source:water-in> .
+<urn:pid:chilled-water-plant:entity:water-1> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:port:source:water-out> .
+<urn:pid:chilled-water-plant:port:source:water-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:chilled water plant:port:source:water in" .
+<urn:pid:chilled-water-plant:entity:air-2> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:port:coil:air-out> .
+<urn:pid:chilled-water-plant:port:coil:water-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:chilled-water-plant:entity:water-4> .
+<urn:pid:chilled-water-plant:port:source:water-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:chilled-water-plant:entity:water-4> .
+<urn:pid:chilled-water-plant:entity:coil> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:port:coil:air-out> .
+<urn:pid:chilled-water-plant:port:source:water-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:chilled water plant:port:source:water out" .
+<urn:pid:chilled-water-plant:port:pump:water-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:chilled water plant:port:pump:water out" .
+<urn:pid:chilled-water-plant:entity:air-1> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:port:fan:air-out> .
+<urn:pid:chilled-water-plant:entity:water-4> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:chilled water plant:entity:water 4" .
+<urn:pid:chilled-water-plant:entity:coil> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:port:coil:air-in> .
+<urn:pid:chilled-water-plant:port:pump:water-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:chilled-water-plant:entity:water-1> .
+<urn:pid:chilled-water-plant:port:pump:water-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:chilled water plant:port:pump:water in" .
+<urn:pid:chilled-water-plant:port:pump:water-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:chilled-water-plant:entity:pump> .
+<urn:pid:chilled-water-plant:port:valve:water-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:chilled-water-plant:entity:water-2> .
+<urn:pid:chilled-water-plant:port:valve:water-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:chilled water plant:port:valve:water in" .
+<urn:pid:chilled-water-plant:port:coil:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:chilled-water-plant:entity:coil> .
+<urn:pid:chilled-water-plant:port:source:water-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:chilled-water-plant:entity:source> .
+<urn:pid:chilled-water-plant:entity:coil> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:port:coil:water-in> .
+<urn:pid:chilled-water-plant:port:coil:water-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:chilled water plant:port:coil:water out" .
+<urn:pid:chilled-water-plant:port:coil:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:chilled-water-plant:entity:coil> .
+<urn:pid:chilled-water-plant:entity:coil> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:port:coil:water-out> .
+<urn:pid:chilled-water-plant:entity:air-2> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:chilled water plant:entity:air 2" .
+<urn:pid:chilled-water-plant:port:space:supply-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:chilled-water-plant:entity:space> .
+<urn:pid:chilled-water-plant:entity:valve> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:port:valve:water-in> .
+<urn:pid:chilled-water-plant:port:space:return-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:chilled water plant:port:space:return out" .
+<urn:pid:chilled-water-plant:port:fan:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:chilled water plant:port:fan:air out" .
+<urn:pid:chilled-water-plant:entity:pump> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:port:pump:water-in> .
+<urn:pid:chilled-water-plant:entity:fan> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:port:fan:air-out> .
+<urn:pid:chilled-water-plant:entity:air-1> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:chilled-water-plant:entity:coil> .
+<urn:pid:chilled-water-plant:entity:valve> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:chilled-water-plant:entity:water-2> .
+<urn:pid:chilled-water-plant:entity:water-3> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:chilled-water-plant:entity:valve> .
+<urn:pid:chilled-water-plant:entity:water-3> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:chilled-water-plant:entity:coil> .
+<urn:pid:chilled-water-plant:port:source:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:entity:source> .
+<urn:pid:chilled-water-plant:entity:water-4> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:chilled-water-plant:entity:coil> .
+<urn:pid:chilled-water-plant:entity:air-2> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:chilled-water-plant:entity:space> .
+<urn:pid:chilled-water-plant:port:coil:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:entity:coil> .
+<urn:pid:chilled-water-plant:port:valve:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:entity:valve> .
+<urn:pid:chilled-water-plant:port:valve:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:entity:water-3> .
+<urn:pid:chilled-water-plant:entity:source> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:chilled-water-plant:entity:water-4> .
+<urn:pid:chilled-water-plant:entity:fan> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:chilled-water-plant:entity:air-1> .
+<urn:pid:chilled-water-plant:port:coil:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:entity:coil> .
+<urn:pid:chilled-water-plant:entity:coil> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:chilled-water-plant:entity:air-1> .
+<urn:pid:chilled-water-plant:entity:water-2> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:chilled-water-plant:entity:valve> .
+<urn:pid:chilled-water-plant:entity:space> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:chilled-water-plant:entity:air-2> .
+<urn:pid:chilled-water-plant:entity:air-2> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:chilled-water-plant:entity:coil> .
+<urn:pid:chilled-water-plant:port:coil:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:entity:air-1> .
+<urn:pid:chilled-water-plant:port:coil:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:entity:water-4> .
+<urn:pid:chilled-water-plant:port:space:exhaust-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:entity:space> .
+<urn:pid:chilled-water-plant:port:pump:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:entity:water-1> .
+<urn:pid:chilled-water-plant:entity:pump> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:chilled-water-plant:entity:water-1> .
+<urn:pid:chilled-water-plant:entity:coil> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:chilled-water-plant:entity:water-4> .
+<urn:pid:chilled-water-plant:entity:water-4> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:chilled-water-plant:entity:source> .
+<urn:pid:chilled-water-plant:entity:coil> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:chilled-water-plant:entity:water-3> .
+<urn:pid:chilled-water-plant:port:coil:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:entity:coil> .
+<urn:pid:chilled-water-plant:port:fan:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:entity:air-1> .
+<urn:pid:chilled-water-plant:port:space:supply-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:entity:air-2> .
+<urn:pid:chilled-water-plant:port:coil:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:entity:air-2> .
+<urn:pid:chilled-water-plant:port:coil:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:entity:coil> .
+<urn:pid:chilled-water-plant:port:source:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:entity:water-1> .
+<urn:pid:chilled-water-plant:port:pump:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:entity:pump> .
+<urn:pid:chilled-water-plant:port:coil:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:entity:water-3> .
+<urn:pid:chilled-water-plant:port:source:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:entity:water-4> .
+<urn:pid:chilled-water-plant:port:fan:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:entity:fan> .
+<urn:pid:chilled-water-plant:port:valve:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:entity:valve> .
+<urn:pid:chilled-water-plant:entity:source> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:chilled-water-plant:entity:water-1> .
+<urn:pid:chilled-water-plant:port:source:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:entity:source> .
+<urn:pid:chilled-water-plant:port:fan:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:entity:fan> .
+<urn:pid:chilled-water-plant:port:pump:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:entity:pump> .
+<urn:pid:chilled-water-plant:entity:valve> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:chilled-water-plant:entity:water-3> .
+<urn:pid:chilled-water-plant:entity:coil> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:chilled-water-plant:entity:air-2> .
+<urn:pid:chilled-water-plant:port:space:return-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:entity:space> .
+<urn:pid:chilled-water-plant:port:space:supply-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:entity:space> .
+<urn:pid:chilled-water-plant:port:pump:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:entity:water-2> .
+<urn:pid:chilled-water-plant:port:valve:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:chilled-water-plant:entity:water-2> .
+<urn:pid:chilled-water-plant:entity:water-1> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:chilled-water-plant:entity:pump> .
+<urn:pid:chilled-water-plant:entity:air-1> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:chilled-water-plant:entity:fan> .
+<urn:pid:chilled-water-plant:entity:pump> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:chilled-water-plant:entity:water-2> .
+<urn:pid:chilled-water-plant:entity:water-1> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:chilled-water-plant:entity:source> .
+<urn:pid:chilled-water-plant:entity:water-2> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:chilled-water-plant:entity:pump> .
+<urn:pid:chilled-water-plant:entity:space> <http://data.ashrae.org/standard223#connected> <urn:pid:chilled-water-plant:entity:coil> .
+<urn:pid:chilled-water-plant:entity:source> <http://data.ashrae.org/standard223#connected> <urn:pid:chilled-water-plant:entity:pump> .
+<urn:pid:chilled-water-plant:entity:coil> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:chilled-water-plant:entity:valve> .
+<urn:pid:chilled-water-plant:entity:pump> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:chilled-water-plant:entity:source> .
+<urn:pid:chilled-water-plant:entity:source> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:chilled-water-plant:entity:pump> .
+<urn:pid:chilled-water-plant:entity:coil> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:chilled-water-plant:entity:source> .
+<urn:pid:chilled-water-plant:entity:valve> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:chilled-water-plant:entity:coil> .
+<urn:pid:chilled-water-plant:entity:pump> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:chilled-water-plant:entity:valve> .
+<urn:pid:chilled-water-plant:entity:coil> <http://data.ashrae.org/standard223#connected> <urn:pid:chilled-water-plant:entity:source> .
+<urn:pid:chilled-water-plant:entity:coil> <http://data.ashrae.org/standard223#connected> <urn:pid:chilled-water-plant:entity:space> .
+<urn:pid:chilled-water-plant:entity:source> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:chilled-water-plant:entity:coil> .
+<urn:pid:chilled-water-plant:entity:valve> <http://data.ashrae.org/standard223#connected> <urn:pid:chilled-water-plant:entity:pump> .
+<urn:pid:chilled-water-plant:entity:fan> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:chilled-water-plant:entity:coil> .
+<urn:pid:chilled-water-plant:entity:coil> <http://data.ashrae.org/standard223#connected> <urn:pid:chilled-water-plant:entity:valve> .
+<urn:pid:chilled-water-plant:entity:coil> <http://data.ashrae.org/standard223#connected> <urn:pid:chilled-water-plant:entity:fan> .
+<urn:pid:chilled-water-plant:entity:valve> <http://data.ashrae.org/standard223#connected> <urn:pid:chilled-water-plant:entity:coil> .
+<urn:pid:chilled-water-plant:entity:pump> <http://data.ashrae.org/standard223#connected> <urn:pid:chilled-water-plant:entity:valve> .
+<urn:pid:chilled-water-plant:entity:fan> <http://data.ashrae.org/standard223#connected> <urn:pid:chilled-water-plant:entity:coil> .
+<urn:pid:chilled-water-plant:entity:valve> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:chilled-water-plant:entity:pump> .
+<urn:pid:chilled-water-plant:entity:coil> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:chilled-water-plant:entity:fan> .
+<urn:pid:chilled-water-plant:entity:coil> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:chilled-water-plant:entity:space> .
+<urn:pid:chilled-water-plant:entity:space> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:chilled-water-plant:entity:coil> .
+<urn:pid:chilled-water-plant:entity:source> <http://data.ashrae.org/standard223#connected> <urn:pid:chilled-water-plant:entity:coil> .
+<urn:pid:chilled-water-plant:entity:pump> <http://data.ashrae.org/standard223#connected> <urn:pid:chilled-water-plant:entity:source> .

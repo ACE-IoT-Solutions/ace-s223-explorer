@@ -1,0 +1,821 @@
+{
+  "case": "high-load",
+  "combinedEnergyBalanceResidualJ": -4.5299530029296875e-6,
+  "functionCount": 948,
+  "last": {
+    "actualDamperPositions": {
+      "outdoor-air-damper": 1.0,
+      "return-air-damper": 0.0,
+      "vav-1-damper": 1.0,
+      "vav-2-damper": 0.20637420976065918
+    },
+    "actualValvePositions": {
+      "heating-valve": 0.0,
+      "valve": 0.8539226583265406,
+      "vav-1-valve": 0.0,
+      "vav-2-valve": 0.0
+    },
+    "controllerCommands": {
+      "g36.ahu.ahu-controller.frePro.gai11": 0.40927785318837123,
+      "g36.ahu.ahu-controller.frePro.gai14": 0.8539226583265406,
+      "g36.ahu.ahu-controller.frePro.gai15": 0.0,
+      "g36.ahu.ahu-controller.frePro.gai8": 0.0,
+      "g36.ahu.ahu-controller.frePro.gai9": 1.0,
+      "g36.vav-1.vav-reheat.setOve.pro": 0.0,
+      "g36.vav-1.vav-reheat.setOve.swi1": 1.0,
+      "g36.vav-2.vav-reheat.setOve.pro": 0.0,
+      "g36.vav-2.vav-reheat.setOve.swi1": 0.20637420976065918
+    },
+    "coolingCommand": 0.38550830236395234,
+    "coolingEnergyJ": 163414.9283163048,
+    "edgeMassFlowsKgS": {
+      "c1": 0.6344137358745875,
+      "c2": 0.6344137358745876,
+      "c3": 0.6344137358745876,
+      "c4": 0.6344137358745876,
+      "c6": 0.6364617942172471,
+      "c7": 0.6364617942172474,
+      "c8": 0.6364617942172474,
+      "c9": 0.0,
+      "fan-supply-branches": 0.6344137358745875,
+      "heating-air": 0.6344137358745876,
+      "heating-return": 0.0,
+      "heating-supply": 0.0,
+      "heating-valve-coil": 0.0,
+      "return-to-damper": 0.0,
+      "vav-1-damper-coil": 0.5258846970878573,
+      "vav-1-return": 0.0,
+      "vav-1-supply": 0.5258846970878573,
+      "vav-1-water-1": 0.0,
+      "vav-1-water-2": 0.0,
+      "vav-1-water-3": 0.0,
+      "vav-1-zone": 0.5258846970878573,
+      "vav-2-damper-coil": 0.10852903878673023,
+      "vav-2-return": 4.163336342344337e-17,
+      "vav-2-supply": 0.10852903878673019,
+      "vav-2-water-1": 0.0,
+      "vav-2-water-2": 0.0,
+      "vav-2-water-3": 0.0,
+      "vav-2-zone": 0.10852903878673023
+    },
+    "nodeTemperaturesC": {
+      "air:coil": 12.939095561555156,
+      "air:fan": 12.939677402193036,
+      "air:filter": 29.999999999999986,
+      "air:heating-coil": 29.999999999999975,
+      "air:mixing-box": 29.999999999999996,
+      "air:outdoor-air-damper": 30.0,
+      "air:return-air-damper": 25.855126999033,
+      "air:return-branches": 26.969142353593522,
+      "air:supply-branches": 12.94027248907799,
+      "air:vav-1-damper": 12.941009922698393,
+      "air:vav-1-reheat": 12.941767075968617,
+      "air:vav-2-damper": 12.944235249556717,
+      "air:vav-2-reheat": 12.948665055404826,
+      "air:zone-1": 23.952933237794536,
+      "air:zone-2": 24.01593439821213,
+      "water:chw-pump": 6.0,
+      "water:coil": 10.095517270374561,
+      "water:heating-coil": 6.0,
+      "water:heating-pump": 45.0,
+      "water:heating-valve": 6.0,
+      "water:valve": 6.0,
+      "water:vav-1-pump": 45.0,
+      "water:vav-1-reheat": 6.0,
+      "water:vav-1-valve": 6.0,
+      "water:vav-2-pump": 45.0,
+      "water:vav-2-reheat": 6.0,
+      "water:vav-2-valve": 6.0
+    },
+    "propertyValues": {
+      "cooling-valve-command": 0.8539226583265406,
+      "duct-static-pressure": 110.62188585247499,
+      "g36.ahu.ahu-controller.ductStaticPressureSetpoint": 99.025,
+      "g36.ahu.ahu-controller.output.VEffAirOut_flow_min": 0.03,
+      "g36.ahu.ahu-controller.requests.VSumAdjAreBreZon_flow.0.aggregate.value": 0.012,
+      "g36.ahu.ahu-controller.requests.VSumAdjPopBreZon_flow.0.aggregate.value": 0.018,
+      "g36.ahu.ahu-controller.requests.VSumZonPri_flow.0.aggregate.value": 0.5287137609751363,
+      "g36.ahu.ahu-controller.requests.uOutAirFra_max.0.aggregate.value": 0.1658595852611946,
+      "g36.ahu.ahu-controller.requests.uOutAirFra_max.0.fraction.value": 0.03422502324568428,
+      "g36.ahu.ahu-controller.requests.uOutAirFra_max.0.safe-primary.value": 0.43827581627403206,
+      "g36.ahu.ahu-controller.requests.uOutAirFra_max.0.zero-flow-floor.value": 1e-6,
+      "g36.ahu.ahu-controller.requests.uOutAirFra_max.1.fraction.value": 0.1658595852611946,
+      "g36.ahu.ahu-controller.requests.uOutAirFra_max.1.safe-primary.value": 0.09043794470110424,
+      "g36.ahu.ahu-controller.requests.uOutAirFra_max.1.zero-flow-floor.value": 1e-6,
+      "g36.ahu.ahu-controller.source-unit.TAirMix": 303.15,
+      "g36.ahu.ahu-controller.source-unit.TAirSup": 286.089677402193,
+      "g36.ahu.ahu-controller.source-unit.TAirSupSet": 286.15,
+      "g36.ahu.ahu-controller.source-unit.TOut": 303.15,
+      "g36.vav-1.vav-reheat.output.VAdjAreBreZon_flow": 0.006,
+      "g36.vav-1.vav-reheat.output.VAdjPopBreZon_flow": 0.009,
+      "g36.vav-1.vav-reheat.output.VMinOA_flow": 0.015,
+      "g36.vav-1.vav-reheat.output.VSet_flow": 0.461376964493017,
+      "g36.vav-1.vav-reheat.source-unit.TCooSet": 297.15,
+      "g36.vav-1.vav-reheat.source-unit.TDis": 286.0917670759686,
+      "g36.vav-1.vav-reheat.source-unit.THeaSet": 293.15,
+      "g36.vav-1.vav-reheat.source-unit.TSup": 286.089677402193,
+      "g36.vav-1.vav-reheat.source-unit.TSupSet": 286.15,
+      "g36.vav-1.vav-reheat.source-unit.TZon": 297.1029332377945,
+      "g36.vav-1.vav-reheat.source-unit.VDis_flow": 0.43827581627403206,
+      "g36.vav-2.vav-reheat.output.VAdjAreBreZon_flow": 0.006,
+      "g36.vav-2.vav-reheat.output.VAdjPopBreZon_flow": 0.009,
+      "g36.vav-2.vav-reheat.output.VMinOA_flow": 0.015,
+      "g36.vav-2.vav-reheat.output.VSet_flow": 0.09128513247590464,
+      "g36.vav-2.vav-reheat.source-unit.TCooSet": 297.15,
+      "g36.vav-2.vav-reheat.source-unit.TDis": 286.0986650554048,
+      "g36.vav-2.vav-reheat.source-unit.THeaSet": 293.15,
+      "g36.vav-2.vav-reheat.source-unit.TSup": 286.089677402193,
+      "g36.vav-2.vav-reheat.source-unit.TSupSet": 286.15,
+      "g36.vav-2.vav-reheat.source-unit.TZon": 297.16593439821213,
+      "g36.vav-2.vav-reheat.source-unit.VDis_flow": 0.09043794470110424,
+      "heating-valve-command": 0.0,
+      "mixed-temperature": 29.999999999999996,
+      "outdoor-airflow": 0.528678113228823,
+      "outdoor-damper-command": 1.0,
+      "outdoor-temperature": 30.0,
+      "return-damper-command": 0.0,
+      "return-temperature": 25.855126999033,
+      "supply-fan-speed": 0.40927785318837123,
+      "supply-temp": 12.939677402193036,
+      "supply-temp-setpoint": 13.0,
+      "vav-1-damper-command": 1.0,
+      "vav-1-discharge-airflow": 438.23724757321446,
+      "vav-1-discharge-temperature": 12.941767075968617,
+      "vav-1-valve-command": 0.0,
+      "vav-2-damper-command": 0.20637420976065918,
+      "vav-2-discharge-airflow": 90.44086565560849,
+      "vav-2-discharge-temperature": 12.948665055404826,
+      "vav-2-valve-command": 0.0,
+      "zone-1-cooling-setpoint": 24.0,
+      "zone-1-heating-setpoint": 20.0,
+      "zone-1-temperature": 23.952933237794536,
+      "zone-2-cooling-setpoint": 24.0,
+      "zone-2-heating-setpoint": 20.0,
+      "zone-2-temperature": 24.01593439821213
+    },
+    "supplyAirC": 12.939677402193036,
+    "timeSeconds": 14400.0,
+    "typedControlValues": {
+      "cooling-valve-command": {
+        "type": "real",
+        "value": 0.8539226583265406
+      },
+      "duct-static-pressure": {
+        "type": "real",
+        "value": 110.62188585247499
+      },
+      "fan-enable-command": {
+        "type": "boolean",
+        "value": true
+      },
+      "fan-running": {
+        "type": "boolean",
+        "value": true
+      },
+      "g36.ahu.ahu-controller.ductStaticPressureSetpoint": {
+        "type": "real",
+        "value": 99.025
+      },
+      "g36.ahu.ahu-controller.output.VEffAirOut_flow_min": {
+        "type": "real",
+        "value": 0.03
+      },
+      "g36.ahu.ahu-controller.output.yChiPlaReq": {
+        "type": "integer",
+        "value": 0
+      },
+      "g36.ahu.ahu-controller.output.yChiWatResReq": {
+        "type": "integer",
+        "value": 0
+      },
+      "g36.ahu.ahu-controller.output.yHotWatPlaReq": {
+        "type": "integer",
+        "value": 0
+      },
+      "g36.ahu.ahu-controller.output.yHotWatResReq": {
+        "type": "integer",
+        "value": 0
+      },
+      "g36.ahu.ahu-controller.requests.VSumAdjAreBreZon_flow.0.aggregate.value": {
+        "type": "real",
+        "value": 0.012
+      },
+      "g36.ahu.ahu-controller.requests.VSumAdjPopBreZon_flow.0.aggregate.value": {
+        "type": "real",
+        "value": 0.018
+      },
+      "g36.ahu.ahu-controller.requests.VSumZonPri_flow.0.aggregate.value": {
+        "type": "real",
+        "value": 0.5287137609751363
+      },
+      "g36.ahu.ahu-controller.requests.uOutAirFra_max.0.aggregate.value": {
+        "type": "real",
+        "value": 0.1658595852611946
+      },
+      "g36.ahu.ahu-controller.requests.uOutAirFra_max.0.fraction.value": {
+        "type": "real",
+        "value": 0.03422502324568428
+      },
+      "g36.ahu.ahu-controller.requests.uOutAirFra_max.0.safe-primary.value": {
+        "type": "real",
+        "value": 0.43827581627403206
+      },
+      "g36.ahu.ahu-controller.requests.uOutAirFra_max.0.zero-flow-floor.value": {
+        "type": "real",
+        "value": 1e-6
+      },
+      "g36.ahu.ahu-controller.requests.uOutAirFra_max.1.fraction.value": {
+        "type": "real",
+        "value": 0.1658595852611946
+      },
+      "g36.ahu.ahu-controller.requests.uOutAirFra_max.1.safe-primary.value": {
+        "type": "real",
+        "value": 0.09043794470110424
+      },
+      "g36.ahu.ahu-controller.requests.uOutAirFra_max.1.zero-flow-floor.value": {
+        "type": "real",
+        "value": 1e-6
+      },
+      "g36.ahu.ahu-controller.requests.uZonPreResReq.0.aggregate.value": {
+        "type": "integer",
+        "value": 1
+      },
+      "g36.ahu.ahu-controller.requests.uZonTemResReq.0.aggregate.value": {
+        "type": "integer",
+        "value": 0
+      },
+      "g36.ahu.ahu-controller.source-unit.TAirMix": {
+        "type": "real",
+        "value": 303.15
+      },
+      "g36.ahu.ahu-controller.source-unit.TAirSup": {
+        "type": "real",
+        "value": 286.089677402193
+      },
+      "g36.ahu.ahu-controller.source-unit.TAirSupSet": {
+        "type": "real",
+        "value": 286.15
+      },
+      "g36.ahu.ahu-controller.source-unit.TOut": {
+        "type": "real",
+        "value": 303.15
+      },
+      "g36.vav-1.vav-reheat.output.VAdjAreBreZon_flow": {
+        "type": "real",
+        "value": 0.006
+      },
+      "g36.vav-1.vav-reheat.output.VAdjPopBreZon_flow": {
+        "type": "real",
+        "value": 0.009
+      },
+      "g36.vav-1.vav-reheat.output.VMinOA_flow": {
+        "type": "real",
+        "value": 0.015
+      },
+      "g36.vav-1.vav-reheat.output.VSet_flow": {
+        "type": "real",
+        "value": 0.461376964493017
+      },
+      "g36.vav-1.vav-reheat.output.yFloSenAla": {
+        "type": "integer",
+        "value": 0
+      },
+      "g36.vav-1.vav-reheat.output.yHeaValResReq": {
+        "type": "integer",
+        "value": 0
+      },
+      "g36.vav-1.vav-reheat.output.yHotWatPlaReq": {
+        "type": "integer",
+        "value": 0
+      },
+      "g36.vav-1.vav-reheat.output.yLeaDamAla": {
+        "type": "integer",
+        "value": 0
+      },
+      "g36.vav-1.vav-reheat.output.yLeaValAla": {
+        "type": "integer",
+        "value": 0
+      },
+      "g36.vav-1.vav-reheat.output.yLowFloAla": {
+        "type": "integer",
+        "value": 0
+      },
+      "g36.vav-1.vav-reheat.output.yLowTemAla": {
+        "type": "integer",
+        "value": 0
+      },
+      "g36.vav-1.vav-reheat.output.yZonPreResReq": {
+        "type": "integer",
+        "value": 1
+      },
+      "g36.vav-1.vav-reheat.output.yZonTemResReq": {
+        "type": "integer",
+        "value": 0
+      },
+      "g36.vav-1.vav-reheat.source-unit.TCooSet": {
+        "type": "real",
+        "value": 297.15
+      },
+      "g36.vav-1.vav-reheat.source-unit.TDis": {
+        "type": "real",
+        "value": 286.0917670759686
+      },
+      "g36.vav-1.vav-reheat.source-unit.THeaSet": {
+        "type": "real",
+        "value": 293.15
+      },
+      "g36.vav-1.vav-reheat.source-unit.TSup": {
+        "type": "real",
+        "value": 286.089677402193
+      },
+      "g36.vav-1.vav-reheat.source-unit.TSupSet": {
+        "type": "real",
+        "value": 286.15
+      },
+      "g36.vav-1.vav-reheat.source-unit.TZon": {
+        "type": "real",
+        "value": 297.1029332377945
+      },
+      "g36.vav-1.vav-reheat.source-unit.VDis_flow": {
+        "type": "real",
+        "value": 0.43827581627403206
+      },
+      "g36.vav-2.vav-reheat.output.VAdjAreBreZon_flow": {
+        "type": "real",
+        "value": 0.006
+      },
+      "g36.vav-2.vav-reheat.output.VAdjPopBreZon_flow": {
+        "type": "real",
+        "value": 0.009
+      },
+      "g36.vav-2.vav-reheat.output.VMinOA_flow": {
+        "type": "real",
+        "value": 0.015
+      },
+      "g36.vav-2.vav-reheat.output.VSet_flow": {
+        "type": "real",
+        "value": 0.09128513247590464
+      },
+      "g36.vav-2.vav-reheat.output.yFloSenAla": {
+        "type": "integer",
+        "value": 0
+      },
+      "g36.vav-2.vav-reheat.output.yHeaValResReq": {
+        "type": "integer",
+        "value": 0
+      },
+      "g36.vav-2.vav-reheat.output.yHotWatPlaReq": {
+        "type": "integer",
+        "value": 0
+      },
+      "g36.vav-2.vav-reheat.output.yLeaDamAla": {
+        "type": "integer",
+        "value": 0
+      },
+      "g36.vav-2.vav-reheat.output.yLeaValAla": {
+        "type": "integer",
+        "value": 0
+      },
+      "g36.vav-2.vav-reheat.output.yLowFloAla": {
+        "type": "integer",
+        "value": 0
+      },
+      "g36.vav-2.vav-reheat.output.yLowTemAla": {
+        "type": "integer",
+        "value": 0
+      },
+      "g36.vav-2.vav-reheat.output.yZonPreResReq": {
+        "type": "integer",
+        "value": 0
+      },
+      "g36.vav-2.vav-reheat.output.yZonTemResReq": {
+        "type": "integer",
+        "value": 0
+      },
+      "g36.vav-2.vav-reheat.source-unit.TCooSet": {
+        "type": "real",
+        "value": 297.15
+      },
+      "g36.vav-2.vav-reheat.source-unit.TDis": {
+        "type": "real",
+        "value": 286.0986650554048
+      },
+      "g36.vav-2.vav-reheat.source-unit.THeaSet": {
+        "type": "real",
+        "value": 293.15
+      },
+      "g36.vav-2.vav-reheat.source-unit.TSup": {
+        "type": "real",
+        "value": 286.089677402193
+      },
+      "g36.vav-2.vav-reheat.source-unit.TSupSet": {
+        "type": "real",
+        "value": 286.15
+      },
+      "g36.vav-2.vav-reheat.source-unit.TZon": {
+        "type": "real",
+        "value": 297.16593439821213
+      },
+      "g36.vav-2.vav-reheat.source-unit.VDis_flow": {
+        "type": "real",
+        "value": 0.09043794470110424
+      },
+      "heating-valve-command": {
+        "type": "real",
+        "value": 0.0
+      },
+      "mixed-temperature": {
+        "type": "real",
+        "value": 29.999999999999996
+      },
+      "occupied-proof": {
+        "type": "boolean",
+        "value": true
+      },
+      "outdoor-airflow": {
+        "type": "real",
+        "value": 0.528678113228823
+      },
+      "outdoor-damper-command": {
+        "type": "real",
+        "value": 1.0
+      },
+      "outdoor-temperature": {
+        "type": "real",
+        "value": 30.0
+      },
+      "return-damper-command": {
+        "type": "real",
+        "value": 0.0
+      },
+      "return-temperature": {
+        "type": "real",
+        "value": 25.855126999033
+      },
+      "supply-fan-speed": {
+        "type": "real",
+        "value": 0.40927785318837123
+      },
+      "supply-temp": {
+        "type": "real",
+        "value": 12.939677402193036
+      },
+      "supply-temp-setpoint": {
+        "type": "real",
+        "value": 13.0
+      },
+      "system-operating-mode": {
+        "type": "integer",
+        "value": 1
+      },
+      "vav-1-damper-command": {
+        "type": "real",
+        "value": 1.0
+      },
+      "vav-1-discharge-airflow": {
+        "type": "real",
+        "value": 438.23724757321446
+      },
+      "vav-1-discharge-temperature": {
+        "type": "real",
+        "value": 12.941767075968617
+      },
+      "vav-1-pump-running": {
+        "type": "boolean",
+        "value": true
+      },
+      "vav-1-valve-command": {
+        "type": "real",
+        "value": 0.0
+      },
+      "vav-2-damper-command": {
+        "type": "real",
+        "value": 0.20637420976065918
+      },
+      "vav-2-discharge-airflow": {
+        "type": "real",
+        "value": 90.44086565560849
+      },
+      "vav-2-discharge-temperature": {
+        "type": "real",
+        "value": 12.948665055404826
+      },
+      "vav-2-pump-running": {
+        "type": "boolean",
+        "value": true
+      },
+      "vav-2-valve-command": {
+        "type": "real",
+        "value": 0.0
+      },
+      "zone-1-cooling-setpoint": {
+        "type": "real",
+        "value": 24.0
+      },
+      "zone-1-heating-setpoint": {
+        "type": "real",
+        "value": 20.0
+      },
+      "zone-1-temperature": {
+        "type": "real",
+        "value": 23.952933237794536
+      },
+      "zone-2-cooling-setpoint": {
+        "type": "real",
+        "value": 24.0
+      },
+      "zone-2-heating-setpoint": {
+        "type": "real",
+        "value": 20.0
+      },
+      "zone-2-temperature": {
+        "type": "real",
+        "value": 24.01593439821213
+      }
+    },
+    "waterCoilC": 10.095517270374561,
+    "waterReturnC": 10.095517270374561,
+    "waterSupplyC": 6.0
+  },
+  "nodeBalances": [
+    {
+      "boundaryEnergyJ": 0.0,
+      "couplingHeatJ": -153508297.5946373,
+      "energyResidualJ": -4.678964614868164e-6,
+      "massResidualKg": 0.0,
+      "medium": "air",
+      "netAdvectionJ": 153494198.69347715,
+      "nodeId": "coil",
+      "storageChangeJ": -14098.901164824494
+    },
+    {
+      "boundaryEnergyJ": 0.0,
+      "couplingHeatJ": 0.0,
+      "energyResidualJ": -4.729372449219227e-10,
+      "massResidualKg": -6.5373054192185975e-15,
+      "medium": "air",
+      "netAdvectionJ": -14097.280246320834,
+      "nodeId": "fan",
+      "storageChangeJ": -14097.280246321307
+    },
+    {
+      "boundaryEnergyJ": 0.0,
+      "couplingHeatJ": 0.0,
+      "energyResidualJ": -6.379559636116028e-8,
+      "massResidualKg": 0.0,
+      "medium": "air",
+      "netAdvectionJ": 33430.153846217596,
+      "nodeId": "filter",
+      "storageChangeJ": 33430.1538461538
+    },
+    {
+      "boundaryEnergyJ": 0.0,
+      "couplingHeatJ": 0.0,
+      "energyResidualJ": -6.550544640049338e-8,
+      "massResidualKg": 0.0,
+      "medium": "air",
+      "netAdvectionJ": 33430.15384621928,
+      "nodeId": "heating-coil",
+      "storageChangeJ": 33430.15384615377
+    },
+    {
+      "boundaryEnergyJ": 0.0,
+      "couplingHeatJ": 0.0,
+      "energyResidualJ": -1.2703821994364262e-8,
+      "massResidualKg": 6.5329686105286555e-15,
+      "medium": "air",
+      "netAdvectionJ": 33430.15384616653,
+      "nodeId": "mixing-box",
+      "storageChangeJ": 33430.15384615383
+    },
+    {
+      "boundaryEnergyJ": 285142545.5139484,
+      "couplingHeatJ": 0.0,
+      "energyResidualJ": 0.0,
+      "massResidualKg": 0.0,
+      "medium": "air",
+      "netAdvectionJ": -285142545.5139484,
+      "nodeId": "outdoor-air-damper",
+      "storageChangeJ": 0.0
+    },
+    {
+      "boundaryEnergyJ": 0.0,
+      "couplingHeatJ": 0.0,
+      "energyResidualJ": -2.7284841053187847e-11,
+      "massResidualKg": 0.0,
+      "medium": "air",
+      "netAdvectionJ": 5168.098415152269,
+      "nodeId": "return-air-damper",
+      "storageChangeJ": 5168.098415152242
+    },
+    {
+      "boundaryEnergyJ": 0.0,
+      "couplingHeatJ": 0.0,
+      "energyResidualJ": -3.637978807091713e-11,
+      "massResidualKg": 3.349430108268159e-13,
+      "medium": "air",
+      "netAdvectionJ": 24986.650729057186,
+      "nodeId": "return-branches",
+      "storageChangeJ": 24986.65072905715
+    },
+    {
+      "boundaryEnergyJ": 0.0,
+      "couplingHeatJ": 0.0,
+      "energyResidualJ": 4.6693457989022136e-9,
+      "massResidualKg": -1.8596235662471372e-15,
+      "medium": "air",
+      "netAdvectionJ": -14095.62242581632,
+      "nodeId": "supply-branches",
+      "storageChangeJ": -14095.62242581165
+    },
+    {
+      "boundaryEnergyJ": 0.0,
+      "couplingHeatJ": 0.0,
+      "energyResidualJ": 7.639755494892597e-11,
+      "massResidualKg": 0.0,
+      "medium": "air",
+      "netAdvectionJ": -14093.56804919661,
+      "nodeId": "vav-1-damper",
+      "storageChangeJ": -14093.568049196534
+    },
+    {
+      "boundaryEnergyJ": 0.0,
+      "couplingHeatJ": 0.0,
+      "energyResidualJ": 3.055902197957039e-10,
+      "massResidualKg": 0.0,
+      "medium": "air",
+      "netAdvectionJ": -14091.458736671117,
+      "nodeId": "vav-1-reheat",
+      "storageChangeJ": -14091.458736670811
+    },
+    {
+      "boundaryEnergyJ": 0.0,
+      "couplingHeatJ": 0.0,
+      "energyResidualJ": 2.382876118645072e-10,
+      "massResidualKg": 3.093011957666647e-15,
+      "medium": "air",
+      "netAdvectionJ": -14084.582784773615,
+      "nodeId": "vav-2-damper",
+      "storageChangeJ": -14084.582784773376
+    },
+    {
+      "boundaryEnergyJ": 0.0,
+      "couplingHeatJ": 0.0,
+      "energyResidualJ": 5.275069270282984e-11,
+      "massResidualKg": 0.0,
+      "medium": "air",
+      "netAdvectionJ": -14072.242027189192,
+      "nodeId": "vav-2-reheat",
+      "storageChangeJ": -14072.242027189139
+    },
+    {
+      "boundaryEnergyJ": -106813679.4073012,
+      "couplingHeatJ": 0.0,
+      "energyResidualJ": 2.5331974029541016e-7,
+      "massResidualKg": -1.6714776264470377e-13,
+      "medium": "air",
+      "netAdvectionJ": 106796633.70870061,
+      "nodeId": "zone-1",
+      "storageChangeJ": -17045.69860033089
+    },
+    {
+      "boundaryEnergyJ": -24801186.01403082,
+      "couplingHeatJ": 0.0,
+      "energyResidualJ": 9.685754776000977e-8,
+      "massResidualKg": -1.6912166111993088e-13,
+      "medium": "air",
+      "netAdvectionJ": 24805802.65535593,
+      "nodeId": "zone-2",
+      "storageChangeJ": 4616.641325204402
+    },
+    {
+      "boundaryEnergyJ": -153187800.12617177,
+      "couplingHeatJ": 0.0,
+      "energyResidualJ": -9.238719940185547e-7,
+      "massResidualKg": -2.6574662609357702e-14,
+      "medium": "water",
+      "netAdvectionJ": 153187800.1261727,
+      "nodeId": "chw-pump",
+      "storageChangeJ": 0.0
+    },
+    {
+      "boundaryEnergyJ": 0.0,
+      "couplingHeatJ": 153508297.5946373,
+      "energyResidualJ": 2.7120113372802734e-6,
+      "massResidualKg": 0.0,
+      "medium": "water",
+      "netAdvectionJ": -153187800.1261727,
+      "nodeId": "coil",
+      "storageChangeJ": 320497.46846731874
+    },
+    {
+      "boundaryEnergyJ": 0.0,
+      "couplingHeatJ": 0.0,
+      "energyResidualJ": 0.0,
+      "massResidualKg": 0.0,
+      "medium": "water",
+      "netAdvectionJ": 0.0,
+      "nodeId": "heating-coil",
+      "storageChangeJ": 0.0
+    },
+    {
+      "boundaryEnergyJ": 0.0,
+      "couplingHeatJ": 0.0,
+      "energyResidualJ": 0.0,
+      "massResidualKg": 0.0,
+      "medium": "water",
+      "netAdvectionJ": 0.0,
+      "nodeId": "heating-pump",
+      "storageChangeJ": 0.0
+    },
+    {
+      "boundaryEnergyJ": 0.0,
+      "couplingHeatJ": 0.0,
+      "energyResidualJ": 0.0,
+      "massResidualKg": 0.0,
+      "medium": "water",
+      "netAdvectionJ": 0.0,
+      "nodeId": "heating-valve",
+      "storageChangeJ": 0.0
+    },
+    {
+      "boundaryEnergyJ": 0.0,
+      "couplingHeatJ": 0.0,
+      "energyResidualJ": -4.656612873077393e-10,
+      "massResidualKg": 2.6574662609357702e-14,
+      "medium": "water",
+      "netAdvectionJ": 4.656612873077393e-10,
+      "nodeId": "valve",
+      "storageChangeJ": 0.0
+    },
+    {
+      "boundaryEnergyJ": 0.0,
+      "couplingHeatJ": 0.0,
+      "energyResidualJ": 0.0,
+      "massResidualKg": 0.0,
+      "medium": "water",
+      "netAdvectionJ": 0.0,
+      "nodeId": "vav-1-pump",
+      "storageChangeJ": 0.0
+    },
+    {
+      "boundaryEnergyJ": 0.0,
+      "couplingHeatJ": 0.0,
+      "energyResidualJ": 0.0,
+      "massResidualKg": 0.0,
+      "medium": "water",
+      "netAdvectionJ": 0.0,
+      "nodeId": "vav-1-reheat",
+      "storageChangeJ": 0.0
+    },
+    {
+      "boundaryEnergyJ": 0.0,
+      "couplingHeatJ": 0.0,
+      "energyResidualJ": 0.0,
+      "massResidualKg": 0.0,
+      "medium": "water",
+      "netAdvectionJ": 0.0,
+      "nodeId": "vav-1-valve",
+      "storageChangeJ": 0.0
+    },
+    {
+      "boundaryEnergyJ": 0.0,
+      "couplingHeatJ": 0.0,
+      "energyResidualJ": 0.0,
+      "massResidualKg": 0.0,
+      "medium": "water",
+      "netAdvectionJ": 0.0,
+      "nodeId": "vav-2-pump",
+      "storageChangeJ": 0.0
+    },
+    {
+      "boundaryEnergyJ": 0.0,
+      "couplingHeatJ": 0.0,
+      "energyResidualJ": 0.0,
+      "massResidualKg": 0.0,
+      "medium": "water",
+      "netAdvectionJ": 0.0,
+      "nodeId": "vav-2-reheat",
+      "storageChangeJ": 0.0
+    },
+    {
+      "boundaryEnergyJ": 0.0,
+      "couplingHeatJ": 0.0,
+      "energyResidualJ": 0.0,
+      "massResidualKg": 0.0,
+      "medium": "water",
+      "netAdvectionJ": 0.0,
+      "nodeId": "vav-2-valve",
+      "storageChangeJ": 0.0
+    }
+  ],
+  "pressureSetpointPeakPa": 182.9,
+  "sampleCount": 961,
+  "tail20MinuteSpans": {
+    "duct-static-pressure": 34.581986959934355,
+    "supply-temp": 0.1379152623443307,
+    "zone-1-temperature": 0.16573099435028738,
+    "zone-2-temperature": 0.020148024970950473
+  },
+  "zone1PressureRequestPeak": 2
+}

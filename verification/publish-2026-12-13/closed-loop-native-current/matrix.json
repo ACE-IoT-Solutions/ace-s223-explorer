@@ -1,0 +1,411 @@
+[
+  {
+    "id": "healthy",
+    "project": "apar-instrumented-ahu",
+    "request": "apar-instrumented-ahu-request",
+    "overrides": {},
+    "exactFaultRules": [],
+    "mode": 4,
+    "applicableRules": 10,
+    "finalSupplyAirC": 13.504834481711637,
+    "finalCommands": {
+      "urn:pid:apar-instrumented-ahu:entity:cooling-pi-enable": 0.9268677540512564,
+      "urn:pid:apar-instrumented-ahu:entity:heating-pi-enable": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:outdoor-select": 0.2
+    },
+    "actualValvePositions": {
+      "urn:pid:apar-instrumented-ahu:entity:heating-valve": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:valve": 0.9268677540512564
+    },
+    "scope": "Declared warm-weather mechanical cooling: no APAR fault."
+  },
+  {
+    "id": "cooling-stuck-open",
+    "project": "apar-instrumented-ahu",
+    "request": "apar-instrumented-ahu-request",
+    "overrides": {
+      "faults": {
+        "stuckValvePositions": {
+          "valve": 1
+        }
+      }
+    },
+    "exactFaultRules": [],
+    "mode": 5,
+    "applicableRules": 8,
+    "finalSupplyAirC": 13.215277438279184,
+    "finalCommands": {
+      "urn:pid:apar-instrumented-ahu:entity:cooling-pi-enable": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:heating-pi-enable": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:outdoor-select": 0.2
+    },
+    "actualValvePositions": {
+      "urn:pid:apar-instrumented-ahu:entity:heating-valve": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:valve": 1.0
+    },
+    "scope": "Known limit: full-open supply remains inside the control deadband; no heating/cooling command produces a diagnostic APAR mode. No detection claim."
+  },
+  {
+    "id": "cooling-stuck-half",
+    "project": "apar-instrumented-ahu",
+    "request": "apar-instrumented-ahu-request",
+    "overrides": {
+      "faults": {
+        "stuckValvePositions": {
+          "valve": 0.5
+        }
+      }
+    },
+    "exactFaultRules": [
+      19,
+      20,
+      25
+    ],
+    "mode": 4,
+    "applicableRules": 10,
+    "finalSupplyAirC": 17.050866879848204,
+    "finalCommands": {
+      "urn:pid:apar-instrumented-ahu:entity:cooling-pi-enable": 1.0,
+      "urn:pid:apar-instrumented-ahu:entity:heating-pi-enable": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:outdoor-select": 0.2
+    },
+    "actualValvePositions": {
+      "urn:pid:apar-instrumented-ahu:entity:heating-valve": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:valve": 0.5
+    },
+    "scope": "Real valve0.5 limits coil duty; continuous saturation, temperature error and supply deviation produce exactly19/20/25."
+  },
+  {
+    "id": "cooling-stuck-closed",
+    "project": "apar-instrumented-ahu",
+    "request": "apar-instrumented-ahu-request",
+    "overrides": {
+      "faults": {
+        "stuckValvePositions": {
+          "valve": 0
+        }
+      }
+    },
+    "exactFaultRules": [
+      17,
+      19,
+      20,
+      25
+    ],
+    "mode": 4,
+    "applicableRules": 10,
+    "finalSupplyAirC": 26.30000000000002,
+    "finalCommands": {
+      "urn:pid:apar-instrumented-ahu:entity:cooling-pi-enable": 1.0,
+      "urn:pid:apar-instrumented-ahu:entity:heating-pi-enable": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:outdoor-select": 0.2
+    },
+    "actualValvePositions": {
+      "urn:pid:apar-instrumented-ahu:entity:heating-valve": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:valve": 0.0
+    },
+    "scope": "No actual cooling flow: excessive supply relative to return, saturation and supply deviation."
+  },
+  {
+    "id": "heating-stuck-open",
+    "project": "apar-instrumented-ahu",
+    "request": "apar-instrumented-ahu-request",
+    "overrides": {
+      "faults": {
+        "stuckValvePositions": {
+          "heating-valve": 1
+        }
+      }
+    },
+    "exactFaultRules": [
+      20
+    ],
+    "mode": 4,
+    "applicableRules": 10,
+    "finalSupplyAirC": 14.872029295664378,
+    "finalCommands": {
+      "urn:pid:apar-instrumented-ahu:entity:cooling-pi-enable": 1.0,
+      "urn:pid:apar-instrumented-ahu:entity:heating-pi-enable": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:outdoor-select": 0.2
+    },
+    "actualValvePositions": {
+      "urn:pid:apar-instrumented-ahu:entity:heating-valve": 1.0,
+      "urn:pid:apar-instrumented-ahu:entity:valve": 1.0
+    },
+    "scope": "Extra physical heating requires continuous full cooling; Rule20 is the applicable witness."
+  },
+  {
+    "id": "outdoor-stuck-open",
+    "project": "apar-instrumented-ahu",
+    "request": "apar-instrumented-ahu-request",
+    "overrides": {
+      "faults": {
+        "stuckDamperPositions": {
+          "outdoor-air-damper": 1
+        }
+      }
+    },
+    "exactFaultRules": [
+      18,
+      20
+    ],
+    "mode": 4,
+    "applicableRules": 10,
+    "finalSupplyAirC": 14.744096797848956,
+    "finalCommands": {
+      "urn:pid:apar-instrumented-ahu:entity:cooling-pi-enable": 1.0,
+      "urn:pid:apar-instrumented-ahu:entity:heating-pi-enable": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:outdoor-select": 0.2
+    },
+    "actualValvePositions": {
+      "urn:pid:apar-instrumented-ahu:entity:heating-valve": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:valve": 1.0
+    },
+    "scope": "Excess outdoor fraction and continuous cooling saturation."
+  },
+  {
+    "id": "outdoor-stuck-closed",
+    "project": "apar-instrumented-ahu",
+    "request": "apar-instrumented-ahu-request",
+    "overrides": {
+      "faults": {
+        "stuckDamperPositions": {
+          "outdoor-air-damper": 0
+        }
+      }
+    },
+    "exactFaultRules": [],
+    "mode": 4,
+    "applicableRules": 10,
+    "finalSupplyAirC": 13.502133945659546,
+    "finalCommands": {
+      "urn:pid:apar-instrumented-ahu:entity:cooling-pi-enable": 0.8435071371505989,
+      "urn:pid:apar-instrumented-ahu:entity:heating-pi-enable": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:outdoor-select": 0.2
+    },
+    "actualValvePositions": {
+      "urn:pid:apar-instrumented-ahu:entity:heating-valve": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:valve": 0.8435071371505989
+    },
+    "scope": "Known limit: lost20% outdoor ventilation lies within published0.3 fraction tolerance; no detection claim."
+  },
+  {
+    "id": "mixed-sensor-low",
+    "project": "apar-instrumented-ahu",
+    "request": "apar-instrumented-ahu-request",
+    "overrides": {
+      "faults": {
+        "temperatureSensorBiasC": {
+          "mixed-temperature": -10
+        }
+      }
+    },
+    "exactFaultRules": [
+      18,
+      26
+    ],
+    "mode": 4,
+    "applicableRules": 10,
+    "finalSupplyAirC": 13.504834481711637,
+    "finalCommands": {
+      "urn:pid:apar-instrumented-ahu:entity:cooling-pi-enable": 0.9268677540512564,
+      "urn:pid:apar-instrumented-ahu:entity:heating-pi-enable": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:outdoor-select": 0.2
+    },
+    "actualValvePositions": {
+      "urn:pid:apar-instrumented-ahu:entity:heating-valve": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:valve": 0.9268677540512564
+    },
+    "scope": "Impossible mixed temperature and inferred ventilation mismatch."
+  },
+  {
+    "id": "mixed-sensor-high",
+    "project": "apar-instrumented-ahu",
+    "request": "apar-instrumented-ahu-request",
+    "overrides": {
+      "faults": {
+        "temperatureSensorBiasC": {
+          "mixed-temperature": 10
+        }
+      }
+    },
+    "exactFaultRules": [
+      18,
+      27
+    ],
+    "mode": 4,
+    "applicableRules": 10,
+    "finalSupplyAirC": 13.504834481711637,
+    "finalCommands": {
+      "urn:pid:apar-instrumented-ahu:entity:cooling-pi-enable": 0.9268677540512564,
+      "urn:pid:apar-instrumented-ahu:entity:heating-pi-enable": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:outdoor-select": 0.2
+    },
+    "actualValvePositions": {
+      "urn:pid:apar-instrumented-ahu:entity:heating-valve": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:valve": 0.9268677540512564
+    },
+    "scope": "Impossible mixed temperature and inferred ventilation mismatch."
+  },
+  {
+    "id": "supply-sensor-low",
+    "project": "apar-instrumented-ahu",
+    "request": "apar-instrumented-ahu-request",
+    "overrides": {
+      "faults": {
+        "temperatureSensorBiasC": {
+          "supply-temp": -3
+        }
+      }
+    },
+    "exactFaultRules": [],
+    "mode": 4,
+    "applicableRules": 10,
+    "finalSupplyAirC": 16.500021340592017,
+    "finalCommands": {
+      "urn:pid:apar-instrumented-ahu:entity:cooling-pi-enable": 0.5459824966427054,
+      "urn:pid:apar-instrumented-ahu:entity:heating-pi-enable": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:outdoor-select": 0.2
+    },
+    "actualValvePositions": {
+      "urn:pid:apar-instrumented-ahu:entity:heating-valve": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:valve": 0.5459824966427054
+    },
+    "scope": "Known limit: -3K feedback bias raises true supply temperature while reported supply regulates. Without independent supply redundancy these APAR signals do not detect this bias."
+  },
+  {
+    "id": "unoccupied",
+    "project": "apar-instrumented-ahu",
+    "request": "apar-instrumented-ahu-request",
+    "overrides": {
+      "occupied": false
+    },
+    "exactFaultRules": [],
+    "mode": null,
+    "applicableRules": 0,
+    "finalSupplyAirC": 30.0,
+    "finalCommands": {
+      "urn:pid:apar-instrumented-ahu:entity:cooling-pi-enable": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:heating-pi-enable": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:outdoor-select": 0.2
+    },
+    "actualValvePositions": {
+      "urn:pid:apar-instrumented-ahu:entity:heating-valve": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:valve": 0.0
+    },
+    "scope": "Explicit unoccupied boundary stops fan and makes all APAR rules not applicable; no healthy verdict."
+  },
+  {
+    "id": "fan-failed",
+    "project": "apar-instrumented-ahu",
+    "request": "apar-instrumented-ahu-request",
+    "overrides": {
+      "faults": {
+        "fanSpeedMultipliers": {
+          "fan": 0
+        }
+      }
+    },
+    "exactFaultRules": [],
+    "mode": null,
+    "applicableRules": 0,
+    "finalSupplyAirC": 30.0,
+    "finalCommands": {
+      "urn:pid:apar-instrumented-ahu:entity:cooling-pi-enable": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:heating-pi-enable": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:outdoor-select": 0.2
+    },
+    "actualValvePositions": {
+      "urn:pid:apar-instrumented-ahu:entity:heating-valve": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:valve": 0.0
+    },
+    "scope": "Actual fan-speed multiplier0 makes solved airflow and fan proof false; APAR becomes not applicable rather than declaring health."
+  },
+  {
+    "id": "healthy-cold",
+    "project": "apar-instrumented-ahu",
+    "request": "apar-instrumented-ahu-request",
+    "overrides": {
+      "outdoorAirC": -20,
+      "returnAirC": 18
+    },
+    "exactFaultRules": [],
+    "mode": 1,
+    "applicableRules": 8,
+    "finalSupplyAirC": 12.511088760184164,
+    "finalCommands": {
+      "urn:pid:apar-instrumented-ahu:entity:cooling-pi-enable": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:heating-pi-enable": 0.10240719914972106,
+      "urn:pid:apar-instrumented-ahu:entity:outdoor-select": 0.2
+    },
+    "actualValvePositions": {
+      "urn:pid:apar-instrumented-ahu:entity:heating-valve": 0.10240719914972106,
+      "urn:pid:apar-instrumented-ahu:entity:valve": 0.0
+    },
+    "scope": "Independent declared winter operating case: real heating mode1, no APAR fault."
+  },
+  {
+    "id": "healthy-economizer",
+    "project": "apar-instrumented-ahu",
+    "request": "apar-instrumented-ahu-request",
+    "overrides": {
+      "outdoorAirC": 10
+    },
+    "exactFaultRules": [],
+    "mode": 2,
+    "applicableRules": 7,
+    "finalSupplyAirC": 13.000013444505834,
+    "finalCommands": {
+      "urn:pid:apar-instrumented-ahu:entity:cooling-pi-enable": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:heating-pi-enable": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:outdoor-select": 0.8642847944847512
+    },
+    "actualValvePositions": {
+      "urn:pid:apar-instrumented-ahu:entity:heating-valve": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:valve": 0.0
+    },
+    "scope": "Independent declared mild-weather operating case: modulating economizer mode2, no APAR fault."
+  },
+  {
+    "id": "healthy-integrated-cooling",
+    "project": "apar-instrumented-ahu",
+    "request": "apar-instrumented-ahu-request",
+    "overrides": {
+      "outdoorAirC": 17
+    },
+    "exactFaultRules": [],
+    "mode": 3,
+    "applicableRules": 11,
+    "finalSupplyAirC": 13.500087354858955,
+    "finalCommands": {
+      "urn:pid:apar-instrumented-ahu:entity:cooling-pi-enable": 0.41402008179517275,
+      "urn:pid:apar-instrumented-ahu:entity:heating-pi-enable": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:outdoor-select": 1.0
+    },
+    "actualValvePositions": {
+      "urn:pid:apar-instrumented-ahu:entity:heating-valve": 0.0,
+      "urn:pid:apar-instrumented-ahu:entity:valve": 0.41402008179517275
+    },
+    "scope": "Independent declared17C outdoor case: full economizer and mechanical cooling mode3, no Rule15 or other fault."
+  },
+  {
+    "id": "distinct-laboratory-ahu",
+    "project": "apar-air-handling-system",
+    "request": "apar-air-handling-system-request",
+    "overrides": {},
+    "exactFaultRules": [],
+    "mode": 4,
+    "applicableRules": 10,
+    "finalSupplyAirC": 14.501100613941611,
+    "finalCommands": {
+      "urn:pid:apar-air-handling-system:entity:cooling-pi-enable": 0.8455952513700081,
+      "urn:pid:apar-air-handling-system:entity:heating-pi-enable": 0.0,
+      "urn:pid:apar-air-handling-system:entity:outdoor-select": 0.2
+    },
+    "actualValvePositions": {
+      "urn:pid:apar-air-handling-system:entity:heating-valve": 0.0,
+      "urn:pid:apar-air-handling-system:entity:valve": 0.8455952513700081
+    },
+    "scope": "Distinct1.2kg/s/180m3 AHU-2 with14C target, separate physical design and original IRI; fully instrumented10 applicable mode4 rules."
+  }
+]

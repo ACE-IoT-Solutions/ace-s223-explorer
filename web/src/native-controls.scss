@@ -1,0 +1,34 @@
+/* ACE currently has no single-select or multiline primitive. Keep the native
+   semantics and use the same control geometry and states as AceTextInput. */
+.ace-field > :is(select, textarea) {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 2.6rem;
+  padding: .58rem .75rem;
+  border: 1px solid var(--ace-control-border);
+  border-radius: var(--ace-radius-md);
+  background: var(--ace-control-bg);
+  color: var(--ace-text);
+  font: inherit;
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+.ace-field > textarea {
+  resize: vertical;
+  font-family: ui-monospace, monospace;
+}
+.ace-field > :is(select, textarea):focus {
+  outline: 0;
+  border-color: var(--ace-focus-border);
+  box-shadow: 0 0 0 3px var(--ace-focus);
+  background: var(--ace-control-focus-bg);
+}
+.ace-field > :is(select, textarea):disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+/* Keep shared ACE dialogs operable at short viewport heights, including retained import findings. */
+.ace-modal__panel { max-height: calc(100dvh - 2rem); display: flex; flex-direction: column; }
+.ace-modal__body { min-height: 0; overflow: auto; }
+.ace-modal__header, .ace-modal__footer { flex: none; }

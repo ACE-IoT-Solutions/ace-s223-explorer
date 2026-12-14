@@ -1,0 +1,27 @@
+{
+  "reviewSource": "verification/c12-independent-item-review.json",
+  "acceptance": "agent source review with coordinator resolutions; not practitioner acceptance or independent-person reproduction",
+  "items": [
+    {
+      "id": "cdl-control-action",
+      "revision": 3,
+      "finding": "A-C were defensible under the broad stem",
+      "resolution": "Scenario now establishes bindings, units and implementation identity first and asks for remaining dynamic-response conditions. D supplies action, limits, timing, initialization and plant assumptions.",
+      "teachingSection": "lesson-9-control-execution"
+    },
+    {
+      "id": "simulation-command-headroom",
+      "revision": 2,
+      "finding": "Intermediate command does not guarantee physical cooling response in both directions",
+      "resolution": "Key and explanation specify command-space movement within limits; physical response remains conditional. Matching lesson prose corrected.",
+      "teachingSection": "lesson-10-feedback-response"
+    },
+    {
+      "id": "semantic-ecosystem-bacnet",
+      "revision": 3,
+      "finding": "Credentials, polling and firmware were implausible semantic distractors",
+      "resolution": "Now tests exact observation location against valid neighboring model facts: quantity/unit, external reference and sample timestamp/quality. Only the observation-location link resolves the asked location.",
+      "teachingSection": "lesson-1-semantic-ecosystem"
+    }
+  ]
+}

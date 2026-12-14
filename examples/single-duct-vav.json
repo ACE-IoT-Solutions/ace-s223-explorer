@@ -19,28 +19,29 @@
           "id": "outdoor-air-in",
           "medium": "air",
           "role": "inlet",
-          "boundaryRole": "outdoor-air"
+          "semanticRole": "Role-OutdoorAirIntake",
+          "isBoundary": true
         },
         {
           "id": "return-air-in",
           "medium": "air",
           "role": "inlet",
-          "boundaryRole": "return-air"
+          "semanticRole": "Role-Return"
         },
         {
           "id": "supply-air-out",
           "medium": "air",
           "role": "outlet",
-          "boundaryRole": "supply-air"
+          "semanticRole": "Role-Supply"
         },
         {
           "id": "chilled-water-in",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "inlet"
         },
         {
           "id": "chilled-water-out",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "outlet"
         }
       ],
@@ -99,7 +100,7 @@
     },
     {
       "id": "coil",
-      "template": "water-coil",
+      "template": "cooling-coil",
       "name": "Chilled water coil",
       "layout": {
         "x": 850,
@@ -119,12 +120,12 @@
         },
         {
           "id": "water-in",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "inlet"
         },
         {
           "id": "water-out",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "outlet",
           "mapsTo": {
             "equipment": "ahu",
@@ -132,7 +133,10 @@
           }
         }
       ],
-      "containedIn": "ahu"
+      "containedIn": "ahu",
+      "roles": [
+        "Role-Cooling"
+      ]
     },
     {
       "id": "valve",
@@ -140,13 +144,13 @@
       "name": "CHW valve",
       "layout": {
         "x": 850,
-        "y": 700
+        "y": 420
       },
       "brickContainer": null,
       "ports": [
         {
           "id": "water-in",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "inlet",
           "mapsTo": {
             "equipment": "ahu",
@@ -155,7 +159,7 @@
         },
         {
           "id": "water-out",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "outlet"
         }
       ],
@@ -180,11 +184,11 @@
           "id": "air-out",
           "medium": "air",
           "role": "outlet",
-          "boundaryRole": "supply-air",
           "mapsTo": {
             "equipment": "ahu",
             "port": "supply-air-out"
-          }
+          },
+          "semanticRole": "Role-Supply"
         }
       ],
       "containedIn": "ahu"
@@ -195,18 +199,18 @@
       "name": "CHW pump",
       "layout": {
         "x": 1100,
-        "y": 1050
+        "y": 650
       },
       "brickContainer": null,
       "ports": [
         {
           "id": "water-in",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "inlet"
         },
         {
           "id": "water-out",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "outlet"
         }
       ]
@@ -238,7 +242,7 @@
       "template": "temperature-sensor",
       "name": "Supply air temperature sensor",
       "layout": {
-        "x": 850,
+        "x": 1100,
         "y": 420
       },
       "brickContainer": null,
@@ -260,11 +264,11 @@
           "id": "air-in",
           "medium": "air",
           "role": "inlet",
-          "boundaryRole": "outdoor-air",
           "mapsTo": {
             "equipment": "ahu",
             "port": "outdoor-air-in"
-          }
+          },
+          "semanticRole": "Role-OutdoorAirIntake"
         },
         {
           "id": "air-out",
@@ -288,11 +292,11 @@
           "id": "air-in",
           "medium": "air",
           "role": "inlet",
-          "boundaryRole": "return-air",
           "mapsTo": {
             "equipment": "ahu",
             "port": "return-air-in"
-          }
+          },
+          "semanticRole": "Role-Return"
         },
         {
           "id": "air-out",
@@ -325,7 +329,8 @@
           "id": "exhaust-out",
           "medium": "air",
           "role": "outlet",
-          "boundaryRole": "exhaust-air"
+          "semanticRole": "Role-Exhaust",
+          "isOptional": true
         }
       ]
     },
@@ -336,7 +341,7 @@
       "containedIn": "vav",
       "layout": {
         "x": 1430,
-        "y": 400
+        "y": 240
       },
       "brickContainer": null,
       "ports": [
@@ -359,6 +364,17 @@
           }
         }
       ]
+    },
+    {
+      "id": "ahu-controller",
+      "template": "controller",
+      "name": "AHU controller",
+      "layout": {
+        "x": 160,
+        "y": 270
+      },
+      "ports": [],
+      "containedIn": "ahu"
     }
   ],
   "connections": [
@@ -432,20 +448,7 @@
         "equipment": "ahu",
         "port": "chilled-water-in"
       },
-      "route": [
-        {
-          "x": 1400,
-          "y": 1120
-        },
-        {
-          "x": 0,
-          "y": 1120
-        },
-        {
-          "x": 0,
-          "y": 300
-        }
-      ]
+      "route": []
     },
     {
       "id": "c7",
@@ -457,24 +460,7 @@
         "equipment": "coil",
         "port": "water-in"
       },
-      "route": [
-        {
-          "x": 1040,
-          "y": 740
-        },
-        {
-          "x": 1040,
-          "y": 360
-        },
-        {
-          "x": 800,
-          "y": 360
-        },
-        {
-          "x": 800,
-          "y": 310
-        }
-      ]
+      "route": []
     },
     {
       "id": "c8",
@@ -486,20 +472,7 @@
         "equipment": "chw-pump",
         "port": "water-in"
       },
-      "route": [
-        {
-          "x": 1370,
-          "y": 255
-        },
-        {
-          "x": 1370,
-          "y": 1050
-        },
-        {
-          "x": 1000,
-          "y": 1050
-        }
-      ]
+      "route": []
     },
     {
       "id": "c9",
@@ -535,20 +508,7 @@
         "equipment": "ahu",
         "port": "return-air-in"
       },
-      "route": [
-        {
-          "x": 1950,
-          "y": 90
-        },
-        {
-          "x": 0,
-          "y": 90
-        },
-        {
-          "x": 0,
-          "y": 430
-        }
-      ]
+      "route": []
     }
   ],
   "zones": [
@@ -561,11 +521,13 @@
   "properties": [
     {
       "id": "supply-temp",
-      "owner": "ahu",
+      "owner": "ahu:supply-air-out",
       "name": "Supply air temperature",
       "quantityKind": "http://qudt.org/vocab/quantitykind/Temperature",
       "unit": "http://qudt.org/vocab/unit/DEG_C",
-      "value": null
+      "value": null,
+      "setpoint": "supply-temp-setpoint",
+      "ofMedium": "air"
     },
     {
       "id": "supply-temp-setpoint",
@@ -581,7 +543,8 @@
       "name": "Cooling valve command",
       "quantityKind": "http://qudt.org/vocab/quantitykind/DimensionlessRatio",
       "unit": "http://qudt.org/vocab/unit/UNITLESS",
-      "value": null
+      "value": null,
+      "behavior": "actuatable"
     }
   ],
   "sensors": [
@@ -589,14 +552,15 @@
       "id": "sat-sensor",
       "equipment": "sensor",
       "observes": "supply-temp",
-      "property": "supply-temp"
+      "property": "supply-temp",
+      "observationLocation": "ahu:supply-air-out"
     }
   ],
   "functionBlocks": [
     {
       "id": "cooling-loop",
-      "equipment": "ahu",
-      "classIri": "urn:ace:s223-cdl:SupplyAirTemperatureControl",
+      "equipment": "ahu-controller",
+      "classIri": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.PID",
       "bindings": [
         {
           "port": "u_s",
@@ -610,8 +574,48 @@
           "port": "y",
           "property": "cooling-valve-command"
         }
-      ]
+      ],
+      "parameters": {
+        "controllerType": {
+          "type": "enumeration",
+          "value": "PI"
+        },
+        "r": {
+          "type": "real",
+          "value": 1.0
+        },
+        "k": {
+          "type": "real",
+          "value": 0.05
+        },
+        "Ti": {
+          "type": "real",
+          "value": 900
+        },
+        "yMin": {
+          "type": "real",
+          "value": 0.0
+        },
+        "yMax": {
+          "type": "real",
+          "value": 1.0
+        },
+        "reverseActing": {
+          "type": "boolean",
+          "value": false
+        }
+      }
     }
   ],
-  "brickContainers": []
+  "brickContainers": [],
+  "semanticZones": [
+    {
+      "id": "zone-air-space-zone",
+      "name": "Office air domain zone",
+      "domain": "Domain-HVAC",
+      "domainSpaces": [
+        "zone-air-space"
+      ]
+    }
+  ]
 }

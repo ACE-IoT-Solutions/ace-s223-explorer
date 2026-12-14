@@ -1,0 +1,142 @@
+<urn:pid:hot-water-plant:entity:air-1> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:hot-water-plant:port:coil:air-in> , <urn:pid:hot-water-plant:port:fan:air-out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:hot-water-plant:entity:air-2> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:hot-water-plant:port:coil:air-out> , <urn:pid:hot-water-plant:port:space:supply-in> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:hot-water-plant:entity:building> <http://data.ashrae.org/standard223#contains> <urn:pid:hot-water-plant:entity:room> ;
+	a <http://data.ashrae.org/standard223#PhysicalSpace> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Building" .
+<urn:pid:hot-water-plant:entity:coil> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:hot-water-plant:port:coil:air-in> , <urn:pid:hot-water-plant:port:coil:air-out> , <urn:pid:hot-water-plant:port:coil:water-in> , <urn:pid:hot-water-plant:port:coil:water-out> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Heating> ;
+	a <http://data.ashrae.org/standard223#HeatingCoil> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Air coil" .
+<urn:pid:hot-water-plant:entity:dp-sensor> <http://data.ashrae.org/standard223#hasObservationLocation> <urn:pid:hot-water-plant:port:pump:water-out> ;
+	<http://data.ashrae.org/standard223#hasReferenceLocation> <urn:pid:hot-water-plant:port:pump:water-in> ;
+	<http://data.ashrae.org/standard223#observes> <urn:pid:hot-water-plant:entity:pump-differential-pressure> ;
+	a <http://data.ashrae.org/standard223#PressureSensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Pump differential pressure" .
+<urn:pid:hot-water-plant:entity:fan> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:hot-water-plant:port:fan:air-in> , <urn:pid:hot-water-plant:port:fan:air-out> ;
+	a <http://data.ashrae.org/standard223#Fan> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply fan" .
+<urn:pid:hot-water-plant:entity:hvac-zone> <http://data.ashrae.org/standard223#hasDomain> <http://data.ashrae.org/standard223#Domain-HVAC> ;
+	<http://data.ashrae.org/standard223#hasDomainSpace> <urn:pid:hot-water-plant:entity:space> ;
+	a <http://data.ashrae.org/standard223#Zone> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Served HVAC zone" .
+<urn:pid:hot-water-plant:entity:leaving-water-temperature> <http://data.ashrae.org/standard223#hasExternalReference> <urn:pid:hot-water-plant:reference:leaving-water-temperature:0> ;
+	<http://data.ashrae.org/standard223#ofMedium> <http://data.ashrae.org/standard223#Water-HotWater> ;
+	<http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/DEG_C> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableObservableProperty> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Leaving water temperature" .
+<urn:pid:hot-water-plant:entity:occupancy-sensor> <http://data.ashrae.org/standard223#hasObservationLocation> <urn:pid:hot-water-plant:entity:space> ;
+	<http://data.ashrae.org/standard223#observes> <urn:pid:hot-water-plant:entity:room-occupancy> ;
+	a <http://data.ashrae.org/standard223#OccupancySensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Room occupancy sensor" .
+<urn:pid:hot-water-plant:entity:pump-differential-pressure> <http://data.ashrae.org/standard223#hasValue> "25000"^^<http://www.w3.org/2001/XMLSchema#double> ;
+	<http://data.ashrae.org/standard223#ofMedium> <http://data.ashrae.org/standard223#Water-HotWater> ;
+	<http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Pressure> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/PA> ;
+	<http://qudt.org/schema/qudt/isDeltaQuantity> true ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableObservableProperty> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Pump differential pressure" .
+<urn:pid:hot-water-plant:entity:pump-enable-command> <http://data.ashrae.org/standard223#hasEnumerationKind> <http://data.ashrae.org/standard223#Binary-OnOff> ;
+	<http://data.ashrae.org/standard223#hasValue> <http://data.ashrae.org/standard223#OnOff-On> ;
+	a <http://data.ashrae.org/standard223#EnumerableProperty> , <http://data.ashrae.org/standard223#EnumeratedActuatableProperty> , <http://data.ashrae.org/standard223#Property> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Pump enable command" .
+<urn:pid:hot-water-plant:entity:pump-supply-temperature> <http://data.ashrae.org/standard223#hasValue> "45"^^<http://www.w3.org/2001/XMLSchema#double> ;
+	<http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/DEG_C> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Hot water supply boundary temperature" .
+<urn:pid:hot-water-plant:entity:pump> <http://data.ashrae.org/standard223#actuatedByProperty> <urn:pid:hot-water-plant:entity:pump-enable-command> ;
+	<http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:hot-water-plant:port:pump:water-in> , <urn:pid:hot-water-plant:port:pump:water-out> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:hot-water-plant:entity:pump-enable-command> , <urn:pid:hot-water-plant:entity:pump-supply-temperature> ;
+	a <http://data.ashrae.org/standard223#Pump> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Plant pump" .
+<urn:pid:hot-water-plant:entity:room-occupancy> <http://data.ashrae.org/standard223#hasEnumerationKind> <http://data.ashrae.org/standard223#Occupancy-Occupied> ;
+	<http://data.ashrae.org/standard223#hasValue> <http://data.ashrae.org/standard223#Occupied-True> ;
+	a <http://data.ashrae.org/standard223#EnumerableProperty> , <http://data.ashrae.org/standard223#EnumeratedObservableProperty> , <http://data.ashrae.org/standard223#Property> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Room occupancy" .
+<urn:pid:hot-water-plant:entity:room> <http://data.ashrae.org/standard223#encloses> <urn:pid:hot-water-plant:entity:space> ;
+	a <http://data.ashrae.org/standard223#PhysicalSpace> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Served room" .
+<urn:pid:hot-water-plant:entity:source> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:hot-water-plant:port:source:water-in> , <urn:pid:hot-water-plant:port:source:water-out> ;
+	a <http://data.ashrae.org/standard223#Boiler> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Boiler" .
+<urn:pid:hot-water-plant:entity:space> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:hot-water-plant:port:space:exhaust-out> , <urn:pid:hot-water-plant:port:space:return-out> , <urn:pid:hot-water-plant:port:space:supply-in> ;
+	<http://data.ashrae.org/standard223#hasDomain> <http://data.ashrae.org/standard223#Domain-HVAC> ;
+	<http://data.ashrae.org/standard223#hasOptionalConnectionPoint> <urn:pid:hot-water-plant:port:space:exhaust-out> , <urn:pid:hot-water-plant:port:space:return-out> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:hot-water-plant:entity:room-occupancy> ;
+	a <http://data.ashrae.org/standard223#DomainSpace> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Served air domain" .
+<urn:pid:hot-water-plant:entity:valve-actuator> <http://data.ashrae.org/standard223#actuatedByProperty> <urn:pid:hot-water-plant:entity:valve-position-command> ;
+	<http://data.ashrae.org/standard223#actuates> <urn:pid:hot-water-plant:entity:valve> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:hot-water-plant:entity:valve-position-command> ;
+	a <http://data.ashrae.org/standard223#Actuator> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Valve actuator" .
+<urn:pid:hot-water-plant:entity:valve-position-command> <http://data.ashrae.org/standard223#hasValue> "0.5"^^<http://www.w3.org/2001/XMLSchema#double> ;
+	<http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/UNITLESS> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableActuatableProperty> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Valve position command" .
+<urn:pid:hot-water-plant:entity:valve> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:hot-water-plant:port:valve:water-in> , <urn:pid:hot-water-plant:port:valve:water-out> ;
+	a <http://data.ashrae.org/standard223#TwoWayValve> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Coil control valve" .
+<urn:pid:hot-water-plant:entity:water-1> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:hot-water-plant:port:pump:water-in> , <urn:pid:hot-water-plant:port:source:water-out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-HotWater> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Pipe> .
+<urn:pid:hot-water-plant:entity:water-2> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:hot-water-plant:port:pump:water-out> , <urn:pid:hot-water-plant:port:valve:water-in> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-HotWater> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Pipe> .
+<urn:pid:hot-water-plant:entity:water-3> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:hot-water-plant:port:coil:water-in> , <urn:pid:hot-water-plant:port:valve:water-out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-HotWater> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Pipe> .
+<urn:pid:hot-water-plant:entity:water-4> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:hot-water-plant:port:coil:water-out> , <urn:pid:hot-water-plant:port:source:water-in> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-HotWater> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Pipe> .
+<urn:pid:hot-water-plant:entity:water-sensor> <http://data.ashrae.org/standard223#hasObservationLocation> <urn:pid:hot-water-plant:port:source:water-out> ;
+	<http://data.ashrae.org/standard223#observes> <urn:pid:hot-water-plant:entity:leaving-water-temperature> ;
+	a <http://data.ashrae.org/standard223#TemperatureSensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Plant outlet water temperature" .
+<urn:pid:hot-water-plant:port:coil:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:hot-water-plant:port:coil:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:hot-water-plant:port:coil:water-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-HotWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:hot-water-plant:port:coil:water-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-HotWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:hot-water-plant:port:fan:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:hot-water-plant:port:fan:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:hot-water-plant:port:pump:water-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-HotWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:hot-water-plant:port:pump:water-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-HotWater> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:hot-water-plant:entity:pump-differential-pressure> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:hot-water-plant:port:source:water-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-HotWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:hot-water-plant:port:source:water-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-HotWater> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:hot-water-plant:entity:leaving-water-temperature> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:hot-water-plant:port:space:exhaust-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Exhaust> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:hot-water-plant:port:space:return-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:hot-water-plant:port:space:supply-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:hot-water-plant:port:valve:water-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-HotWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:hot-water-plant:port:valve:water-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-HotWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:hot-water-plant:reference:leaving-water-temperature:0> <http://data.ashrae.org/bacnet/2020#device-identifier> "device,1001" ;
+	<http://data.ashrae.org/bacnet/2020#object-identifier> "analog-input,1" ;
+	<http://data.ashrae.org/bacnet/2020#property-identifier> "present-value" ;
+	a <http://data.ashrae.org/standard223#BACnetExternalReference> .
+<urn:pid:hot-water-plant:system> <http://data.ashrae.org/standard223#hasBoundaryConnectionPoint> <urn:pid:hot-water-plant:port:fan:air-in> ;
+	<http://data.ashrae.org/standard223#hasMember> <urn:pid:hot-water-plant:entity:coil> , <urn:pid:hot-water-plant:entity:dp-sensor> , <urn:pid:hot-water-plant:entity:fan> , <urn:pid:hot-water-plant:entity:occupancy-sensor> , <urn:pid:hot-water-plant:entity:pump> , <urn:pid:hot-water-plant:entity:source> , <urn:pid:hot-water-plant:entity:valve-actuator> , <urn:pid:hot-water-plant:entity:valve> , <urn:pid:hot-water-plant:entity:water-sensor> ;
+	a <http://data.ashrae.org/standard223#System> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Hot Water Plant" .

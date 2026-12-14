@@ -1,0 +1,275 @@
+{
+  "scope": "Solo performance review. Three alternating cold browser runs per build on the same host/fixture. Severe concurrent host load; timing medians are observations, not a controlled speed guarantee. WASM memory is linear-memory high-water mark, not process RSS.",
+  "baseline": {
+    "wasmSha256": "c3b354152f7c1516e02f84eb4afd99cc8cb016b4e4d746d4bb22791c09e82a7e",
+    "bytes": 37104843
+  },
+  "candidate": {
+    "wasmSha256": "17ccc167db394b5982fc6e39f6651320a824c0311c2ac7fafc5fa4d7b0b9c53d",
+    "bytes": 37109406
+  },
+  "coldBrowserRunsPerBuild": 3,
+  "coldBrowser": {
+    "baseline": {
+      "model": {
+        "medianSeconds": 0.7665999999046326,
+        "rangeSeconds": [
+          0.6242000000476837,
+          0.7688999998569489
+        ]
+      },
+      "checks": {
+        "medianSeconds": 10.36689999985695,
+        "rangeSeconds": [
+          8.758399999856948,
+          10.665399999856948
+        ]
+      },
+      "hmi": {
+        "medianSeconds": 17.617299999952316,
+        "rangeSeconds": [
+          14.386299999952316,
+          18.7775
+        ]
+      },
+      "reading": {
+        "medianSeconds": 44.64839999985695,
+        "rangeSeconds": [
+          35.02579999995232,
+          47.144700000047685
+        ]
+      }
+    },
+    "candidate": {
+      "model": {
+        "medianSeconds": 0.7975999999046326,
+        "rangeSeconds": [
+          0.7836999998092652,
+          0.8588999998569489
+        ]
+      },
+      "checks": {
+        "medianSeconds": 5.589200000047684,
+        "rangeSeconds": [
+          5.378399999856949,
+          5.842899999856948
+        ]
+      },
+      "hmi": {
+        "medianSeconds": 13.622400000095368,
+        "rangeSeconds": [
+          13.116799999952317,
+          14.358
+        ]
+      },
+      "reading": {
+        "medianSeconds": 36.49609999990463,
+        "rangeSeconds": [
+          35.32619999980926,
+          36.70239999985695
+        ]
+      }
+    }
+  },
+  "host": {
+    "logicalCPUs": 14,
+    "oneMinuteLoadRange": [
+      12.15869140625,
+      126.693359375
+    ],
+    "otherWorkNotStopped": true
+  },
+  "queryRecords": {
+    "before": 3985,
+    "after": 89
+  },
+  "memoryMiB": {
+    "baseline": {
+      "afterCompile": 564.0625,
+      "afterGeneration": 564.0625
+    },
+    "candidate": {
+      "afterCompile": 309.375,
+      "afterGeneration": 501.1875
+    }
+  },
+  "layoutEdit": {
+    "baseline": {
+      "elapsedSeconds": 35.418,
+      "physicalRuns": 1
+    },
+    "candidate": {
+      "elapsedSeconds": 26.075800000190736,
+      "physicalRuns": 1
+    }
+  },
+  "repeatedRun": {
+    "before": {
+      "runs": [
+        {
+          "elapsedMs": 12346.200000047684,
+          "samples": 41,
+          "finalSamples": 41,
+          "workers": 1
+        },
+        {
+          "elapsedMs": 10952.400000095367,
+          "samples": 41,
+          "finalSamples": 41,
+          "workers": 2
+        }
+      ],
+      "identicalNumericalResults": true,
+      "progressMatchesFinal": true,
+      "workersCreated": 2,
+      "workersTerminated": 1
+    },
+    "after": {
+      "runs": [
+        {
+          "elapsedMs": 10147,
+          "samples": 41,
+          "finalSamples": 41,
+          "workers": 1
+        },
+        {
+          "elapsedMs": 2565.2999999523163,
+          "samples": 41,
+          "finalSamples": 41,
+          "workers": 1
+        }
+      ],
+      "identicalNumericalResults": true,
+      "progressMatchesFinal": true,
+      "workersCreated": 1,
+      "workersTerminated": 0
+    },
+    "note": "Individual 600-second repeat-run probes from the same earlier c3b module, isolating idle-worker retention; timings are not a controlled benchmark."
+  },
+  "validation": {
+    "nativePassed": 569,
+    "nativeFailed": 0,
+    "nativeIgnored": 8,
+    "frontendPassed": 60,
+    "workspaceBrowserPassed": 13,
+    "workspaceBrowserUnexpected": 0,
+    "learningBrowserPassed": 5,
+    "learningBrowserUnexpected": 0,
+    "nativeWasmReferenceParity": true,
+    "nativeWasmBranchedParity": true,
+    "semanticBeforeAfter": {
+      "documentsEqual": true,
+      "diagnosticsEqual": true,
+      "semanticMetadataEqual": true,
+      "literalLexicalFormsPreserved": true,
+      "graphs": {
+        "assertedTurtle": {
+          "before": 11279,
+          "after": 11279,
+          "isomorphic": true
+        },
+        "inferredTurtle": {
+          "before": 706,
+          "after": 706,
+          "isomorphic": true
+        },
+        "modelTurtle": {
+          "before": 11985,
+          "after": 11985,
+          "isomorphic": true
+        },
+        "reportTurtle": {
+          "before": 2,
+          "after": 2,
+          "isomorphic": true
+        }
+      }
+    },
+    "datasetBeforeAfter": {
+      "graphNames": [
+        "urn:ace:s223-portal:application",
+        "urn:ace:s223-portal:metadata",
+        "urn:x-rdflib:default"
+      ],
+      "graphs": {
+        "urn:x-rdflib:default": {
+          "triples": 27693,
+          "isomorphic": true
+        },
+        "urn:ace:s223-portal:application": {
+          "triples": 6958,
+          "isomorphic": true
+        },
+        "urn:ace:s223-portal:metadata": {
+          "triples": 1116,
+          "isomorphic": true
+        }
+      },
+      "literalLexicalFormsPreserved": true,
+      "noCrossGraphBlankNodes": true
+    }
+  },
+  "remainingPriorities": [
+    "Keep physical runs when only native editor geometry changes; use native execution dependencies, never frontend guesses.",
+    "Generate the requested native layer before unrequested CDL/Brick/analytics artifacts and simulation admission, retaining honest pending manifests and lineage.",
+    "Profile per-layer transient allocations: candidate still reaches about501MiB linear memory.",
+    "Verify candidate transport compression in the actual deployment; local preview sends37109406WASM bytes without Content-Encoding."
+  ],
+  "finalWorkerProbe": {
+    "runs": [
+      {
+        "elapsedMs": 8769.699999809265,
+        "samples": 41,
+        "finalSamples": 41,
+        "workers": 1
+      },
+      {
+        "elapsedMs": 3182.9000000953674,
+        "samples": 41,
+        "finalSamples": 41,
+        "workers": 1
+      }
+    ],
+    "identicalNumericalResults": true,
+    "progressMatchesFinal": true,
+    "wasmIdentities": [
+      "17ccc167db394b5982fc6e39f6651320a824c0311c2ac7fafc5fa4d7b0b9c53d"
+    ],
+    "workersCreated": 1,
+    "workersTerminated": 0
+  },
+  "workerRequestIsolation": {
+    "runs": [
+      {
+        "elapsedMs": 5696.099999904633,
+        "samples": 41,
+        "finalSamples": 41,
+        "workers": 1
+      },
+      {
+        "elapsedMs": 2133.399999856949,
+        "samples": 41,
+        "finalSamples": 41,
+        "workers": 1
+      }
+    ],
+    "inputIsolation": {
+      "differentBoundaryChangesResult": true,
+      "restoredRequestReproducesOriginal": true
+    },
+    "identicalNumericalResults": true,
+    "progressMatchesFinal": true,
+    "wasmIdentities": [
+      "17ccc167db394b5982fc6e39f6651320a824c0311c2ac7fafc5fa4d7b0b9c53d"
+    ],
+    "workersCreated": 1,
+    "workersTerminated": 0
+  },
+  "separateCorrectnessReproduction": "blank-focus-review.md",
+  "notClaimed": [
+    "few-second HMI target met",
+    "production deployment",
+    "human source approval",
+    "global optimality or universal physical/standards conformance"
+  ]
+}

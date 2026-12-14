@@ -2,7 +2,7 @@ import type { QuizQuestion } from '../data/content';
 
 export const PROGRESS_KEY = 'ace-s223-quiz-progress-v2';
 export const PARTICIPANT_KEY = 'ace-s223-quiz-participant-v1';
-export interface Participant { email: string; consentAt: string; privacyNoticeUrl: string; endpoint: string | null }
+export interface Participant { email: string; consentAt: string | null; privacyNoticeUrl: string | null; endpoint: string | null }
 export interface Attempt { revision: number; attempts: number; correct: number; lastCorrect: boolean; seenAt: string }
 export interface Delivery { status: 'local' | 'pending' | 'confirmed' | 'unconfirmed'; message: string }
 export interface QuizRound {
@@ -19,13 +19,23 @@ const timestamp = (value: unknown): value is string => typeof value === 'string'
 export const validEmail = (value: string) => value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
 export function participantMatches(value: unknown, endpoint: string | null, privacyNoticeUrl: string): value is Participant {
-  return object(value) && typeof value.email === 'string' && validEmail(value.email) && timestamp(value.consentAt)
-    && value.privacyNoticeUrl === privacyNoticeUrl && value.endpoint === endpoint;
+  if (!object(value) || value.endpoint !== endpoint) return false;
+  if (endpoint === null && value.email === '' && value.consentAt === null && value.privacyNoticeUrl === null) return true;
+  return typeof value.email === 'string' && validEmail(value.email) && timestamp(value.consentAt)
+    && value.privacyNoticeUrl === privacyNoticeUrl;
 }
 
+export interface QuizFilter { lessonId?: string; topic?: string }
+/** Lesson and topic filters are intersected before sampling, without resetting progress. */
+export function filterQuestions(bank: QuizQuestion[], filter: QuizFilter = {}): QuizQuestion[] {
+  return bank.filter(question => (!filter.lessonId || question.lessonIds?.includes(filter.lessonId))
+    && (!filter.topic || question.topic === filter.topic));
+}
+export const localParticipant = (): Participant => ({email:'',consentAt:null,privacyNoticeUrl:null,endpoint:null});
+
 /** Prefer unseen material, then missed answers, then older mastered questions. */
-export function sampleQuestions(bank: QuizQuestion[], attempts: Record<string, Attempt>, random = Math.random): QuizQuestion[] {
-  return bank.map(question => {
+export function sampleQuestions(bank: QuizQuestion[], attempts: Record<string, Attempt>, random = Math.random, filter: QuizFilter = {}): QuizQuestion[] {
+  return filterQuestions(bank, filter).map(question => {
     const attempt = attempts[question.id];
     const current = attempt?.revision === question.revision ? attempt : null;
     return { question, priority: !current ? 0 : current.lastCorrect ? 2 : 1, seenAt: current?.seenAt ?? '', tie: random() };
@@ -34,9 +44,9 @@ export function sampleQuestions(bank: QuizQuestion[], attempts: Record<string, A
 }
 
 export function startRound(bank: QuizQuestion[], progress: QuizProgress, participant: Participant, bankVersion: number,
-  sessionId: string, now: string, random = Math.random): QuizRound {
-  const chosen = sampleQuestions(bank, progress.attempts, random);
-  if (!chosen.length || Date.parse(now) < Date.parse(participant.consentAt)) throw new Error('Round cannot start');
+  sessionId: string, now: string, random = Math.random, filter: QuizFilter = {}): QuizRound {
+  const chosen = sampleQuestions(bank, progress.attempts, random, filter);
+  if (!chosen.length || participant.consentAt !== null && Date.parse(now) < Date.parse(participant.consentAt)) throw new Error('Round cannot start');
   return { sessionId, bankVersion, questionIds: chosen.map(q => q.id), questionRevisions: chosen.map(q => q.revision),
     answers: {}, index: 0, selected: null, participant: { ...participant }, startedAt: now, completedAt: null,
     delivery: { status: participant.endpoint ? 'unconfirmed' : 'local', message: participant.endpoint ? 'Not submitted' : 'Results stay in this browser.' } };
@@ -92,7 +102,7 @@ export function restoreProgress(raw: string | null, bank: QuizQuestion[], endpoi
     if (!object(round) || !participantMatches(round.participant, endpoint, privacyNoticeUrl)
       || typeof round.sessionId !== 'string' || !/^[A-Za-z0-9-]{8,100}$/.test(round.sessionId)
       || !integer(round.bankVersion, 1) || !timestamp(round.startedAt)
-      || Date.parse(round.startedAt) < Date.parse(round.participant.consentAt)
+      || round.participant.consentAt !== null && Date.parse(round.startedAt) < Date.parse(round.participant.consentAt)
       || !Array.isArray(round.questionIds) || round.questionIds.length < 1 || round.questionIds.length > 15
       || new Set(round.questionIds).size !== round.questionIds.length || !Array.isArray(round.questionRevisions)
       || round.questionRevisions.length !== round.questionIds.length || !integer(round.index, 0, round.questionIds.length - 1)
@@ -123,6 +133,7 @@ export function restoreProgress(raw: string | null, bank: QuizQuestion[], endpoi
 
 export function resultPayload(round: QuizRound, bank: QuizQuestion[], sourceUrl: string) {
   if (!round.completedAt || round.questionIds.some(id => !Object.hasOwn(round.answers, id))) throw new Error('Only completed rounds may be submitted');
+  if (!validEmail(round.participant.email) || !round.participant.consentAt || !round.participant.privacyNoticeUrl) throw new Error('Anonymous local practice cannot be submitted');
   const score = scoreRound(round, bank), total = round.questionIds.length;
   return { version: 1, appId: 'ace-s223-explorer', sessionId: round.sessionId,
     email: round.participant.email, consentAt: round.participant.consentAt, privacyNoticeUrl: round.participant.privacyNoticeUrl,

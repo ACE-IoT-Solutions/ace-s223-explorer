@@ -1,0 +1,33 @@
+{
+  "authority": "Published cdl-cxf0.2.0 bundled S231 CXF definitions and writer; this is evidence for term use, not a separate S231 SHACL conformance claim.",
+  "sources": [
+    {
+      "cratePath": "resources/CXF-Core.jsonld",
+      "sha256": "85ad67cdbdbebe796c16f29193f15d4f5e3df6ffe9b2a1d0ab1f929a984e4d53"
+    },
+    {
+      "cratePath": "src/write.rs",
+      "sha256": "fc12d8a924f87b1c5fa996bb4a3546e3ac735b1094ca04bf162f802a47d397ec"
+    },
+    {
+      "cratePath": "src/format.rs",
+      "sha256": "ce3217973204f8c1cad9bc1e6d233f4fc81d3ebc1163e22e8c118eccf8a5f41d"
+    }
+  ],
+  "termWitnesses": {
+    "instanceClass": "write.rs instance(): rdf:type is the actual referenced class IRI",
+    "hasParameter": "write.rs parameter()/instance(): S231:Parameter, S231:label, S231:isOfDataType, S231:value",
+    "hasInput/hasOutput": "write.rs port()/instance(): actual scalar Input/Output connector types and S231 links",
+    "isConnectedTo": "write.rs composite wire loop: source connector S231:isConnectedTo target connector"
+  },
+  "integrationProfile": {
+    "connectorPropertyBridge": "rdf:value points to the exact S223 Property; an explicit application integration profile, not a prescribed S223/S231 relation",
+    "externalBindingMarker": "rdf:Statement reifies Function s223:hasInput/hasOutput Property on the associated S231 connector",
+    "arrayOrder": "S231:value uses ordered nested RDF lists to retain rank/order through Turtle; the bundled CXF JSON arrays alone do not prescribe RDF list semantics"
+  },
+  "nativeProof": "a21-standard-controls-native.log: all four full typed Document and ControlRunResult identities survive deletion of the entire app graph",
+  "remaining": [
+    "Independent S231 constraint engine/shape acceptance is not implied by native profile tests",
+    "Final current example semantic oracle freeze must include these new triples"
+  ]
+}

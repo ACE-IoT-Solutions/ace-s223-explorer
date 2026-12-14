@@ -1,0 +1,2 @@
+import {defineConfig} from '@playwright/test';
+export default defineConfig({testDir:'./tests/browser',testMatch:'sixth-workspace.spec.ts',outputDir:'../verification/performance-followup/browser',workers:1,use:{baseURL:'http://127.0.0.1:4191',viewport:{width:1440,height:900},trace:'retain-on-failure'},reporter:[['list'],['json',{outputFile:'../verification/performance-followup/browser-results.json'}]]});

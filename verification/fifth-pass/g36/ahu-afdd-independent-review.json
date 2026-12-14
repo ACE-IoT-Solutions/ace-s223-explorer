@@ -1,0 +1,41 @@
+{
+  "reviewer": "G36 source integration agent, separate from AHU AFDD implementer",
+  "reference": "https://www.ashrae.org/file%20library/technical%20resources/standards%20and%20guidelines/standards%20addenda/g36_2021_p_20240229.pdf",
+  "referenceSha256": "4f85b9cf96234af2ddf65ee4c223feec6a19701edcf36b5af94819d7a08189f8",
+  "edition": "Guideline 36-2021 Addendum p, approved 2024-02-29",
+  "method": "Compared all fifteen mathematical predicates, SI defaults and operating-state applicability against official tables; visually inspected typeset FC14/15 to resolve addendum strikeout. Examined temporal implementation separately.",
+  "mathematicalPredicates": "All fifteen match with explicitly signed cooling fan correction; downstream fan heat requires negative cooling correction.",
+  "applicability": "All fifteen operating-state condition sets match.",
+  "defaults": "SI values, sampling/averaging and alarm delay match. Outdoor uncertainty is global-sensor default; local sensor requires 1 C.",
+  "openFindings": [],
+  "status": "Reviewed predicates and corrected temporal behavior; supported common-outdoor-damper configuration only, other layouts explicitly unavailable.",
+  "resolvedFindings": [
+    "Zone-group modes tracked independently from AHU operating states.",
+    "Actual outdoor-fraction measurement takes precedence over temperature inference.",
+    "Pinned return role corrected; unsupported damper layouts produce explicit coverage diagnostics.",
+    "Signed negative cooling fan correction and expiring commissioning mode have regression coverage.",
+    "FC1\u20133 use their own required evidence with fan proof and ZoneGroup ModeDelay; unrelated valve/damper proof does not block universally applicable conditions. FC4 resets on missing operating-state proof and requires a full contiguous known 60-minute history before evaluating transitions."
+  ],
+  "reviewedSourceSha256": {
+    "crates/s223-fdd/src/guideline36/binding.rs": "2c1d68d30751ff2f09d8e1402e7467d90750ac01fea2bfa65a6574470f4a63bc",
+    "crates/s223-fdd/src/guideline36/expressions.rs": "d9d317a66e6e144ec59dfc0ed82e0bc3413cf98967d5f4ec0eb0fb9e8629ba02",
+    "crates/s223-fdd/src/guideline36/mod.rs": "17e337bc3aae38fdc5015668dfc0e747773285765a2cc9a507a5e0200bbe8588",
+    "crates/s223-fdd/src/guideline36/tests.rs": "43afca5f27ce6be589098572d15e357150e3dc1c4d06cb4e999902bdc8a84a88",
+    "crates/s223-fdd/src/guideline36/types.rs": "bc4ae24814df48ced096bc72ea41ac94ff8b3caa430ef2fa446663f228063d96"
+  },
+  "finalApplicabilityReview": {
+    "referenceSections": [
+      "Table 5.16.14.7/5.16.14.8 FC1\u20134 (printed page 9)",
+      "5.16.14.8(a\u2013e) applicability lists (printed pages 12\u201313)",
+      "5.16.14.10\u201312 operating, ZoneGroup ModeDelay and AlarmDelay gates (printed page 13)"
+    ],
+    "finding": "Current implementation matches these rules. FC1\u20133 bypass only unavailable operating-state classification; their own measurements, fan proof and zone-group stability remain required. State-specific FC5\u201315 remain unknown without operating-state proof. FC4 cannot infer zero changes from unknown or gapped history.",
+    "testsPassed": 8,
+    "command": "target/release/deps/s223_fdd-6a8b44b1803b71f6 guideline36::tests",
+    "testBinarySha256": "5cd1f02b36031a5a7b0cfabff568786a7ec9a0b018c989534368a63c154e14fa",
+    "log": "verification/fifth-pass/g36/ahu-afdd-independent-tests.log",
+    "logSha256": "231ac773de9ad4c9fbcfe0d7b433813aef629fc7c7238362b9bff848944a660d",
+    "executionNote": "Executed the fresh actual Rust 1.85 workspace test binary independently while root workspace cargo held its artifact lock; binary includes and passes the new all-state applicability regression.",
+    "subsequentDisplayOnlyChange": "Reviewed source title correction to canonical ASHRAE Guideline 36-2021 spacing; no predicate or temporal behavior change."
+  }
+}

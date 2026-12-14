@@ -1,64 +1,56 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
-import type { PointSeries, Scene } from '../../types/artifacts';
-const props = defineProps<{ scene: Scene; svg: string | null; series: PointSeries[] }>();
-const sampleIndex = ref(0);
-const sampleCount = computed(() => Math.max(0, ...props.series.map((item) => item.samples.length)));
-watch(sampleCount, (count) => { sampleIndex.value = Math.max(0, count - 1); }, { immediate: true });
-const liveBindings = computed(() => props.scene.bindings.map((binding) => {
-  const series = props.series.find((item) => item.propertyId === binding.propertyId && item.unitIri === binding.unitIri);
-  const sample = series?.samples[Math.min(sampleIndex.value, (series?.samples.length ?? 1) - 1)];
-  return { ...binding, value: sample?.value, timestamp: sample?.timestamp, status: sample ? `Simulation sample ${Math.min(sampleIndex.value, (series?.samples.length ?? 1) - 1) + 1}` : 'No matching simulation sample' };
-}));
-const displayValue = (value: number | undefined) => value === undefined ? '—' : `${Number(value.toFixed(2))}`;
-const renderedSvg = computed(() => {
-  if (!props.svg) return '';
-  const document = new DOMParser().parseFromString(props.svg, 'image/svg+xml');
-  const root = document.documentElement;
-  const offsets = new Map<string, number>();
-  for (const binding of liveBindings.value) {
-    if (binding.value === undefined) continue;
-    const symbol = props.scene.symbols.find(item => item.id === binding.symbolId);
-    const frame = props.scene.groups?.find(item => item.id === binding.symbolId || item.assemblySymbolId === binding.symbolId);
-    if (!symbol && !frame) continue;
-    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    const ownerId = frame?.id ?? symbol!.id;
-    const offset = offsets.get(ownerId) ?? 0;
-    text.setAttribute('x', String(frame ? frame.x + 12 + offset * 120 : symbol!.x));
-    text.setAttribute('y', String(frame ? frame.y + 42 : symbol!.y + 70 + offset * 18));
-    text.setAttribute('fill', '#1446a0'); text.setAttribute('font-size', '14');
-    text.setAttribute('data-property-id', binding.propertyId);
-    text.setAttribute('data-symbol-id', binding.symbolId);
-    if (frame) {
-      text.setAttribute('data-display-frame-id', frame.id);
-      text.setAttribute(frame.kind === 'physicalAssembly' ? 'data-display-equipment-id' : 'data-display-system-id', frame.id);
-    }
-    const unit = binding.unitIri.endsWith('/DEG_C') ? '°C' : binding.unitIri.split('/').at(-1);
-    text.textContent = `${displayValue(binding.value)} ${unit}`;
-    const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
-    title.textContent = `${binding.label}, t = ${binding.timestamp} s`;
-    text.appendChild(title); root.appendChild(text); offsets.set(ownerId, offset + 1);
-  }
-  return new XMLSerializer().serializeToString(root);
-});
-function downloadGraphic() {
-  if (!props.svg) return;
-  const url = URL.createObjectURL(new Blob([renderedSvg.value], { type: 'image/svg+xml' }));
-  const anchor = document.createElement('a'); anchor.href = url; anchor.download = 'system-graphic.svg'; anchor.click(); URL.revokeObjectURL(url);
-}
+import {spatialOperator,faultAwareOperatorSvg,type InjectedFault} from '../../lib/spatial-operator';
+import {selectSource,sourceLabel} from '../../lib/layers';
+import {computed,onUnmounted,ref,watch} from 'vue';
+import {editorIdle,whenEditorIdle} from '../../lib/editor-activity';
+import SimulationProgress from '../workspace/SimulationProgress.vue';
+import {AceBadge,AceButton,AceField,AceNumberInput} from '../../vendor/ace';
+import type {PointSeries,Scene} from '../../types/artifacts';
+import type {AparEvaluation,AparInstance} from '../../../../contracts/fdd-generated';
+import type {OperatorOutput} from '../../../../contracts/operator-generated';
+import {readEngineOperations,renderOperator} from '../../lib/wasm';
+const props=defineProps<{scene:Scene;svg:string|null;series:PointSeries[];aparInstances:AparInstance[];aparEvaluation:AparEvaluation|null;injectedFaults?:InjectedFault[];stale?:boolean;simulationRunning?:boolean;simulationTime?:number|null}>();
+const viewport=ref<HTMLElement|null>(null),zoom=ref<number|null>(100),displayMode=ref<'spatial'|'operator'|'engineering'>('spatial');
+const imageWidth=computed(()=>zoom.value===null?'100%':`${(displayMode.value==='operator'&&output.value?output.value.width:displayMode.value==='spatial'&&output.value?.spatialSvg?output.value.spatialWidth:props.scene.width)*zoom.value/100}px`);
+function pan(left:number,top:number){viewport.value?.scrollBy({left,top,behavior:'smooth'})}
+const sampleIndex=ref(0),clock=ref<number|null>(null),maximumAge=ref<number|null>(null),output=ref<OperatorOutput|null>(null),status=ref('Preparing operator display');
+const sampleCount=computed(()=>Math.max(0,...props.series.map(series=>series.samples.length)));
+watch(sampleCount,count=>{sampleIndex.value=Math.max(0,count-1)},{immediate:true});
+let revision=0,disposed=false;
+watch(()=>[props.scene,props.series,props.aparInstances,props.aparEvaluation,props.injectedFaults,sampleIndex.value,clock.value,maximumAge.value,editorIdle.value],async()=>{
+ const token=++revision;if(!editorIdle.value)return;if(!output.value)status.value='Preparing operator display';
+ try{
+  const operations=await readEngineOperations();if(token!==revision||disposed)return;
+  if(!operations.includes('render_operator')){output.value=null;status.value='The current engine provides the engineering graphic. A matching engine update is needed for operator readings.';return}
+  const options={sampleIndex:sampleCount.value?sampleIndex.value:null,currentTimeSeconds:clock.value,staleAfterSeconds:maximumAge.value,aparInstances:props.aparInstances,aparEvaluation:props.aparEvaluation,injectedFaults:props.injectedFaults??[]};
+  const result=await renderOperator(props.scene,props.series,options);
+  await whenEditorIdle();if(token!==revision||disposed)return;output.value=result;status.value='Operator display ready';
+ }catch(error){if(token===revision&&!disposed){output.value=null;status.value=String(error)}}
+},{immediate:true});
+onUnmounted(()=>{disposed=true;revision++});
+const pointReadings=computed(()=>[...new Map((output.value?.readings??[]).map(reading=>[reading.propertyId,reading])).values()]);
+const modelReadings=computed(()=>pointReadings.value.filter(reading=>reading.quality==='model-value'));
+function owners(propertyId:string){return [...new Set(output.value?.readings.filter(reading=>reading.propertyId===propertyId).map(reading=>sourceLabel(reading.symbolId)))].join(', ')}
+const displayedSvg=computed(()=>displayMode.value==='spatial'?spatialOperator(props.scene,props.svg,output.value,props.injectedFaults??[]):displayMode.value==='engineering'?props.svg??'':faultAwareOperatorSvg(output.value?.svg??'',props.injectedFaults??[]));
+function quality(iri:string,fallback:string){return props.injectedFaults?.some(fault=>fault.iri===iri)?'fault-injected':fallback}
+function qualityLabel(iri:string,value:string){return quality(iri,value).replaceAll('-',' ')}
+function qualityTone(iri:string,value:string){const state=quality(iri,value);return state==='good'?'success':state==='fault-injected'?'danger':state==='model-value'?'info':state==='missing'?'neutral':'warning'}
+
+function download(){if(!displayedSvg.value)return;const url=URL.createObjectURL(new Blob([displayedSvg.value],{type:'image/svg+xml'})),anchor=document.createElement('a');anchor.href=url;anchor.download=displayMode.value==='engineering'?'system-graphic.svg':'operator-display.svg';anchor.click();URL.revokeObjectURL(url)}
 </script>
-
 <template>
-  <article class="panel output-panel artifact-panel graphics-panel">
-    <div class="panel-heading"><div><span class="eyebrow">GENERATED P&amp;ID</span><h2>System graphic</h2></div><button class="button secondary" :disabled="!svg" @click="downloadGraphic">Download SVG</button></div>
-    <p class="artifact-provenance">Symbols, routes, and bindings come from the generated scene. Values appear only when a simulation trace matches both property ID and unit.</p>
-    <div v-if="svg" class="generated-svg" role="img" aria-label="Generated process and instrumentation diagram with available bound point values" v-html="renderedSvg"></div>
-    <p v-else class="artifact-empty">The generator did not return an SVG graphic.</p>
-    <section class="binding-section"><h3>Point bindings</h3><div v-if="sampleCount" class="sample-scrubber"><label for="graphic-sample">Simulation sample</label><input id="graphic-sample" v-model.number="sampleIndex" type="range" min="0" :max="sampleCount - 1" step="1"><span>{{ sampleIndex + 1 }} of {{ sampleCount }}</span></div><p v-if="!liveBindings.length" class="artifact-empty">No point bindings were generated.</p><ul v-else class="binding-list"><li v-for="binding in liveBindings" :key="`${binding.propertyId}-${binding.symbolId}`" :data-property-id="binding.propertyId" :data-symbol-id="binding.symbolId"><div><strong>{{ binding.label }}</strong><code>{{ binding.propertyId }}</code><small>On {{ binding.symbolId }}</small></div><div class="binding-reading"><strong>{{ displayValue(binding.value) }}</strong><span>{{ binding.status }}</span><small v-if="binding.timestamp !== undefined">t = {{ binding.timestamp }} s · {{ binding.unitIri }}</small><small v-else>{{ binding.unitIri }}</small></div></li></ul></section>
-    <ul v-if="scene.diagnostics.length" class="artifact-diagnostics"><li v-for="(item, index) in scene.diagnostics" :key="`${item.code}-${index}`"><strong>{{ item.code }}</strong><span>{{ item.message }}</span></li></ul>
-  </article>
+ <article class="panel output-panel artifact-panel graphics-panel"><div class="panel-heading"><div><span class="eyebrow">OPERATIONS AND ENGINEERING</span><h2>System graphic</h2></div><AceButton variant="secondary" :disabled="!displayedSvg" @click="download">Download SVG</AceButton></div>
+ <details class="graphic-description"><summary>About this display <SimulationProgress v-if="simulationRunning" :elapsed="simulationTime"/><span v-else class="display-status">{{status}}</span></summary><p>The model’s physical connections, equipment and sampled values share one spatial display. Select a reading to trace the same Property through every layer.</p></details><p v-if="stale" class="previous-result" role="status">Previous model results are shown while the updated layers run.</p>
+ <div class="display-modes" role="group" aria-label="Graphic view"><AceButton :variant="displayMode==='spatial'?'secondary':'ghost'" :aria-pressed="displayMode==='spatial'" @click="displayMode='spatial'">Spatial HMI</AceButton><AceButton :variant="displayMode==='operator'?'secondary':'ghost'" :aria-pressed="displayMode==='operator'" @click="displayMode='operator'">Reading summary</AceButton><AceButton :variant="displayMode==='engineering'?'secondary':'ghost'" :aria-pressed="displayMode==='engineering'" @click="displayMode='engineering'">Symbols only</AceButton></div>
+ <div class="graphics-tools" role="toolbar" aria-label="Generated graphic controls"><AceButton variant="ghost" size="sm" @click="pan(-180,0)">Scroll left</AceButton><AceButton variant="ghost" size="sm" @click="pan(180,0)">Scroll right</AceButton><AceButton variant="ghost" size="sm" @click="pan(0,-180)">Scroll up</AceButton><AceButton variant="ghost" size="sm" @click="pan(0,180)">Scroll down</AceButton><AceNumberInput aria-label="Generated graphic zoom percent" v-model="zoom" :min="25" :max="250" :step="10" unit="%" placeholder="Fit" /><AceButton variant="secondary" size="sm" @click="zoom=null">Fit graphic</AceButton><AceButton variant="secondary" size="sm" @click="zoom=100">Native size</AceButton></div>
+ <div v-if="displayedSvg" ref="viewport" class="generated-svg" tabindex="0" :style="{'--operator-width':imageWidth}" role="img" :aria-label="displayMode==='engineering'?'Generated process and instrumentation diagram':'Equipment operator display with sampled values'" v-html="displayedSvg"/><p v-else class="artifact-empty">The generator did not return an SVG graphic.</p>
+ <details v-if="modelReadings.length" class="model-value-readings"><summary>Design values read from the model · {{modelReadings.length}}</summary><ul><li v-for="reading in modelReadings" :key="reading.propertyId"><AceButton variant="link" :data-property-id="reading.propertyId" @click="selectSource(reading.propertyId)">{{reading.label}}</AceButton><span>{{reading.formattedValue}} {{reading.unitLabel}}</span><AceBadge tone="info">Model value</AceBadge></li></ul></details>
+ <section class="binding-section"><h3>Point bindings</h3><div v-if="sampleCount" class="sample-scrubber"><label for="graphic-sample">Simulation sample</label><input id="graphic-sample" v-model.number="sampleIndex" type="range" min="0" :max="sampleCount-1" step="1"><span>{{sampleIndex+1}} of {{sampleCount}}</span></div>
+ <details class="sample-clock"><summary>Sample freshness settings</summary><p>Use the same time clock as the supplied trace. Leave values empty to use the model engine’s defaults.</p><div class="clock-fields"><AceField for="graphic-clock" label="Current sample-clock time (seconds)"><AceNumberInput id="graphic-clock" v-model="clock" /></AceField><AceField for="graphic-age" label="Maximum sample age (seconds)"><AceNumberInput id="graphic-age" v-model="maximumAge" /></AceField></div></details>
+ <p v-if="output&&!output.readings.length" class="artifact-empty">No point bindings were generated.</p><ul v-if="output" class="binding-list"><li v-for="reading in pointReadings" :key="`${reading.propertyId}-${reading.symbolId}`" :data-property-id="reading.propertyId" :data-symbol-id="reading.symbolId" :data-quality="quality(reading.propertyId,reading.quality)" @click="selectSource(reading.propertyId)"><div><strong>{{reading.label}}</strong><code>{{reading.propertyId}}</code><small>On {{owners(reading.propertyId)}}</small></div><div class="binding-reading"><strong>{{reading.formattedValue}}<template v-if="reading.unitLabel">{{' '+reading.unitLabel}}</template></strong><AceBadge :tone="qualityTone(reading.propertyId,reading.quality)">{{qualityLabel(reading.propertyId,reading.quality)}}</AceBadge><small v-if="reading.timestamp!==null">t = {{reading.timestamp}} s</small></div></li></ul>
+ </section><ul v-if="output?.diagnostics.length" class="artifact-diagnostics"><li v-for="(diagnostic,index) in output.diagnostics" :key="index"><strong>{{diagnostic.code}}</strong><span>{{diagnostic.message}}</span></li></ul>
+ </article>
 </template>
-
 <style scoped>
-.graphics-panel { grid-column: 1 / -1; }
+.model-value-readings{margin:12px 0;font-size:13px}.model-value-readings summary{cursor:pointer;font-weight:600}.model-value-readings ul{list-style:none;padding:0}.model-value-readings li{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--ace-border);padding:6px}.graphics-panel{grid-column:1/-1}.generated-svg{background:var(--ace-bg-panel);color:var(--ace-text);max-height:700px;overflow:auto}.generated-svg :deep(svg){width:var(--operator-width);max-width:none;max-height:none;height:auto}.graphic-description{font-size:12px;margin:4px 0}.graphic-description summary{cursor:pointer}.graphic-description summary :deep(.simulation-progress){margin-left:8px}.display-status::before{content:" · ";}.panel-heading .eyebrow{margin-bottom:2px;font-size:10px}.panel-heading h2{font-size:18px;margin:4px 0}.graphics-tools{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;align-items:center;margin:12px 0}.graphics-tools>*{flex-shrink:0}.graphics-tools>button:nth-child(-n+4){order:2}.graphics-tools :deep(.ace-number-input){width:210px}.sample-clock{font-size:14px;margin:16px 0}.sample-clock summary{cursor:pointer}.clock-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:12px}.binding-reading{justify-items:end}
 </style>

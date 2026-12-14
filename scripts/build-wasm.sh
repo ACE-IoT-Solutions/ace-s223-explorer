@@ -14,3 +14,5 @@ fi
 # Optimize the browser module as a whole without changing native test profiles.
 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 \
   wasm-pack build crates/s223-wasm --target web --out-dir ../../web/pkg -- --locked
+
+node scripts/record-wasm-build.mjs

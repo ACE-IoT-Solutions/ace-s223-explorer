@@ -1,0 +1,231 @@
+{
+  "generatorSha256": "34c3e1f21a435caa170174305a32e2d0224d2369456e6e351e98ad9d1f751219",
+  "cxfVerifierSha256": "6261cec1d2a746d8d1fa899c4435d7a7aa665608a8feb8a86988f3fa0cc7fd81",
+  "cargoLockSha256": "d19ea843a7ca6cb0c5371b5239556a58e70eee927f7e324c764820070c09e653",
+  "adapters": {
+    "check-generated-conformance.py": "b7b57a67c725ae551998bf9d952b45f32ecdbbdf1eb12d7cb4398bde35d7ed32",
+    "check-buildings-translation.py": "12d5e430b41c042dd6b03edd73bd24594c767135ab6bd11c59eae514e00b5b1b",
+    "reference_topbraid.py": "2014707f67212256b0913abef470a4b21226655b18b88d41c09b5edccfd633e1",
+    "reference_jena.py": "d415e50f68d9253954992547ffa7258592de17dd02cb2ea863cbd3532e62d0e1",
+    "compare_rdf_graphs.py": "e3dea47e47a6eee3665a81bbbbeb063bee3fa0e454920e3747f5cb3eaa5866ea",
+    "compare_shacl_findings.py": "3832c585d11fa624c0b35d1dc9288948840f5a9024c7e5e01349909406aa326c",
+    "rdf_terms.py": "9a73d334f198de0d4e9bd16ac4a906db01c7b1dc625816afea23e838e3ee0f41",
+    "oracle_tools.py": "5ae746fd49436957fb521e3d2a4d15eefbaac9bcdf2ab1ceda0283e69244993f"
+  },
+  "sourceManifests": {
+    "ontology/223p.ttl": "08f80bd6e15052f28cdfd354bdf46ff96e5e1afdba36a4dbed5186fc1ea51c41",
+    "ontology/imports/manifest.json": "c33b0559461926d90e984697d7fb10bc756248419fb0a32591983b17b3af1bfd",
+    "ontology/brick/manifest.json": "f2a70b6334cd3b24b3567675b4751adc80899a5340245912529759a21fdf5e93",
+    "verification/followups/toolchain.json": "54717f5d2ad33b1f0aaf8aae6e86a455e0cccb043f3d1df30a8b197d55865d09"
+  },
+  "externalRuntime": {
+    "toolPathsManifest": {
+      "path": "/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/tool-paths.json",
+      "sha256": "9e1a323af002b3f4db739e8a021f415b4c5e4c4db1732ed11b4b18c778ad1e2e"
+    },
+    "actualFiles": {
+      "openModelicaExecutable": {
+        "path": "/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/openmodelica-mac/bin/omc",
+        "sha256": "bd3325f6d6050e4c528297cea7aacaf2ab0596c57860e1d4b6de1c015ad2c94f"
+      },
+      "buildingsPackage": {
+        "path": "/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/modelica-buildings-d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7/Buildings/package.mo",
+        "sha256": "2f4bd4ebdfa83ec2046e41b54a878e7566cb82e78bb9b079ef99652bec72322e"
+      },
+      "modelicaPackage": {
+        "path": "/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/OpenModelica-ModelicaStandardLibrary-8df0769a9cee6ad04ddfff95faee64cd70f662ec/Modelica/package.mo",
+        "sha256": "8bbac86d43ef8757944d2758ef95f590e6c098fd4e4adb6948cb86c498c1d9d2"
+      },
+      "complexPackage": {
+        "path": "/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/OpenModelica-ModelicaStandardLibrary-8df0769a9cee6ad04ddfff95faee64cd70f662ec/Complex.mo",
+        "sha256": "ab786f2bec2b26e141855466972c012aea3d39f74f709bfa80bb9d10b70862cd"
+      },
+      "modelicaServicesPackage": {
+        "path": "/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/OpenModelica-ModelicaStandardLibrary-8df0769a9cee6ad04ddfff95faee64cd70f662ec/ModelicaServices/package.mo",
+        "sha256": "7b8560cc53f789b19e48467b51b99ee70dfbd6b6431b2d175bcd8fcefdbc30db"
+      }
+    },
+    "pinnedArchives": {
+      "buildings": {
+        "path": "/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/modelica-buildings-d3d8e6f.tar.gz",
+        "sha256": "f49bcf930801691424ce9ec4a923c868f67e3225787afdec528c22af3f1b5dd0",
+        "matchesToolchainPin": true
+      },
+      "modelicaStandardLibrary": {
+        "path": "/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/modelica-standard-library-8df0769a.tar.gz",
+        "sha256": "b2e909388bff6e539d2bf3dca2eb86b12dd094101a4b512943447e283823dd1e",
+        "matchesToolchainPin": true
+      },
+      "openModelica": {
+        "path": "/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/OpenModelica-CLI-rust-1.28-macos-universal.tar.gz",
+        "sha256": "e48426bbd3d9314c86aed4114dd7f6ab7fb339e3524bd40ab79b72d67433943e",
+        "matchesToolchainPin": true
+      }
+    },
+    "scope": "Archive hashes match the toolchain manifest; hashes of the exact configured executable and package files are recorded separately, without claiming member-by-member extraction verification.",
+    "installerSource": {
+      "path": "scripts/fetch-conformance-tools.py",
+      "sha256": "19b5bdd5608def0d2709e9f5e95b7a5aaf1b4725f7237a9d8eb86a261353c05b"
+    }
+  },
+  "externalReceiptReuse": {
+    "sourceDirectory": "verification/followups/third-pass-generated-conformance",
+    "sourceMatrixSha256": "6171056a0bbe2223c5528899cfa63e73d9b58fe683469b8e78f35e9ce9ad971d",
+    "sourceProvenanceSha256": "fcbd888173b866f2c0a2c8170887c5e9a1c2f7b2820d3a3e29d806d936dddf91",
+    "cases": [
+      {
+        "case": "air-handling-system",
+        "originalCase": "verification/followups/third-pass-generated-conformance/air-handling-system",
+        "originalGeneratorSha256": "24f25266d6b7df2492aecae6566f070edff293dc937ec7ffd31ba0738a3d869e",
+        "exactExternalInputSha256": {
+          "s223-asserted.ttl": "2c2573d59fbd90bc900e130fcc3b394b45f8c2b7a902c338ea9ca9538c3cd51e",
+          "brick.ttl": "92a84bf974f9570bf3b2e427e5cfe5a10ca66585de97565ac40d19ba056c805e",
+          "control.jsonld": "34624eb5453c6f0bfa7112c55ebbf1bd3fd1293122b0a650b0bd0d4201e08a3e",
+          "control.mo": "2d67b86e716a88bd783fee48f14e68571863580cc1dd11a869a256413d06b5f8"
+        },
+        "nativeInferenceAndFindingsRecompared": true
+      },
+      {
+        "case": "apar-air-handling-system",
+        "originalCase": "verification/followups/third-pass-generated-conformance/apar-air-handling-system",
+        "originalGeneratorSha256": "24f25266d6b7df2492aecae6566f070edff293dc937ec7ffd31ba0738a3d869e",
+        "exactExternalInputSha256": {
+          "s223-asserted.ttl": "f38a5b1b31cd1846d1f8446ae09544be89bcaed7624bd4edcd1e0e1d90b591fc",
+          "brick.ttl": "45709ff73fb4d35fafdc675809c7e0f22787c891097969a3888fed83bf570668",
+          "control.jsonld": "a9765d33b4a7c314351fe063b1e1451749710d4772e7b992322b816d70795be1",
+          "control.mo": "a940130cdc0bbbae3da91c8b7a2a95cdee3fd935f35b0e625634a41cbd99f648"
+        },
+        "nativeInferenceAndFindingsRecompared": true
+      },
+      {
+        "case": "apar-instrumented-ahu",
+        "originalCase": "verification/followups/third-pass-generated-conformance/apar-instrumented-ahu",
+        "originalGeneratorSha256": "24f25266d6b7df2492aecae6566f070edff293dc937ec7ffd31ba0738a3d869e",
+        "exactExternalInputSha256": {
+          "s223-asserted.ttl": "4e985c152d519af777e9a33c593e55bfacfaefd7edaf7e91e08d5f7beb88bb73",
+          "brick.ttl": "f0327eccf355f716fba7bf3fb56e54514d701c1701b557bd7806af3d672c7343",
+          "control.jsonld": "a9765d33b4a7c314351fe063b1e1451749710d4772e7b992322b816d70795be1",
+          "control.mo": "a940130cdc0bbbae3da91c8b7a2a95cdee3fd935f35b0e625634a41cbd99f648"
+        },
+        "nativeInferenceAndFindingsRecompared": true
+      },
+      {
+        "case": "branched-air-water",
+        "originalCase": "verification/followups/third-pass-generated-conformance/branched-air-water",
+        "originalGeneratorSha256": "24f25266d6b7df2492aecae6566f070edff293dc937ec7ffd31ba0738a3d869e",
+        "exactExternalInputSha256": {
+          "s223-asserted.ttl": "fe944c233be3e80ab1a4e483aac5a42616419391529d00f2b5684f8feb181b65",
+          "brick.ttl": "e7a34a956a40c73b0ec349aeb3e931ea5077b3d84c907a0ed6859001b48b2193",
+          "control.jsonld": "aef31b84306d815573ee34ab1d2d34a0ddf01dbf94484862846bf22736d72076",
+          "control.mo": "895a232d23fbcccdb853980a1b5a29f68f7ad5b4fd9ae168d12000cbee6b2e5a"
+        },
+        "nativeInferenceAndFindingsRecompared": true
+      },
+      {
+        "case": "chilled-water-plant",
+        "originalCase": "verification/followups/third-pass-generated-conformance/chilled-water-plant",
+        "originalGeneratorSha256": "24f25266d6b7df2492aecae6566f070edff293dc937ec7ffd31ba0738a3d869e",
+        "exactExternalInputSha256": {
+          "s223-asserted.ttl": "a9a7227f08db1a08cf9e1ecfbc0255b74f49396e2187ec099cf818508039191a",
+          "brick.ttl": "10c0228e17b54f783e8c0fa41040702c4320e5d1f548577f362e3e0e26e50278"
+        },
+        "nativeInferenceAndFindingsRecompared": true
+      },
+      {
+        "case": "economizer-dual-path",
+        "originalCase": "verification/followups/third-pass-generated-conformance/economizer-dual-path",
+        "originalGeneratorSha256": "24f25266d6b7df2492aecae6566f070edff293dc937ec7ffd31ba0738a3d869e",
+        "exactExternalInputSha256": {
+          "s223-asserted.ttl": "09073bdaa024cfe68aed9327968eea59e00ae0c905f1d6c14feb7890aa7bbcb3",
+          "brick.ttl": "0da9c3653647fc7c2aab69459debc8e3a6e65a578b01690de87926886eb98e27",
+          "control.jsonld": "34624eb5453c6f0bfa7112c55ebbf1bd3fd1293122b0a650b0bd0d4201e08a3e",
+          "control.mo": "2d67b86e716a88bd783fee48f14e68571863580cc1dd11a869a256413d06b5f8"
+        },
+        "nativeInferenceAndFindingsRecompared": true
+      },
+      {
+        "case": "hot-water-plant",
+        "originalCase": "verification/followups/third-pass-generated-conformance/hot-water-plant",
+        "originalGeneratorSha256": "24f25266d6b7df2492aecae6566f070edff293dc937ec7ffd31ba0738a3d869e",
+        "exactExternalInputSha256": {
+          "s223-asserted.ttl": "fbaca45793c49a4fe0e080c38158c26edb73454b8a5fd6bbf4d5a3d281925431",
+          "brick.ttl": "8c1988e1dacf716673f893a59fc2692585ff94b98472611f67eb56697573f900"
+        },
+        "nativeInferenceAndFindingsRecompared": true
+      },
+      {
+        "case": "sequence-economizer",
+        "originalCase": "verification/followups/third-pass-generated-conformance/sequence-economizer",
+        "originalGeneratorSha256": "24f25266d6b7df2492aecae6566f070edff293dc937ec7ffd31ba0738a3d869e",
+        "exactExternalInputSha256": {
+          "s223-asserted.ttl": "3e1d98ed881dcbb35d9380fc5d278ce17fd5ddc3732103c6f64342cfb688de6e",
+          "brick.ttl": "754719b97482d7b6bb54197ea78dc50019eb77a87acf8b79f52baf4c95785dd6",
+          "control.jsonld": "3bfab2c526574530902f2b20b791d7e329c03f57d58fcccb0686c87c4d22f9be",
+          "control.mo": "56d4a3f892b242a1faa5f5af6c8658781c2680b9ed7bb4d388e0f29cc92b4965"
+        },
+        "nativeInferenceAndFindingsRecompared": true
+      },
+      {
+        "case": "sequence-fan-pressure",
+        "originalCase": "verification/followups/third-pass-generated-conformance/sequence-fan-pressure",
+        "originalGeneratorSha256": "24f25266d6b7df2492aecae6566f070edff293dc937ec7ffd31ba0738a3d869e",
+        "exactExternalInputSha256": {
+          "s223-asserted.ttl": "1d578b2912ba96cb6f3086f06b56f4260e74070d8018d2f8ec0f90ebe12d7333",
+          "brick.ttl": "67bff2488dc3416cd093788fdb92cd61f35d16febc10110b388610b54b95b033",
+          "control.jsonld": "7589fe3dadcbf817b389af05a4054b9a266459a38ce09d22afec7237abdc6e78",
+          "control.mo": "ab745c6287fc87cf436fdf3337312975900b9aef52d87f43845ee4d29a393067"
+        },
+        "nativeInferenceAndFindingsRecompared": true
+      },
+      {
+        "case": "sequence-heating-cooling",
+        "originalCase": "verification/followups/third-pass-generated-conformance/sequence-heating-cooling",
+        "originalGeneratorSha256": "24f25266d6b7df2492aecae6566f070edff293dc937ec7ffd31ba0738a3d869e",
+        "exactExternalInputSha256": {
+          "s223-asserted.ttl": "e1ce14ed17e657569a67cd885e27979141ef4ff7a26c354b5d4fc22265a2ff08",
+          "brick.ttl": "71184d4f692f74718366fcdb9ec5d2452916137efbb3ac12bf46f6a70ee97196",
+          "control.jsonld": "29b5e84c686de34cb06792b4f5ebe6d7dd9c64f6aba74584553c6de3c3981889",
+          "control.mo": "79030c307aafb2bdb68dd1eb719f95974893d61fad873c98e4796a650c9ee8c6"
+        },
+        "nativeInferenceAndFindingsRecompared": true
+      },
+      {
+        "case": "sequence-supply-reset",
+        "originalCase": "verification/followups/third-pass-generated-conformance/sequence-supply-reset",
+        "originalGeneratorSha256": "24f25266d6b7df2492aecae6566f070edff293dc937ec7ffd31ba0738a3d869e",
+        "exactExternalInputSha256": {
+          "s223-asserted.ttl": "d1186f0813877a642bf74aa5c038c985808da25dfcbdaca24ef200246895e468",
+          "brick.ttl": "751628653005b2be4ebf50477e816f3498acbb8a8fea603998321b6a19cc4d13",
+          "control.jsonld": "4325a8cbe9335f011826c86d738bed0c9df81194b6dab8f62ce1bb9725ae2c27",
+          "control.mo": "87fbd610d16764fbac48a97361f13086c3c474dcf03bb2802a914b55cca6ef5d"
+        },
+        "nativeInferenceAndFindingsRecompared": true
+      },
+      {
+        "case": "single-duct-vav",
+        "originalCase": "verification/followups/third-pass-generated-conformance/single-duct-vav",
+        "originalGeneratorSha256": "24f25266d6b7df2492aecae6566f070edff293dc937ec7ffd31ba0738a3d869e",
+        "exactExternalInputSha256": {
+          "s223-asserted.ttl": "97bed8fdf8d416a8bebf8126af911aaa7b797fb8687c89213afd90bed0ad2ba7",
+          "brick.ttl": "162135d8a78cfec6e33f27d88bab9aac72185d5fd8b827cc5f3166a34aa38984",
+          "control.jsonld": "34624eb5453c6f0bfa7112c55ebbf1bd3fd1293122b0a650b0bd0d4201e08a3e",
+          "control.mo": "2d67b86e716a88bd783fee48f14e68571863580cc1dd11a869a256413d06b5f8"
+        },
+        "nativeInferenceAndFindingsRecompared": true
+      },
+      {
+        "case": "system-only-air-handler",
+        "originalCase": "verification/followups/third-pass-generated-conformance/system-only-air-handler",
+        "originalGeneratorSha256": "24f25266d6b7df2492aecae6566f070edff293dc937ec7ffd31ba0738a3d869e",
+        "exactExternalInputSha256": {
+          "s223-asserted.ttl": "861286b3ea6a1a73429eb961f17fa05dd796432b998888a60d34dfcea3bd54f9",
+          "brick.ttl": "7971dbe1172cbeb58019daa13736031fa8be1256c789a7ae68d9b46043551b9e",
+          "control.jsonld": "34624eb5453c6f0bfa7112c55ebbf1bd3fd1293122b0a650b0bd0d4201e08a3e",
+          "control.mo": "2d67b86e716a88bd783fee48f14e68571863580cc1dd11a869a256413d06b5f8"
+        },
+        "nativeInferenceAndFindingsRecompared": true
+      }
+    ],
+    "scope": "Only exact external input byte matches; native artifacts and current project inputs are freshly captured. Native inference/report comparisons rerun modulo blank names with exact RDF1.1 terms."
+  }
+}

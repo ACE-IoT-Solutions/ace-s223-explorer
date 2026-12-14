@@ -1,0 +1,24 @@
+[package]
+name = "s223-g36"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+pid-model = { path = "../pid-model" }
+cdl-model = "=0.2.0"
+cxf = { package = "cdl-cxf", version = "=0.2.0" }
+cdl-blocks = "=0.2.0"
+cdl-exec = "=0.2.0"
+cdl-modelica = { path = "../cdl-modelica" }
+s223-rdf = { path = "../s223-rdf" }
+s223-model = { path = "../s223-model" }
+serde.workspace = true
+serde_json.workspace = true
+ts-rs.workspace = true
+
+[dev-dependencies]
+s223-cdl = { path = "../s223-cdl" }
+
+s223-plant-sim = { path = "../s223-plant-sim" }

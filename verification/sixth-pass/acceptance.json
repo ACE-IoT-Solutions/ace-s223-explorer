@@ -1,0 +1,72 @@
+{
+  "status": "47 of 50 follow-ups verified within their stated scopes; three items remain open.",
+  "planTerminology": "Follow-ups to the fifth-pass review, appended under the sixth review pass.",
+  "requirements": {
+    "A32": {
+      "checked": 11,
+      "total": 11
+    },
+    "A33": {
+      "checked": 8,
+      "total": 10
+    },
+    "B28": {
+      "checked": 17,
+      "total": 18
+    },
+    "C17": {
+      "checked": 11,
+      "total": 11
+    }
+  },
+  "openItems": [
+    {
+      "id": "A33.8",
+      "reason": "Publish the later local CDL sampler/PID-reset fixes upstream; the pinned registry release is still 0.2.0."
+    },
+    {
+      "id": "A33.9",
+      "reason": "Human comparison of fault predicates with Addendum p; named conditions and actual simulated-trend checks are implemented."
+    },
+    {
+      "id": "B28.1",
+      "reason": "Default HMI still misses the few-second target: 12.595 seconds in the recorded local run."
+    }
+  ],
+  "checks": {
+    "rustTestsPassed": 567,
+    "rustTestsIgnored": 6,
+    "frontendTestsPassed": 59,
+    "workspaceBrowserScenariosPassed": 13,
+    "workspaceRunScope": "12 passed in full run; final scenario passed in focused rerun after correcting test setup/locators. Original interrupted/failed harness receipts retained.",
+    "learningBrowserScenariosPassed": 5,
+    "requiredWasmCheckPassed": true,
+    "nativeWasmArtifactAndTraceParity": true,
+    "frontendBuildTypeDomainVendorChecksPassed": true,
+    "learningSourceCaptureChecked": true
+  },
+  "defaultWorkspaceTimingSeconds": {
+    "modelVisible": 0.613,
+    "checksComplete": 7.283,
+    "hmi": 12.595,
+    "reading": 32.415
+  },
+  "timingScope": "One local cold run of final c3b WASM; the later prerequisite badge and lab wording edits affect presentation only. Individual runs are not a controlled benchmark. Visible model is distinct from completed checks.",
+  "layoutComparison": {
+    "waterLengthFraction": 0.3629798752908008,
+    "heightFraction": 0.2434944237918215,
+    "areaFraction": 0.2556604491401987
+  },
+  "engine": {
+    "wasmSha256": "c3b354152f7c1516e02f84eb4afd99cc8cb016b4e4d746d4bb22791c09e82a7e",
+    "bytes": 37104843
+  },
+  "nativeCliSha256": "366c1d45f96ee78233d5e8b60ed34a4c4d971759dff67b403016afe7f581738f",
+  "sourceWitnesses": {
+    "defaultProjectSha256": "35fdc885e60bc60429b13ab112c2d2a1b15de2cf6d2817edaf3da7710ada3507",
+    "learningProjectSha256": "590005ba020ada6df4f12a0a38f0b04509da8d3226ac9356fef10990ef01cc1e"
+  },
+  "scope": "Local implementation and verification. No deployment, upstream publication, universal physical/standards conformance, or human practitioner acceptance is asserted.",
+  "frontendBuildScope": "web/b28-build-scope.json",
+  "reviewBrowserCheck": "review-browser.json"
+}

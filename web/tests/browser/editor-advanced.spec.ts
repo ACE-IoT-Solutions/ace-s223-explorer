@@ -4,94 +4,39 @@ import { readFile } from 'node:fs/promises'
 async function readProject(page: Page) {
   await page.getByRole('button', { name: 'Project JSON', exact: true }).click()
   const source = await page.getByRole('textbox', { name: 'Project JSON', exact: true }).inputValue()
-  await page.getByRole('button', { name: 'Close', exact: true }).click()
+  await page.getByRole('button', { name: 'Close dialog', exact: true }).click()
   return JSON.parse(source)
 }
 
-test('author properties, control bindings, zones, routes, drag and undo', async ({ page }) => {
-  await page.goto('./#editor')
-  await expect(page.getByText('Compiler ready', { exact: true }).first()).toBeVisible()
-  await page.getByRole('button', { name: 'New project', exact: true }).click()
-  await page.locator('.catalog-item').filter({ hasText: 'Fan' }).first().click()
-  await page.locator('.catalog-item').filter({ hasText: 'Damper' }).first().click()
-  await page.getByRole('button', { name: 'Fan air-out, air outlet', exact: true }).locator('circle').first().click()
-  await page.getByRole('button', { name: 'Damper air-in, air inlet', exact: true }).locator('circle').first().click()
+test('author properties, typed control bindings, spaces, connections and routes through native operations',async({page})=>{
+ const ready=()=>expect(page.locator('.native-editor-status')).toHaveText('Editor ready');
+ await page.goto('./#editor');await ready();await page.getByRole('button',{name:'New project',exact:true}).click();await ready();
+ for(const name of ['Fan','Damper']){await page.getByRole('searchbox',{name:'Search palette'}).fill(name);await page.locator('.native-palette-list button').filter({has:page.locator('strong').getByText(name,{exact:true})}).click();await ready()}
+ await page.locator('.native-canvas-svg').scrollIntoViewIfNeeded();const from=page.locator('.native-port[data-endpoint-equipment="fan"][data-endpoint-port="air-out"] circle').first(),to=page.locator('.native-port[data-endpoint-equipment="damper"][data-endpoint-port="air-in"] circle').first(),a=(await from.boundingBox())!,b=(await to.boundingBox())!;await page.mouse.move(a.x+a.width/2,a.y+a.height/2);await page.mouse.down();await page.mouse.move(b.x+b.width/2,b.y+b.height/2,{steps:10});await page.mouse.up();await ready();await expect(page.locator('.native-connection')).toHaveCount(1);
+ await page.locator('.model-records button').filter({has:page.locator('strong').getByText('Fan',{exact:true})}).click();const inspector=page.getByRole('complementary',{name:'Selection inspector'});await inspector.getByRole('button',{name:'Add property',exact:true}).click();await ready();const name=inspector.getByRole('textbox',{name:'Name',exact:true});await name.fill('Zone temperature');await name.press('Tab');await ready();const before=await readProject(page),property=before.properties.find((p:{name:string})=>p.name==='Zone temperature');expect(property.owner).toBe('fan');await expect(inspector.getByRole('combobox',{name:'Quantity kind',exact:true})).toBeVisible();await expect(inspector.getByRole('combobox',{name:'Unit',exact:true})).toBeVisible();
+ await page.getByRole('tab',{name:'controls',exact:true}).click();await page.getByRole('searchbox',{name:'Search palette'}).fill('CDL.Reals.PID');await page.locator('.native-palette-list button').filter({has:page.locator('strong').getByText('PID',{exact:true})}).click();await ready();const control=(await readProject(page)).functionBlocks[0];await page.getByRole('button',{name:'Show equipment context',exact:true}).click();await page.locator(`[data-control-function="${control.id}"][data-control-port="u_m"]`).focus();await page.locator(`[data-control-function="${control.id}"][data-control-port="u_m"]`).press('Enter');const picker=page.getByRole('region',{name:'Bind control connector'});await picker.getByRole('button').filter({has:page.locator('strong').getByText('Zone temperature · fan',{exact:true})}).click();await ready();expect((await readProject(page)).functionBlocks[0].bindings).toContainEqual({port:'u_m',property:property.id});await expect(page.locator(`.control-property-binding[data-property="${property.id}"]`)).toHaveCount(1);
+ // Rebind through the actual connector-to-equipment drop path; compatible candidates are native-owned.
+ const connector=page.locator(`[data-control-function="${control.id}"][data-control-port="u_m"]`);await connector.focus();await connector.press('Enter');await picker.getByRole('button',{name:'Remove external binding',exact:true}).click();await ready();await page.locator('.native-canvas-svg').scrollIntoViewIfNeeded();
+ const start=(await connector.locator('rect').boundingBox())!,end=(await page.locator('.native-node[data-target="fan"] .symbol-body').boundingBox())!;for(const box of [start,end])expect(await page.evaluate(box=>!!document.elementFromPoint(box.x+box.width/2,box.y+box.height/2)?.closest('[data-target],[data-control-function]'),box)).toBe(true);await page.mouse.move(start.x+start.width/2,start.y+start.height/2);await page.mouse.down();await page.mouse.move(end.x+end.width/2,end.y+end.height/2,{steps:12});await page.mouse.up();await expect(picker).toContainText('on the selected equipment');await picker.getByRole('button').filter({has:page.locator('strong').getByText('Zone temperature · fan',{exact:true})}).click();await ready();expect((await readProject(page)).functionBlocks[0].bindings).toContainEqual({port:'u_m',property:property.id});await expect(page.locator(`.control-property-binding[data-property="${property.id}"]`)).toHaveCount(1);
 
-  await page.locator('.equipment-card[data-target="fan"] .equipment-card-button').click()
-  await page.getByRole('button', { name: '+ Add property', exact: true }).click()
-  await page.getByRole('textbox', { name: 'Name', exact: true }).last().fill('Zone temperature'); await page.getByRole('textbox', { name: 'Name', exact: true }).last().press('Tab')
-  await page.getByRole('textbox', { name: 'Quantity kind', exact: true }).last().fill('http://qudt.org/vocab/quantitykind/Temperature'); await page.getByRole('textbox', { name: 'Quantity kind', exact: true }).last().press('Tab')
-  await page.getByRole('textbox', { name: 'Unit', exact: true }).last().fill('http://qudt.org/vocab/unit/DEG_C'); await page.getByRole('textbox', { name: 'Unit', exact: true }).last().press('Tab')
-  const controls = page.getByRole('combobox', { name: 'Add control function' })
-  await expect(controls.locator('option')).toHaveCount(2, { timeout: 10000 })
-  await controls.selectOption({ index: 1 })
-  let semantic = await readProject(page)
-  expect(semantic.functionBlocks[0].bindings).toHaveLength(3)
-  expect(new Set(semantic.functionBlocks[0].bindings.map((binding: { property: string }) => binding.property)).size).toBe(3)
-  const outputBinding = semantic.functionBlocks[0].bindings.find((binding: { port: string }) => binding.port === 'y')
-  const outputProperty = semantic.properties.find((property: { id: string }) => property.id === outputBinding.property)
-  expect(semantic.equipment.find((item: { id: string }) => item.id === outputProperty.owner).template).toBe('control-valve')
-  await page.getByLabel('Observed property').selectOption(semantic.properties.find((property: { name: string }) => property.name === 'Zone temperature').id)
-  await page.getByRole('button', { name: '+ Add sensor binding', exact: true }).click()
-  semantic = await readProject(page)
-  expect(semantic.sensors).toHaveLength(1)
-
-  await page.getByRole('button', { name: '+ Add zone', exact: true }).click()
-  await page.getByRole('textbox', { name: 'Zone name', exact: true }).fill('North zone'); await page.getByRole('textbox', { name: 'Zone name', exact: true }).press('Tab')
-  await expect(page.getByRole('combobox', { name: 'Enclosed DomainSpace' })).toHaveValue(/zone-air-space/)
-  let doc = await readProject(page)
-  expect(doc.zones[0]).toMatchObject({ name: 'North zone' })
-  expect(doc.equipment.some((item: { id: string; template: string }) => item.id === doc.zones[0].airSpace && item.template === 'zone-air-space')).toBe(true)
-  expect(doc.properties.some((item: { name: string }) => item.name === 'Zone temperature')).toBe(true)
-
-  const connection = page.locator('.connection[data-target^="connection-fan-damper"]')
-  await connection.focus(); await connection.press('Enter')
-  await expect(page.locator('.inspector')).toContainText('Directed connection')
-  await page.getByRole('button', { name: '+ Add waypoint', exact: true }).click()
-  const x = page.getByRole('spinbutton', { name: 'Point 1 X', exact: true })
-  await x.fill('355'); await x.press('Tab')
-  doc = await readProject(page)
-  expect(doc.connections[0].route[0].x).toBe(355)
-
-  const card = page.locator('.equipment-card[data-target="fan"]')
-  const before = await readProject(page)
-  const box = await card.boundingBox()
-  if (!box) throw new Error('Fan card was not visible')
-  await page.mouse.move(box.x + 45, box.y + 40)
-  await page.mouse.down(); await page.mouse.move(box.x + 105, box.y + 80, { steps: 5 }); await page.mouse.up()
-  await expect.poll(async () => (await readProject(page)).equipment.find((item: { id: string }) => item.id === 'fan').layout.x).not.toBe(before.equipment.find((item: { id: string }) => item.id === 'fan').layout.x)
-  const moved = await readProject(page)
-  await page.getByRole('button', { name: 'Undo' }).click()
-  expect((await readProject(page)).equipment.find((item: { id: string }) => item.id === 'fan').layout).toEqual(before.equipment.find((item: { id: string }) => item.id === 'fan').layout)
-  expect(moved.equipment.length).toBe(4)
-
-  await page.getByRole('button', { name: 'Undo' }).click()
-  const view = page.locator('.diagram-world')
-  const initialTransform = await view.getAttribute('transform')
-  const diagramBox = await page.locator('.diagram').boundingBox()
-  if (!diagramBox) throw new Error('Diagram was not visible')
-  await page.mouse.move(diagramBox.x + 10, diagramBox.y + 10)
-  await page.mouse.down(); await page.mouse.move(diagramBox.x + 45, diagramBox.y + 36, { steps: 3 }); await page.mouse.up()
-  await expect.poll(() => view.getAttribute('transform')).not.toBe(initialTransform)
-  await page.locator('.diagram').dispatchEvent('wheel', { deltaY: -100 })
-  await expect(page.locator('.zoom-value')).not.toHaveText('100%')
-  await page.getByRole('button', { name: 'Fit diagram' }).click()
-  await expect(view).toHaveAttribute('transform', 'translate(0 0) scale(1)')
-})
+ await page.getByRole('button',{name:'Add PhysicalSpace',exact:true}).click();await ready();const withSpace=await readProject(page);expect(withSpace.zones).toHaveLength(1);expect(withSpace.equipment.some((e:{id:string})=>e.id===withSpace.zones[0].airSpace)).toBe(true);
+ await page.getByRole('button',{name:'System diagram',exact:true}).click();await page.locator('.native-connection').focus();await page.locator('.native-connection').press('Enter');await inspector.getByRole('button',{name:'Add waypoint',exact:true}).click();await ready();const routed=await readProject(page);expect(routed.connections[0].route).toHaveLength(1);await page.locator('.native-connection').focus();await page.locator('.native-connection').press('Delete');await ready();expect((await readProject(page)).connections).toHaveLength(0);await page.getByRole('button',{name:'Undo',exact:true}).click();await ready();expect((await readProject(page)).connections).toEqual(routed.connections);
+ const world=page.locator('.native-world'),initial=await world.getAttribute('transform');await page.getByRole('button',{name:'Pan left',exact:true}).click();await expect(world).not.toHaveAttribute('transform',initial!);await page.getByRole('button',{name:'Zoom in',exact:true}).click();await page.getByRole('button',{name:'Fit model',exact:true}).click();const fits=await page.locator('.native-canvas-svg').evaluate(svg=>{const viewport=svg.getBoundingClientRect();return [...svg.querySelectorAll('.native-node')].every(node=>{const b=node.getBoundingClientRect();return b.left>=viewport.left&&b.right<=viewport.right&&b.top>=viewport.top&&b.bottom<=viewport.bottom})});expect(fits).toBe(true);
+});
 
 test('uneditable Turtle remains visible and downloadable as a read-only graph', async ({ page }) => {
   await page.goto('./#editor')
   await expect(page.getByText('Compiler ready', { exact: true }).first()).toBeVisible()
-  await page.getByRole('button', { name: 'Import Turtle', exact: true }).click()
+  await page.getByRole('button', { name: 'Import RDF', exact: true }).click()
   const turtle = '@prefix ex: <urn:example:> .\nex:opaque ex:customPredicate "keep this graph" .\n'
-  await page.getByRole('textbox', { name: 'Turtle source', exact: true }).fill(turtle)
-  await page.getByRole('button', { name: 'Import graph', exact: true }).click()
+  await page.getByRole('textbox', { name: 'Turtle or TriG source', exact: true }).fill(turtle)
+  await page.getByRole('button', { name: 'Import source', exact: true }).click()
   await expect(page.getByRole('region', { name: 'Preserved RDF graph' })).toBeVisible()
-  await expect(page.getByRole('textbox', { name: 'Preserved Turtle graph', exact: true })).toHaveValue(/keep this graph/)
+  await expect(page.getByRole('textbox', { name: 'Preserved RDF dataset', exact: true })).toHaveValue(/keep this graph/)
   await expect(page.getByRole('button', { name: 'Compile model', exact: true })).toBeDisabled()
   await page.getByRole('button', { name: 'Validate RDF', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'No supported S223 model found', exact: true })).toBeVisible()
-  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download Turtle', exact: true }).click()])
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download S223 Turtle', exact: true }).click()])
   expect(download.suggestedFilename()).toBe('imported-graph.ttl')
   const path = await download.path()
   expect(path).not.toBeNull()
@@ -100,39 +45,38 @@ test('uneditable Turtle remains visible and downloadable as a read-only graph', 
   expect(exported).toContain('customPredicate')
   await page.reload()
   await expect(page.getByRole('region', { name: 'Preserved RDF graph' })).toBeVisible()
-  await expect(page.getByRole('textbox', { name: 'Preserved Turtle graph', exact: true })).toHaveValue(/keep this graph/)
+  await expect(page.getByRole('textbox', { name: 'Preserved RDF dataset', exact: true })).toHaveValue(/keep this graph/)
   await expect(page.getByRole('button', { name: 'Compile model', exact: true })).toBeDisabled()
   await page.getByRole('button', { name: 'Return to editor', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Compile model', exact: true })).toBeEnabled()
 })
 
 
-test('compiled Turtle reimports as the editable project model', async ({ page }) => {
+test('compiled editable TriG dataset reimports without losing physical or control authoring data', async ({ page }) => {
   await page.goto('./#editor')
   await expect(page.getByText('Compiler ready', { exact: true }).first()).toBeVisible()
-  await page.getByRole('button', { name: 'View output', exact: true }).click()
-  const turtle = await page.locator('.output-modal pre').textContent()
-  expect(turtle).toContain('supply-temp')
-  await page.getByRole('button', { name: 'Close', exact: true }).click()
-  await page.getByRole('button', { name: 'New project', exact: true }).click()
-  await page.getByRole('button', { name: 'Import Turtle', exact: true }).click()
-  await page.getByRole('textbox', { name: 'Turtle source', exact: true }).fill(turtle ?? '')
-  await page.getByRole('button', { name: 'Import graph', exact: true }).click()
+  // Use the real import normalizer once so optional nulls and record ordering
+  // are compared in the same native serialization, without a TS model normalizer.
+  await page.getByRole('button',{name:'Project JSON',exact:true}).click()
+  await page.getByRole('button',{name:'Import JSON',exact:true}).click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(page.getByText('Compiler ready',{exact:true}).first()).toBeVisible()
+  const before=await readProject(page)
+  const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Export editable dataset (.trig)',exact:true}).click()])
+  expect(download.suggestedFilename()).toBe('reference-vav.trig')
+  const path=await download.path();const dataset=await readFile(path!,'utf8')
+  expect(dataset).toContain('sourceProject')
+  await page.getByRole('button',{name:'New project',exact:true}).click()
+  await expect.poll(async()=>(await readProject(page)).equipment.length).toBe(0)
+  await page.getByRole('button',{name:'Import RDF',exact:true}).click()
+  await page.getByRole('textbox',{name:'Turtle or TriG source',exact:true}).fill(dataset)
+  await page.getByRole('button',{name:'Import source',exact:true}).click()
   await expect(page.locator('.workspace')).toBeVisible()
-  const restored = await readProject(page)
-  expect(restored.equipment.length).toBeGreaterThan(0)
-  expect(restored.properties.some((item: { id: string }) => item.id === 'supply-temp')).toBe(true)
-  expect(restored.sensors.length).toBeGreaterThan(0)
-  expect(restored.functionBlocks.length).toBeGreaterThan(0)
-  await expect(page.getByRole('region', { name: 'Preserved RDF graph' })).toHaveCount(0)
-  await page.getByRole('button', { name: 'Brick view', exact: true }).click()
-  const firstBrickSource = page.locator('.brick-source').first()
-  await expect(firstBrickSource).toBeVisible({ timeout: 10000 })
-  const sourceId = await firstBrickSource.locator('code').textContent()
-  await firstBrickSource.click()
-  const focusedId = sourceId?.split(':').at(-1)
-  const focusedSelector = restored.systems?.some((system: { id: string }) => system.id === focusedId) ? `.system-frame[data-system-id="${focusedId}"]` : restored.equipment.some((item: { containedIn?: string }) => item.containedIn === focusedId) ? `.assembly-frame[data-equipment-id="${focusedId}"]` : `.equipment-card[data-target="${focusedId}"]`
-  await expect(page.locator(focusedSelector)).toHaveClass(/selected/)
+  const restored=await readProject(page)
+  for(const key of ['equipment','connections','properties','sensors','functionBlocks','zones'])expect(restored[key],key).toEqual(before[key])
+  expect(restored.functionWires??[]).toEqual(before.functionWires??[])
+  await expect(page.getByRole('region',{name:'Preserved RDF graph'})).toHaveCount(0)
+  await expect(page.getByRole('heading',{name:'Conforms to checked shapes',exact:true})).toBeVisible()
 })
 
 
@@ -140,9 +84,9 @@ test('readonly RDF runs official semantic constraints and exports the report', a
   await page.goto('./#editor')
   await expect(page.getByText('Compiler ready', { exact: true }).first()).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Conforms to checked shapes', exact: true })).toBeVisible()
-  await page.getByRole('button', { name: 'Import Turtle', exact: true }).click()
-  await page.getByRole('textbox', { name: 'Turtle source', exact: true }).fill('@prefix s223: <http://data.ashrae.org/standard223#> . <urn:test:missing-ports> a s223:AirHandlingUnit .')
-  await page.getByRole('button', { name: 'Import graph', exact: true }).click()
+  await page.getByRole('button', { name: 'Import RDF', exact: true }).click()
+  await page.getByRole('textbox', { name: 'Turtle or TriG source', exact: true }).fill('@prefix s223: <http://data.ashrae.org/standard223#> . <urn:test:missing-ports> a s223:AirHandlingUnit ; s223:hasConnectionPoint <urn:test:ambiguous-port> . <urn:test:ambiguous-port> a s223:InletConnectionPoint ; s223:hasMedium s223:Fluid-Air, s223:Fluid-Water .')
+  await page.getByRole('button', { name: 'Import source', exact: true }).click()
   await page.getByRole('button', { name: 'Validate RDF', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Validation findings', exact: true })).toBeVisible()
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'SHACL report', exact: true }).click()])
@@ -150,5 +94,5 @@ test('readonly RDF runs official semantic constraints and exports the report', a
   const report = await readFile(path!, 'utf8')
   expect(report).toContain('ValidationResult')
   expect(report).toContain('urn:test:missing-ports')
-  await expect(page.getByRole('textbox', { name: 'Preserved Turtle graph', exact: true })).toHaveValue(/missing-ports/)
+  await expect(page.getByRole('textbox', { name: 'Preserved RDF dataset', exact: true })).toHaveValue(/missing-ports/)
 })

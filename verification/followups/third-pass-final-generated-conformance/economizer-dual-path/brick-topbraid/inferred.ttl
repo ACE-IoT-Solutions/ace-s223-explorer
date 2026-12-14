@@ -1,0 +1,291 @@
+<https://brickschema.org/schema/BrickTag#Mixed>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:mixed-temperature> .
+
+<https://brickschema.org/schema/BrickTag#Handler>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:ahu> .
+
+<https://brickschema.org/schema/BrickTag#AHU>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:ahu> .
+
+<https://brickschema.org/schema/BrickTag#Handling>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:ahu> .
+
+<https://brickschema.org/schema/BrickTag#Terminal>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:vav> .
+
+<https://brickschema.org/schema/BrickTag#Pump>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:chw-pump> .
+
+<https://brickschema.org/schema/BrickTag#Position>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:cooling-valve-command> .
+
+<urn:pid:economizer-dual-path:entity:mixed-temperature>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Sensor> , <https://brickschema.org/schema/BrickTag#Air> , <https://brickschema.org/schema/BrickTag#Mixed> , <https://brickschema.org/schema/BrickTag#Temperature>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:economizer-dual-path:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:economizer-dual-path:entity:ahu> .
+
+<https://brickschema.org/schema/BrickTag#Supply>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:supply-temp-setpoint> , <urn:pid:economizer-dual-path:entity:supply-temp> .
+
+<urn:pid:economizer-dual-path:entity:zone-1>
+        <https://brickschema.org/schema/Brick#hasPart>
+                <urn:pid:economizer-dual-path:entity:zone-air-space> .
+
+<urn:pid:economizer-dual-path:entity:cooling-valve-command>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/DimensionlessRatio>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Position> , <https://brickschema.org/schema/BrickTag#Valve> , <https://brickschema.org/schema/BrickTag#Command> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:economizer-dual-path:entity:valve>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:economizer-dual-path:entity:valve> .
+
+<https://brickschema.org/schema/BrickTag#HX>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:coil> .
+
+<https://brickschema.org/schema/BrickTag#System>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:system> .
+
+<urn:pid:economizer-dual-path:system>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Collection> , <https://brickschema.org/schema/BrickTag#System> .
+
+<urn:pid:economizer-dual-path:entity:filter>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Filter> , <https://brickschema.org/schema/BrickTag#Equipment> , <https://brickschema.org/schema/BrickTag#HVAC>;
+        <https://brickschema.org/schema/Brick#isPartOf>
+                <urn:pid:economizer-dual-path:entity:ahu> .
+
+<https://brickschema.org/schema/BrickTag#Outside>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:outdoor-temperature> .
+
+<urn:pid:economizer-dual-path:entity:vav-damper>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Equipment> , <https://brickschema.org/schema/BrickTag#HVAC> , <https://brickschema.org/schema/BrickTag#Damper>;
+        <https://brickschema.org/schema/Brick#isPartOf>
+                <urn:pid:economizer-dual-path:entity:vav> .
+
+<urn:pid:economizer-dual-path:entity:relief-damper>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Equipment> , <https://brickschema.org/schema/BrickTag#Damper> , <https://brickschema.org/schema/BrickTag#HVAC>;
+        <https://brickschema.org/schema/Brick#isPartOf>
+                <urn:pid:economizer-dual-path:entity:ahu> .
+
+<https://brickschema.org/schema/BrickTag#Volume>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:vav> .
+
+<urn:pid:economizer-dual-path:entity:supply-temp-setpoint>
+        a       <https://brickschema.org/schema/Brick#Discharge_Air_Temperature_Setpoint>;
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Supply> , <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Setpoint> , <https://brickschema.org/schema/BrickTag#Air> , <https://brickschema.org/schema/BrickTag#Discharge> , <https://brickschema.org/schema/BrickTag#Temperature>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:economizer-dual-path:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:economizer-dual-path:entity:ahu> .
+
+<https://brickschema.org/schema/BrickTag#Fan>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:fan> .
+
+<https://brickschema.org/schema/BrickTag#Sensor>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:outdoor-temperature> , <urn:pid:economizer-dual-path:entity:return-temperature> , <urn:pid:economizer-dual-path:entity:supply-temp> , <urn:pid:economizer-dual-path:entity:mixed-temperature> .
+
+<https://brickschema.org/schema/BrickTag#Variable>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:vav> .
+
+<https://brickschema.org/schema/BrickTag#Exchanger>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:coil> .
+
+<urn:pid:economizer-dual-path:entity:zone-air-space>
+        <https://brickschema.org/schema/Brick#isFedBy>
+                <urn:pid:economizer-dual-path:entity:vav>;
+        <https://brickschema.org/schema/Brick#isPartOf>
+                <urn:pid:economizer-dual-path:entity:zone-1>;
+        <https://w3id.org/rec#feeds>    <urn:pid:economizer-dual-path:entity:ahu>;
+        <https://w3id.org/rec#isFedBy>  <urn:pid:economizer-dual-path:entity:vav> .
+
+<urn:pid:economizer-dual-path:entity:return-temperature>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Air> , <https://brickschema.org/schema/BrickTag#Sensor> , <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Temperature> , <https://brickschema.org/schema/BrickTag#Return>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:economizer-dual-path:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:economizer-dual-path:entity:ahu> .
+
+<https://brickschema.org/schema/BrickTag#Filter>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:filter> .
+
+<urn:pid:economizer-dual-path:entity:return-air-damper>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Equipment> , <https://brickschema.org/schema/BrickTag#Damper> , <https://brickschema.org/schema/BrickTag#HVAC>;
+        <https://brickschema.org/schema/Brick#isPartOf>
+                <urn:pid:economizer-dual-path:entity:ahu> .
+
+<urn:pid:economizer-dual-path:entity:supply-temp>
+        a       <https://brickschema.org/schema/Brick#Discharge_Air_Temperature_Sensor>;
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Sensor> , <https://brickschema.org/schema/BrickTag#Discharge> , <https://brickschema.org/schema/BrickTag#Temperature> , <https://brickschema.org/schema/BrickTag#Supply> , <https://brickschema.org/schema/BrickTag#Air>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:economizer-dual-path:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:economizer-dual-path:entity:ahu> .
+
+<urn:pid:economizer-dual-path:entity:outdoor-temperature>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Air> , <https://brickschema.org/schema/BrickTag#Sensor> , <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Temperature> , <https://brickschema.org/schema/BrickTag#Outside>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:economizer-dual-path:entity:ahu>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:economizer-dual-path:entity:ahu> .
+
+<https://brickschema.org/schema/BrickTag#HVAC>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:filter> , <urn:pid:economizer-dual-path:entity:ahu> , <urn:pid:economizer-dual-path:entity:outdoor-air-damper> , <urn:pid:economizer-dual-path:entity:vav-damper> , <urn:pid:economizer-dual-path:entity:vav> , <urn:pid:economizer-dual-path:entity:coil> , <urn:pid:economizer-dual-path:entity:fan> , <urn:pid:economizer-dual-path:entity:chw-pump> , <urn:pid:economizer-dual-path:entity:relief-damper> , <urn:pid:economizer-dual-path:entity:return-air-damper> .
+
+<urn:pid:economizer-dual-path:entity:chw-pump>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Equipment> , <https://brickschema.org/schema/BrickTag#HVAC> , <https://brickschema.org/schema/BrickTag#Pump> .
+
+<https://brickschema.org/schema/BrickTag#Temperature>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:outdoor-temperature> , <urn:pid:economizer-dual-path:entity:return-temperature> , <urn:pid:economizer-dual-path:entity:supply-temp> , <urn:pid:economizer-dual-path:entity:supply-temp-setpoint> , <urn:pid:economizer-dual-path:entity:mixed-temperature> .
+
+<https://brickschema.org/schema/BrickTag#Point>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:mixed-temperature> , <urn:pid:economizer-dual-path:entity:supply-temp-setpoint> , <urn:pid:economizer-dual-path:entity:cooling-valve-command> , <urn:pid:economizer-dual-path:entity:outdoor-temperature> , <urn:pid:economizer-dual-path:entity:supply-temp> , <urn:pid:economizer-dual-path:entity:return-temperature> .
+
+<https://brickschema.org/schema/BrickTag#Return>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:return-temperature> .
+
+<https://brickschema.org/schema/BrickTag#Unit>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:vav> , <urn:pid:economizer-dual-path:entity:ahu> .
+
+<https://brickschema.org/schema/BrickTag#Equipment>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:ahu> , <urn:pid:economizer-dual-path:entity:return-air-damper> , <urn:pid:economizer-dual-path:entity:chw-pump> , <urn:pid:economizer-dual-path:entity:valve> , <urn:pid:economizer-dual-path:entity:outdoor-air-damper> , <urn:pid:economizer-dual-path:entity:fan> , <urn:pid:economizer-dual-path:entity:relief-damper> , <urn:pid:economizer-dual-path:entity:coil> , <urn:pid:economizer-dual-path:entity:filter> , <urn:pid:economizer-dual-path:entity:vav> , <urn:pid:economizer-dual-path:entity:vav-damper> .
+
+<https://brickschema.org/schema/BrickTag#Setpoint>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:supply-temp-setpoint> .
+
+<urn:pid:economizer-dual-path:entity:vav>
+        a                               <https://brickschema.org/schema/Brick#Variable_Air_Volume_Box>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Terminal> , <https://brickschema.org/schema/BrickTag#Unit> , <https://brickschema.org/schema/BrickTag#VAV> , <https://brickschema.org/schema/BrickTag#Volume> , <https://brickschema.org/schema/BrickTag#HVAC> , <https://brickschema.org/schema/BrickTag#Equipment> , <https://brickschema.org/schema/BrickTag#Box> , <https://brickschema.org/schema/BrickTag#Variable>;
+        <https://brickschema.org/schema/Brick#isFedBy>
+                <urn:pid:economizer-dual-path:entity:ahu>;
+        <https://w3id.org/rec#feeds>    <urn:pid:economizer-dual-path:entity:zone-air-space>;
+        <https://w3id.org/rec#isFedBy>  <urn:pid:economizer-dual-path:entity:ahu> .
+
+<https://brickschema.org/schema/BrickTag#Command>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:cooling-valve-command> .
+
+<https://brickschema.org/schema/BrickTag#Heat>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:coil> .
+
+<urn:pid:economizer-dual-path:entity:outdoor-air-damper>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Damper> , <https://brickschema.org/schema/BrickTag#HVAC> , <https://brickschema.org/schema/BrickTag#Equipment>;
+        <https://brickschema.org/schema/Brick#isPartOf>
+                <urn:pid:economizer-dual-path:entity:ahu> .
+
+<urn:pid:economizer-dual-path:entity:fan>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Equipment> , <https://brickschema.org/schema/BrickTag#Fan> , <https://brickschema.org/schema/BrickTag#HVAC>;
+        <https://brickschema.org/schema/Brick#isPartOf>
+                <urn:pid:economizer-dual-path:entity:ahu> .
+
+<https://brickschema.org/schema/BrickTag#Air>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:mixed-temperature> , <urn:pid:economizer-dual-path:entity:supply-temp-setpoint> , <urn:pid:economizer-dual-path:entity:ahu> , <urn:pid:economizer-dual-path:entity:outdoor-temperature> , <urn:pid:economizer-dual-path:entity:return-temperature> , <urn:pid:economizer-dual-path:entity:supply-temp> .
+
+<urn:pid:economizer-dual-path:entity:coil>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Heat> , <https://brickschema.org/schema/BrickTag#Cool> , <https://brickschema.org/schema/BrickTag#Coil> , <https://brickschema.org/schema/BrickTag#HVAC> , <https://brickschema.org/schema/BrickTag#Exchanger> , <https://brickschema.org/schema/BrickTag#HX> , <https://brickschema.org/schema/BrickTag#Equipment>;
+        <https://brickschema.org/schema/Brick#isPartOf>
+                <urn:pid:economizer-dual-path:entity:ahu> .
+
+<https://brickschema.org/schema/BrickTag#Collection>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:system> .
+
+<https://brickschema.org/schema/BrickTag#Box>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:vav> .
+
+<https://brickschema.org/schema/BrickTag#Valve>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:valve> , <urn:pid:economizer-dual-path:entity:cooling-valve-command> .
+
+<https://brickschema.org/schema/BrickTag#Coil>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:coil> .
+
+<https://brickschema.org/schema/BrickTag#VAV>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:vav> .
+
+<urn:pid:economizer-dual-path:entity:ahu>
+        a                               <https://brickschema.org/schema/Brick#Air_Handler_Unit> , <https://brickschema.org/schema/Brick#Air_Handling_Unit>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Handling> , <https://brickschema.org/schema/BrickTag#AHU> , <https://brickschema.org/schema/BrickTag#Handler> , <https://brickschema.org/schema/BrickTag#Unit> , <https://brickschema.org/schema/BrickTag#Air> , <https://brickschema.org/schema/BrickTag#HVAC> , <https://brickschema.org/schema/BrickTag#Equipment>;
+        <https://brickschema.org/schema/Brick#isFedBy>
+                <urn:pid:economizer-dual-path:entity:zone-air-space>;
+        <https://w3id.org/rec#feeds>    <urn:pid:economizer-dual-path:entity:vav>;
+        <https://w3id.org/rec#hasPoint>
+                <urn:pid:economizer-dual-path:entity:supply-temp-setpoint> , <urn:pid:economizer-dual-path:entity:return-temperature> , <urn:pid:economizer-dual-path:entity:supply-temp> , <urn:pid:economizer-dual-path:entity:outdoor-temperature> , <urn:pid:economizer-dual-path:entity:mixed-temperature>;
+        <https://w3id.org/rec#isFedBy>  <urn:pid:economizer-dual-path:entity:zone-air-space> .
+
+<urn:pid:economizer-dual-path:entity:valve>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Valve> , <https://brickschema.org/schema/BrickTag#Equipment>;
+        <https://brickschema.org/schema/Brick#isPartOf>
+                <urn:pid:economizer-dual-path:entity:ahu>;
+        <https://w3id.org/rec#hasPoint>
+                <urn:pid:economizer-dual-path:entity:cooling-valve-command> .
+
+<https://brickschema.org/schema/BrickTag#Cool>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:coil> .
+
+<https://brickschema.org/schema/BrickTag#Discharge>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:supply-temp> , <urn:pid:economizer-dual-path:entity:supply-temp-setpoint> .
+
+<https://brickschema.org/schema/BrickTag#Damper>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:economizer-dual-path:entity:return-air-damper> , <urn:pid:economizer-dual-path:entity:relief-damper> , <urn:pid:economizer-dual-path:entity:outdoor-air-damper> , <urn:pid:economizer-dual-path:entity:vav-damper> .

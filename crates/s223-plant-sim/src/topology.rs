@@ -3,7 +3,9 @@ use std::collections::BTreeMap;
 
 mod graph;
 mod network;
-pub(crate) use network::{derive_network, resolve_measurement_node, solve_flows};
+pub(crate) use network::{
+    derive_network, resolve_measurement_node, resolve_observation_node, solve_flows,
+};
 
 /// Flowing medium represented by a physical network edge.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
@@ -18,9 +20,22 @@ pub(crate) struct NetworkNode {
     pub id: String,
     pub medium: FlowMedium,
     pub template: String,
+    pub service: String,
+    pub prescribed_water_c: Option<f64>,
+    /// Exact valued Property selected together with the prescribed water temperature.
+    pub prescribed_water_property: Option<String>,
     pub volume_m3: Option<f64>,
     pub boundary_role: Option<String>,
     pub boundary_roles: Vec<String>,
+}
+
+impl NetworkNode {
+    /// The model value actually used by the water boundary, before request overrides.
+    pub fn model_water_temperature(&self) -> Option<f64> {
+        (self.medium == FlowMedium::Water && self.template == "pump")
+            .then_some(self.prescribed_water_c)
+            .flatten()
+    }
 }
 
 /// A directed connection between canonical physical nodes.

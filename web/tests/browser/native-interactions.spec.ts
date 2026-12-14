@@ -1,0 +1,14 @@
+import {expect,test,type Page} from '@playwright/test';
+async function document(page:Page){await page.getByRole('button',{name:'Project JSON',exact:true}).click();const value=JSON.parse(await page.getByRole('textbox',{name:'Project JSON',exact:true}).inputValue());await page.getByRole('button',{name:'Close dialog',exact:true}).click();return value}
+
+test('palette drag places the actual native recipe at transformed drop coordinates with one undo',async({page})=>{
+ await page.goto('./#editor');await expect(page.locator('.native-editor-status')).toHaveText('Editor ready');await page.getByRole('button',{name:'New project',exact:true}).click();await expect(page.locator('.native-node')).toHaveCount(0);
+ await page.getByRole('button',{name:'Fit model',exact:true}).click();await page.getByRole('spinbutton',{name:'Zoom percent',exact:true}).fill('180');await page.getByRole('spinbutton',{name:'Zoom percent',exact:true}).press('Enter');await page.getByRole('button',{name:'Pan left',exact:true}).click();
+ const canvas=page.locator('.native-canvas-svg'),rect=(await canvas.boundingBox())!,position={x:rect.width*.55,y:rect.height*.4};
+ const expected=await page.locator('.native-world').evaluate((element:SVGGElement,point)=>{const result=new DOMPoint(point.x,point.y).matrixTransform(element.getScreenCTM()!.inverse());return{x:result.x,y:result.y}},{x:rect.x+position.x,y:rect.y+position.y});
+ await canvas.evaluate(svg=>svg.addEventListener('drop',event=>{const world=svg.querySelector<SVGGElement>('.native-world')!;const point=new DOMPoint(event.clientX,event.clientY).matrixTransform(world.getScreenCTM()!.inverse());(svg as SVGSVGElement).dataset.dropPoint=JSON.stringify({x:point.x,y:point.y})},{once:true}));
+ await page.getByRole('searchbox',{name:'Search palette',exact:true}).fill('Fan');const fan=page.locator('.palette-item').filter({has:page.locator('strong').getByText('Fan',{exact:true})});await expect(fan).toHaveAttribute('draggable','true');await fan.dragTo(canvas,{targetPosition:position});
+ await expect(page.locator('.native-node[data-target="fan"]')).toBeVisible();const created=await document(page);expect(created.equipment).toHaveLength(1);const drop=JSON.parse((await canvas.getAttribute('data-drop-point'))!);expect(Math.abs(drop.x-expected.x)).toBeLessThan(1);expect(Math.abs(drop.y-expected.y)).toBeLessThan(1);expect(created.equipment[0].layout.x).toBeCloseTo(drop.x,5);expect(created.equipment[0].layout.y).toBeCloseTo(drop.y,5);
+ await page.getByRole('button',{name:'Undo',exact:true}).click();await expect(page.locator('.native-node')).toHaveCount(0);expect((await document(page)).equipment).toHaveLength(0);
+ await page.getByRole('button',{name:'Redo',exact:true}).click();await expect(page.locator('.native-node[data-target="fan"]')).toBeVisible();expect((await document(page)).equipment[0].layout).toEqual(created.equipment[0].layout);
+});

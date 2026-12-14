@@ -119,6 +119,7 @@ pub(super) fn summarize(
         .filter_map(|n| {
             if boundary_flow_key_missing(&assumptions, n)
                 && prescribed_temperature(n, request).is_none()
+                && !boundary_by_node.contains_key(&qualified(n.medium, &n.id))
             {
                 return None;
             }
@@ -208,8 +209,27 @@ pub(super) fn summarize(
     let return_h = sum_for(&transport.enthalpy_out, &zones);
     let supply_h = sum_for(&transport.enthalpy_in, &zones);
     let exhaust_h = sum_for(&transport.boundary_enthalpy_out, &zones);
-    let mixed_air = if outdoor_mass + return_mass > 0.0 {
-        (outdoor_h + return_h) / ((outdoor_mass + return_mass) * CP_AIR)
+    // Zone return may still include a relief fraction which never recirculates.
+    // Use actual incoming transport at each first outdoor/return mixing junction,
+    // rather than adding the entire zone return to outdoor mass a second time.
+    let mut first_mixers = BTreeMap::new();
+    for source in &outdoor {
+        let nearest = mixers
+            .iter()
+            .filter_map(|m| distance(&network, FlowMedium::Air, &source.id, &m.id))
+            .min();
+        if let Some(nearest) = nearest {
+            for mixer in &mixers {
+                if distance(&network, FlowMedium::Air, &source.id, &mixer.id) == Some(nearest) {
+                    first_mixers.insert(&mixer.id, *mixer);
+                }
+            }
+        }
+    }
+    let first_mixers = first_mixers.into_values().collect::<Vec<_>>();
+    let mixed_mass = sum_for(&transport.mass_in, &first_mixers);
+    let mixed_air = if mixed_mass > 0.0 {
+        sum_for(&transport.enthalpy_in, &first_mixers) / (mixed_mass * CP_AIR)
     } else {
         0.0
     };
@@ -276,35 +296,19 @@ pub(super) fn summarize(
         .equipment
         .iter()
         .find(|e| e.id == zone_space_id)
-        .and_then(|e| {
-            e.ports
-                .iter()
-                .find(|p| p.boundary_role.as_deref() == Some("exhaust-air"))
-        })
+        .and_then(|e| e.ports.iter().find(|p| p.air_role() == Some("exhaust-air")))
         .map(|p| p.id.clone())
         .unwrap_or_default();
     let boundary_leaf = |role: &str| -> String {
-        let declared = project
-            .systems
+        let declared = network
+            .nodes
             .iter()
-            .flatten()
-            .flat_map(|system| {
-                system
-                    .boundary_connection_points
-                    .iter()
-                    .filter_map(|endpoint| {
-                        let port = project
-                            .equipment
-                            .iter()
-                            .find(|equipment| equipment.id == endpoint.equipment)?
-                            .ports
-                            .iter()
-                            .find(|port| port.id == endpoint.port)?;
-                        (port.boundary_role.as_deref() == Some(role))
-                            .then(|| mapped_component(project, &endpoint.equipment, &endpoint.port))
-                            .flatten()
-                    })
+            .filter(|node| {
+                node.medium == FlowMedium::Air
+                    && node.template != "domain-space"
+                    && node.boundary_roles.iter().any(|r| r == role)
             })
+            .map(|node| node.id.clone())
             .collect::<std::collections::BTreeSet<_>>();
         if !declared.is_empty() {
             return if declared.len() == 1 {
@@ -317,7 +321,7 @@ pub(super) fn summarize(
             .and_then(|ahu| {
                 ahu.ports
                     .iter()
-                    .find(|p| p.boundary_role.as_deref() == Some(role))
+                    .find(|p| p.air_role() == Some(role))
                     .and_then(|p| mapped_component(project, &ahu.id, &p.id))
             })
             .unwrap_or_default()
@@ -336,7 +340,10 @@ pub(super) fn summarize(
     let water_coil_count = network
         .nodes
         .iter()
-        .filter(|node| node.medium == FlowMedium::Water && node.template == "water-coil")
+        .filter(|node| {
+            node.medium == FlowMedium::Water
+                && ["water-coil", "cooling-coil", "heating-coil"].contains(&node.template.as_str())
+        })
         .count();
     let air_summary_label = network
         .nodes
@@ -371,6 +378,7 @@ pub(super) fn summarize(
         .to_string()
     });
     let result = SimulationResult {
+        diagnostics: vec![],
         air_summary_label,
         water_summary_label,
         control_summary_label,
@@ -385,6 +393,7 @@ pub(super) fn summarize(
         boundary_flows,
         energy_balance_residual_j: air_residual,
         property_metadata: metadata,
+        paired_trends: vec![],
         node_balances,
         boundary_exchanges,
         air_path: network

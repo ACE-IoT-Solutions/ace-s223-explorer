@@ -1,0 +1,49 @@
+
+Running 2 tests using 1 worker
+
+(node:21651) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/browser/sixth-workspace.spec.ts:57:1 › charts, APAR and Brick select the same model Property and RDF remains available (16.6s)
+(node:21699) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 tests/browser/sixth-workspace.spec.ts:108:1 › a readable equipment rename and reheat deletion update generated control and Undo restores it (55.4s)
+
+
+  1) tests/browser/sixth-workspace.spec.ts:57:1 › charts, APAR and Brick select the same model Property and RDF remains available 
+
+    Error: expect(locator).toBeInViewport() failed
+
+    Locator:  locator('#layer-panel-brick .brick-diagram-svg').locator('.brick-point-row[data-source="urn:pid:apar-instrumented-ahu:entity:supply-temp"]')
+    Expected: in viewport
+    Received: viewport ratio 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeInViewport" locator('#layer-panel-brick .brick-diagram-svg').locator('.brick-point-row[data-source="urn:pid:apar-instrumented-ahu:entity:supply-temp"]') with timeout 5000ms
+      - waiting for locator('#layer-panel-brick .brick-diagram-svg').locator('.brick-point-row[data-source="urn:pid:apar-instrumented-ahu:entity:supply-temp"]')
+        14 × locator resolved to <g tabindex="0" role="button" data-v-6af4d6b4="" class="brick-point-row" aria-label="Point Supply air temperature" data-source="urn:pid:apar-instrumented-ahu:entity:supply-temp">…</g>
+           - unexpected value "viewport ratio 0"
+
+
+      60 |  await trends.getByRole('button',{name:'Supply air temperature',exact:true}).first().click();await expect(page.locator('.native-source')).toHaveText(iri,{timeout:60000});
+      61 |  await page.getByRole('tab',{name:/^Analytics/}).click();const apar=page.getByRole('article',{name:'AHU performance assessment'});await expect(apar).toBeVisible({timeout:120000});await apar.getByText('Points read from the model',{exact:true}).click();await apar.locator(`[data-property-id="${iri}"]`).click();await expect(page.locator('.native-source')).toHaveText(iri);
+    > 62 |  await page.getByRole('tab',{name:/^Brick/}).click();const brick=page.locator('#layer-panel-brick .brick-diagram-svg');await expect(brick).toBeVisible({timeout:120000});const point=brick.locator(`.brick-point-row[data-source="${iri}"]`);await expect(point).toBeVisible();await expect(point).toBeInViewport();await point.focus();await point.press('Enter');await expect(page.locator('.native-source')).toHaveText(iri);
+         |                                                                                                                                                                                                                                                                                                    ^
+      63 |  await page.getByRole('tab',{name:/^RDF/}).click();await expect(page.locator('#layer-panel-rdf')).toContainText('Compiled S223 dataset');await expect(page.locator('#layer-panel-rdf')).toContainText('supply-temp');
+      64 |  await page.screenshot({path:info.outputPath('same-property-rdf-lineage.png')});
+      65 | });
+        at /Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser/sixth-workspace.spec.ts:62:292
+
+    Error Context: ../verification/performance-followup/browser/sixth-workspace-charts-APA-80696-y-and-RDF-remains-available/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../verification/performance-followup/browser/sixth-workspace-charts-APA-80696-y-and-RDF-remains-available/trace.zip
+    Usage:
+
+        npx playwright show-trace ../verification/performance-followup/browser/sixth-workspace-charts-APA-80696-y-and-RDF-remains-available/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/sixth-workspace.spec.ts:57:1 › charts, APAR and Brick select the same model Property and RDF remains available 
+  1 passed (1.2m)

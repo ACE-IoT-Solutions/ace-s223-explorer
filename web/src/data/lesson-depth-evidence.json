@@ -1,0 +1,24 @@
+{
+  "lesson-2-medium-composition": {
+    "caption": "Selected pinned-model triples, with normalized prefixes: a 15% glycol solution has constituent Property records with a volume-fraction basis.",
+    "code": "@prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .\n@prefix qudt: <http://qudt.org/schema/qudt/> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n@prefix unit: <http://qudt.org/vocab/unit/> .\n\ns223:GlycolSolution-15Percent s223:composedOf [ a s223:QuantifiableProperty ;\n            s223:hasValue 85.0 ;\n            s223:ofConstituent s223:Constituent-H2O ;\n            qudt:hasQuantityKind quantitykind:VolumeFraction ;\n            qudt:hasUnit unit:PERCENT ],\n        [ a s223:QuantifiableProperty ;\n            s223:hasValue 15.0 ;\n            s223:ofConstituent s223:Constituent-Glycol ;\n            qudt:hasQuantityKind quantitykind:VolumeFraction ;\n            qudt:hasUnit unit:PERCENT ] .",
+    "sourcePath": "ontology/223p.ttl"
+  },
+  "lesson-4-dataset-example": {
+    "caption": "Illustrative partial TriG dataset: the building assertions and drawing metadata occupy different graphs. This is not a complete conforming installation model.",
+    "code": "@prefix ex: <urn:lesson:dataset:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n\n# Default graph: building-model assertions.\n{ ex:ahu a s223:AirHandlingUnit ; s223:contains ex:fan . }\n\n# Named graph: illustrative application metadata, not S223 vocabulary.\nex:drawing { ex:ahu ex:labelPositionX 80 . }",
+    "sourcePath": "verification/c13-third-pass/model-and-drawing.trig",
+    "format": "trig"
+  },
+  "lesson-5-aspect-example": {
+    "caption": "Illustrative property pattern: hasAspect qualifies a setpoint, while hasSetpoint links the measured property to that distinct desired-value property. Fragment only, not a complete model.",
+    "code": "@prefix ex: <urn:lesson:property:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n@prefix qudt: <http://qudt.org/schema/qudt/> .\n@prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .\n@prefix unit: <http://qudt.org/vocab/unit/> .\n\nex:temperature a s223:QuantifiableObservableProperty ;\n    qudt:hasQuantityKind quantitykind:Temperature ;\n    qudt:hasUnit unit:DEG_C ;\n    s223:hasSetpoint ex:desiredTemperature .\nex:desiredTemperature a s223:QuantifiableProperty ;\n    s223:hasAspect s223:Aspect-Setpoint ;\n    qudt:hasQuantityKind quantitykind:Temperature ;\n    qudt:hasUnit unit:DEG_C ;\n    s223:hasValue 13.0 .",
+    "sourcePath": "verification/c13-third-pass/property-aspect.ttl"
+  },
+  "lesson-8-temperature-query": {
+    "caption": "Executable teaching query over emitted instrumented-AHU assertions/inferred additions plus the pinned class hierarchy. It selects temperature observations and exact locations; it is a candidate-binding query, not the complete APAR binder or a fault expression.",
+    "code": "PREFIX s223: <http://data.ashrae.org/standard223#>\nPREFIX qudt: <http://qudt.org/schema/qudt/>\nPREFIX quantitykind: <http://qudt.org/vocab/quantitykind/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?ahu ?sensor ?property ?location\nWHERE {\n  ?ahu a s223:AirHandlingUnit ; s223:contains ?sensor .\n  ?sensor a/rdfs:subClassOf* s223:Sensor ;\n          s223:observes ?property ;\n          s223:hasObservationLocation ?location .\n  ?location s223:hasProperty ?property .\n  ?property qudt:hasQuantityKind quantitykind:Temperature .\n}\nORDER BY ?ahu ?location ?sensor",
+    "sourcePath": "verification/c13-third-pass/temperature-observations.rq",
+    "format": "sparql"
+  }
+}

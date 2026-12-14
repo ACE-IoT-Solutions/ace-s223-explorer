@@ -101,3 +101,16 @@ test('delivery requires readable matching acknowledgement and never trusts opaqu
     assert.equal((await deliverResult(url, payload, (async () => { throw new Error('Must not send'); }) as typeof fetch)).status, 'unconfirmed');
   }
 });
+
+test('anonymous local rounds need no email or consent and cannot transfer to remote collection', async () => {
+ const {localParticipant,filterQuestions}=await import('../src/lib/quiz');
+ const participant=localParticipant();assert.equal(participant.email,'');assert.equal(participant.consentAt,null);
+ assert.equal(participantMatches(participant,null,notice),true);assert.equal(participantMatches(participant,endpoint,notice),false);
+ const filtered=filterQuestions(bank,{lessonId:'lesson-9',topic:'layers'});assert.ok(filtered.length>0);
+ const progress=emptyProgress();progress.round=startRound(bank,progress,participant,9,'anonymous-local-round',now(1),()=>.5,{lessonId:'lesson-9',topic:'layers'});
+ assert.deepEqual(new Set(progress.round.questionIds),new Set(filtered.map(question=>question.id)));
+ assert.ok(restoreProgress(JSON.stringify(progress),bank,null,notice).round);
+ assert.equal(restoreProgress(JSON.stringify(progress),bank,endpoint,notice).round,null);
+ for(const question of filtered){progress.round.index=filtered.findIndex(item=>item.id===question.id);recordAnswer(progress,bank,question.correctIndex,now(2))}
+ completeRound(progress,bank,now(3));assert.throws(()=>resultPayload(progress.round!,bank,'https://example.test/#quiz'),/Anonymous/);
+});

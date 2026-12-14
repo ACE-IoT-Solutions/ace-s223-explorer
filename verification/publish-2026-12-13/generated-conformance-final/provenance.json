@@ -1,0 +1,71 @@
+{
+  "generatorSha256": "3a58d0d312a730a20adebdbae733a74ab4716f249535375cb59466c3e6552b87",
+  "cxfVerifierSha256": "04ce77a8dd2c8144def2a086e5e637fda296fb9e42c205225d7ca6508e52d93a",
+  "cargoLockSha256": "79cebedd5bf56fb599e1171f1b560102cb7535f349a0f97038adc00e5b016ca8",
+  "adapters": {
+    "check-generated-conformance.py": "b7b57a67c725ae551998bf9d952b45f32ecdbbdf1eb12d7cb4398bde35d7ed32",
+    "check-buildings-translation.py": "12d5e430b41c042dd6b03edd73bd24594c767135ab6bd11c59eae514e00b5b1b",
+    "reference_topbraid.py": "2014707f67212256b0913abef470a4b21226655b18b88d41c09b5edccfd633e1",
+    "reference_jena.py": "d415e50f68d9253954992547ffa7258592de17dd02cb2ea863cbd3532e62d0e1",
+    "compare_rdf_graphs.py": "e3dea47e47a6eee3665a81bbbbeb063bee3fa0e454920e3747f5cb3eaa5866ea",
+    "compare_shacl_findings.py": "3832c585d11fa624c0b35d1dc9288948840f5a9024c7e5e01349909406aa326c",
+    "rdf_terms.py": "9a73d334f198de0d4e9bd16ac4a906db01c7b1dc625816afea23e838e3ee0f41",
+    "oracle_tools.py": "5ae746fd49436957fb521e3d2a4d15eefbaac9bcdf2ab1ceda0283e69244993f"
+  },
+  "sourceManifests": {
+    "ontology/223p.ttl": "08f80bd6e15052f28cdfd354bdf46ff96e5e1afdba36a4dbed5186fc1ea51c41",
+    "ontology/imports/manifest.json": "c33b0559461926d90e984697d7fb10bc756248419fb0a32591983b17b3af1bfd",
+    "ontology/brick/manifest.json": "f2a70b6334cd3b24b3567675b4751adc80899a5340245912529759a21fdf5e93",
+    "verification/followups/toolchain.json": "54717f5d2ad33b1f0aaf8aae6e86a455e0cccb043f3d1df30a8b197d55865d09"
+  },
+  "externalRuntime": {
+    "toolPathsManifest": {
+      "path": "/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/tool-paths.json",
+      "sha256": "9e1a323af002b3f4db739e8a021f415b4c5e4c4db1732ed11b4b18c778ad1e2e"
+    },
+    "actualFiles": {
+      "openModelicaExecutable": {
+        "path": "/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/openmodelica-mac/bin/omc",
+        "sha256": "bd3325f6d6050e4c528297cea7aacaf2ab0596c57860e1d4b6de1c015ad2c94f"
+      },
+      "buildingsPackage": {
+        "path": "/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/modelica-buildings-d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7/Buildings/package.mo",
+        "sha256": "2f4bd4ebdfa83ec2046e41b54a878e7566cb82e78bb9b079ef99652bec72322e"
+      },
+      "modelicaPackage": {
+        "path": "/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/OpenModelica-ModelicaStandardLibrary-8df0769a9cee6ad04ddfff95faee64cd70f662ec/Modelica/package.mo",
+        "sha256": "8bbac86d43ef8757944d2758ef95f590e6c098fd4e4adb6948cb86c498c1d9d2"
+      },
+      "complexPackage": {
+        "path": "/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/OpenModelica-ModelicaStandardLibrary-8df0769a9cee6ad04ddfff95faee64cd70f662ec/Complex.mo",
+        "sha256": "ab786f2bec2b26e141855466972c012aea3d39f74f709bfa80bb9d10b70862cd"
+      },
+      "modelicaServicesPackage": {
+        "path": "/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/OpenModelica-ModelicaStandardLibrary-8df0769a9cee6ad04ddfff95faee64cd70f662ec/ModelicaServices/package.mo",
+        "sha256": "7b8560cc53f789b19e48467b51b99ee70dfbd6b6431b2d175bcd8fcefdbc30db"
+      }
+    },
+    "pinnedArchives": {
+      "buildings": {
+        "path": "/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/modelica-buildings-d3d8e6f.tar.gz",
+        "sha256": "f49bcf930801691424ce9ec4a923c868f67e3225787afdec528c22af3f1b5dd0",
+        "matchesToolchainPin": true
+      },
+      "modelicaStandardLibrary": {
+        "path": "/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/modelica-standard-library-8df0769a.tar.gz",
+        "sha256": "b2e909388bff6e539d2bf3dca2eb86b12dd094101a4b512943447e283823dd1e",
+        "matchesToolchainPin": true
+      },
+      "openModelica": {
+        "path": "/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/OpenModelica-CLI-rust-1.28-macos-universal.tar.gz",
+        "sha256": "e48426bbd3d9314c86aed4114dd7f6ab7fb339e3524bd40ab79b72d67433943e",
+        "matchesToolchainPin": true
+      }
+    },
+    "scope": "Archive hashes match the toolchain manifest; hashes of the exact configured executable and package files are recorded separately, without claiming member-by-member extraction verification.",
+    "installerSource": {
+      "path": "scripts/fetch-conformance-tools.py",
+      "sha256": "19b5bdd5608def0d2709e9f5e95b7a5aaf1b4725f7237a9d8eb86a261353c05b"
+    }
+  }
+}

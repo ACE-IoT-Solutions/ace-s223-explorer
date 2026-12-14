@@ -4,80 +4,72 @@ use pid_model::{Diagnostic, ProjectDocument, Severity};
 use s223_rdf::{Graph, QueryResults, RdfTerm};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
+mod binding_metadata;
+mod bindings;
+mod glyphs;
+mod model;
+pub use model::*;
 mod groups;
+mod layout;
+mod layout_graph;
+mod layout_pipeline;
+mod layout_place;
+mod layout_systems;
+mod measurement;
+mod measurement_equipment;
+mod measurement_svg;
+mod medium_cues;
+mod operator;
+mod operator_equipment;
+mod operator_spatial;
+mod operator_svg;
+mod operator_text;
+mod operator_types;
+mod operator_values;
+mod ports;
+mod ports_compound;
+mod quality;
+mod route_requests;
+mod routes;
+mod routes_optimization;
+mod svg;
 pub use groups::{BoundaryAnchor, FrameKind, SystemFrame};
-/// Scene coordinate used by symbols and route vertices.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
-#[serde(rename_all = "camelCase")]
-pub struct Point {
-    #[doc = "Horizontal position."]
-    pub x: f64,
-    #[doc = "Vertical position."]
-    pub y: f64,
+pub use operator::{render_operator, render_operator_with_faults};
+pub use operator_types::*;
+pub use svg::{escape_svg, to_svg};
+/// Independently generate topology, layout and symbols from inferred S223.
+/// The compatibility hints argument is ignored; editor coordinates are not diagram input.
+pub fn generate_graph(
+    graph: &Graph,
+    _hints: Option<&ProjectDocument>,
+) -> Result<Scene, Vec<Diagnostic>> {
+    let projection = pid_model::project_graph(graph, None)?;
+    let mut scene = layout_pipeline::generate(&projection.graph, &projection.document)?;
+    scene.diagnostics.extend(projection.diagnostics.clone());
+    let mut value = serde_json::to_value(scene)
+        .map_err(|e| vec![d("GraphicsSerialization", e.to_string(), vec![])])?;
+    projection.restore_json(&mut value);
+    serde_json::from_value(value)
+        .map_err(|e| vec![d("GraphicsSerialization", e.to_string(), vec![])])
 }
-/// Equipment symbol supported by this renderer.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
-#[serde(rename_all = "camelCase")]
-pub struct Symbol {
-    #[doc = "RDF resource id."]
-    pub id: String,
-    #[doc = "Local S223 class name."]
-    pub kind: String,
-    #[doc = "Human readable label."]
-    pub label: String,
-    #[doc = "Horizontal coordinate."]
-    pub x: f64,
-    #[doc = "Vertical coordinate."]
-    pub y: f64,
+/// Compatibility entry point; all scene semantics and placement still derive from RDF.
+pub fn generate(graph: &Graph, _project: &ProjectDocument) -> Result<Scene, Vec<Diagnostic>> {
+    generate_graph(graph, None)
 }
-/// Routed graph connection.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
-#[serde(rename_all = "camelCase")]
-pub struct Line {
-    #[doc = "S223 connection id."]
-    pub id: String,
-    #[doc = "Source symbol."]
-    pub from: String,
-    #[doc = "Destination symbol."]
-    pub to: String,
-    #[doc = "Route geometry."]
-    pub path: Vec<Point>,
-}
-/// Semantic property shown on a symbol.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
-#[serde(rename_all = "camelCase")]
-pub struct PointBinding {
-    #[doc = "Property resource."]
-    pub property_id: String,
-    #[doc = "Bound equipment or logical System resource."]
-    pub symbol_id: String,
-    #[doc = "Display label."]
-    pub label: String,
-    #[doc = "QUDT unit IRI."]
-    pub unit_iri: String,
-}
-/// Complete renderer-neutral scene.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
-#[serde(rename_all = "camelCase")]
-pub struct Scene {
-    /// Graph-derived logical System assembly frames.
-    pub groups: Vec<SystemFrame>,
-    #[doc = "Scene width."]
-    pub width: f64,
-    #[doc = "Scene height."]
-    pub height: f64,
-    #[doc = "Renderable symbols."]
-    pub symbols: Vec<Symbol>,
-    #[doc = "Connections."]
-    pub lines: Vec<Line>,
-    #[doc = "Property bindings."]
-    pub bindings: Vec<PointBinding>,
-    #[doc = "Focusable diagnostics."]
-    pub diagnostics: Vec<Diagnostic>,
-}
-/// Generate scene from RDF resources, using project layout/route hints.
-pub fn generate(graph: &Graph, project: &ProjectDocument) -> Result<Scene, Vec<Diagnostic>> {
+fn generate_scene(
+    graph: &Graph,
+    project: &ProjectDocument,
+    independent: bool,
+) -> Result<Scene, Vec<Diagnostic>> {
+    let application = graph
+        .application_union()
+        .map_err(|e| vec![d("ApplicationMetadata", e.to_string(), vec![])])?;
+    let graph = &application;
     let mut symbols = Vec::new();
+    let instrument_labels = pid_model::instrument_labels(project);
+    let catalog = s223_model::equipment_catalog();
+    let classes: std::collections::BTreeSet<_> =
+        catalog.iter().map(|t| t.s223_class.as_str()).collect();
     let query = format!(
         "SELECT ?s ?type WHERE {{ ?s a ?type . FILTER(STRSTARTS(STR(?type), \"{}\")) }}",
         s223_rdf::S223_NS
@@ -99,20 +91,7 @@ pub fn generate(graph: &Graph, project: &ProjectDocument) -> Result<Scene, Vec<D
             .strip_prefix(s223_rdf::S223_NS)
             .unwrap_or("Unknown")
             .to_string();
-        if !matches!(
-            kind.as_str(),
-            "AirHandlingUnit"
-                | "Fan"
-                | "Damper"
-                | "Coil"
-                | "TwoWayValve"
-                | "Filter"
-                | "Pump"
-                | "SingleDuctTerminal"
-                | "Junction"
-                | "DomainSpace"
-                | "TemperatureSensor"
-        ) {
+        if !classes.contains(kind.as_str()) {
             continue;
         }
         if let Some(e) = project
@@ -120,7 +99,28 @@ pub fn generate(graph: &Graph, project: &ProjectDocument) -> Result<Scene, Vec<D
             .iter()
             .find(|e| id == format!("urn:pid:{}:entity:{}", project.project.id, e.id))
         {
+            let expected = catalog
+                .iter()
+                .find(|t| t.id == e.template)
+                .expect("known template")
+                .s223_class
+                .clone();
+            if expected != kind {
+                if !s223_model::class_is_a(&expected, &kind)
+                    && !s223_model::class_is_a(&kind, &expected)
+                {
+                    return Err(vec![d(
+                        "GraphicsSymbolClass",
+                        "Resource has multiple unrelated supported symbol classes".into(),
+                        vec![e.id.clone()],
+                    )]);
+                }
+                continue;
+            }
             symbols.push(Symbol {
+                controller_loops: instrument_labels.controllers.get(&e.id).cloned(),
+                instrument_tag: instrument_labels.sensors.get(&e.id).map(|i| i.1.clone()),
+                measurement_code: instrument_labels.sensors.get(&e.id).map(|i| i.0.clone()),
                 id,
                 kind,
                 label: e.name.clone(),
@@ -144,9 +144,9 @@ pub fn generate(graph: &Graph, project: &ProjectDocument) -> Result<Scene, Vec<D
             )]);
         }
     }
-    let groups = groups::frames(graph, &symbols)?;
+    let groups = groups::frames(graph, &symbols, independent)?;
     let mut lines = Vec::new();
-    let edge_query = format!("SELECT ?c ?a ?b ?ownerA ?ownerB (EXISTS {{ ?a a <{ns}OutletConnectionPoint> }} AS ?outA) (EXISTS {{ ?b a <{ns}OutletConnectionPoint> }} AS ?outB) WHERE {{ ?c a <{ns}Connection> ; <{ns}connectsAt> ?a, ?b . FILTER(?a != ?b) ?ownerA <{ns}hasConnectionPoint> ?mappedA . ?mappedA <{ns}mapsTo>* ?a . FILTER NOT EXISTS {{ ?deeperA <{ns}mapsTo>+ ?mappedA . ?deeperOwnerA <{ns}hasConnectionPoint> ?deeperA . }} ?ownerB <{ns}hasConnectionPoint> ?mappedB . ?mappedB <{ns}mapsTo>* ?b . FILTER NOT EXISTS {{ ?deeperB <{ns}mapsTo>+ ?mappedB . ?deeperOwnerB <{ns}hasConnectionPoint> ?deeperB . }} FILTER(?ownerA != ?ownerB) }}", ns=s223_rdf::S223_NS);
+    let edge_query = format!("SELECT ?c ?a ?b ?ownerA ?ownerB ?mappedA ?mappedB ?medium (EXISTS {{ ?rolePointA <{ns}mapsTo>* ?a . {{ ?rolePointA <{ns}hasRole> <{ns}Role-Condenser> }} UNION {{ ?roleOwnerA <{ns}hasConnectionPoint> ?rolePointA ; <{ns}hasRole> <{ns}Role-Condenser> }} }} AS ?condenserA) (EXISTS {{ ?rolePointB <{ns}mapsTo>* ?b . {{ ?rolePointB <{ns}hasRole> <{ns}Role-Condenser> }} UNION {{ ?roleOwnerB <{ns}hasConnectionPoint> ?rolePointB ; <{ns}hasRole> <{ns}Role-Condenser> }} }} AS ?condenserB) (EXISTS {{ ?a a <{ns}OutletConnectionPoint> }} AS ?outA) (EXISTS {{ ?b a <{ns}OutletConnectionPoint> }} AS ?outB) WHERE {{ ?c a <{ns}Connection> ; <{ns}connectsAt> ?a, ?b . OPTIONAL {{ ?c <{ns}hasMedium> ?medium }} FILTER(?a != ?b) ?ownerA <{ns}hasConnectionPoint> ?mappedA . ?mappedA <{ns}mapsTo>* ?a . FILTER NOT EXISTS {{ ?deeperA <{ns}mapsTo>+ ?mappedA . ?deeperOwnerA <{ns}hasConnectionPoint> ?deeperA . }} ?ownerB <{ns}hasConnectionPoint> ?mappedB . ?mappedB <{ns}mapsTo>* ?b . FILTER NOT EXISTS {{ ?deeperB <{ns}mapsTo>+ ?mappedB . ?deeperOwnerB <{ns}hasConnectionPoint> ?deeperB . }} FILTER(?mappedA != ?mappedB) }} ORDER BY STR(?c) STR(?mappedA) STR(?mappedB) STR(?a) STR(?b)", ns=s223_rdf::S223_NS);
     let QueryResults::Solutions(edges) = graph
         .query(&edge_query)
         .map_err(|e| vec![d("GraphicsQueryFailed", e.to_string(), vec![])])?
@@ -167,13 +167,22 @@ pub fn generate(graph: &Graph, project: &ProjectDocument) -> Result<Scene, Vec<D
             matches!(row.get("outA"), Some(RdfTerm::Literal(value)) if value.value() == "true");
         let out_b =
             matches!(row.get("outB"), Some(RdfTerm::Literal(value)) if value.value() == "true");
-        let forward = out_a && !out_b || out_a == out_b && first <= second;
+        let forward = out_a && !out_b
+            || out_a == out_b
+                && (&first, iri(&row[1].to_string())) <= (&second, iri(&row[2].to_string()));
         let (from, to) = if forward {
             (first, second)
         } else {
             (second, first)
         };
-        if !seen.insert((id.clone(), from.clone(), to.clone())) {
+        let physical_a = iri(&row.get("mappedA").unwrap().to_string());
+        let physical_b = iri(&row.get("mappedB").unwrap().to_string());
+        let physical = if forward {
+            (physical_a, physical_b)
+        } else {
+            (physical_b, physical_a)
+        };
+        if !seen.insert((id.clone(), physical.0, physical.1)) {
             continue;
         }
         let (Some(a), Some(b)) = (
@@ -228,91 +237,36 @@ pub fn generate(graph: &Graph, project: &ProjectDocument) -> Result<Scene, Vec<D
             ]);
         }
         path.push(end);
-        lines.push(Line { id, from, to, path });
+        let condenser = ["condenserA", "condenserB"].iter().any(
+            |key| matches!(row.get(*key), Some(RdfTerm::Literal(value)) if value.value() == "true"),
+        );
+        let roles = if condenser {
+            vec!["Role-Condenser"]
+        } else {
+            vec![]
+        };
+        lines.push(Line {
+            directed: out_a != out_b,
+            line_class: pid_model::editor::line_conventions::line_class_with_roles(
+                row.get("medium").map(|t| iri(&t.to_string())).as_deref(),
+                &roles,
+            )
+            .into(),
+            medium_iri: row.get("medium").map(|t| iri(&t.to_string())),
+            id,
+            from,
+            to,
+            path,
+            from_connection_point_id: Some(iri(&from_cp.to_string())),
+            to_connection_point_id: Some(iri(&to_cp.to_string())),
+        });
     }
     lines.sort_by(|a, b| {
         a.id.cmp(&b.id)
             .then(a.from.cmp(&b.from))
             .then(a.to.cmp(&b.to))
     });
-    let binding_query = format!(
-        "SELECT ?owner ?p ?unit WHERE {{ ?owner <{ns}hasProperty> ?p . OPTIONAL {{ ?p <http://qudt.org/schema/qudt/hasUnit> ?unit . }} }}",
-        ns = s223_rdf::S223_NS
-    );
-    let QueryResults::Solutions(properties) = graph
-        .query(&binding_query)
-        .map_err(|e| vec![d("GraphicsQueryFailed", e.to_string(), vec![])])?
-    else {
-        return Err(vec![d(
-            "GraphicsQueryFailed",
-            "Expected property rows".into(),
-            vec![],
-        )]);
-    };
-    let mut bindings = Vec::new();
-    for property in properties {
-        let row = property.map_err(|e| vec![d("GraphicsQueryFailed", e.to_string(), vec![])])?;
-        let owner = iri(&row[0].to_string());
-        let property_id = iri(&row[1].to_string());
-        if !symbols.iter().any(|symbol| symbol.id == owner)
-            && !groups.iter().any(|group| group.id == owner)
-        {
-            continue;
-        }
-        let hint = project
-            .properties
-            .iter()
-            .find(|p| property_id == format!("urn:pid:{}:entity:{}", project.project.id, p.id));
-        let label = hint
-            .map(|p| p.name.clone())
-            .unwrap_or_else(|| property_id.clone());
-        let unit_iri = row
-            .get(2)
-            .map(|term| iri(&term.to_string()))
-            .unwrap_or_default();
-        bindings.push(PointBinding {
-            property_id,
-            symbol_id: owner,
-            label,
-            unit_iri,
-        });
-    }
-    let observation_query = format!("SELECT ?sensor ?property ?unit WHERE {{ ?sensor a <{ns}TemperatureSensor> ; <{ns}observes> ?property . ?property <http://qudt.org/schema/qudt/hasUnit> ?unit . }}",ns=s223_rdf::S223_NS);
-    let QueryResults::Solutions(observations) = graph
-        .query(&observation_query)
-        .map_err(|e| vec![d("GraphicsQueryFailed", e.to_string(), vec![])])?
-    else {
-        return Err(vec![d(
-            "GraphicsQueryFailed",
-            "Expected observation rows".into(),
-            vec![],
-        )]);
-    };
-    for observation in observations {
-        let row = observation.map_err(|e| vec![d("GraphicsQueryFailed", e.to_string(), vec![])])?;
-        let sensor_id = iri(&row[0].to_string());
-        let property_id = iri(&row[1].to_string());
-        let Some(symbol) = symbols.iter().find(|symbol| symbol.id == sensor_id) else {
-            continue;
-        };
-        let label = project
-            .properties
-            .iter()
-            .find(|p| property_id == format!("urn:pid:{}:entity:{}", project.project.id, p.id))
-            .map(|p| p.name.clone())
-            .unwrap_or_else(|| property_id.clone());
-        bindings.push(PointBinding {
-            property_id,
-            symbol_id: symbol.id.clone(),
-            label,
-            unit_iri: iri(&row[2].to_string()),
-        });
-    }
-    bindings.sort_by(|a, b| {
-        a.property_id
-            .cmp(&b.property_id)
-            .then(a.symbol_id.cmp(&b.symbol_id))
-    });
+    let bindings = bindings::generate(graph, project, &symbols, &groups)?;
     // SVG labels use 14px sans-serif; reserve a conservative full em per character.
     let width = symbols
         .iter()
@@ -396,72 +350,12 @@ fn origin(symbols: &[Symbol], lines: &[Line], groups: &[SystemFrame]) -> (f64, f
         if top < 0.0 { top - 24.0 } else { 0.0 },
     )
 }
-/// Escape text for a safe SVG text node.
-pub fn escape_svg(text: &str) -> String {
-    text.replace('&', "&amp;")
-        .replace('<', "&lt;")
-        .replace('>', "&gt;")
-        .replace('"', "&quot;")
-        .replace('\'', "&#39;")
-}
-/// Render a scene to a minimal SVG document with escaped content.
-pub fn to_svg(scene: &Scene) -> String {
-    let (mut left, mut top) = origin(&scene.symbols, &scene.lines, &scene.groups);
-    for group in &scene.groups {
-        left = left.min(group.x - 24.0);
-        top = top.min(group.y - 24.0);
-    }
-    let mut out = format!(
-        "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"{left} {top} {} {}\">",
-        scene.width, scene.height
-    );
-    for group in &scene.groups {
-        out.push_str(&groups::frame_svg(group));
-    }
-    for l in &scene.lines {
-        let points = l
-            .path
-            .iter()
-            .map(|p| format!("{},{}", p.x, p.y))
-            .collect::<Vec<_>>()
-            .join(" ");
-        out.push_str(&format!(
-            "<polyline id=\"{}\" points=\"{}\" fill=\"none\" stroke=\"#555\"/>",
-            escape_svg(&l.id),
-            points
-        ));
-    }
-    for s in &scene.symbols {
-        if scene
-            .groups
-            .iter()
-            .any(|group| group.assembly_symbol_id.as_deref() == Some(s.id.as_str()))
-        {
-            continue;
-        }
-        let glyph = match s.kind.as_str() {
-            "Fan" => format!("<circle cx=\"{}\" cy=\"{}\" r=\"18\"/><path d=\"M {},{} l 12,-8 M {},{} l -4,14 M {},{} l -8,-10\"/>",s.x+24.0,s.y+18.0,s.x+24.0,s.y+18.0,s.x+24.0,s.y+18.0,s.x+24.0,s.y+18.0),
-            "Damper" => format!("<rect x=\"{}\" y=\"{}\" width=\"48\" height=\"32\"/><path d=\"M {},{} l 38,-24\"/>",s.x,s.y,s.x+5.0,s.y+28.0),
-            "Coil" => format!("<rect x=\"{}\" y=\"{}\" width=\"48\" height=\"32\"/><path d=\"M {},{} l 8,-18 8,18 8,-18 8,18 8,-18\"/>",s.x,s.y,s.x+4.0,s.y+25.0),
-            "TwoWayValve" => format!("<path d=\"M {},{} l 24,16 -24,16 z M {},{} l 24,16\"/>",s.x,s.y,s.x+24.0,s.y),
-            "Filter" => format!("<rect x=\"{}\" y=\"{}\" width=\"48\" height=\"32\"/><path d=\"M {},{} l 32,24 M {},{} l 32,-24\"/>",s.x,s.y,s.x+8.0,s.y+4.0,s.x+8.0,s.y+28.0),
-            "Pump" => format!("<circle cx=\"{}\" cy=\"{}\" r=\"16\"/><path d=\"M {},{} l 18,0 -8,-8 M {},{} l 8,8 -8,8\"/>",s.x+24.0,s.y+16.0,s.x+8.0,s.y+16.0,s.x+26.0,s.y+16.0),
-            "SingleDuctTerminal" => format!("<rect x=\"{}\" y=\"{}\" width=\"48\" height=\"32\"/><path d=\"M {},{} l 24,24 M {},{} l 24,-24\"/>",s.x,s.y,s.x+12.0,s.y+4.0,s.x+12.0,s.y+28.0),
-            "Junction" => format!("<circle cx=\"{}\" cy=\"{}\" r=\"20\"/><path d=\"M {},{} h 28 M {},{} v 28 M {},{} l 16,16\"/>",s.x+24.0,s.y+24.0,s.x+24.0,s.y+24.0,s.x+24.0,s.y+24.0,s.x+24.0,s.y+24.0),
-            "DomainSpace" => format!("<path d=\"M {},{} h 48 v 36 h -48 z\" stroke-dasharray=\"4 3\"/><path d=\"M {},{} h 48\"/>",s.x,s.y,s.x,s.y+18.0),
-            "TemperatureSensor" => format!("<circle cx=\"{}\" cy=\"{}\" r=\"10\"/><path d=\"M {},{} v -18\"/>",s.x+24.0,s.y+20.0,s.x+24.0,s.y+20.0),
-            _ => format!("<rect x=\"{}\" y=\"{}\" width=\"48\" height=\"32\"/>",s.x,s.y),
-        };
-        out.push_str(&format!("<g id=\"{}\" class=\"{}\" fill=\"none\" stroke=\"#222\">{}<text x=\"{}\" y=\"{}\" fill=\"#111\" stroke=\"none\" font-family=\"sans-serif\" font-size=\"14\">{}</text></g>",escape_svg(&s.id),escape_svg(&s.kind),glyph,s.x,s.y+50.0,escape_svg(&s.label)));
-    }
-    out.push_str("</svg>");
-    out
-}
 fn iri(s: &str) -> String {
     s.trim_matches('<').trim_matches('>').to_string()
 }
 fn d(code: &str, message: String, targets: Vec<String>) -> Diagnostic {
     Diagnostic {
+        layer: Some("hmi".into()),
         code: code.into(),
         severity: Severity::Error,
         message,
@@ -471,6 +365,17 @@ fn d(code: &str, message: String, targets: Vec<String>) -> Diagnostic {
 #[cfg(test)]
 mod group_tests;
 #[cfg(test)]
+mod independent_tests;
+#[cfg(test)]
+mod layout_combinations_tests;
+#[cfg(test)]
+mod layout_tests;
+#[cfg(test)]
 mod physical_tests;
 #[cfg(test)]
+mod quality_tests;
+#[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+mod service_tests;

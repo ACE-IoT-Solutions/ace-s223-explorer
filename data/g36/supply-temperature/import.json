@@ -1,0 +1,2500 @@
+{
+  "sourceInstanceSha256": "22082f3e97f73fd97002a897b4244cd952afce181588db88a254a85ce1294cd3",
+  "coreSha256": "0069e3a0c257ab6822a0a0c503089436aeefd37e790ca25bcb0651e700590e9b",
+  "parameters": {
+    "root.TSupCoo_min": {
+      "$kind": "component",
+      "name": "TSupCoo_min",
+      "type": "Real",
+      "modifiers": {
+        "unit": {
+          "final": true,
+          "$value": "\"K\""
+        },
+        "displayUnit": "\"degC\"",
+        "quantity": {
+          "final": true,
+          "$value": "\"ThermodynamicTemperature\""
+        },
+        "$value": "285.15"
+      },
+      "value": {
+        "binding": 285.15
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Lowest cooling supply air temperature setpoint when the outdoor air temperature is at the\n    higher value of the reset range and above",
+      "annotation": {
+        "__cdl": {
+          "ValueInReference": false
+        },
+        "Dialog": {
+          "group": "Temperatures"
+        }
+      }
+    },
+    "root.TSupCoo_max": {
+      "$kind": "component",
+      "name": "TSupCoo_max",
+      "type": "Real",
+      "modifiers": {
+        "unit": {
+          "final": true,
+          "$value": "\"K\""
+        },
+        "displayUnit": "\"degC\"",
+        "quantity": {
+          "final": true,
+          "$value": "\"ThermodynamicTemperature\""
+        },
+        "$value": "291.15"
+      },
+      "value": {
+        "binding": 291.15
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Highest cooling supply air temperature setpoint. It is typically 18 degC (65 degF) \n    in mild and dry climates, 16 degC (60 degF) or lower in humid climates",
+      "annotation": {
+        "__cdl": {
+          "ValueInReference": false
+        },
+        "Dialog": {
+          "group": "Temperatures"
+        }
+      }
+    },
+    "root.TOut_min": {
+      "$kind": "component",
+      "name": "TOut_min",
+      "type": "Real",
+      "modifiers": {
+        "unit": {
+          "final": true,
+          "$value": "\"K\""
+        },
+        "displayUnit": "\"degC\"",
+        "quantity": {
+          "final": true,
+          "$value": "\"ThermodynamicTemperature\""
+        },
+        "$value": "289.15"
+      },
+      "value": {
+        "binding": 289.15
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Lower value of the outdoor air temperature reset range. Typically value is 16 degC (60 degF)",
+      "annotation": {
+        "__cdl": {
+          "ValueInReference": false
+        },
+        "Dialog": {
+          "group": "Temperatures"
+        }
+      }
+    },
+    "root.TOut_max": {
+      "$kind": "component",
+      "name": "TOut_max",
+      "type": "Real",
+      "modifiers": {
+        "unit": {
+          "final": true,
+          "$value": "\"K\""
+        },
+        "displayUnit": "\"degC\"",
+        "quantity": {
+          "final": true,
+          "$value": "\"ThermodynamicTemperature\""
+        },
+        "$value": "294.15"
+      },
+      "value": {
+        "binding": 294.15
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Higher value of the outdoor air temperature reset range. Typically value is 21 degC (70 degF)",
+      "annotation": {
+        "__cdl": {
+          "ValueInReference": false
+        },
+        "Dialog": {
+          "group": "Temperatures"
+        }
+      }
+    },
+    "root.TSupWarUpSetBac": {
+      "$kind": "component",
+      "name": "TSupWarUpSetBac",
+      "type": "Real",
+      "modifiers": {
+        "unit": {
+          "final": true,
+          "$value": "\"K\""
+        },
+        "displayUnit": "\"degC\"",
+        "quantity": {
+          "final": true,
+          "$value": "\"ThermodynamicTemperature\""
+        },
+        "$value": "308.15"
+      },
+      "value": {
+        "binding": 308.15
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Supply temperature in warm up and set back mode",
+      "annotation": {
+        "__cdl": {
+          "ValueInReference": true
+        },
+        "Dialog": {
+          "group": "Temperatures"
+        }
+      }
+    },
+    "root.delTim": {
+      "$kind": "component",
+      "name": "delTim",
+      "type": "Real",
+      "modifiers": {
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "$value": "600"
+      },
+      "value": {
+        "binding": 600
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Delay timer",
+      "annotation": {
+        "__cdl": {
+          "ValueInReference": true
+        },
+        "Dialog": {
+          "group": "Trim and respond logic"
+        }
+      }
+    },
+    "root.samplePeriod": {
+      "$kind": "component",
+      "name": "samplePeriod",
+      "type": "Real",
+      "modifiers": {
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "min": {
+          "final": true,
+          "$value": "1E-3"
+        },
+        "$value": "120"
+      },
+      "value": {
+        "binding": 120
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Sample period of component",
+      "annotation": {
+        "__cdl": {
+          "ValueInReference": true
+        },
+        "Dialog": {
+          "group": "Trim and respond logic"
+        }
+      }
+    },
+    "root.numIgnReq": {
+      "$kind": "component",
+      "name": "numIgnReq",
+      "type": "Integer",
+      "modifiers": "2",
+      "value": {
+        "binding": 2
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Number of ignorable requests for TrimResponse logic",
+      "annotation": {
+        "__cdl": {
+          "ValueInReference": true
+        },
+        "Dialog": {
+          "group": "Trim and respond logic"
+        }
+      }
+    },
+    "root.triAmo": {
+      "$kind": "component",
+      "name": "triAmo",
+      "type": "Real",
+      "modifiers": {
+        "unit": {
+          "final": true,
+          "$value": "\"K\""
+        },
+        "displayUnit": "\"K\"",
+        "quantity": {
+          "final": true,
+          "$value": "\"TemperatureDifference\""
+        },
+        "$value": "0.1"
+      },
+      "value": {
+        "binding": 0.1
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Trim amount",
+      "annotation": {
+        "__cdl": {
+          "ValueInReference": true
+        },
+        "Dialog": {
+          "group": "Trim and respond logic"
+        }
+      }
+    },
+    "root.resAmo": {
+      "$kind": "component",
+      "name": "resAmo",
+      "type": "Real",
+      "modifiers": {
+        "unit": {
+          "final": true,
+          "$value": "\"K\""
+        },
+        "displayUnit": "\"K\"",
+        "quantity": {
+          "final": true,
+          "$value": "\"TemperatureDifference\""
+        },
+        "$value": "-0.2"
+      },
+      "value": {
+        "binding": -0.2
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Response amount",
+      "annotation": {
+        "__cdl": {
+          "ValueInReference": true
+        },
+        "Dialog": {
+          "group": "Trim and respond logic"
+        }
+      }
+    },
+    "root.maxRes": {
+      "$kind": "component",
+      "name": "maxRes",
+      "type": "Real",
+      "modifiers": {
+        "unit": {
+          "final": true,
+          "$value": "\"K\""
+        },
+        "displayUnit": "\"K\"",
+        "quantity": {
+          "final": true,
+          "$value": "\"TemperatureDifference\""
+        },
+        "$value": "-0.6"
+      },
+      "value": {
+        "binding": -0.6
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Maximum response per time interval",
+      "annotation": {
+        "__cdl": {
+          "ValueInReference": true
+        },
+        "Dialog": {
+          "group": "Trim and respond logic"
+        }
+      }
+    },
+    "root.maxSupTemRes.have_hol": {
+      "$kind": "component",
+      "name": "have_hol",
+      "type": "Boolean",
+      "modifiers": "false",
+      "value": {
+        "binding": false
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Set to true to allow holding the reset, false to continuously reset when enabled",
+      "annotation": {
+        "Evaluate": true
+      }
+    },
+    "root.maxSupTemRes.iniSet": {
+      "$kind": "component",
+      "name": "iniSet",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "iniSet"
+            }
+          ]
+        },
+        "value": 291.15
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Initial setpoint"
+    },
+    "root.maxSupTemRes.minSet": {
+      "$kind": "component",
+      "name": "minSet",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "minSet"
+            }
+          ]
+        },
+        "value": 285.15
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Minimum setpoint"
+    },
+    "root.maxSupTemRes.maxSet": {
+      "$kind": "component",
+      "name": "maxSet",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "maxSet"
+            }
+          ]
+        },
+        "value": 291.15
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Maximum setpoint"
+    },
+    "root.maxSupTemRes.delTim": {
+      "$kind": "component",
+      "name": "delTim",
+      "type": "Real",
+      "modifiers": {
+        "min": "100*1E-15",
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        }
+      },
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "delTim"
+            }
+          ]
+        },
+        "value": 600
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Delay time"
+    },
+    "root.maxSupTemRes.samplePeriod": {
+      "$kind": "component",
+      "name": "samplePeriod",
+      "type": "Real",
+      "modifiers": {
+        "min": "1E-3",
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        }
+      },
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "samplePeriod"
+            }
+          ]
+        },
+        "value": 120
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Sample period of component"
+    },
+    "root.maxSupTemRes.numIgnReq": {
+      "$kind": "component",
+      "name": "numIgnReq",
+      "type": "Integer",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "numIgnReq"
+            }
+          ]
+        },
+        "value": 2
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Number of ignored requests"
+    },
+    "root.maxSupTemRes.triAmo": {
+      "$kind": "component",
+      "name": "triAmo",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "triAmo"
+            }
+          ]
+        },
+        "value": 0.1
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Trim amount"
+    },
+    "root.maxSupTemRes.resAmo": {
+      "$kind": "component",
+      "name": "resAmo",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "resAmo"
+            }
+          ]
+        },
+        "value": -0.2
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Respond amount (must have opposite sign of triAmo)"
+    },
+    "root.maxSupTemRes.maxRes": {
+      "$kind": "component",
+      "name": "maxRes",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "maxRes"
+            }
+          ]
+        },
+        "value": -0.6
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Maximum response per time interval (must have same sign as resAmo)"
+    },
+    "root.maxSupTemRes.dtHol": {
+      "$kind": "component",
+      "name": "dtHol",
+      "type": "Real",
+      "modifiers": {
+        "min": "0",
+        "start": "0",
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "$value": "0"
+      },
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Minimum hold time",
+      "annotation": {
+        "Dialog": {
+          "enable": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "conTSupSet"
+              },
+              {
+                "name": "maxSupTemRes"
+              },
+              {
+                "name": "have_hol"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "root.maxSupTemRes.tim.delayTime": {
+      "$kind": "component",
+      "name": "delayTime",
+      "type": "Real",
+      "modifiers": {
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        }
+      },
+      "value": {
+        "binding": {
+          "$kind": "binary_op",
+          "lhs": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "conTSupSet"
+              },
+              {
+                "name": "maxSupTemRes"
+              },
+              {
+                "name": "delTim"
+              }
+            ]
+          },
+          "op": "+",
+          "rhs": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "conTSupSet"
+              },
+              {
+                "name": "maxSupTemRes"
+              },
+              {
+                "name": "samplePeriod"
+              }
+            ]
+          }
+        },
+        "value": 720
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Delay time"
+    },
+    "root.maxSupTemRes.tim.delayOnInit": {
+      "$kind": "component",
+      "name": "delayOnInit",
+      "type": "Boolean",
+      "modifiers": "false",
+      "value": {
+        "binding": true
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Set to true to delay initial true input"
+    },
+    "root.maxSupTemRes.tim.t_past": {
+      "$kind": "component",
+      "name": "t_past",
+      "type": "Real",
+      "modifiers": {
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "fixed": "false"
+      },
+      "prefixes": {
+        "public": false,
+        "variability": "parameter"
+      },
+      "comment": "Time before simulation started"
+    },
+    "root.maxSupTemRes.greThr.t": {
+      "$kind": "component",
+      "name": "t",
+      "type": "Real",
+      "modifiers": "0",
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Threshold for comparison"
+    },
+    "root.maxSupTemRes.greThr.h": {
+      "$kind": "component",
+      "name": "h",
+      "type": "Real",
+      "modifiers": {
+        "min": {
+          "final": true,
+          "$value": "0"
+        },
+        "$value": "0"
+      },
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Hysteresis",
+      "annotation": {
+        "Evaluate": true
+      }
+    },
+    "root.maxSupTemRes.greThr.pre_y_start": {
+      "$kind": "component",
+      "name": "pre_y_start",
+      "type": "Boolean",
+      "modifiers": "false",
+      "value": {
+        "binding": false
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Value of pre(y) at initial time",
+      "annotation": {
+        "Dialog": {
+          "tab": "Advanced"
+        }
+      }
+    },
+    "root.maxSupTemRes.greThr.have_hysteresis": {
+      "$kind": "component",
+      "name": "have_hysteresis",
+      "type": "Boolean",
+      "modifiers": "h >= 1E-10",
+      "value": {
+        "binding": {
+          "$kind": "binary_op",
+          "lhs": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "conTSupSet"
+              },
+              {
+                "name": "maxSupTemRes"
+              },
+              {
+                "name": "greThr"
+              },
+              {
+                "name": "h"
+              }
+            ]
+          },
+          "op": ">=",
+          "rhs": 1e-10
+        },
+        "value": false
+      },
+      "prefixes": {
+        "public": false,
+        "final": true,
+        "variability": "parameter"
+      },
+      "comment": "True if the block has no hysteresis",
+      "annotation": {
+        "Evaluate": true
+      }
+    },
+    "root.maxSupTemRes.greThr.greNoHys.t": {
+      "$kind": "component",
+      "name": "t",
+      "type": "Real",
+      "modifiers": "0",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "maxSupTemRes"
+            },
+            {
+              "name": "greThr"
+            },
+            {
+              "name": "t"
+            }
+          ]
+        },
+        "value": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Threshold for comparison"
+    },
+    "root.maxSupTemRes.resAmoCon.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "maxSupTemRes"
+            },
+            {
+              "name": "resAmo"
+            }
+          ]
+        },
+        "value": -0.2
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.maxSupTemRes.uniDel.samplePeriod": {
+      "$kind": "component",
+      "name": "samplePeriod",
+      "type": "Real",
+      "modifiers": {
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "min": "1E-3"
+      },
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "maxSupTemRes"
+            },
+            {
+              "name": "samplePeriod"
+            }
+          ]
+        },
+        "value": 120
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Sample period of component"
+    },
+    "root.maxSupTemRes.uniDel.y_start": {
+      "$kind": "component",
+      "name": "y_start",
+      "type": "Real",
+      "modifiers": "0",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "maxSupTemRes"
+            },
+            {
+              "name": "iniSet"
+            }
+          ]
+        },
+        "value": 291.15
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Initial value of output signal"
+    },
+    "root.maxSupTemRes.uniDel.t0": {
+      "$kind": "component",
+      "name": "t0",
+      "type": "Real",
+      "modifiers": {
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "fixed": "false"
+      },
+      "prefixes": {
+        "public": false,
+        "variability": "parameter"
+      },
+      "comment": "First sample time instant"
+    },
+    "root.maxSupTemRes.sampler.samplePeriod": {
+      "$kind": "component",
+      "name": "samplePeriod",
+      "type": "Real",
+      "modifiers": {
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "min": "1E-3"
+      },
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "maxSupTemRes"
+            },
+            {
+              "name": "samplePeriod"
+            }
+          ]
+        },
+        "value": 120
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Sample period of component"
+    },
+    "root.maxSupTemRes.sampler.t0": {
+      "$kind": "component",
+      "name": "t0",
+      "type": "Real",
+      "modifiers": {
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "fixed": "false"
+      },
+      "prefixes": {
+        "public": false,
+        "variability": "parameter"
+      },
+      "comment": "First sample time instant"
+    },
+    "root.maxSupTemRes.lesThr1.t": {
+      "$kind": "component",
+      "name": "t",
+      "type": "Real",
+      "modifiers": "0",
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Threshold for comparison"
+    },
+    "root.maxSupTemRes.lesThr1.h": {
+      "$kind": "component",
+      "name": "h",
+      "type": "Real",
+      "modifiers": {
+        "min": {
+          "final": true,
+          "$value": "0"
+        },
+        "$value": "0"
+      },
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Hysteresis",
+      "annotation": {
+        "Evaluate": true
+      }
+    },
+    "root.maxSupTemRes.lesThr1.pre_y_start": {
+      "$kind": "component",
+      "name": "pre_y_start",
+      "type": "Boolean",
+      "modifiers": "false",
+      "value": {
+        "binding": false
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Value of pre(y) at initial time",
+      "annotation": {
+        "Dialog": {
+          "tab": "Advanced"
+        }
+      }
+    },
+    "root.maxSupTemRes.lesThr1.have_hysteresis": {
+      "$kind": "component",
+      "name": "have_hysteresis",
+      "type": "Boolean",
+      "modifiers": "h >= 1E-10",
+      "value": {
+        "binding": {
+          "$kind": "binary_op",
+          "lhs": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "conTSupSet"
+              },
+              {
+                "name": "maxSupTemRes"
+              },
+              {
+                "name": "lesThr1"
+              },
+              {
+                "name": "h"
+              }
+            ]
+          },
+          "op": ">=",
+          "rhs": 1e-10
+        },
+        "value": false
+      },
+      "prefixes": {
+        "public": false,
+        "final": true,
+        "variability": "parameter"
+      },
+      "comment": "True if the block has no hysteresis",
+      "annotation": {
+        "Evaluate": true
+      }
+    },
+    "root.maxSupTemRes.lesThr1.lesNoHys.t": {
+      "$kind": "component",
+      "name": "t",
+      "type": "Real",
+      "modifiers": "0",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "maxSupTemRes"
+            },
+            {
+              "name": "lesThr1"
+            },
+            {
+              "name": "t"
+            }
+          ]
+        },
+        "value": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Threshold for comparison"
+    },
+    "root.maxSupTemRes.greThr2.t": {
+      "$kind": "component",
+      "name": "t",
+      "type": "Real",
+      "modifiers": "0",
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Threshold for comparison"
+    },
+    "root.maxSupTemRes.greThr2.h": {
+      "$kind": "component",
+      "name": "h",
+      "type": "Real",
+      "modifiers": {
+        "min": {
+          "final": true,
+          "$value": "0"
+        },
+        "$value": "0"
+      },
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Hysteresis",
+      "annotation": {
+        "Evaluate": true
+      }
+    },
+    "root.maxSupTemRes.greThr2.pre_y_start": {
+      "$kind": "component",
+      "name": "pre_y_start",
+      "type": "Boolean",
+      "modifiers": "false",
+      "value": {
+        "binding": false
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Value of pre(y) at initial time",
+      "annotation": {
+        "Dialog": {
+          "tab": "Advanced"
+        }
+      }
+    },
+    "root.maxSupTemRes.greThr2.have_hysteresis": {
+      "$kind": "component",
+      "name": "have_hysteresis",
+      "type": "Boolean",
+      "modifiers": "h >= 1E-10",
+      "value": {
+        "binding": {
+          "$kind": "binary_op",
+          "lhs": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "conTSupSet"
+              },
+              {
+                "name": "maxSupTemRes"
+              },
+              {
+                "name": "greThr2"
+              },
+              {
+                "name": "h"
+              }
+            ]
+          },
+          "op": ">=",
+          "rhs": 1e-10
+        },
+        "value": false
+      },
+      "prefixes": {
+        "public": false,
+        "final": true,
+        "variability": "parameter"
+      },
+      "comment": "True if the block has no hysteresis",
+      "annotation": {
+        "Evaluate": true
+      }
+    },
+    "root.maxSupTemRes.greThr2.greNoHys.t": {
+      "$kind": "component",
+      "name": "t",
+      "type": "Real",
+      "modifiers": "0",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "maxSupTemRes"
+            },
+            {
+              "name": "greThr2"
+            },
+            {
+              "name": "t"
+            }
+          ]
+        },
+        "value": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Threshold for comparison"
+    },
+    "root.maxSupTemRes.greThr1.t": {
+      "$kind": "component",
+      "name": "t",
+      "type": "Real",
+      "modifiers": "0",
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Threshold for comparison"
+    },
+    "root.maxSupTemRes.greThr1.h": {
+      "$kind": "component",
+      "name": "h",
+      "type": "Real",
+      "modifiers": {
+        "min": {
+          "final": true,
+          "$value": "0"
+        },
+        "$value": "0"
+      },
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Hysteresis",
+      "annotation": {
+        "Evaluate": true
+      }
+    },
+    "root.maxSupTemRes.greThr1.pre_y_start": {
+      "$kind": "component",
+      "name": "pre_y_start",
+      "type": "Boolean",
+      "modifiers": "false",
+      "value": {
+        "binding": false
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Value of pre(y) at initial time",
+      "annotation": {
+        "Dialog": {
+          "tab": "Advanced"
+        }
+      }
+    },
+    "root.maxSupTemRes.greThr1.have_hysteresis": {
+      "$kind": "component",
+      "name": "have_hysteresis",
+      "type": "Boolean",
+      "modifiers": "h >= 1E-10",
+      "value": {
+        "binding": {
+          "$kind": "binary_op",
+          "lhs": {
+            "$kind": "cref",
+            "parts": [
+              {
+                "name": "conTSupSet"
+              },
+              {
+                "name": "maxSupTemRes"
+              },
+              {
+                "name": "greThr1"
+              },
+              {
+                "name": "h"
+              }
+            ]
+          },
+          "op": ">=",
+          "rhs": 1e-10
+        },
+        "value": false
+      },
+      "prefixes": {
+        "public": false,
+        "final": true,
+        "variability": "parameter"
+      },
+      "comment": "True if the block has no hysteresis",
+      "annotation": {
+        "Evaluate": true
+      }
+    },
+    "root.maxSupTemRes.greThr1.greNoHys.t": {
+      "$kind": "component",
+      "name": "t",
+      "type": "Real",
+      "modifiers": "0",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "maxSupTemRes"
+            },
+            {
+              "name": "greThr1"
+            },
+            {
+              "name": "t"
+            }
+          ]
+        },
+        "value": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Threshold for comparison"
+    },
+    "root.maxSupTemRes.gai.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": -1
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Factor to be multiplied with input signal"
+    },
+    "root.maxSupTemRes.iniSetCon.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "maxSupTemRes"
+            },
+            {
+              "name": "iniSet"
+            }
+          ]
+        },
+        "value": 291.15
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.maxSupTemRes.numIgnReqCon.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "maxSupTemRes"
+            },
+            {
+              "name": "numIgnReq"
+            }
+          ]
+        },
+        "value": 2
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.maxSupTemRes.triAmoCon.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "maxSupTemRes"
+            },
+            {
+              "name": "triAmo"
+            }
+          ]
+        },
+        "value": 0.1
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.maxSupTemRes.maxResCon.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "maxSupTemRes"
+            },
+            {
+              "name": "maxRes"
+            }
+          ]
+        },
+        "value": -0.6
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.maxSupTemRes.maxSetCon.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "maxSupTemRes"
+            },
+            {
+              "name": "maxSet"
+            }
+          ]
+        },
+        "value": 291.15
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.maxSupTemRes.zerTri.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.maxSupTemRes.minSetCon.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "maxSupTemRes"
+            },
+            {
+              "name": "minSet"
+            }
+          ]
+        },
+        "value": 285.15
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.maxSupTemRes.assMes.message": {
+      "$kind": "component",
+      "name": "message",
+      "type": "String",
+      "value": {
+        "binding": "Trim amount 'triAmo' and respond amount 'resAmo' must have opposite signs."
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Message written when u becomes false"
+    },
+    "root.maxSupTemRes.assMes2.message": {
+      "$kind": "component",
+      "name": "message",
+      "type": "String",
+      "value": {
+        "binding": "Respond amount 'resAmo' and maximum respond amount 'maxRes' must have same sign."
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Message written when u becomes false"
+    },
+    "root.maxSupTemRes.zer.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.maxSupTemRes.fal.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Boolean",
+      "value": {
+        "binding": false
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.maxSupTemRes.samTri.period": {
+      "$kind": "component",
+      "name": "period",
+      "type": "Real",
+      "modifiers": {
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "min": {
+          "final": true,
+          "$value": "Constants.small"
+        }
+      },
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "maxSupTemRes"
+            },
+            {
+              "name": "samplePeriod"
+            }
+          ]
+        },
+        "value": 120
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Sample period"
+    },
+    "root.maxSupTemRes.samTri.shift": {
+      "$kind": "component",
+      "name": "shift",
+      "type": "Real",
+      "modifiers": {
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "$value": "0"
+      },
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Shift time for output"
+    },
+    "root.maxSupTemRes.samTri.t0": {
+      "$kind": "component",
+      "name": "t0",
+      "type": "Real",
+      "modifiers": {
+        "quantity": {
+          "final": true,
+          "$value": "\"Time\""
+        },
+        "unit": {
+          "final": true,
+          "$value": "\"s\""
+        },
+        "fixed": "false"
+      },
+      "prefixes": {
+        "public": false,
+        "variability": "parameter"
+      },
+      "comment": "First sample time instant"
+    },
+    "root.TDeaBan": {
+      "$kind": "component",
+      "name": "TDeaBan",
+      "type": "Real",
+      "modifiers": {
+        "unit": {
+          "final": true,
+          "$value": "\"K\""
+        },
+        "displayUnit": "\"degC\"",
+        "quantity": {
+          "final": true,
+          "$value": "\"ThermodynamicTemperature\""
+        },
+        "$value": "273.15 + 26"
+      },
+      "value": {
+        "binding": {
+          "$kind": "binary_op",
+          "lhs": 273.15,
+          "op": "+",
+          "rhs": 26
+        },
+        "value": 299.15
+      },
+      "prefixes": {
+        "public": false,
+        "variability": "parameter"
+      },
+      "comment": "Default supply temperature setpoint when the AHU is disabled"
+    },
+    "root.iniSet": {
+      "$kind": "component",
+      "name": "iniSet",
+      "type": "Real",
+      "modifiers": {
+        "unit": {
+          "final": true,
+          "$value": "\"K\""
+        },
+        "displayUnit": "\"degC\"",
+        "quantity": {
+          "final": true,
+          "$value": "\"ThermodynamicTemperature\""
+        },
+        "$value": "TSupCoo_max"
+      },
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "TSupCoo_max"
+            }
+          ]
+        },
+        "value": 291.15
+      },
+      "prefixes": {
+        "public": false,
+        "variability": "parameter"
+      },
+      "comment": "Initial setpoint",
+      "annotation": {
+        "Dialog": {
+          "group": "Trim and respond logic"
+        }
+      }
+    },
+    "root.maxSet": {
+      "$kind": "component",
+      "name": "maxSet",
+      "type": "Real",
+      "modifiers": {
+        "unit": {
+          "final": true,
+          "$value": "\"K\""
+        },
+        "displayUnit": "\"degC\"",
+        "quantity": {
+          "final": true,
+          "$value": "\"ThermodynamicTemperature\""
+        },
+        "$value": "TSupCoo_max"
+      },
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "TSupCoo_max"
+            }
+          ]
+        },
+        "value": 291.15
+      },
+      "prefixes": {
+        "public": false,
+        "variability": "parameter"
+      },
+      "comment": "Maximum setpoint",
+      "annotation": {
+        "Dialog": {
+          "group": "Trim and respond logic"
+        }
+      }
+    },
+    "root.minSet": {
+      "$kind": "component",
+      "name": "minSet",
+      "type": "Real",
+      "modifiers": {
+        "unit": {
+          "final": true,
+          "$value": "\"K\""
+        },
+        "displayUnit": "\"degC\"",
+        "quantity": {
+          "final": true,
+          "$value": "\"ThermodynamicTemperature\""
+        },
+        "$value": "TSupCoo_min"
+      },
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "TSupCoo_min"
+            }
+          ]
+        },
+        "value": 285.15
+      },
+      "prefixes": {
+        "public": false,
+        "variability": "parameter"
+      },
+      "comment": "Minimum setpoint",
+      "annotation": {
+        "Dialog": {
+          "group": "Trim and respond logic"
+        }
+      }
+    },
+    "root.lin.limitBelow": {
+      "$kind": "component",
+      "name": "limitBelow",
+      "type": "Boolean",
+      "modifiers": "true",
+      "value": {
+        "binding": true
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "If true, limit input u to be no smaller than x1",
+      "annotation": {
+        "Evaluate": true
+      }
+    },
+    "root.lin.limitAbove": {
+      "$kind": "component",
+      "name": "limitAbove",
+      "type": "Boolean",
+      "modifiers": "true",
+      "value": {
+        "binding": true
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "If true, limit input u to be no larger than x2",
+      "annotation": {
+        "Evaluate": true
+      }
+    },
+    "root.minOutTem.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "TOut_min"
+            }
+          ]
+        },
+        "value": 289.15
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.maxOutTem.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "TOut_max"
+            }
+          ]
+        },
+        "value": 294.15
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.minSupTem.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "TSupCoo_min"
+            }
+          ]
+        },
+        "value": 285.15
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.supTemWarUpSetBac.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "TSupWarUpSetBac"
+            }
+          ]
+        },
+        "value": 308.15
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.cooDowMod.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Integer",
+      "value": {
+        "binding": 3
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    },
+    "root.intLesThr1.t": {
+      "$kind": "component",
+      "name": "t",
+      "type": "Integer",
+      "modifiers": "0",
+      "value": {
+        "binding": 6
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Threshold for comparison"
+    },
+    "root.intGreThr1.t": {
+      "$kind": "component",
+      "name": "t",
+      "type": "Integer",
+      "modifiers": "0",
+      "value": {
+        "binding": 3
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Threshold against which the input is compared to"
+    },
+    "root.intLesThr2.t": {
+      "$kind": "component",
+      "name": "t",
+      "type": "Integer",
+      "modifiers": "0",
+      "value": {
+        "binding": 3
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Threshold for comparison"
+    },
+    "root.intGreThr2.t": {
+      "$kind": "component",
+      "name": "t",
+      "type": "Integer",
+      "modifiers": "0",
+      "value": {
+        "binding": 0
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Threshold against which the input is compared to"
+    },
+    "root.TDea.k": {
+      "$kind": "component",
+      "name": "k",
+      "type": "Real",
+      "value": {
+        "binding": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "TDeaBan"
+            }
+          ]
+        },
+        "value": 299.15
+      },
+      "prefixes": {
+        "variability": "parameter"
+      },
+      "comment": "Constant output value"
+    }
+  },
+  "effectiveParameters": {
+    "root.maxSupTemRes.tim.delayOnInit": true,
+    "root.delTim": 600,
+    "root.maxSupTemRes.delTim": 600,
+    "root.samplePeriod": 120,
+    "root.maxSupTemRes.samplePeriod": 120,
+    "root.maxSupTemRes.tim.delayTime": 720,
+    "root.maxSupTemRes.greThr.h": 0,
+    "root.maxSupTemRes.greThr.pre_y_start": false,
+    "root.maxSupTemRes.greThr.t": 0,
+    "root.resAmo": -0.2,
+    "root.maxSupTemRes.resAmo": -0.2,
+    "root.maxSupTemRes.resAmoCon.k": -0.2,
+    "root.maxSupTemRes.uniDel.samplePeriod": 120,
+    "root.TSupCoo_max": 291.15,
+    "root.iniSet": 291.15,
+    "root.maxSupTemRes.iniSet": 291.15,
+    "root.maxSupTemRes.uniDel.y_start": 291.15,
+    "root.maxSupTemRes.sampler.samplePeriod": 120,
+    "root.maxSupTemRes.lesThr1.h": 0,
+    "root.maxSupTemRes.lesThr1.pre_y_start": false,
+    "root.maxSupTemRes.lesThr1.t": 0,
+    "root.maxSupTemRes.greThr2.h": 0,
+    "root.maxSupTemRes.greThr2.pre_y_start": false,
+    "root.maxSupTemRes.greThr2.t": 0,
+    "root.maxSupTemRes.greThr1.h": 0,
+    "root.maxSupTemRes.greThr1.pre_y_start": false,
+    "root.maxSupTemRes.greThr1.t": 0,
+    "root.maxSupTemRes.gai.k": -1,
+    "root.maxSupTemRes.iniSetCon.k": 291.15,
+    "root.numIgnReq": 2,
+    "root.maxSupTemRes.numIgnReq": 2,
+    "root.maxSupTemRes.numIgnReqCon.k": 2,
+    "root.triAmo": 0.1,
+    "root.maxSupTemRes.triAmo": 0.1,
+    "root.maxSupTemRes.triAmoCon.k": 0.1,
+    "root.maxRes": -0.6,
+    "root.maxSupTemRes.maxRes": -0.6,
+    "root.maxSupTemRes.maxResCon.k": -0.6,
+    "root.maxSet": 291.15,
+    "root.maxSupTemRes.maxSet": 291.15,
+    "root.maxSupTemRes.maxSetCon.k": 291.15,
+    "root.maxSupTemRes.zerTri.k": 0,
+    "root.TSupCoo_min": 285.15,
+    "root.minSet": 285.15,
+    "root.maxSupTemRes.minSet": 285.15,
+    "root.maxSupTemRes.minSetCon.k": 285.15,
+    "root.maxSupTemRes.assMes.message": "Trim amount 'triAmo' and respond amount 'resAmo' must have opposite signs.",
+    "root.maxSupTemRes.assMes2.message": "Respond amount 'resAmo' and maximum respond amount 'maxRes' must have same sign.",
+    "root.maxSupTemRes.zer.k": 0,
+    "root.maxSupTemRes.fal.k": false,
+    "root.maxSupTemRes.samTri.period": 120,
+    "root.maxSupTemRes.samTri.shift": 0,
+    "root.lin.limitAbove": true,
+    "root.lin.limitBelow": true,
+    "root.TOut_min": 289.15,
+    "root.minOutTem.k": 289.15,
+    "root.TOut_max": 294.15,
+    "root.maxOutTem.k": 294.15,
+    "root.minSupTem.k": 285.15,
+    "root.TSupWarUpSetBac": 308.15,
+    "root.supTemWarUpSetBac.k": 308.15,
+    "root.cooDowMod.k": 3,
+    "root.intLesThr1.t": 6,
+    "root.intGreThr1.t": 3,
+    "root.intLesThr2.t": 3,
+    "root.intGreThr2.t": 0,
+    "root.TDeaBan": 299.15,
+    "root.TDea.k": 299.15
+  },
+  "primitiveAssignments": {
+    "root.maxSupTemRes.tim.delayOnInit": {
+      "binding": true
+    },
+    "root.maxSupTemRes.tim.delayTime": {
+      "binding": {
+        "$kind": "binary_op",
+        "lhs": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "maxSupTemRes"
+            },
+            {
+              "name": "delTim"
+            }
+          ]
+        },
+        "op": "+",
+        "rhs": {
+          "$kind": "cref",
+          "parts": [
+            {
+              "name": "conTSupSet"
+            },
+            {
+              "name": "maxSupTemRes"
+            },
+            {
+              "name": "samplePeriod"
+            }
+          ]
+        }
+      },
+      "value": 720
+    },
+    "root.maxSupTemRes.greThr.h": {
+      "binding": 0
+    },
+    "root.maxSupTemRes.greThr.pre_y_start": {
+      "binding": false
+    },
+    "root.maxSupTemRes.greThr.t": {
+      "binding": 0
+    },
+    "root.maxSupTemRes.resAmoCon.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conTSupSet"
+          },
+          {
+            "name": "maxSupTemRes"
+          },
+          {
+            "name": "resAmo"
+          }
+        ]
+      },
+      "value": -0.2
+    },
+    "root.maxSupTemRes.uniDel.samplePeriod": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conTSupSet"
+          },
+          {
+            "name": "maxSupTemRes"
+          },
+          {
+            "name": "samplePeriod"
+          }
+        ]
+      },
+      "value": 120
+    },
+    "root.maxSupTemRes.uniDel.y_start": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conTSupSet"
+          },
+          {
+            "name": "maxSupTemRes"
+          },
+          {
+            "name": "iniSet"
+          }
+        ]
+      },
+      "value": 291.15
+    },
+    "root.maxSupTemRes.sampler.samplePeriod": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conTSupSet"
+          },
+          {
+            "name": "maxSupTemRes"
+          },
+          {
+            "name": "samplePeriod"
+          }
+        ]
+      },
+      "value": 120
+    },
+    "root.maxSupTemRes.lesThr1.h": {
+      "binding": 0
+    },
+    "root.maxSupTemRes.lesThr1.pre_y_start": {
+      "binding": false
+    },
+    "root.maxSupTemRes.lesThr1.t": {
+      "binding": 0
+    },
+    "root.maxSupTemRes.greThr2.h": {
+      "binding": 0
+    },
+    "root.maxSupTemRes.greThr2.pre_y_start": {
+      "binding": false
+    },
+    "root.maxSupTemRes.greThr2.t": {
+      "binding": 0
+    },
+    "root.maxSupTemRes.greThr1.h": {
+      "binding": 0
+    },
+    "root.maxSupTemRes.greThr1.pre_y_start": {
+      "binding": false
+    },
+    "root.maxSupTemRes.greThr1.t": {
+      "binding": 0
+    },
+    "root.maxSupTemRes.gai.k": {
+      "binding": -1
+    },
+    "root.maxSupTemRes.iniSetCon.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conTSupSet"
+          },
+          {
+            "name": "maxSupTemRes"
+          },
+          {
+            "name": "iniSet"
+          }
+        ]
+      },
+      "value": 291.15
+    },
+    "root.maxSupTemRes.numIgnReqCon.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conTSupSet"
+          },
+          {
+            "name": "maxSupTemRes"
+          },
+          {
+            "name": "numIgnReq"
+          }
+        ]
+      },
+      "value": 2
+    },
+    "root.maxSupTemRes.triAmoCon.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conTSupSet"
+          },
+          {
+            "name": "maxSupTemRes"
+          },
+          {
+            "name": "triAmo"
+          }
+        ]
+      },
+      "value": 0.1
+    },
+    "root.maxSupTemRes.maxResCon.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conTSupSet"
+          },
+          {
+            "name": "maxSupTemRes"
+          },
+          {
+            "name": "maxRes"
+          }
+        ]
+      },
+      "value": -0.6
+    },
+    "root.maxSupTemRes.maxSetCon.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conTSupSet"
+          },
+          {
+            "name": "maxSupTemRes"
+          },
+          {
+            "name": "maxSet"
+          }
+        ]
+      },
+      "value": 291.15
+    },
+    "root.maxSupTemRes.zerTri.k": {
+      "binding": 0
+    },
+    "root.maxSupTemRes.minSetCon.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conTSupSet"
+          },
+          {
+            "name": "maxSupTemRes"
+          },
+          {
+            "name": "minSet"
+          }
+        ]
+      },
+      "value": 285.15
+    },
+    "root.maxSupTemRes.assMes.message": {
+      "binding": "Trim amount 'triAmo' and respond amount 'resAmo' must have opposite signs."
+    },
+    "root.maxSupTemRes.assMes2.message": {
+      "binding": "Respond amount 'resAmo' and maximum respond amount 'maxRes' must have same sign."
+    },
+    "root.maxSupTemRes.zer.k": {
+      "binding": 0
+    },
+    "root.maxSupTemRes.fal.k": {
+      "binding": false
+    },
+    "root.maxSupTemRes.samTri.period": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conTSupSet"
+          },
+          {
+            "name": "maxSupTemRes"
+          },
+          {
+            "name": "samplePeriod"
+          }
+        ]
+      },
+      "value": 120
+    },
+    "root.maxSupTemRes.samTri.shift": {
+      "binding": 0
+    },
+    "root.lin.limitAbove": {
+      "binding": true
+    },
+    "root.lin.limitBelow": {
+      "binding": true
+    },
+    "root.minOutTem.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conTSupSet"
+          },
+          {
+            "name": "TOut_min"
+          }
+        ]
+      },
+      "value": 289.15
+    },
+    "root.maxOutTem.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conTSupSet"
+          },
+          {
+            "name": "TOut_max"
+          }
+        ]
+      },
+      "value": 294.15
+    },
+    "root.minSupTem.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conTSupSet"
+          },
+          {
+            "name": "TSupCoo_min"
+          }
+        ]
+      },
+      "value": 285.15
+    },
+    "root.supTemWarUpSetBac.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conTSupSet"
+          },
+          {
+            "name": "TSupWarUpSetBac"
+          }
+        ]
+      },
+      "value": 308.15
+    },
+    "root.cooDowMod.k": {
+      "binding": 3
+    },
+    "root.intLesThr1.t": {
+      "binding": 6
+    },
+    "root.intGreThr1.t": {
+      "binding": 3
+    },
+    "root.intLesThr2.t": {
+      "binding": 3
+    },
+    "root.intGreThr2.t": {
+      "binding": 0
+    },
+    "root.TDea.k": {
+      "binding": {
+        "$kind": "cref",
+        "parts": [
+          {
+            "name": "conTSupSet"
+          },
+          {
+            "name": "TDeaBan"
+          }
+        ]
+      },
+      "value": 299.15
+    }
+  },
+  "sources": {
+    "Buildings/Controls/OBC/ASHRAE/G36/Generic/TrimAndRespond.mo": "10fbf404cbfba7b762b65095014d3def871dbd6fa1763794e5999397c5486df4",
+    "Buildings/Controls/OBC/ASHRAE/G36/AHUs/MultiZone/VAV/SetPoints/SupplyTemperature.mo": "6f2ed62978453746c554b7cb998d53412bb84d900753156f9e403a66709a87a8"
+  }
+}

@@ -1,6 +1,6 @@
 # Learning content source policy
 
-Reviewed 2026-12-02. This policy applies to authored lessons, glossary terms, labs, and quiz references in the portal. Runtime capability statements are checked against the implemented contracts and verification records, not frozen roadmap descriptions.
+Public URLs reviewed 2026-12-02; pinned-file accuracy review updated 2026-12-03. This policy applies to authored lessons, glossary terms, labs, and quiz references in the portal. Runtime capability statements are checked against the implemented contracts and verification records, not frozen roadmap descriptions.
 
 ## Evidence categories
 
@@ -17,7 +17,7 @@ The URLs below were opened or returned by the web search tool on the review date
 | --- | --- | --- |
 | `portal-model-basis` | [Packaged reference-method page](../web/public/model-basis.html) | Application-specific validation policy and physical equations checked against current contracts and implementation; not attributed to the external background sources |
 | `ashrae-223` | [ASHRAE Standard 223 resource portal](https://data.ashrae.org/standard223/) | Stated purpose, scope, resource distinction |
-| `pinned-ontology` | [Pinned ontology snapshot](https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl) | Exact artifact mirrored at the recorded commit; source/hash in `ontology/PROVENANCE.md` |
+| `pinned-ontology` | [Standard 223 model — open223.info publication](https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl) | Accepted publication at the pinned commit; exact source/hash in `ontology/PROVENANCE.md` |
 | `open223-modeling` | [Open223 definitions](https://docs.open223.info/definitions/) | Graph terms and top-level concepts |
 | `w3c-rdf` | [RDF 1.1 Concepts](https://www.w3.org/TR/rdf11-concepts/) | RDF graph terminology |
 | `w3c-shacl` | [W3C SHACL](https://www.w3.org/TR/shacl/) | Validation concepts |
@@ -53,3 +53,17 @@ ports; AirHandlingUnit is not a System subclass. These facts are checked against
 the pinned ontology, fixtures and semantic-mapping contract, not inferred from a
 visual frame. Brick AHU/hasPart derives from containment; System/REC includes is a
 separate supported application projection, without formal ontology equivalence.
+
+C7 correction witnesses and remaining C8–C10 acceptance gates are recorded in
+[the follow-up ledger](../verification/c-followups.md). The accepted S223 vocabulary
+source is the open223.info publication at the pinned commit; community explanatory
+pages remain distinct from that accepted model artifact. CDL vocabulary uses the
+pinned ace-cdl-explorer `cdl-*` crates and bundled CXF core, with no licensed-clause
+claims.
+
+The current generated P&ID boundary is independent RDF-derived layout, symbols
+and routes: editor coordinates and authored waypoints are not generated-diagram
+inputs. The lesson/quiz source witness is the application model-basis page and
+current graphics entrypoint/layout invariance tests, not a requirement invented
+for Standard223. Published CDL0.2.0 source identity is separate from complete
+thermal/translation/browser acceptance; verify each claim at its evidence stage.

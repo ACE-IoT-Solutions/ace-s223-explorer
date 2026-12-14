@@ -1,0 +1,1213 @@
+[
+  {
+    "id": "lesson-1",
+    "title": "One model, many uses",
+    "summary": "Use identifiers and relationships to explain a building system, then distinguish a model check from evidence about the building.",
+    "sources": [
+      {
+        "title": "ASHRAE publication notice: ANSI/ASHRAE Standard 223-2026",
+        "url": "https://www.ashrae.org/file%20library/technical%20resources/standards%20and%20guidelines/standards%20actions/sa-dec_4_2026.pdf#page=2",
+        "basis": "December 4, 2026 Standards Actions, publication notice page 2; lists ANSI/ASHRAE Standard 223-2026 as a new standard available for purchase. Checked 2026-12-07; owner also confirms publication"
+      },
+      {
+        "title": "Standard 223 model — open223.info publication",
+        "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl",
+        "basis": "Accepted open223.info publication of the Standard 223 model at commit 0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8; pinned file and checksum are recorded in this repository"
+      },
+      {
+        "title": "RDF 1.1 Concepts and Abstract Syntax",
+        "url": "https://www.w3.org/TR/rdf11-concepts/",
+        "basis": "W3C Recommendation; RDF graph and term concepts"
+      },
+      {
+        "title": "Brick Ontology documentation",
+        "url": "https://docs.brickschema.org/brick/concepts",
+        "basis": "Brick project documentation; Brick modeling practices"
+      },
+      {
+        "title": "RealEstateCore ontology",
+        "url": "https://www.realestatecore.io/",
+        "basis": "Primary ontology project; exact Brick replacement targets are checked in the pinned Brick file"
+      },
+      {
+        "title": "Project Haystack introduction",
+        "url": "https://project-haystack.org/doc/docHaystack/Intro",
+        "basis": "Primary project description of ontology, tags, formats and APIs; comparison only, not a formal mapping"
+      },
+      {
+        "title": "BACnet standard and committee",
+        "url": "https://bacnet.org/about-bacnet-standard/",
+        "basis": "Primary communications-standard context; external-reference vocabulary is checked in the pinned S223 model"
+      }
+    ],
+    "sections": [
+      {
+        "id": "lesson-1-standard-status",
+        "heading": "What Standard 223 describes",
+        "body": [
+          "Build one S223 model, then use it for an HMI, Brick view, analytics, simulation and control. Each layer reuses the same equipment, connections and Properties with the settings its task needs. Many settings already come from the model, example defaults or software. Change one modeled fact and inspect which uses change with it.",
+          "Start with a familiar BAS point name: `AHU1_SAT`. At another building, SAT might mean supply air at a different interface or use a different unit. A flat list leaves each application to guess again. The graph makes the path explicit: `Sensor → observes → Property ← hasProperty ← ConnectionPoint(Outlet)`. Following the sensor’s `hasObservationLocation` identifies the exact interface. The same Property identity can then connect a controller, a simulated sample, an HMI value, an APAR signal and a Brick Point.",
+          "Follow the instrumented AHU throughout this course. Its `Supply air temperature` Property is `urn:pid:apar-instrumented-ahu:entity:supply-temp`. The visible label helps you read it; the shared identity carries its meaning between layers. Use the model-use and settings table to see which facts and settings are already available, then identify any missing inputs.",
+          "ASHRAE develops standards for building services. Its Standard 223, Semantic Data Model for Analytics and Automation Applications in Buildings, describes equipment, spaces, measurements and controls through a machine-readable graph. For example, an application can follow an air path to the exact sensor interface rather than guess what a point name means.",
+          "ANSI/ASHRAE Standard 223-2026 is published. ASHRAE announced its availability in the December 4, 2026 Standards Actions publication notice. This course uses the pinned public ontology for learning; its revision identifies the model snapshot separately from the standard edition. The complete ontology IRI is http://data.ashrae.org/standard223/1.0/model/all. The shared term namespace is http://data.ashrae.org/standard223#.",
+          "Consider an analytics team commissioning the same diagnostic across twenty buildings. A trend name such as AHU1_SAT may suggest supply air temperature, but it does not identify the exact interface, served space or units. A semantic model records those relationships once so an application can ask for a sensor at a handler’s supply outlet and inspect the supporting path. That is the connection between a building model and automated data mapping.",
+          "The scope includes context around automation data: mechanical components, their interfaces, the spaces they serve, and measurement and control information. It is useful for fault diagnostics, commissioning, optimization and digital twins because those applications need meaning as well as numbers. Start a project by stating the question the model must answer. That determines which resources and relationships need evidence; adding a large vocabulary without that question can produce a detailed graph that still cannot locate the required measurement.",
+          "Two named examples support the course. The workspace opens the recognised two-zone Guideline 36 model to demonstrate generated sequences and room feedback. The smaller instrumented AHU supplies the lesson excerpts and authored PI exercises, making each shared Property and switch easier to trace. Links name the example they open; their resource identities remain separate."
+        ],
+        "termIds": [
+          "semantic-model",
+          "ontology",
+          "entity"
+        ],
+        "turtleExample": {
+          "caption": "Selected triples from the running instrumented AHU model",
+          "code": "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix inst: <urn:pid:apar-instrumented-ahu:entity:> .\n@prefix port: <urn:pid:apar-instrumented-ahu:port:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n@prefix qudt: <http://qudt.org/schema/qudt/> .\n@prefix qk: <http://qudt.org/vocab/quantitykind/> .\n@prefix unit: <http://qudt.org/vocab/unit/> .\n\ninst:sensor s223:hasObservationLocation <urn:pid:apar-instrumented-ahu:port:ahu:supply-air-out> .\ninst:sensor s223:observes inst:supply-temp .\n<urn:pid:apar-instrumented-ahu:port:ahu:supply-air-out> s223:hasProperty inst:supply-temp .",
+          "sourcePath": "web/public/models/one-model-running.ttl",
+          "format": "turtle"
+        },
+        "figure": {
+          "caption": "Identity connects the building model to its data context.",
+          "alt": "AHU equipment and a supply outlet connect to an observed property; an external protocol reference is a separate data-source context.",
+          "src": "figures/lesson-1.svg"
+        },
+        "workedExample": {
+          "prompt": "Two points are both labeled SAT. How do you identify the reference supply measurement?",
+          "reasoning": [
+            "Start with the sensor resource rather than its label.",
+            "Follow observes to supply-temp and hasObservationLocation to the AHU supply outlet."
+          ],
+          "answer": "Use the resource identity and its exact observation location; matching labels alone are insufficient."
+        },
+        "layerTable": true,
+        "sensorTrace": true
+      },
+      {
+        "id": "lesson-1-rdf-identity",
+        "heading": "Resources, statements and evidence",
+        "body": [
+          "An RDF statement has a subject, predicate and object. An IRI identifies a resource; a label helps a person read it. Two sensors can share a label and remain different resources. Stable IRIs keep relationships attached to the intended resource when a display name changes.",
+          "Conformance means that the submitted graph satisfies the constraints of the declared model and validation profile. Read the chosen source version, report scope and findings together: the same graph can be checked against different versions or additional application shapes. Installation, calibration and commissioning use separate field evidence.",
+          "Read a statement aloud before adding it. In ‘fan hasConnectionPoint outlet’, the subject is the fan resource, the predicate is the relationship and the object is the outlet resource. In ‘outlet hasMedium Fluid-Air’, the object is a medium resource. A temperature value is instead a literal, typically carrying a datatype. Mixing a resource identifier with a human label or a numeric literal changes what the graph says, even if a screen presents similar text.",
+          "An IRI should continue to identify the same intended resource through renaming and exchange. If a sensor is physically replaced, decide whether the model represents the installed role or the individual device and record that identity policy. Reusing an identifier for an unrelated device can attach old observations to the wrong asset. Conversely, minting a new identifier whenever a label changes can split one asset’s history. Stable identity is a modeling decision supported by records, not a consequence of a convenient display name."
+        ],
+        "termIds": [
+          "rdf",
+          "triple",
+          "iri",
+          "validation",
+          "verification"
+        ],
+        "layerTable": false,
+        "sensorTrace": false
+      },
+      {
+        "id": "lesson-1-semantic-ecosystem",
+        "heading": "How the neighboring technologies fit",
+        "body": [
+          "Brick supplies building classes, Points and application-oriented relationships. RealEstateCore (REC) supplies complementary real-estate concepts, including spaces. Their alignments help relate models, but sharing a label does not make two classes interchangeable. Standard 223 adds detailed connection interfaces, conveyed media and information relationships.",
+          "Haystack provides a tag-based ontology together with data types, formats and APIs for built-environment information. BACnet is a building-automation communications standard. A BACnet object reference can tell an application where to obtain a value; the semantic graph explains what that value means. Neither a protocol address nor a collection of tags automatically supplies all the Standard 223 relationships.",
+          "A campus integration may use REC to organize a site and its buildings, Brick to classify temperature Points and equipment, and Standard 223 to describe the handler’s internal air interfaces. A mapping must identify which source resource corresponds to which target resource and which relationships retain their meaning. PhysicalSpace, Brick Space and REC spatial classes have different versioned definitions; a mapping can be useful without declaring every similarly named class equivalent.",
+          "Haystack tags can provide strong classification evidence: for example, a point may be marked as a supply-air temperature sensor. Standard 223 can add the exact outlet ConnectionPoint and its path through the equipment. BACnet then supplies an external object reference for acquiring values. Keeping these roles distinct supports practical reconciliation: check the BACnet object’s units and values, the point classification, and the observation location before concluding that three systems refer to the same measurement. A disagreement is useful evidence to investigate rather than a reason to discard one representation.",
+          "Choose one temperature point you know. What relationships would let two different applications reuse it without guessing its abbreviation?"
+        ],
+        "termIds": [
+          "brick",
+          "rec",
+          "external-reference",
+          "bacnet",
+          "context"
+        ],
+        "layerTable": false,
+        "sensorTrace": false
+      }
+    ]
+  },
+  {
+    "id": "lesson-2",
+    "title": "Things, interfaces and connected paths",
+    "summary": "Describe where things connect, what flows, and how explicit connection facts support derived paths.",
+    "sources": [
+      {
+        "title": "Standard 223 model — open223.info publication",
+        "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl",
+        "basis": "Accepted open223.info publication of the Standard 223 model at commit 0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8; pinned file and checksum are recorded in this repository"
+      },
+      {
+        "title": "Open223 definitions and modeling guides",
+        "url": "https://docs.open223.info/definitions/",
+        "basis": "Community explanatory documentation, not the licensed standard"
+      },
+      {
+        "title": "Open223 model inference",
+        "url": "https://docs.open223.info/model-inference/",
+        "basis": "Community walkthrough of SHACL rules and inference"
+      },
+      {
+        "title": "Connections in Brick and ASHRAE 223",
+        "url": "https://docs.brickschema.org/modeling/connections",
+        "basis": "Brick documentation showing integration patterns with s223"
+      },
+      {
+        "title": "S223 ConnectionPoint and direction classes",
+        "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl#L9072",
+        "basis": "Term definition in the accepted open223.info Standard 223 model publication at the pinned commit"
+      },
+      {
+        "title": "S223 cnx and connectedTo",
+        "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl#L7865",
+        "basis": "Term definition in the accepted open223.info Standard 223 model publication at the pinned commit"
+      },
+      {
+        "title": "S223 Substance-Medium",
+        "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl#L8093",
+        "basis": "Term definition in the accepted open223.info Standard 223 model publication at the pinned commit"
+      }
+    ],
+    "sections": [
+      {
+        "id": "lesson-2-interfaces",
+        "heading": "Model the interface, not just the equipment",
+        "body": [
+          "Equipment, DomainSpaces and Junctions are Connectables. A ConnectionPoint belongs to exactly one Connectable and describes an interface such as a flange or terminal. A Connection represents the conveying path: a Duct for air, a Pipe for a fluid, or a Conductor for electricity. A fan symbol touching a line is not a substitute for these relationships.",
+          "Direction comes from InletConnectionPoint, OutletConnectionPoint or BidirectionalConnectionPoint. hasMedium identifies the conveyed medium. hasRole adds functional meaning such as supply or heating; it does not mean inlet or outlet. At an assembly boundary, mapsTo relates the contained component interface to the corresponding parent interface.",
+          "Model a fan-to-coil air path as two owned interfaces and a conveying connection. The fan has an outlet ConnectionPoint, the coil has an inlet ConnectionPoint, and the Duct connectsAt those interfaces. Each interface retains its owner. This allows a later question to distinguish the component that supplies air, the component that receives it and the duct carrying it. A Pipe and a Conductor play the analogous conveying-path role for their supported media; none is a substitute for the device connected at its ends.",
+          "At a nested assembly, identify two resources for the two interface levels. An internal fan outlet can mapsTo an AHU outlet, exposing that internal endpoint at the equipment boundary. The map does not transfer the fan’s interface to a second owner or merge the two IRIs. Inspect the alias chain when tracing a path out of an assembly: a sensor associated with the AHU supply interface can be related to the mapped fan outlet without treating every temperature inside the AHU as the same observation. The pinned ConnectionPoint constraint prohibits an interface from using both mapsTo and connectsThrough: an internal interface either maps to its parent boundary or attaches to a conveying Connection. This exclusivity does not mean every optional or unconnected boundary interface must already have one of these links. The parent-to-child medium rule requires an Equipment to own the mapped parent ConnectionPoint, that point to connect through a Connection and already have hasMedium, and the child to lack a medium. With those facts, the pinned EquipmentShape rule propagates the parent medium to the mapped child. mapsTo by itself is insufficient."
+        ],
+        "termIds": [
+          "equipment",
+          "connectable",
+          "connection-point",
+          "has-connection-point",
+          "connects-at",
+          "inlet-connection-point",
+          "outlet-connection-point",
+          "bidirectional-connection-point",
+          "connection",
+          "duct",
+          "pipe",
+          "conductor",
+          "maps-to"
+        ],
+        "turtleExample": {
+          "caption": "Selected triples from the running instrumented AHU model",
+          "code": "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix inst: <urn:pid:apar-instrumented-ahu:entity:> .\n@prefix port: <urn:pid:apar-instrumented-ahu:port:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n@prefix qudt: <http://qudt.org/schema/qudt/> .\n@prefix qk: <http://qudt.org/vocab/quantitykind/> .\n@prefix unit: <http://qudt.org/vocab/unit/> .\n\ninst:c5 s223:connectsAt <urn:pid:apar-instrumented-ahu:port:ahu:supply-air-out> .\ninst:c5 s223:connectsAt <urn:pid:apar-instrumented-ahu:port:vav:air-in> .\n<urn:pid:apar-instrumented-ahu:port:fan:air-out> s223:hasMedium s223:Fluid-Air .\n<urn:pid:apar-instrumented-ahu:port:fan:air-out> s223:mapsTo <urn:pid:apar-instrumented-ahu:port:ahu:supply-air-out> .\n<urn:pid:apar-instrumented-ahu:port:fan:air-out> rdf:type s223:ConnectionPoint .\n<urn:pid:apar-instrumented-ahu:port:fan:air-out> rdf:type s223:OutletConnectionPoint .",
+          "sourcePath": "web/public/models/one-model-running.ttl",
+          "format": "turtle"
+        },
+        "figure": {
+          "caption": "The air path preserves each physical interface.",
+          "alt": "A coil outlet connects to a fan inlet; the fan outlet maps to the AHU supply outlet, which connects by duct to the VAV inlet.",
+          "src": "figures/lesson-2.svg"
+        },
+        "workedExample": {
+          "prompt": "Air leaves the fan and reaches the VAV. Which interfaces and medium justify that path?",
+          "reasoning": [
+            "The fan outlet maps to the AHU supply outlet.",
+            "Connection c5 links that AHU outlet to the VAV inlet and declares Fluid-Air."
+          ],
+          "answer": "The declared outlet, mapped interface, connection endpoints and air medium support the path; a drawn line alone does not."
+        },
+        "layerTable": false,
+        "sensorTrace": false
+      },
+      {
+        "id": "lesson-2-medium-paths",
+        "heading": "Follow each medium through its own circuit",
+        "body": [
+          "The reference coil couples an air path and a chilled-water path. Trace each medium through its own interfaces and connections. The coil exchanges heat between the two circuits while their air and water paths remain separate. The model distinguishes general water from service-specific chilled water and hot water.",
+          "Substance-Medium organizes conveyed matter, energy and information. Mixtures use composedOf to reach constituent Property records; ofConstituent identifies the component described by each record. This makes composition explicit for media such as air or glycol solutions. A compatible connection then depends on declared medium relationships and constituent evidence, rather than the spelling of a medium label.",
+          "Composition is modeled through Property records because a constituent often needs a quantity and unit. In the pinned glycol example, composedOf reaches a concentration Property whose ofConstituent identifies water or glycol, while the value and VolumeFraction quantity kind describe its share. Read the quantity basis before comparing mixtures: a volume fraction is not automatically a mass fraction. An equipment name such as glycol pump does not establish the loop’s mixture or concentration.",
+          "Distinguish a normal constituent from the substance being investigated by a sensor. A concentration measurement can use ofSubstance to identify carbon dioxide or another substance of interest and ofMedium to identify the surrounding air. It need not declare that substance to be an intended constituent of every modeled air mixture. Likewise, a particulate measurement needs to identify the particulate substance and its quantity basis. Medium, substance of interest, quantity kind and unit each answer a different part of ‘what does this value mean?’"
+        ],
+        "termIds": [
+          "medium",
+          "has-medium",
+          "constituent",
+          "mixture",
+          "composed-of",
+          "of-constituent",
+          "of-substance",
+          "topology"
+        ],
+        "layerTable": false,
+        "sensorTrace": false
+      },
+      {
+        "id": "lesson-2-asserted-inferred",
+        "heading": "Read a connection from several perspectives",
+        "body": [
+          "cnx records adjacency used by connection rules. More specific relationships describe the same modeled arrangement from different perspectives: hasConnectionPoint associates the owner with its interface, connectsAt associates a Connection with an endpoint, and connectsThrough associates a ConnectionPoint with its Connection.",
+          "connectedTo describes a directed relationship between Connectables. Inference can derive such relationships from the connection and direction facts. Inspect which statements were authored and which were derived; an inferred path is not a measured flow rate. Reversing a direction class changes the meaning the rules can derive, even if the drawing stays in place.",
+          "The pinned model supplies SHACL rules as well as shapes. Rules derive the detailed and summary connection relations from a consistent set of source facts. For example, a Duct connecting an AHU outlet to a VAV inlet can support AHU connectedTo VAV and VAV connectedFrom AHU. connected is the direction-independent relation between the Connectables. AHU connectedThrough duct associates the Connectable with the conveying Connection; outlet connectsThrough duct instead starts at a ConnectionPoint. The extra ‘ed’ changes the level of the relationship. The inverse connection rules derive connectsThrough from connectsAt and connectedFrom from connectedTo, so a query can start at either end of the documented relationship. Inverse inference preserves the same endpoint identities; it does not invent a second Duct.",
+          "cnx is symmetric adjacency used by the connection rules; it does not itself specify a direction or mass-flow rate. Some detailed relationships can be supplied as assertions, while others are recovered by rules from the available pattern. Therefore ‘asserted’ and ‘derived’ describe a statement’s provenance in a particular graph, not two disjoint lists of predicate names. Keep the assertion graph, inferred additions and validation report separately identifiable. The constraints are evaluated on the graph after the required inference, so an absent derived relation can explain a finding even when the original editor fields look complete.",
+          "Try the live asserted/inferred view. Follow a directed connection back to the exact endpoint and medium facts that support it."
+        ],
+        "termIds": [
+          "inference",
+          "cnx",
+          "connected-to",
+          "connected-from",
+          "connected",
+          "connected-through",
+          "connects-through",
+          "topology"
+        ],
+        "layerTable": false,
+        "sensorTrace": false,
+        "interactive": "inference"
+      }
+    ]
+  },
+  {
+    "id": "lesson-3",
+    "title": "Assemblies, Systems and served spaces",
+    "summary": "Choose physical containment, logical membership and space relationships for the question the model must answer.",
+    "sources": [
+      {
+        "title": "Standard 223 model — open223.info publication",
+        "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl",
+        "basis": "Accepted open223.info publication of the Standard 223 model at commit 0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8; pinned file and checksum are recorded in this repository"
+      },
+      {
+        "title": "Open223 definitions and modeling guides",
+        "url": "https://docs.open223.info/definitions/",
+        "basis": "Community explanatory documentation, not the licensed standard"
+      },
+      {
+        "title": "Open223 modeling design patterns",
+        "url": "https://docs.open223.info/design-patterns/",
+        "basis": "Community examples of modeling patterns"
+      },
+      {
+        "title": "S223 hasRole and functional roles",
+        "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl#L8745",
+        "basis": "Term definition in the accepted open223.info Standard 223 model publication at the pinned commit"
+      },
+      {
+        "title": "S223 Zone and service-space grouping",
+        "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl#L7987",
+        "basis": "Term definition in the accepted open223.info Standard 223 model publication at the pinned commit"
+      }
+    ],
+    "sections": [
+      {
+        "id": "lesson-3-assemblies-systems",
+        "heading": "Containment and membership answer different questions",
+        "body": [
+          "The physical AirHandlingUnit contains internal components such as its filter, coil, fan, dampers and valve. contains records that assembly relationship. The mixing Junction is a Connectable and can be contained without becoming Equipment. Child-to-parent mapsTo relationships expose the actual component interfaces at the AHU boundary.",
+          "A System is a logical collection assembled for a task. hasMember relates it to members without saying that a physical enclosure contains them. A collection can include equipment serving the same process while those devices occupy different rooms. AirHandlingUnit is an Equipment class, not a subclass of System. Inspect the graph relation before interpreting a visible frame.",
+          "A useful air-handling System may have the physical AHU and the downstream VAV as members. The AHU can contain its mixing junction, filter, coil, valve, fan, dampers and sensor; the VAV contains its own damper. This gives two levels of meaning: System hasMember AHU and VAV, while AHU contains fan. The external chilled-water pump may belong to a separate water-service System. Membership should follow the task being modeled rather than the outline that happens to be convenient on a drawing.",
+          "Do not infer a connection from either relation. Two components inside one AHU still need their actual interfaces and conveying path. Conversely, an AHU can feed a remote terminal without physically containing it. These distinctions matter to queries: counting the System’s direct members answers a different question from traversing contains to count its component fans. Use the relation appropriate to the question, and decide whether the query should include nested members or only direct ones."
+        ],
+        "termIds": [
+          "composition",
+          "junction",
+          "system",
+          "has-member",
+          "maps-to"
+        ],
+        "turtleExample": {
+          "caption": "Selected triples from the running instrumented AHU model",
+          "code": "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix inst: <urn:pid:apar-instrumented-ahu:entity:> .\n@prefix port: <urn:pid:apar-instrumented-ahu:port:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n@prefix qudt: <http://qudt.org/schema/qudt/> .\n@prefix qk: <http://qudt.org/vocab/quantitykind/> .\n@prefix unit: <http://qudt.org/vocab/unit/> .\n\ninst:ahu s223:contains inst:coil .\ninst:ahu s223:contains inst:fan .\ninst:zone-1 s223:encloses inst:zone-air-space .\ninst:zone-air-space s223:hasDomain s223:Domain-HVAC .",
+          "sourcePath": "web/public/models/one-model-running.ttl",
+          "format": "turtle"
+        },
+        "figure": {
+          "caption": "Physical containment, logical membership and served space are separate relationships.",
+          "alt": "An AHU frame contains coil and fan; a separate System includes AHU and pump; a PhysicalSpace encloses a DomainSpace grouped by a Zone.",
+          "src": "figures/lesson-3.svg"
+        },
+        "workedExample": {
+          "prompt": "The AHU frame contains a fan, while a logical maintenance group also includes the external pump. Are these the same relation?",
+          "reasoning": [
+            "The physical AHU contains its internal fan.",
+            "A task-oriented System can use hasMember without placing the pump inside the physical enclosure."
+          ],
+          "answer": "Use contains for the assembly and hasMember for the logical collection; keep the two meanings separate."
+        },
+        "layerTable": false,
+        "sensorTrace": false
+      },
+      {
+        "id": "lesson-3-roles-domains",
+        "heading": "State function and service explicitly",
+        "body": [
+          "A class says what kind of entity is modeled. A role says how it functions in context: a supply interface and a return interface can both carry air but serve different purposes. hasRole links a resource to a value such as Role-Supply. The connection-point direction class and the role describe different facts about that same interface.",
+          "EnumerationKind organizes permitted values into a hierarchy. EnumerationKind-Role groups functional roles; EnumerationKind-Occupancy groups occupancy meanings. Choosing a specific value preserves its broader category, allowing a constraint or query to work at the needed level of detail. A Domain similarly identifies a service such as HVAC, lighting or plumbing, so one physical room can have several service DomainSpaces.",
+          "An enumeration family is more than a menu of labels. It supplies defined value meanings and a hierarchy for queries and constraints. An enumerated occupancy property declares the occupancy family and chooses a value such as Occupied-True; a different property may declare an operating-mode family. A bare Boolean cannot by itself distinguish occupancy proof from fan proof. The property’s family and surrounding relationships explain how that true value should be interpreted.",
+          "A role and an aspect also supply context, but they attach to different modeling questions. A return inlet uses a direction class and Role-Return to describe its interface function. A temperature property can use Aspect-Setpoint to describe the value’s interpretation. Several aspects may qualify a property when the vocabulary supports the intended combination. Check the declared family and the relation’s constraint rather than assuming every EnumerationKind belongs in every role field. A legitimate enumeration value used through the wrong relation can still make an incorrect model. The pinned HeatTransferRoleShape derives hasRole Role-HeatTransfer for a Coil. HeatingCoilShape derives hasRole Role-Heating for a HeatingCoil, and the corresponding CoolingCoil rule derives Role-Cooling. These class-based conclusions describe modeled function; they do not establish that heat is currently flowing or determine its rate."
+        ],
+        "termIds": [
+          "role",
+          "enumeration-kind",
+          "domain",
+          "medium"
+        ],
+        "layerTable": false,
+        "sensorTrace": false
+      },
+      {
+        "id": "lesson-3-space-zone",
+        "heading": "Separate the room, its service domain and its control grouping",
+        "body": [
+          "PhysicalSpace describes architectural space. contains can nest a room within a floor, while encloses relates a PhysicalSpace to its service DomainSpace. A DomainSpace describes the portion or whole of a PhysicalSpace associated with one service domain and can participate in connections.",
+          "A Zone groups DomainSpaces or other Zones for a service or control purpose, using hasDomainSpace or hasZone. It is neither a synonym for a room nor an air volume merely because its label says zone. In the reference, Office zone is the label of a PhysicalSpace enclosing the air DomainSpace; read its RDF class rather than inferring a class from that label.",
+          "Suppose a floor contains two rooms, each served by HVAC and lighting. Model the architectural nesting with PhysicalSpace contains PhysicalSpace. Use separate DomainSpaces for the HVAC and lighting portions of each room and connect each to its service domain. An HVAC Zone may group the two HVAC DomainSpaces for control while a lighting Zone groups a different selection. Those groupings can overlap in physical extent without asserting that one architectural room contains the other.",
+          "Follow direction carefully: the room encloses its DomainSpace; the Zone hasDomainSpace its grouped service region. Equipment can have a physical location in the room and connect to the HVAC DomainSpace through air interfaces. These facts are complementary. A VAV located above a corridor can serve an office domain, so location alone cannot identify the served region. Queries for equipment located in a room and equipment serving a room should therefore traverse different relationships. The pinned rules can infer DomainSpace hasDomain from its enclosing Zone, and Zone hasDomain from its hasDomainSpace or nested hasZone resources. Domain-HVAC remains the service identity throughout that grouping. Inspect these derived hasDomain triples when a Zone mixes service domains: inference exposes the asserted grouping rather than repairing contradictory membership.",
+          "Choose a room in the model and follow its service DomainSpace and Zone. Explain which relationship you would use for a second service."
+        ],
+        "termIds": [
+          "physical-space",
+          "domain-space",
+          "zone",
+          "domain"
+        ],
+        "layerTable": false,
+        "sensorTrace": false,
+        "interactive": "inference"
+      }
+    ]
+  },
+  {
+    "id": "lesson-5",
+    "title": "Points: Properties, observations and actuation",
+    "summary": "Describe what a value represents, where it is observed, and how a command or external reference relates to equipment.",
+    "sources": [
+      {
+        "title": "Standard 223 model — open223.info publication",
+        "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl",
+        "basis": "Accepted open223.info publication of the Standard 223 model at commit 0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8; pinned file and checksum are recorded in this repository"
+      },
+      {
+        "title": "QUDT units and quantity kinds",
+        "url": "https://qudt.org/",
+        "basis": "QUDT project documentation; units, quantity kinds, dimensional analysis and compatible conversions"
+      },
+      {
+        "title": "BACnet standard and committee",
+        "url": "https://bacnet.org/about-bacnet-standard/",
+        "basis": "Primary communications-standard context; external-reference vocabulary is checked in the pinned S223 model"
+      },
+      {
+        "title": "Open223 definitions and modeling guides",
+        "url": "https://docs.open223.info/definitions/",
+        "basis": "Community explanatory documentation, not the licensed standard"
+      },
+      {
+        "title": "S223 QuantifiableProperty",
+        "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl#L9246",
+        "basis": "Term definition in the accepted open223.info Standard 223 model publication at the pinned commit"
+      },
+      {
+        "title": "S223 EnumerableProperty",
+        "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl#L6473",
+        "basis": "Term definition in the accepted open223.info Standard 223 model publication at the pinned commit"
+      },
+      {
+        "title": "S223 BACnetExternalReference",
+        "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl#L4288",
+        "basis": "Term definition in the accepted open223.info Standard 223 model publication at the pinned commit"
+      }
+    ],
+    "sections": [
+      {
+        "id": "lesson-5-property-kinds",
+        "heading": "Choose a value model that matches the meaning",
+        "body": [
+          "A QuantifiableObservableProperty can represent measured temperature with a quantity kind and unit. A QuantifiableActuatableProperty can represent a valve command. Both specialize QuantifiableProperty, so quantities and units remain available while their observable or actuatable role is explicit.",
+          "EnumerableProperty uses an enumeration family and selected value instead of a continuous quantity. For example, an EnumeratedObservableProperty can report Occupied-True from the occupancy family; an EnumeratedActuatableProperty can carry a declared enable or mode command. The property class identifies the information role, and hasEnumerationKind identifies the permitted value family.",
+          "hasAspect adds context to a property: Aspect-Setpoint can identify a desired-value interpretation. hasSetpoint relates the controlled property to its setpoint property, while hasDeadband relates a setpoint to its allowed variation range. The measured supply temperature and its desired value are therefore distinct resources linked by an explicit relation.",
+          "Choose the property class from the intended information, then supply its qualifiers. A supply-temperature reading can be a QuantifiableObservableProperty with a temperature quantity kind and degree-Celsius unit. A desired temperature is a distinct Property with Aspect-Setpoint, linked from the controlled measurement by hasSetpoint. A tolerance is yet another quantity: a temperature difference rather than an absolute temperature. Sharing the word temperature does not make those resources interchangeable. hasSetpoint also supports a rule that assigns hasAspect Aspect-Setpoint to the target Property. Starting with temperature hasSetpoint target, derive target hasAspect Aspect-Setpoint; assigning the aspect to the measured temperature would reverse the intended interpretation.",
+          "Enumeration-valued properties use a defined family and selected member. Fan running proof and occupancy proof can both be represented by two-state values, but their meanings and evidence differ. Use hasEnumerationKind to retain that distinction and use observable versus actuatable specialization to distinguish proof from command. If an application receives only a numeric zero or one, its external reference and property definition must explain whether the source means stopped, unoccupied, disabled or something else."
+        ],
+        "termIds": [
+          "property",
+          "observable-property",
+          "actuatable-property",
+          "quantity-kind",
+          "unit",
+          "enumerable-property",
+          "aspect",
+          "has-aspect",
+          "setpoint",
+          "has-setpoint",
+          "deadband",
+          "quantifiable-property",
+          "quantifiable-observable-property",
+          "quantifiable-actuatable-property"
+        ],
+        "turtleExample": {
+          "caption": "Selected triples from the running instrumented AHU model",
+          "code": "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix inst: <urn:pid:apar-instrumented-ahu:entity:> .\n@prefix port: <urn:pid:apar-instrumented-ahu:port:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n@prefix qudt: <http://qudt.org/schema/qudt/> .\n@prefix qk: <http://qudt.org/vocab/quantitykind/> .\n@prefix unit: <http://qudt.org/vocab/unit/> .\n\ninst:sat-deadband s223:hasValue \"1\"^^xsd:double .\ninst:sat-deadband rdf:type s223:Property .\ninst:sat-deadband rdf:type s223:QuantifiableProperty .\ninst:supply-temp s223:hasSetpoint inst:supply-temp-setpoint .\ninst:supply-temp qudt:hasQuantityKind qk:Temperature .\ninst:supply-temp qudt:hasUnit unit:DEG_C .\ninst:supply-temp rdf:type s223:Property .\ninst:supply-temp rdf:type s223:QuantifiableObservableProperty .\ninst:supply-temp rdf:type s223:QuantifiableProperty .\ninst:supply-temp-setpoint s223:hasDeadband inst:sat-deadband .",
+          "sourcePath": "web/public/models/one-model-running.ttl",
+          "format": "turtle"
+        },
+        "figure": {
+          "caption": "Observe at the exact interface and keep the setpoint distinct.",
+          "alt": "A temperature sensor observes a property at the AHU supply outlet; the measured property links to a separate setpoint property.",
+          "src": "figures/lesson-5.svg"
+        },
+        "workedExample": {
+          "prompt": "The AHU supply temperature and the fan discharge temperature share a unit. Can either be used without checking location?",
+          "reasoning": [
+            "The reference sensor observes supply-temp at the AHU supply outlet.",
+            "The fan outlet maps to that assembly interface; another temperature location may not."
+          ],
+          "answer": "Resolve the exact observation and mapping before treating values as the same measurement."
+        },
+        "layerTable": false,
+        "sensorTrace": false
+      },
+      {
+        "id": "lesson-5-observation-location",
+        "heading": "Put the observation at its actual interface",
+        "body": [
+          "A Sensor observes a property and hasObservationLocation identifies where that observation applies. The reference supply-air temperature is located at the AHU supply outlet ConnectionPoint. That interface hasProperty the measured property; the sensor observes the same property at the same location. A value elsewhere in the air path must not be substituted merely because its name includes temperature.",
+          "A differential sensor needs two locations: the observation location and hasReferenceLocation for the baseline. A pressure difference across a pump is not the absolute pressure at its outlet. Trace both interfaces and the property definition before interpreting the sign or comparing values.",
+          "For a differential pressure measurement, identify both interfaces and the chosen subtraction direction. A sensor across a pump may observe its outlet with the inlet as hasReferenceLocation; swapping those locations reverses the interpretation of the sign. A measured pressure at the outlet without a reference is a different property. The baseline cannot be recovered from a quantity kind, a unit or the device’s label alone. When no hasObservationLocation is already present, the pinned SensorShape rule can infer it if the Property reached by observes has exactly one hasProperty owner in the supplied graph and that owner is a Connectable, Connection or ConnectionPoint. A second owner prevents this unique-owner inference. Declare the intended observation location or repair the ownership ambiguity; physical contains alone does not locate the observation.",
+          "With hasReferenceLocation, the pinned Sensor shape requires its observed QuantifiableProperty to have qudt:isDeltaQuantity true. This applies to differential pressure as well as temperature differences. Conversely, a delta observation requires the reference-location evidence specified by that Sensor shape. A two-degree Celsius difference converts to two kelvins without an absolute-temperature offset. The reference location and sign convention explain which two locations were compared; the delta flag explains how their numeric difference is interpreted and converted."
+        ],
+        "termIds": [
+          "sensor",
+          "connection-point",
+          "differential-sensor",
+          "property"
+        ],
+        "layerTable": false,
+        "sensorTrace": false
+      },
+      {
+        "id": "lesson-5-actuation-references",
+        "heading": "Connect a value to action and to its data source",
+        "body": [
+          "In the small authored AHU, the valve is actuatedByProperty cooling-valve-command. Follow cooling-pi-enable hasOutput to that same command Property, then to the physical valve. An installation with a separately identified Actuator can additionally use actuates to identify its equipment target. Keep the command information distinct from the device and the equipment it changes.",
+          "hasExternalReference links a property to an external telemetry reference. A BACnetExternalReference can identify device, object and property information using the BACnet vocabulary. The semantic property supplies the measurement meaning; the external reference supplies device/object/property addressing. A consumer combines that mapping with its connection settings and the sample’s time and quality.",
+          "An external reference identifies a source in another information system. For BACnet, the device identity, object identifier and property identity together locate a value more precisely than a point label. Network routing and credentials can remain deployment concerns, while the model retains the source address and the semantic resource to which it refers. A property can acquire another reference when integration changes without changing the meaning of the observed physical quantity.",
+          "An actuator command is not operating proof. A Function can output a valve-position request; actuatedByProperty identifies the property driving the actuator or equipment, and actuates identifies the actuator’s physical target. A separate observed position may show that the device followed the request. Keep command, feedback and the measured process response distinct, especially when diagnosing a stuck valve. Following the command alone cannot establish the actual fluid flow or the temperature response.",
+          "Select the running supply-temperature Property, then follow its sensor, observation location and setpoint into the layer workspace."
+        ],
+        "termIds": [
+          "actuator",
+          "actuatable-property",
+          "external-reference",
+          "bacnet",
+          "telemetry"
+        ],
+        "layerTable": false,
+        "sensorTrace": false
+      }
+    ]
+  },
+  {
+    "id": "lesson-4",
+    "title": "Checking and exchanging the model",
+    "summary": "Build a model from evidence, check its constraints, and exchange its graph without confusing validation with a site survey.",
+    "sources": [
+      {
+        "title": "Standard 223 model — open223.info publication",
+        "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl",
+        "basis": "Accepted open223.info publication of the Standard 223 model at commit 0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8; pinned file and checksum are recorded in this repository"
+      },
+      {
+        "title": "Open223 model inference",
+        "url": "https://docs.open223.info/model-inference/",
+        "basis": "Community walkthrough of SHACL rules and inference"
+      },
+      {
+        "title": "BuildingMOTIF",
+        "url": "https://buildingmotif.readthedocs.io/en/latest/explanations/templates.html",
+        "basis": "Primary modeling toolkit and reusable-template documentation; not evidence of installed-system correctness"
+      },
+      {
+        "title": "Shapes Constraint Language (SHACL)",
+        "url": "https://www.w3.org/TR/shacl/",
+        "basis": "W3C Recommendation; validation model"
+      },
+      {
+        "title": "RDF 1.1 Concepts and Abstract Syntax",
+        "url": "https://www.w3.org/TR/rdf11-concepts/",
+        "basis": "W3C Recommendation; RDF graph and term concepts"
+      }
+    ],
+    "sections": [
+      {
+        "id": "lesson-4-authoring-workflow",
+        "heading": "Begin with a modeling question and evidence",
+        "body": [
+          "Decide which application question the model should answer: for example, which air interface is observed by a supply-temperature sensor? Identify the equipment, interface, property and source evidence needed to answer it. Assign stable identities, then add the smallest set of accurate relationships before broadening the scope.",
+          "A template captures a reusable graph pattern and leaves parameters for project-specific resources. An AHU pattern can require identifiers for the handler, fan and interfaces; binding those parameters creates a concrete graph with the same relationship structure. BuildingMOTIF composes such templates and can validate their output. Review the bindings against site evidence, then use the resulting graph as the next authoring step.",
+          "A template is a parameterized graph pattern rather than a drawing stencil. A reusable fan pattern might require a fan identifier and inlet/outlet identifiers, create their ownership and direction statements, and leave the medium or equipment instance to supplied bindings. Composing it inside an AHU pattern adds containment and mapsTo links. Binding a parameter to a new IRI creates a distinct resource; reusing the same IRI deliberately joins patterns at that resource. Review those binding decisions before evaluating the result.",
+          "For an S223 AirHandlingUnit pattern, inspect the contains fan and coil statements, then each hasConnectionPoint assertion and child mapsTo boundary link. Bind the fan outlet and the AHU outlet to distinct IRIs. Reusing an outlet IRI for two owners violates the ConnectionPoint ownership pattern even if both templates accept that parameter syntactically. BuildingMOTIF can compose these patterns, while the pinned S223 inference and SHACL shapes check their resulting relationships. An unrecorded air interface needs installation evidence before a modeler chooses its direction or hasMedium value."
+        ],
+        "termIds": [
+          "semantic-model",
+          "template",
+          "iri",
+          "verification"
+        ],
+        "turtleExample": {
+          "caption": "Selected triples from the running instrumented AHU model",
+          "code": "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix inst: <urn:pid:apar-instrumented-ahu:entity:> .\n@prefix port: <urn:pid:apar-instrumented-ahu:port:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n@prefix qudt: <http://qudt.org/schema/qudt/> .\n@prefix qk: <http://qudt.org/vocab/quantitykind/> .\n@prefix unit: <http://qudt.org/vocab/unit/> .\n\ninst:c4 s223:connectsAt <urn:pid:apar-instrumented-ahu:port:coil:air-out> .\ninst:c4 s223:connectsAt <urn:pid:apar-instrumented-ahu:port:fan:air-in> .\n<urn:pid:apar-instrumented-ahu:port:fan:air-in> s223:hasMedium s223:Fluid-Air .\n<urn:pid:apar-instrumented-ahu:port:fan:air-in> rdf:type s223:ConnectionPoint .\n<urn:pid:apar-instrumented-ahu:port:fan:air-in> rdf:type s223:InletConnectionPoint .",
+          "sourcePath": "web/public/models/one-model-running.ttl",
+          "format": "turtle"
+        },
+        "figure": {
+          "caption": "Author facts, inspect derived statements, and interpret the report.",
+          "alt": "An authoring stage flows to inference and a findings report, with a feedback arrow returning a repair to the source facts.",
+          "src": "figures/lesson-4.svg"
+        },
+        "workedExample": {
+          "prompt": "A report identifies the fan inlet as missing its medium. How should the author repair it?",
+          "reasoning": [
+            "Locate the exact focus-node interface and the connected process.",
+            "Confirm the path conveys air, add the medium fact and rerun the checks."
+          ],
+          "answer": "Repair the interface using model and installation evidence; do not copy a nearby value blindly."
+        },
+        "layerTable": false,
+        "sensorTrace": false
+      },
+      {
+        "id": "lesson-4-shacl-reports",
+        "heading": "Use findings to repair specific facts",
+        "body": [
+          "SHACL shapes describe constraints on a graph. A finding identifies a focus node and a failed condition, often including a path and severity. If a connection point is missing a medium, find that exact interface and determine which medium the real path carries; copying a nearby value without checking can create a different error.",
+          "Read all findings, including warnings and information. Also check whether evaluation completed and whether the submitted graph is relevant to the selected model profile. An empty report for unrelated RDF does not certify a building model. Rule-derived statements may help complete a graph, but they remain conclusions from the modeled facts, not new field observations.",
+          "Inference and validation play different roles. A SHACL rule can derive a type or connection relationship from source facts; a shape asks whether the resulting graph satisfies a condition. Complete the pinned rule schedule before interpreting its constraints. If an interface’s owner or direction is absent, the expected derived path may never appear and a later shape can fail for that reason. Repair the assertion that supplies the missing meaning rather than insert a summary relation merely to suppress the downstream finding.",
+          "Start an S223 finding at its focus-node IRI. If the failed path is hasMedium, inspect that ConnectionPoint and any mapsTo parent; a missing parent medium can prevent the inference that supplies the child medium. If a Sensor with hasReferenceLocation fails a delta constraint, follow observes to its Property and check qudt:isDeltaQuantity. These repairs change the assertions that describe the installation. Rerun inference and inspect the full report, including severity and completion, before declaring conformance. A report on a Duct endpoint does not identify a sensor merely because their display labels match."
+        ],
+        "termIds": [
+          "shacl",
+          "shape",
+          "validation-report",
+          "severity",
+          "inference"
+        ],
+        "demo": {
+          "kind": "validate-rdf",
+          "title": "Check the running instrumented AHU graph",
+          "src": "models/one-model-running.ttl",
+          "sourcePath": "web/public/models/one-model-running.ttl"
+        },
+        "layerTable": false,
+        "sensorTrace": false
+      },
+      {
+        "id": "lesson-4-model-exchange",
+        "heading": "Exchange graphs while retaining their meaning",
+        "body": [
+          "Turtle serializes an RDF graph. Prefixes shorten IRIs without changing identity. A dataset can also contain named graphs, for example to separate a standards model from application layout or source metadata; TriG can preserve that dataset structure. Copying only the default graph does not preserve all named-graph information.",
+          "Keep a record of source version, transformations and validation scope with exchanged models. When an application cannot edit unfamiliar RDF, preserving it read-only is safer than silently dropping statements. Importing or downloading a file establishes exchange, while successful reconstruction, model checks and field verification answer separate questions.",
+          "In a TriG dataset, the default graph can carry the building assertions while a named graph carries layout or application metadata. The same resource IRI can occur in both without merging the meanings of the graph names. A recipient interested only in semantic topology may inspect the default graph; an editor may also need the named graph to recover exact authoring state. Record which graphs were retained when comparing two exports, because equal default graphs do not establish equal datasets.",
+          "When reconstructing an editable model from unfamiliar RDF, distinguish supported facts from statements the editor cannot express as form fields. A supported S223 graph can recover editable resources while retaining additional assertions and named graphs for exchange. A graph containing only unfamiliar statements, or an ambiguous model fact that cannot be chosen safely, can remain read-only with a diagnostic. Review the observed recovery result. A round-trip comparison checks identities, literals, datatypes, blank-node structure and named-graph membership as appropriate. Parsing demonstrates syntax; preservation demonstrates exchange fidelity; validation checks the chosen semantic constraints. Each can succeed while another fails.",
+          "Make one intentional model edit and read the resulting finding or inferred change. Trace the explanation to its named resource."
+        ],
+        "termIds": [
+          "serialization",
+          "rdf-preservation",
+          "validation",
+          "context"
+        ],
+        "layerTable": false,
+        "sensorTrace": false
+      }
+    ]
+  },
+  {
+    "id": "lesson-7",
+    "title": "HMI: values at modeled equipment",
+    "summary": "Trace symbols, service lines and displayed values to their resources while keeping routing and data quality explicit.",
+    "sources": [
+      {
+        "title": "Standard 223 model — open223.info publication",
+        "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl",
+        "basis": "Accepted open223.info publication of the Standard 223 model at commit 0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8; pinned file and checksum are recorded in this repository"
+      },
+      {
+        "title": "RDF 1.1 Concepts and Abstract Syntax",
+        "url": "https://www.w3.org/TR/rdf11-concepts/",
+        "basis": "W3C Recommendation; RDF graph and term concepts"
+      },
+      {
+        "title": "Connections in Brick and ASHRAE 223",
+        "url": "https://docs.brickschema.org/modeling/connections",
+        "basis": "Brick documentation showing integration patterns with s223"
+      },
+      {
+        "title": "Explorer validation and reference-model basis",
+        "url": "./model-basis.html",
+        "basis": "Application implementation and declared assumptions; distinguishes report policy, physical boundaries and coil equations from standard requirements"
+      }
+    ],
+    "sections": [
+      {
+        "id": "lesson-7-graphic-identity",
+        "heading": "Read the symbol, interface and source together",
+        "body": [
+          "The HMI reads the running model’s equipment, topology, observation locations and Property labels. No new inputs are needed to generate the spatial layout. Simulation or telemetry supplies samples to those already identified Properties. Follow Supply air temperature at the AHU supply outlet, then select it to locate the same resource in the other layers.",
+          "A useful generated graphic keeps each symbol and visible value connected to its source identity. Distinct fan, coil, damper and sensor symbols help a reader recognize equipment, but the graph supplies the class, interface and relationship evidence. A sensor leader should end at the location it observes, not simply the nearest equipment rectangle.",
+          "For the reference supply-temperature sensor, follow hasObservationLocation to the AHU supply outlet, then follow the property observed there. This distinguishes supply temperature from mixed air, coil discharge and downstream terminal temperature even when several temperatures share the same unit.",
+          "Treat each symbol as a route into the graph. Select the source Equipment and inspect its class, then identify each ConnectionPoint and the medium on the connected path. A coil with air and water interfaces exchanges heat between circuits; the two drawn lines do not imply that air and water mix. A physical sensor symbol represents the device, while an observation leader and Point value describe where its information applies.",
+          "Compare an AirHandlingUnit’s contains fan statement with a System’s hasMember fan statement before interpreting a visible enclosure. The first records a physical assembly, and the second records a logical collection. A physical Sensor retains its own IRI while observes reaches the Property shown as a numeric value. Use hasObservationLocation to identify the outlet or Connection the value describes. This lets an operator trace a displayed supply temperature to its actual S223 resource even when the operator display and P&ID use different layouts."
+        ],
+        "termIds": [
+          "graphic",
+          "source-identity",
+          "connection-point",
+          "sensor"
+        ],
+        "turtleExample": {
+          "caption": "Selected triples from the running instrumented AHU model",
+          "code": "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix inst: <urn:pid:apar-instrumented-ahu:entity:> .\n@prefix port: <urn:pid:apar-instrumented-ahu:port:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n@prefix qudt: <http://qudt.org/schema/qudt/> .\n@prefix qk: <http://qudt.org/vocab/quantitykind/> .\n@prefix unit: <http://qudt.org/vocab/unit/> .\n\ninst:sensor s223:observes inst:supply-temp .\n<urn:pid:apar-instrumented-ahu:port:ahu:supply-air-out> s223:hasProperty inst:supply-temp .\n<urn:pid:apar-instrumented-ahu:port:ahu:supply-air-out> s223:hasRole s223:Role-Supply .",
+          "sourcePath": "web/public/models/one-model-running.ttl",
+          "format": "turtle"
+        },
+        "figure": {
+          "caption": "The generated P&ID uses source identities and an independent layout.",
+          "alt": "Fan and coil process symbols connect through a service line; a sensor leader ends at the supply interface and a value badge distinguishes source and freshness.",
+          "src": "figures/lesson-7.svg"
+        },
+        "workedExample": {
+          "prompt": "A fan moves on the editor canvas without an RDF change. What happens to topology and generated P&ID placement?",
+          "reasoning": [
+            "Compare source connection identities and endpoints before and after the editor move.",
+            "The generated P&ID derives a separate layout from RDF rather than copying the editor coordinates."
+          ],
+          "answer": "The semantic topology and generated layout remain unchanged; only the authoring drawing moved."
+        },
+        "layer": "hmi",
+        "layerTable": false,
+        "sensorTrace": false
+      },
+      {
+        "id": "lesson-7-route-presentation",
+        "heading": "A route is presentation of a modeled path",
+        "body": [
+          "Topology records connected resource identities. The editor canvas has its own coordinates and authored route waypoints. The generated P&ID independently derives topology, placement, engineering symbols and routes from RDF; it does not reuse those editor positions or bends. Moving an editor fan without changing RDF therefore leaves the generated layout unchanged.",
+          "A missing graph connection and an awkward editor route are different problems. Repair the model when an interface is unconnected; edit the authoring geometry when the editor path is hard to read. Regenerating a P&ID uses its own layout process. Shared geometric routing functions do not make the two drawings share positions. Neither a line crossing nor icon proximity creates a semantic connection.",
+          "At a crossing, ask whether there is a common endpoint resource. Two lines can cross geometrically without sharing a ConnectionPoint or Junction. A branch, by contrast, needs an explicit modeled junction or interface relationship. This prevents a visual editing choice from accidentally becoming a physical tee. Orthogonal bends and bridge marks are reading aids; the graph determines which connections actually meet.",
+          "Separating geometry from topology also helps review changes. Moving a fan symbol or making room around a valve should preserve connection identities, endpoint ownership, medium and observation locations. Reconnecting a line to another inlet changes those semantic facts and needs a different review. Compare the before-and-after RDF when a repair is ambiguous: equal topology with different coordinates is a presentation change, whereas a changed connectsAt endpoint is a modeling change even if the resulting line looks almost identical."
+        ],
+        "termIds": [
+          "geometry",
+          "topology",
+          "connection",
+          "graphic"
+        ],
+        "layerTable": false,
+        "sensorTrace": false
+      },
+      {
+        "id": "lesson-7-value-quality",
+        "heading": "A value needs a time and an interpretation",
+        "body": [
+          "A value badge needs context: unit, source, timestamp or freshness, and quality. Missing and stale values should remain distinguishable from current values. A retained last sample may be useful, but it should not look like a newly observed condition.",
+          "An abnormal value is not automatically a diagnosed fault. A rule may also need operating mode, other measurements and a persistence window. Use the graphic to locate the affected resource and inspect the evidence rather than treating an alarm color as a complete explanation.",
+          "For the supply temperature, follow Sensor observes Property and hasObservationLocation to the AHU outlet ConnectionPoint, then hasMedium to Fluid-Air. The small authored example has a prescribed return-air boundary; the two-zone example additionally has separate room observations on its DomainSpaces. Use the current run’s values and timestamps when comparing those different locations. hasExternalReference identifies an external source; sample quality and freshness come from that source.",
+          "Keep three questions separate: is the sample usable, is the process value unusual, and has a diagnostic rule established a fault condition? A finite current sample may be good-quality data while revealing abnormal operation. An out-of-range value may reflect a genuine process event or a sensor problem; related measurements, mode and persistence help distinguish them. The graphic should make it possible to inspect those prerequisites rather than collapse missing data, normal operation and a confirmed rule outcome into one color.",
+          "Select a temperature on the graphic and follow its source identity. Compare the visible value and quality with the same Property in another layer."
+        ],
+        "termIds": [
+          "data-quality",
+          "telemetry",
+          "diagnostic",
+          "fdd"
+        ],
+        "layerTable": false,
+        "sensorTrace": false
+      }
+    ]
+  },
+  {
+    "id": "lesson-6",
+    "title": "Brick: another view of the same model",
+    "summary": "Relate an application-oriented Brick view to exact connection interfaces and explain what a projection preserves or omits.",
+    "sources": [
+      {
+        "title": "Standard 223 model — open223.info publication",
+        "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl",
+        "basis": "Accepted open223.info publication of the Standard 223 model at commit 0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8; pinned file and checksum are recorded in this repository"
+      },
+      {
+        "title": "Brick Ontology documentation",
+        "url": "https://docs.brickschema.org/brick/concepts",
+        "basis": "Brick project documentation; Brick modeling practices"
+      },
+      {
+        "title": "Pinned Brick 1.5 ontology",
+        "url": "https://github.com/BrickSchema/Brick/releases/tag/v1.5.0",
+        "basis": "Primary release pinned as ontology/brick/Brick-only-1.5.0.ttl; exact deprecation/replacement assertions are checked in that file"
+      },
+      {
+        "title": "Brick relationships",
+        "url": "https://docs.brickschema.org/brick/relationships",
+        "basis": "Brick project guidance on composition, location, topology, telemetry, controls, hosts, and inverse relationships"
+      },
+      {
+        "title": "Connections in Brick and ASHRAE 223",
+        "url": "https://docs.brickschema.org/modeling/connections",
+        "basis": "Brick documentation showing integration patterns with s223"
+      },
+      {
+        "title": "Brick v1.4.0 release notes",
+        "url": "https://github.com/BrickSchema/Brick/releases/tag/v1.4.0",
+        "basis": "Primary release notes include S223 extension/mapping work and Brick/REC changes; precise mappings are checked against the pinned ontology and generated artifact contract"
+      },
+      {
+        "title": "RealEstateCore ontology",
+        "url": "https://www.realestatecore.io/",
+        "basis": "Primary ontology project; exact Brick replacement targets are checked in the pinned Brick file"
+      }
+    ],
+    "sections": [
+      {
+        "id": "lesson-6-brick-alignment",
+        "heading": "Use complementary abstractions deliberately",
+        "body": [
+          "The Brick layer reads the same running AHU model: equipment, containment, roles, Properties and directed paths. You may add presentation groups to organise a view. Trace Supply air temperature from its S223 observation to its Brick Point; both views retain the source Property IRI.",
+          "Brick organizes building entities and Points for applications. Its v1.4.0 release includes S223 extension and mapping work; the connection guide describes using that alignment for detailed interfaces and conveying paths. Inspect the model’s imports to see which alignment vocabulary it uses. Brick equipment-level relationships and S223 interface detail answer different application questions.",
+          "The pinned Brick 1.5 file records Space and HVAC_Zone as deprecated since 1.4.0, with REC Space and HVACZone replacements. This portal chooses to project an HVAC S223 Zone as REC HVACZone and its service DomainSpace as REC Zone. These two projections are portal policy: the pinned Brick–223 alignment does not declare these Zone and DomainSpace translations. They remain distinct source resources: the service-area endpoint and its logical grouping have different meanings. Physical spatial hierarchy uses REC hasPart/isPartOf, while Zone grouping uses REC includes so the group does not become a second physical parent. Source IRIs let a reader trace those declared mapping choices back to the source graph.",
+          "The pinned Brick extension contains the alignment predicate s223tobrick:translatesTo. Its declarations include s223:AirHandlingUnit translatesTo brick:AHU, s223:System translatesTo brick:Collection, s223:ObservableProperty translatesTo brick:Sensor and s223:ActuatableProperty translatesTo brick:Command. The predicate records a class translation used by the alignment; it does not assert owl:sameAs between each source and target resource. Inspect that versioned mapping before choosing a more specific Brick Point class from a source Property’s quantity, medium and functional role.",
+          "For a consumer asking which zone a handler supplies, an aggregate feeds relationship can be the useful result. For a technician checking the coil-to-fan path, the internal interfaces and leaf adjacency are necessary. Preserve the source identities so either view can be traced back to its evidence. A compact application view can omit details for readability while retaining those details in its underlying graph or provenance; omission from one drawing is not evidence that the physical component is absent."
+        ],
+        "termIds": [
+          "brick",
+          "rec",
+          "brick-class",
+          "source-identity"
+        ],
+        "turtleExample": {
+          "caption": "Selected triples from the running instrumented AHU model",
+          "code": "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix inst: <urn:pid:apar-instrumented-ahu:entity:> .\n@prefix port: <urn:pid:apar-instrumented-ahu:port:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n@prefix qudt: <http://qudt.org/schema/qudt/> .\n@prefix qk: <http://qudt.org/vocab/quantitykind/> .\n@prefix unit: <http://qudt.org/vocab/unit/> .\n\ninst:sensor s223:hasObservationLocation <urn:pid:apar-instrumented-ahu:port:ahu:supply-air-out> .\ninst:sensor s223:observes inst:supply-temp .\n<urn:pid:apar-instrumented-ahu:port:ahu:supply-air-out> s223:hasProperty inst:supply-temp .",
+          "sourcePath": "web/public/models/one-model-running.ttl",
+          "format": "turtle"
+        },
+        "figure": {
+          "caption": "An application view summarizes the detailed source topology.",
+          "alt": "An expanded AHU contains coil and fan with exact interfaces; a separate collapsed view shows AHU feeding a VAV while retaining source identity.",
+          "src": "figures/lesson-6.svg"
+        },
+        "workedExample": {
+          "prompt": "A collapsed view shows AHU feeds VAV. What detail should remain available underneath?",
+          "reasoning": [
+            "Retain the AHU and VAV source identities.",
+            "Inspect the assembly boundary, mapped fan interface, duct and precise measurement location."
+          ],
+          "answer": "The application relationship summarizes a supported path; it must not erase the detailed S223 evidence."
+        },
+        "layer": "brick",
+        "layerTable": false,
+        "sensorTrace": false
+      },
+      {
+        "id": "lesson-6-points-feeds",
+        "heading": "Distinguish a Point from equipment and from a path",
+        "body": [
+          "A Brick Point describes a measurement, command, setpoint or related information resource. hasPoint associates it with the entity it describes. A physical temperature Sensor in an S223 graph and a Brick temperature Point are different modeling roles, even when an application shows them together.",
+          "The portal separates internal leafFlows from aggregateFlows. Leaf paths retain internal equipment adjacency; aggregate paths lift through physical containment and mapped interfaces. The Brick relationships and Turtle retain internal leaf feeds as well as aggregate feeds, such as AHU to VAV to served space; the collapsed view emphasizes the aggregates. Each path retains its actual medium and evidence. Junction traversal is supported; ambiguous directions or media produce diagnostics instead of guessed paths.",
+          "Ask what a Point describes before choosing its owner. A supply-temperature Point describes a measured property at a specific interface. A valve-command Point describes an actuation target. Attaching both to the same convenient AHU label can lose the distinction between the component being commanded and the assembly serving the air path. Follow the source observation or actuator relationship, then apply the target model’s ownership conventions.",
+          "A feeds path describes a supply or flow relationship, not temporal data delivery or physical containment. In a handler-to-terminal-to-space chain, inspect medium and direction at each step. A return path should not be mistaken for the forward supply chain merely because both use air. A query should state whether it follows direct aggregate feeds, a transitive service path or internal leaf adjacency; those choices can return different but useful answers."
+        ],
+        "termIds": [
+          "brick-relationship",
+          "has-point",
+          "feeds",
+          "sensor",
+          "maps-to"
+        ],
+        "layerTable": false,
+        "sensorTrace": false
+      },
+      {
+        "id": "lesson-6-container-views",
+        "heading": "Compare the expanded model with its application view",
+        "body": [
+          "An expanded AHU shows its fan, coil, dampers, interfaces and paths. Equipment composition uses Brick hasPart; a logical S223 System projects to Brick Collection and its membership uses REC includes. Spatial composition uses REC hasPart/isPartOf. The collapsed view keeps aggregate equipment relationships while the leaf-flow record preserves the internal circuit.",
+          "The projection derives Point classes from property roles, quantities, media and exact observation locations. Junction-port observations lift to containing equipment, and actuator commands follow their physical targets. Supported Brick-class recipes create actual S223 resources; unsupported or ambiguous class choices return diagnostics. Review each recipe’s created composition and complete application-specific details before checking conformance.",
+          "A flexible Brick presentation group wraps selected S223 resources while retaining explicit contains, hasMember and observes relationships in the source graph. Optional class-specific presets supply starting patterns. A group classified as brick:AHU needs compatible equipment evidence; drawing a frame around a Damper cannot establish a Chiller. The group keeps the original selected resources, including Functions and ConnectionPoints, while standard Brick hasPart and hasPoint express the supported mapped membership. Empty groups cannot stand in for a configured physical assembly.",
+          "Consider moving an existing fan and coil into an AHU assembly. Containment records that they are internal components, while mapsTo identifies the interfaces exposed at its boundary. Existing internal connections retain their identities, and external connections need the appropriate assembly interfaces. Expanding a view should reveal those source components; collapsing it should retain the aggregate’s service relationships. Changing the Brick classification does not, by itself, authorize replacing the S223 topology or adding components for which there is no installation evidence.",
+          "Expand one Brick container and trace its temperature Point and equipment feeds back to the detailed S223 model."
+        ],
+        "termIds": [
+          "has-part",
+          "system",
+          "has-member",
+          "semantic-view",
+          "diagnostic"
+        ],
+        "layerTable": false,
+        "sensorTrace": false
+      }
+    ]
+  },
+  {
+    "id": "lesson-8",
+    "title": "Analytics: rules bound to model evidence",
+    "summary": "Bind research-based AHU rules to exact measurements, operating conditions and time evidence; distinguish a fault from an unmet prerequisite.",
+    "sources": [
+      {
+        "title": "Standard 223 model — open223.info publication",
+        "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl",
+        "basis": "Accepted open223.info publication of the Standard 223 model at commit 0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8; pinned file and checksum are recorded in this repository"
+      },
+      {
+        "title": "NIST TN1924: APAR rule expressions",
+        "url": "https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1924.pdf",
+        "basis": "Public primary research source, Table2 expressions/numbering and Table1 nomenclature; pinned with hash in ontology/fdd/sources.json, not an S223 or G36 requirement"
+      },
+      {
+        "title": "NISTIR7365: APAR operating and temporal guidance",
+        "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=861015",
+        "basis": "Public primary research source, Table4.1 recommended parameters and Appendix1 operating/EWMA/delay guidance; differences from TN1924 are recorded in contracts/apar.md"
+      },
+      {
+        "title": "DOE EMIS capabilities: automated fault detection",
+        "url": "https://www.energy.gov/cmei/femp/energy-management-information-system-capabilities",
+        "basis": "DOE FEMP primary guidance; AFDD, operating context and rule-based analytics. Tutorial examples are educational applications"
+      },
+      {
+        "title": "QUDT units and quantity kinds",
+        "url": "https://qudt.org/",
+        "basis": "QUDT project documentation; units, quantity kinds, dimensional analysis and compatible conversions"
+      },
+      {
+        "title": "SPARQL 1.1 Query Language",
+        "url": "https://www.w3.org/TR/sparql11-query/",
+        "basis": "W3C Recommendation: graph-pattern query semantics, distinct from asserting new building facts"
+      }
+    ],
+    "sections": [
+      {
+        "id": "lesson-8-rule-patterns",
+        "heading": "A rule begins with a matched pattern",
+        "body": [
+          "Analytics reads the instrumented AHU’s air path, equipment and ten required signal Properties. The evaluation uses tolerances, operating parameters and time windows. Examples already supply defaults; review their sources and override them only when needed. Supply air temperature remains the same resource used by the HMI, simulation and controller. Inspect a rule’s applicable conditions and matched Property before changing its evaluation context.",
+          "A topology-bound fault rule first identifies the system pattern and required Properties. For an AHU temperature check, match the coil, airflow path and observed supply interface to the intended equipment. The graph retains those exact identities as evidence for the rule.",
+          "A SPARQL binding pattern searches building assertions and inferred relationships. Keep its matched source resources with the rule explanation. A missing prerequisite identifies which equipment relationship or observation is needed before evaluation.",
+          "AHU Performance Assessment Rules (APAR) are published research rules using temperatures, setpoints, commands and operating proof. This course uses the 28 expressions and numbering in NIST TN1924 Table 2, with operating and temporal guidance from NISTIR7365. For example, rule 27 evaluates `Tma > max(Tra, Toa) + epsilonT`: mixed air exceeds both inlet temperatures by the temperature tolerance. Rule 26 tests the lower bound. The variables refer to matched measurement properties, so the graph and the rule expression can be inspected together. Standard 223 supplies modeling context; it does not prescribe these fault expressions. A supply-temperature property alone cannot replace missing outdoor, return or mixed-air channels needed by another rule.",
+          "In Analytics, expand Points read from the model. Trace outdoor, return, mixed and supply temperatures through their Sensor observes and hasObservationLocation relationships. The binding identifies the exact Property used by each rule. Compare these real bindings with the selected triples above.",
+          "One topology can yield several distinct rule instances. Two handlers with equivalent internal patterns should retain different resource bindings and time series. Keep the instance identity and matched property IDs with the evaluation so a fault at one handler cannot silently select another handler’s temperature. A missing graph prerequisite differs from a bound property with a missing sample: the former prevents that pattern from applying, while the latter leaves its requested evaluation without enough data."
+        ],
+        "termIds": [
+          "fdd",
+          "topology",
+          "property",
+          "semantic-model"
+        ],
+        "turtleExample": {
+          "caption": "Selected triples from the running instrumented AHU model",
+          "code": "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix inst: <urn:pid:apar-instrumented-ahu:entity:> .\n@prefix port: <urn:pid:apar-instrumented-ahu:port:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n@prefix qudt: <http://qudt.org/schema/qudt/> .\n@prefix qk: <http://qudt.org/vocab/quantitykind/> .\n@prefix unit: <http://qudt.org/vocab/unit/> .\n\ninst:sensor s223:hasObservationLocation <urn:pid:apar-instrumented-ahu:port:ahu:supply-air-out> .\ninst:sensor s223:observes inst:supply-temp .\ninst:supply-temp s223:hasSetpoint inst:supply-temp-setpoint .",
+          "sourcePath": "web/public/models/one-model-running.ttl",
+          "format": "turtle"
+        },
+        "figure": {
+          "caption": "A matched graph pattern is only one prerequisite for a fault conclusion.",
+          "alt": "AHU topology and a bound temperature property feed a rule window together with operating mode, threshold, units and sample quality; the result can remain unknown.",
+          "src": "figures/lesson-8.svg"
+        },
+        "workedExample": {
+          "prompt": "A temperature rule has a matching AHU but no usable supply-temperature samples. Is the AHU healthy?",
+          "reasoning": [
+            "Topology matching identifies the intended property.",
+            "The rule still needs finite, unit-qualified samples in its stated time window."
+          ],
+          "answer": "The result is unknown because evidence is insufficient; absence of samples is not evidence of healthy operation."
+        },
+        "layer": "analytics",
+        "layerTable": false,
+        "sensorTrace": false
+      },
+      {
+        "id": "lesson-8-operating-context",
+        "heading": "Specify mode, units, threshold and persistence",
+        "body": [
+          "A rule is meaningful only under its stated operating conditions. For example, a cooling-performance check should not be interpreted as though cooling were enabled when its mode prerequisite is absent. Document threshold values and whether they come from a cited rule source, a tutorial assumption or site-specific commissioning.",
+          "Before comparing values, check quantity kinds, units, finite samples and timestamps. Celsius and Fahrenheit require a conversion with an offset, not raw-number comparison. A rule implementation must either perform a supported conversion or return an explicit incompatible-unit diagnostic. A time window or persistence requirement separates sustained behavior from a brief transient.",
+          "APAR distinguishes heating, outdoor-air cooling and mechanical-cooling modes using explicit command and operating evidence. The NIST operating guidance uses smoothing, startup and steady-mode delays, then continuous fault persistence. Missing samples and mode changes interrupt that evidence; an average crossing a limit does not prove the condition persisted. Commissioned minimum outdoor fraction, damper minimum and changeover temperature must be supplied rather than invented.",
+          "Keep absolute temperatures separate from temperature differences. Converting an absolute Celsius reading to Fahrenheit needs a scale and offset; converting a tolerance of 2°C multiplies by 1.8 to give a 3.6°F difference, with no offset. NIST recommended tolerances and delays are adjustable research inputs, not universal commissioned limits.",
+          "Bind APAR temperatures by following Sensor observes, hasObservationLocation and ConnectionPoint hasRole for outdoor, return, mixed and supply air. Obtain fan proof from its observed EnumerableProperty, rather than the Function’s output command Property. In heating mode, a HeatingCoil hasRole Role-Heating gives context for the expected temperature rise, while its actuatable Property supplies command evidence. Keep the exact Property IRIs with the rule instance so another AirHandlingUnit’s observations cannot satisfy these prerequisites accidentally.",
+          "Persistence is a continuous-evidence question. A condition true at the beginning and end of a five-minute interval does not establish that it remained true between them. Missing samples, a mode transition or a startup delay can interrupt the qualifying interval. Read smoothing and delay settings alongside the raw inputs: filtering can reduce noise but cannot manufacture missing measurements, and increasing a tolerance until a trace looks healthy changes the diagnostic hypothesis rather than validates it."
+        ],
+        "termIds": [
+          "unit",
+          "data-quality",
+          "telemetry"
+        ],
+        "workedExample": {
+          "prompt": "Assume APAR27 is applicable after its operating delays. Filtered outdoor, return and mixed-air temperatures are 30°C, 24°C and 35°C, and the tolerance is 2°C. What follows?",
+          "reasoning": [
+            "The upper mixed-air bound is max(30,24)+2 = 32°C.",
+            "The expression 35 > 32 is true, but one evaluated point does not establish continuous persistence."
+          ],
+          "answer": "The fault condition is true at that point; a fault outcome additionally needs the configured time evidence. This synthetic calculation does not diagnose a real building."
+        },
+        "layerTable": false,
+        "sensorTrace": false
+      },
+      {
+        "id": "lesson-8-evaluation-evidence",
+        "heading": "Keep conclusions proportional to the evidence",
+        "body": [
+          "Read applicability and evaluation state separately. An applicable rule can be healthy, faulted or unknown according to its time evidence. An incompatible system or operating condition is marked not applicable. The interface keeps these outcomes distinct so you can see what was actually assessed.",
+          "A result interface can carry applicability separately from its healthy/fault/unknown state. Read both the applicability and the prerequisite explanation: a known incompatible operating mode or absent required graph sensor differs from a bound sensor whose samples are missing. Neither case is a healthy evaluation of the fault condition.",
+          "A useful explanation includes the matched Property identities, evaluated time window, units, threshold, operating context and any unmet prerequisite. Inject sample series to test the expression and its time behavior, then restore the healthy series and compare outcomes. The Control layer identifies its Guideline 36 sequence source and scope; APAR retains its separate NIST rule basis.",
+          "A stuck-valve experiment follows the same S223 Function hasOutput command Property and the same Sensor observes temperature Property as the healthy run. Inject the failure at the valve identified by actuatedByProperty or its explicit Actuator relationship. Compare the unchanged command binding with the resulting physical temperature. A sensor-bias experiment instead alters the reported observable Property while retaining its hasObservationLocation. Recording these distinct resource paths makes the diagnostic hypothesis reproducible without treating a command as proof of actual flow.",
+          "A rule that does not fire is informative only when the prerequisites, mode, measurements and evaluation window were available. Check whether the test entered a mode where that fault expression applies, whether the fault magnitude crosses the threshold, and whether its duration exceeds the required delay. Document negative controls as well as faults: a healthy sequence should avoid the fault outcome, and removal of required observations should produce an evidence limitation rather than a healthy result.",
+          "Try a healthy series and an injected sensor bias. Compare the matched signals, operating prerequisites and persistent fault condition.",
+          "Analytics also evaluates hand-written fault conditions from Guideline 36-2021 Addendum p. Those conditions have their own timing and prerequisites, separate from the 28 NIST APAR expressions and the imported Buildings control sequences. Inspect the source scope and matched signals before comparing their results. Agent source review is recorded separately from the outstanding human comparison with the published Addendum."
+        ],
+        "termIds": [
+          "fdd",
+          "diagnostic",
+          "verification",
+          "data-quality"
+        ],
+        "layerTable": false,
+        "sensorTrace": false
+      }
+    ]
+  },
+  {
+    "id": "lesson-10",
+    "title": "Simulation: review physical inputs",
+    "summary": "Use topology, control bindings and declared boundaries together, then interpret trends without mistaking the model for a building test.",
+    "sources": [
+      {
+        "title": "Standard 223 model — open223.info publication",
+        "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl",
+        "basis": "Accepted open223.info publication of the Standard 223 model at commit 0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8; pinned file and checksum are recorded in this repository"
+      },
+      {
+        "title": "Explorer validation and reference-model basis",
+        "url": "./model-basis.html",
+        "basis": "Application implementation and declared assumptions; distinguishes report policy, physical boundaries and coil equations from standard requirements"
+      },
+      {
+        "title": "LBNL Buildings mixing-volume models",
+        "url": "https://simulationresearch.lbl.gov/modelica/releases/latest/help/Buildings_Fluid_MixingVolumes.html",
+        "basis": "Buildings library model documentation; mass/energy storage and explicitly stated modeling assumptions, not this portal's implementation"
+      },
+      {
+        "title": "ace-cdl-explorer: pinned Standard 231 vocabulary",
+        "url": "https://github.com/ACE-IoT-Solutions/ace-cdl-explorer/tree/main/crates/cxf",
+        "basis": "Accepted Standard 231/CDL authority: published cdl-model/cdl-cxf/cdl-blocks/cdl-exec 0.2.0 and bundled CXF core; exact versions/checksums are in Cargo.lock; publication is separate from complete portal execution/translation acceptance"
+      }
+    ],
+    "sections": [
+      {
+        "id": "lesson-10-model-boundaries",
+        "heading": "Declare the question and the boundaries",
+        "body": [
+          "Simulation reads connected equipment, media, observation locations and the control graph. The run uses design flows, thermal conditions and physical assumptions. Reuse values already supplied by the model or example, then provide or override inputs for the experiment. In the running AHU, the supply-outlet state produces samples for the same Supply air temperature Property used by the HMI and APAR. Change a boundary input to explore another experiment while retaining those model identities.",
+          "A semantic graph identifies equipment, paths, measurements and commands for a simulation. A physical model then adds flows, storage volumes, source temperatures and boundary conditions. Use those declared inputs together with the exact graph bindings to define the experiment you want to run.",
+          "The educational reference uses prescribed return-air and chilled-water-reservoir temperatures. Those are boundary inputs, not predictions of room or chiller dynamics. Branch and parallel-path examples need enough flow and hydraulic information to determine their behavior. Consult the model-basis page for equations, numerical assumptions and the supported component set.",
+          "A graph can identify a Boiler or Chiller without providing the physical equations needed to simulate that device. Likewise, a Duct connection establishes an air path but does not by itself provide a fan curve, resistance or boundary pressure. State which physical quantities are prescribed and which are solved. This makes it possible to explain why two experiments using the same semantic topology can have different numerical outcomes.",
+          "For a Duct branch, trace connectsAt to every actual ConnectionPoint and identify the Junction where paths meet. hasMedium establishes the air circuit; the simulation request must still supply consistent fan throughflows or branch weights. Two fan flow prescriptions plus a conflicting split fraction overconstrain that network. For a Pipe loop, distinguish Fluid-Water from its hot-water or chilled-water service evidence on the System and equipment. Those S223 facts choose the modeled circuit, while the physical request supplies reservoir temperatures and flow ratings."
+        ],
+        "termIds": [
+          "simulation",
+          "boundary-condition",
+          "topology"
+        ],
+        "turtleExample": {
+          "caption": "Selected triples from the running instrumented AHU model",
+          "code": "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix inst: <urn:pid:apar-instrumented-ahu:entity:> .\n@prefix port: <urn:pid:apar-instrumented-ahu:port:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n@prefix qudt: <http://qudt.org/schema/qudt/> .\n@prefix qk: <http://qudt.org/vocab/quantitykind/> .\n@prefix unit: <http://qudt.org/vocab/unit/> .\n\ninst:cooling-valve-command qudt:hasUnit unit:UNITLESS .\ninst:cooling-valve-command rdf:type s223:Property .\ninst:cooling-valve-command rdf:type s223:QuantifiableActuatableProperty .\ninst:cooling-valve-command rdf:type s223:QuantifiableProperty .\ninst:valve s223:actuatedByProperty inst:cooling-valve-command .",
+          "sourcePath": "web/public/models/one-model-running.ttl",
+          "format": "turtle"
+        },
+        "figure": {
+          "caption": "A controlled experiment closes the measurement path through the modeled plant.",
+          "alt": "Setpoint and measured outlet temperature enter a controller; its valve command changes the plant, whose exact outlet observation feeds back; boundary inputs remain explicit.",
+          "src": "figures/lesson-10.svg"
+        },
+        "workedExample": {
+          "prompt": "A requested supply target cannot be reached and the valve command remains at its limit. What should be reviewed?",
+          "reasoning": [
+            "Confirm the exact measured location, setpoint and output bindings.",
+            "Review available cooling capacity, boundary conditions, control action and limits."
+          ],
+          "answer": "Inspect the model and control assumptions before claiming regulation or a real-building fault."
+        },
+        "layer": "simulation",
+        "layerTable": false,
+        "sensorTrace": false
+      },
+      {
+        "id": "lesson-10-feedback-response",
+        "heading": "Follow measurement, decision and physical response",
+        "body": [
+          "A closed loop compares a measured property with a desired value, produces an actuator command, and changes the process observed by later measurements. The semantic bindings must connect all of those steps to the intended resources. Replacing the supply-outlet observation with another temperature can change the apparent loop behavior without changing the controller code.",
+          "For an achievable target, compare measured and desired values with the valve response after a perturbation. An intermediate command has room to move higher or lower within its configured limits. The resulting cooling response depends on the declared plant and actuator behavior; command-space headroom does not guarantee physical capacity. A command held at a limit calls for reviewing capacity, control action and binding; the trend and command together explain more than either one alone.",
+          "A saturated valve at an unmet setpoint can indicate insufficient modeled cooling capacity, an incorrect binding, the wrong control action or a failed actuator. The command trace alone cannot distinguish these cases. Inspect the full-open physical response under the same boundaries, then compare it with the closed-loop run. If the open-loop capacity cannot reach the desired temperature, changing controller gain cannot create the missing heat-transfer capacity.",
+          "Trace Controller executes Function, Function hasInput temperature and setpoint Properties, then hasOutput valve command. The Sensor’s observes and hasObservationLocation identify the measured supply interface, while temperature hasSetpoint identifies the desired Property. An incorrect Property binding can reverse feedback even when the CDL block parameters are unchanged. With sensor bias, retain the actual outlet temperature separately from the reported observable Property. Compare both against the setpoint to distinguish a control decision based on faulty information from insufficient coil capacity."
+        ],
+        "termIds": [
+          "closed-loop",
+          "setpoint",
+          "actuatable-property",
+          "simulation"
+        ],
+        "layerTable": false,
+        "sensorTrace": false
+      },
+      {
+        "id": "lesson-10-interpret-results",
+        "heading": "Ask what the experiment establishes",
+        "body": [
+          "Compare trends with energy and mass accounting, boundary exchanges and diagnostics. Initial air/water temperatures and storage volumes affect transients; a prescribed boundary remains prescribed even when an internal state changes. A signed coil heat transfer must enter the two fluid balances with opposite signs.",
+          "Record inputs and source revisions so another learner can repeat the experiment. Inspect diagnostics for any unsupported component or underspecified boundary, then compare the resulting trends with the declared equations and assumptions. For an analytics conclusion, follow the same Property identities into the rule prerequisites and time evidence taught earlier.",
+          "Conservation checks locate numerical or modeling problems that a plausible trend can hide. For a coil, heat lost by one fluid should appear in the other fluid or in explicitly modeled storage. For a split, incoming mass must equal outgoing mass plus storage change over the interval. A prescribed reservoir can exchange energy with the network; its contribution should be named rather than disappear from the accounting.",
+          "Keep the S223 graph revision with each run: contains and hasMember establish assembly and service membership; connectsAt and mapsTo establish the conveying topology; observes and hasInput/hasOutput establish the feedback information path. Record physical parameters, boundary conditions, sample interval, initial states, duration and injected faults alongside those resource identities. A later comparison can then distinguish a changed Duct endpoint from a different timestep or valve characteristic. Independent equations test the declared physical assumptions; field measurements test whether those assumptions describe the installed system.",
+          "Change one physical assumption, compare the temperature and command response, then explain which equipment and observation facts stayed shared."
+        ],
+        "termIds": [
+          "verification",
+          "diagnostic",
+          "simulation"
+        ],
+        "layerTable": false,
+        "sensorTrace": false
+      }
+    ]
+  },
+  {
+    "id": "lesson-9",
+    "title": "Control: generate from equipment and points",
+    "summary": "Separate S223 information relationships from the control algorithm, its block composition and its exchange representation.",
+    "sources": [
+      {
+        "title": "Standard 223 model — open223.info publication",
+        "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl",
+        "basis": "Accepted open223.info publication of the Standard 223 model at commit 0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8; pinned file and checksum are recorded in this repository"
+      },
+      {
+        "title": "S223 Function",
+        "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl#L7026",
+        "basis": "Term definition in the accepted open223.info Standard 223 model publication at the pinned commit"
+      },
+      {
+        "title": "ace-cdl-explorer: pinned Standard 231 vocabulary",
+        "url": "https://github.com/ACE-IoT-Solutions/ace-cdl-explorer/tree/main/crates/cxf",
+        "basis": "Accepted Standard 231/CDL authority: published cdl-model/cdl-cxf/cdl-blocks/cdl-exec 0.2.0 and bundled CXF core; exact versions/checksums are in Cargo.lock; publication is separate from complete portal execution/translation acceptance"
+      },
+      {
+        "title": "OpenBuildingControl CDL specification",
+        "url": "https://obc.lbl.gov/specification/cdl.html",
+        "basis": "LBNL project specification; informal consistency reference for CDL"
+      }
+    ],
+    "sections": [
+      {
+        "id": "lesson-9-functions-blocks",
+        "heading": "A Function describes information transformation",
+        "body": [
+          "Generated control reads equipment configuration, required points and served relationships from the model. The sequence uses design settings such as flows and setpoints. Review values already supplied by model Properties or the example, and provide only missing inputs. A recognised Guideline 36 configuration selects its supported sequence; authored CDL blocks remain the path for configurations outside that library. The sequence’s required-point bindings give the control, HMI, simulation and analytics one shared Property identity.",
+          "The official S223 term is Function. hasInput and hasOutput relate it to the properties whose information it consumes and produces. This describes information transfer or transformation, not the detailed algorithm. An editor may call its record a function block, but that does not create an S223 FunctionBlock class.",
+          "A Controller is regulating Equipment that executes Functions. In the small authored AHU, ahu-controller executes the cooling-setpoint-block, cooling-pi-hold, cooling-pi and cooling-pi-enable Functions. Their shared Properties connect the desired temperature, selected measurement and final valve command. Physical ConnectionPoints describe the conveyed air and water separately.",
+          "For a published core implementation, the portal also records the actual S231 block class and its typed connector and Parameter records. Its binding profile connects those records to the S223 properties. This keeps building context and algorithm wiring inspectable as separate, linked parts of the graph.",
+          "The pinned Equipment shape permits Equipment to executes Functions; the relation is not restricted to resources explicitly typed Controller. Controller is the Equipment specialization describing a regulating device. Thus an AHU can be the recorded execution host in a model without being reclassified as Controller. If a project identifies a separate controller device, give it its own identity and connect its Functions to the properties they consume and produce.",
+          "A chain of Functions shares information through Properties. If one Function hasOutput signal and another hasInput the same signal, the graph expresses a shared information resource. That is distinct from placing two block symbols near each other or connecting physical air interfaces. The implementation reference supplies algorithm identity, and its typed connectors explain how each property binding maps into the executable block. S223 information relationships and CDL algorithm semantics are complementary descriptions of the same intended control sequence."
+        ],
+        "termIds": [
+          "function",
+          "function-block",
+          "controller",
+          "executes"
+        ],
+        "turtleExample": {
+          "caption": "Selected triples from the running instrumented AHU model",
+          "code": "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix inst: <urn:pid:apar-instrumented-ahu:entity:> .\n@prefix port: <urn:pid:apar-instrumented-ahu:port:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\n@prefix qudt: <http://qudt.org/schema/qudt/> .\n@prefix qk: <http://qudt.org/vocab/quantitykind/> .\n@prefix unit: <http://qudt.org/vocab/unit/> .\n\ninst:ahu-controller s223:executes inst:cooling-pi .\ninst:ahu-controller s223:executes inst:cooling-pi-enable .\ninst:ahu-controller s223:executes inst:cooling-pi-hold .\ninst:ahu-controller s223:executes inst:cooling-setpoint-block .\ninst:cooling-pi s223:hasInput <urn:pid:apar-instrumented-ahu:control-signal:cooling-pi-hold:f_y> .\ninst:cooling-pi s223:hasInput inst:cooling-setpoint .\ninst:cooling-pi s223:hasOutput <urn:pid:apar-instrumented-ahu:control-signal:cooling-pi:f_y> .\ninst:cooling-pi-enable s223:hasInput <urn:pid:apar-instrumented-ahu:control-signal:air-handler-enable:f_y> .\ninst:cooling-pi-enable s223:hasInput <urn:pid:apar-instrumented-ahu:control-signal:cooling-pi:f_y> .\ninst:cooling-pi-enable s223:hasInput <urn:pid:apar-instrumented-ahu:control-signal:disabled-command:f_y> .\ninst:cooling-pi-enable s223:hasOutput inst:cooling-valve-command .\ninst:cooling-pi-hold s223:hasInput <urn:pid:apar-instrumented-ahu:control-signal:air-handler-enable:f_y> .\ninst:cooling-pi-hold s223:hasInput inst:cooling-setpoint .\ninst:cooling-pi-hold s223:hasInput inst:supply-temp .\ninst:cooling-pi-hold s223:hasOutput <urn:pid:apar-instrumented-ahu:control-signal:cooling-pi-hold:f_y> .\ninst:cooling-setpoint-block s223:hasInput <urn:pid:apar-instrumented-ahu:control-signal:half-deadband:f_y> .\ninst:cooling-setpoint-block s223:hasInput inst:supply-temp-setpoint .\ninst:cooling-setpoint-block s223:hasOutput inst:cooling-setpoint .",
+          "sourcePath": "web/public/models/one-model-running.ttl",
+          "format": "turtle"
+        },
+        "figure": {
+          "src": "models/authored-cooling-loop.svg",
+          "alt": "Actual authored cooling Functions: desired-value Add, hold Switch, PI controller and enable Switch share intermediate Properties before the final valve command.",
+          "caption": "Selected signal paths in the small authored AHU. Each box is a separate Function; the final command belongs to cooling-pi-enable."
+        },
+        "workedExample": {
+          "prompt": "Which Function exposes the final cooling-valve-command in the authored AHU?",
+          "reasoning": [
+            "cooling-setpoint-block creates the adjusted cooling-setpoint.",
+            "cooling-pi-hold selects the measurement for the PID.",
+            "cooling-pi-enable selects the active or disabled output."
+          ],
+          "answer": "cooling-pi-enable hasOutput cooling-valve-command. Trace the intermediate Properties to understand the complete loop."
+        },
+        "layer": "control",
+        "layerTable": false,
+        "sensorTrace": false
+      },
+      {
+        "id": "lesson-9-cdl-cxf",
+        "heading": "A language, a block library and an exchange format",
+        "body": [
+          "Control Description Language (CDL) expresses control logic using typed connectors, parameters and blocks. An elementary block provides a defined operation. A composite block connects instances and exposes an interface; its behavior depends on both its internal wiring and its parameters. Two blocks with similar labels need not have the same interface or semantics.",
+          "This course uses the Standard 231 vocabulary bundled with the pinned ace-cdl-explorer crates and their CXF core. Control eXchange Format (CXF) is the JSON-LD exchange representation for block definitions, instances and wiring. A runtime consumes that exchanged graph together with the block library. Preserve class identity, connector direction, data type, array dimensions and units when exchanging a sequence.",
+          "A composite containing Constant and Add illustrates three levels. The definition names the block classes and their connector types; the instance assigns parameter values and identities; the wiring connects a particular output to particular inputs. Driving both Add inputs from one Constant output is fan-out of the same signal, not two independent measurements. Changing the Constant parameter changes instance behavior without changing its class identity.",
+          "For exchange, distinguish a valid serialization from a valid executable graph. JSON-LD structure can preserve identifiers and relationships, while block-library checks resolve the actual class, connector and parameter definitions. Execution additionally needs a consistent signal graph and runtime semantics, including initialization and state. Record the exchanged definition and parameter values together with any execution result so a later consumer can reproduce the intended composite rather than guess from the drawing."
+        ],
+        "termIds": [
+          "cdl",
+          "cxf",
+          "elementary-block",
+          "composite-block",
+          "implementation",
+          "unit"
+        ],
+        "layerTable": false,
+        "sensorTrace": false
+      },
+      {
+        "id": "lesson-9-control-execution",
+        "heading": "Read the complete signal path",
+        "body": [
+          "In the small authored AHU, follow cooling-setpoint-block to the cooling-setpoint Property. cooling-pi-hold selects the measured supply-temp or that setpoint according to the enable signal. The PID consumes the selected measurement and desired value; cooling-pi-enable selects the PID result or disabled command and exposes cooling-valve-command. Several Functions form this loop, each with its own input and output Properties.",
+          "Inspect the PID’s proportional gain, integration time, action and output limits in Control. Follow its shared signal Properties through the hold and enable switches to the physical valve. Keep the 0–1 command distinct from a percentage display and compare the executed response with the same wiring in CXF."
+        ],
+        "termIds": [
+          "closed-loop",
+          "actuatable-property",
+          "validation",
+          "verification"
+        ],
+        "layerTable": false,
+        "sensorTrace": false
+      },
+      {
+        "id": "lesson-9-generated-sequences",
+        "g36Source": true,
+        "heading": "Recognise equipment, bind points, then review design settings",
+        "termIds": [
+          "function",
+          "controller",
+          "connection-point",
+          "property",
+          "topology"
+        ],
+        "body": [
+          "Begin with the selected equipment or System. Follow its declared classes, contained components and air connections to identify the supported configuration: for example, a VAV terminal with a reheat coil, or an AHU serving several VAV zones. A contained reheat coil distinguishes the implemented terminal profile. The actual supply fan, mapped supply outlet and served-terminal paths establish the implemented AHU profiles. Inspect the source profile and named coverage for each structural option, then click a recognised fact back to its model element.",
+          "The selected sequence then requires particular measurements and commands. Bind by role, aspect and observation location: a supply-fan outlet pressure observation has a different meaning from a room pressure Property. Coverage names the missing point and its intended location so the model can be completed. Setpoints, design airflows, zone areas and ventilation values may already be supplied by model Properties or the example. Inspect their sources and provide any missing values.",
+          "Trim-and-respond uses requests from served zones to adjust a reset target. A zone sends requests to the AHU that actually serves it, found by following the modeled connections. The HMI and Brick views use those same paths for their own presentations. Inspect request values during simulation, then relate the aggregate request to the reset response. For configurations outside the supported generated library, use the authored CDL block path and keep its implementation and bindings inspectable.",
+          "The sequence library imports Buildings 15.0.0 CDL source: the full multi-zone VAV AHU Controller, conditional VAV reheat Controller, the separate SupplyTemperature and SupplyFan reset primitives, and TrimAndRespond. The reheat source explicitly identifies Guideline 36, May 2020, section 5.6; the selected AHU sources cite May 2020 sections 5.16.1, 5.16.2 and 5.1.14.3–4. Read this class-specific source basis rather than assuming a release number implies complete 2021 or later-addenda coverage. Control records the exact executable scope and source comparisons. Open a generated sequence read-only to follow its blocks, or detach it when you deliberately choose an authored variant."
+        ]
+      },
+      {
+        "id": "lesson-9-change-one-triple",
+        "heading": "Change one triple, watch the layers",
+        "termIds": [
+          "property",
+          "source-identity",
+          "has-observation-location"
+        ],
+        "interactive": "layers",
+        "sensorTrace": true,
+        "body": [
+          "Change the supply Sensor’s hasObservationLocation from the supply outlet to the return inlet in the experiment below. Keep its observes relationship and Property identity fixed. Compare the generated bindings, missing requirements and diagnostics before and after that single relationship change.",
+          "Next move the supply sensor’s observation location to a different air interface. That changes what the observation means. The supply-specific bindings may lose coverage even when a temperature value and unit are still present. The workspace names the missing requirement so you can restore the intended sensor location.",
+          "Compare that with changing a PI parameter or an outdoor-air simulation input. Those edits add layer context: the equipment and observation model can remain identical while the resulting response changes. Use the layer headers and coverage lists to explain the difference. Finish by selecting the supply-temperature Property and following its five uses through the workspace."
+        ]
+      }
+    ]
+  }
+]

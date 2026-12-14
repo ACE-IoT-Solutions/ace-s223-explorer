@@ -3,17 +3,41 @@
 
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
+pub mod brick_authoring;
+mod brick_group_compat;
+pub mod brick_groups;
 mod compiler;
+mod generated_controls;
+pub use generated_controls::{generated_function_read_only, GeneratedControlSource};
+mod design_values;
+pub use design_values::{model_design_value, DesignValueBinding, NumericDesignValue};
+mod layer_compile;
+pub use layer_compile::{compile_layers, control_context_error};
+pub mod editor;
 mod hierarchy;
+mod physical_location;
+mod resources;
+mod role;
+pub use resources::{
+    observation_resource_exists, resource_exists, resource_iri, vocabulary_iri, vocabulary_is,
+};
+pub use role::endpoint_connected;
 mod import;
 mod migration;
 mod observation;
+mod observation_aliases;
+mod observation_cardinality;
+mod projection;
+mod properties;
+mod retained_rdf;
 pub use import::{import_turtle, project_from_turtle, ImportResult};
+pub use projection::{project_graph, GraphProjection};
 mod semantic;
 mod systems;
-pub use semantic::APP_NS;
+mod zone_recipe;
+pub use semantic::{APP_GRAPH, APP_NS};
 mod validation;
-pub use compiler::compile;
+pub use compiler::{compile, connection_medium};
 pub use validation::validate;
 
 /// Current document version.
@@ -35,6 +59,10 @@ pub enum Severity {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[serde(deny_unknown_fields, rename_all = "camelCase")]
 pub struct Diagnostic {
+    /// Native producing layer; absent only for shared model validation.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub layer: Option<String>,
     /// Stable machine code.
     pub code: String,
     /// Severity.
@@ -45,212 +73,14 @@ pub struct Diagnostic {
     pub targets: Vec<String>,
 }
 
-/// Editor project document.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
-#[serde(deny_unknown_fields, rename_all = "camelCase")]
-pub struct ProjectDocument {
-    /// Version tag.
-    pub schema: String,
-    /// Project metadata.
-    pub project: ProjectMeta,
-    /// Equipment instances, ordered by id on export.
-    pub equipment: Vec<Equipment>,
-    /// Directed physical connections.
-    pub connections: Vec<Connection>,
-    /// Served zones.
-    pub zones: Vec<Zone>,
-    /// Semantic properties.
-    pub properties: Vec<Property>,
-    /// Sensor observation bindings.
-    pub sensors: Vec<Sensor>,
-    /// Function blocks and property bindings.
-    #[serde(rename = "functionBlocks")]
-    pub function_blocks: Vec<FunctionBlock>,
-    /// Brick presentation containers.
-    pub brick_containers: Vec<BrickContainer>,
-    /// Optional logical S223 systems; omitted to preserve legacy graph behavior.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    #[ts(optional)]
-    pub systems: Option<Vec<System>>,
-}
-
-/// Project metadata.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
-#[serde(deny_unknown_fields, rename_all = "camelCase")]
-pub struct ProjectMeta {
-    /// URI-safe project id.
-    pub id: String,
-    /// Human readable title.
-    pub name: String,
-}
-/// Equipment instance.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
-#[serde(deny_unknown_fields, rename_all = "camelCase")]
-pub struct Equipment {
-    /// URI-safe instance id.
-    pub id: String,
-    /// Catalog template id.
-    pub template: String,
-    /// Display name.
-    pub name: String,
-    /// Optional containing equipment for semantic hierarchy.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    #[ts(optional = nullable)]
-    pub contained_in: Option<String>,
-    /// Editor location.
-    pub layout: Point,
-    /// Brick presentation container id.
-    pub brick_container: Option<String>,
-    /// Declared ports.
-    pub ports: Vec<Port>,
-}
-/// Equipment port.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
-#[serde(deny_unknown_fields, rename_all = "camelCase")]
-pub struct Port {
-    /// URI-safe local port id.
-    pub id: String,
-    /// Medium key.
-    pub medium: String,
-    /// inlet, outlet, or bidirectional.
-    pub role: String,
-    /// Explicit physical boundary meaning: outdoor-air, return-air, or supply-air.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    #[ts(optional = nullable)]
-    pub boundary_role: Option<String>,
-    /// Corresponding external port of containing equipment.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    #[ts(optional = nullable)]
-    pub maps_to: Option<Endpoint>,
-}
-/// Connection endpoint.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
-#[serde(deny_unknown_fields, rename_all = "camelCase")]
-pub struct Endpoint {
-    /// Equipment id.
-    pub equipment: String,
-    /// Port id.
-    pub port: String,
-}
-/// Directed connection.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
-#[serde(deny_unknown_fields, rename_all = "camelCase")]
-pub struct Connection {
-    /// URI-safe local id.
-    pub id: String,
-    /// Upstream endpoint.
-    pub from: Endpoint,
-    /// Downstream endpoint.
-    pub to: Endpoint,
-    /// Ordered drawing waypoints.
-    pub route: Vec<Point>,
-}
-/// Served zone.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
-#[serde(deny_unknown_fields, rename_all = "camelCase")]
-pub struct Zone {
-    /// Associated HVAC DomainSpace node, enclosed by this PhysicalSpace.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    #[ts(optional = nullable)]
-    pub air_space: Option<String>,
-    /// URI-safe local id.
-    pub id: String,
-    /// Display name.
-    pub name: String,
-}
-/// Canvas point.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
-#[serde(deny_unknown_fields, rename_all = "camelCase")]
-pub struct Point {
-    /// Horizontal position.
-    pub x: f64,
-    /// Vertical position.
-    pub y: f64,
-}
-/// Semantic property attached to an owner.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
-#[serde(deny_unknown_fields, rename_all = "camelCase")]
-pub struct Property {
-    /// URI-safe id.
-    pub id: String,
-    /// Equipment, System, or zone id.
-    pub owner: String,
-    /// Label.
-    pub name: String,
-    /// QUDT quantity-kind IRI.
-    pub quantity_kind: String,
-    /// QUDT unit IRI.
-    pub unit: String,
-    /// Optional lexical value.
-    pub value: Option<String>,
-}
-/// Editor observation binding for one physical sensor equipment resource.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
-#[serde(deny_unknown_fields, rename_all = "camelCase")]
-pub struct Sensor {
-    /// URI-safe id.
-    pub id: String,
-    /// Physical sensor equipment; the descriptor is not another physical sensor.
-    pub equipment: String,
-    /// Property observed by sensor.
-    pub observes: String,
-    /// Sensor output property.
-    pub property: String,
-}
-/// Function block binding.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
-#[serde(deny_unknown_fields, rename_all = "camelCase")]
-pub struct FunctionBlock {
-    /// URI-safe id.
-    pub id: String,
-    /// Equipment or System hosting the block.
-    pub equipment: String,
-    /// Implementation class IRI.
-    pub class_iri: String,
-    /// Named block ports connected to semantic properties.
-    pub bindings: Vec<Binding>,
-}
-/// Function-block port binding.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
-#[serde(deny_unknown_fields, rename_all = "camelCase")]
-pub struct Binding {
-    /// Function-block port key.
-    pub port: String,
-    /// Property id.
-    pub property: String,
-}
-/// Brick grouping used for presentation.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
-#[serde(deny_unknown_fields, rename_all = "camelCase")]
-pub struct BrickContainer {
-    /// URI-safe id.
-    pub id: String,
-    /// Brick class IRI.
-    pub brick_class_iri: String,
-    /// Label.
-    pub name: String,
-    /// Member equipment ids.
-    pub members: Vec<String>,
-}
-
-/// Logical S223 System declaration.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
-#[serde(deny_unknown_fields, rename_all = "camelCase")]
-pub struct System {
-    /// URI-safe instance id.
-    pub id: String,
-    /// Human readable label.
-    pub name: String,
-    /// Direct equipment or nested System ids.
-    pub members: Vec<String>,
-    /// Equipment ports reachable through membership that define this System boundary.
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub boundary_connection_points: Vec<Endpoint>,
-    /// Optional physical equipment that owns the rendered assembly frame.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    #[ts(optional = nullable)]
-    pub assembly_equipment_id: Option<String>,
-}
+mod control_graph;
+mod control_schema;
+mod port_semantics;
+mod schema;
+mod standard_controls;
+pub use control_graph::control_signal_iri;
+pub use control_schema::{ControlEndpoint, FunctionWire};
+pub use schema::*;
 
 /// Return a structured parse error as a diagnostic-bearing error string.
 pub fn parse(json: &str) -> Result<ProjectDocument, String> {
@@ -272,6 +102,18 @@ pub fn stable_json(doc: &ProjectDocument) -> Result<String, serde_json::Error> {
     d.sensors.sort_by(|a, b| a.id.cmp(&b.id));
     d.function_blocks.sort_by(|a, b| a.id.cmp(&b.id));
     d.brick_containers.sort_by(|a, b| a.id.cmp(&b.id));
+    if let Some(groups) = &mut d.brick_groups {
+        groups.sort_by(|a, b| a.id.cmp(&b.id));
+        for g in groups {
+            g.members.sort();
+        }
+    }
+    if let Some(zones) = &mut d.semantic_zones {
+        zones.sort_by(|a, b| a.id.cmp(&b.id));
+        for zone in zones {
+            zone.domain_spaces.sort();
+        }
+    }
     if let Some(systems) = &mut d.systems {
         systems.sort_by(|a, b| a.id.cmp(&b.id));
         for system in systems {
@@ -300,6 +142,7 @@ fn valid_id(s: &str) -> bool {
 }
 fn diag(code: &str, severity: Severity, message: String, targets: Vec<String>) -> Diagnostic {
     Diagnostic {
+        layer: None,
         code: code.into(),
         severity,
         message,
@@ -370,10 +213,15 @@ mod tests {
         let mut project = fixture();
         let existing = &project.equipment[0];
         project.equipment.push(Equipment {
+            roles: None,
             id: format!("{}.port.{}", existing.id, existing.ports[0].id),
             template: "fan".into(),
             name: "Distinct equipment".into(),
             contained_in: None,
+            brick_class_iri: None,
+            physical_location: None,
+            domain: None,
+            actuates: None,
             layout: Point { x: 0.0, y: 0.0 },
             brick_container: None,
             ports: vec![],
@@ -396,9 +244,9 @@ mod tests {
         let graph = compile(&project).unwrap();
         for condition in [
             "?port a s223:ConnectionPoint; s223:hasMedium s223:Fluid-Air",
-            "?port a s223:ConnectionPoint; s223:hasMedium s223:Fluid-Water",
+            "?port a s223:ConnectionPoint; s223:hasMedium s223:Water-ChilledWater",
             "?connection a s223:Duct; s223:hasMedium s223:Fluid-Air; s223:connectsAt ?port",
-            "?connection a s223:Pipe; s223:hasMedium s223:Fluid-Water; s223:connectsAt ?port",
+            "?connection a s223:Pipe; s223:hasMedium s223:Water-ChilledWater; s223:connectsAt ?port",
         ] {
             let result = graph
                 .query(&format!(
@@ -440,3 +288,34 @@ mod tests {
 
 #[cfg(test)]
 mod semantic_tests;
+
+#[cfg(test)]
+mod correction_tests;
+
+#[cfg(test)]
+mod breadth_tests;
+
+#[cfg(test)]
+mod projection_tests;
+
+#[cfg(test)]
+mod second_review_tests;
+
+mod instrument_labels;
+pub use instrument_labels::{instrument_labels, ControllerLoop, InstrumentLabels};
+
+mod equipment_composites;
+
+#[cfg(test)]
+mod rdf_edit_tests;
+
+#[cfg(test)]
+mod third_review_tests;
+
+mod service_media;
+
+#[cfg(test)]
+mod fourth_pass_tests;
+
+#[cfg(test)]
+mod emission_profile_tests;

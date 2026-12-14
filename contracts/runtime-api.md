@@ -18,6 +18,19 @@ reimplement graph compilation, template selection, fault evaluation, controls or
   [`simulation-generated.ts`](simulation-generated.ts) defines all physical input assumptions and
   reported traces. [`../examples/simulation-request.json`](../examples/simulation-request.json) is a
   runnable educational request; it is not a hidden equipment calibration.
+- `render_operator(sceneJson, seriesJson, optionsJson)`: returns `OperatorOutput` from
+  [`operator-generated.ts`](operator-generated.ts). It consumes the independent native Scene,
+  exact Property-IRI telemetry series, and explicit sample-clock/selection/APAR context.
+  `quantityKind` and `enumerationKind` come from the Scene's RDF-derived bindings; clients
+  cannot override them. Absolute and difference temperatures use the pinned QUDT conversion
+  policy. Declared Boolean channels accept dimensionless zero/one and display true/false.
+  Duplicate series, invalid timelines, future samples, and invalid selection/conversion yield
+  distinct diagnostics and invalid quality; missing and stale values stay visibly distinct.
+  `currentTimeSeconds` shares the series clock (including relative simulation time); no wall-clock
+  origin is guessed. Native SVG uses portal semantic tokens with standalone light fallbacks,
+  engineering service styles and arrows only for proven flow direction. The operator view uses equipment cards with readings at their owning equipment,
+  independently of P&ID coordinates; the engineering P&ID remains separately available. Applicable fault outcomes outline the exact APAR handler, with all
+  active rule numbers retained; input sensors are not inferred faulty from handler outcomes.
 - `capabilities()`: declares implemented generator IDs and simulation scope, separately from
   semantic conformance. Structural success must never be displayed as official SHACL conformance.
 
@@ -95,3 +108,112 @@ parallel air and water coils with two separately bound controllers. The same gen
 engine also accepts legacy requests and multiple independently anchored systems.
 A missing/conflicting driver condition is a targeted input diagnostic; unknown
 components remain unsupported explicitly.
+
+
+## APAR, graph/control execution and physical experiments
+
+- `apar_catalog()` returns the actual sourced28-rule definitions, required signals
+  and operating modes. `evaluate_apar(instancesJson,seriesJson,parametersJson)`
+  evaluates exact generated instances and actual point series, preserving
+  applicability, unknown evidence, mode gates and persistence separately.
+- `generate_from_graph(dataset,layoutHints)` and `simulate_from_graph(dataset,requestJson)`
+  consume the RDF semantic source. Editor positions/waypoints are not placement
+  inputs for the independent generated P&ID.
+- `simulate_controls_project(projectJson,requestJson)` and
+  `simulate_controls_from_graph(dataset,requestJson)` execute the typed exported
+  CXF graph. A standalone control request has `steps`, `timestepSeconds` and typed
+  Property inputs; it is not a physical plant request. CLI equivalents are
+  `simulate-controls` and `simulate-controls-graph`.
+- `simulation_inputs(projectJson)` returns native supported/unsupported status,
+  named diagnostics and eligible fault target IDs/ranges. Browsers do not infer
+  equipment classes from labels or construct measurement identities.
+- Physical requests accept optional root `faults` and `occupied`. Faults describe
+  explicit temperature offsets and stuck valve/damper positions while actual
+  controllers remain active. The compatible legacy `network.faults` form remains
+  separate; supplying both forms is rejected. Commanded dampers/fans require
+  explicit supported physical assumptions or a diagnostic.
+- `network.mixingDamper` specifies the mixing/relief model;
+  `network.fanRatedPressuresPa` supplies positive rated fan-pressure assumptions
+  for real pressure-feedback runs. These are educational inputs, not calibrated
+  fan curves or commissioned settings. Boiler/Chiller plant primitives remain
+  unavailable for physical execution, with explicit named diagnostics.
+- `format_rdf(text,format)` accepts `turtle` or `trig` and returns a JSON-string
+  prefixed presentation. Literal values, RDF identities and named graphs are
+  preserved. Readable source viewers do not replace the exact exported dataset.
+
+Actual DTOs: [simulation-generated.ts](simulation-generated.ts),
+[control-runtime-generated.ts](control-runtime-generated.ts),
+[fdd-generated.ts](fdd-generated.ts), and
+[operator-generated.ts](operator-generated.ts). Physical sequence inputs are the
+`sequence-*-plant-request.json` files; `sequence-*-request.json` files are standalone
+control inputs. The long branched physical preset is
+`branched-air-water-plant-request.json`.
+
+Application terminology: an editor **port** is an authored endpoint record which
+compiles to a ConnectionPoint; **ObservationBinding** is an application record
+relating an observation's equipment, location and Property. Neither name asserts
+a new Standard223 class or predicate.
+
+## Physical solver progress
+
+`simulate_from_graph` retains its synchronous final `SimulationEnvelope`. In a browser worker it
+also calls the optional host hook `globalThis.__s223NativeProgress(sampleJson)` with coarse actual
+reported `Sample` values (at most about 65 per run). Map keys use the same original RDF identities
+as the completed trace. The hook receives solver samples; it does not receive partial conservation
+summaries or a fabricated successful envelope. Environments without a hook can ignore progress.
+
+The worker forwards each sample as `{id, identity, progress}` using the active simulation request
+ID. Progress refreshes its idle timeout and leaves the final-result promise pending. Cancelling
+physics clears those requests and their callbacks; messages from a previous worker are ignored.
+The browser keeps the latest sample separately from completed simulation results, so request
+annotations on native model connections can update while the solver runs.
+
+The native `s223_plant_sim::simulate_validated_with_progress` observer sees each actual reported
+sample without changing integration, controller state or the final result. The existing quiet
+entry points use the same solver with a no-op observer.
+
+## Execution revisions and requested workspace layers
+
+Worker protocol revision 6 adds `EditorResponse.presentationOnly`. Rust compares
+all typed model fields after excluding only equipment, Function, System and Zone
+coordinates and connection waypoints. The final editor response recomputes this
+proof after generated-control refresh. The browser uses it to retain valid physical
+runs through geometry edits and their Undo/Redo transitions. Every unclassified or
+semantic update invalidates execution. Automatic updates reuse the exact revision
+and request's existing attempt, including a stopped or failed attempt; explicit Run
+always creates fresh solver state. Model compilation and RDF exports still update
+for geometry edits.
+
+`generate_workspace_layer(dataset, layer, hints)` evaluates a requested consumer
+and native dependencies. HMI includes Analytics and RDF; Simulation includes
+Analytics and RDF; Control includes Guideline 36 and RDF; Brick includes RDF.
+Other consumers remain explicitly `pending` and carry no evaluated coverage
+claim. Successful or failed evaluations accumulate only for the exact dataset and
+hint strings. `generate_workspace_layers` completes all consumers;
+`generate_workspace_stages` also ensures all consumers before baseline evidence.
+Deletion preflight requests full generation to retain complete use/impact warnings.
+Static Brick/RDF navigation does not start a physical run.
+
+## Native operator typography and callouts
+
+Worker protocol revision 7 adds `spatialSvg`, `spatialWidth` and `spatialHeight`
+to the operator response. Rust lays out the live callouts against equipment,
+caption, frame and connection bounds, with wrapped labels and separate values.
+The SVG viewBox includes annotation space. A single exact-scene template cache
+reuses the static background and obstacles; readings are recomputed for each
+sample request. The browser decorates fan state and injected-fault descriptions
+without calculating callout positions.
+
+The reading summary orders connected equipment before isolated reading sources,
+uses separate card-edge terminals per service, and retains direction arrows only
+where the source graph proves direction. Static model values remain in the typed
+reading output and the existing design-values disclosure, rather than being
+repeated as live summary rows. Property identities, units and quality states are
+retained in both renderings.
+
+
+Worker protocol revision 8 replaces `G36SourceCanvas.svg`, `width` and `height`
+with canonical `cxfJson`, exact root-relative `scopePath`, model Property
+`bindings`, and attached `functionIds`. The npm inspector and diagram packages
+own source visualization. S223 provenance uses exact JSON-encoded root-inclusive
+instance/connector IDs. See [shared CDL visualization](../docs/shared-cdl-diagrams.md).

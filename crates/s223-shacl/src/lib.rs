@@ -78,6 +78,7 @@ pub struct SemanticReport {
 pub struct Engine {
     compiled: Arc<CompiledShapes>,
     target_classes: Arc<HashSet<String>>,
+    known_classes: Arc<HashSet<String>>,
 }
 
 /// Exports the complete pinned source graph for independent verification.
@@ -106,9 +107,11 @@ impl Engine {
         let loaded = official_source::load().map_err(EngineError)?;
         let compiled = shifty_engine::CompiledShapes::compile(loaded).map_err(err)?;
         let target_classes = applicability_classes(&compiled.source().graph);
+        let known_classes = vocabulary::classes(&compiled.source().graph);
         Ok(Self {
             compiled: Arc::new(compiled),
             target_classes: Arc::new(target_classes),
+            known_classes: Arc::new(known_classes),
         })
     }
 
@@ -119,12 +122,16 @@ impl Engine {
             .iter()
             .collect::<Result<Vec<_>, _>>()
             .map_err(err)?;
-        if quads.iter().any(|q| !q.graph_name.is_default_graph()) {
+        if quads.iter().any(|q| {
+            !q.graph_name.is_default_graph()
+                && q.graph_name.to_string() != "<urn:ace:s223-portal:application>"
+        }) {
             return Err(EngineError(
-                "Named-graph validation is unsupported; provide a default-graph Turtle model"
+                "Only the named application metadata graph may accompany the default S223 model"
                     .into(),
             ));
         }
+        vocabulary::check(&quads, &self.known_classes)?;
         let asserted_turtle = graph.to_turtle().map_err(err)?;
         let asserted = shifty_parse::load_turtle(asserted_turtle.as_bytes(), None).map_err(err)?;
         let session = self
@@ -336,3 +343,7 @@ pub fn coverage() -> Coverage {
         unsupported: vec![],
     }
 }
+
+#[cfg(test)]
+mod performance_tests;
+mod vocabulary;

@@ -1,0 +1,42 @@
+
+> ace-s223-explorer-web@0.1.0 build
+> node ../scripts/check-ace-vendor.mjs && node ../scripts/check-web-domain-boundary.mjs && vue-tsc --noEmit && vite build --outDir /tmp/s223-preview-current
+
+ACE visual-system snapshot verified: 130 exact source files.
+Web domain boundary check passed.
+vite v7.3.8 building client environment for production...
+<script src="./appearance.js"> in "/index.html" can't be bundled without type="module" attribute
+transforming...
+✓ 418 modules transformed.
+
+(!) outDir /tmp/s223-preview-current is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+rendering chunks...
+computing gzip size...
+../../../../../tmp/s223-preview-current/index.html                                        0.86 kB │ gzip:     0.46 kB
+../../../../../tmp/s223-preview-current/assets/bacnet-router-rb1iXJYJ.svg                 4.27 kB │ gzip:     1.85 kB
+../../../../../tmp/s223-preview-current/assets/brick-cooling-tower-Xpx9-GS4.svg           4.29 kB │ gzip:     1.69 kB
+../../../../../tmp/s223-preview-current/assets/bacnet-router-Ce3TWGxR.svg                 4.35 kB │ gzip:     1.92 kB
+../../../../../tmp/s223-preview-current/assets/brick-cooling-tower-CLnOobtE.svg           4.36 kB │ gzip:     1.74 kB
+../../../../../tmp/s223-preview-current/assets/brick-humidity-sensor-LoUauouH.svg         4.63 kB │ gzip:     2.10 kB
+../../../../../tmp/s223-preview-current/assets/brick-humidity-sensor-DFPcxo82.svg         4.71 kB │ gzip:     2.18 kB
+../../../../../tmp/s223-preview-current/assets/brick-chiller-C2briwE-.svg                 4.77 kB │ gzip:     1.04 kB
+../../../../../tmp/s223-preview-current/assets/brick-chiller-Cq3gzjYW.svg                 4.85 kB │ gzip:     1.08 kB
+../../../../../tmp/s223-preview-current/assets/ace-action-execution-D63M5fSs.svg          4.98 kB │ gzip:     1.40 kB
+../../../../../tmp/s223-preview-current/assets/s223-connection-point-Ds7aekPE.svg         5.02 kB │ gzip:     1.13 kB
+../../../../../tmp/s223-preview-current/assets/ace-action-execution-D6JDp7hp.svg          5.05 kB │ gzip:     1.46 kB
+../../../../../tmp/s223-preview-current/assets/s223-connection-point-BNSAbbEx.svg         5.10 kB │ gzip:     1.20 kB
+../../../../../tmp/s223-preview-current/assets/ace-observable-property-H-eTHFdp.svg       6.31 kB │ gzip:     1.89 kB
+../../../../../tmp/s223-preview-current/assets/ace-observable-property-jPWpHpBy.svg       6.38 kB │ gzip:     1.96 kB
+../../../../../tmp/s223-preview-current/assets/ace-mark-CYu_1LE6.svg                     11.24 kB │ gzip:     5.66 kB
+../../../../../tmp/s223-preview-current/assets/engine.worker-BbHftPqc.js                 19.95 kB
+../../../../../tmp/s223-preview-current/assets/s223_wasm_bg-Crvj0Ks2.wasm            37,204.23 kB │ gzip: 6,601.17 kB
+../../../../../tmp/s223-preview-current/assets/index-YhHr3Voc.css                        93.55 kB │ gzip:    17.47 kB
+../../../../../tmp/s223-preview-current/assets/index-Bt4FDZD9.js                      1,399.24 kB │ gzip:   252.01 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 5.97s

@@ -1,0 +1,34 @@
+true
+true
+true
+true
+record SimulationResult
+    resultFile = "/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/sixth-pass/g36/reheat-heating-reference/heating_res.csv",
+    simulationOptions = "startTime = 0.0, stopTime = 7200.0, numberOfIntervals = 240, tolerance = 1e-9, method = 'auto', fileNamePrefix = 'heating', options = '', outputFormat = 'csv', variableFilter = '.*', cflags = '', simflags = ''",
+    messages = "LOG_ASSERT        | warning | [/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/modelica-buildings-d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7/Buildings/Controls/OBC/CDL/Utilities/Assert.mo:11:3-11:45:writable]
+|                 | |       | The following assertion has been violated during initialization at time 0.000000
+|                 | |       | ((controller.ala.not7.y), controller.ala.not7.y=false) --> \"Warning: discharge air temperature is 8 degC less than the setpoint.\"
+LOG_ASSERT        | warning | [/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/modelica-buildings-d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7/Buildings/Controls/OBC/CDL/Utilities/Assert.mo:11:3-11:45:writable]
+|                 | |       | The following assertion has been violated during initialization at time 0.000000
+|                 | |       | ((not controller.ala.truDel3.y), controller.ala.truDel3.y=true) --> \"Warning: the damper is leaking.\"
+LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
+LOG_ASSERT        | info    | [/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/modelica-buildings-d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7/Buildings/Controls/OBC/CDL/Utilities/Assert.mo:11:3-11:45:writable]
+|                 | |       | The following assertion has been violated at time 1700.000000
+|                 | |       | ((controller.ala.not6.y), controller.ala.not6.y=false) --> \"Warning: discharge air temperature is 17 degC less than the setpoint.\"
+LOG_ASSERT        | info    | [/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/modelica-buildings-d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7/Buildings/Controls/OBC/CDL/Utilities/Assert.mo:11:3-11:45:writable]
+|                 | |       | The following assertion has been violated at time 5340.000000
+|                 | |       | ((controller.ala.not2.y), controller.ala.not2.y=false) --> \"Warning: airflow is less than 70% of the setpoint.\"
+LOG_ASSERT        | info    | [/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/modelica-buildings-d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7/Buildings/Controls/OBC/CDL/Utilities/Assert.mo:11:3-11:45:writable]
+|                 | |       | The following assertion has been violated at time 5340.000000
+|                 | |       | ((controller.ala.not1.y), controller.ala.not1.y=false) --> \"Warning: airflow is less than 50% of the setpoint.\"
+LOG_SUCCESS       | info    | The simulation finished successfully.
+",
+    timeFrontend = 0.040887125,
+    timeBackend = 0.046450209,
+    timeSimCode = 0.012667209,
+    timeTemplates = 0.04469,
+    timeCompile = 0.491388708,
+    timeSimulation = 0.194008375,
+    timeTotal = 0.832126875
+end SimulationResult;
+""

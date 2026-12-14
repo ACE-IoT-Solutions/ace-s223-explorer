@@ -1,0 +1,111 @@
+{
+  "status": "pass",
+  "scope": "Every source controller output at every30s sample; actual compiler heating case. Real0.001SI/discrete exact, with at most one recorded native step of event alignment. No output omitted.",
+  "checks": [
+    {
+      "port": "controller.TAirSupSet",
+      "maxAbsoluteError": 5.684341886080802e-14,
+      "maxErrorWithinOneStep": 5.684341886080802e-14,
+      "samples": 241,
+      "tolerance": 0.001,
+      "eventTimeToleranceSeconds": 0.125
+    },
+    {
+      "port": "controller.VEffAirOut_flow_min",
+      "maxAbsoluteError": 0.0,
+      "maxErrorWithinOneStep": 0.0,
+      "samples": 241,
+      "tolerance": 0.001,
+      "eventTimeToleranceSeconds": 0.125
+    },
+    {
+      "port": "controller.yRetDam",
+      "maxAbsoluteError": 0.0004956665481055111,
+      "maxErrorWithinOneStep": 4.333452221057937e-06,
+      "samples": 241,
+      "tolerance": 0.001,
+      "eventTimeToleranceSeconds": 0.125
+    },
+    {
+      "port": "controller.yOutDam",
+      "maxAbsoluteError": 0.0004956665482402922,
+      "maxErrorWithinOneStep": 4.333451844917846e-06,
+      "samples": 241,
+      "tolerance": 0.001,
+      "eventTimeToleranceSeconds": 0.125
+    },
+    {
+      "port": "controller.y1SupFan",
+      "maxAbsoluteError": 0.0,
+      "maxErrorWithinOneStep": 0.0,
+      "samples": 241,
+      "tolerance": 0,
+      "eventTimeToleranceSeconds": 0.125
+    },
+    {
+      "port": "controller.ySupFan",
+      "maxAbsoluteError": 6.223373356184503e-05,
+      "maxErrorWithinOneStep": 6.223373356184503e-05,
+      "samples": 241,
+      "tolerance": 0.001,
+      "eventTimeToleranceSeconds": 0.125
+    },
+    {
+      "port": "controller.yCooCoi",
+      "maxAbsoluteError": 0.00016522218257961768,
+      "maxErrorWithinOneStep": 0.00016522218253919863,
+      "samples": 241,
+      "tolerance": 0.001,
+      "eventTimeToleranceSeconds": 0.125
+    },
+    {
+      "port": "controller.yHeaCoi",
+      "maxAbsoluteError": 0.0001652221827275549,
+      "maxErrorWithinOneStep": 5.5636188527996566e-05,
+      "samples": 241,
+      "tolerance": 0.001,
+      "eventTimeToleranceSeconds": 0.125
+    },
+    {
+      "port": "controller.yChiWatResReq",
+      "maxAbsoluteError": 0.0,
+      "maxErrorWithinOneStep": 0.0,
+      "samples": 241,
+      "tolerance": 0,
+      "eventTimeToleranceSeconds": 0.125
+    },
+    {
+      "port": "controller.yChiPlaReq",
+      "maxAbsoluteError": 0.0,
+      "maxErrorWithinOneStep": 0.0,
+      "samples": 241,
+      "tolerance": 0,
+      "eventTimeToleranceSeconds": 0.125
+    },
+    {
+      "port": "controller.yHotWatResReq",
+      "maxAbsoluteError": 0.0,
+      "maxErrorWithinOneStep": 0.0,
+      "samples": 241,
+      "tolerance": 0,
+      "eventTimeToleranceSeconds": 0.125
+    },
+    {
+      "port": "controller.yHotWatPlaReq",
+      "maxAbsoluteError": 0.0,
+      "maxErrorWithinOneStep": 0.0,
+      "samples": 241,
+      "tolerance": 0,
+      "eventTimeToleranceSeconds": 0.125
+    },
+    {
+      "port": "controller.ecoCon.yOutDam_min",
+      "maxAbsoluteError": 0.0,
+      "maxErrorWithinOneStep": 0.0,
+      "samples": 241,
+      "tolerance": 0.001,
+      "eventTimeToleranceSeconds": 0.125
+    }
+  ],
+  "nativeSha256": "c9ad3d07b94db8b4a27340a66e65aa5dec5e8d660847b468b1c5a31ac1a8d58b"
+}

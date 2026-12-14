@@ -1,0 +1,97 @@
+name: Independent generated-artifact conformance
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  generated:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.85.0
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install pinned OpenModelica compiler
+        uses: OpenModelica/setup-openmodelica@419f31141aa79a22f7033def5626047dd3bb5069 # v1.2.0
+        with:
+          version: '1.27.1'
+          packages: omc
+      - name: Install pinned RDF tooling
+        run: python3 -m pip install -r scripts/requirements-oracles.txt
+      - name: Verify pinned sensor compatibility metadata
+        run: python3 scripts/generate-sensor-constraints.py --check
+      - name: Fetch checksum-pinned Buildings and Modelica libraries
+        run: python3 scripts/fetch-conformance-tools.py
+      - name: Build actual generator and published CXF validation adapter
+        run: cargo build --release --locked -p s223-cli -p s223-cdl -p pid-model --bins
+      - name: Validate each actual native authoring recipe independently
+        if: matrix.shard == 1
+        run: python3 scripts/check-authoring-conformance.py
+      - name: Validate freshly authored contextual sensors and composite equipment
+        if: matrix.shard == 1
+        run: |
+          python3 scripts/check-contextual-sensor-conformance.py --cli target/release/s223-cli --output target/contextual-sensor-conformance
+          python3 scripts/check-composite-authoring.py --cli target/release/s223-cli --output target/composite-authoring-conformance
+      - name: Validate freshly emitted Brick, CXF and Modelica
+        run: |
+          mapfile -t projects < <(python3 scripts/conformance-projects.py --shard ${{ matrix.shard }} --shards 3)
+          python3 scripts/check-generated-conformance.py "${projects[@]}"
+          python3 - <<'PY'
+          import json, subprocess
+          expected = subprocess.check_output(['python3', 'scripts/conformance-projects.py', '--shard', '${{ matrix.shard }}', '--shards', '3'], text=True).splitlines()
+          matrix = json.load(open('target/generated-conformance/matrix.json'))
+          assert sorted(row['project'] for row in matrix) == sorted(expected)
+          PY
+      - name: Execute all physical APAR healthy and fault scenarios
+        if: matrix.shard == 1
+        run: |
+          cargo test --release --locked -p s223-wasm --lib apar_physical_matrix_tests
+          cargo test --release --locked -p s223-wasm --lib apar_instability_tests
+          python3 scripts/record-apar-physical-matrix.py --output target/apar-physical-evidence
+      - name: Independently validate every physical APAR scenario graph
+        if: matrix.shard == 1
+        run: python3 scripts/check-physical-apar-oracle.py --cli target/release/s223-cli --report target/apar-physical-evidence/report.json --output target/apar-physical-external
+      - name: Independently execute the declared educational physical balances
+        if: matrix.shard == 1
+        run: python3 scripts/check-independent-physics.py --cli target/release/s223-cli --output target/independent-physics
+      - name: Generate normalized scalar, vector and difference-unit execution witness
+        if: matrix.shard == 1
+        run: cargo test --release --locked -p s223-cdl unit_boundary_tests::normalized_temperature_boundary_witness_preserves_scalar_array_and_delta_execution --lib
+      - name: Execute actual Modelica SI interface and compare normalized native results
+        if: matrix.shard == 1
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          tools = json.load(open('target/followup-tools/tool-paths.json'))
+          subprocess.run(['python3', 'scripts/check-modelica-unit-execution.py',
+            'target/a21-modelica-unit-witness/model.mo', 'target/a21-modelica-unit-witness/witness.json',
+            '--omc', tools['omc'], '--buildings-root', tools['buildingsRoot'],
+            '--modelica-root', tools['modelicaRoot'], '--output', 'target/modelica-unit-execution'], check=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: generated-artifact-conformance-${{ matrix.shard }}
+          path: |
+            target/generated-conformance
+            target/authoring-conformance
+            target/contextual-sensor-conformance
+            target/composite-authoring-conformance
+            target/a21-modelica-unit-witness
+            target/modelica-unit-execution
+            target/apar-physical-evidence
+            target/apar-physical-external
+            target/independent-physics

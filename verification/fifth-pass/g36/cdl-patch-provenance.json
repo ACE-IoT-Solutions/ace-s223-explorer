@@ -1,0 +1,47 @@
+{
+  "version": "0.2.0",
+  "reason": "Periodic samplers capture continuous left-limit values before simultaneous PID reinitialization, matching actual Modelica Buildings15 execution.",
+  "publication": "Not published; portable local patch of exact published crate sources.",
+  "packages": [
+    {
+      "name": "cdl-blocks",
+      "publishedCrateSha256": "5563082070563db25cdd91dee603d4f8d40e837f1288b9397b5c4139463e29a7",
+      "publishedVcs": {
+        "git": {
+          "sha1": "b2c41b9774aa86fc0d371065e0692b993e4a60a2"
+        },
+        "path_in_vcs": "crates/cdl-blocks"
+      },
+      "modifiedFiles": [
+        {
+          "path": "src/kernel.rs",
+          "publishedSha256": "dc571a5d84e981291fd7169c9f2f551a21c283d54e68206ca284020df6c49312",
+          "patchedSha256": "14d2e8788e74772b9b496185589d726c9cd939801c027496a800fcb25b867e40"
+        }
+      ]
+    },
+    {
+      "name": "cdl-exec",
+      "publishedCrateSha256": "2c7657be2533b55a39e6437a8254ee138f6ef1fac6fa21afd36c0af7c895f27b",
+      "publishedVcs": {
+        "git": {
+          "sha1": "b2c41b9774aa86fc0d371065e0692b993e4a60a2"
+        },
+        "path_in_vcs": "crates/cdl-exec"
+      },
+      "modifiedFiles": [
+        {
+          "path": "src/instruction.rs",
+          "publishedSha256": "1ca0d26694675ab44c893eca205d8782427bba5436bbe328f2fd467b48932a32",
+          "patchedSha256": "0ed816ff929731c803aaaca149483c1fb57fc119e72ddda4bba14038c4c5e495"
+        },
+        {
+          "path": "src/state.rs",
+          "publishedSha256": "54a13ab3234789f0e0ef916020747cf68e2ca466a67d8a956ce3bfeef1e6d8d2",
+          "patchedSha256": "1f7dac2c890affb5b68ec698cfc99115abf216e48a6edabb5f2df0e0ba76777f"
+        }
+      ]
+    }
+  ],
+  "diffSha256": "9407e945cc906e2886383add8f6cc2efcf5fb07f3f68379fdf4bb6d0f63903fa"
+}

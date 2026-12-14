@@ -1,118 +1,126 @@
 # CDL and simulation artifact contract
 
-## Source semantics
+## Semantic source and exchange
 
-The project editor's `functionBlocks` array compiles to official `s223:Function` resources. The
-application implementation IRI is stored in `urn:ace:s223-portal:implementationClass`; each editor
-binding compiles to S223 `hasInput` or `hasOutput`, plus app metadata for connector name, direction,
-and the bound property. The generator reads the compiled RDF graph and verifies these relationships
-against the editor records before it emits control artifacts. See
-[`semantic-mapping.md`](semantic-mapping.md) for the RDF predicates.
+`generate_graph(&Graph)` and `simulate_graph(&Graph, request)` derive their semantic
+inputs from RDF. They do not deserialize `app:sourceProject`. The default graph
+contains S223 facts and structured S231 implementation/parameter/connector data.
+Turtle retains this standards-only control profile; TriG additionally preserves
+lossless editor metadata and layout. The cross-vocabulary Property binding bridge
+is documented explicitly in control-graph-a15.md.
+The project APIs remain compatibility entry points. Editor layout metadata affects
+only the authoring canvas. Generated P&ID placement and routes are independently
+derived from RDF; editor coordinates and authored waypoints are ignored.
 
-The first supported implementation is an actual generated CDL Composite class at
-`urn:ace:s223-cdl:SupplyAirTemperatureControl`, with `u_s` (setpoint) and `u_m` (measured
-temperature) inputs and `y` (cooling valve command) output. Each `GeneratedControl` root instance
-uses that application class and retains the existing function-prefixed boundary port names. The
-application composite contains one pinned `cdl-blocks` 0.1.2 editor `LimPID` kernel child wired to
-those three interfaces. Its Modelica counterpart is the `SupplyAirTemperatureControl` block, which
-contains one `Buildings.Controls.OBC.CDL.Reals.PID` child. The CDL executor evaluates this same
-nested LimPID PI kernel. This avoids a reset-input mismatch with `PIDWithReset`. Parameters are
-explicit: `k = 0.5`, `Ti = 60 s`, output limits `[0, 1]`, and
-`reverseActing = false` so hotter measured air increases the cooling command. The pinned bundled
-`cdl-cxf 0.1.2` core declares `PID.controllerType = SimpleController.PI`; `Td` remains inactive under
-PI. That default matches the executor's LimPID PI behavior. The model does not claim a complete
-numeric trajectory equivalence between Modelica tools and `cdl-exec`. This is an educational
-sequence, not a G36 conformance claim.
+A sensor's `hasObservationLocation` identifies its actual measurement resource.
+The reference supply temperature property and sensor both name the AHU's
+`supply-air-out` ConnectionPoint. The two-branch fixture names two distinct fan
+outlet ConnectionPoints. Containment alone does not identify a measurement point.
 
-## Generation API
+## Current control generation
 
-Rust API:
+`ControlArtifacts` contains a typed CDL document, CXF JSON-LD, Modelica source and
+property bindings. A binding carries `functionId`, `cdlPort`, `propertyId`,
+`portName`, and `direction`, so multiple control instances remain distinguishable.
+The shipped reference, branched, system-only and economizer examples author the
+actual standard `S231#Buildings.Controls.OBC.CDL.Reals.PID` with explicit PI tuning.
+The private `urn:ace:s223-cdl:SupplyAirTemperatureControl` remains supported for
+legacy documents and the legacy fixture. Standard-only exports include the core
+library and authored composite, without the unused private wrapper. Unsupported
+implementations, missing bindings and contradictory graph facts are diagnostics.
 
-```rust,ignore
-s223_cdl::generate(&graph, &project) -> Result<ControlArtifacts, Vec<Diagnostic>>
-```
+All four published CDL crates are pinned to0.2.0. The compatibility implementation
+contains standard S231 Reals.PID with explicit PI parameters k=0.5, Ti=60 seconds,
+r=1, reverseActing=false and bounds0–1. Generic generation uses the132 registered
+core elementary interfaces, typed parameters, indexed/whole-array connectors and
+explicit authored Function wires. No private LimPID substitution remains.
 
-`ControlArtifacts` contains the typed `cdl_model::Document`, serialized CXF JSON-LD, Modelica text,
-and `bindings: Vec<PropertyBinding>`. Each binding is `{ propertyId, portName, direction }`; the
-browser response omits the typed document and returns `{ cxfJson, modelica, bindings }`. The typed
-document is validated, CXF serializes it, `cdl-exec` compiles it against the `cdl-blocks` registry,
-and the `.mo` writer rejects unsupported constructs. The Modelica writer maps the known app
-application composite and LimPID alias to safe Modelica class names; arbitrary extension classes
-remain errors. The application connectors declare the registry's QUDT quantity kinds and units.
+Preparation exports CXF, reads it with the published reader, requires identical
+typed Document identity, and executes that parsed graph. Standalone graph control
+simulation returns typed scalar/array telemetry, concrete dimensions and explicit
+request/type/shape diagnostics. Four authored sequence examples pass native
+behavior and strict CXF identity tests, including removal of the entire application
+graph. Root's actual OpenModelica/Buildings15 translation evidence is recorded
+under verification/followups/sequence-buildings/. No upstream checkout is vendored.
 
-All failures are `pid_model::Diagnostic` values with `code`, `severity`, `message`, and editor
-`targets`. Unsupported functions, missing graph metadata, inconsistent property bindings, invalid
-CDL, executor compile failures, and unsupported Modelica lowering fail generation rather than
-producing partial artifacts. The generator requires `u_s` and `u_m` properties to be QUDT
-Temperature in `DEG_C`, and `y` to be DimensionlessRatio in `UNITLESS`; it rejects graph/project unit
-disagreement because it does not insert conversions.
+## Current simulation
 
-## Simulation API
+`simulate_graph` uses graph-derived air and water networks, verified containment
+and mapsTo aliases, Function/property bindings, and explicit request assumptions.
+It supports multiple bound loops and branched networks; unsupported equipment,
+ambiguous measurement-to-coil paths, incomplete boundaries and invalid hydraulic
+networks produce diagnostics. DomainSpaces are prescribed thermal boundaries,
+not dynamic zones. Aggregate equipment aliases are not extra fluid storage lumps.
 
-```rust,ignore
-s223_plant_sim::simulate(&project, request) -> Result<SimulationResult, Vec<Diagnostic>>
-```
+The request declares duration/timestep, outdoor/return/initial temperatures,
+outdoor fraction, air/water mass-flow ratings and volumes, chilled-water reservoir
+temperature and coil conductance ratio. Optional network parameters specify
+individual boundary flows, pump heads/ratings, component resistance/volume
+assumptions and independent finite Celsius pump/zone reservoir temperatures; see generated SimulationRequest and NetworkParameters types for the
+complete schema. Requests use finite values, 15–300-second integer timesteps,
+positive flows/volumes and an outdoor fraction in [0,1].
 
-Request JSON uses camelCase and requires every physical assumption:
+The solver balances network pressure/flow and conservative finite-volume air/water
+energy. Each valve multiplies the conductance of one canonical incident edge by command
+`y`. For a single loop, `m(y) = m_rated * (R_fixed + R_valve) /
+(R_fixed + R_valve/y)` for `y > 0`; at zero the valve edge is closed. The pump's
+constant head is calibrated at the all-open rated flow. In a branched network,
+`q_edge = conductance * (p_from - p_to + pumpHead)` and node mass balances are
+solved together. These are relative linear resistances, not commissioned pump
+curves or quadratic pressure-loss data. Coil exchange uses signed
+`Q = UA * (T_air - T_water)`, with
+`UA = coilConductanceRatio * min(m_air*cp_air, m_water*cp_water)`.
+Negative Q heats air. Air density is 1.2 kg/m³; heat capacities are 1006 J/(kg K)
+for air and 4182 J/(kg K) for water. Explicit integration subdivides control
+intervals to preserve passive stability. The pump-inlet reservoir is a declared
+boundary exchange. Results expose node/edge traces, observation series, boundary
+flows, controller commands and separate air/water/combined conservation residuals.
+`coilEffectiveness` remains a legacy input alias; it does not mean exchanger epsilon.
 
-| Field | Unit / accepted range |
-| --- | --- |
-| `durationSeconds` | finite, positive; no more than 20,000 requested steps |
-| `timestepSeconds` | integer seconds, 15 through 300; duration must be a multiple |
-| `outdoorAirC` | degrees Celsius; inlet-air boundary temperature |
-| `outdoorAirFraction` | fraction `[0, 1]` of supply mass flow drawn from outdoors |
-| `returnAirC` | degrees Celsius; prescribed DomainSpace return-air boundary temperature |
-| `initialSupplyAirC` | degrees Celsius; initial temperature of each lumped segment |
-| `chilledWaterC` | degrees Celsius; fixed-temperature reservoir outlet/pump-inlet boundary |
-| `initialWaterC` | degrees Celsius; initial temperature of each water lump |
-| `airMassFlowKgS` | positive kg/s |
-| `airVolumeM3` | positive m³; total declared AHU path volume |
-| `waterMassFlowKgS` | positive kg/s; fully-open rated water flow, modulated by the bound valve command |
-| `waterVolumeM3` | positive m³; total water volume split over non-pump loop nodes |
-| `coilConductanceRatio` | dimensionless, finite and nonnegative |
+The coil is two well-mixed fluid tanks coupled by UA. Its steady exchange is
+`Q = (T_air,in - T_water,in) / (1/C_air + 1/UA + 1/C_water)`.
+With `r = UA/C_min`, effectiveness is `1/(1 + C_min/C_max + 1/r)`;
+even infinite UA is limited to `1/(1+C_min/C_max)`. It is not a counterflow coil.
+At the reference's original full-open capacities and r=0.8, the lowest steady
+outlet is about 20.02°C. The former 13°C target was unreachable.
 
-The supported air topology is derived from compiled S223 links: two AHU boundary ports mapped to
-outdoor and return dampers, both damper outlets connected to one S223 Junction, then one serial path
-through the coil and fan to the damper contained by the VAV terminal, then to an enclosed S223 DomainSpace. The VAV container is an alias boundary, not an extra thermal volume; its child damper is the simulated flow component. S223 `contains`, `mapsTo`, and compiled Connection evidence must agree for both VAV ports. The DomainSpace has
-explicit return and exhaust boundaries; its return connects to the AHU return damper. The supported
-water topology is one closed circuit from one pump through its valve and coil back to the pump. AHU water boundary connection points are flattened through the contained coil’s verified `mapsTo` ports; the AHU is not a water storage lump. Every
-declared air/water component must belong to these paths. Unsupported equipment, branches, cycles,
-disconnected components, missing boundaries, and invalid medium links produce diagnostics.
+The shipped reference target is 21°C with the original physical assumptions.
+The actual published-controller7200-second native regression settles at21°C
+with command headroom and checks final600seconds within0.05°C and conservation. This
+sensible educational target avoids hiding changed physical sizing. Physical heating/reverse and cooling/direct action now pass through the generic
+multi-block graph, using separate explicit45°C hot and6°C cold reservoirs and
+commissioned gains. Both regulate with headroom and conservation. Full APAR
+fault-injection acceptance and browser/API integration remain active work;
+regulation does not establish design-grade accuracy.
 
-Outdoor and return streams mix adiabatically at the Junction. With `α = outdoorAirFraction`,
-`m_outdoor = α m_supply`, `m_return = (1−α) m_supply`, and equal dry-air heat capacity gives
-`T_mix = α T_outdoor + (1−α) T_return`. The DomainSpace boundary uses `m_exhaust = m_outdoor`,
-so its supply, return, and exhaust mass balance closes. The return temperature is prescribed: the
-DomainSpace is not a dynamic zone model. Results report outdoor, return, supply, and exhaust mass
-and relative enthalpy, mixer residuals, and net enthalpy delivered to the prescribed zone boundary.
+## Modelica unit lowering
 
-The simulator uses constant dry-air density `1.2 kg/m³`, air heat capacity `1006 J/(kg·K)`, and
-water heat capacity `4182 J/(kg·K)`. It splits the user-declared air volume equally among the
-series equipment nodes resolved from the graph, including the VAV-contained damper and excluding the VAV alias container. Segment energy changes use conservative advective transfer
-between adjacent nodes; internal transfers cancel in the whole-path balance. The bound output property
-identifies the physical control valve, which must be the valve on the compiled water loop. Its output
-is a linear opening fraction: `m_water = waterMassFlowKgS × valveCommand`, where the requested flow
-is the fully-open rating. Signed coil heat from air to water is `q = conductanceRatio × min(m_air·cp_air, m_water·cp_water) ×
-(T_coilAir − T_water)`. The same signed `q` is removed from air and added to water; negative `q`
-means water heats the air. There is no one-way heat clamp; valve command affects exchange through
-actual loop flow. The circulating water has finite-volume lumped states derived in water-path order, excluding the
-pump boundary. The coil transfers exactly the same heat removed from air into the water node; water
-advection carries that heat around the actual closed path. AHU boundary connection points are
-flattened through verified coil `mapsTo` ports; the AHU is not a water storage lump. `chilledWaterC`
-is an ideal reservoir at the unique pump inlet. Reservoir rejection is integrated as
-`m_water·cp_water·(T_return−T_chilled)·dt`, with the same command-modulated mass flow;
-it is a boundary exchange, not cooling attributed to the pump. `initialWaterC` initializes every
-water lump. The returned trace includes supply, coil, and return temperatures, circulated water mass,
-signed reservoir energy exchange, the water storage change, and separate water and combined air-plus-water energy residuals. The numerical integration subdivides each control interval to maintain explicit
-passive advection-plus-coil bounds for both air and water nodes; non-finite derived quantities and
-integration ranges requiring more than 10,000 substeps per control interval are diagnosed. `cdl-exec` supplies the controller output at its aligned timestep.
+The root's known absolute-temperature interfaces use Modelica unit K with the
+original supported display unit (degC for Celsius). The authored/native/CXF
+connectors retain their actual QUDT DEG_C or DEG_F units. Only root connection
+equations convert between those representations, using pinned shared QUDT affine
+factors. Internal CDL classes, assignments, constants and connections are not
+mutated. Thus an internal23°C constant remains23, while its public Modelica output
+is296.15 K. Array offsets use shaped fill expressions and array attributes use
+the Modelica each modifier.
 
-Result JSON contains `samples` (`timeSeconds`, `supplyAirC`, `coolingCommand`, `coolingEnergyJ`,
-`waterSupplyC`, `waterCoilC`, `waterReturnC`), `totalCoolingEnergyJ` (signed; negative means net heat added to air), `totalAirMassKg`,
-`totalWaterMassCirculatedKg`, `reservoirEnergyRemovedJ`, `waterEnergyBalanceResidualJ`,
-`combinedEnergyBalanceResidualJ`, `mixedAirC`, `boundaryFlows`, `actuatedValveId`, and resolved topology IDs. The water
-residual compares water storage change against coil heat addition and reservoir rejection. The combined
-residual also includes air boundary advection and storage change. This model demonstrates conservation and control response;
-it is not a design-grade plant model.
+TemperatureDifference is handled separately: public K, scaling only, no absolute
+offset, and no misleading absolute degC display conversion. Missing or ambiguous
+quantity metadata never receives a guessed affine shift; its original interface
+metadata and numeric semantics are retained. Unsupported unit scales still fail.
 
-The legacy JSON name `coilEffectiveness` remains accepted as an alias for `coilConductanceRatio`; it is not heat-exchanger epsilon. `UA = coilConductanceRatio × min(Cdot_air, Cdot_water)` and signed `Q = UA × (T_air_bulk − T_water_bulk)`. Negative Q means heat is transferred from water to air. Explicit advection-plus-UA stability bounds apply to both fluid nodes; unrepresentable numeric ranges are diagnosed.
+Actual OpenModelica execution, beyond translation, matches manually normalized
+native results for scalar Celsius, vector Celsius and Fahrenheit differences with
+zero error. Exact source/witness/log/CSV/provenance snapshots are in
+verification/followups/modelica-unit-boundary-execution/. This establishes the
+interface adapter's scoped equivalence, not a new plant-physics accuracy claim.
+
+## Standalone source identifiers
+
+Standalone RDF simulation translates explicit request assumption keys from original
+resource IRIs into the reversible internal projection, including air:/water:
+qualified node keys. Duplicate aliases for one target are diagnostics. Results
+restore source identities in Property metadata, scalar paths/boundaries and all
+Property/controller/edge/node trace map keys; canonical authored local-ID results
+retain compatibility. This is explicit resource-key translation, not a generic
+replacement of arbitrary JSON literals.

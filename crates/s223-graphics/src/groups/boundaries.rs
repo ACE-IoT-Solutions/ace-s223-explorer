@@ -5,14 +5,37 @@ pub(super) fn boundary_anchors(
     frame: &SystemFrame,
     symbols: &[Symbol],
     hidden: &BTreeSet<String>,
+    _independent: bool,
 ) -> Result<Vec<BoundaryAnchor>, Vec<Diagnostic>> {
     let ns = s223_rdf::S223_NS;
-    let relation = if frame.kind == FrameKind::PhysicalAssembly {
-        "hasConnectionPoint"
+    // A drawing crossing is not the standard's dangling boundary qualifier.
+    let selection = if frame.kind == FrameKind::PhysicalAssembly {
+        format!("<{}> <{ns}hasConnectionPoint> ?cp.", frame.id)
+    } else if let Some(assembly) = &frame.assembly_symbol_id {
+        format!("<{assembly}> <{ns}hasConnectionPoint> ?cp.")
     } else {
-        "hasBoundaryConnectionPoint"
+        let id = &frame.id;
+        format!(
+            r#"{{ <{id}> <{ns}hasMember>*/<{ns}hasBoundaryConnectionPoint> ?cp. }} UNION {{
+          <{id}> (<{ns}hasMember>|<{ns}contains>)+ ?owner.
+          ?owner <{ns}hasConnectionPoint> ?cp.
+          ?cp <{ns}mapsTo>* ?external.
+          ?connection <{ns}connectsAt> ?external, ?other.
+          FILTER(?external != ?other)
+          FILTER NOT EXISTS {{
+            <{id}> (<{ns}hasMember>|<{ns}contains>)+ ?otherOwner.
+            ?otherOwner <{ns}hasConnectionPoint> ?inner.
+            ?inner <{ns}mapsTo>* ?other.
+          }}
+          FILTER NOT EXISTS {{
+            ?cp <{ns}mapsTo>+ ?parentCp.
+            <{id}> (<{ns}hasMember>|<{ns}contains>)+ ?parentOwner.
+            ?parentOwner <{ns}hasConnectionPoint> ?parentCp.
+          }}
+        }}"#
+        )
     };
-    let query = format!("SELECT DISTINCT ?cp ?owner ?direction WHERE {{ <{}> <{ns}{relation}> ?cp. ?owner <{ns}hasConnectionPoint> ?cp. ?cp a ?direction. VALUES ?direction {{ <{ns}InletConnectionPoint> <{ns}OutletConnectionPoint> <{ns}BidirectionalConnectionPoint> }} }}", frame.id);
+    let query = format!("SELECT DISTINCT ?cp ?owner ?direction WHERE {{ {{ {selection} }} ?owner <{ns}hasConnectionPoint> ?cp. ?cp a ?direction. VALUES ?direction {{ <{ns}InletConnectionPoint> <{ns}OutletConnectionPoint> <{ns}BidirectionalConnectionPoint> }} }}");
     let QueryResults::Solutions(rows) = graph.query(&query).map_err(|error| {
         vec![d(
             "GraphicsSystemBoundary",

@@ -1,0 +1,129 @@
+@prefix brick: <https://brickschema.org/schema/Brick#> .
+@prefix ns1: <https://w3id.org/rec#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<urn:pid:sequence-fan-pressure:entity:ahu-controller> a brick:Controller ;
+    rdfs:label "AHU controller" .
+
+<urn:pid:sequence-fan-pressure:entity:zone-air-space-zone> a ns1:HVACZone ;
+    rdfs:label "Office air domain zone" ;
+    ns1:includes <urn:pid:sequence-fan-pressure:entity:zone-air-space> .
+
+<urn:ace:verification:invalid-brick-part> a brick:Temperature_Sensor .
+
+<urn:pid:sequence-fan-pressure:entity:ahu> a brick:AHU ;
+    rdfs:label "AHU" ;
+    brick:feeds <urn:pid:sequence-fan-pressure:entity:vav>,
+        <urn:pid:sequence-fan-pressure:entity:vav-damper> ;
+    brick:hasPart <urn:ace:verification:invalid-brick-part>,
+        <urn:pid:sequence-fan-pressure:entity:coil>,
+        <urn:pid:sequence-fan-pressure:entity:fan>,
+        <urn:pid:sequence-fan-pressure:entity:filter>,
+        <urn:pid:sequence-fan-pressure:entity:outdoor-air-damper>,
+        <urn:pid:sequence-fan-pressure:entity:return-air-damper>,
+        <urn:pid:sequence-fan-pressure:entity:valve> ;
+    brick:hasPoint <urn:pid:sequence-fan-pressure:entity:duct-static-pressure>,
+        <urn:pid:sequence-fan-pressure:entity:supply-temp>,
+        <urn:pid:sequence-fan-pressure:entity:supply-temp-setpoint> ;
+    brick:hasSubstance brick:Air,
+        brick:Chilled_Water .
+
+<urn:pid:sequence-fan-pressure:entity:chw-pump> a brick:Pump ;
+    rdfs:label "CHW pump" ;
+    brick:feeds <urn:pid:sequence-fan-pressure:entity:valve> ;
+    brick:hasSubstance brick:Chilled_Water .
+
+<urn:pid:sequence-fan-pressure:entity:cooling-valve-command> a brick:Valve_Position_Command ;
+    rdfs:label "Cooling valve command" ;
+    brick:hasQuantity <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+    brick:hasUnit <http://qudt.org/vocab/unit/UNITLESS> .
+
+<urn:pid:sequence-fan-pressure:entity:duct-static-pressure> a brick:Supply_Air_Static_Pressure_Sensor ;
+    rdfs:label "Duct static pressure" ;
+    brick:hasQuantity <http://qudt.org/vocab/quantitykind/Pressure> ;
+    brick:hasSubstance brick:Air ;
+    brick:hasUnit <http://qudt.org/vocab/unit/PA> .
+
+<urn:pid:sequence-fan-pressure:entity:duct-static-pressure-setpoint> a brick:Static_Pressure_Setpoint ;
+    rdfs:label "Duct static pressure setpoint" ;
+    brick:hasQuantity <http://qudt.org/vocab/quantitykind/Pressure> ;
+    brick:hasUnit <http://qudt.org/vocab/unit/PA> .
+
+<urn:pid:sequence-fan-pressure:entity:fan-enable-command> a brick:Start_Stop_Command ;
+    rdfs:label "Fan enable command" .
+
+<urn:pid:sequence-fan-pressure:entity:fan-speed-command> a brick:Fan_Speed_Command ;
+    rdfs:label "Fan speed command" ;
+    brick:hasQuantity <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+    brick:hasUnit <http://qudt.org/vocab/unit/UNITLESS> .
+
+<urn:pid:sequence-fan-pressure:entity:outdoor-air-damper> a brick:Damper ;
+    rdfs:label "Outdoor air damper" ;
+    brick:feeds <urn:pid:sequence-fan-pressure:entity:filter> ;
+    brick:hasSubstance brick:Air .
+
+<urn:pid:sequence-fan-pressure:entity:supply-temp> a brick:Supply_Air_Temperature_Sensor ;
+    rdfs:label "Supply air temperature" ;
+    brick:hasQuantity <http://qudt.org/vocab/quantitykind/Temperature> ;
+    brick:hasSubstance brick:Air ;
+    brick:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<urn:pid:sequence-fan-pressure:entity:supply-temp-setpoint> a brick:Supply_Air_Temperature_Setpoint ;
+    rdfs:label "Supply air temperature setpoint" ;
+    brick:hasQuantity <http://qudt.org/vocab/quantitykind/Temperature> ;
+    brick:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<urn:pid:sequence-fan-pressure:entity:zone-1> a ns1:Space ;
+    rdfs:label "Office zone" ;
+    ns1:hasPart <urn:pid:sequence-fan-pressure:entity:zone-air-space> .
+
+<urn:pid:sequence-fan-pressure:entity:fan> a brick:Fan ;
+    rdfs:label "Supply fan" ;
+    brick:feeds <urn:pid:sequence-fan-pressure:entity:vav>,
+        <urn:pid:sequence-fan-pressure:entity:vav-damper> ;
+    brick:hasPoint <urn:pid:sequence-fan-pressure:entity:duct-static-pressure-setpoint>,
+        <urn:pid:sequence-fan-pressure:entity:fan-enable-command>,
+        <urn:pid:sequence-fan-pressure:entity:fan-speed-command> ;
+    brick:hasSubstance brick:Air .
+
+<urn:pid:sequence-fan-pressure:entity:return-air-damper> a brick:Damper ;
+    rdfs:label "Return air damper" ;
+    brick:feeds <urn:pid:sequence-fan-pressure:entity:filter> ;
+    brick:hasSubstance brick:Air .
+
+<urn:pid:sequence-fan-pressure:entity:valve> a brick:Valve ;
+    rdfs:label "CHW valve" ;
+    brick:feeds <urn:pid:sequence-fan-pressure:entity:coil> ;
+    brick:hasPoint <urn:pid:sequence-fan-pressure:entity:cooling-valve-command> ;
+    brick:hasSubstance brick:Chilled_Water .
+
+<urn:pid:sequence-fan-pressure:entity:vav> a brick:VAV ;
+    rdfs:label "VAV box" ;
+    brick:feeds <urn:pid:sequence-fan-pressure:entity:zone-air-space> ;
+    brick:hasPart <urn:pid:sequence-fan-pressure:entity:vav-damper> ;
+    brick:hasSubstance brick:Air .
+
+<urn:pid:sequence-fan-pressure:entity:coil> a brick:Cooling_Coil ;
+    rdfs:label "Chilled water coil" ;
+    brick:feeds <urn:pid:sequence-fan-pressure:entity:chw-pump>,
+        <urn:pid:sequence-fan-pressure:entity:fan> ;
+    brick:hasSubstance brick:Air,
+        brick:Chilled_Water .
+
+<urn:pid:sequence-fan-pressure:entity:filter> a brick:Filter ;
+    rdfs:label "Filter" ;
+    brick:feeds <urn:pid:sequence-fan-pressure:entity:coil> ;
+    brick:hasSubstance brick:Air .
+
+<urn:pid:sequence-fan-pressure:entity:vav-damper> a brick:Damper ;
+    rdfs:label "VAV internal damper" ;
+    brick:feeds <urn:pid:sequence-fan-pressure:entity:zone-air-space> ;
+    brick:hasSubstance brick:Air .
+
+<urn:pid:sequence-fan-pressure:entity:zone-air-space> a ns1:Zone ;
+    rdfs:label "Office air domain" ;
+    brick:feeds <urn:pid:sequence-fan-pressure:entity:ahu>,
+        <urn:pid:sequence-fan-pressure:entity:return-air-damper> ;
+    brick:hasSubstance brick:Air ;
+    ns1:isPartOf <urn:pid:sequence-fan-pressure:entity:zone-1> .
+

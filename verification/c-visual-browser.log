@@ -1,0 +1,14 @@
+
+Running 7 tests using 1 worker
+
+(node:80027) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 web/tests/browser/learning-visual-system.spec.ts:4:1 › shared learning controls preserve keyboard, disabled and semantic-theme states on narrow screens (622ms)
+  ✓  2 web/tests/browser/learning.spec.ts:11:1 › all authored lessons render, deep links select the lesson, and completion persists (1.5s)
+  ✓  3 web/tests/browser/learning.spec.ts:36:1 › glossary search and related lesson links lead to the authored explanation (356ms)
+  ✓  4 web/tests/browser/learning.spec.ts:52:1 › consent gate, sourced answer review and a persisted fifteen-question round respect collection mode (2.2s)
+  ✓  5 web/tests/browser/lesson-evidence.spec.ts:4:1 › every lesson presents its exact escaped source, accessible figure, and worked reasoning (977ms)
+  ✓  6 web/tests/browser/lesson-evidence.spec.ts:26:1 › section deep links survive reload and inline terms lead to their exact glossary entry (383ms)
+  ✓  7 web/tests/browser/lesson-evidence.spec.ts:42:1 › embedded RDF demo loads the real engine only on Run and preserves the saved editor model (1.1s)
+
+  7 passed (7.7s)

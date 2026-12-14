@@ -1,0 +1,4920 @@
+{
+  "groups": {
+    "baseline": {
+      "samples": 3,
+      "medianMs": {
+        "model": 588.5,
+        "checks": 3900.2999999523163,
+        "hmi": 9237.700000047684,
+        "reading": 23448.900000095367
+      },
+      "identities": [
+        "17ccc167db394b5982fc6e39f6651320a824c0311c2ac7fafc5fa4d7b0b9c53d"
+      ],
+      "hostLoadOneMinuteRange": [
+        58.45947265625,
+        116.54443359375
+      ]
+    },
+    "candidate": {
+      "samples": 3,
+      "medianMs": {
+        "model": 551.7999999523163,
+        "checks": 3857.7999999523163,
+        "hmi": 8261.900000095367,
+        "reading": 22711.299999952316
+      },
+      "identities": [
+        "795006430b083e8e45b7a3446d5d957f8815a8e6995f4e640962f23be92fa381"
+      ],
+      "hostLoadOneMinuteRange": [
+        58.1474609375,
+        96.17138671875
+      ]
+    }
+  },
+  "nativeTestTotals": {
+    "passed": 575,
+    "failed": 0,
+    "ignored": 8
+  },
+  "receipts": {
+    "baseline-2": {
+      "milestones": {
+        "model": 588.5,
+        "checks": 3804.800000190735,
+        "hmi": 9168.700000047684,
+        "reading": 23448.900000095367
+      },
+      "operations": [
+        {
+          "operation": "capabilities",
+          "layer": null,
+          "start": 207.80000019073486,
+          "end": 295.10000014305115,
+          "duration": 87.29999995231628,
+          "error": null
+        },
+        {
+          "operation": "equipment_catalog",
+          "layer": null,
+          "start": 207.80000019073486,
+          "end": 296.40000009536743,
+          "duration": 88.59999990463257,
+          "error": null
+        },
+        {
+          "operation": "control_catalog",
+          "layer": null,
+          "start": 207.80000019073486,
+          "end": 309.40000009536743,
+          "duration": 101.59999990463257,
+          "error": null
+        },
+        {
+          "operation": "editor_catalog",
+          "layer": null,
+          "start": 213.5,
+          "end": 323.5,
+          "duration": 110,
+          "error": null
+        },
+        {
+          "operation": "engine_entrypoints",
+          "layer": null,
+          "start": 213.60000014305115,
+          "end": 333.7000000476837,
+          "duration": 120.09999990463257,
+          "error": null
+        },
+        {
+          "operation": "migrate_project",
+          "layer": null,
+          "start": 317.40000009536743,
+          "end": 397.5,
+          "duration": 80.09999990463257,
+          "error": null
+        },
+        {
+          "operation": "editor_state",
+          "layer": null,
+          "start": 333.40000009536743,
+          "end": 492.60000014305115,
+          "duration": 159.20000004768372,
+          "error": null
+        },
+        {
+          "operation": "editor_state",
+          "layer": null,
+          "start": 404.90000009536743,
+          "end": 567.7000000476837,
+          "duration": 162.79999995231628,
+          "error": null
+        },
+        {
+          "operation": "compile_project",
+          "layer": null,
+          "start": 411.5,
+          "end": 3793.800000190735,
+          "duration": 3382.300000190735,
+          "error": null
+        },
+        {
+          "operation": "format_rdf",
+          "layer": null,
+          "start": 3801.5,
+          "end": 3911.2000000476837,
+          "duration": 109.70000004768372,
+          "error": null
+        },
+        {
+          "operation": "format_rdf",
+          "layer": null,
+          "start": 3804.2000000476837,
+          "end": 3917.100000143051,
+          "duration": 112.90000009536743,
+          "error": null
+        },
+        {
+          "operation": "format_rdf",
+          "layer": null,
+          "start": 3804.600000143051,
+          "end": 3917.4000000953674,
+          "duration": 112.79999995231628,
+          "error": null
+        },
+        {
+          "operation": "migrate_project",
+          "layer": null,
+          "start": 3805.2000000476837,
+          "end": 3945.800000190735,
+          "duration": 140.60000014305115,
+          "error": null
+        },
+        {
+          "operation": "generate_workspace_layers",
+          "layer": null,
+          "start": 3818.5,
+          "end": 9100.800000190735,
+          "duration": 5282.300000190735,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 9169.400000095367,
+          "end": 9202.700000047684,
+          "duration": 33.299999952316284,
+          "error": null
+        },
+        {
+          "operation": "simulation_inputs",
+          "layer": null,
+          "start": 9194.900000095367,
+          "end": 9441.100000143051,
+          "duration": 246.20000004768372,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 9195.800000190735,
+          "end": 9451.5,
+          "duration": 255.69999980926514,
+          "error": null
+        },
+        {
+          "operation": "simulate_from_graph",
+          "layer": null,
+          "start": 9441.400000095367,
+          "end": 22885.300000190735,
+          "duration": 13443.900000095367,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 9442.600000143051,
+          "end": 9461.800000190735,
+          "duration": 19.200000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14244.100000143051,
+          "end": 14254.200000047684,
+          "duration": 10.099999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14381.400000095367,
+          "end": 14391.600000143051,
+          "duration": 10.200000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14511.600000143051,
+          "end": 14521.400000095367,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14642.300000190735,
+          "end": 14652.100000143051,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14778.800000190735,
+          "end": 14788.700000047684,
+          "duration": 9.899999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14908.800000190735,
+          "end": 14918.5,
+          "duration": 9.699999809265137,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15040.700000047684,
+          "end": 15050.400000095367,
+          "duration": 9.700000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15170.200000047684,
+          "end": 15180,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15302.100000143051,
+          "end": 15312,
+          "duration": 9.899999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15437.400000095367,
+          "end": 15447.300000190735,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15584.100000143051,
+          "end": 15594.400000095367,
+          "duration": 10.299999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15725.900000095367,
+          "end": 15735.700000047684,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15858.5,
+          "end": 15868.400000095367,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15989.900000095367,
+          "end": 15999.800000190735,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16122.5,
+          "end": 16133,
+          "duration": 10.5,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16256.800000190735,
+          "end": 16266.600000143051,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16381.600000143051,
+          "end": 16391.60000014305,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16507.900000095367,
+          "end": 16517.800000190735,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16632.60000014305,
+          "end": 16642.400000095367,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16756.800000190735,
+          "end": 16766.900000095367,
+          "duration": 10.099999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16882,
+          "end": 16891.900000095367,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17006.200000047684,
+          "end": 17016.800000190735,
+          "duration": 10.600000143051147,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17136.300000190735,
+          "end": 17148.200000047684,
+          "duration": 11.899999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17264.60000014305,
+          "end": 17274.60000014305,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17388.900000095367,
+          "end": 17399,
+          "duration": 10.099999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17511,
+          "end": 17521,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17637.300000190735,
+          "end": 17647.200000047684,
+          "duration": 9.899999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17760.200000047684,
+          "end": 17770.10000014305,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17884.10000014305,
+          "end": 17893.900000095367,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18012.5,
+          "end": 18022.800000190735,
+          "duration": 10.300000190734863,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18137.800000190735,
+          "end": 18147.5,
+          "duration": 9.699999809265137,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18259.700000047684,
+          "end": 18269.5,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18383.10000014305,
+          "end": 18393.10000014305,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18505.5,
+          "end": 18515.200000047684,
+          "duration": 9.700000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18627.200000047684,
+          "end": 18636.900000095367,
+          "duration": 9.700000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18748.800000190735,
+          "end": 18759.200000047684,
+          "duration": 10.399999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18874.10000014305,
+          "end": 18883.700000047684,
+          "duration": 9.599999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19002.400000095367,
+          "end": 19012.700000047684,
+          "duration": 10.299999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19126.900000095367,
+          "end": 19136.700000047684,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19248.5,
+          "end": 19258.400000095367,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19370.900000095367,
+          "end": 19380.800000190735,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19493.10000014305,
+          "end": 19503,
+          "duration": 9.899999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19619.300000190735,
+          "end": 19629.300000190735,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19744.300000190735,
+          "end": 19754.700000047684,
+          "duration": 10.399999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19870.60000014305,
+          "end": 19881.10000014305,
+          "duration": 10.5,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19995.300000190735,
+          "end": 20005.200000047684,
+          "duration": 9.899999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20116.900000095367,
+          "end": 20126.800000190735,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20239.60000014305,
+          "end": 20249.60000014305,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20364.800000190735,
+          "end": 20375,
+          "duration": 10.199999809265137,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20486.60000014305,
+          "end": 20496.700000047684,
+          "duration": 10.099999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20613.10000014305,
+          "end": 20622.900000095367,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20736.400000095367,
+          "end": 20746.400000095367,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20859.900000095367,
+          "end": 20869.700000047684,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20988.900000095367,
+          "end": 20998.800000190735,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21116.10000014305,
+          "end": 21125.800000190735,
+          "duration": 9.700000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21243,
+          "end": 21252.700000047684,
+          "duration": 9.700000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21372.900000095367,
+          "end": 21382.700000047684,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21502.700000047684,
+          "end": 21512.700000047684,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21636.60000014305,
+          "end": 21646.700000047684,
+          "duration": 10.099999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21764.300000190735,
+          "end": 21774.300000190735,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21891.5,
+          "end": 21901.200000047684,
+          "duration": 9.700000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 22022.400000095367,
+          "end": 22032.300000190735,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 22150.700000047684,
+          "end": 22160.5,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 22276,
+          "end": 22285.800000190735,
+          "duration": 9.800000190734863,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 22407.300000190735,
+          "end": 22417.800000190735,
+          "duration": 10.5,
+          "error": null
+        },
+        {
+          "operation": "evaluate_apar_from_graph",
+          "layer": null,
+          "start": 23005.700000047684,
+          "end": 23337.900000095367,
+          "duration": 332.2000000476837,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 23088.800000190735,
+          "end": 23421.60000014305,
+          "duration": 332.7999999523163,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 23420.400000095367,
+          "end": 23440.800000190735,
+          "duration": 20.40000009536743,
+          "error": null
+        }
+      ],
+      "wasmIdentities": [
+        "17ccc167db394b5982fc6e39f6651320a824c0311c2ac7fafc5fa4d7b0b9c53d"
+      ],
+      "bounds": [
+        {
+          "class": "native-canvas",
+          "height": 480.171875,
+          "width": 659.671875
+        },
+        {
+          "class": "generated-svg",
+          "height": 594,
+          "width": 688.328125
+        }
+      ],
+      "port": "4190",
+      "errors": [],
+      "transfers": [
+        {
+          "url": "http://127.0.0.1:4190/assets/s223_wasm_bg-D8zOpJ6D.wasm",
+          "status": 200,
+          "encoding": "none",
+          "length": "37109406"
+        },
+        {
+          "url": "http://127.0.0.1:4190/assets/s223_wasm_bg-D8zOpJ6D.wasm",
+          "status": 200,
+          "encoding": "none",
+          "length": "37109406"
+        }
+      ],
+      "host": {
+        "loadBefore": [
+          96.17138671875,
+          95.5654296875,
+          76.66162109375
+        ],
+        "loadAfter": [
+          74.9306640625,
+          90.6962890625,
+          75.45751953125
+        ],
+        "cpuCount": 14
+      }
+    },
+    "baseline-3": {
+      "milestones": {
+        "model": 537.0999999046326,
+        "checks": 3921.199999809265,
+        "hmi": 9414.899999856949,
+        "reading": 25528.89999985695
+      },
+      "operations": [
+        {
+          "operation": "capabilities",
+          "layer": null,
+          "start": 146.19999980926514,
+          "end": 235.39999985694885,
+          "duration": 89.20000004768372,
+          "error": null
+        },
+        {
+          "operation": "equipment_catalog",
+          "layer": null,
+          "start": 146.19999980926514,
+          "end": 236.59999990463257,
+          "duration": 90.40000009536743,
+          "error": null
+        },
+        {
+          "operation": "control_catalog",
+          "layer": null,
+          "start": 146.19999980926514,
+          "end": 249.69999980926514,
+          "duration": 103.5,
+          "error": null
+        },
+        {
+          "operation": "editor_catalog",
+          "layer": null,
+          "start": 151.79999995231628,
+          "end": 262.89999985694885,
+          "duration": 111.09999990463257,
+          "error": null
+        },
+        {
+          "operation": "engine_entrypoints",
+          "layer": null,
+          "start": 151.89999985694885,
+          "end": 273.7999999523163,
+          "duration": 121.90000009536743,
+          "error": null
+        },
+        {
+          "operation": "migrate_project",
+          "layer": null,
+          "start": 257.2999999523163,
+          "end": 338.69999980926514,
+          "duration": 81.39999985694885,
+          "error": null
+        },
+        {
+          "operation": "editor_state",
+          "layer": null,
+          "start": 272.89999985694885,
+          "end": 439,
+          "duration": 166.10000014305115,
+          "error": null
+        },
+        {
+          "operation": "editor_state",
+          "layer": null,
+          "start": 346,
+          "end": 516.5999999046326,
+          "duration": 170.59999990463257,
+          "error": null
+        },
+        {
+          "operation": "compile_project",
+          "layer": null,
+          "start": 353,
+          "end": 3909.5,
+          "duration": 3556.5,
+          "error": null
+        },
+        {
+          "operation": "format_rdf",
+          "layer": null,
+          "start": 3917.899999856949,
+          "end": 4034.5,
+          "duration": 116.60000014305115,
+          "error": null
+        },
+        {
+          "operation": "format_rdf",
+          "layer": null,
+          "start": 3920.5999999046326,
+          "end": 4040.399999856949,
+          "duration": 119.79999995231628,
+          "error": null
+        },
+        {
+          "operation": "format_rdf",
+          "layer": null,
+          "start": 3920.899999856949,
+          "end": 4040.899999856949,
+          "duration": 120,
+          "error": null
+        },
+        {
+          "operation": "migrate_project",
+          "layer": null,
+          "start": 3921.5999999046326,
+          "end": 4070,
+          "duration": 148.40000009536743,
+          "error": null
+        },
+        {
+          "operation": "generate_workspace_layers",
+          "layer": null,
+          "start": 3934.899999856949,
+          "end": 9341.5,
+          "duration": 5406.600000143051,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 9415.599999904633,
+          "end": 9452.799999952316,
+          "duration": 37.200000047683716,
+          "error": null
+        },
+        {
+          "operation": "simulation_inputs",
+          "layer": null,
+          "start": 9444.5,
+          "end": 9697.599999904633,
+          "duration": 253.09999990463257,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 9445.5,
+          "end": 9708,
+          "duration": 262.5,
+          "error": null
+        },
+        {
+          "operation": "simulate_from_graph",
+          "layer": null,
+          "start": 9697.899999856949,
+          "end": 24830.799999952316,
+          "duration": 15132.900000095367,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 9699.5,
+          "end": 9718.399999856949,
+          "duration": 18.899999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14592.699999809265,
+          "end": 14604.599999904633,
+          "duration": 11.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14724.299999952316,
+          "end": 14734.199999809265,
+          "duration": 9.899999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14852.199999809265,
+          "end": 14862.199999809265,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14982.699999809265,
+          "end": 14992.799999952316,
+          "duration": 10.100000143051147,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15121.299999952316,
+          "end": 15131.799999952316,
+          "duration": 10.5,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15260.299999952316,
+          "end": 15270,
+          "duration": 9.700000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15395.199999809265,
+          "end": 15405.899999856949,
+          "duration": 10.700000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15533.5,
+          "end": 15544.5,
+          "duration": 11,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15679.099999904633,
+          "end": 15690.199999809265,
+          "duration": 11.099999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15834.799999952316,
+          "end": 15846.5,
+          "duration": 11.700000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15994.199999809265,
+          "end": 16006.899999856949,
+          "duration": 12.700000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16139.899999856949,
+          "end": 16151.199999809265,
+          "duration": 11.299999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16290.699999809265,
+          "end": 16302.299999952316,
+          "duration": 11.600000143051147,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16443.299999952316,
+          "end": 16454.5,
+          "duration": 11.200000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16604.199999809265,
+          "end": 16615.699999809265,
+          "duration": 11.5,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16759.299999952316,
+          "end": 16771,
+          "duration": 11.700000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16910.799999952316,
+          "end": 16922.699999809265,
+          "duration": 11.899999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17061.099999904633,
+          "end": 17072.39999985695,
+          "duration": 11.299999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17209.099999904633,
+          "end": 17220.39999985695,
+          "duration": 11.299999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17358.299999952316,
+          "end": 17369.699999809265,
+          "duration": 11.399999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17515.199999809265,
+          "end": 17526.599999904633,
+          "duration": 11.400000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17658.89999985695,
+          "end": 17671.599999904633,
+          "duration": 12.700000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17804.39999985695,
+          "end": 17816,
+          "duration": 11.600000143051147,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17952.099999904633,
+          "end": 17963.099999904633,
+          "duration": 11,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18102.39999985695,
+          "end": 18114.599999904633,
+          "duration": 12.200000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18249.199999809265,
+          "end": 18260.799999952316,
+          "duration": 11.600000143051147,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18405.39999985695,
+          "end": 18417.5,
+          "duration": 12.100000143051147,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18550.799999952316,
+          "end": 18563.099999904633,
+          "duration": 12.299999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18701.5,
+          "end": 18713.799999952316,
+          "duration": 12.299999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18848.199999809265,
+          "end": 18860.39999985695,
+          "duration": 12.200000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19002.799999952316,
+          "end": 19014,
+          "duration": 11.200000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19149.699999809265,
+          "end": 19162.89999985695,
+          "duration": 13.200000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19294,
+          "end": 19306.099999904633,
+          "duration": 12.099999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19440.5,
+          "end": 19452.39999985695,
+          "duration": 11.899999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19590.599999904633,
+          "end": 19603,
+          "duration": 12.400000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19738.199999809265,
+          "end": 19751.39999985695,
+          "duration": 13.200000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19889.599999904633,
+          "end": 19901.39999985695,
+          "duration": 11.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20041.099999904633,
+          "end": 20053.299999952316,
+          "duration": 12.200000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20194.89999985695,
+          "end": 20207.199999809265,
+          "duration": 12.299999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20342.699999809265,
+          "end": 20354.099999904633,
+          "duration": 11.400000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20488.5,
+          "end": 20500,
+          "duration": 11.5,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20659.299999952316,
+          "end": 20670.699999809265,
+          "duration": 11.399999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20802.799999952316,
+          "end": 20814.39999985695,
+          "duration": 11.599999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20957.299999952316,
+          "end": 20969,
+          "duration": 11.700000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21096.89999985695,
+          "end": 21109.099999904633,
+          "duration": 12.200000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21246.099999904633,
+          "end": 21258.299999952316,
+          "duration": 12.200000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21386.199999809265,
+          "end": 21398.5,
+          "duration": 12.300000190734863,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21535.599999904633,
+          "end": 21547.599999904633,
+          "duration": 12,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21693.299999952316,
+          "end": 21705.5,
+          "duration": 12.200000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21845.39999985695,
+          "end": 21857.299999952316,
+          "duration": 11.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21996.5,
+          "end": 22009.199999809265,
+          "duration": 12.699999809265137,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 22148,
+          "end": 22160.39999985695,
+          "duration": 12.399999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 22294.89999985695,
+          "end": 22307.39999985695,
+          "duration": 12.5,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 22451.89999985695,
+          "end": 22464.799999952316,
+          "duration": 12.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 22615.39999985695,
+          "end": 22626.699999809265,
+          "duration": 11.299999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 22772.699999809265,
+          "end": 22784.39999985695,
+          "duration": 11.700000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 22923.599999904633,
+          "end": 22935.89999985695,
+          "duration": 12.299999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 23076.199999809265,
+          "end": 23088.199999809265,
+          "duration": 12,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 23237.299999952316,
+          "end": 23249.099999904633,
+          "duration": 11.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 23404.099999904633,
+          "end": 23416.099999904633,
+          "duration": 12,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 23571.699999809265,
+          "end": 23583.89999985695,
+          "duration": 12.200000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 23746.39999985695,
+          "end": 23759.5,
+          "duration": 13.100000143051147,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 23904.099999904633,
+          "end": 23916.89999985695,
+          "duration": 12.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 24073.39999985695,
+          "end": 24085.89999985695,
+          "duration": 12.5,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 24239.39999985695,
+          "end": 24251,
+          "duration": 11.600000143051147,
+          "error": null
+        },
+        {
+          "operation": "evaluate_apar_from_graph",
+          "layer": null,
+          "start": 24974.699999809265,
+          "end": 25392.199999809265,
+          "duration": 417.5,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 25080.599999904633,
+          "end": 25497.099999904633,
+          "duration": 416.5,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 25495.89999985695,
+          "end": 25519.89999985695,
+          "duration": 24,
+          "error": null
+        }
+      ],
+      "wasmIdentities": [
+        "17ccc167db394b5982fc6e39f6651320a824c0311c2ac7fafc5fa4d7b0b9c53d"
+      ],
+      "bounds": [
+        {
+          "class": "native-canvas",
+          "height": 480.171875,
+          "width": 659.671875
+        },
+        {
+          "class": "generated-svg",
+          "height": 594,
+          "width": 688.328125
+        }
+      ],
+      "port": "4190",
+      "errors": [],
+      "transfers": [
+        {
+          "url": "http://127.0.0.1:4190/assets/s223_wasm_bg-D8zOpJ6D.wasm",
+          "status": 200,
+          "encoding": "none",
+          "length": "37109406"
+        },
+        {
+          "url": "http://127.0.0.1:4190/assets/s223_wasm_bg-D8zOpJ6D.wasm",
+          "status": 200,
+          "encoding": "none",
+          "length": "37109406"
+        }
+      ],
+      "host": {
+        "loadBefore": [
+          58.45947265625,
+          85.63916015625,
+          74.07958984375
+        ],
+        "loadAfter": [
+          58.1474609375,
+          83.18115234375,
+          73.51513671875
+        ],
+        "cpuCount": 14
+      }
+    },
+    "baseline-1": {
+      "milestones": {
+        "model": 691.5,
+        "checks": 3900.2999999523163,
+        "hmi": 9237.700000047684,
+        "reading": 23348.5
+      },
+      "operations": [
+        {
+          "operation": "capabilities",
+          "layer": null,
+          "start": 299.60000014305115,
+          "end": 393.7000000476837,
+          "duration": 94.09999990463257,
+          "error": null
+        },
+        {
+          "operation": "equipment_catalog",
+          "layer": null,
+          "start": 299.60000014305115,
+          "end": 394.90000009536743,
+          "duration": 95.29999995231628,
+          "error": null
+        },
+        {
+          "operation": "control_catalog",
+          "layer": null,
+          "start": 299.60000014305115,
+          "end": 408.40000009536743,
+          "duration": 108.79999995231628,
+          "error": null
+        },
+        {
+          "operation": "editor_catalog",
+          "layer": null,
+          "start": 305.2999999523163,
+          "end": 421.40000009536743,
+          "duration": 116.10000014305115,
+          "error": null
+        },
+        {
+          "operation": "engine_entrypoints",
+          "layer": null,
+          "start": 305.40000009536743,
+          "end": 431.7999999523163,
+          "duration": 126.39999985694885,
+          "error": null
+        },
+        {
+          "operation": "migrate_project",
+          "layer": null,
+          "start": 416.2000000476837,
+          "end": 500.60000014305115,
+          "duration": 84.40000009536743,
+          "error": null
+        },
+        {
+          "operation": "editor_state",
+          "layer": null,
+          "start": 431.40000009536743,
+          "end": 599.1000001430511,
+          "duration": 167.70000004768372,
+          "error": null
+        },
+        {
+          "operation": "editor_state",
+          "layer": null,
+          "start": 508.2000000476837,
+          "end": 671.7999999523163,
+          "duration": 163.59999990463257,
+          "error": null
+        },
+        {
+          "operation": "compile_project",
+          "layer": null,
+          "start": 515.2000000476837,
+          "end": 3888.5,
+          "duration": 3373.2999999523163,
+          "error": null
+        },
+        {
+          "operation": "format_rdf",
+          "layer": null,
+          "start": 3896.7999999523163,
+          "end": 4004.7999999523163,
+          "duration": 108,
+          "error": null
+        },
+        {
+          "operation": "format_rdf",
+          "layer": null,
+          "start": 3899.5,
+          "end": 4010.100000143051,
+          "duration": 110.60000014305115,
+          "error": null
+        },
+        {
+          "operation": "format_rdf",
+          "layer": null,
+          "start": 3899.9000000953674,
+          "end": 4010.4000000953674,
+          "duration": 110.5,
+          "error": null
+        },
+        {
+          "operation": "migrate_project",
+          "layer": null,
+          "start": 3900.600000143051,
+          "end": 4037.7000000476837,
+          "duration": 137.09999990463257,
+          "error": null
+        },
+        {
+          "operation": "generate_workspace_layers",
+          "layer": null,
+          "start": 3913.7000000476837,
+          "end": 9167.900000095367,
+          "duration": 5254.200000047684,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 9238.400000095367,
+          "end": 9272.600000143051,
+          "duration": 34.200000047683716,
+          "error": null
+        },
+        {
+          "operation": "simulation_inputs",
+          "layer": null,
+          "start": 9264.799999952316,
+          "end": 9514.5,
+          "duration": 249.70000004768372,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 9265.600000143051,
+          "end": 9524.600000143051,
+          "duration": 259,
+          "error": null
+        },
+        {
+          "operation": "simulate_from_graph",
+          "layer": null,
+          "start": 9514.799999952316,
+          "end": 22784.10000014305,
+          "duration": 13269.300000190735,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 9515.900000095367,
+          "end": 9534.799999952316,
+          "duration": 18.899999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14347.200000047684,
+          "end": 14358.900000095367,
+          "duration": 11.700000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14481,
+          "end": 14491.400000095367,
+          "duration": 10.400000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14603.900000095367,
+          "end": 14613.600000143051,
+          "duration": 9.700000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14731.200000047684,
+          "end": 14742,
+          "duration": 10.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14862.299999952316,
+          "end": 14872.200000047684,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14990.299999952316,
+          "end": 15000.100000143051,
+          "duration": 9.800000190734863,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15120.799999952316,
+          "end": 15130.700000047684,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15248.5,
+          "end": 15258.600000143051,
+          "duration": 10.100000143051147,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15382.799999952316,
+          "end": 15392.900000095367,
+          "duration": 10.100000143051147,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15511.600000143051,
+          "end": 15521.5,
+          "duration": 9.899999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15639.900000095367,
+          "end": 15649.900000095367,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15768.700000047684,
+          "end": 15779,
+          "duration": 10.299999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15897.5,
+          "end": 15907.799999952316,
+          "duration": 10.299999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16026.5,
+          "end": 16036.299999952316,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16154.100000143051,
+          "end": 16163.700000047684,
+          "duration": 9.599999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16279.100000143051,
+          "end": 16289.100000143051,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16400.5,
+          "end": 16410.200000047684,
+          "duration": 9.700000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16520.400000095367,
+          "end": 16530.299999952316,
+          "duration": 9.899999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16641,
+          "end": 16650.900000095367,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16762.5,
+          "end": 16772.400000095367,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16885.299999952316,
+          "end": 16895.200000047684,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17008.200000047684,
+          "end": 17017.900000095367,
+          "duration": 9.700000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17130.700000047684,
+          "end": 17140.60000014305,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17254.900000095367,
+          "end": 17264.900000095367,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17379.799999952316,
+          "end": 17390,
+          "duration": 10.200000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17501.10000014305,
+          "end": 17510.700000047684,
+          "duration": 9.599999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17621.400000095367,
+          "end": 17631.10000014305,
+          "duration": 9.700000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17743.10000014305,
+          "end": 17752.799999952316,
+          "duration": 9.699999809265137,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17866.799999952316,
+          "end": 17876.60000014305,
+          "duration": 9.800000190734863,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17994,
+          "end": 18003.900000095367,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18117.900000095367,
+          "end": 18128,
+          "duration": 10.099999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18243.400000095367,
+          "end": 18253.299999952316,
+          "duration": 9.899999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18368.10000014305,
+          "end": 18378.60000014305,
+          "duration": 10.5,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18492.10000014305,
+          "end": 18501.900000095367,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18624.200000047684,
+          "end": 18636,
+          "duration": 11.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18749.400000095367,
+          "end": 18758.900000095367,
+          "duration": 9.5,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18872.200000047684,
+          "end": 18882.10000014305,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18993.10000014305,
+          "end": 19002.900000095367,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19116.799999952316,
+          "end": 19127,
+          "duration": 10.200000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19239.200000047684,
+          "end": 19249,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19360.200000047684,
+          "end": 19370.200000047684,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19480.900000095367,
+          "end": 19491.299999952316,
+          "duration": 10.399999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19605.60000014305,
+          "end": 19615.299999952316,
+          "duration": 9.699999809265137,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19726.10000014305,
+          "end": 19735.900000095367,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19845.200000047684,
+          "end": 19855,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19966.400000095367,
+          "end": 19976.299999952316,
+          "duration": 9.899999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20086.5,
+          "end": 20096.5,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20208,
+          "end": 20218,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20329.5,
+          "end": 20339.5,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20450.60000014305,
+          "end": 20460.60000014305,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20571.400000095367,
+          "end": 20581,
+          "duration": 9.599999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20692.900000095367,
+          "end": 20702.900000095367,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20814.700000047684,
+          "end": 20825.10000014305,
+          "duration": 10.400000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20940.799999952316,
+          "end": 20950.700000047684,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21065.10000014305,
+          "end": 21074.900000095367,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21191.700000047684,
+          "end": 21201.299999952316,
+          "duration": 9.599999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21316.200000047684,
+          "end": 21326.200000047684,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21442.200000047684,
+          "end": 21452.10000014305,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21570.799999952316,
+          "end": 21580.60000014305,
+          "duration": 9.800000190734863,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21695.900000095367,
+          "end": 21705.700000047684,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21819,
+          "end": 21829,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21944.400000095367,
+          "end": 21954.400000095367,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 22069.10000014305,
+          "end": 22079,
+          "duration": 9.899999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 22194.799999952316,
+          "end": 22204.5,
+          "duration": 9.700000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 22322,
+          "end": 22332.400000095367,
+          "duration": 10.400000095367432,
+          "error": null
+        },
+        {
+          "operation": "evaluate_apar_from_graph",
+          "layer": null,
+          "start": 22908,
+          "end": 23236.10000014305,
+          "duration": 328.10000014305115,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 22993.200000047684,
+          "end": 23321.400000095367,
+          "duration": 328.2000000476837,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 23320.10000014305,
+          "end": 23340.299999952316,
+          "duration": 20.199999809265137,
+          "error": null
+        }
+      ],
+      "wasmIdentities": [
+        "17ccc167db394b5982fc6e39f6651320a824c0311c2ac7fafc5fa4d7b0b9c53d"
+      ],
+      "bounds": [
+        {
+          "class": "native-canvas",
+          "height": 480.171875,
+          "width": 659.671875
+        },
+        {
+          "class": "generated-svg",
+          "height": 594,
+          "width": 688.328125
+        }
+      ],
+      "layoutEdit": {
+        "elapsedMs": 17425.89999985695,
+        "operations": [
+          {
+            "operation": "editor_operation",
+            "layer": null,
+            "start": 23665.700000047684,
+            "end": 25871.200000047684,
+            "duration": 2205.5,
+            "error": null
+          },
+          {
+            "operation": "compile_project",
+            "layer": null,
+            "start": 25900.400000095367,
+            "end": 26895,
+            "duration": 994.5999999046326,
+            "error": null
+          },
+          {
+            "operation": "editor_state",
+            "layer": null,
+            "start": 25913.200000047684,
+            "end": 27028.700000047684,
+            "duration": 1115.5,
+            "error": null
+          },
+          {
+            "operation": "editor_state",
+            "layer": null,
+            "start": 26918.400000095367,
+            "end": 27161,
+            "duration": 242.59999990463257,
+            "error": null
+          },
+          {
+            "operation": "format_rdf",
+            "layer": null,
+            "start": 26919.10000014305,
+            "end": 27271.200000047684,
+            "duration": 352.09999990463257,
+            "error": null
+          },
+          {
+            "operation": "format_rdf",
+            "layer": null,
+            "start": 26934.700000047684,
+            "end": 27304.200000047684,
+            "duration": 369.5,
+            "error": null
+          },
+          {
+            "operation": "format_rdf",
+            "layer": null,
+            "start": 26937.400000095367,
+            "end": 27312.5,
+            "duration": 375.09999990463257,
+            "error": null
+          },
+          {
+            "operation": "generate_workspace_layers",
+            "layer": null,
+            "start": 26938.299999952316,
+            "end": 29883.799999952316,
+            "duration": 2945.5,
+            "error": null
+          },
+          {
+            "operation": "lineage",
+            "layer": null,
+            "start": 29947.10000014305,
+            "end": 30072.900000095367,
+            "duration": 125.79999995231628,
+            "error": null
+          },
+          {
+            "operation": "render_operator",
+            "layer": null,
+            "start": 30043.700000047684,
+            "end": 30073.200000047684,
+            "duration": 29.5,
+            "error": null
+          },
+          {
+            "operation": "simulation_inputs",
+            "layer": null,
+            "start": 30071,
+            "end": 30318.200000047684,
+            "duration": 247.20000004768372,
+            "error": null
+          },
+          {
+            "operation": "simulate_from_graph",
+            "layer": null,
+            "start": 30318.299999952316,
+            "end": 40837.10000014305,
+            "duration": 10518.800000190735,
+            "error": null
+          },
+          {
+            "operation": "render_operator",
+            "layer": null,
+            "start": 30407.5,
+            "end": 30426.799999952316,
+            "duration": 19.299999952316284,
+            "error": null
+          },
+          {
+            "operation": "lineage",
+            "layer": null,
+            "start": 40885.299999952316,
+            "end": 41074.700000047684,
+            "duration": 189.40000009536743,
+            "error": null
+          },
+          {
+            "operation": "evaluate_apar_from_graph",
+            "layer": null,
+            "start": 40984.200000047684
+          },
+          {
+            "operation": "render_operator",
+            "layer": null,
+            "start": 41067.40000009537
+          }
+        ],
+        "physicalRuns": 1
+      },
+      "port": "4190",
+      "errors": [],
+      "transfers": [
+        {
+          "url": "http://127.0.0.1:4190/assets/s223_wasm_bg-D8zOpJ6D.wasm",
+          "status": 200,
+          "encoding": "none",
+          "length": "37109406"
+        },
+        {
+          "url": "http://127.0.0.1:4190/assets/s223_wasm_bg-D8zOpJ6D.wasm",
+          "status": 200,
+          "encoding": "none",
+          "length": "37109406"
+        }
+      ],
+      "host": {
+        "loadBefore": [
+          149.158203125,
+          100.61474609375,
+          76.50244140625
+        ],
+        "loadAfter": [
+          116.54443359375,
+          98.63134765625,
+          76.90185546875
+        ],
+        "cpuCount": 14
+      }
+    },
+    "candidate-2": {
+      "milestones": {
+        "model": 525.3000001907349,
+        "checks": 3792.600000143051,
+        "hmi": 8368.800000190735,
+        "reading": 24274.700000047684
+      },
+      "operations": [
+        {
+          "operation": "capabilities",
+          "layer": null,
+          "start": 147.90000009536743,
+          "end": 232.70000004768372,
+          "duration": 84.79999995231628,
+          "error": null
+        },
+        {
+          "operation": "equipment_catalog",
+          "layer": null,
+          "start": 148,
+          "end": 233.80000019073486,
+          "duration": 85.80000019073486,
+          "error": null
+        },
+        {
+          "operation": "control_catalog",
+          "layer": null,
+          "start": 148,
+          "end": 247.10000014305115,
+          "duration": 99.10000014305115,
+          "error": null
+        },
+        {
+          "operation": "editor_catalog",
+          "layer": null,
+          "start": 153.5,
+          "end": 261.60000014305115,
+          "duration": 108.10000014305115,
+          "error": null
+        },
+        {
+          "operation": "engine_entrypoints",
+          "layer": null,
+          "start": 153.5,
+          "end": 272.10000014305115,
+          "duration": 118.60000014305115,
+          "error": null
+        },
+        {
+          "operation": "migrate_project",
+          "layer": null,
+          "start": 255,
+          "end": 335.40000009536743,
+          "duration": 80.40000009536743,
+          "error": null
+        },
+        {
+          "operation": "editor_state",
+          "layer": null,
+          "start": 271.7000000476837,
+          "end": 430.2000000476837,
+          "duration": 158.5,
+          "error": null
+        },
+        {
+          "operation": "editor_state",
+          "layer": null,
+          "start": 342.90000009536743,
+          "end": 505.10000014305115,
+          "duration": 162.20000004768372,
+          "error": null
+        },
+        {
+          "operation": "compile_project",
+          "layer": null,
+          "start": 349.80000019073486,
+          "end": 3780.7000000476837,
+          "duration": 3430.899999856949,
+          "error": null
+        },
+        {
+          "operation": "format_rdf",
+          "layer": null,
+          "start": 3789.100000143051,
+          "end": 3902.2000000476837,
+          "duration": 113.09999990463257,
+          "error": null
+        },
+        {
+          "operation": "format_rdf",
+          "layer": null,
+          "start": 3792,
+          "end": 3907.9000000953674,
+          "duration": 115.90000009536743,
+          "error": null
+        },
+        {
+          "operation": "format_rdf",
+          "layer": null,
+          "start": 3792.300000190735,
+          "end": 3908.300000190735,
+          "duration": 116,
+          "error": null
+        },
+        {
+          "operation": "migrate_project",
+          "layer": null,
+          "start": 3792.9000000953674,
+          "end": 3937.2000000476837,
+          "duration": 144.29999995231628,
+          "error": null
+        },
+        {
+          "operation": "generate_workspace_layer",
+          "layer": "hmi",
+          "start": 3806.300000190735,
+          "end": 8293.5,
+          "duration": 4487.199999809265,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 8369.5,
+          "end": 8411.5,
+          "duration": 42,
+          "error": null
+        },
+        {
+          "operation": "simulation_inputs",
+          "layer": null,
+          "start": 8401.300000190735,
+          "end": 8673.900000095367,
+          "duration": 272.59999990463257,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 8402.5,
+          "end": 8684.300000190735,
+          "duration": 281.80000019073486,
+          "error": null
+        },
+        {
+          "operation": "simulate_from_graph",
+          "layer": null,
+          "start": 8674.300000190735,
+          "end": 23673.400000095367,
+          "duration": 14999.099999904633,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 8675.400000095367,
+          "end": 8695,
+          "duration": 19.59999990463257,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14137.300000190735,
+          "end": 14149.600000143051,
+          "duration": 12.299999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14290.300000190735,
+          "end": 14301.100000143051,
+          "duration": 10.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14447.600000143051,
+          "end": 14459.100000143051,
+          "duration": 11.5,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14605.600000143051,
+          "end": 14618.5,
+          "duration": 12.899999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14758.700000047684,
+          "end": 14770,
+          "duration": 11.299999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14907.700000047684,
+          "end": 14919.700000047684,
+          "duration": 12,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15062.400000095367,
+          "end": 15073.400000095367,
+          "duration": 11,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15209.200000047684,
+          "end": 15220.400000095367,
+          "duration": 11.200000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15352.800000190735,
+          "end": 15363.600000143051,
+          "duration": 10.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15502.300000190735,
+          "end": 15512.700000047684,
+          "duration": 10.399999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15649.300000190735,
+          "end": 15659.800000190735,
+          "duration": 10.5,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15795.800000190735,
+          "end": 15806.900000095367,
+          "duration": 11.099999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15959.100000143051,
+          "end": 15975.100000143051,
+          "duration": 16,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16120.200000047684,
+          "end": 16130.800000190735,
+          "duration": 10.600000143051147,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16274.700000047684,
+          "end": 16286.5,
+          "duration": 11.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16444.60000014305,
+          "end": 16455.900000095367,
+          "duration": 11.299999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16594,
+          "end": 16606.10000014305,
+          "duration": 12.100000143051147,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16745.300000190735,
+          "end": 16755.300000190735,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16893.800000190735,
+          "end": 16906.300000190735,
+          "duration": 12.5,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17042.700000047684,
+          "end": 17055.200000047684,
+          "duration": 12.5,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17201.300000190735,
+          "end": 17213,
+          "duration": 11.699999809265137,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17346.400000095367,
+          "end": 17357.400000095367,
+          "duration": 11,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17487.900000095367,
+          "end": 17498.5,
+          "duration": 10.599999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17630.800000190735,
+          "end": 17641.10000014305,
+          "duration": 10.299999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17769.800000190735,
+          "end": 17780.400000095367,
+          "duration": 10.599999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17923.300000190735,
+          "end": 17936,
+          "duration": 12.699999809265137,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18065.800000190735,
+          "end": 18076.300000190735,
+          "duration": 10.5,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18204.5,
+          "end": 18215.800000190735,
+          "duration": 11.300000190734863,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18342.200000047684,
+          "end": 18352.700000047684,
+          "duration": 10.5,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18480.200000047684,
+          "end": 18490.200000047684,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18616.10000014305,
+          "end": 18626.700000047684,
+          "duration": 10.599999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18756.5,
+          "end": 18768.900000095367,
+          "duration": 12.400000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18897.60000014305,
+          "end": 18908.400000095367,
+          "duration": 10.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19032.5,
+          "end": 19042.300000190735,
+          "duration": 9.800000190734863,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19160.900000095367,
+          "end": 19171,
+          "duration": 10.099999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19289.5,
+          "end": 19299.300000190735,
+          "duration": 9.800000190734863,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19415.300000190735,
+          "end": 19425.900000095367,
+          "duration": 10.599999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19548.800000190735,
+          "end": 19559,
+          "duration": 10.199999809265137,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19683,
+          "end": 19693.10000014305,
+          "duration": 10.100000143051147,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19818.5,
+          "end": 19828.5,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19951.400000095367,
+          "end": 19961,
+          "duration": 9.599999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20086,
+          "end": 20095.60000014305,
+          "duration": 9.600000143051147,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20217.900000095367,
+          "end": 20227.800000190735,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20347.900000095367,
+          "end": 20357.900000095367,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20480.800000190735,
+          "end": 20491,
+          "duration": 10.199999809265137,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20614.400000095367,
+          "end": 20624.200000047684,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20748.700000047684,
+          "end": 20758.5,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20880.300000190735,
+          "end": 20890.400000095367,
+          "duration": 10.099999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21011.400000095367,
+          "end": 21022,
+          "duration": 10.599999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21139.800000190735,
+          "end": 21149.60000014305,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21266.800000190735,
+          "end": 21277.5,
+          "duration": 10.699999809265137,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21396.800000190735,
+          "end": 21407.300000190735,
+          "duration": 10.5,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21532.5,
+          "end": 21543,
+          "duration": 10.5,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21664.300000190735,
+          "end": 21674.300000190735,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21796.800000190735,
+          "end": 21807.10000014305,
+          "duration": 10.299999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21928.900000095367,
+          "end": 21939.200000047684,
+          "duration": 10.299999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 22061.5,
+          "end": 22071.60000014305,
+          "duration": 10.100000143051147,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 22193.700000047684,
+          "end": 22203.5,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 22334.900000095367,
+          "end": 22344.900000095367,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 22477.400000095367,
+          "end": 22487.300000190735,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 22609.60000014305,
+          "end": 22619.5,
+          "duration": 9.899999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 22744.300000190735,
+          "end": 22755,
+          "duration": 10.699999809265137,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 22880.60000014305,
+          "end": 22891,
+          "duration": 10.399999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 23020.900000095367,
+          "end": 23032.200000047684,
+          "duration": 11.299999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 23161.300000190735,
+          "end": 23172.200000047684,
+          "duration": 10.899999856948853,
+          "error": null
+        },
+        {
+          "operation": "evaluate_apar_from_graph",
+          "layer": null,
+          "start": 23802.900000095367,
+          "end": 24154,
+          "duration": 351.09999990463257,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 23900.10000014305,
+          "end": 24246.10000014305,
+          "duration": 346,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 24244.800000190735,
+          "end": 24265.700000047684,
+          "duration": 20.899999856948853,
+          "error": null
+        }
+      ],
+      "wasmIdentities": [
+        "795006430b083e8e45b7a3446d5d957f8815a8e6995f4e640962f23be92fa381"
+      ],
+      "bounds": [
+        {
+          "class": "native-canvas",
+          "height": 480.171875,
+          "width": 659.671875
+        },
+        {
+          "class": "generated-svg",
+          "height": 594,
+          "width": 688.328125
+        }
+      ],
+      "port": "4191",
+      "errors": [],
+      "transfers": [
+        {
+          "url": "http://127.0.0.1:4191/assets/s223_wasm_bg-DuGO0TVA.wasm",
+          "status": 200,
+          "encoding": "none",
+          "length": "37150888"
+        },
+        {
+          "url": "http://127.0.0.1:4191/assets/s223_wasm_bg-DuGO0TVA.wasm",
+          "status": 200,
+          "encoding": "none",
+          "length": "37150888"
+        }
+      ],
+      "host": {
+        "loadBefore": [
+          74.9306640625,
+          90.6962890625,
+          75.45751953125
+        ],
+        "loadAfter": [
+          58.45947265625,
+          85.63916015625,
+          74.07958984375
+        ],
+        "cpuCount": 14
+      }
+    },
+    "candidate-3": {
+      "milestones": {
+        "model": 561.5999999046326,
+        "checks": 4002.2000000476837,
+        "hmi": 8261.900000095367,
+        "reading": 22711.299999952316
+      },
+      "operations": [
+        {
+          "operation": "capabilities",
+          "layer": null,
+          "start": 150.90000009536743,
+          "end": 244.09999990463257,
+          "duration": 93.19999980926514,
+          "error": null
+        },
+        {
+          "operation": "equipment_catalog",
+          "layer": null,
+          "start": 150.90000009536743,
+          "end": 245.40000009536743,
+          "duration": 94.5,
+          "error": null
+        },
+        {
+          "operation": "control_catalog",
+          "layer": null,
+          "start": 151,
+          "end": 260.90000009536743,
+          "duration": 109.90000009536743,
+          "error": null
+        },
+        {
+          "operation": "editor_catalog",
+          "layer": null,
+          "start": 157,
+          "end": 276.2999999523163,
+          "duration": 119.29999995231628,
+          "error": null
+        },
+        {
+          "operation": "engine_entrypoints",
+          "layer": null,
+          "start": 157,
+          "end": 288.2999999523163,
+          "duration": 131.29999995231628,
+          "error": null
+        },
+        {
+          "operation": "migrate_project",
+          "layer": null,
+          "start": 270,
+          "end": 359.5,
+          "duration": 89.5,
+          "error": null
+        },
+        {
+          "operation": "editor_state",
+          "layer": null,
+          "start": 287.59999990463257,
+          "end": 461,
+          "duration": 173.40000009536743,
+          "error": null
+        },
+        {
+          "operation": "editor_state",
+          "layer": null,
+          "start": 367.90000009536743,
+          "end": 541.0999999046326,
+          "duration": 173.19999980926514,
+          "error": null
+        },
+        {
+          "operation": "compile_project",
+          "layer": null,
+          "start": 375.90000009536743,
+          "end": 3990.9000000953674,
+          "duration": 3615,
+          "error": null
+        },
+        {
+          "operation": "format_rdf",
+          "layer": null,
+          "start": 3998.9000000953674,
+          "end": 4113.400000095367,
+          "duration": 114.5,
+          "error": null
+        },
+        {
+          "operation": "format_rdf",
+          "layer": null,
+          "start": 4001.5999999046326,
+          "end": 4119.599999904633,
+          "duration": 118,
+          "error": null
+        },
+        {
+          "operation": "format_rdf",
+          "layer": null,
+          "start": 4001.9000000953674,
+          "end": 4120,
+          "duration": 118.09999990463257,
+          "error": null
+        },
+        {
+          "operation": "migrate_project",
+          "layer": null,
+          "start": 4002.5,
+          "end": 4148.200000047684,
+          "duration": 145.70000004768372,
+          "error": null
+        },
+        {
+          "operation": "generate_workspace_layer",
+          "layer": "hmi",
+          "start": 4017.4000000953674,
+          "end": 8198,
+          "duration": 4180.599999904633,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 8262.599999904633,
+          "end": 8295.900000095367,
+          "duration": 33.30000019073486,
+          "error": null
+        },
+        {
+          "operation": "simulation_inputs",
+          "layer": null,
+          "start": 8288,
+          "end": 8532.599999904633,
+          "duration": 244.59999990463257,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 8288.900000095367,
+          "end": 8543,
+          "duration": 254.09999990463257,
+          "error": null
+        },
+        {
+          "operation": "simulate_from_graph",
+          "layer": null,
+          "start": 8532.900000095367,
+          "end": 22148.700000047684,
+          "duration": 13615.799999952316,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 8534.599999904633,
+          "end": 8553.5,
+          "duration": 18.90000009536743,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 13471.700000047684,
+          "end": 13482.400000095367,
+          "duration": 10.700000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 13608.099999904633,
+          "end": 13617.799999952316,
+          "duration": 9.700000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 13733.5,
+          "end": 13743.299999952316,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 13864,
+          "end": 13873.799999952316,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 13995.299999952316,
+          "end": 14005.200000047684,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14126.599999904633,
+          "end": 14136.5,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14259.5,
+          "end": 14269.200000047684,
+          "duration": 9.700000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14390.900000095367,
+          "end": 14400.599999904633,
+          "duration": 9.699999809265137,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14522.299999952316,
+          "end": 14532.299999952316,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14654,
+          "end": 14663.799999952316,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14785.400000095367,
+          "end": 14795.400000095367,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14918.200000047684,
+          "end": 14927.799999952316,
+          "duration": 9.599999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15050.299999952316,
+          "end": 15060,
+          "duration": 9.700000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15182.299999952316,
+          "end": 15192.200000047684,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15311.799999952316,
+          "end": 15321.700000047684,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15438.700000047684,
+          "end": 15448.599999904633,
+          "duration": 9.899999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15566.099999904633,
+          "end": 15575.900000095367,
+          "duration": 9.800000190734863,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15690.299999952316,
+          "end": 15700.200000047684,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15815.400000095367,
+          "end": 15825.099999904633,
+          "duration": 9.699999809265137,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15942,
+          "end": 15952,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16071.299999952316,
+          "end": 16081.299999952316,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16202.400000095367,
+          "end": 16212.299999952316,
+          "duration": 9.899999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16328.900000095367,
+          "end": 16339,
+          "duration": 10.099999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16453.400000095367,
+          "end": 16463,
+          "duration": 9.599999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16576.900000095367,
+          "end": 16586.400000095367,
+          "duration": 9.5,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16700.599999904633,
+          "end": 16710.400000095367,
+          "duration": 9.800000190734863,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16822.299999952316,
+          "end": 16832.5,
+          "duration": 10.200000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16950.799999952316,
+          "end": 16960.599999904633,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17075.5,
+          "end": 17085.099999904633,
+          "duration": 9.599999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17200.799999952316,
+          "end": 17210.599999904633,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17326,
+          "end": 17335.799999952316,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17452.099999904633,
+          "end": 17462.099999904633,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17576.599999904633,
+          "end": 17586.299999952316,
+          "duration": 9.700000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17700.599999904633,
+          "end": 17710.5,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17828.400000095367,
+          "end": 17838.900000095367,
+          "duration": 10.5,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17954.099999904633,
+          "end": 17963.700000047684,
+          "duration": 9.600000143051147,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18080.400000095367,
+          "end": 18090.200000047684,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18205.5,
+          "end": 18215.299999952316,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18329.700000047684,
+          "end": 18339.700000047684,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18453.799999952316,
+          "end": 18463.799999952316,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18577.5,
+          "end": 18587.400000095367,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18698.900000095367,
+          "end": 18708.599999904633,
+          "duration": 9.699999809265137,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18819.700000047684,
+          "end": 18829.900000095367,
+          "duration": 10.200000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18942.799999952316,
+          "end": 18952.599999904633,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19065,
+          "end": 19075,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19188.799999952316,
+          "end": 19203.200000047684,
+          "duration": 14.400000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19326.200000047684,
+          "end": 19336,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19451.700000047684,
+          "end": 19461.700000047684,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19591.400000095367,
+          "end": 19601.200000047684,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19718.599999904633,
+          "end": 19728.5,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19857.700000047684,
+          "end": 19867.700000047684,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19983.099999904633,
+          "end": 19993.099999904633,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20106.200000047684,
+          "end": 20116,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20231,
+          "end": 20240.700000047684,
+          "duration": 9.700000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20360.099999904633,
+          "end": 20370,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20492.5,
+          "end": 20502.299999952316,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20634.400000095367,
+          "end": 20646,
+          "duration": 11.599999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20765.200000047684,
+          "end": 20775.200000047684,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20895.400000095367,
+          "end": 20905.799999952316,
+          "duration": 10.399999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21025.799999952316,
+          "end": 21035.299999952316,
+          "duration": 9.5,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21154.200000047684,
+          "end": 21163.700000047684,
+          "duration": 9.5,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21281.200000047684,
+          "end": 21291.200000047684,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21410.099999904633,
+          "end": 21419.5,
+          "duration": 9.400000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21540.400000095367,
+          "end": 21550.799999952316,
+          "duration": 10.399999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21668.299999952316,
+          "end": 21678.099999904633,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "evaluate_apar_from_graph",
+          "layer": null,
+          "start": 22278,
+          "end": 22595,
+          "duration": 317,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 22365.700000047684,
+          "end": 22683.400000095367,
+          "duration": 317.7000000476837,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 22682.299999952316,
+          "end": 22702.799999952316,
+          "duration": 20.5,
+          "error": null
+        }
+      ],
+      "wasmIdentities": [
+        "795006430b083e8e45b7a3446d5d957f8815a8e6995f4e640962f23be92fa381"
+      ],
+      "bounds": [
+        {
+          "class": "native-canvas",
+          "height": 480.171875,
+          "width": 659.671875
+        },
+        {
+          "class": "generated-svg",
+          "height": 594,
+          "width": 688.328125
+        }
+      ],
+      "port": "4191",
+      "errors": [],
+      "transfers": [
+        {
+          "url": "http://127.0.0.1:4191/assets/s223_wasm_bg-DuGO0TVA.wasm",
+          "status": 200,
+          "encoding": "none",
+          "length": "37150888"
+        },
+        {
+          "url": "http://127.0.0.1:4191/assets/s223_wasm_bg-DuGO0TVA.wasm",
+          "status": 200,
+          "encoding": "none",
+          "length": "37150888"
+        }
+      ],
+      "host": {
+        "loadBefore": [
+          58.1474609375,
+          83.18115234375,
+          73.51513671875
+        ],
+        "loadAfter": [
+          70.9521484375,
+          84.1015625,
+          74.12109375
+        ],
+        "cpuCount": 14
+      }
+    },
+    "candidate-1": {
+      "milestones": {
+        "model": 551.7999999523163,
+        "checks": 3857.7999999523163,
+        "hmi": 7889.099999904633,
+        "reading": 22560.5
+      },
+      "operations": [
+        {
+          "operation": "capabilities",
+          "layer": null,
+          "start": 145.09999990463257,
+          "end": 247.59999990463257,
+          "duration": 102.5,
+          "error": null
+        },
+        {
+          "operation": "equipment_catalog",
+          "layer": null,
+          "start": 145.09999990463257,
+          "end": 248.90000009536743,
+          "duration": 103.80000019073486,
+          "error": null
+        },
+        {
+          "operation": "control_catalog",
+          "layer": null,
+          "start": 145.09999990463257,
+          "end": 262.90000009536743,
+          "duration": 117.80000019073486,
+          "error": null
+        },
+        {
+          "operation": "editor_catalog",
+          "layer": null,
+          "start": 151.29999995231628,
+          "end": 275.7999999523163,
+          "duration": 124.5,
+          "error": null
+        },
+        {
+          "operation": "engine_entrypoints",
+          "layer": null,
+          "start": 151.29999995231628,
+          "end": 286.7999999523163,
+          "duration": 135.5,
+          "error": null
+        },
+        {
+          "operation": "migrate_project",
+          "layer": null,
+          "start": 270.90000009536743,
+          "end": 361.90000009536743,
+          "duration": 91,
+          "error": null
+        },
+        {
+          "operation": "editor_state",
+          "layer": null,
+          "start": 285.7999999523163,
+          "end": 456.90000009536743,
+          "duration": 171.10000014305115,
+          "error": null
+        },
+        {
+          "operation": "editor_state",
+          "layer": null,
+          "start": 369.40000009536743,
+          "end": 531.2000000476837,
+          "duration": 161.79999995231628,
+          "error": null
+        },
+        {
+          "operation": "compile_project",
+          "layer": null,
+          "start": 376.2000000476837,
+          "end": 3845.9000000953674,
+          "duration": 3469.7000000476837,
+          "error": null
+        },
+        {
+          "operation": "format_rdf",
+          "layer": null,
+          "start": 3854.4000000953674,
+          "end": 3961.7999999523163,
+          "duration": 107.39999985694885,
+          "error": null
+        },
+        {
+          "operation": "format_rdf",
+          "layer": null,
+          "start": 3857.0999999046326,
+          "end": 3967.4000000953674,
+          "duration": 110.30000019073486,
+          "error": null
+        },
+        {
+          "operation": "format_rdf",
+          "layer": null,
+          "start": 3857.5,
+          "end": 3967.7000000476837,
+          "duration": 110.20000004768372,
+          "error": null
+        },
+        {
+          "operation": "migrate_project",
+          "layer": null,
+          "start": 3858.2000000476837,
+          "end": 3994.7999999523163,
+          "duration": 136.59999990463257,
+          "error": null
+        },
+        {
+          "operation": "generate_workspace_layer",
+          "layer": "hmi",
+          "start": 3871,
+          "end": 7825,
+          "duration": 3954,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 7889.799999952316,
+          "end": 7922.200000047684,
+          "duration": 32.40000009536743,
+          "error": null
+        },
+        {
+          "operation": "simulation_inputs",
+          "layer": null,
+          "start": 7914.099999904633,
+          "end": 8169.599999904633,
+          "duration": 255.5,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 7915,
+          "end": 8179.599999904633,
+          "duration": 264.59999990463257,
+          "error": null
+        },
+        {
+          "operation": "simulate_from_graph",
+          "layer": null,
+          "start": 8169.900000095367,
+          "end": 21979,
+          "duration": 13809.099999904633,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 8171.200000047684,
+          "end": 8189.799999952316,
+          "duration": 18.59999990463257,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 13154.299999952316,
+          "end": 13164.400000095367,
+          "duration": 10.100000143051147,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 13294.299999952316,
+          "end": 13304.299999952316,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 13427.599999904633,
+          "end": 13437.900000095367,
+          "duration": 10.300000190734863,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 13559.400000095367,
+          "end": 13569.400000095367,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 13694.400000095367,
+          "end": 13704.700000047684,
+          "duration": 10.299999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 13827.700000047684,
+          "end": 13838.099999904633,
+          "duration": 10.399999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 13962.799999952316,
+          "end": 13972.799999952316,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14102.599999904633,
+          "end": 14112.400000095367,
+          "duration": 9.800000190734863,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14233.799999952316,
+          "end": 14243.900000095367,
+          "duration": 10.100000143051147,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14365.400000095367,
+          "end": 14375.400000095367,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14499.299999952316,
+          "end": 14509.200000047684,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14637.5,
+          "end": 14647.5,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14770.799999952316,
+          "end": 14780.599999904633,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 14905.700000047684,
+          "end": 14915.5,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15038.799999952316,
+          "end": 15048.900000095367,
+          "duration": 10.100000143051147,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15172.700000047684,
+          "end": 15182.700000047684,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15302.900000095367,
+          "end": 15312.700000047684,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15432,
+          "end": 15442,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15557.799999952316,
+          "end": 15567.900000095367,
+          "duration": 10.100000143051147,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15688,
+          "end": 15698,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15816.700000047684,
+          "end": 15826.799999952316,
+          "duration": 10.099999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 15941,
+          "end": 15951.200000047684,
+          "duration": 10.200000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16068.700000047684,
+          "end": 16078.700000047684,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16198.200000047684,
+          "end": 16208.200000047684,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16325,
+          "end": 16335.200000047684,
+          "duration": 10.200000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16450.700000047684,
+          "end": 16461.099999904633,
+          "duration": 10.399999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16580.799999952316,
+          "end": 16590.700000047684,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16711.5,
+          "end": 16721.400000095367,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16841.799999952316,
+          "end": 16851.900000095367,
+          "duration": 10.100000143051147,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 16971.799999952316,
+          "end": 16982.700000047684,
+          "duration": 10.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17104.5,
+          "end": 17114.400000095367,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17234.400000095367,
+          "end": 17244.400000095367,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17360.700000047684,
+          "end": 17370.700000047684,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17489.799999952316,
+          "end": 17499.799999952316,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17614.900000095367,
+          "end": 17624.799999952316,
+          "duration": 9.899999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17745.400000095367,
+          "end": 17755.700000047684,
+          "duration": 10.299999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 17879.900000095367,
+          "end": 17889.700000047684,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18005.200000047684,
+          "end": 18014.900000095367,
+          "duration": 9.700000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18132.200000047684,
+          "end": 18141.900000095367,
+          "duration": 9.700000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18257.5,
+          "end": 18267.5,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18384.900000095367,
+          "end": 18394.799999952316,
+          "duration": 9.899999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18511.299999952316,
+          "end": 18521.400000095367,
+          "duration": 10.100000143051147,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18640.200000047684,
+          "end": 18650.299999952316,
+          "duration": 10.099999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18770.099999904633,
+          "end": 18780.5,
+          "duration": 10.400000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 18897.599999904633,
+          "end": 18907.799999952316,
+          "duration": 10.200000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19025.599999904633,
+          "end": 19035.799999952316,
+          "duration": 10.200000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19153.099999904633,
+          "end": 19163.099999904633,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19281.200000047684,
+          "end": 19291.5,
+          "duration": 10.299999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19409.5,
+          "end": 19419.299999952316,
+          "duration": 9.799999952316284,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19538.400000095367,
+          "end": 19548.299999952316,
+          "duration": 9.899999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19663.099999904633,
+          "end": 19673,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19796.700000047684,
+          "end": 19806.700000047684,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 19924.200000047684,
+          "end": 19934.299999952316,
+          "duration": 10.099999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20052.099999904633,
+          "end": 20062.099999904633,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20180.599999904633,
+          "end": 20190.5,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20312.599999904633,
+          "end": 20322.700000047684,
+          "duration": 10.100000143051147,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20445.200000047684,
+          "end": 20455.400000095367,
+          "duration": 10.200000047683716,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20577.5,
+          "end": 20587.400000095367,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20710.299999952316,
+          "end": 20720.299999952316,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20842.700000047684,
+          "end": 20852.599999904633,
+          "duration": 9.899999856948853,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 20971.599999904633,
+          "end": 20981.5,
+          "duration": 9.900000095367432,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21102.299999952316,
+          "end": 21112.400000095367,
+          "duration": 10.100000143051147,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21234.799999952316,
+          "end": 21244.900000095367,
+          "duration": 10.100000143051147,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21364.900000095367,
+          "end": 21374.5,
+          "duration": 9.599999904632568,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 21494.099999904633,
+          "end": 21504.700000047684,
+          "duration": 10.600000143051147,
+          "error": null
+        },
+        {
+          "operation": "evaluate_apar_from_graph",
+          "layer": null,
+          "start": 22105.400000095367,
+          "end": 22445.200000047684,
+          "duration": 339.7999999523163,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 22194.599999904633,
+          "end": 22532.400000095367,
+          "duration": 337.80000019073486,
+          "error": null
+        },
+        {
+          "operation": "render_operator",
+          "layer": null,
+          "start": 22531.200000047684,
+          "end": 22551.799999952316,
+          "duration": 20.59999990463257,
+          "error": null
+        }
+      ],
+      "wasmIdentities": [
+        "795006430b083e8e45b7a3446d5d957f8815a8e6995f4e640962f23be92fa381"
+      ],
+      "bounds": [
+        {
+          "class": "native-canvas",
+          "height": 480.171875,
+          "width": 659.671875
+        },
+        {
+          "class": "generated-svg",
+          "height": 594,
+          "width": 688.328125
+        }
+      ],
+      "layoutEdit": {
+        "elapsedMs": 3615.5,
+        "operations": [
+          {
+            "operation": "editor_operation",
+            "layer": null,
+            "start": 22857.5,
+            "end": 23189.400000095367,
+            "duration": 331.90000009536743,
+            "error": null,
+            "presentationOnly": true
+          },
+          {
+            "operation": "compile_project",
+            "layer": null,
+            "start": 23218.200000047684,
+            "end": 24300.599999904633,
+            "duration": 1082.3999998569489,
+            "error": null
+          },
+          {
+            "operation": "editor_state",
+            "layer": null,
+            "start": 23229.5,
+            "end": 24439.400000095367,
+            "duration": 1209.9000000953674,
+            "error": null
+          },
+          {
+            "operation": "editor_state",
+            "layer": null,
+            "start": 24322.200000047684,
+            "end": 24576.799999952316,
+            "duration": 254.59999990463257,
+            "error": null
+          },
+          {
+            "operation": "format_rdf",
+            "layer": null,
+            "start": 24322.900000095367,
+            "end": 24679.5,
+            "duration": 356.59999990463257,
+            "error": null
+          },
+          {
+            "operation": "format_rdf",
+            "layer": null,
+            "start": 24340,
+            "end": 24715.099999904633,
+            "duration": 375.09999990463257,
+            "error": null
+          },
+          {
+            "operation": "format_rdf",
+            "layer": null,
+            "start": 24343,
+            "end": 24720.400000095367,
+            "duration": 377.40000009536743,
+            "error": null
+          },
+          {
+            "operation": "generate_workspace_layer",
+            "layer": "hmi",
+            "start": 24343.900000095367,
+            "end": 26200.299999952316,
+            "duration": 1856.3999998569489,
+            "error": null
+          },
+          {
+            "operation": "lineage",
+            "layer": null,
+            "start": 26239.900000095367,
+            "end": 26447.299999952316,
+            "duration": 207.39999985694885,
+            "error": null
+          },
+          {
+            "operation": "render_operator",
+            "layer": null,
+            "start": 26338.099999904633,
+            "end": 26447.700000047684,
+            "duration": 109.60000014305115,
+            "error": null
+          },
+          {
+            "operation": "evaluate_apar_from_graph",
+            "layer": null,
+            "start": 26444.200000047684
+          }
+        ],
+        "physicalRuns": 0
+      },
+      "undo": {
+        "operations": [
+          {
+            "operation": "render_operator",
+            "layer": null,
+            "start": 27037.700000047684,
+            "end": 27057.900000095367,
+            "duration": 20.200000047683716,
+            "error": null
+          },
+          {
+            "operation": "compile_project",
+            "layer": null,
+            "start": 27480,
+            "end": 28554.5,
+            "duration": 1074.5,
+            "error": null
+          },
+          {
+            "operation": "editor_state",
+            "layer": null,
+            "start": 27489.799999952316,
+            "end": 28694.299999952316,
+            "duration": 1204.5,
+            "error": null
+          },
+          {
+            "operation": "format_rdf",
+            "layer": null,
+            "start": 28562.099999904633,
+            "end": 28808.200000047684,
+            "duration": 246.10000014305115,
+            "error": null
+          },
+          {
+            "operation": "format_rdf",
+            "layer": null,
+            "start": 28584.799999952316,
+            "end": 28858.5,
+            "duration": 273.7000000476837,
+            "error": null
+          },
+          {
+            "operation": "format_rdf",
+            "layer": null,
+            "start": 28589,
+            "end": 28865.700000047684,
+            "duration": 276.7000000476837,
+            "error": null
+          },
+          {
+            "operation": "generate_workspace_layer",
+            "layer": "hmi",
+            "start": 28589.799999952316,
+            "end": 29462.400000095367,
+            "duration": 872.6000001430511,
+            "error": null
+          },
+          {
+            "operation": "lineage",
+            "layer": null,
+            "start": 29509.900000095367,
+            "end": 29709.799999952316,
+            "duration": 199.89999985694885,
+            "error": null
+          },
+          {
+            "operation": "render_operator",
+            "layer": null,
+            "start": 29602.200000047684,
+            "end": 29710.099999904633,
+            "duration": 107.89999985694885,
+            "error": null
+          },
+          {
+            "operation": "evaluate_apar_from_graph",
+            "layer": null,
+            "start": 29706.400000095367
+          }
+        ],
+        "physicalResultUnchanged": true
+      },
+      "redo": {
+        "operations": [
+          {
+            "operation": "compile_project",
+            "layer": null,
+            "start": 31628.400000095367,
+            "end": 32696.900000095367,
+            "duration": 1068.5,
+            "error": null
+          },
+          {
+            "operation": "editor_state",
+            "layer": null,
+            "start": 31638.400000095367,
+            "end": 32839.90000009537,
+            "duration": 1201.5,
+            "error": null
+          },
+          {
+            "operation": "format_rdf",
+            "layer": null,
+            "start": 32704.900000095367,
+            "end": 32954,
+            "duration": 249.09999990463257,
+            "error": null
+          },
+          {
+            "operation": "format_rdf",
+            "layer": null,
+            "start": 32731.700000047684,
+            "end": 33010,
+            "duration": 278.2999999523163,
+            "error": null
+          },
+          {
+            "operation": "format_rdf",
+            "layer": null,
+            "start": 32736.599999904633,
+            "end": 33017.90000009537,
+            "duration": 281.30000019073486,
+            "error": null
+          },
+          {
+            "operation": "generate_workspace_layer",
+            "layer": "hmi",
+            "start": 32737.400000095367,
+            "end": 33651.40000009537,
+            "duration": 914,
+            "error": null
+          },
+          {
+            "operation": "lineage",
+            "layer": null,
+            "start": 33697.700000047684,
+            "end": 33898.799999952316,
+            "duration": 201.09999990463257,
+            "error": null
+          },
+          {
+            "operation": "render_operator",
+            "layer": null,
+            "start": 33789.40000009537,
+            "end": 33899.09999990463,
+            "duration": 109.69999980926514,
+            "error": null
+          },
+          {
+            "operation": "evaluate_apar_from_graph",
+            "layer": null,
+            "start": 33895.09999990463
+          }
+        ],
+        "physicalResultUnchanged": true
+      },
+      "port": "4191",
+      "errors": [],
+      "transfers": [
+        {
+          "url": "http://127.0.0.1:4191/assets/s223_wasm_bg-DuGO0TVA.wasm",
+          "status": 200,
+          "encoding": "none",
+          "length": "37150888"
+        },
+        {
+          "url": "http://127.0.0.1:4191/assets/s223_wasm_bg-DuGO0TVA.wasm",
+          "status": 200,
+          "encoding": "none",
+          "length": "37150888"
+        }
+      ],
+      "host": {
+        "loadBefore": [
+          116.54443359375,
+          98.63134765625,
+          76.90185546875
+        ],
+        "loadAfter": [
+          96.17138671875,
+          95.5654296875,
+          76.66162109375
+        ],
+        "cpuCount": 14
+      }
+    }
+  },
+  "hostCaveat": "Local observations, not a controlled speed guarantee. External host load is retained per sample."
+}

@@ -1,0 +1,8 @@
+@prefix ex: <urn:lesson:dataset:> .
+@prefix s223: <http://data.ashrae.org/standard223#> .
+
+# Default graph: building-model assertions.
+{ ex:ahu a s223:AirHandlingUnit ; s223:contains ex:fan . }
+
+# Named graph: illustrative application metadata, not S223 vocabulary.
+ex:drawing { ex:ahu ex:labelPositionX 80 . }

@@ -1,7 +1,7 @@
 {
   "schema": "pid-project-v1",
   "project": {
-    "id": "system-only-ahu",
+    "id": "system-only-air-handler",
     "name": "System-only air handler with chilled water"
   },
   "equipment": [
@@ -58,7 +58,7 @@
     },
     {
       "id": "coil",
-      "template": "water-coil",
+      "template": "cooling-coil",
       "name": "Chilled water coil",
       "layout": {
         "x": 640,
@@ -78,16 +78,19 @@
         },
         {
           "id": "water-in",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "inlet"
         },
         {
           "id": "water-out",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "outlet"
         }
       ],
-      "containedIn": null
+      "containedIn": null,
+      "roles": [
+        "Role-Cooling"
+      ]
     },
     {
       "id": "valve",
@@ -101,12 +104,12 @@
       "ports": [
         {
           "id": "water-in",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "inlet"
         },
         {
           "id": "water-out",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "outlet"
         }
       ],
@@ -131,7 +134,7 @@
           "id": "air-out",
           "medium": "air",
           "role": "outlet",
-          "boundaryRole": "supply-air"
+          "semanticRole": "Role-Supply"
         }
       ],
       "containedIn": null
@@ -148,12 +151,12 @@
       "ports": [
         {
           "id": "water-in",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "inlet"
         },
         {
           "id": "water-out",
-          "medium": "water",
+          "medium": "chilled-water",
           "role": "outlet"
         }
       ],
@@ -187,8 +190,8 @@
       "template": "temperature-sensor",
       "name": "Supply air temperature sensor",
       "layout": {
-        "x": 1010,
-        "y": 440
+        "x": 810,
+        "y": 660
       },
       "brickContainer": null,
       "ports": [],
@@ -209,7 +212,8 @@
           "id": "air-in",
           "medium": "air",
           "role": "inlet",
-          "boundaryRole": "outdoor-air"
+          "semanticRole": "Role-OutdoorAirIntake",
+          "isBoundary": true
         },
         {
           "id": "air-out",
@@ -233,7 +237,7 @@
           "id": "air-in",
           "medium": "air",
           "role": "inlet",
-          "boundaryRole": "return-air"
+          "semanticRole": "Role-Return"
         },
         {
           "id": "air-out",
@@ -266,7 +270,8 @@
           "id": "exhaust-out",
           "medium": "air",
           "role": "outlet",
-          "boundaryRole": "exhaust-air"
+          "semanticRole": "Role-Exhaust",
+          "isOptional": true
         }
       ],
       "containedIn": null
@@ -301,6 +306,16 @@
           }
         }
       ]
+    },
+    {
+      "id": "ahu-controller",
+      "template": "controller",
+      "name": "ahu controller",
+      "layout": {
+        "x": 80,
+        "y": 80
+      },
+      "ports": []
     }
   ],
   "connections": [
@@ -447,11 +462,13 @@
   "properties": [
     {
       "id": "supply-temp",
-      "owner": "fan",
+      "owner": "fan:air-out",
       "name": "Supply air temperature",
       "quantityKind": "http://qudt.org/vocab/quantitykind/Temperature",
       "unit": "http://qudt.org/vocab/unit/DEG_C",
-      "value": null
+      "value": null,
+      "setpoint": "supply-temp-setpoint",
+      "ofMedium": "air"
     },
     {
       "id": "supply-temp-setpoint",
@@ -467,7 +484,8 @@
       "name": "Cooling valve command",
       "quantityKind": "http://qudt.org/vocab/quantitykind/DimensionlessRatio",
       "unit": "http://qudt.org/vocab/unit/UNITLESS",
-      "value": null
+      "value": null,
+      "behavior": "actuatable"
     }
   ],
   "sensors": [
@@ -475,14 +493,15 @@
       "id": "sat-sensor",
       "equipment": "sensor",
       "observes": "supply-temp",
-      "property": "supply-temp"
+      "property": "supply-temp",
+      "observationLocation": "fan:air-out"
     }
   ],
   "functionBlocks": [
     {
       "id": "cooling-loop",
-      "equipment": "ahu",
-      "classIri": "urn:ace:s223-cdl:SupplyAirTemperatureControl",
+      "equipment": "ahu-controller",
+      "classIri": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.PID",
       "bindings": [
         {
           "port": "u_s",
@@ -496,7 +515,37 @@
           "port": "y",
           "property": "cooling-valve-command"
         }
-      ]
+      ],
+      "parameters": {
+        "controllerType": {
+          "type": "enumeration",
+          "value": "PI"
+        },
+        "r": {
+          "type": "real",
+          "value": 1.0
+        },
+        "k": {
+          "type": "real",
+          "value": 0.05
+        },
+        "Ti": {
+          "type": "real",
+          "value": 900
+        },
+        "yMin": {
+          "type": "real",
+          "value": 0.0
+        },
+        "yMax": {
+          "type": "real",
+          "value": 1.0
+        },
+        "reverseActing": {
+          "type": "boolean",
+          "value": false
+        }
+      }
     }
   ],
   "brickContainers": [],
@@ -511,29 +560,24 @@
         "fan",
         "sensor",
         "outdoor-air-damper",
-        "return-air-damper"
+        "return-air-damper",
+        "ahu-controller"
       ],
       "boundaryConnectionPoints": [
         {
           "equipment": "outdoor-air-damper",
           "port": "air-in"
-        },
-        {
-          "equipment": "return-air-damper",
-          "port": "air-in"
-        },
-        {
-          "equipment": "fan",
-          "port": "air-out"
-        },
-        {
-          "equipment": "coil",
-          "port": "water-in"
-        },
-        {
-          "equipment": "coil",
-          "port": "water-out"
         }
+      ]
+    }
+  ],
+  "semanticZones": [
+    {
+      "id": "zone-air-space-zone",
+      "name": "Office air domain zone",
+      "domain": "Domain-HVAC",
+      "domainSpaces": [
+        "zone-air-space"
       ]
     }
   ]

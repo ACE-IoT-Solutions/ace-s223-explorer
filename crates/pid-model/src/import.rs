@@ -8,6 +8,10 @@ pub struct ImportResult {
     pub project: Option<ProjectDocument>,
     /// Normalized imported RDF, including all input graph triples; absent on parse failure.
     pub turtle: Option<String>,
+    /// Complete TriG dataset, retaining named application metadata.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional = nullable)]
+    pub dataset: Option<String>,
     /// Information about preservation, unsupported editing, or parse failures.
     pub diagnostics: Vec<Diagnostic>,
 }
@@ -15,28 +19,30 @@ pub struct ImportResult {
 /// Project exports carry an application source document. It is recovered only when recompiling it
 /// yields the same complete RDF graph. Otherwise the full RDF is retained for read-only inspection.
 pub fn import_turtle(input: &str) -> ImportResult {
-    let graph =
-        match s223_rdf::Graph::new().and_then(|graph| graph.load_turtle(input).map(|_| graph)) {
-            Ok(graph) => graph,
-            Err(error) => {
-                return ImportResult {
-                    project: None,
-                    turtle: None,
-                    diagnostics: vec![diag(
-                        "InvalidTurtle",
-                        Severity::Error,
-                        error.to_string(),
-                        vec![],
-                    )],
-                }
+    let graph = match s223_rdf::Graph::new().and_then(|graph| graph.load_trig(input).map(|_| graph))
+    {
+        Ok(graph) => graph,
+        Err(error) => {
+            return ImportResult {
+                project: None,
+                turtle: None,
+                dataset: None,
+                diagnostics: vec![diag(
+                    "InvalidTurtle",
+                    Severity::Error,
+                    error.to_string(),
+                    vec![],
+                )],
             }
-        };
+        }
+    };
     let turtle = match graph.to_turtle() {
         Ok(turtle) => turtle,
         Err(error) => {
             return ImportResult {
                 project: None,
                 turtle: None,
+                dataset: None,
                 diagnostics: vec![diag(
                     "RdfSerialization",
                     Severity::Error,
@@ -48,31 +54,44 @@ pub fn import_turtle(input: &str) -> ImportResult {
     };
     if let Some(project) = source_project_from_graph(&graph) {
         if let Ok(compiled) = compile(&project) {
-            if compiled.to_turtle().ok().as_deref() == Some(turtle.as_str()) {
+            if compiled.isomorphic(&graph) {
                 return ImportResult {
                     project: Some(project),
                     turtle: Some(turtle),
+                    dataset: graph.to_trig().ok(),
                     diagnostics: vec![],
                 };
             }
         }
-        return ImportResult{project:None,turtle:Some(turtle),diagnostics:vec![diag("NonLosslessProjectImport",Severity::Warning,"Source metadata does not reproduce the complete imported graph; all RDF is preserved for read-only inspection".into(),vec![])]};
     }
-    ImportResult{project:None,turtle:Some(turtle),diagnostics:vec![diag("RdfGraphPreserved",Severity::Info,"Imported RDF has no unique lossless editor source; all triples are preserved for read-only inspection".into(),vec![])]}
+    match crate::retained_rdf::recover(&graph) {
+        Ok((project, diagnostics)) => ImportResult {
+            project: Some(project),
+            turtle: Some(turtle),
+            dataset: graph.to_trig().ok(),
+            diagnostics,
+        },
+        Err(diagnostics) => ImportResult {
+            project: None,
+            turtle: Some(turtle),
+            dataset: graph.to_trig().ok(),
+            diagnostics,
+        },
+    }
 }
 
 /// Recover a project document carried in source metadata without claiming RDF losslessness.
 /// Callers that use this candidate must verify the complete asserted/inferred projection separately.
 pub fn project_from_turtle(input: &str) -> Option<ProjectDocument> {
     let graph = s223_rdf::Graph::new().ok()?;
-    graph.load_turtle(input).ok()?;
+    graph.load_trig(input).ok()?;
     source_project_from_graph(&graph)
 }
 
 fn source_project_from_graph(graph: &s223_rdf::Graph) -> Option<ProjectDocument> {
     let candidates = graph
         .query(&format!(
-            "SELECT ?source WHERE {{ ?s <{APP_NS}sourceProject> ?source }}"
+            "SELECT ?source WHERE {{ {{ ?s <{APP_NS}sourceProject> ?source }} UNION {{ GRAPH <{APP_GRAPH}> {{ ?s <{APP_NS}sourceProject> ?source }} }} }}"
         ))
         .ok()?;
     let s223_rdf::QueryResults::Solutions(rows) = candidates else {
@@ -97,7 +116,7 @@ mod tests {
     #[test]
     fn compiled_project_recovers_layout_and_semantics_losslessly() {
         let source = parse(include_str!("../../../examples/single-duct-vav.json")).unwrap();
-        let turtle = compile(&source).unwrap().to_turtle().unwrap();
+        let turtle = compile(&source).unwrap().to_trig().unwrap();
         let imported = import_turtle(&turtle);
         assert!(
             imported.diagnostics.is_empty(),
@@ -117,12 +136,18 @@ mod tests {
         assert!(imported.project.is_none());
         assert!(imported.turtle.unwrap().contains("urn:unknown:predicate"));
         let source = parse(include_str!("../../../examples/single-duct-vav.json")).unwrap();
-        let mut turtle = compile(&source).unwrap().to_turtle().unwrap();
+        let mut turtle = compile(&source).unwrap().to_trig().unwrap();
         turtle.push_str("\n<urn:extra:resource> <urn:extra:predicate> true .");
         let imported = import_turtle(&turtle);
-        assert!(imported.project.is_none());
-        assert_eq!(imported.diagnostics[0].code, "NonLosslessProjectImport");
-        assert!(imported.turtle.unwrap().contains("urn:extra:resource"));
+        let editable = imported
+            .project
+            .expect("known S223 content remains editable");
+        assert!(editable.rdf_source.is_some());
+        assert!(compile(&editable)
+            .unwrap()
+            .to_turtle()
+            .unwrap()
+            .contains("urn:extra:resource"));
     }
     #[test]
     fn malformed_turtle_returns_structured_failure() {

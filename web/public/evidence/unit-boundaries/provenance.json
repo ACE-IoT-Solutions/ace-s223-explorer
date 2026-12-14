@@ -1,0 +1,19 @@
+{
+  "scope": "Actual OpenModelica execution compared to independently manually normalized native CDL outputs; internal authored document is unchanged",
+  "nativeEvidence": "verification/a21-normalized-units-native.log",
+  "externalEvidence": "result.json",
+  "toolchain": "../toolchain.json",
+  "snapshots": {
+    "crates/cdl-modelica/src/lib.rs": "f8dec82897ed26a5211698abeca192495f422984edd603958b9d4653c10e3b83",
+    "crates/cdl-modelica/src/temperature.rs": "03e91bbedfbb1ee5c2c70e50ddfb9cf5aec4b9bacc4905083c99d8d153b20537",
+    "crates/cdl-modelica/src/units.rs": "962200193da46333e9dd9a0cdfd0a389146d178afee2332128be482d27d372d9",
+    "crates/s223-cdl/src/unit_boundary_tests.rs": "529ca616b5904a06a404b5ad505fc3f4b7374e6a3f5b7dfce8b1cdd1a22b27e9",
+    "scripts/check-modelica-unit-execution.py": "69b84144f944eb838ae4a1f322029f2c1e8e15f7a7aaaac4180336663d830624",
+    "ontology/editor-qudt.json": "b027b98bbe10ce25adef2ce7ed89ac442d6fd09384d8646087983f1b135e2cce"
+  },
+  "negativeControl": "initial-array-attribute-failure/compiler.log records an actual external compiler rejection before each-array modifiers were added",
+  "negativeControls": [
+    "initial-array-attribute-failure/compiler.log: actual Modelica compiler rejects non-array attributes without each",
+    "negative-missing-affine-input/result.json: actual simulation runs but normalized comparison fails by273.15K"
+  ]
+}

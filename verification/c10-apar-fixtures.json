@@ -1,0 +1,41 @@
+{
+  "basis": "Explicitly synthetic teaching evidence, not a physical fault witness or field telemetry",
+  "bindingSource": "verification/followups/standard-primary-corpus/apar-instrumented-ahu/artifacts.json",
+  "bindingSourceSha256": "b3816827dedddea72268a5b3ace8be1e01d7322c98abf365ab1a82092fb0366e",
+  "instance": {
+    "id": "apar:urn:pid:reference-vav:entity:ahu:urn:pid:reference-vav:port:ahu:supply-air-out:urn:pid:reference-vav:entity:supply-temp",
+    "handlerId": "urn:pid:reference-vav:entity:ahu",
+    "locationId": "urn:pid:reference-vav:port:ahu:supply-air-out",
+    "bindings": {
+      "supply": "urn:pid:reference-vav:entity:supply-temp",
+      "setpoint": "urn:pid:reference-vav:entity:supply-temp-setpoint",
+      "mixed": "urn:pid:reference-vav:entity:mixed-temperature",
+      "outdoor": "urn:pid:reference-vav:entity:outdoor-temperature",
+      "return": "urn:pid:reference-vav:entity:return-temperature",
+      "heating": "urn:pid:reference-vav:entity:heating-valve-command",
+      "cooling": "urn:pid:reference-vav:entity:cooling-valve-command",
+      "damper": "urn:pid:reference-vav:entity:outdoor-damper-command",
+      "occupied": "urn:pid:reference-vav:entity:occupied-proof",
+      "fan": "urn:pid:reference-vav:entity:fan-running-proof"
+    },
+    "diagnostics": []
+  },
+  "files": [
+    {
+      "path": "web/public/models/apar-lab-healthy.json",
+      "sha256": "9838cd9ac9c417d8a1383a06e54410a65eb3eb181cd538b521d16133cb267943"
+    },
+    {
+      "path": "web/public/models/apar-lab-mixed-air-high.json",
+      "sha256": "69a1bfcc90b13551084795d9e06cf8590141efa9362189e2e8aafdf63f4d5fc1"
+    },
+    {
+      "path": "web/public/models/apar-lab-parameters.json",
+      "sha256": "1bfa9388945b567e4f170de6d0fbb5783db7b76080bb1405fc7ed19eef9605c4"
+    },
+    {
+      "path": "web/public/models/apar-lab-missing.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    }
+  ]
+}

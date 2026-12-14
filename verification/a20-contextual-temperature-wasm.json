@@ -1,0 +1,31 @@
+{
+  "applied": true,
+  "created": {
+    "kind": "sensor",
+    "id": "temperature-sensor-sensor",
+    "owner": null
+  },
+  "changedDiagnostics": [],
+  "conforms": false,
+  "issues": [
+    {
+      "code": "http://www.w3.org/ns/shacl#MaxCountConstraintComponent",
+      "component": "http://www.w3.org/ns/shacl#MaxCountConstraintComponent",
+      "focus": "<urn:pid:reference-vav:entity:supply-temp>",
+      "message": "\"s223: A `Property` must not be observed (set) by more than one entity.\"",
+      "path": "_:source0c14n1007",
+      "severity": "http://www.w3.org/ns/shacl#Violation",
+      "value": null
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "http://www.w3.org/ns/shacl#MaxCountConstraintComponent",
+      "message": "\"s223: A `Property` must not be observed (set) by more than one entity.\" [http://www.w3.org/ns/shacl#MaxCountConstraintComponent]",
+      "severity": "error",
+      "targets": [
+        "supply-temp"
+      ]
+    }
+  ]
+}

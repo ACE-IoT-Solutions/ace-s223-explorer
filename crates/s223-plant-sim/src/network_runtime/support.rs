@@ -98,73 +98,6 @@ pub(super) fn distance(
     None
 }
 
-pub(super) fn validate_control_paths(
-    project: &ProjectDocument,
-    graph: &Graph,
-    network: &Network,
-) -> Result<(), Vec<Diagnostic>> {
-    if project.function_blocks.is_empty() {
-        return Ok(());
-    }
-    let coils = network
-        .nodes
-        .iter()
-        .filter(|n| n.medium == FlowMedium::Water && n.template == "water-coil")
-        .collect::<Vec<_>>();
-    for f in &project.function_blocks {
-        let m = f.bindings.iter().find(|b| b.port == "u_m").ok_or_else(|| {
-            vec![error(
-                "MissingFunctionBinding",
-                "Controller needs a measurement binding",
-                vec![f.id.clone()],
-            )]
-        })?;
-        let y = f.bindings.iter().find(|b| b.port == "y").ok_or_else(|| {
-            vec![error(
-                "MissingFunctionBinding",
-                "Controller needs an actuator binding",
-                vec![f.id.clone()],
-            )]
-        })?;
-        let (medium, measurement) =
-            crate::topology::resolve_measurement_node(project, graph, network, f, &m.property)?;
-        if medium != FlowMedium::Air {
-            return Err(vec![error(
-                "UnsupportedControlMeasurementMedium",
-                "Supply-air controller measurement must resolve to an air node",
-                vec![f.id.clone(), m.property.clone()],
-            )]);
-        }
-        let valve = project
-            .properties
-            .iter()
-            .find(|p| p.id == y.property)
-            .map(|p| p.owner.as_str())
-            .unwrap_or("");
-        let pairs = coils
-            .iter()
-            .filter_map(|coil| {
-                let wd = distance(network, FlowMedium::Water, valve, &coil.id)?;
-                let ad = distance(network, FlowMedium::Air, &coil.id, &measurement)?;
-                Some((wd + ad, coil.id.clone()))
-            })
-            .collect::<Vec<_>>();
-        let best = pairs.iter().map(|x| x.0).min();
-        let matches = pairs
-            .iter()
-            .filter(|x| Some(x.0) == best)
-            .collect::<Vec<_>>();
-        if matches.len() != 1 {
-            return Err(vec![error(
-                "UnmatchedControlPath",
-                "Controller measurement and valve must identify one supported air/water coil path",
-                vec![f.id.clone(), valve.into(), measurement],
-            )]);
-        }
-    }
-    Ok(())
-}
-
 pub(super) fn solve_all_flows(
     n: &Network,
     a: &FlowAssumptions,
@@ -361,7 +294,10 @@ pub(super) fn make_sample(
     let water_coils = n
         .nodes
         .iter()
-        .filter(|x| x.template == "water-coil" && x.medium == FlowMedium::Water)
+        .filter(|x| {
+            ["water-coil", "cooling-coil", "heating-coil"].contains(&x.template.as_str())
+                && x.medium == FlowMedium::Water
+        })
         .map(|x| {
             let q = node_throughput(n, flow, FlowMedium::Water, &x.id);
             (q, t[&qualified(FlowMedium::Water, &x.id)])
@@ -451,6 +387,7 @@ pub(super) fn make_sample(
         water_coil_c: water,
         water_return_c: water_return,
         property_values: props.clone(),
+        typed_control_values: BTreeMap::new(),
         node_temperatures_c: n
             .nodes
             .iter()
@@ -458,6 +395,8 @@ pub(super) fn make_sample(
             .collect(),
         edge_mass_flows_kg_s: flow.edge_flows_kg_s.clone(),
         controller_commands: commands.clone(),
+        actual_valve_positions: BTreeMap::new(),
+        actual_damper_positions: BTreeMap::new(),
     }
 }
 
@@ -465,8 +404,46 @@ pub(super) fn prescribed_temperature(
     node: &crate::topology::NetworkNode,
     request: &SimulationRequest,
 ) -> Option<f64> {
+    if node.medium == FlowMedium::Air
+        && request
+            .network
+            .as_ref()
+            .is_some_and(|p| p.dynamic_zone_ids.contains(&node.id))
+    {
+        return None;
+    }
+    if !matches!(
+        (node.medium, node.template.as_str()),
+        (FlowMedium::Water, "pump") | (FlowMedium::Air, "zone-air-space")
+    ) {
+        return None;
+    }
+    if node.medium == FlowMedium::Water {
+        if let Some(value) = node.model_water_temperature() {
+            return Some(value);
+        }
+    }
+    if let Some(value) = request
+        .network
+        .as_ref()
+        .and_then(|params| {
+            params
+                .boundary_temperatures_c
+                .get(&qualified(node.medium, &node.id))
+                .or_else(|| params.boundary_temperatures_c.get(&node.id))
+        })
+        .copied()
+    {
+        return Some(value);
+    }
     match (node.medium, node.template.as_str()) {
-        (FlowMedium::Water, "pump") => Some(request.chilled_water_c),
+        (FlowMedium::Water, "pump") => node.model_water_temperature().or_else(|| {
+            if node.service == "hot-water" {
+                None
+            } else {
+                Some(request.chilled_water_c)
+            }
+        }),
         (FlowMedium::Air, "zone-air-space") => Some(request.return_air_c),
         _ => None,
     }

@@ -1,0 +1,231 @@
+<urn:pid:chilled-water-plant:entity:leaving-water-temperature>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Temperature>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Water> , <https://brickschema.org/schema/BrickTag#Chilled> , <https://brickschema.org/schema/BrickTag#Temperature> , <https://brickschema.org/schema/BrickTag#Leaving> , <https://brickschema.org/schema/BrickTag#Sensor> , <https://brickschema.org/schema/BrickTag#Point>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:chilled-water-plant:entity:source>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:chilled-water-plant:entity:source> .
+
+<https://brickschema.org/schema/BrickTag#Pump>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:chilled-water-plant:entity:pump> .
+
+<https://brickschema.org/schema/BrickTag#Stop>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:chilled-water-plant:entity:pump-enable-command> .
+
+<urn:pid:chilled-water-plant:entity:valve-actuator>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Equipment> .
+
+<https://brickschema.org/schema/BrickTag#Position>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:chilled-water-plant:entity:valve-position-command> .
+
+<urn:pid:chilled-water-plant:system>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Collection> , <https://brickschema.org/schema/BrickTag#System> .
+
+<urn:pid:chilled-water-plant:entity:coil>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Cool> , <https://brickschema.org/schema/BrickTag#Exchanger> , <https://brickschema.org/schema/BrickTag#HX> , <https://brickschema.org/schema/BrickTag#Coil> , <https://brickschema.org/schema/BrickTag#Heat> , <https://brickschema.org/schema/BrickTag#Equipment> , <https://brickschema.org/schema/BrickTag#HVAC>;
+        <https://brickschema.org/schema/Brick#isFedBy>
+                <urn:pid:chilled-water-plant:entity:valve> , <urn:pid:chilled-water-plant:entity:fan>;
+        <https://w3id.org/rec#feeds>    <urn:pid:chilled-water-plant:entity:space> , <urn:pid:chilled-water-plant:entity:source>;
+        <https://w3id.org/rec#isFedBy>  <urn:pid:chilled-water-plant:entity:fan> , <urn:pid:chilled-water-plant:entity:valve> .
+
+<https://brickschema.org/schema/BrickTag#Differential>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:chilled-water-plant:entity:pump-differential-pressure> .
+
+<https://brickschema.org/schema/BrickTag#Water>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:chilled-water-plant:entity:leaving-water-temperature> .
+
+<https://brickschema.org/schema/BrickTag#HX>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:chilled-water-plant:entity:coil> .
+
+<https://brickschema.org/schema/BrickTag#System>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:chilled-water-plant:system> .
+
+<https://brickschema.org/schema/BrickTag#Start>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:chilled-water-plant:entity:pump-enable-command> .
+
+<urn:pid:chilled-water-plant:entity:pump-enable-command>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Stop> , <https://brickschema.org/schema/BrickTag#Command> , <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Off> , <https://brickschema.org/schema/BrickTag#Start> , <https://brickschema.org/schema/BrickTag#On>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:chilled-water-plant:entity:pump>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:chilled-water-plant:entity:pump> .
+
+<https://brickschema.org/schema/BrickTag#Fan>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:chilled-water-plant:entity:fan> .
+
+<https://brickschema.org/schema/BrickTag#Sensor>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:chilled-water-plant:entity:leaving-water-temperature> , <urn:pid:chilled-water-plant:entity:pump-differential-pressure> .
+
+<https://brickschema.org/schema/BrickTag#On>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:chilled-water-plant:entity:pump-enable-command> .
+
+<https://brickschema.org/schema/BrickTag#Exchanger>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:chilled-water-plant:entity:coil> .
+
+<urn:pid:chilled-water-plant:entity:room>
+        <https://brickschema.org/schema/Brick#hasPart>
+                <urn:pid:chilled-water-plant:entity:space>;
+        <https://brickschema.org/schema/Brick#isPartOf>
+                <urn:pid:chilled-water-plant:entity:building> .
+
+<urn:pid:chilled-water-plant:entity:pump>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Equipment> , <https://brickschema.org/schema/BrickTag#HVAC> , <https://brickschema.org/schema/BrickTag#Pump>;
+        <https://brickschema.org/schema/Brick#isFedBy>
+                <urn:pid:chilled-water-plant:entity:source>;
+        <https://w3id.org/rec#feeds>    <urn:pid:chilled-water-plant:entity:valve>;
+        <https://w3id.org/rec#hasPoint>
+                <urn:pid:chilled-water-plant:entity:pump-enable-command> , <urn:pid:chilled-water-plant:entity:pump-differential-pressure>;
+        <https://w3id.org/rec#isFedBy>  <urn:pid:chilled-water-plant:entity:source> .
+
+<urn:pid:chilled-water-plant:entity:space>
+        <https://brickschema.org/schema/Brick#isFedBy>
+                <urn:pid:chilled-water-plant:entity:coil>;
+        <https://brickschema.org/schema/Brick#isPartOf>
+                <urn:pid:chilled-water-plant:entity:room>;
+        <https://w3id.org/rec#hasPoint>
+                <urn:pid:chilled-water-plant:entity:room-occupancy>;
+        <https://w3id.org/rec#isFedBy>  <urn:pid:chilled-water-plant:entity:coil> .
+
+<https://brickschema.org/schema/BrickTag#Occupancy>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:chilled-water-plant:entity:room-occupancy> .
+
+<urn:pid:chilled-water-plant:entity:building>
+        <https://brickschema.org/schema/Brick#hasPart>
+                <urn:pid:chilled-water-plant:entity:room> .
+
+<https://brickschema.org/schema/BrickTag#Off>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:chilled-water-plant:entity:pump-enable-command> .
+
+<urn:pid:chilled-water-plant:entity:source>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#HVAC> , <https://brickschema.org/schema/BrickTag#Chiller> , <https://brickschema.org/schema/BrickTag#Equipment>;
+        <https://brickschema.org/schema/Brick#isFedBy>
+                <urn:pid:chilled-water-plant:entity:coil>;
+        <https://w3id.org/rec#feeds>    <urn:pid:chilled-water-plant:entity:pump>;
+        <https://w3id.org/rec#hasPoint>
+                <urn:pid:chilled-water-plant:entity:leaving-water-temperature>;
+        <https://w3id.org/rec#isFedBy>  <urn:pid:chilled-water-plant:entity:coil> .
+
+<https://brickschema.org/schema/BrickTag#Pressure>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:chilled-water-plant:entity:pump-differential-pressure> .
+
+<https://brickschema.org/schema/BrickTag#Status>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:chilled-water-plant:entity:room-occupancy> .
+
+<urn:pid:chilled-water-plant:entity:valve>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Equipment> , <https://brickschema.org/schema/BrickTag#Valve>;
+        <https://brickschema.org/schema/Brick#isFedBy>
+                <urn:pid:chilled-water-plant:entity:pump>;
+        <https://w3id.org/rec#feeds>    <urn:pid:chilled-water-plant:entity:coil>;
+        <https://w3id.org/rec#hasPoint>
+                <urn:pid:chilled-water-plant:entity:valve-position-command>;
+        <https://w3id.org/rec#isFedBy>  <urn:pid:chilled-water-plant:entity:pump> .
+
+<https://brickschema.org/schema/BrickTag#HVAC>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:chilled-water-plant:entity:coil> , <urn:pid:chilled-water-plant:entity:pump> , <urn:pid:chilled-water-plant:entity:source> , <urn:pid:chilled-water-plant:entity:fan> .
+
+<urn:pid:chilled-water-plant:entity:room-occupancy>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Occupancy> , <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Status>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:chilled-water-plant:entity:space>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:chilled-water-plant:entity:space> .
+
+<https://brickschema.org/schema/BrickTag#Temperature>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:chilled-water-plant:entity:leaving-water-temperature> .
+
+<https://brickschema.org/schema/BrickTag#Point>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:chilled-water-plant:entity:pump-differential-pressure> , <urn:pid:chilled-water-plant:entity:valve-position-command> , <urn:pid:chilled-water-plant:entity:room-occupancy> , <urn:pid:chilled-water-plant:entity:pump-enable-command> , <urn:pid:chilled-water-plant:entity:leaving-water-temperature> .
+
+<https://brickschema.org/schema/BrickTag#Equipment>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:chilled-water-plant:entity:coil> , <urn:pid:chilled-water-plant:entity:pump> , <urn:pid:chilled-water-plant:entity:fan> , <urn:pid:chilled-water-plant:entity:source> , <urn:pid:chilled-water-plant:entity:valve-actuator> , <urn:pid:chilled-water-plant:entity:valve> .
+
+<https://brickschema.org/schema/BrickTag#Chilled>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:chilled-water-plant:entity:leaving-water-temperature> .
+
+<https://brickschema.org/schema/BrickTag#Command>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:chilled-water-plant:entity:valve-position-command> , <urn:pid:chilled-water-plant:entity:pump-enable-command> .
+
+<https://brickschema.org/schema/BrickTag#Heat>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:chilled-water-plant:entity:coil> .
+
+<urn:pid:chilled-water-plant:entity:fan>
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Equipment> , <https://brickschema.org/schema/BrickTag#Fan> , <https://brickschema.org/schema/BrickTag#HVAC>;
+        <https://w3id.org/rec#feeds>  <urn:pid:chilled-water-plant:entity:coil> .
+
+<https://brickschema.org/schema/BrickTag#Collection>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:chilled-water-plant:system> .
+
+<https://brickschema.org/schema/BrickTag#Valve>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:chilled-water-plant:entity:valve> , <urn:pid:chilled-water-plant:entity:valve-position-command> .
+
+<urn:pid:chilled-water-plant:entity:valve-position-command>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/DimensionlessRatio>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Command> , <https://brickschema.org/schema/BrickTag#Valve> , <https://brickschema.org/schema/BrickTag#Position>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:chilled-water-plant:entity:valve>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:chilled-water-plant:entity:valve> .
+
+<https://brickschema.org/schema/BrickTag#Coil>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:chilled-water-plant:entity:coil> .
+
+<https://brickschema.org/schema/BrickTag#Leaving>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:chilled-water-plant:entity:leaving-water-temperature> .
+
+<urn:pid:chilled-water-plant:entity:pump-differential-pressure>
+        <http://qudt.org/schema/qudt/hasQuantityKind>
+                <http://qudt.org/vocab/quantitykind/Pressure>;
+        <https://brickschema.org/schema/Brick#hasTag>
+                <https://brickschema.org/schema/BrickTag#Point> , <https://brickschema.org/schema/BrickTag#Sensor> , <https://brickschema.org/schema/BrickTag#Differential> , <https://brickschema.org/schema/BrickTag#Pressure>;
+        <https://brickschema.org/schema/Brick#isPointOf>
+                <urn:pid:chilled-water-plant:entity:pump>;
+        <https://w3id.org/rec#isPointOf>
+                <urn:pid:chilled-water-plant:entity:pump> .
+
+<https://brickschema.org/schema/BrickTag#Cool>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:chilled-water-plant:entity:coil> .
+
+<https://brickschema.org/schema/BrickTag#Chiller>
+        <https://brickschema.org/schema/Brick#isTagOf>
+                <urn:pid:chilled-water-plant:entity:source> .

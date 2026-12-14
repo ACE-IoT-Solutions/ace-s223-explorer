@@ -17,20 +17,13 @@ pub fn validate_systems(doc: &ProjectDocument) -> Vec<Diagnostic> {
         .collect();
     let mut ids = BTreeSet::new();
     let mut assemblies = BTreeSet::new();
+    let mut boundary_owners = BTreeMap::new();
     for system in doc.systems.iter().flatten() {
         if !valid_id(&system.id) || !ids.insert(system.id.as_str()) {
             out.push(diag(
                 "InvalidOrDuplicateId",
                 Severity::Error,
                 format!("Invalid or duplicate System id {}", system.id),
-                vec![system.id.clone()],
-            ));
-        }
-        if system.members.is_empty() {
-            out.push(diag(
-                "EmptySystem",
-                Severity::Error,
-                "An S223 System must declare at least one member".into(),
                 vec![system.id.clone()],
             ));
         }
@@ -87,10 +80,25 @@ pub fn validate_systems(doc: &ProjectDocument) -> Vec<Diagnostic> {
             }
         }
         for endpoint in &system.boundary_connection_points {
+            let cp = format!("{}:{}", endpoint.equipment, endpoint.port);
+            if let Some(previous) = boundary_owners.insert(cp.clone(), system.id.clone()) {
+                out.push(diag(
+                    "DuplicateSystemBoundaryOwner",
+                    Severity::Error,
+                    "A boundary ConnectionPoint belongs to one System.".into(),
+                    vec![previous, system.id.clone(), cp],
+                ));
+            }
             let port_exists = equipment
                 .get(endpoint.equipment.as_str())
                 .is_some_and(|item| item.ports.iter().any(|port| port.id == endpoint.port));
-            if !descendants.contains(&endpoint.equipment) || !port_exists {
+            if !descendants.contains(&endpoint.equipment)
+                || !port_exists
+                || endpoint_connected(doc, &endpoint.equipment, &endpoint.port)
+                || equipment
+                    .get(endpoint.equipment.as_str())
+                    .is_some_and(|node| node.contained_in.is_some())
+            {
                 out.push(diag("InvalidSystemBoundaryConnectionPoint", Severity::Error,
                     "Boundary connection point must belong to equipment reachable through System membership".into(),
                     vec![system.id.clone(), endpoint.equipment.clone(), endpoint.port.clone()]));

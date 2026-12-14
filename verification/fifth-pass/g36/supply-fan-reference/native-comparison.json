@@ -1,0 +1,38 @@
+{
+  "status": "pass",
+  "actualUnmodifiedValidationGraph": true,
+  "nativeStepSeconds": 1,
+  "referenceSamples": 961,
+  "recordedNativeSamples": 2881,
+  "scope": "Every declared output of the unmodified Buildings validation model; Real tolerance 0.001 SI, discrete exact, at most one native step (1s) event-time alignment. No event or output omitted.",
+  "documentSha256": "4b258daf36dbb52aa9e638c69aa7225a1fb8f7c12951b5c8b5234f869a99aa87",
+  "referenceSha256": "9e3293f4e3f01d3d67a657d4b7d7304059d6fda3f6f154c1e8e41085ebfdf446",
+  "checks": [
+    {
+      "port": "conSupFan.y1SupFan",
+      "maxAbsoluteError": 0.0,
+      "worstTime": 0,
+      "native": false,
+      "reference": "0",
+      "mismatchSamples": 0,
+      "samples": 961,
+      "valueTolerance": 0,
+      "timeToleranceSeconds": 1,
+      "maximumErrorWithinTimeTolerance": 0.0,
+      "allSamplesWithinTolerance": true
+    },
+    {
+      "port": "conSupFan.ySupFan",
+      "maxAbsoluteError": 2.9805405341559732e-05,
+      "worstTime": 7800,
+      "native": 0.21371158950283856,
+      "reference": "0.213681784097497",
+      "mismatchSamples": 405,
+      "samples": 961,
+      "valueTolerance": 0.001,
+      "timeToleranceSeconds": 1,
+      "maximumErrorWithinTimeTolerance": 2.9805405341559732e-05,
+      "allSamplesWithinTolerance": true
+    }
+  ]
+}

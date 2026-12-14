@@ -1,0 +1,6 @@
+/Users/acedrew/aceiot-projects/ace-s223-explorer/scripts/layer-learning-evidence.py:82: DeprecationWarning: Dataset.contexts is deprecated, use Dataset.graphs instead.
+  for context in sorted(parsed.contexts(),key=lambda item:str(item.identifier)):
+/Users/acedrew/aceiot-projects/ace-s223-explorer/scripts/layer-learning-evidence.py:85: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  contexts.append(statements if context.identifier==parsed.default_context.identifier else context.identifier.n3()+' {\n'+statements+'\n}')
+Captured one running AHU graph (708 triples) and ten source-exact lesson excerpts.
+One running-model lesson evidence is source-bound and current.

@@ -18,8 +18,8 @@ from local IDs, keeping those resource domains disjoint even when IDs contain do
 Editor diagnostic targets remain local IDs rather than compiled IRIs.
 
 Equipment records have `id`, `template`, `name`, `layout: {x,y}`, `brickContainer` (nullable), `ports`, and optional `containedIn`. A port has `id`, `medium`, `role`, and optional `mapsTo: {equipment,port}`. Containment compiles to `s223:contains`; child-to-parent port aliases compile to `s223:mapsTo`.
-Connections have `id`, `from: {equipment, port}`, `to: {equipment, port}`, and an ordered `route` of `{x,y}` waypoints. Zones have `id` and `name`. Properties have `id`, `owner`, `name`, `quantityKind`, `unit`, and optional literal `value`. Sensors have `id`, `equipment`, `observes` property id, and output `property` id. Function blocks have `id`, `equipment`, `classIri`, and `bindings` mapping block ports to property ids. Brick containers have `id`, `brickClassIri`, `name`, and member equipment ids. Template/medium/role identifiers are stable strings from the catalog. The project model is
-the source of truth; S223 is compiled output.
+Connections have `id`, `from: {equipment, port}`, `to: {equipment, port}`, and an ordered `route` of `{x,y}` waypoints. Zones have `id` and `name`. Properties have `id`, `owner`, `name`, `quantityKind`, `unit`, and optional literal `value`. Sensors have `id`, `equipment`, `observes` property id, and output `property` id. Function blocks have `id`, `equipment`, `classIri`, typed optional `parameters`, optional block-canvas `layout`, and `bindings` mapping exact scalar/whole-array/indexed ports to property ids. Optional `functionWires` connect `{functionId,port}` endpoints and may name a shared Property. Brick containers have `id`, `brickClassIri`, `name`, and member equipment ids. Template/medium/role identifiers are stable strings from the catalog. The project model is
+the authoring source for new models. Imported RDF can instead remain the semantic source, with an editable representation and lossless retained dataset overlay.
 
 Optional `systems` records have `id`, `name`, `members` (equipment or nested System
 IDs), optional `boundaryConnectionPoints` (equipment/port endpoints), and optional
@@ -44,7 +44,8 @@ its ports, properties and controls retain that Equipment identity. Logical frame
 derive from `hasMember` and retain their System identity. The implicit project-root
 System is excluded by its source-project marker.
 Boundary anchors preserve original `connectionPointId` and `ownerId` IRIs and
-provide shared `x`/`y` frame coordinates for editor and SVG connection geometry.
+provide `x`/`y` coordinates within their own scene. Generated SVG independently
+lays out RDF topology; these are not the editor's stored coordinates.
 `memberPaths` contains presentation-only continuation paths from the original
 physical member ports to their exposed boundary anchors; these are not extra RDF
 connections. `memberConnectionPointIds` retains the complete `mapsTo` alias chain,
@@ -58,8 +59,10 @@ The legacy field name `FunctionBlock.equipment` accepts an Equipment or logical
 System host, recorded through application `hostedBy`. Property owners can also
 be Systems (`s223:System` is a `s223:Concept` supporting `hasProperty`). Physical
 actuation remains owned by the actual valve. Supply measurements use the actual
-member equipment and observation location, rather than a fabricated aggregate
-equipment resource or a System treated as a thermal cell.
+actual ConnectionPoint observation location (reference AHU supply-air-out;
+branch examples distinct fan outlets), rather than a System treated as a thermal
+cell. Physical host Equipment executes Functions; logical host association stays
+application metadata.
 
 ## Diagnostics
 
@@ -90,7 +93,9 @@ unknown extensions only after the schema explicitly adds an extension field.
 fan, sensors, chilled-water loop, VAV box and served zone, with layout positions, routed paths,
 Brick container association, sensed properties and a function-block binding. Catalog equipment
 types and all port media are explicit. Connections are directed from upstream outlet to downstream
-inlet. The example is intentionally small and does not claim to encode a complete control sequence.
+inlet. The example is intentionally small. Four additional sequence examples model
+explicit heating/cooling, economizer, fan-pressure and multi-zone reset graphs;
+their source samples and physical assumptions are documented beside each fixture.
 
 Generated graphics, Brick, FDD, control and simulation functions are defined in [runtime-api.md](runtime-api.md). Official Function versus editor FunctionBlock mapping is documented in [semantic-mapping.md](semantic-mapping.md).
 
@@ -98,3 +103,35 @@ Semantic diagnostics retain the complete report's focus, result path, value, and
 project graphs, targets are additionally mapped to editor-local entity or equipment IDs. Semantic
 usability requires a completed run, applicable S223 shapes, and no violation; `conforms` remains the
 SHACL engine's exact conformance result and is exposed separately.
+
+
+## Third-pass entry points and input contract
+
+`contracts/pid-project-v1.schema.json` and the public `project-schema.json` are
+generated together by `scripts/generate-public-schema.mjs` from the Rust type
+contract, including nullable omissions and Rust input defaults.
+`scripts/check-project-schema.py` validates every shipped project input and
+malformed field/control-wire/parameter negatives with JSON Schema2020-12.
+The v0 fixture is migrated through the native CLI before v1 validation.
+
+Additional browser operations include `import_turtle`, `generate_from_graph`,
+`simulate_from_graph`, `simulate_controls_project`, `simulate_controls_from_graph`,
+`apar_catalog`, `evaluate_apar`, `simulation_inputs`, `format_rdf`, `render_operator`,
+`export_brick` and `brick_diagram`. The editor entrypoints are `editor_catalog`,
+`editor_state`, `editor_operation`, `editor_copy` and `editor_sensor_recipes`.
+See [runtime-api.md](runtime-api.md) for payloads and scope; exact types are the
+generated contracts rather than examples of partial JSON.
+
+`rdfSource`, when present after a graph import, retains original dataset, native
+compiler baseline and original-resource mappings. Edits apply represented-triple
+differences while preserving unfamiliar triples and named graphs. Editable
+recovery does not authorize silently replacing the source graph with a canned
+project. Presentation-only Brick groups remain distinct from S223 physical
+containment, logical membership and observation relationships.
+
+The native editor `observe` operation takes an explicit `ObservationRecipe` from
+`editor-generated.ts`: exact location, optional existing Property identity, actual Sensor template,
+quantity kind/unit or enumeration kind, and a readable name. It creates the physical Sensor and
+observation descriptor atomically, together with a typed Property when needed. A retained Property
+keeps its identity and setpoint relations. Ambiguous existing measurements, incompatible value types
+or missing locations reject the whole edit. No lost setpoint association is inferred from a label.

@@ -1,0 +1,1 @@
+Temperature-based economizer selection with a 5 C lower enable threshold, 20% minimum position, inverse return damper and relief following. This is explicit educational logic, not G36 or a calibrated damper-flow model.

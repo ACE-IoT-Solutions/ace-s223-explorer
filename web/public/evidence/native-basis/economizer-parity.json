@@ -1,0 +1,67 @@
+{
+  "wasmSha256": "657040aed91af34b5f49f5c7f3d038cbcc0eef372169b3fd597343e24e2cf7dc",
+  "nativeCliSha256": "ce8c74477a387937652bbb6ff49ee99c0d2b7927cc13eae80dbf34c7aca93f6f",
+  "scriptSha256": "5a0ec703b2d2896a15037d61cbbbbebde46bdde2369cf8ce45ea2beaab7b57c6",
+  "projectSha256": "27ec6c15f6b0dcb11ffd49dfd2f1f66d2f1bf3d0548e1b6ca0bfd374d3a1589f",
+  "requestSha256": "07c4d4e01db59049a66fb817fa9122a56e35b4aba94aa7f69391031b13612354",
+  "traceSha256": "c8bfc08e19d49f2128e9e02161c0dec011d4c4d9323494eedefadda90f22b280",
+  "capabilities": {
+    "generators": [
+      "brick",
+      "graphics",
+      "fdd",
+      "cdl",
+      "modelica"
+    ],
+    "projectContractFingerprint": "148f41bf097a6609",
+    "schema": "pid-project-v1",
+    "semanticConformance": "reported-per-graph",
+    "shaclSupported": [
+      "SHACL Core",
+      "SHACL-SPARQL",
+      "SHACL-AF rules"
+    ],
+    "shaclUnsupported": [],
+    "simulation": true,
+    "simulationScope": "graph-derived-branched-air-water-networks-with-explicit-flow-and-thermal-boundaries",
+    "validation": "official-shacl-core-sparql-shacl-af",
+    "workerProtocolRevision": 5
+  },
+  "fullNativeTraceParity": true,
+  "samples": 121,
+  "explicitOutdoorFlowKgS": 0.2,
+  "explicitReliefFlowKgS": 0.2,
+  "recirculationFlowKgS": 0.8,
+  "supplyFlowKgS": 1,
+  "combinedEnergyResidualJ": 1.862645149230957e-9,
+  "unsupported": [
+    {
+      "project": "hot-water-plant",
+      "diagnostics": [
+        {
+          "code": "UnsupportedPhysicalEquipment",
+          "severity": "error",
+          "message": "No thermal/actuation model is implemented for Boiler (boiler)",
+          "targets": [
+            "source",
+            "boiler"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "chilled-water-plant",
+      "diagnostics": [
+        {
+          "code": "UnsupportedPhysicalEquipment",
+          "severity": "error",
+          "message": "No thermal/actuation model is implemented for Chiller (chiller)",
+          "targets": [
+            "source",
+            "chiller"
+          ]
+        }
+      ]
+    }
+  ]
+}

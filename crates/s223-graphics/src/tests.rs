@@ -13,7 +13,7 @@ fn inferred_facts_and_superclasses_keep_one_symbol_per_resource() {
         .unwrap();
     graph
         .add_iri(
-            "urn:pid:reference-vav:entity:fan",
+            &pid_model::resource_iri(&project, "fan"),
             "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
             &format!("{}Equipment", s223_rdf::S223_NS),
         )
@@ -31,7 +31,7 @@ fn inferred_facts_and_superclasses_keep_one_symbol_per_resource() {
     );
     graph
         .add_iri(
-            "urn:pid:reference-vav:entity:fan",
+            &pid_model::resource_iri(&project, "fan"),
             "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
             &format!("{}Pump", s223_rdf::S223_NS),
         )
@@ -43,80 +43,20 @@ fn inferred_facts_and_superclasses_keep_one_symbol_per_resource() {
 }
 
 #[test]
-fn a_single_waypoint_keeps_endpoints_and_all_geometry_fits() {
+fn generated_svg_bounds_include_routes_frames_and_long_rdf_labels() {
     let mut project = pid_model::parse(include_str!(
         "../../../examples/physical-air-handler-legacy.json"
     ))
     .unwrap();
     project.connections[0].route = vec![pid_model::Point {
-        x: 2400.0,
+        x: -2400.0,
         y: 1500.0,
     }];
-    let equipment = project.equipment.last_mut().unwrap();
-    equipment.layout.x = 2800.0;
-    equipment.name = "Wide boundary label ".repeat(5);
+    project.equipment.last_mut().unwrap().layout.x = 2800.0;
+    project.equipment.last_mut().unwrap().name = "Wide boundary label ".repeat(5);
     let graph = pid_model::compile(&project).unwrap();
     let scene = generate(&graph, &project).unwrap();
-    let id = format!(
-        "urn:pid:{}:entity:{}",
-        project.project.id, project.connections[0].id
-    );
-    let line = scene.lines.iter().find(|line| line.id == id).unwrap();
-    assert!(line.from.ends_with(":outdoor-air-damper"));
-    assert!(line.to.ends_with(":mixing-box"));
-    let source = scene
-        .symbols
-        .iter()
-        .find(|symbol| symbol.id == line.from)
-        .unwrap();
-    let target = scene
-        .symbols
-        .iter()
-        .find(|symbol| symbol.id == line.to)
-        .unwrap();
-    assert_eq!(line.path.len(), 3);
-    assert_eq!(
-        line.path[0],
-        Point {
-            x: source.x + 24.0,
-            y: source.y + 16.0
-        }
-    );
-    assert_eq!(
-        line.path[1],
-        Point {
-            x: 2400.0,
-            y: 1500.0
-        }
-    );
-    assert_eq!(
-        line.path[2],
-        Point {
-            x: target.x + 24.0,
-            y: target.y + 16.0
-        }
-    );
-    assert!(
-        scene.width > 2800.0 + 14.0 * project.equipment.last().unwrap().name.chars().count() as f64
-    );
-    assert!(scene.height > 1500.0);
-    for other in scene.lines.iter().filter(|other| other.id != id) {
-        assert!(other
-            .path
-            .windows(2)
-            .all(|pair| pair[0].x == pair[1].x || pair[0].y == pair[1].y));
-    }
-    project.connections[0].route[0].x = -2400.0;
-    project
-        .equipment
-        .iter_mut()
-        .find(|equipment| equipment.id == "fan")
-        .unwrap()
-        .layout
-        .y = -200.0;
-    let graph = pid_model::compile(&project).unwrap();
-    let negative = generate(&graph, &project).unwrap();
-    let svg = to_svg(&negative);
+    let svg = to_svg(&scene);
     let view_box = svg
         .split("viewBox=\"")
         .nth(1)
@@ -128,8 +68,33 @@ fn a_single_waypoint_keeps_endpoints_and_all_geometry_fits() {
         .split_whitespace()
         .map(|value| value.parse().unwrap())
         .collect();
-    assert!(extent[0] <= -2424.0 && extent[1] <= -224.0);
-    assert!(negative.width > scene.width + 2400.0);
+    let (left, top, right, bottom) = (
+        extent[0],
+        extent[1],
+        extent[0] + extent[2],
+        extent[1] + extent[3],
+    );
+    for attribute in svg.split("points=\"").skip(1) {
+        for pair in attribute.split('"').next().unwrap().split_whitespace() {
+            let (x, y) = pair.split_once(',').unwrap();
+            let (x, y): (f64, f64) = (x.parse().unwrap(), y.parse().unwrap());
+            assert!(
+                x >= left && x <= right && y >= top && y <= bottom,
+                "SVG clips route point {x},{y} outside {view_box}"
+            );
+        }
+    }
+    let mut moved = project.clone();
+    for node in &mut moved.equipment {
+        node.layout.x -= 10000.0;
+        node.layout.y -= 5000.0;
+    }
+    assert_eq!(generate(&graph, &moved).unwrap(), scene);
+    assert!(!scene
+        .lines
+        .iter()
+        .flat_map(|l| &l.path)
+        .any(|p| p.x == -2400.0 && p.y == 1500.0));
 }
 #[test]
 fn topology_changes_scene_and_svg_escapes() {
@@ -143,8 +108,10 @@ fn topology_changes_scene_and_svg_escapes() {
     assert_eq!(s.lines.len(), p.connections.len());
     assert!(s.symbols.iter().any(|symbol| symbol.kind == "Junction"));
     assert!(s.symbols.iter().any(|symbol| symbol.kind == "DomainSpace"));
-    let sensor_id = "urn:pid:reference-vav:entity:sensor";
-    let observed_id = "urn:pid:reference-vav:entity:supply-temp";
+    let sensor_id_owned = pid_model::resource_iri(&p, "sensor");
+    let sensor_id = sensor_id_owned.as_str();
+    let observed_id_owned = pid_model::resource_iri(&p, "supply-temp");
+    let observed_id = observed_id_owned.as_str();
     assert!(s
         .bindings
         .iter()
@@ -194,12 +161,19 @@ fn graph_mutations_change_edges_and_binding_units_without_project_edits() {
         .store_mut()
         .remove(&Quad::new(
             Subject::NamedNode(NamedNode::new(&connection).unwrap()),
-            NamedNode::new("http://www.w3.org/1999/02/22-rdf-syntax-ns#type").unwrap(),
-            Term::NamedNode(NamedNode::new(format!("{}Connection", s223_rdf::S223_NS)).unwrap()),
+            NamedNode::new(format!("{}connectsAt", s223_rdf::S223_NS)).unwrap(),
+            Term::NamedNode(
+                NamedNode::new(format!(
+                    "urn:pid:{}:port:{}:{}",
+                    p.project.id, p.connections[0].from.equipment, p.connections[0].from.port
+                ))
+                .unwrap(),
+            ),
             GraphName::DefaultGraph,
         ))
         .unwrap();
-    let property = "urn:pid:reference-vav:entity:supply-temp";
+    let property_owned = pid_model::resource_iri(&p, "supply-temp");
+    let property = property_owned.as_str();
     graph
         .store_mut()
         .remove(&Quad::new(

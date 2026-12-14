@@ -1,0 +1,475 @@
+<urn:pid:economizer-dual-path:cdl-parameter:minimum-outdoor:f_k> <http://data.ashrae.org/S231#isOfDataType> <http://data.ashrae.org/S231#Real> ;
+	<http://data.ashrae.org/S231#label> "k" ;
+	<http://data.ashrae.org/S231#value> "0.2"^^<http://www.w3.org/2001/XMLSchema#double> ;
+	a <http://data.ashrae.org/S231#Parameter> .
+<urn:pid:economizer-dual-path:cdl-parameter:mixed-air-pi:f_Ti> <http://data.ashrae.org/S231#isOfDataType> <http://data.ashrae.org/S231#Real> ;
+	<http://data.ashrae.org/S231#label> "Ti" ;
+	<http://data.ashrae.org/S231#value> "300"^^<http://www.w3.org/2001/XMLSchema#double> ;
+	a <http://data.ashrae.org/S231#Parameter> .
+<urn:pid:economizer-dual-path:cdl-parameter:mixed-air-pi:f_controllerType> <http://data.ashrae.org/S231#isOfDataType> <http://data.ashrae.org/S231#EnumerationType> ;
+	<http://data.ashrae.org/S231#label> "controllerType" ;
+	<http://data.ashrae.org/S231#value> "PI"^^<http://data.ashrae.org/S231#EnumerationType> ;
+	a <http://data.ashrae.org/S231#Parameter> .
+<urn:pid:economizer-dual-path:cdl-parameter:mixed-air-pi:f_k> <http://data.ashrae.org/S231#isOfDataType> <http://data.ashrae.org/S231#Real> ;
+	<http://data.ashrae.org/S231#label> "k" ;
+	<http://data.ashrae.org/S231#value> "0.1"^^<http://www.w3.org/2001/XMLSchema#double> ;
+	a <http://data.ashrae.org/S231#Parameter> .
+<urn:pid:economizer-dual-path:cdl-parameter:mixed-air-pi:f_r> <http://data.ashrae.org/S231#isOfDataType> <http://data.ashrae.org/S231#Real> ;
+	<http://data.ashrae.org/S231#label> "r" ;
+	<http://data.ashrae.org/S231#value> "1"^^<http://www.w3.org/2001/XMLSchema#double> ;
+	a <http://data.ashrae.org/S231#Parameter> .
+<urn:pid:economizer-dual-path:cdl-parameter:mixed-air-pi:f_reverseActing> <http://data.ashrae.org/S231#isOfDataType> <http://data.ashrae.org/S231#Boolean> ;
+	<http://data.ashrae.org/S231#label> "reverseActing" ;
+	<http://data.ashrae.org/S231#value> false ;
+	a <http://data.ashrae.org/S231#Parameter> .
+<urn:pid:economizer-dual-path:cdl-parameter:mixed-air-pi:f_yMax> <http://data.ashrae.org/S231#isOfDataType> <http://data.ashrae.org/S231#Real> ;
+	<http://data.ashrae.org/S231#label> "yMax" ;
+	<http://data.ashrae.org/S231#value> "1"^^<http://www.w3.org/2001/XMLSchema#double> ;
+	a <http://data.ashrae.org/S231#Parameter> .
+<urn:pid:economizer-dual-path:cdl-parameter:mixed-air-pi:f_yMin> <http://data.ashrae.org/S231#isOfDataType> <http://data.ashrae.org/S231#Real> ;
+	<http://data.ashrae.org/S231#label> "yMin" ;
+	<http://data.ashrae.org/S231#value> "0.2"^^<http://www.w3.org/2001/XMLSchema#double> ;
+	a <http://data.ashrae.org/S231#Parameter> .
+<urn:pid:economizer-dual-path:cdl-parameter:negate-outdoor:f_k> <http://data.ashrae.org/S231#isOfDataType> <http://data.ashrae.org/S231#Real> ;
+	<http://data.ashrae.org/S231#label> "k" ;
+	<http://data.ashrae.org/S231#value> "-1"^^<http://www.w3.org/2001/XMLSchema#double> ;
+	a <http://data.ashrae.org/S231#Parameter> .
+<urn:pid:economizer-dual-path:cdl-parameter:outdoor-above-freeze:f_h> <http://data.ashrae.org/S231#isOfDataType> <http://data.ashrae.org/S231#Real> ;
+	<http://data.ashrae.org/S231#label> "h" ;
+	<http://data.ashrae.org/S231#value> "0.5"^^<http://www.w3.org/2001/XMLSchema#double> ;
+	a <http://data.ashrae.org/S231#Parameter> .
+<urn:pid:economizer-dual-path:cdl-parameter:outdoor-above-freeze:f_t> <http://data.ashrae.org/S231#isOfDataType> <http://data.ashrae.org/S231#Real> ;
+	<http://data.ashrae.org/S231#label> "t" ;
+	<http://data.ashrae.org/S231#value> "5"^^<http://www.w3.org/2001/XMLSchema#double> ;
+	a <http://data.ashrae.org/S231#Parameter> .
+<urn:pid:economizer-dual-path:cdl-parameter:outdoor-favorable:f_h> <http://data.ashrae.org/S231#isOfDataType> <http://data.ashrae.org/S231#Real> ;
+	<http://data.ashrae.org/S231#label> "h" ;
+	<http://data.ashrae.org/S231#value> "0.5"^^<http://www.w3.org/2001/XMLSchema#double> ;
+	a <http://data.ashrae.org/S231#Parameter> .
+<urn:pid:economizer-dual-path:cdl-parameter:relief-follow:f_k> <http://data.ashrae.org/S231#isOfDataType> <http://data.ashrae.org/S231#Real> ;
+	<http://data.ashrae.org/S231#label> "k" ;
+	<http://data.ashrae.org/S231#value> "1"^^<http://www.w3.org/2001/XMLSchema#double> ;
+	a <http://data.ashrae.org/S231#Parameter> .
+<urn:pid:economizer-dual-path:cdl-parameter:return-complement:f_p> <http://data.ashrae.org/S231#isOfDataType> <http://data.ashrae.org/S231#Real> ;
+	<http://data.ashrae.org/S231#label> "p" ;
+	<http://data.ashrae.org/S231#value> "1"^^<http://www.w3.org/2001/XMLSchema#double> ;
+	a <http://data.ashrae.org/S231#Parameter> .
+<urn:pid:economizer-dual-path:cdl-port:economizer-enable:f_u1> <http://data.ashrae.org/S231#label> "u1" ;
+	a <http://data.ashrae.org/S231#BooleanInput> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#value> <urn:pid:economizer-dual-path:control-signal:outdoor-favorable:f_y> .
+<urn:pid:economizer-dual-path:cdl-port:economizer-enable:f_u2> <http://data.ashrae.org/S231#label> "u2" ;
+	a <http://data.ashrae.org/S231#BooleanInput> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#value> <urn:pid:economizer-dual-path:control-signal:outdoor-above-freeze:f_y> .
+<urn:pid:economizer-dual-path:cdl-port:economizer-enable:f_y> <http://data.ashrae.org/S231#isConnectedTo> <urn:pid:economizer-dual-path:cdl-port:outdoor-select:f_u2> ;
+	<http://data.ashrae.org/S231#label> "y" ;
+	a <http://data.ashrae.org/S231#BooleanOutput> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#value> <urn:pid:economizer-dual-path:control-signal:economizer-enable:f_y> .
+<urn:pid:economizer-dual-path:cdl-port:minimum-outdoor:f_y> <http://data.ashrae.org/S231#isConnectedTo> <urn:pid:economizer-dual-path:cdl-port:outdoor-select:f_u3> ;
+	<http://data.ashrae.org/S231#label> "y" ;
+	a <http://data.ashrae.org/S231#RealOutput> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#value> <urn:pid:economizer-dual-path:control-signal:minimum-outdoor:f_y> .
+<urn:pid:economizer-dual-path:cdl-port:mixed-air-pi:f_u_5fm> <http://data.ashrae.org/S231#label> "u_m" ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#object> <urn:pid:economizer-dual-path:entity:mixed-temperature> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate> <http://data.ashrae.org/standard223#hasInput> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#subject> <urn:pid:economizer-dual-path:entity:mixed-air-pi> ;
+	a <http://data.ashrae.org/S231#RealInput> , <http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#value> <urn:pid:economizer-dual-path:entity:mixed-temperature> .
+<urn:pid:economizer-dual-path:cdl-port:mixed-air-pi:f_u_5fs> <http://data.ashrae.org/S231#label> "u_s" ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#object> <urn:pid:economizer-dual-path:entity:mixed-air-setpoint> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate> <http://data.ashrae.org/standard223#hasInput> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#subject> <urn:pid:economizer-dual-path:entity:mixed-air-pi> ;
+	a <http://data.ashrae.org/S231#RealInput> , <http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#value> <urn:pid:economizer-dual-path:entity:mixed-air-setpoint> .
+<urn:pid:economizer-dual-path:cdl-port:mixed-air-pi:f_y> <http://data.ashrae.org/S231#isConnectedTo> <urn:pid:economizer-dual-path:cdl-port:outdoor-select:f_u1> ;
+	<http://data.ashrae.org/S231#label> "y" ;
+	a <http://data.ashrae.org/S231#RealOutput> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#value> <urn:pid:economizer-dual-path:control-signal:mixed-air-pi:f_y> .
+<urn:pid:economizer-dual-path:cdl-port:negate-outdoor:f_u> <http://data.ashrae.org/S231#label> "u" ;
+	a <http://data.ashrae.org/S231#RealInput> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#value> <urn:pid:economizer-dual-path:entity:outdoor-damper-command> .
+<urn:pid:economizer-dual-path:cdl-port:negate-outdoor:f_y> <http://data.ashrae.org/S231#isConnectedTo> <urn:pid:economizer-dual-path:cdl-port:return-complement:f_u> ;
+	<http://data.ashrae.org/S231#label> "y" ;
+	a <http://data.ashrae.org/S231#RealOutput> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#value> <urn:pid:economizer-dual-path:control-signal:negate-outdoor:f_y> .
+<urn:pid:economizer-dual-path:cdl-port:outdoor-above-freeze:f_u> <http://data.ashrae.org/S231#label> "u" ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#object> <urn:pid:economizer-dual-path:entity:outdoor-temperature> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate> <http://data.ashrae.org/standard223#hasInput> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#subject> <urn:pid:economizer-dual-path:entity:outdoor-above-freeze> ;
+	a <http://data.ashrae.org/S231#RealInput> , <http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#value> <urn:pid:economizer-dual-path:entity:outdoor-temperature> .
+<urn:pid:economizer-dual-path:cdl-port:outdoor-above-freeze:f_y> <http://data.ashrae.org/S231#isConnectedTo> <urn:pid:economizer-dual-path:cdl-port:economizer-enable:f_u2> ;
+	<http://data.ashrae.org/S231#label> "y" ;
+	a <http://data.ashrae.org/S231#BooleanOutput> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#value> <urn:pid:economizer-dual-path:control-signal:outdoor-above-freeze:f_y> .
+<urn:pid:economizer-dual-path:cdl-port:outdoor-favorable:f_u1> <http://data.ashrae.org/S231#label> "u1" ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#object> <urn:pid:economizer-dual-path:entity:outdoor-temperature> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate> <http://data.ashrae.org/standard223#hasInput> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#subject> <urn:pid:economizer-dual-path:entity:outdoor-favorable> ;
+	a <http://data.ashrae.org/S231#RealInput> , <http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#value> <urn:pid:economizer-dual-path:entity:outdoor-temperature> .
+<urn:pid:economizer-dual-path:cdl-port:outdoor-favorable:f_u2> <http://data.ashrae.org/S231#label> "u2" ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#object> <urn:pid:economizer-dual-path:entity:return-temperature> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate> <http://data.ashrae.org/standard223#hasInput> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#subject> <urn:pid:economizer-dual-path:entity:outdoor-favorable> ;
+	a <http://data.ashrae.org/S231#RealInput> , <http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#value> <urn:pid:economizer-dual-path:entity:return-temperature> .
+<urn:pid:economizer-dual-path:cdl-port:outdoor-favorable:f_y> <http://data.ashrae.org/S231#isConnectedTo> <urn:pid:economizer-dual-path:cdl-port:economizer-enable:f_u1> ;
+	<http://data.ashrae.org/S231#label> "y" ;
+	a <http://data.ashrae.org/S231#BooleanOutput> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#value> <urn:pid:economizer-dual-path:control-signal:outdoor-favorable:f_y> .
+<urn:pid:economizer-dual-path:cdl-port:outdoor-select:f_u1> <http://data.ashrae.org/S231#label> "u1" ;
+	a <http://data.ashrae.org/S231#RealInput> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#value> <urn:pid:economizer-dual-path:control-signal:mixed-air-pi:f_y> .
+<urn:pid:economizer-dual-path:cdl-port:outdoor-select:f_u2> <http://data.ashrae.org/S231#label> "u2" ;
+	a <http://data.ashrae.org/S231#BooleanInput> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#value> <urn:pid:economizer-dual-path:control-signal:economizer-enable:f_y> .
+<urn:pid:economizer-dual-path:cdl-port:outdoor-select:f_u3> <http://data.ashrae.org/S231#label> "u3" ;
+	a <http://data.ashrae.org/S231#RealInput> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#value> <urn:pid:economizer-dual-path:control-signal:minimum-outdoor:f_y> .
+<urn:pid:economizer-dual-path:cdl-port:outdoor-select:f_y> <http://data.ashrae.org/S231#isConnectedTo> <urn:pid:economizer-dual-path:cdl-port:negate-outdoor:f_u> , <urn:pid:economizer-dual-path:cdl-port:relief-follow:f_u> ;
+	<http://data.ashrae.org/S231#label> "y" ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#object> <urn:pid:economizer-dual-path:entity:outdoor-damper-command> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate> <http://data.ashrae.org/standard223#hasOutput> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#subject> <urn:pid:economizer-dual-path:entity:outdoor-select> ;
+	a <http://data.ashrae.org/S231#RealOutput> , <http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#value> <urn:pid:economizer-dual-path:entity:outdoor-damper-command> .
+<urn:pid:economizer-dual-path:cdl-port:relief-follow:f_u> <http://data.ashrae.org/S231#label> "u" ;
+	a <http://data.ashrae.org/S231#RealInput> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#value> <urn:pid:economizer-dual-path:entity:outdoor-damper-command> .
+<urn:pid:economizer-dual-path:cdl-port:relief-follow:f_y> <http://data.ashrae.org/S231#label> "y" ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#object> <urn:pid:economizer-dual-path:entity:relief-damper-command> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate> <http://data.ashrae.org/standard223#hasOutput> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#subject> <urn:pid:economizer-dual-path:entity:relief-follow> ;
+	a <http://data.ashrae.org/S231#RealOutput> , <http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#value> <urn:pid:economizer-dual-path:entity:relief-damper-command> .
+<urn:pid:economizer-dual-path:cdl-port:return-complement:f_u> <http://data.ashrae.org/S231#label> "u" ;
+	a <http://data.ashrae.org/S231#RealInput> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#value> <urn:pid:economizer-dual-path:control-signal:negate-outdoor:f_y> .
+<urn:pid:economizer-dual-path:cdl-port:return-complement:f_y> <http://data.ashrae.org/S231#label> "y" ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#object> <urn:pid:economizer-dual-path:entity:return-damper-command> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate> <http://data.ashrae.org/standard223#hasOutput> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#subject> <urn:pid:economizer-dual-path:entity:return-complement> ;
+	a <http://data.ashrae.org/S231#RealOutput> , <http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#value> <urn:pid:economizer-dual-path:entity:return-damper-command> .
+<urn:pid:economizer-dual-path:control-signal:economizer-enable:f_y> a <http://data.ashrae.org/standard223#Property> .
+<urn:pid:economizer-dual-path:control-signal:minimum-outdoor:f_y> a <http://data.ashrae.org/standard223#Property> .
+<urn:pid:economizer-dual-path:control-signal:mixed-air-pi:f_y> a <http://data.ashrae.org/standard223#Property> .
+<urn:pid:economizer-dual-path:control-signal:negate-outdoor:f_y> a <http://data.ashrae.org/standard223#Property> .
+<urn:pid:economizer-dual-path:control-signal:outdoor-above-freeze:f_y> a <http://data.ashrae.org/standard223#Property> .
+<urn:pid:economizer-dual-path:control-signal:outdoor-favorable:f_y> a <http://data.ashrae.org/standard223#Property> .
+<urn:pid:economizer-dual-path:entity:ahu> <http://data.ashrae.org/standard223#contains> <urn:pid:economizer-dual-path:entity:coil> , <urn:pid:economizer-dual-path:entity:fan> , <urn:pid:economizer-dual-path:entity:filter> , <urn:pid:economizer-dual-path:entity:mixed-temperature-sensor> , <urn:pid:economizer-dual-path:entity:mixing-box> , <urn:pid:economizer-dual-path:entity:outdoor-air-damper> , <urn:pid:economizer-dual-path:entity:outdoor-temperature-sensor> , <urn:pid:economizer-dual-path:entity:relief-damper> , <urn:pid:economizer-dual-path:entity:return-air-damper> , <urn:pid:economizer-dual-path:entity:return-split> , <urn:pid:economizer-dual-path:entity:return-temperature-sensor> , <urn:pid:economizer-dual-path:entity:sensor> , <urn:pid:economizer-dual-path:entity:valve> ;
+	<http://data.ashrae.org/standard223#executes> <urn:pid:economizer-dual-path:entity:economizer-enable> , <urn:pid:economizer-dual-path:entity:minimum-outdoor> , <urn:pid:economizer-dual-path:entity:mixed-air-pi> , <urn:pid:economizer-dual-path:entity:negate-outdoor> , <urn:pid:economizer-dual-path:entity:outdoor-above-freeze> , <urn:pid:economizer-dual-path:entity:outdoor-favorable> , <urn:pid:economizer-dual-path:entity:outdoor-select> , <urn:pid:economizer-dual-path:entity:relief-follow> , <urn:pid:economizer-dual-path:entity:return-complement> ;
+	<http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:economizer-dual-path:port:ahu:chilled-water-in> , <urn:pid:economizer-dual-path:port:ahu:chilled-water-out> , <urn:pid:economizer-dual-path:port:ahu:outdoor-air-in> , <urn:pid:economizer-dual-path:port:ahu:relief-air-out> , <urn:pid:economizer-dual-path:port:ahu:return-air-in> , <urn:pid:economizer-dual-path:port:ahu:supply-air-out> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:economizer-dual-path:entity:mixed-air-setpoint> , <urn:pid:economizer-dual-path:entity:supply-temp-setpoint> ;
+	a <http://data.ashrae.org/standard223#AirHandlingUnit> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "AHU" .
+<urn:pid:economizer-dual-path:entity:c10> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:economizer-dual-path:port:vav:air-out> , <urn:pid:economizer-dual-path:port:zone-air-space:supply-in> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:economizer-dual-path:entity:c11> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:economizer-dual-path:port:ahu:return-air-in> , <urn:pid:economizer-dual-path:port:zone-air-space:return-out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:economizer-dual-path:entity:c1> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:economizer-dual-path:port:mixing-box:outside-in> , <urn:pid:economizer-dual-path:port:outdoor-air-damper:air-out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:economizer-dual-path:entity:c2> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:economizer-dual-path:port:filter:air-in> , <urn:pid:economizer-dual-path:port:mixing-box:mixed-out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:economizer-dual-path:entity:c3> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:economizer-dual-path:port:coil:air-in> , <urn:pid:economizer-dual-path:port:filter:air-out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:economizer-dual-path:entity:c4> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:economizer-dual-path:port:coil:air-out> , <urn:pid:economizer-dual-path:port:fan:air-in> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:economizer-dual-path:entity:c5> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:economizer-dual-path:port:ahu:supply-air-out> , <urn:pid:economizer-dual-path:port:vav:air-in> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:economizer-dual-path:entity:c6> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:economizer-dual-path:port:ahu:chilled-water-in> , <urn:pid:economizer-dual-path:port:chw-pump:water-out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Pipe> .
+<urn:pid:economizer-dual-path:entity:c7> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:economizer-dual-path:port:coil:water-in> , <urn:pid:economizer-dual-path:port:valve:water-out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Pipe> .
+<urn:pid:economizer-dual-path:entity:c8> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:economizer-dual-path:port:ahu:chilled-water-out> , <urn:pid:economizer-dual-path:port:chw-pump:water-in> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Pipe> .
+<urn:pid:economizer-dual-path:entity:c9> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:economizer-dual-path:port:mixing-box:return-in> , <urn:pid:economizer-dual-path:port:return-air-damper:air-out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:economizer-dual-path:entity:chw-pump> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:economizer-dual-path:port:chw-pump:water-in> , <urn:pid:economizer-dual-path:port:chw-pump:water-out> ;
+	a <http://data.ashrae.org/standard223#Pump> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "CHW pump" .
+<urn:pid:economizer-dual-path:entity:coil> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:economizer-dual-path:port:coil:air-in> , <urn:pid:economizer-dual-path:port:coil:air-out> , <urn:pid:economizer-dual-path:port:coil:water-in> , <urn:pid:economizer-dual-path:port:coil:water-out> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Cooling> ;
+	a <http://data.ashrae.org/standard223#CoolingCoil> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Chilled water coil" .
+<urn:pid:economizer-dual-path:entity:cooling-valve-command> <http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/UNITLESS> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableActuatableProperty> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Cooling valve command" .
+<urn:pid:economizer-dual-path:entity:economizer-enable> <http://data.ashrae.org/S231#hasInput> <urn:pid:economizer-dual-path:cdl-port:economizer-enable:f_u1> , <urn:pid:economizer-dual-path:cdl-port:economizer-enable:f_u2> ;
+	<http://data.ashrae.org/S231#hasOutput> <urn:pid:economizer-dual-path:cdl-port:economizer-enable:f_y> ;
+	<http://data.ashrae.org/standard223#hasInput> <urn:pid:economizer-dual-path:control-signal:outdoor-above-freeze:f_y> , <urn:pid:economizer-dual-path:control-signal:outdoor-favorable:f_y> ;
+	<http://data.ashrae.org/standard223#hasOutput> <urn:pid:economizer-dual-path:control-signal:economizer-enable:f_y> ;
+	a <http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.And> , <http://data.ashrae.org/standard223#Function> .
+<urn:pid:economizer-dual-path:entity:fan> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:economizer-dual-path:port:fan:air-in> , <urn:pid:economizer-dual-path:port:fan:air-out> ;
+	a <http://data.ashrae.org/standard223#Fan> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply fan" .
+<urn:pid:economizer-dual-path:entity:filter> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:economizer-dual-path:port:filter:air-in> , <urn:pid:economizer-dual-path:port:filter:air-out> ;
+	a <http://data.ashrae.org/standard223#Filter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Filter" .
+<urn:pid:economizer-dual-path:entity:minimum-outdoor> <http://data.ashrae.org/S231#hasOutput> <urn:pid:economizer-dual-path:cdl-port:minimum-outdoor:f_y> ;
+	<http://data.ashrae.org/S231#hasParameter> <urn:pid:economizer-dual-path:cdl-parameter:minimum-outdoor:f_k> ;
+	<http://data.ashrae.org/standard223#hasOutput> <urn:pid:economizer-dual-path:control-signal:minimum-outdoor:f_y> ;
+	a <http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.Constant> , <http://data.ashrae.org/standard223#Function> .
+<urn:pid:economizer-dual-path:entity:mixed-air-pi> <http://data.ashrae.org/S231#hasInput> <urn:pid:economizer-dual-path:cdl-port:mixed-air-pi:f_u_5fm> , <urn:pid:economizer-dual-path:cdl-port:mixed-air-pi:f_u_5fs> ;
+	<http://data.ashrae.org/S231#hasOutput> <urn:pid:economizer-dual-path:cdl-port:mixed-air-pi:f_y> ;
+	<http://data.ashrae.org/S231#hasParameter> <urn:pid:economizer-dual-path:cdl-parameter:mixed-air-pi:f_Ti> , <urn:pid:economizer-dual-path:cdl-parameter:mixed-air-pi:f_controllerType> , <urn:pid:economizer-dual-path:cdl-parameter:mixed-air-pi:f_k> , <urn:pid:economizer-dual-path:cdl-parameter:mixed-air-pi:f_r> , <urn:pid:economizer-dual-path:cdl-parameter:mixed-air-pi:f_reverseActing> , <urn:pid:economizer-dual-path:cdl-parameter:mixed-air-pi:f_yMax> , <urn:pid:economizer-dual-path:cdl-parameter:mixed-air-pi:f_yMin> ;
+	<http://data.ashrae.org/standard223#hasInput> <urn:pid:economizer-dual-path:entity:mixed-air-setpoint> , <urn:pid:economizer-dual-path:entity:mixed-temperature> ;
+	<http://data.ashrae.org/standard223#hasOutput> <urn:pid:economizer-dual-path:control-signal:mixed-air-pi:f_y> ;
+	a <http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.PID> , <http://data.ashrae.org/standard223#Function> .
+<urn:pid:economizer-dual-path:entity:mixed-air-setpoint> <http://data.ashrae.org/standard223#hasAspect> <http://data.ashrae.org/standard223#Aspect-Setpoint> ;
+	<http://data.ashrae.org/standard223#hasValue> "21"^^<http://www.w3.org/2001/XMLSchema#double> ;
+	<http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/DEG_C> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Mixed air setpoint" .
+<urn:pid:economizer-dual-path:entity:mixed-temperature-sensor> <http://data.ashrae.org/standard223#hasObservationLocation> <urn:pid:economizer-dual-path:port:mixing-box:mixed-out> ;
+	<http://data.ashrae.org/standard223#observes> <urn:pid:economizer-dual-path:entity:mixed-temperature> ;
+	a <http://data.ashrae.org/standard223#TemperatureSensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Mixed Temperature" .
+<urn:pid:economizer-dual-path:entity:mixed-temperature> <http://data.ashrae.org/standard223#hasSetpoint> <urn:pid:economizer-dual-path:entity:mixed-air-setpoint> ;
+	<http://data.ashrae.org/standard223#ofMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/DEG_C> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableObservableProperty> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Mixed Temperature" .
+<urn:pid:economizer-dual-path:entity:mixing-box> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:economizer-dual-path:port:mixing-box:mixed-out> , <urn:pid:economizer-dual-path:port:mixing-box:outside-in> , <urn:pid:economizer-dual-path:port:mixing-box:return-in> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Junction> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Mixing box junction" .
+<urn:pid:economizer-dual-path:entity:negate-outdoor> <http://data.ashrae.org/S231#hasInput> <urn:pid:economizer-dual-path:cdl-port:negate-outdoor:f_u> ;
+	<http://data.ashrae.org/S231#hasOutput> <urn:pid:economizer-dual-path:cdl-port:negate-outdoor:f_y> ;
+	<http://data.ashrae.org/S231#hasParameter> <urn:pid:economizer-dual-path:cdl-parameter:negate-outdoor:f_k> ;
+	<http://data.ashrae.org/standard223#hasInput> <urn:pid:economizer-dual-path:entity:outdoor-damper-command> ;
+	<http://data.ashrae.org/standard223#hasOutput> <urn:pid:economizer-dual-path:control-signal:negate-outdoor:f_y> ;
+	a <http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter> , <http://data.ashrae.org/standard223#Function> .
+<urn:pid:economizer-dual-path:entity:outdoor-above-freeze> <http://data.ashrae.org/S231#hasInput> <urn:pid:economizer-dual-path:cdl-port:outdoor-above-freeze:f_u> ;
+	<http://data.ashrae.org/S231#hasOutput> <urn:pid:economizer-dual-path:cdl-port:outdoor-above-freeze:f_y> ;
+	<http://data.ashrae.org/S231#hasParameter> <urn:pid:economizer-dual-path:cdl-parameter:outdoor-above-freeze:f_h> , <urn:pid:economizer-dual-path:cdl-parameter:outdoor-above-freeze:f_t> ;
+	<http://data.ashrae.org/standard223#hasInput> <urn:pid:economizer-dual-path:entity:outdoor-temperature> ;
+	<http://data.ashrae.org/standard223#hasOutput> <urn:pid:economizer-dual-path:control-signal:outdoor-above-freeze:f_y> ;
+	a <http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.GreaterThreshold> , <http://data.ashrae.org/standard223#Function> .
+<urn:pid:economizer-dual-path:entity:outdoor-air-damper> <http://data.ashrae.org/standard223#actuatedByProperty> <urn:pid:economizer-dual-path:entity:outdoor-damper-command> ;
+	<http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:economizer-dual-path:port:outdoor-air-damper:air-in> , <urn:pid:economizer-dual-path:port:outdoor-air-damper:air-out> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:economizer-dual-path:entity:outdoor-damper-command> ;
+	a <http://data.ashrae.org/standard223#Damper> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Outdoor air damper" .
+<urn:pid:economizer-dual-path:entity:outdoor-damper-command> <http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/UNITLESS> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableActuatableProperty> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Outdoor damper command" .
+<urn:pid:economizer-dual-path:entity:outdoor-favorable> <http://data.ashrae.org/S231#hasInput> <urn:pid:economizer-dual-path:cdl-port:outdoor-favorable:f_u1> , <urn:pid:economizer-dual-path:cdl-port:outdoor-favorable:f_u2> ;
+	<http://data.ashrae.org/S231#hasOutput> <urn:pid:economizer-dual-path:cdl-port:outdoor-favorable:f_y> ;
+	<http://data.ashrae.org/S231#hasParameter> <urn:pid:economizer-dual-path:cdl-parameter:outdoor-favorable:f_h> ;
+	<http://data.ashrae.org/standard223#hasInput> <urn:pid:economizer-dual-path:entity:outdoor-temperature> , <urn:pid:economizer-dual-path:entity:return-temperature> ;
+	<http://data.ashrae.org/standard223#hasOutput> <urn:pid:economizer-dual-path:control-signal:outdoor-favorable:f_y> ;
+	a <http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Less> , <http://data.ashrae.org/standard223#Function> .
+<urn:pid:economizer-dual-path:entity:outdoor-select> <http://data.ashrae.org/S231#hasInput> <urn:pid:economizer-dual-path:cdl-port:outdoor-select:f_u1> , <urn:pid:economizer-dual-path:cdl-port:outdoor-select:f_u2> , <urn:pid:economizer-dual-path:cdl-port:outdoor-select:f_u3> ;
+	<http://data.ashrae.org/S231#hasOutput> <urn:pid:economizer-dual-path:cdl-port:outdoor-select:f_y> ;
+	<http://data.ashrae.org/standard223#hasInput> <urn:pid:economizer-dual-path:control-signal:economizer-enable:f_y> , <urn:pid:economizer-dual-path:control-signal:minimum-outdoor:f_y> , <urn:pid:economizer-dual-path:control-signal:mixed-air-pi:f_y> ;
+	<http://data.ashrae.org/standard223#hasOutput> <urn:pid:economizer-dual-path:entity:outdoor-damper-command> ;
+	a <http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Switch> , <http://data.ashrae.org/standard223#Function> .
+<urn:pid:economizer-dual-path:entity:outdoor-temperature-sensor> <http://data.ashrae.org/standard223#hasObservationLocation> <urn:pid:economizer-dual-path:port:ahu:outdoor-air-in> ;
+	<http://data.ashrae.org/standard223#observes> <urn:pid:economizer-dual-path:entity:outdoor-temperature> ;
+	a <http://data.ashrae.org/standard223#TemperatureSensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Outdoor Temperature" .
+<urn:pid:economizer-dual-path:entity:outdoor-temperature> <http://data.ashrae.org/standard223#ofMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/DEG_C> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableObservableProperty> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Outdoor Temperature" .
+<urn:pid:economizer-dual-path:entity:relief-damper-command> <http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/UNITLESS> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableActuatableProperty> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Relief damper command" .
+<urn:pid:economizer-dual-path:entity:relief-damper> <http://data.ashrae.org/standard223#actuatedByProperty> <urn:pid:economizer-dual-path:entity:relief-damper-command> ;
+	<http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:economizer-dual-path:port:relief-damper:air-in> , <urn:pid:economizer-dual-path:port:relief-damper:air-out> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:economizer-dual-path:entity:relief-damper-command> ;
+	a <http://data.ashrae.org/standard223#Damper> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Relief air damper" .
+<urn:pid:economizer-dual-path:entity:relief-follow> <http://data.ashrae.org/S231#hasInput> <urn:pid:economizer-dual-path:cdl-port:relief-follow:f_u> ;
+	<http://data.ashrae.org/S231#hasOutput> <urn:pid:economizer-dual-path:cdl-port:relief-follow:f_y> ;
+	<http://data.ashrae.org/S231#hasParameter> <urn:pid:economizer-dual-path:cdl-parameter:relief-follow:f_k> ;
+	<http://data.ashrae.org/standard223#hasInput> <urn:pid:economizer-dual-path:entity:outdoor-damper-command> ;
+	<http://data.ashrae.org/standard223#hasOutput> <urn:pid:economizer-dual-path:entity:relief-damper-command> ;
+	a <http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter> , <http://data.ashrae.org/standard223#Function> .
+<urn:pid:economizer-dual-path:entity:return-air-damper> <http://data.ashrae.org/standard223#actuatedByProperty> <urn:pid:economizer-dual-path:entity:return-damper-command> ;
+	<http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:economizer-dual-path:port:return-air-damper:air-in> , <urn:pid:economizer-dual-path:port:return-air-damper:air-out> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:economizer-dual-path:entity:return-damper-command> ;
+	a <http://data.ashrae.org/standard223#Damper> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Return air damper" .
+<urn:pid:economizer-dual-path:entity:return-complement> <http://data.ashrae.org/S231#hasInput> <urn:pid:economizer-dual-path:cdl-port:return-complement:f_u> ;
+	<http://data.ashrae.org/S231#hasOutput> <urn:pid:economizer-dual-path:cdl-port:return-complement:f_y> ;
+	<http://data.ashrae.org/S231#hasParameter> <urn:pid:economizer-dual-path:cdl-parameter:return-complement:f_p> ;
+	<http://data.ashrae.org/standard223#hasInput> <urn:pid:economizer-dual-path:control-signal:negate-outdoor:f_y> ;
+	<http://data.ashrae.org/standard223#hasOutput> <urn:pid:economizer-dual-path:entity:return-damper-command> ;
+	a <http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.AddParameter> , <http://data.ashrae.org/standard223#Function> .
+<urn:pid:economizer-dual-path:entity:return-damper-command> <http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/UNITLESS> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableActuatableProperty> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Return damper command" .
+<urn:pid:economizer-dual-path:entity:return-recirculation> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:economizer-dual-path:port:return-air-damper:air-in> , <urn:pid:economizer-dual-path:port:return-split:recirculated-out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:economizer-dual-path:entity:return-relief> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:economizer-dual-path:port:relief-damper:air-in> , <urn:pid:economizer-dual-path:port:return-split:relief-out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:economizer-dual-path:entity:return-split> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:economizer-dual-path:port:return-split:recirculated-out> , <urn:pid:economizer-dual-path:port:return-split:relief-out> , <urn:pid:economizer-dual-path:port:return-split:return-in> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Junction> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Return and relief split" .
+<urn:pid:economizer-dual-path:entity:return-temperature-sensor> <http://data.ashrae.org/standard223#hasObservationLocation> <urn:pid:economizer-dual-path:port:return-split:return-in> ;
+	<http://data.ashrae.org/standard223#observes> <urn:pid:economizer-dual-path:entity:return-temperature> ;
+	a <http://data.ashrae.org/standard223#TemperatureSensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Return Temperature" .
+<urn:pid:economizer-dual-path:entity:return-temperature> <http://data.ashrae.org/standard223#ofMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/DEG_C> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableObservableProperty> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Return Temperature" .
+<urn:pid:economizer-dual-path:entity:sensor> <http://data.ashrae.org/standard223#hasObservationLocation> <urn:pid:economizer-dual-path:port:ahu:supply-air-out> ;
+	<http://data.ashrae.org/standard223#observes> <urn:pid:economizer-dual-path:entity:supply-temp> ;
+	a <http://data.ashrae.org/standard223#TemperatureSensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply air temperature sensor" .
+<urn:pid:economizer-dual-path:entity:supply-temp-setpoint> <http://data.ashrae.org/standard223#hasValue> "21.0"^^<http://www.w3.org/2001/XMLSchema#double> ;
+	<http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/DEG_C> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply air temperature setpoint" .
+<urn:pid:economizer-dual-path:entity:supply-temp> <http://data.ashrae.org/standard223#hasSetpoint> <urn:pid:economizer-dual-path:entity:supply-temp-setpoint> ;
+	<http://data.ashrae.org/standard223#ofMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/DEG_C> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableObservableProperty> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply air temperature" .
+<urn:pid:economizer-dual-path:entity:valve> <http://data.ashrae.org/standard223#actuatedByProperty> <urn:pid:economizer-dual-path:entity:cooling-valve-command> ;
+	<http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:economizer-dual-path:port:valve:water-in> , <urn:pid:economizer-dual-path:port:valve:water-out> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:economizer-dual-path:entity:cooling-valve-command> ;
+	a <http://data.ashrae.org/standard223#TwoWayValve> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "CHW valve" .
+<urn:pid:economizer-dual-path:entity:vav-damper> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:economizer-dual-path:port:vav-damper:air-in> , <urn:pid:economizer-dual-path:port:vav-damper:air-out> ;
+	a <http://data.ashrae.org/standard223#Damper> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "VAV internal damper" .
+<urn:pid:economizer-dual-path:entity:vav> <http://data.ashrae.org/standard223#contains> <urn:pid:economizer-dual-path:entity:vav-damper> ;
+	<http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:economizer-dual-path:port:vav:air-in> , <urn:pid:economizer-dual-path:port:vav:air-out> ;
+	a <http://data.ashrae.org/standard223#SingleDuctTerminal> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "VAV box" .
+<urn:pid:economizer-dual-path:entity:zone-1> <http://data.ashrae.org/standard223#encloses> <urn:pid:economizer-dual-path:entity:zone-air-space> ;
+	a <http://data.ashrae.org/standard223#PhysicalSpace> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Office zone" .
+<urn:pid:economizer-dual-path:entity:zone-air-space> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:economizer-dual-path:port:zone-air-space:exhaust-out> , <urn:pid:economizer-dual-path:port:zone-air-space:return-out> , <urn:pid:economizer-dual-path:port:zone-air-space:supply-in> ;
+	<http://data.ashrae.org/standard223#hasDomain> <http://data.ashrae.org/standard223#Domain-HVAC> ;
+	<http://data.ashrae.org/standard223#hasOptionalConnectionPoint> <urn:pid:economizer-dual-path:port:zone-air-space:exhaust-out> ;
+	a <http://data.ashrae.org/standard223#DomainSpace> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Office air domain" .
+<urn:pid:economizer-dual-path:port:ahu:chilled-water-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:ahu:chilled-water-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:ahu:outdoor-air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:economizer-dual-path:entity:outdoor-temperature> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-OutdoorAirIntake> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:ahu:relief-air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Relief> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:ahu:return-air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Return> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:ahu:supply-air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:economizer-dual-path:entity:supply-temp> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Supply> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:chw-pump:water-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:chw-pump:water-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:coil:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:coil:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:coil:water-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:coil:water-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:economizer-dual-path:port:ahu:chilled-water-out> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:fan:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:fan:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Supply> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:economizer-dual-path:port:ahu:supply-air-out> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:filter:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:filter:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:mixing-box:mixed-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:economizer-dual-path:entity:mixed-temperature> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:mixing-box:outside-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:mixing-box:return-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:outdoor-air-damper:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-OutdoorAirIntake> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:economizer-dual-path:port:ahu:outdoor-air-in> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:outdoor-air-damper:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:relief-damper:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:relief-damper:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Relief> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:economizer-dual-path:port:ahu:relief-air-out> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:return-air-damper:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Return> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:return-air-damper:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:return-split:recirculated-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:return-split:relief-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:return-split:return-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:economizer-dual-path:entity:return-temperature> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Return> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:economizer-dual-path:port:ahu:return-air-in> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:valve:water-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:economizer-dual-path:port:ahu:chilled-water-in> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:valve:water-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:vav-damper:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:economizer-dual-path:port:vav:air-in> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:vav-damper:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:economizer-dual-path:port:vav:air-out> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:vav:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:vav:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:zone-air-space:exhaust-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Exhaust> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:zone-air-space:return-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:economizer-dual-path:port:zone-air-space:supply-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:economizer-dual-path:system> <http://data.ashrae.org/standard223#hasBoundaryConnectionPoint> <urn:pid:economizer-dual-path:port:ahu:outdoor-air-in> , <urn:pid:economizer-dual-path:port:ahu:relief-air-out> ;
+	<http://data.ashrae.org/standard223#hasMember> <urn:pid:economizer-dual-path:entity:ahu> , <urn:pid:economizer-dual-path:entity:chw-pump> , <urn:pid:economizer-dual-path:entity:coil> , <urn:pid:economizer-dual-path:entity:fan> , <urn:pid:economizer-dual-path:entity:filter> , <urn:pid:economizer-dual-path:entity:mixed-temperature-sensor> , <urn:pid:economizer-dual-path:entity:mixing-box> , <urn:pid:economizer-dual-path:entity:outdoor-air-damper> , <urn:pid:economizer-dual-path:entity:outdoor-temperature-sensor> , <urn:pid:economizer-dual-path:entity:relief-damper> , <urn:pid:economizer-dual-path:entity:return-air-damper> , <urn:pid:economizer-dual-path:entity:return-split> , <urn:pid:economizer-dual-path:entity:return-temperature-sensor> , <urn:pid:economizer-dual-path:entity:sensor> , <urn:pid:economizer-dual-path:entity:valve> , <urn:pid:economizer-dual-path:entity:vav-damper> , <urn:pid:economizer-dual-path:entity:vav> ;
+	a <http://data.ashrae.org/standard223#System> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Economizer damper interoperation" .

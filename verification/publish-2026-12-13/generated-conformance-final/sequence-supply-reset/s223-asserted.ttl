@@ -1,0 +1,429 @@
+<urn:pid:sequence-supply-reset:control-signal:maximum-zone-demand:f_y> <http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/UNITLESS> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "maximum-zone-demand y signal" .
+<urn:pid:sequence-supply-reset:control-signal:reset-cool:f_y> <http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/UNITLESS> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "reset-cool y signal" .
+<urn:pid:sequence-supply-reset:control-signal:reset-warm:f_y> <http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/UNITLESS> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "reset-warm y signal" .
+<urn:pid:sequence-supply-reset:control-signal:reset-x-high:f_y> <http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/UNITLESS> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "reset-x-high y signal" .
+<urn:pid:sequence-supply-reset:control-signal:reset-x-low:f_y> <http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Dimensionless> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/UNITLESS> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "reset-x-low y signal" .
+<urn:pid:sequence-supply-reset:entity:ahu-controller> <http://data.ashrae.org/standard223#executes> <urn:pid:sequence-supply-reset:entity:branch-1-pi> , <urn:pid:sequence-supply-reset:entity:branch-2-pi> , <urn:pid:sequence-supply-reset:entity:maximum-zone-demand> , <urn:pid:sequence-supply-reset:entity:reset-cool> , <urn:pid:sequence-supply-reset:entity:reset-line> , <urn:pid:sequence-supply-reset:entity:reset-warm> , <urn:pid:sequence-supply-reset:entity:reset-x-high> , <urn:pid:sequence-supply-reset:entity:reset-x-low> ;
+	a <http://data.ashrae.org/standard223#Controller> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "AHU controller" .
+<urn:pid:sequence-supply-reset:entity:ahu-water-out-to-pump> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-supply-reset:port:ahu:chilled-water-out> , <urn:pid:sequence-supply-reset:port:chw-pump:water-in> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Pipe> .
+<urn:pid:sequence-supply-reset:entity:ahu> <http://data.ashrae.org/standard223#contains> <urn:pid:sequence-supply-reset:entity:ahu-controller> , <urn:pid:sequence-supply-reset:entity:air-merge> , <urn:pid:sequence-supply-reset:entity:air-split> , <urn:pid:sequence-supply-reset:entity:coil-2> , <urn:pid:sequence-supply-reset:entity:coil> , <urn:pid:sequence-supply-reset:entity:fan-2> , <urn:pid:sequence-supply-reset:entity:fan> , <urn:pid:sequence-supply-reset:entity:filter> , <urn:pid:sequence-supply-reset:entity:mixing-box> , <urn:pid:sequence-supply-reset:entity:outdoor-air-damper> , <urn:pid:sequence-supply-reset:entity:return-air-damper> , <urn:pid:sequence-supply-reset:entity:sensor-2> , <urn:pid:sequence-supply-reset:entity:sensor> , <urn:pid:sequence-supply-reset:entity:valve-2> , <urn:pid:sequence-supply-reset:entity:valve> , <urn:pid:sequence-supply-reset:entity:water-merge> , <urn:pid:sequence-supply-reset:entity:water-split> ;
+	<http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-supply-reset:port:ahu:chilled-water-in> , <urn:pid:sequence-supply-reset:port:ahu:chilled-water-out> , <urn:pid:sequence-supply-reset:port:ahu:outdoor-air-in> , <urn:pid:sequence-supply-reset:port:ahu:return-air-in> , <urn:pid:sequence-supply-reset:port:ahu:supply-air-out> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:sequence-supply-reset:entity:branch-2-setpoint> , <urn:pid:sequence-supply-reset:entity:reset-supply-setpoint> , <urn:pid:sequence-supply-reset:entity:supply-temp-setpoint> ;
+	a <http://data.ashrae.org/standard223#AirHandlingUnit> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "AHU" .
+<urn:pid:sequence-supply-reset:entity:air-in-split> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-supply-reset:port:air-split:in> , <urn:pid:sequence-supply-reset:port:filter:air-out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:sequence-supply-reset:entity:air-merge> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-supply-reset:port:air-merge:a> , <urn:pid:sequence-supply-reset:port:air-merge:b> , <urn:pid:sequence-supply-reset:port:air-merge:out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Junction> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Air branch merger" .
+<urn:pid:sequence-supply-reset:entity:air-split> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-supply-reset:port:air-split:a> , <urn:pid:sequence-supply-reset:port:air-split:b> , <urn:pid:sequence-supply-reset:port:air-split:in> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Junction> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Air branch splitter" .
+<urn:pid:sequence-supply-reset:entity:air-to-coil-a> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-supply-reset:port:air-split:a> , <urn:pid:sequence-supply-reset:port:coil:air-in> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:sequence-supply-reset:entity:air-to-coil-b> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-supply-reset:port:air-split:b> , <urn:pid:sequence-supply-reset:port:coil-2:air-in> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:sequence-supply-reset:entity:branch-1-pi> <http://data.ashrae.org/standard223#hasInput> <urn:pid:sequence-supply-reset:entity:reset-supply-setpoint> , <urn:pid:sequence-supply-reset:entity:supply-temp> ;
+	<http://data.ashrae.org/standard223#hasOutput> <urn:pid:sequence-supply-reset:entity:cooling-valve-command> ;
+	a <http://data.ashrae.org/standard223#Function> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "branch 1 pi" .
+<urn:pid:sequence-supply-reset:entity:branch-2-pi> <http://data.ashrae.org/standard223#hasInput> <urn:pid:sequence-supply-reset:entity:branch-2-temp> , <urn:pid:sequence-supply-reset:entity:reset-supply-setpoint> ;
+	<http://data.ashrae.org/standard223#hasOutput> <urn:pid:sequence-supply-reset:entity:valve-2-command> ;
+	a <http://data.ashrae.org/standard223#Function> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "branch 2 pi" .
+<urn:pid:sequence-supply-reset:entity:branch-2-setpoint> <http://data.ashrae.org/standard223#hasValue> "14"^^<http://www.w3.org/2001/XMLSchema#double> ;
+	<http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/DEG_C> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Parallel branch setpoint" .
+<urn:pid:sequence-supply-reset:entity:branch-2-temp> <http://data.ashrae.org/standard223#hasSetpoint> <urn:pid:sequence-supply-reset:entity:reset-supply-setpoint> ;
+	<http://data.ashrae.org/standard223#ofMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/DEG_C> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableObservableProperty> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Parallel branch supply temperature" .
+<urn:pid:sequence-supply-reset:entity:c1> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-supply-reset:port:mixing-box:outside-in> , <urn:pid:sequence-supply-reset:port:outdoor-air-damper:air-out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:sequence-supply-reset:entity:c2> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-supply-reset:port:filter:air-in> , <urn:pid:sequence-supply-reset:port:mixing-box:mixed-out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:sequence-supply-reset:entity:c5> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-supply-reset:port:ahu:supply-air-out> , <urn:pid:sequence-supply-reset:port:vav:air-in> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:sequence-supply-reset:entity:c9> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-supply-reset:port:mixing-box:return-in> , <urn:pid:sequence-supply-reset:port:return-air-damper:air-out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:sequence-supply-reset:entity:chw-pump> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-supply-reset:port:chw-pump:water-in> , <urn:pid:sequence-supply-reset:port:chw-pump:water-out> ;
+	a <http://data.ashrae.org/standard223#Pump> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "CHW pump" .
+<urn:pid:sequence-supply-reset:entity:coil-2> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-supply-reset:port:coil-2:air-in> , <urn:pid:sequence-supply-reset:port:coil-2:air-out> , <urn:pid:sequence-supply-reset:port:coil-2:water-in> , <urn:pid:sequence-supply-reset:port:coil-2:water-out> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Cooling> ;
+	a <http://data.ashrae.org/standard223#CoolingCoil> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Parallel chilled water coil" .
+<urn:pid:sequence-supply-reset:entity:coil-a-to-fan> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-supply-reset:port:coil:air-out> , <urn:pid:sequence-supply-reset:port:fan:air-in> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:sequence-supply-reset:entity:coil-a-to-water-merge> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-supply-reset:port:coil:water-out> , <urn:pid:sequence-supply-reset:port:water-merge:a> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Pipe> .
+<urn:pid:sequence-supply-reset:entity:coil-b-to-fan> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-supply-reset:port:coil-2:air-out> , <urn:pid:sequence-supply-reset:port:fan-2:air-in> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:sequence-supply-reset:entity:coil-b-to-water-merge> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-supply-reset:port:coil-2:water-out> , <urn:pid:sequence-supply-reset:port:water-merge:b> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Pipe> .
+<urn:pid:sequence-supply-reset:entity:coil> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-supply-reset:port:coil:air-in> , <urn:pid:sequence-supply-reset:port:coil:air-out> , <urn:pid:sequence-supply-reset:port:coil:water-in> , <urn:pid:sequence-supply-reset:port:coil:water-out> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Cooling> ;
+	a <http://data.ashrae.org/standard223#CoolingCoil> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Chilled water coil" .
+<urn:pid:sequence-supply-reset:entity:cooling-valve-command> <http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/UNITLESS> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableActuatableProperty> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Cooling valve command" .
+<urn:pid:sequence-supply-reset:entity:fan-2> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-supply-reset:port:fan-2:air-in> , <urn:pid:sequence-supply-reset:port:fan-2:air-out> ;
+	a <http://data.ashrae.org/standard223#Fan> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Parallel branch supply fan" .
+<urn:pid:sequence-supply-reset:entity:fan-a-to-merge> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-supply-reset:port:air-merge:a> , <urn:pid:sequence-supply-reset:port:fan:air-out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:sequence-supply-reset:entity:fan-b-to-merge> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-supply-reset:port:air-merge:b> , <urn:pid:sequence-supply-reset:port:fan-2:air-out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:sequence-supply-reset:entity:fan> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-supply-reset:port:fan:air-in> , <urn:pid:sequence-supply-reset:port:fan:air-out> ;
+	a <http://data.ashrae.org/standard223#Fan> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply fan" .
+<urn:pid:sequence-supply-reset:entity:filter> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-supply-reset:port:filter:air-in> , <urn:pid:sequence-supply-reset:port:filter:air-out> ;
+	a <http://data.ashrae.org/standard223#Filter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Filter" .
+<urn:pid:sequence-supply-reset:entity:maximum-zone-demand> <http://data.ashrae.org/standard223#hasInput> <urn:pid:sequence-supply-reset:entity:zone-demand-1> , <urn:pid:sequence-supply-reset:entity:zone-demand-2> ;
+	<http://data.ashrae.org/standard223#hasOutput> <urn:pid:sequence-supply-reset:control-signal:maximum-zone-demand:f_y> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:sequence-supply-reset:control-signal:maximum-zone-demand:f_y> ;
+	a <http://data.ashrae.org/standard223#Function> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "maximum zone demand" .
+<urn:pid:sequence-supply-reset:entity:mixing-box> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-supply-reset:port:mixing-box:mixed-out> , <urn:pid:sequence-supply-reset:port:mixing-box:outside-in> , <urn:pid:sequence-supply-reset:port:mixing-box:return-in> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Junction> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Mixing box junction" .
+<urn:pid:sequence-supply-reset:entity:outdoor-air-damper> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-supply-reset:port:outdoor-air-damper:air-in> , <urn:pid:sequence-supply-reset:port:outdoor-air-damper:air-out> ;
+	a <http://data.ashrae.org/standard223#Damper> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Outdoor air damper" .
+<urn:pid:sequence-supply-reset:entity:pump-to-ahu-water-in> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-supply-reset:port:ahu:chilled-water-in> , <urn:pid:sequence-supply-reset:port:chw-pump:water-out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Pipe> .
+<urn:pid:sequence-supply-reset:entity:reset-cool> <http://data.ashrae.org/standard223#hasOutput> <urn:pid:sequence-supply-reset:control-signal:reset-cool:f_y> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:sequence-supply-reset:control-signal:reset-cool:f_y> ;
+	a <http://data.ashrae.org/standard223#Function> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "reset cool" .
+<urn:pid:sequence-supply-reset:entity:reset-line> <http://data.ashrae.org/standard223#hasInput> <urn:pid:sequence-supply-reset:control-signal:maximum-zone-demand:f_y> , <urn:pid:sequence-supply-reset:control-signal:reset-cool:f_y> , <urn:pid:sequence-supply-reset:control-signal:reset-warm:f_y> , <urn:pid:sequence-supply-reset:control-signal:reset-x-high:f_y> , <urn:pid:sequence-supply-reset:control-signal:reset-x-low:f_y> ;
+	<http://data.ashrae.org/standard223#hasOutput> <urn:pid:sequence-supply-reset:entity:reset-supply-setpoint> ;
+	a <http://data.ashrae.org/standard223#Function> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "reset line" .
+<urn:pid:sequence-supply-reset:entity:reset-supply-setpoint> <http://data.ashrae.org/standard223#hasAspect> <http://data.ashrae.org/standard223#Aspect-Setpoint> ;
+	<http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/DEG_C> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Reset supply setpoint" .
+<urn:pid:sequence-supply-reset:entity:reset-warm> <http://data.ashrae.org/standard223#hasOutput> <urn:pid:sequence-supply-reset:control-signal:reset-warm:f_y> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:sequence-supply-reset:control-signal:reset-warm:f_y> ;
+	a <http://data.ashrae.org/standard223#Function> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "reset warm" .
+<urn:pid:sequence-supply-reset:entity:reset-x-high> <http://data.ashrae.org/standard223#hasOutput> <urn:pid:sequence-supply-reset:control-signal:reset-x-high:f_y> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:sequence-supply-reset:control-signal:reset-x-high:f_y> ;
+	a <http://data.ashrae.org/standard223#Function> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "reset x high" .
+<urn:pid:sequence-supply-reset:entity:reset-x-low> <http://data.ashrae.org/standard223#hasOutput> <urn:pid:sequence-supply-reset:control-signal:reset-x-low:f_y> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:sequence-supply-reset:control-signal:reset-x-low:f_y> ;
+	a <http://data.ashrae.org/standard223#Function> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "reset x low" .
+<urn:pid:sequence-supply-reset:entity:return-air-damper> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-supply-reset:port:return-air-damper:air-in> , <urn:pid:sequence-supply-reset:port:return-air-damper:air-out> ;
+	a <http://data.ashrae.org/standard223#Damper> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Return air damper" .
+<urn:pid:sequence-supply-reset:entity:sensor-2> <http://data.ashrae.org/standard223#hasObservationLocation> <urn:pid:sequence-supply-reset:port:fan-2:air-out> ;
+	<http://data.ashrae.org/standard223#observes> <urn:pid:sequence-supply-reset:entity:branch-2-temp> ;
+	a <http://data.ashrae.org/standard223#TemperatureSensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Parallel branch sensor" .
+<urn:pid:sequence-supply-reset:entity:sensor> <http://data.ashrae.org/standard223#hasObservationLocation> <urn:pid:sequence-supply-reset:port:fan:air-out> ;
+	<http://data.ashrae.org/standard223#observes> <urn:pid:sequence-supply-reset:entity:supply-temp> ;
+	a <http://data.ashrae.org/standard223#TemperatureSensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply air temperature sensor" .
+<urn:pid:sequence-supply-reset:entity:split-to-valve-a> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-supply-reset:port:valve:water-in> , <urn:pid:sequence-supply-reset:port:water-split:a> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Pipe> .
+<urn:pid:sequence-supply-reset:entity:split-to-valve-b> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-supply-reset:port:valve-2:water-in> , <urn:pid:sequence-supply-reset:port:water-split:b> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Pipe> .
+<urn:pid:sequence-supply-reset:entity:supply-temp-setpoint> <http://data.ashrae.org/standard223#hasValue> "13"^^<http://www.w3.org/2001/XMLSchema#double> ;
+	<http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/DEG_C> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply air temperature setpoint" .
+<urn:pid:sequence-supply-reset:entity:supply-temp> <http://data.ashrae.org/standard223#hasSetpoint> <urn:pid:sequence-supply-reset:entity:reset-supply-setpoint> ;
+	<http://data.ashrae.org/standard223#ofMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/DEG_C> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableObservableProperty> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply air temperature" .
+<urn:pid:sequence-supply-reset:entity:valve-2-command> <http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/UNITLESS> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableActuatableProperty> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Parallel coil valve command" .
+<urn:pid:sequence-supply-reset:entity:valve-2> <http://data.ashrae.org/standard223#actuatedByProperty> <urn:pid:sequence-supply-reset:entity:valve-2-command> ;
+	<http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-supply-reset:port:valve-2:water-in> , <urn:pid:sequence-supply-reset:port:valve-2:water-out> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:sequence-supply-reset:entity:valve-2-command> ;
+	a <http://data.ashrae.org/standard223#TwoWayValve> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Parallel coil valve" .
+<urn:pid:sequence-supply-reset:entity:valve-a-to-coil> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-supply-reset:port:coil:water-in> , <urn:pid:sequence-supply-reset:port:valve:water-out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Pipe> .
+<urn:pid:sequence-supply-reset:entity:valve-b-to-coil> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-supply-reset:port:coil-2:water-in> , <urn:pid:sequence-supply-reset:port:valve-2:water-out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Pipe> .
+<urn:pid:sequence-supply-reset:entity:valve> <http://data.ashrae.org/standard223#actuatedByProperty> <urn:pid:sequence-supply-reset:entity:cooling-valve-command> ;
+	<http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-supply-reset:port:valve:water-in> , <urn:pid:sequence-supply-reset:port:valve:water-out> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:sequence-supply-reset:entity:cooling-valve-command> ;
+	a <http://data.ashrae.org/standard223#TwoWayValve> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "CHW valve" .
+<urn:pid:sequence-supply-reset:entity:vav-damper> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-supply-reset:port:vav-damper:air-in> , <urn:pid:sequence-supply-reset:port:vav-damper:air-out> ;
+	a <http://data.ashrae.org/standard223#Damper> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "VAV internal damper" .
+<urn:pid:sequence-supply-reset:entity:vav-to-zones> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-supply-reset:port:vav:air-out> , <urn:pid:sequence-supply-reset:port:zone-supply-split:in> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:sequence-supply-reset:entity:vav> <http://data.ashrae.org/standard223#contains> <urn:pid:sequence-supply-reset:entity:vav-damper> ;
+	<http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-supply-reset:port:vav:air-in> , <urn:pid:sequence-supply-reset:port:vav:air-out> ;
+	a <http://data.ashrae.org/standard223#SingleDuctTerminal> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "VAV box" .
+<urn:pid:sequence-supply-reset:entity:water-merge> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-supply-reset:port:water-merge:a> , <urn:pid:sequence-supply-reset:port:water-merge:b> , <urn:pid:sequence-supply-reset:port:water-merge:out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#Junction> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Water branch merger" .
+<urn:pid:sequence-supply-reset:entity:water-split> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-supply-reset:port:water-split:a> , <urn:pid:sequence-supply-reset:port:water-split:b> , <urn:pid:sequence-supply-reset:port:water-split:in> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#Junction> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Water branch splitter" .
+<urn:pid:sequence-supply-reset:entity:zone-1> <http://data.ashrae.org/standard223#encloses> <urn:pid:sequence-supply-reset:entity:zone-air-space> ;
+	a <http://data.ashrae.org/standard223#PhysicalSpace> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Office zone" .
+<urn:pid:sequence-supply-reset:entity:zone-2-air-space-zone> <http://data.ashrae.org/standard223#hasDomain> <http://data.ashrae.org/standard223#Domain-HVAC> ;
+	<http://data.ashrae.org/standard223#hasDomainSpace> <urn:pid:sequence-supply-reset:entity:zone-2-air-space> ;
+	a <http://data.ashrae.org/standard223#Zone> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Second zone air domain zone" .
+<urn:pid:sequence-supply-reset:entity:zone-2-air-space> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-supply-reset:port:zone-2-air-space:exhaust-out> , <urn:pid:sequence-supply-reset:port:zone-2-air-space:return-out> , <urn:pid:sequence-supply-reset:port:zone-2-air-space:supply-in> ;
+	<http://data.ashrae.org/standard223#hasDomain> <http://data.ashrae.org/standard223#Domain-HVAC> ;
+	<http://data.ashrae.org/standard223#hasOptionalConnectionPoint> <urn:pid:sequence-supply-reset:port:zone-2-air-space:exhaust-out> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:sequence-supply-reset:entity:zone-demand-2> ;
+	a <http://data.ashrae.org/standard223#DomainSpace> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Second zone air domain" .
+<urn:pid:sequence-supply-reset:entity:zone-2> <http://data.ashrae.org/standard223#encloses> <urn:pid:sequence-supply-reset:entity:zone-2-air-space> ;
+	a <http://data.ashrae.org/standard223#PhysicalSpace> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Second demand zone" .
+<urn:pid:sequence-supply-reset:entity:zone-air-space-zone> <http://data.ashrae.org/standard223#hasDomain> <http://data.ashrae.org/standard223#Domain-HVAC> ;
+	<http://data.ashrae.org/standard223#hasDomainSpace> <urn:pid:sequence-supply-reset:entity:zone-air-space> ;
+	a <http://data.ashrae.org/standard223#Zone> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Office air domain zone" .
+<urn:pid:sequence-supply-reset:entity:zone-air-space> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-supply-reset:port:zone-air-space:exhaust-out> , <urn:pid:sequence-supply-reset:port:zone-air-space:return-out> , <urn:pid:sequence-supply-reset:port:zone-air-space:supply-in> ;
+	<http://data.ashrae.org/standard223#hasDomain> <http://data.ashrae.org/standard223#Domain-HVAC> ;
+	<http://data.ashrae.org/standard223#hasOptionalConnectionPoint> <urn:pid:sequence-supply-reset:port:zone-air-space:exhaust-out> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:sequence-supply-reset:entity:zone-demand-1> ;
+	a <http://data.ashrae.org/standard223#DomainSpace> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Office air domain" .
+<urn:pid:sequence-supply-reset:entity:zone-demand-1> <http://data.ashrae.org/standard223#hasValue> "0.5"^^<http://www.w3.org/2001/XMLSchema#double> ;
+	<http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/UNITLESS> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Zone demand 1" .
+<urn:pid:sequence-supply-reset:entity:zone-demand-2> <http://data.ashrae.org/standard223#hasValue> "0.5"^^<http://www.w3.org/2001/XMLSchema#double> ;
+	<http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/UNITLESS> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Zone demand 2" .
+<urn:pid:sequence-supply-reset:entity:zone-one-return> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-supply-reset:port:zone-air-space:return-out> , <urn:pid:sequence-supply-reset:port:zone-return-merge:a> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:sequence-supply-reset:entity:zone-one-supply> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-supply-reset:port:zone-air-space:supply-in> , <urn:pid:sequence-supply-reset:port:zone-supply-split:a> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:sequence-supply-reset:entity:zone-return-merge> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-supply-reset:port:zone-return-merge:a> , <urn:pid:sequence-supply-reset:port:zone-return-merge:b> , <urn:pid:sequence-supply-reset:port:zone-return-merge:out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Junction> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "zone-return-merge" .
+<urn:pid:sequence-supply-reset:entity:zone-supply-split> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:sequence-supply-reset:port:zone-supply-split:a> , <urn:pid:sequence-supply-reset:port:zone-supply-split:b> , <urn:pid:sequence-supply-reset:port:zone-supply-split:in> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Junction> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "zone-supply-split" .
+<urn:pid:sequence-supply-reset:entity:zone-two-return> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-supply-reset:port:zone-2-air-space:return-out> , <urn:pid:sequence-supply-reset:port:zone-return-merge:b> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:sequence-supply-reset:entity:zone-two-supply> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-supply-reset:port:zone-2-air-space:supply-in> , <urn:pid:sequence-supply-reset:port:zone-supply-split:b> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:sequence-supply-reset:entity:zones-to-ahu> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:sequence-supply-reset:port:ahu:return-air-in> , <urn:pid:sequence-supply-reset:port:zone-return-merge:out> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:sequence-supply-reset:port:ahu:chilled-water-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:ahu:chilled-water-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:ahu:outdoor-air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-OutdoorAirIntake> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:ahu:return-air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Return> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:ahu:supply-air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Supply> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:air-merge:a> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:air-merge:b> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:air-merge:out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Supply> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:sequence-supply-reset:port:ahu:supply-air-out> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:air-split:a> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:air-split:b> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:air-split:in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:chw-pump:water-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:chw-pump:water-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:coil-2:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:coil-2:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:coil-2:water-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:coil-2:water-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:coil:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:coil:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:coil:water-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:coil:water-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:fan-2:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:fan-2:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:sequence-supply-reset:entity:branch-2-temp> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Supply> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:fan:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:fan:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:sequence-supply-reset:entity:supply-temp> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Supply> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:filter:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:filter:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:mixing-box:mixed-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:mixing-box:outside-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:mixing-box:return-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:outdoor-air-damper:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-OutdoorAirIntake> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:sequence-supply-reset:port:ahu:outdoor-air-in> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:outdoor-air-damper:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:return-air-damper:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Return> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:sequence-supply-reset:port:ahu:return-air-in> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:return-air-damper:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:valve-2:water-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:valve-2:water-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:valve:water-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:valve:water-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:vav-damper:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:sequence-supply-reset:port:vav:air-in> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:vav-damper:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:sequence-supply-reset:port:vav:air-out> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:vav:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:vav:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:water-merge:a> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:water-merge:b> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:water-merge:out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:sequence-supply-reset:port:ahu:chilled-water-out> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:water-split:a> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:water-split:b> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:water-split:in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:sequence-supply-reset:port:ahu:chilled-water-in> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:zone-2-air-space:exhaust-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Exhaust> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:zone-2-air-space:return-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:zone-2-air-space:supply-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:zone-air-space:exhaust-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Exhaust> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:zone-air-space:return-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:zone-air-space:supply-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:zone-return-merge:a> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:zone-return-merge:b> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:zone-return-merge:out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:zone-supply-split:a> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:zone-supply-split:b> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:sequence-supply-reset:port:zone-supply-split:in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:sequence-supply-reset:system> <http://data.ashrae.org/standard223#hasBoundaryConnectionPoint> <urn:pid:sequence-supply-reset:port:ahu:outdoor-air-in> ;
+	<http://data.ashrae.org/standard223#hasMember> <urn:pid:sequence-supply-reset:entity:ahu> , <urn:pid:sequence-supply-reset:entity:chw-pump> , <urn:pid:sequence-supply-reset:entity:vav> , <urn:pid:sequence-supply-reset:entity:zone-return-merge> , <urn:pid:sequence-supply-reset:entity:zone-supply-split> ;
+	a <http://data.ashrae.org/standard223#System> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Zone demand supply-air temperature reset" .

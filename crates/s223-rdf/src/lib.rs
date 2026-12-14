@@ -10,6 +10,8 @@ pub use oxigraph::sparql::QueryResults;
 use oxigraph::sparql::{QuerySolutionIter, QueryTripleIter, SparqlEvaluator};
 use std::cell::RefCell;
 use std::io::Cursor;
+mod application;
+mod presentation;
 
 /// Namespace used by the published ASHRAE Standard 223 ontology.
 pub const S223_NS: &str = "http://data.ashrae.org/standard223#";

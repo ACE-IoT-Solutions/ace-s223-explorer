@@ -1,0 +1,36 @@
+   Compiling cdl-model v0.2.0
+   Compiling oxrdf v0.3.4 (/Users/acedrew/aceiot-projects/ace-s223-explorer/vendor/oxrdf)
+   Compiling spargebra v0.4.7 (/Users/acedrew/aceiot-projects/ace-s223-explorer/vendor/spargebra)
+   Compiling oxttl v0.2.4 (/Users/acedrew/aceiot-projects/ace-s223-explorer/vendor/oxttl)
+   Compiling sparesults v0.3.4 (/Users/acedrew/aceiot-projects/ace-s223-explorer/vendor/sparesults)
+   Compiling oxrdfxml v0.2.4 (/Users/acedrew/aceiot-projects/ace-s223-explorer/vendor/oxrdfxml)
+   Compiling oxjsonld v0.2.6 (/Users/acedrew/aceiot-projects/ace-s223-explorer/vendor/oxjsonld)
+   Compiling cdl-blocks v0.2.0
+   Compiling cdl-cxf v0.2.0
+   Compiling oxrdfio v0.2.6 (/Users/acedrew/aceiot-projects/ace-s223-explorer/vendor/oxrdfio)
+   Compiling sparopt v0.3.7 (/Users/acedrew/aceiot-projects/ace-s223-explorer/vendor/sparopt)
+   Compiling spareval v0.2.7 (/Users/acedrew/aceiot-projects/ace-s223-explorer/vendor/spareval)
+   Compiling oxigraph v0.5.11 (/Users/acedrew/aceiot-projects/ace-s223-explorer/vendor/oxigraph)
+   Compiling s223-rdf v0.1.0 (/Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-rdf)
+   Compiling s223-model v0.1.0 (/Users/acedrew/aceiot-projects/ace-s223-explorer/crates/s223-model)
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, rename = "availabilityReason", skip_serializing_if =
+"Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | #[serde(default, rename = "boundaryRole", skip_serializing_if =
+"Option::is_none")]
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.48s
+     Running unittests src/lib.rs (target/debug/deps/s223_model-ff42814ac8f305e4)
+
+running 2 tests
+test glyphs::text::tests::wide_labels_fit_and_narrow_labels_keep_more_characters ... ok
+test glyphs::tests::marks_and_tags_preserve_semantic_distinctions ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+

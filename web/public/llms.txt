@@ -1,41 +1,105 @@
-# ACE S223 Explorer
+# ACE S223 Explorer — task index
 
-This learning portal and P&ID editor uses a shared Rust/WASM project compiler.
-Routes: #learn, #editor, #generated, #glossary, #quiz.
+Learning portal: https://ace-iot-solutions.github.io/ace-s223-explorer/
+Read capabilities.json for declared release availability and supported operations. Read
+agent-guide.html for file handling, evidence limits and task steps.
 
-Current editor project schema: pid-project-v1.
-The reference example is a single-duct VAV system with chilled-water equipment.
-Project JSON is the authoring source; S223 Turtle is compiled output.
+## Learn a building-model concept
+Open #learn, choose a lesson, and follow inline terms to #glossary. Section
+heading links preserve the selected explanation. Figures, emitted Turtle excerpts
+and worked examples explain the source; they are not live execution results.
+[Learning/browser receipts](./evidence/index.html#browser-behavior) record bounded
+lesson-link/progress and lab reproduction; human curriculum/lab reviews are separate.
 
-Structural project diagnostics, graph-derived Brick projection, P&ID SVG and
-point bindings, educational FDD rule evaluation, CDL/CXF/Modelica exports and
-graph-derived air/water network simulation are available through actual Rust/WASM.
-Supported components can form splits, merges, parallel paths and multiple circuits,
-with per-property control traces and local mass/energy balances. Air flows use
-prescribed boundaries, throughflow anchors and split weights; water uses relative
-constant-head conductance assumptions. Zone return-air and water reservoir
-temperatures are prescribed boundaries. Unsupported components, underdetermined
-flows and inconsistent inputs produce diagnostics. Official pinned SHACL Core/SPARQL checks
-and fixed-point AF inference run in Rust/WASM with all severities retained. Reports
-separate completion, S223 model applicability and conformance. The full ontology and
-offline imports remain readable while entry targets come from model nodes; this
-profile does not certify an installed building or universal SHACL support.
-Read capabilities.json for the current declared availability.
+Ten guided labs on #learn include Brick assembly authoring, two-block CDL wiring,
+synthetic APAR evidence, pinned published RDF generation and three plant examples.
+Lab resource links open the exact packaged examples/evidence. Agent browser
+reproduction is recorded separately from practitioner and independent-person acceptance.
 
-The default AHU is physical s223:AirHandlingUnit Equipment with contained
-components. It renders as a container, with child ports mapped to its physical
-boundary ports. Logical System/hasMember grouping remains supported separately.
+## Compose or repair a model
+Open #editor. Keep the full editor JSON as the authoring source. Consult
+project-schema.json for its structural serialization contract. Compile the model,
+read all diagnostics and the semantic report, then correct the exact target.
+Physical containment, logical membership and measurement locations are separate.
+A graph conformance result is not an installation or commissioning certificate.
+[Actual browser authoring receipts](./evidence/index.html#browser-behavior) include
+blank Brick assembly, real connector/equipment drops and typed two-loop execution.
 
-Learning includes ten lessons, sixty-three glossary terms and five reproduced labs.
-Quiz rounds draw fifteen questions from all ninety-three reviewed questions (bank release 5),
-prioritizing unseen material and missed answers. Current-revision progress and
-completed-round history stay in the browser. Optional completed-round delivery
-requires endpoint-specific consent and a matching readable acknowledgement.
-The bound-workbook receiver has passed actual browser delivery and duplicate-retry
-verification with current-sheet-only access. Deployment and hosted-origin checks
-are recorded in the repository's release evidence.
-Labs exercise the actual compiler,
-inferred Turtle recovery, read-only graph preservation, exports and reference simulation.
-model-basis.html records application-specific equations, assumptions and source policy.
+## Exchange RDF without losing evidence
+Keep exact identifiers and the original file. Retain named graphs in RDF datasets;
+plain Turtle cannot carry named-graph application metadata. Inspect the import
+result and current UI before promising editable recovery. Preserve a read-only
+import rather than inventing source documents or silently dropping statements.
 
-This is an educational tool. It does not certify conformance to ASHRAE Standard 223.
+## Inspect generated artifacts
+Use #generated for current model views. Record model revision and diagnostics.
+Inspect source identities in Brick projection, graphics, FDD and control outputs.
+Exported views do not replace the semantic source. supported-subset.json and
+#supported describe represented classes and unavailable default interfaces.
+The coverage file describes represented vocabulary and parent-only default
+availability; use the native palette for standalone/composite/context recipes.
+Catalog representation does not imply simulation support.
+[Actual diagram/RDF receipts](./evidence/index.html#browser-behavior) show bounded
+layout invariance and topology response with exact served binary identity.
+
+## Run a plant experiment
+Read model-basis.html. State boundaries, parameters and requested duration.
+Retain simulation request, diagnostic report and per-property results. Unsupported
+components or underdetermined flows require an explicit diagnostic.
+[Current13°C independent reference physics](./evidence/index.html#current-independent-physics)
+covers eight bounded cases of the resized0.8kg/s,UA/Cmin6 design with actual
+MSL/Buildings/OpenModelica execution. Independent full-open supply is12.11528°C;
+the native and continuous regulated models finish near13.00161°C and13.00162°C.
+The separate6°C request is unreachable and saturates. Actual captured WASM
+[replay](./evidence/current-physics/wasm/result.json) matches eight complete native
+result traces; this is distinct from independent transient accuracy. At15s,
+full-open all-node error reaches0.43222°C and regulated continuous-versus-sampled
+all-node error reaches2.82664°C. No exact transient agreement, arbitrary-network
+validation or installed calibration is claimed.
+
+[Archived21°C-design physics](./evidence/index.html#independent-physics) remains
+available separately. Its older0.2kg/s,669.12W/K design regulated at21°C and could
+not reach13°C; its1.22078°C and3.91437°C transient limits are historical and do
+not describe the resized reference. Both archives record exact input, executable
+and tool identities rather than certify the latest hosted module.
+
+## Assess learning
+Open #quiz and read the displayed data-collection mode before consenting.
+Current progress and history are stored in the browser.
+[Mocked acknowledgement/retry proof](./evidence/behavior/mocked-remote.log) is
+separate from live Sheets delivery. Do not submit synthetic
+results to a configured receiver without explicit authorization.
+
+## Machine-readable entry points
+- capabilities.json: declared release availability and learning-bank metadata
+- project-schema.json: structural schema generated from Rust serialization types
+- supported-subset.json: generated A13 catalog coverage and unavailable defaults
+- site.webmanifest: application identity and local entry route
+
+## Check captured evidence
+[evidence/index.html](./evidence/index.html) links exact copied reports and
+[evidence/manifest.json](./evidence/manifest.json) records source hashes, CLI/WASM
+identity, tool versions and limits. These are captured checkpoints, including the resized13°C reference archive,
+not current hosted-module or installation certification.
+- [S223/Brick matrix](./evidence/corpus/matrix.json): TopBraid SHACL1.4.4 global
+  AF closure and native RDF/finding equivalence; Jena SHACL5.2.0 independently
+  checks constraints over that closure, not independent AF execution.
+- [CXF/Buildings receipts](./evidence/index.html#controls): actual published
+  cdl-cxf/cdl-model0.2.0 validation and real OpenModelica Buildings translation
+  for ten captured controls, including all four sequence examples.
+- [Executed SI interfaces](./evidence/unit-boundaries/result.json): scalar/vector
+  temperature and difference-unit execution, not whole-plant equivalence.
+- [Current independent balances](./evidence/index.html#current-independent-physics):
+  actual Modelica/MSL/Buildings PID eight-case13°C reference execution, bounded
+  negatives and measured transient limits, with separate actual WASM trace parity.
+- [Historical independent balances](./evidence/index.html#independent-physics):
+  the older21°C design and its distinct assumptions/limits remain preserved.
+- [Native model basis](./evidence/index.html#physics): native regressions,
+  exploratory sizing and WASM parity retain their separate historical identity.
+- [Browser behavior](./evidence/index.html#browser-behavior): exact captured
+  Chromium UI/RDF/authoring receipts, not arbitrary diagram or live receiver certification.
+
+## Scope and privacy
+The Sheets receiver is bound to its workbook and restricted to current-sheet-only
+access. Never broaden permissions to solve a binding/setup failure. Deployment,
+receiver configuration and human publication review remain separate gates.

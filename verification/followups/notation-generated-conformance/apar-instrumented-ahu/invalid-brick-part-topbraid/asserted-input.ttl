@@ -1,0 +1,198 @@
+@prefix brick: <https://brickschema.org/schema/Brick#> .
+@prefix ns1: <https://w3id.org/rec#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<urn:pid:reference-vav:control-signal:cooling-pi:f_y> a brick:Parameter ;
+    rdfs:label "urn:pid:reference vav:control signal:cooling pi:f_y" .
+
+<urn:pid:reference-vav:control-signal:half-deadband:f_y> a brick:Parameter ;
+    rdfs:label "urn:pid:reference vav:control signal:half deadband:f_y" .
+
+<urn:pid:reference-vav:control-signal:heating-pi:f_y> a brick:Parameter ;
+    rdfs:label "urn:pid:reference vav:control signal:heating pi:f_y" .
+
+<urn:pid:reference-vav:control-signal:negative-deadband:f_y> a brick:Parameter ;
+    rdfs:label "urn:pid:reference vav:control signal:negative deadband:f_y" .
+
+<urn:pid:reference-vav:system> a brick:System ;
+    rdfs:label "Instrumented heating/cooling AHU with graph-bound APAR" ;
+    ns1:includes <urn:pid:reference-vav:entity:ahu>,
+        <urn:pid:reference-vav:entity:chw-pump>,
+        <urn:pid:reference-vav:entity:coil>,
+        <urn:pid:reference-vav:entity:fan>,
+        <urn:pid:reference-vav:entity:filter>,
+        <urn:pid:reference-vav:entity:heating-coil>,
+        <urn:pid:reference-vav:entity:heating-pump>,
+        <urn:pid:reference-vav:entity:heating-valve>,
+        <urn:pid:reference-vav:entity:outdoor-air-damper>,
+        <urn:pid:reference-vav:entity:return-air-damper>,
+        <urn:pid:reference-vav:entity:valve>,
+        <urn:pid:reference-vav:entity:vav>,
+        <urn:pid:reference-vav:entity:vav-damper> .
+
+<urn:ace:verification:invalid-brick-part> a brick:Temperature_Sensor .
+
+<urn:pid:reference-vav:entity:chw-pump> a brick:Pump ;
+    rdfs:label "CHW pump" ;
+    brick:hasSubstance brick:Chilled_Water .
+
+<urn:pid:reference-vav:entity:cooling-setpoint> a brick:Parameter ;
+    rdfs:label "Cooling setpoint" ;
+    brick:hasQuantity <http://qudt.org/vocab/quantitykind/Temperature> ;
+    brick:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<urn:pid:reference-vav:entity:heating-pump> a brick:Pump ;
+    rdfs:label "Heating loop pump" ;
+    brick:hasSubstance brick:Hot_Water .
+
+<urn:pid:reference-vav:entity:heating-setpoint> a brick:Parameter ;
+    rdfs:label "Heating setpoint" ;
+    brick:hasQuantity <http://qudt.org/vocab/quantitykind/Temperature> ;
+    brick:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<urn:pid:reference-vav:entity:mixed-temperature> a brick:Mixed_Air_Temperature_Sensor ;
+    rdfs:label "Mixed Temperature" ;
+    brick:hasQuantity <http://qudt.org/vocab/quantitykind/Temperature> ;
+    brick:hasSubstance brick:Air ;
+    brick:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<urn:pid:reference-vav:entity:occupied-proof> a brick:Parameter ;
+    rdfs:label "Declared occupied operating period" .
+
+<urn:pid:reference-vav:entity:sat-deadband> a brick:Parameter ;
+    rdfs:label "Sat deadband" ;
+    brick:hasQuantity <http://qudt.org/vocab/quantitykind/TemperatureDifference> ;
+    brick:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<urn:pid:reference-vav:entity:zone-1> a ns1:Space ;
+    rdfs:label "Office zone" ;
+    ns1:hasPart <urn:pid:reference-vav:entity:zone-air-space> .
+
+<urn:pid:reference-vav:entity:ahu> a brick:AHU ;
+    rdfs:label "AHU" ;
+    brick:feeds <urn:pid:reference-vav:entity:vav> ;
+    brick:hasPart <urn:ace:verification:invalid-brick-part>,
+        <urn:pid:reference-vav:entity:coil>,
+        <urn:pid:reference-vav:entity:fan>,
+        <urn:pid:reference-vav:entity:filter>,
+        <urn:pid:reference-vav:entity:heating-coil>,
+        <urn:pid:reference-vav:entity:heating-valve>,
+        <urn:pid:reference-vav:entity:outdoor-air-damper>,
+        <urn:pid:reference-vav:entity:return-air-damper>,
+        <urn:pid:reference-vav:entity:valve> ;
+    brick:hasPoint <urn:pid:reference-vav:entity:cooling-setpoint>,
+        <urn:pid:reference-vav:entity:cooling-valve-command>,
+        <urn:pid:reference-vav:entity:fan-running-proof>,
+        <urn:pid:reference-vav:entity:heating-setpoint>,
+        <urn:pid:reference-vav:entity:heating-valve-command>,
+        <urn:pid:reference-vav:entity:mixed-temperature>,
+        <urn:pid:reference-vav:entity:occupied-proof>,
+        <urn:pid:reference-vav:entity:outdoor-damper-command>,
+        <urn:pid:reference-vav:entity:outdoor-temperature>,
+        <urn:pid:reference-vav:entity:return-temperature>,
+        <urn:pid:reference-vav:entity:sat-deadband>,
+        <urn:pid:reference-vav:entity:supply-temp>,
+        <urn:pid:reference-vav:entity:supply-temp-setpoint> ;
+    brick:hasSubstance brick:Air,
+        brick:Chilled_Water,
+        brick:Hot_Water .
+
+<urn:pid:reference-vav:entity:coil> a brick:Cooling_Coil ;
+    rdfs:label "Chilled water coil" ;
+    brick:hasSubstance brick:Air,
+        brick:Chilled_Water .
+
+<urn:pid:reference-vav:entity:cooling-valve-command> a brick:Valve_Position_Command ;
+    rdfs:label "Cooling valve command" ;
+    brick:hasQuantity <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+    brick:hasUnit <http://qudt.org/vocab/unit/UNITLESS> .
+
+<urn:pid:reference-vav:entity:fan> a brick:Fan ;
+    rdfs:label "Supply fan" ;
+    brick:hasPoint <urn:pid:reference-vav:entity:fan-running-proof>,
+        <urn:pid:reference-vav:entity:supply-temp>,
+        <urn:pid:reference-vav:entity:supply-temp-setpoint> ;
+    brick:hasSubstance brick:Air .
+
+<urn:pid:reference-vav:entity:fan-running-proof> a brick:Parameter ;
+    rdfs:label "Declared fan running proof" .
+
+<urn:pid:reference-vav:entity:filter> a brick:Filter ;
+    rdfs:label "Filter" ;
+    brick:hasSubstance brick:Air .
+
+<urn:pid:reference-vav:entity:heating-coil> a brick:Heating_Coil ;
+    rdfs:label "Heating coil" ;
+    brick:hasSubstance brick:Air,
+        brick:Hot_Water .
+
+<urn:pid:reference-vav:entity:heating-valve> a brick:Valve ;
+    rdfs:label "Heating valve" ;
+    brick:hasPoint <urn:pid:reference-vav:entity:heating-valve-command> ;
+    brick:hasSubstance brick:Hot_Water .
+
+<urn:pid:reference-vav:entity:heating-valve-command> a brick:Valve_Position_Command ;
+    rdfs:label "Heating valve command" ;
+    brick:hasQuantity <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+    brick:hasUnit <http://qudt.org/vocab/unit/UNITLESS> .
+
+<urn:pid:reference-vav:entity:outdoor-air-damper> a brick:Damper ;
+    rdfs:label "Outdoor air damper" ;
+    brick:hasPoint <urn:pid:reference-vav:entity:outdoor-damper-command>,
+        <urn:pid:reference-vav:entity:outdoor-temperature> ;
+    brick:hasSubstance brick:Air .
+
+<urn:pid:reference-vav:entity:outdoor-damper-command> a brick:Damper_Position_Command ;
+    rdfs:label "Declared minimum outdoor damper command" ;
+    brick:hasQuantity <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+    brick:hasUnit <http://qudt.org/vocab/unit/UNITLESS> .
+
+<urn:pid:reference-vav:entity:outdoor-temperature> a brick:Outside_Air_Temperature_Sensor ;
+    rdfs:label "Outdoor Temperature" ;
+    brick:hasQuantity <http://qudt.org/vocab/quantitykind/Temperature> ;
+    brick:hasSubstance brick:Air ;
+    brick:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<urn:pid:reference-vav:entity:return-air-damper> a brick:Damper ;
+    rdfs:label "Return air damper" ;
+    brick:hasPoint <urn:pid:reference-vav:entity:return-temperature> ;
+    brick:hasSubstance brick:Air .
+
+<urn:pid:reference-vav:entity:return-temperature> a brick:Return_Air_Temperature_Sensor ;
+    rdfs:label "Return Temperature" ;
+    brick:hasQuantity <http://qudt.org/vocab/quantitykind/Temperature> ;
+    brick:hasSubstance brick:Air ;
+    brick:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<urn:pid:reference-vav:entity:supply-temp> a brick:Supply_Air_Temperature_Sensor ;
+    rdfs:label "Supply air temperature" ;
+    brick:hasQuantity <http://qudt.org/vocab/quantitykind/Temperature> ;
+    brick:hasSubstance brick:Air ;
+    brick:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<urn:pid:reference-vav:entity:supply-temp-setpoint> a brick:Supply_Air_Temperature_Setpoint ;
+    rdfs:label "Supply air temperature setpoint" ;
+    brick:hasQuantity <http://qudt.org/vocab/quantitykind/Temperature> ;
+    brick:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<urn:pid:reference-vav:entity:valve> a brick:Valve ;
+    rdfs:label "CHW valve" ;
+    brick:hasPoint <urn:pid:reference-vav:entity:cooling-valve-command> ;
+    brick:hasSubstance brick:Chilled_Water .
+
+<urn:pid:reference-vav:entity:vav> a brick:VAV ;
+    rdfs:label "VAV box" ;
+    brick:feeds <urn:pid:reference-vav:entity:zone-air-space> ;
+    brick:hasPart <urn:pid:reference-vav:entity:vav-damper> ;
+    brick:hasSubstance brick:Air .
+
+<urn:pid:reference-vav:entity:vav-damper> a brick:Damper ;
+    rdfs:label "VAV internal damper" ;
+    brick:hasSubstance brick:Air .
+
+<urn:pid:reference-vav:entity:zone-air-space> a ns1:HVACZone ;
+    rdfs:label "Office air domain" ;
+    brick:feeds <urn:pid:reference-vav:entity:ahu> ;
+    brick:hasSubstance brick:Air ;
+    ns1:isPartOf <urn:pid:reference-vav:entity:zone-1> .
+

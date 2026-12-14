@@ -1,0 +1,223 @@
+{
+  "oracleResultPath": "verification/a13-single-duct-vav-topbraid/result.json",
+  "status": "A13-source-and-independent-report-verified-final-portal-and-practitioner-review-pending",
+  "sourceSha256": "7866e8a8775f544365593ab5089003173d7327a1657a05d4025345fbbd95f294",
+  "lessons": {
+    "lesson-1": {
+      "sourcePath": "verification/corpus/a13-single-duct-vav-7866e8a8775f.ttl",
+      "tripleCount": 4,
+      "selectors": [
+        [
+          "urn:pid:reference-vav:entity:ahu",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+        ],
+        [
+          "urn:pid:reference-vav:entity:ahu",
+          "http://www.w3.org/2000/01/rdf-schema#label"
+        ],
+        [
+          "urn:pid:reference-vav:entity:sensor",
+          "http://data.ashrae.org/standard223#observes"
+        ],
+        [
+          "urn:pid:reference-vav:entity:sensor",
+          "http://data.ashrae.org/standard223#hasObservationLocation"
+        ]
+      ]
+    },
+    "lesson-2": {
+      "sourcePath": "verification/corpus/a13-single-duct-vav-7866e8a8775f.ttl",
+      "tripleCount": 7,
+      "selectors": [
+        [
+          "urn:pid:reference-vav:port:fan:air-out",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+        ],
+        [
+          "urn:pid:reference-vav:port:fan:air-out",
+          "http://data.ashrae.org/standard223#hasMedium"
+        ],
+        [
+          "urn:pid:reference-vav:port:fan:air-out",
+          "http://data.ashrae.org/standard223#mapsTo"
+        ],
+        [
+          "urn:pid:reference-vav:entity:c5",
+          "http://data.ashrae.org/standard223#connectsAt"
+        ],
+        [
+          "urn:pid:reference-vav:entity:c5",
+          "http://data.ashrae.org/standard223#hasMedium"
+        ]
+      ]
+    },
+    "lesson-3": {
+      "sourcePath": "verification/corpus/a13-single-duct-vav-7866e8a8775f.ttl",
+      "tripleCount": 3,
+      "selectors": [
+        [
+          "urn:pid:reference-vav:entity:ahu",
+          "http://data.ashrae.org/standard223#contains",
+          "urn:pid:reference-vav:entity:fan"
+        ],
+        [
+          "urn:pid:reference-vav:entity:zone-1",
+          "http://data.ashrae.org/standard223#encloses"
+        ],
+        [
+          "urn:pid:reference-vav:entity:zone-air-space",
+          "http://data.ashrae.org/standard223#hasDomain"
+        ]
+      ]
+    },
+    "lesson-4": {
+      "sourcePath": "verification/corpus/a13-single-duct-vav-7866e8a8775f.ttl",
+      "tripleCount": 5,
+      "selectors": [
+        [
+          "urn:pid:reference-vav:entity:c4",
+          "http://data.ashrae.org/standard223#connectsAt"
+        ],
+        [
+          "urn:pid:reference-vav:port:fan:air-in",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+        ],
+        [
+          "urn:pid:reference-vav:port:fan:air-in",
+          "http://data.ashrae.org/standard223#hasMedium"
+        ]
+      ]
+    },
+    "lesson-5": {
+      "sourcePath": "verification/corpus/a13-single-duct-vav-7866e8a8775f.ttl",
+      "tripleCount": 6,
+      "selectors": [
+        [
+          "urn:pid:reference-vav:entity:supply-temp",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+        ],
+        [
+          "urn:pid:reference-vav:entity:supply-temp",
+          "http://data.ashrae.org/standard223#hasSetpoint"
+        ],
+        [
+          "urn:pid:reference-vav:entity:supply-temp",
+          "http://qudt.org/schema/qudt/hasUnit"
+        ],
+        [
+          "urn:pid:reference-vav:entity:supply-temp",
+          "http://qudt.org/schema/qudt/hasQuantityKind"
+        ]
+      ]
+    },
+    "lesson-6": {
+      "sourcePath": "verification/corpus/a13-single-duct-vav-7866e8a8775f.ttl",
+      "tripleCount": 3,
+      "selectors": [
+        [
+          "urn:pid:reference-vav:entity:vav",
+          "http://data.ashrae.org/standard223#contains",
+          "urn:pid:reference-vav:entity:vav-damper"
+        ],
+        [
+          "urn:pid:reference-vav:port:vav-damper:air-in",
+          "http://data.ashrae.org/standard223#mapsTo"
+        ],
+        [
+          "urn:pid:reference-vav:port:vav-damper:air-out",
+          "http://data.ashrae.org/standard223#mapsTo"
+        ]
+      ]
+    },
+    "lesson-7": {
+      "sourcePath": "verification/corpus/a13-single-duct-vav-7866e8a8775f.ttl",
+      "tripleCount": 5,
+      "selectors": [
+        [
+          "urn:pid:reference-vav:entity:ahu",
+          "http://data.ashrae.org/standard223#hasConnectionPoint",
+          "urn:pid:reference-vav:port:ahu:supply-air-out"
+        ],
+        [
+          "urn:pid:reference-vav:port:ahu:supply-air-out",
+          "http://data.ashrae.org/standard223#hasProperty"
+        ],
+        [
+          "urn:pid:reference-vav:port:ahu:supply-air-out",
+          "http://data.ashrae.org/standard223#hasRole"
+        ],
+        [
+          "urn:pid:reference-vav:entity:c5",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+        ]
+      ]
+    },
+    "lesson-8": {
+      "sourcePath": "verification/corpus/a13-single-duct-vav-7866e8a8775f.ttl",
+      "tripleCount": 7,
+      "selectors": [
+        [
+          "urn:pid:reference-vav:entity:coil",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+        ],
+        [
+          "urn:pid:reference-vav:entity:coil",
+          "http://data.ashrae.org/standard223#hasConnectionPoint"
+        ],
+        [
+          "urn:pid:reference-vav:entity:ahu",
+          "http://data.ashrae.org/standard223#contains",
+          "urn:pid:reference-vav:entity:coil"
+        ],
+        [
+          "urn:pid:reference-vav:entity:sensor",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+        ]
+      ]
+    },
+    "lesson-9": {
+      "sourcePath": "verification/corpus/a13-single-duct-vav-7866e8a8775f.ttl",
+      "tripleCount": 5,
+      "selectors": [
+        [
+          "urn:pid:reference-vav:entity:ahu",
+          "http://data.ashrae.org/standard223#executes"
+        ],
+        [
+          "urn:pid:reference-vav:entity:cooling-loop",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+        ],
+        [
+          "urn:pid:reference-vav:entity:cooling-loop",
+          "http://data.ashrae.org/standard223#hasInput"
+        ],
+        [
+          "urn:pid:reference-vav:entity:cooling-loop",
+          "http://data.ashrae.org/standard223#hasOutput"
+        ]
+      ]
+    },
+    "lesson-10": {
+      "sourcePath": "verification/corpus/a13-single-duct-vav-7866e8a8775f.ttl",
+      "tripleCount": 6,
+      "selectors": [
+        [
+          "urn:pid:reference-vav:entity:valve",
+          "http://data.ashrae.org/standard223#actuatedByProperty"
+        ],
+        [
+          "urn:pid:reference-vav:entity:cooling-valve-command",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+        ],
+        [
+          "urn:pid:reference-vav:entity:cooling-valve-command",
+          "http://qudt.org/schema/qudt/hasUnit"
+        ],
+        [
+          "urn:pid:reference-vav:entity:cooling-valve-command",
+          "http://qudt.org/schema/qudt/hasQuantityKind"
+        ]
+      ]
+    }
+  }
+}

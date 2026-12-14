@@ -1,0 +1,40 @@
+{
+  "scope": "Isolated cold native RDF projection, not end-to-end WASM/browser acceptance",
+  "inputSha256": "ef34cf79c8cef89fda59a840a14f6862ae8e38c8911da3a78daeb75436fe4ebf",
+  "before": {
+    "functions": 948,
+    "inputQuads": 34906,
+    "nativeCachedProjectionMicroseconds": 25871,
+    "nativeColdProjectionMicroseconds": 2310992,
+    "properties": 125
+  },
+  "after": {
+    "functions": 948,
+    "inputQuads": 34906,
+    "nativeCachedProjectionMicroseconds": 26605,
+    "nativeColdProjectionMicroseconds": 461220,
+    "properties": 125
+  },
+  "coldReductionFraction": 0.8004233679735802,
+  "semanticSnapshotEqual": true,
+  "normalization": [
+    "sensors ordered by id",
+    "generatedControls ordered by owner",
+    "designValues ordered by property and parameter key lists sorted"
+  ],
+  "unchanged": [
+    "normalized RDF quads including named graphs and literal lexical forms",
+    "original resource identity map",
+    "all Function/Property/control-parameter/binding/wire records",
+    "projection and control diagnostics"
+  ],
+  "baselineSnapshotSha256": "1972504f3f4aa4643c7b59124fb6f21a4cb1d17eb7fb4dc76fe30dd52900d7ad",
+  "optimizedSnapshotSha256": "57ea5ea481e69135b1b4457d6760182f015787f344350e368c94d470b67f9c77",
+  "correctness": {
+    "pidModelLibraryTestsPassed": 181,
+    "pidModelLibraryTestsFailed": 0,
+    "manualProbesIgnored": 2,
+    "integrationTestsPassed": 1,
+    "terminalLog": "projection-tests.log"
+  }
+}

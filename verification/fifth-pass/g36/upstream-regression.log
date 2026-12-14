@@ -1,0 +1,196 @@
+   Compiling cdl-blocks v0.2.0 (/Users/acedrew/aceiot-projects/ace-cdl-explorer/crates/cdl-blocks)
+   Compiling cdl-compat v0.2.0 (/Users/acedrew/aceiot-projects/ace-cdl-explorer/crates/cdl-compat)
+   Compiling cdl-exec v0.2.0 (/Users/acedrew/aceiot-projects/ace-cdl-explorer/crates/cdl-exec)
+warning: irrefutable `if let` pattern
+  --> crates/cdl-exec/src/instruction.rs:18:12
+   |
+18 |         if let Self::Builtin(k) = self { k.suppress_reinitialization(slots); }
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: this pattern will always match, so the `if let` is useless
+   = help: consider replacing the `if let` with a `let`
+   = note: `#[warn(irrefutable_let_patterns)]` on by default
+
+   Compiling cdl-runtime-oracle v0.1.0 (/Users/acedrew/aceiot-projects/ace-cdl-explorer/crates/cdl-runtime-oracle)
+warning: `cdl-exec` (lib) generated 1 warning
+   Compiling cdl-integration-tests v0.1.0 (/Users/acedrew/aceiot-projects/ace-cdl-explorer/crates/cdl-integration-tests)
+    Finished `release` profile [optimized] target(s) in 5.18s
+warning: the following packages contain code that will be rejected by a future version of Rust: nom v1.2.4
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 3`
+     Running tests/blocks_conformance.rs (target/release/build/cdl-integration-tests/e7627bf08e446e0a/out/blocks_conformance-e7627bf08e446e0a)
+
+running 5 tests
+test step_duration_rejects_negative_and_nonfinite_values ... ok
+test foreign_or_incompatible_interfaces_are_not_registered_by_suffix ... ok
+test all_legacy_names_resolve_uniquely ... ok
+test standard_parameter_declaration_drift_is_not_hidden_by_implementation_fallbacks ... ok
+test every_registered_standard_builder_conforms_to_the_pinned_core ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/blocks_graph_leaves.rs (target/release/build/cdl-integration-tests/a354b24d4eb403db/out/blocks_graph_leaves-a354b24d4eb403db)
+
+running 2 tests
+test all_43_legacy_families_match_both_oracles_over_state_transitions ... ok
+test every_g36_leaf_builds_and_matches_both_oracles_over_state_transitions ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.64s
+
+     Running tests/blocks_suite.rs (target/release/build/cdl-integration-tests/6a22b77377d443ed/out/blocks_suite-6a22b77377d443ed)
+
+running 1 test
+test every_elementary_suite_trace_matches_both_existing_executors ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.49s
+
+     Running tests/checkpoints.rs (target/release/build/cdl-integration-tests/5f7a11e524a97501/out/checkpoints-5f7a11e524a97501)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/compat_roundtrip.rs (target/release/build/cdl-integration-tests/8329a16c6b1cc819/out/compat_roundtrip-8329a16c6b1cc819)
+
+running 18 tests
+test custom_names_generate_iri_safe_extension_identifiers ... ok
+test namespaced_alias_collisions_and_reserved_properties_roundtrip_without_forging_adapter_state ... ok
+test compact_unit_iris_expand_in_the_model_but_keep_their_original_json_spelling ... ok
+test field_metadata_units_dimensions_and_constants_reflect_model_edits ... ok
+test array_bindings_keep_their_shape_without_adding_json_fields ... ok
+test model_edits_are_written_instead_of_a_saved_graph ... ok
+test equations_are_explicit_extensions_and_metadata_survives ... ok
+test mixed_boundary_spellings_and_aliases_are_preserved_per_wire ... ok
+test integral_float_bindings_and_large_integer_literals_roundtrip_without_losing_edits ... ok
+test array_extents_are_preserved_independently_of_host_pointer_width ... ok
+test malformed_container_and_record_types_return_diagnostics ... ok
+test composite_deduplication_is_opt_in_and_edits_are_independent_by_default ... ok
+test removing_metadata_and_editing_parameter_declarations_is_reflected_in_json ... ok
+test retyping_a_binding_does_not_reuse_an_obsolete_literal_representation ... ok
+test untyped_ambiguous_name_is_diagnosed ... ok
+test standard_definitions_are_shared_while_instance_metadata_and_type_hints_remain_independent ... ok
+test all_g36_leaves_resolve_to_one_explicit_class ... ok
+test every_bundled_and_verification_graph_roundtrips ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.46s
+
+     Running tests/core_arrays.rs (target/release/build/cdl-integration-tests/dce1d58a354bb4ec/out/core_arrays-dce1d58a354bb4ec)
+
+running 5 tests
+test equal_element_counts_do_not_hide_transposed_matrix_shapes ... ok
+test indexed_assignments_require_every_element_and_reject_invalid_bulk_writes_atomically ... ok
+test vector_shape_mismatch_is_diagnosed_after_parameter_resolution ... ok
+test incomplete_duplicate_and_out_of_range_array_wiring_is_rejected ... ok
+test indexed_multiblock_sequences_execute_and_roundtrip_through_cxf ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/core_behavior.rs (target/release/build/cdl-integration-tests/7b965f25e2df473e/out/core_behavior-7b965f25e2df473e)
+
+running 17 tests
+test holds_counter_toggle_and_accumulating_timer_cover_transitions ... ok
+test psychrometric_outputs_replay_pinned_dymola_reference_results ... ok
+test calendar_handles_leap_day_midnight_and_negative_offsets ... ok
+test moving_average_uses_time_weighted_partial_windows ... ok
+test boolean_truth_tables_and_empty_reductions_match_cdl ... ok
+test sunrise_and_sunset_replay_polar_and_nonpolar_upstream_traces ... ok
+test reductions_matrices_and_sorting_have_independent_results ... ok
+test time_tables_interpolate_hold_extrapolate_and_repeat ... ok
+test pulse_ramp_sine_and_civil_time_sources_follow_absolute_simulation_time ... ok
+test invalid_array_parameters_tables_and_recursive_expressions_fail_compilation ... ok
+test derivative_integrator_and_slew_follow_their_state_equations ... ok
+test changed_inputs_triggered_max_staging_and_proof_preserve_event_memory ... ok
+test warning_assertions_do_not_stop_execution ... ok
+test variable_pulse_enforces_holds_even_when_steps_skip_complete_cycles ... ok
+test all_fifteen_routing_classes_preserve_types_shapes_and_one_based_indices ... ok
+test proof_latches_replay_all_six_pinned_upstream_scenarios ... ok
+test scalar_math_and_inclusive_integer_comparisons_have_numeric_oracles ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/core_coverage.rs (target/release/build/cdl-integration-tests/c1fb82f16622746a/out/core_coverage-c1fb82f16622746a)
+
+running 1 test
+test every_core_class_compiles_and_executes_with_its_declared_interface ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/cxf/import.rs (target/release/build/cdl-integration-tests/a5495b48957fce0f/out/cxf_import-a5495b48957fce0f)
+
+running 5 tests
+test official_add_is_a_standard_elementary_root ... ok
+test cooling_coil_import_resolves_classes_ports_bindings_and_wires ... ok
+test official_fixtures_reach_a_canonical_export_fixed_point ... ok
+test every_pinned_upstream_family_imports_and_reexports_at_a_fixed_point ... ok
+test bundled_buildings_export_with_resolvable_links_and_reimport_stably ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.92s
+
+     Running tests/cxf/legacy.rs (target/release/build/cdl-integration-tests/a1781e22188c1467/out/cxf_legacy-a1781e22188c1467)
+
+running 1 test
+test old_ts_composite_headers_and_interface_variants_retain_executable_behavior ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/cxf/metadata.rs (target/release/build/cdl-integration-tests/2b887944ceeee4a1/out/cxf_metadata-2b887944ceeee4a1)
+
+running 11 tests
+test complete_connector_overrides_can_clear_inherited_labels_and_units ... ok
+test typed_string_expression_array_enum_bounds_and_labels_remain_distinct ... ok
+test metadata_only_parameter_overrides_and_unbound_defaults_are_not_materialized_as_bindings ... ok
+test array_extent_expressions_keep_function_argument_commas_and_typed_rank ... ok
+test constants_and_cleared_instance_defaults_keep_their_ownership ... ok
+test wire_metadata_can_be_edited_and_removed_without_stale_source_properties ... ok
+test qudt_context_variants_and_unknown_iri_properties_normalize_without_unit_conversion ... ok
+test generic_block_with_only_boundary_wiring_is_a_composite ... ok
+test value_annotations_belong_to_the_binding_and_can_be_removed_independently ... ok
+test instance_only_ports_and_parameters_survive_without_polluting_the_standard_class ... ok
+test final_binding_edits_do_not_reappear_from_declaration_metadata ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/cxf/negative.rs (target/release/build/cdl-integration-tests/c4255155782ba78f/out/cxf_negative-c4255155782ba78f)
+
+running 3 tests
+test ambiguous_wire_direction_is_rejected_instead_of_guessing ... ok
+test multiple_roots_require_selection_and_malformed_percent_names_do_not_panic ... ok
+test malformed_contexts_ids_and_references_are_explicit_errors ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/exec_legacy.rs (target/release/build/cdl-integration-tests/9f33566743d76008/out/exec_legacy-9f33566743d76008)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/exec_performance.rs (target/release/build/cdl-integration-tests/92257fbf469630ef/out/exec_performance-92257fbf469630ef)
+
+running 1 test
+test g36_matches_the_original_compiled_engine_with_no_more_than_five_percent_overhead ... ignored, explicit native performance gate
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/exec_suite.rs (target/release/build/cdl-integration-tests/133d9821a020aebe/out/exec_suite-133d9821a020aebe)
+
+running 1 test
+test every_suite_trace_matches_both_existing_executors ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.69s
+
+     Running tests/pid.rs (target/release/build/cdl-integration-tests/2e53bfea993a3963/out/pid-2e53bfea993a3963)
+
+running 3 tests
+test standard_pid_tracks_and_resumes_without_a_trigger_slot ... ok
+test standard_pid_rejects_invalid_controller_parameters ... ok
+test standard_pid_roundtrips_without_extensions_and_matches_inactive_reset ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/sampled_reset.rs (target/release/build/cdl-integration-tests/dd02aecc4807408a/out/sampled_reset-dd02aecc4807408a)
+
+running 1 test
+test sampler_captures_continuous_left_limit_before_coincident_pid_reset ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

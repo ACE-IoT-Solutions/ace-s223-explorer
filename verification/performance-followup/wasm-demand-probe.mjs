@@ -1,0 +1,20 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {performance} from 'node:perf_hooks';
+import {gzipSync} from 'node:zlib';
+import init,* as engine from '../../web/pkg/s223_wasm.js';
+await init({module_or_path:fs.readFileSync(new URL('../../web/pkg/s223_wasm_bg.wasm',import.meta.url))});
+const source=fs.readFileSync(new URL('../../examples/guideline36-two-zone.json',import.meta.url),'utf8');
+const start=performance.now(),compiled=JSON.parse(engine.compile_project(source));
+const compileMs=performance.now()-start,dataset=compiled.dataset;
+assert.ok(dataset);fs.writeFileSync(new URL('compile-after.json.gz',import.meta.url),gzipSync(JSON.stringify(compiled)));const timings={compileMs},ident=JSON.parse(engine.capabilities());
+let started=performance.now();const partial=JSON.parse(engine.generate_workspace_layer(dataset,'hmi',''));timings.firstHmiMs=performance.now()-started;
+assert.ok(partial.scene);assert.ok(partial.fdd);assert.equal(partial.cdl,null);assert.equal(partial.brick,null);
+const pending=partial.layers.filter(l=>l.pending).map(l=>l.id);assert.deepEqual(pending,['brick','simulation','control','guideline36']);
+for(const layer of ['brick','control','simulation']){started=performance.now();engine.generate_workspace_layer(dataset,layer,'');timings[layer+'Ms']=performance.now()-started}
+const accumulated=JSON.parse(engine.generate_workspace_layers(dataset,''));
+started=performance.now();const full=JSON.parse(engine.generate_from_graph(dataset,''));timings.fullIncludingStagesMs=performance.now()-started;
+for(const key of ['brick','scene','svg','fdd','cdl','layers','lineage','semantic','diagnostics'])assert.deepEqual(accumulated[key],full[key],key);
+const staged=JSON.parse(engine.generate_workspace_stages(dataset));assert.deepEqual(staged.stages,full.stages);
+const result={identity:JSON.parse(fs.readFileSync(new URL('../../web/pkg/engine-build.json',import.meta.url))),protocol:ident.workerProtocolRevision,timings,pendingAfterHmi:pending,eventualFullParity:true,stagesParity:true};
+fs.writeFileSync(new URL('wasm-demand.json',import.meta.url),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));

@@ -1,0 +1,65 @@
+{
+  "scope": "A33 follow-ups to the fifth-pass acceptance review, appended as sixth review. Status is scoped per requirement; a verified-with-scope item retains the source-profile limits stated here.",
+  "requirements": [
+    {
+      "id": "A33.1",
+      "status": "verified",
+      "result": "Model-selected conditional source imports; neutral operator defaults are explicit internal adapters; real shared operating schedule and connected-pump proofs replace source-port placeholder Properties.",
+      "evidence": "crates/s223-g36/src/configurations.rs"
+    },
+    {
+      "id": "A33.2",
+      "status": "verified-with-scope",
+      "result": "Composite parameters, enumeration members and array dimensions retained in imported source/CXF; exact source AST evaluation creates numeric runtime specializations and fails on unsupported expressions. Designer overrides propagate through source formula defaults; reset knobs exposed. This does not claim arbitrary structural configurations can be edited after import.",
+      "evidence": "verification/sixth-pass/g36/parameter-shape/result.json"
+    },
+    {
+      "id": "A33.3",
+      "status": "verified-with-scope",
+      "result": "Full MultiZone.VAV.Controller owns economizer, minimum ventilation, coils and fan for the declared shared-damper/passive-relief profile; one schedule supplies the common zone-group mode. Other source variants carry explicit reasons. Exact source-connector taps and existing flow signals now supply runtime minimum-target context without static designer copies; source equations are unchanged.",
+      "evidence": "verification/sixth-pass/g36/ahu-controller-reference/comparison.json"
+    },
+    {
+      "id": "A33.4",
+      "status": "verified",
+      "result": "Actual6kWroomload: request peak2; pressure peak182.9Pa versus healthy120Pa startup/25Pa final; final room23.953degC and438.24L/s. Trim/respond backs off after meeting the load (final setpoint99.025Pa).",
+      "evidence": "verification/sixth-pass/g36/physical-high-load.json"
+    },
+    {
+      "id": "A33.5",
+      "status": "verified",
+      "result": "Two-phase generation refresh removes stale dependency references together; one missing terminal sensor suspends that owner while retaining its sibling and AHU aggregated from available actual producers. No synthetic zero request.",
+      "evidence": "verification/sixth-pass/g36/g36-final.log"
+    },
+    {
+      "id": "A33.6",
+      "status": "verified",
+      "result": "New actual OpenModelica heating reference activates valve and hot-water requests, comparing every one of15terminaloutputs. Native0.1s at discontinuity, unchanged0.001SI tolerance and discrete-exact comparison, at most0.1s event alignment.",
+      "evidence": "verification/sixth-pass/g36/reheat-heating-reference/comparison.json"
+    },
+    {
+      "id": "A33.7",
+      "status": "verified-with-scope",
+      "result": "One outdoor damper does not mean separate minimum damper. Unsupported return/relief fan and dedicated-damper source variants are diagnosed. One served room yields a named single-zone answer requiring its own source sequence, never the multi-zone badge.",
+      "evidence": "crates/s223-g36/src/recognize.rs"
+    },
+    {
+      "id": "A33.8",
+      "status": "blocked-release",
+      "result": "Registry sparse index and sibling both remain0.2.0. The later sampler/PID-reset patch remains local; publishing an upstream release is outstanding.",
+      "evidence": "verification/sixth-pass/g36/cdl-exec-index.jsonl"
+    },
+    {
+      "id": "A33.9",
+      "status": "partial-human-check",
+      "result": "All15conditions have predicate descriptions. Actual4hhealthy and10degCmixed-sensor-bias trends are evaluated; condition3Healthy/Fault is verified. Human comparison against Addendum-p text remains open. Runtime minimum-damper/airflow context comes from actual source producers and aligned physical flow samples, rather than copied commissioning values.",
+      "evidence": "verification/sixth-pass/g36/ahu-afdd-simulated.json"
+    },
+    {
+      "id": "A33.10",
+      "status": "verified",
+      "result": "A31 evidence explicitly calls separate-agent replay agent review and leaves human guideline-text approval open.",
+      "evidence": "docs/plans/01-rust-crates.md"
+    }
+  ]
+}
