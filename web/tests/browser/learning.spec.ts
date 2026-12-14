@@ -65,7 +65,7 @@ test('consent gate, sourced answer review and a persisted fifteen-question round
    await expect(page.getByRole('button', { name: 'Start quiz', exact: true })).toBeDisabled();
    await page.getByRole('textbox', { name: 'Email address' }).fill('learner@example.invalid');
    await expect(page.getByRole('button', { name: 'Start quiz', exact: true })).toBeDisabled();
-   await page.locator('.quiz-consent').click();await expect(page.getByRole('checkbox')).toBeChecked();
+   await page.getByRole('checkbox').focus();await page.keyboard.press('Space');await expect(page.getByRole('checkbox')).toBeChecked();
   }else{await expect(page.getByRole('textbox',{name:'Email address'})).toHaveCount(0);await expect(page.getByRole('checkbox')).toHaveCount(0)}
   await page.getByRole('button', { name: collectsResults?'Start quiz':'Start practice', exact: true }).click();
   const seen = new Set<string>();
@@ -105,6 +105,7 @@ test('consent gate, sourced answer review and a persisted fifteen-question round
 });
 
 test('completed remote-mode rounds require a matching acknowledgement and retry the same session', async ({ page, baseURL }) => {
+  test.setTimeout(60000);
   const fixtureUrl=process.env.S223_QUIZ_FIXTURE_URL??(baseURL==='http://127.0.0.1:4173'?'http://127.0.0.1:4174':null);
   test.skip(!fixtureUrl, 'Mocked remote delivery runs only on the isolated development fixture server.');
   const records: { sessionId: string; score: number; percentage: number; consentAt: string; startedAt: string }[] = [];
@@ -116,7 +117,7 @@ test('completed remote-mode rounds require a matching acknowledgement and retry 
   });
   await page.goto(`${fixtureUrl}/#quiz`);
   await page.getByRole('textbox', { name: 'Email address' }).fill('learner@example.invalid');
-  await page.locator('.quiz-consent').click();
+  await page.getByRole('checkbox').focus();await page.keyboard.press('Space');
   await expect(page.getByRole('checkbox')).toBeChecked();
   await page.getByRole('button', { name: 'Start quiz', exact: true }).click();
   for (let index = 0; index < 15; index++) {

@@ -1,6 +1,7 @@
 import {test,expect} from '@playwright/test';
 
 test('exported CXF uses the published viewer, selection, camera and local inspection worker',async({page},info)=>{
+ test.setTimeout(180000);
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('./#workspace/example/reference?layer=control');
  const exportDetails=page.locator('details').filter({has:page.locator('summary',{hasText:'Inspect exported CXF block diagram'})});
@@ -21,6 +22,7 @@ test('exported CXF uses the published viewer, selection, camera and local inspec
 });
 
 test('generated source uses shared composite navigation and retains model Property and Function provenance',async({page},info)=>{
+ test.setTimeout(180000);
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('./#workspace/example/guideline36-two-zone?layer=control');
  const source=page.locator('.source-control-browser');

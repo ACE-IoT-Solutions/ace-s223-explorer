@@ -5,7 +5,7 @@ import {questions} from '../../src/data/content';
 test('practice lesson and topic filters preserve configured collection and consent behavior',async({page})=>{
  const posts:string[]=[];page.on('request',request=>{if(request.method()==='POST')posts.push(request.url())});
  await page.goto('./#quiz');const remote=await page.getByRole('textbox',{name:'Email address',exact:true}).count()>0;
- if(remote){await page.getByRole('textbox',{name:'Email address',exact:true}).fill('learner@example.invalid');await page.locator('.quiz-consent').click();await expect(page.getByRole('checkbox')).toBeChecked()}else{await expect(page.getByRole('textbox',{name:'Email address',exact:true})).toHaveCount(0);await expect(page.getByRole('checkbox')).toHaveCount(0)}
+ if(remote){await page.getByRole('textbox',{name:'Email address',exact:true}).fill('learner@example.invalid');await page.getByRole('checkbox').focus();await page.keyboard.press('Space');await expect(page.getByRole('checkbox')).toBeChecked()}else{await expect(page.getByRole('textbox',{name:'Email address',exact:true})).toHaveCount(0);await expect(page.getByRole('checkbox')).toHaveCount(0)}
  await page.getByRole('combobox',{name:'Practice lesson',exact:true}).selectOption('lesson-9');
  await page.getByRole('combobox',{name:'Practice topic',exact:true}).selectOption('layers');
  const filtered=questions.filter(question=>question.lessonIds?.includes('lesson-9')&&question.topic==='layers');expect(filtered.length).toBeGreaterThan(0);

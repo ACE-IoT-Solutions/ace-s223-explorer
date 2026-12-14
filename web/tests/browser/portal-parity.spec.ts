@@ -30,7 +30,7 @@ test('quiz displays authored topic and difficulty and links review to a real sec
   await page.route(/^https:\/\/script\.google\.com\//, route => route.abort());
   await page.goto('./#quiz');
   const remote=await page.getByRole('textbox',{name:'Email address'}).count()>0;
-  if(remote){await page.getByRole('textbox',{name:'Email address'}).fill('learner@example.invalid');await page.locator('.quiz-consent').click();await expect(page.getByRole('checkbox')).toBeChecked()}
+  if(remote){await page.getByRole('textbox',{name:'Email address'}).fill('learner@example.invalid');await page.getByRole('checkbox').focus();await page.keyboard.press('Space');await expect(page.getByRole('checkbox')).toBeChecked()}
   await page.getByRole('button',{name:remote?'Start quiz':'Start practice',exact:true}).click();
   await expect(page.locator('.question-tags span')).toHaveCount(2);
   await expect(page.locator('.question-tags span').last()).toHaveText(/foundation|applied|analysis/);
