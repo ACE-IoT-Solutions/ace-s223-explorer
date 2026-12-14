@@ -1,0 +1,14 @@
+<urn:pid:untitled:entity:equipment-water-to-water-heat-pump> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:untitled:port:equipment-water-to-water-heat-pump:water-inlet-1> , <urn:pid:untitled:port:equipment-water-to-water-heat-pump:water-inlet-2> , <urn:pid:untitled:port:equipment-water-to-water-heat-pump:water-outlet-1> , <urn:pid:untitled:port:equipment-water-to-water-heat-pump:water-outlet-2> ;
+	a <http://data.ashrae.org/standard223#WaterToWaterHeatPump> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "WaterToWaterHeatPump" .
+<urn:pid:untitled:port:equipment-water-to-water-heat-pump:water-inlet-1> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Water> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:untitled:port:equipment-water-to-water-heat-pump:water-inlet-2> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Water> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:untitled:port:equipment-water-to-water-heat-pump:water-outlet-1> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Water> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:untitled:port:equipment-water-to-water-heat-pump:water-outlet-2> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Water> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:untitled:system> <http://data.ashrae.org/standard223#hasMember> <urn:pid:untitled:entity:equipment-water-to-water-heat-pump> ;
+	a <http://data.ashrae.org/standard223#System> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Untitled project" .

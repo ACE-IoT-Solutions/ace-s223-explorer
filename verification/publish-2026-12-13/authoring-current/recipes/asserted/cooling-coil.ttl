@@ -1,0 +1,15 @@
+<urn:pid:untitled:entity:equipment-cooling-coil> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:untitled:port:equipment-cooling-coil:air-in> , <urn:pid:untitled:port:equipment-cooling-coil:air-out> , <urn:pid:untitled:port:equipment-cooling-coil:water-in> , <urn:pid:untitled:port:equipment-cooling-coil:water-out> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Cooling> ;
+	a <http://data.ashrae.org/standard223#CoolingCoil> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "CoolingCoil" .
+<urn:pid:untitled:port:equipment-cooling-coil:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:untitled:port:equipment-cooling-coil:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:untitled:port:equipment-cooling-coil:water-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:untitled:port:equipment-cooling-coil:water-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:untitled:system> <http://data.ashrae.org/standard223#hasMember> <urn:pid:untitled:entity:equipment-cooling-coil> ;
+	a <http://data.ashrae.org/standard223#System> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Untitled project" .

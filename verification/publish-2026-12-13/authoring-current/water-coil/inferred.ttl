@@ -1,0 +1,37 @@
+<urn:pid:untitled:port:equipment-water-coil:water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment water coil:water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-water-coil>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-water-coil> .
+
+<urn:pid:untitled:port:equipment-water-coil:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment water coil:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-water-coil>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-water-coil> .
+
+<urn:pid:untitled:port:equipment-water-coil:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment water coil:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-water-coil>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-water-coil> .
+
+<urn:pid:untitled:port:equipment-water-coil:water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment water coil:water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-water-coil>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-water-coil> .
+
+<urn:pid:untitled:entity:equipment-water-coil>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:port:equipment-water-coil:air-in> , <urn:pid:untitled:port:equipment-water-coil:water-out> , <urn:pid:untitled:port:equipment-water-coil:air-out> , <urn:pid:untitled:port:equipment-water-coil:water-in>;
+        <http://data.ashrae.org/standard223#hasRole>
+                <http://data.ashrae.org/standard223#Role-HeatTransfer> .

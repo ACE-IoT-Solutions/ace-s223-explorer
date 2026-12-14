@@ -1,0 +1,48 @@
+{
+  "applied": true,
+  "created": {
+    "id": "duv-sensor-sensor",
+    "kind": "sensor",
+    "owner": null
+  },
+  "createdTargets": [
+    {
+      "id": "duv-sensor-sensor",
+      "kind": "sensor",
+      "owner": null
+    }
+  ],
+  "diagnostics": [],
+  "exactSeedRecreated": true,
+  "observedPropertyPreserved": "commissioning-duv-sensor",
+  "removedActionArtifacts": {
+    "equipment": "duv-sensor",
+    "readingProperty": "duv-sensor-reading",
+    "sensorDescriptor": "duv-sensor-sensor"
+  },
+  "request": {
+    "operation": {
+      "kind": "sensor",
+      "op": "create",
+      "options": {
+        "assembly": null,
+        "boundaries": [],
+        "from": null,
+        "id": null,
+        "implementation": null,
+        "location": "zone-air-space",
+        "members": [],
+        "name": "DuvSensor",
+        "observes": "commissioning-duv-sensor",
+        "owner": null,
+        "point": {
+          "x": 1800.0,
+          "y": 80.0
+        },
+        "reference": null,
+        "template": "duv-sensor",
+        "to": null
+      }
+    }
+  }
+}

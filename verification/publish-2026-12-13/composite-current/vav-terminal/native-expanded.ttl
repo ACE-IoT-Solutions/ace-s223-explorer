@@ -1,0 +1,36 @@
+<urn:pid:untitled:entity:equipment-vav-terminal-damper> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:untitled:port:equipment-vav-terminal-damper:air-in> , <urn:pid:untitled:port:equipment-vav-terminal-damper:air-out> ;
+	a <http://data.ashrae.org/standard223#Damper> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Damper" .
+<urn:pid:untitled:entity:equipment-vav-terminal> <http://data.ashrae.org/standard223#contains> <urn:pid:untitled:entity:equipment-vav-terminal-damper> ;
+	<http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:untitled:port:equipment-vav-terminal:air-in> , <urn:pid:untitled:port:equipment-vav-terminal:air-out> ;
+	a <http://data.ashrae.org/standard223#SingleDuctTerminal> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "SingleDuctTerminal" .
+<urn:pid:untitled:port:equipment-vav-terminal-damper:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:untitled:port:equipment-vav-terminal:air-in> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:untitled:port:equipment-vav-terminal-damper:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:untitled:port:equipment-vav-terminal:air-out> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:untitled:port:equipment-vav-terminal:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:untitled:port:equipment-vav-terminal:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:untitled:system> <http://data.ashrae.org/standard223#hasMember> <urn:pid:untitled:entity:equipment-vav-terminal> ;
+	a <http://data.ashrae.org/standard223#System> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Untitled project" .
+<urn:pid:untitled:entity:equipment-vav-terminal> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:port:equipment-vav-terminal:air-out> .
+<urn:pid:untitled:port:equipment-vav-terminal:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:untitled:entity:equipment-vav-terminal> .
+<urn:pid:untitled:port:equipment-vav-terminal-damper:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:untitled:entity:equipment-vav-terminal-damper> .
+<urn:pid:untitled:port:equipment-vav-terminal-damper:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:untitled:port:equipment vav terminal damper:air out" .
+<urn:pid:untitled:port:equipment-vav-terminal-damper:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:untitled:port:equipment vav terminal damper:air in" .
+<urn:pid:untitled:entity:equipment-vav-terminal-damper> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:port:equipment-vav-terminal-damper:air-out> .
+<urn:pid:untitled:entity:equipment-vav-terminal-damper> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:port:equipment-vav-terminal-damper:air-in> .
+<urn:pid:untitled:entity:equipment-vav-terminal> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:port:equipment-vav-terminal:air-in> .
+<urn:pid:untitled:port:equipment-vav-terminal:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:untitled:entity:equipment-vav-terminal> .
+<urn:pid:untitled:port:equipment-vav-terminal-damper:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:untitled:entity:equipment-vav-terminal-damper> .
+<urn:pid:untitled:port:equipment-vav-terminal:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:untitled:port:equipment vav terminal:air in" .
+<urn:pid:untitled:port:equipment-vav-terminal:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:untitled:port:equipment vav terminal:air out" .
+<urn:pid:untitled:port:equipment-vav-terminal:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:entity:equipment-vav-terminal> .
+<urn:pid:untitled:port:equipment-vav-terminal-damper:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:entity:equipment-vav-terminal-damper> .
+<urn:pid:untitled:port:equipment-vav-terminal:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:entity:equipment-vav-terminal> .
+<urn:pid:untitled:port:equipment-vav-terminal-damper:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:entity:equipment-vav-terminal-damper> .

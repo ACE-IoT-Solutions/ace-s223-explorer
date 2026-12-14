@@ -1,0 +1,25 @@
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:   <http://www.w3.org/ns/shacl#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  <urn:pid:untitled:entity:physical-valve-actuator-command>;
+                 sh:resultMessage              "s223: An `ActuatableProperty` normally is referred to by `Equipment` using the relation `actuatedByProperty`.";
+                 sh:resultPath                 [ sh:inversePath
+                                   <http://data.ashrae.org/standard223#actuatedByProperty> ];
+                 sh:resultSeverity             sh:Warning;
+                 sh:sourceConstraintComponent  sh:MinCountConstraintComponent;
+                 sh:sourceShape                [] 
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  <urn:pid:untitled:entity:physical-valve-actuator>;
+                 sh:resultMessage              "s223: An `Actuator` shall be associated with at least one `ActuatableProperty` using the relation `actuatedByProperty`.";
+                 sh:resultPath                 <http://data.ashrae.org/standard223#actuatedByProperty>;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:MinCountConstraintComponent;
+                 sh:sourceShape                [] 
+               ]
+] .

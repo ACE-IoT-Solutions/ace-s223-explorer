@@ -1,0 +1,10 @@
+<urn:pid:untitled:entity:equipment-humidifier> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:untitled:port:equipment-humidifier:air-in> , <urn:pid:untitled:port:equipment-humidifier:air-out> ;
+	a <http://data.ashrae.org/standard223#Humidifier> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Humidifier" .
+<urn:pid:untitled:port:equipment-humidifier:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:untitled:port:equipment-humidifier:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:untitled:system> <http://data.ashrae.org/standard223#hasMember> <urn:pid:untitled:entity:equipment-humidifier> ;
+	a <http://data.ashrae.org/standard223#System> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Untitled project" .

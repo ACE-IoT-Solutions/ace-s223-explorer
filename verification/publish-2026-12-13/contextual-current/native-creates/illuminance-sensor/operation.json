@@ -1,0 +1,48 @@
+{
+  "applied": true,
+  "created": {
+    "id": "illuminance-sensor-sensor",
+    "kind": "sensor",
+    "owner": null
+  },
+  "createdTargets": [
+    {
+      "id": "illuminance-sensor-sensor",
+      "kind": "sensor",
+      "owner": null
+    }
+  ],
+  "diagnostics": [],
+  "exactSeedRecreated": true,
+  "observedPropertyPreserved": "commissioning-illuminance-sensor",
+  "removedActionArtifacts": {
+    "equipment": "illuminance-sensor",
+    "readingProperty": "illuminance-sensor-reading",
+    "sensorDescriptor": "illuminance-sensor-sensor"
+  },
+  "request": {
+    "operation": {
+      "kind": "sensor",
+      "op": "create",
+      "options": {
+        "assembly": null,
+        "boundaries": [],
+        "from": null,
+        "id": null,
+        "implementation": null,
+        "location": "zone-air-space",
+        "members": [],
+        "name": "IlluminanceSensor",
+        "observes": "commissioning-illuminance-sensor",
+        "owner": null,
+        "point": {
+          "x": 1800.0,
+          "y": 80.0
+        },
+        "reference": null,
+        "template": "illuminance-sensor",
+        "to": null
+      }
+    }
+  }
+}

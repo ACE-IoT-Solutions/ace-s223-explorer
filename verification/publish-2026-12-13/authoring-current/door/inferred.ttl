@@ -1,0 +1,19 @@
+<urn:pid:untitled:port:equipment-door:air-bidirectional-1>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment door:air bidirectional 1";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-door>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-door> .
+
+<urn:pid:untitled:entity:equipment-door>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:port:equipment-door:air-bidirectional-1> , <urn:pid:untitled:port:equipment-door:air-bidirectional-2> .
+
+<urn:pid:untitled:port:equipment-door:air-bidirectional-2>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment door:air bidirectional 2";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-door>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-door> .

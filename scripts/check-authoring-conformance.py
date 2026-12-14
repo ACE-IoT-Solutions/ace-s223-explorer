@@ -10,7 +10,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from rdflib import Graph, URIRef
+from rdflib import Graph, URIRef, SH
+from compare_shacl_findings import findings
 from oracle_tools import pinned_distribution
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,6 +24,7 @@ def digest(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--exporter", type=Path, default=ROOT / "target/release/export-authoring-recipes")
+    parser.add_argument("--cli", type=Path, default=ROOT / "target/release/s223-cli")
     parser.add_argument("--recipes", type=Path, help="Existing native export; otherwise invoke the actual exporter")
     parser.add_argument("--output", type=Path, default=ROOT / "target/authoring-conformance")
     parser.add_argument("--workers", type=int, default=2)
@@ -84,6 +86,8 @@ def main():
         "ontologySha256": digest(ROOT / "ontology/223p.ttl"),
         "importsManifestSha256": digest(ROOT / "ontology/imports/manifest.json"),
         "javaVersion": (java_version.stdout + java_version.stderr).strip(),
+        "nativeCliSha256": digest(args.cli.resolve()),
+        "scope": "Isolated fresh authoring drafts: exact complete findings match native; Info/Warning remain explicit, structural Violations fail. Completed examples have a separate zero-findings gate.",
         "acceptedCount": len(accepted), "unavailableCount": len(unavailable),
     }
     (output / "provenance.json").write_text(json.dumps(provenance, indent=2) + "\n")
@@ -98,6 +102,32 @@ def main():
         (output / "provenance.json").write_text(json.dumps(provenance, indent=2) + "\n")
         classpath = classes + os.pathsep + str(libraries / "*")
 
+        def checked_result(name, source, result):
+            case = output / name
+            native = subprocess.run([str(args.cli.resolve()), "validate-turtle", str(source)],
+                                    cwd=ROOT, capture_output=True, text=True, timeout=180)
+            (case / "native.stderr.log").write_text(native.stderr)
+            if native.returncode not in (0, 1):
+                raise ValueError(f"Native validator failed: {name}: {native.stderr}")
+            report = json.loads(native.stdout)
+            if not report["complete"] or not report["applicable"]:
+                raise ValueError(f"Incomplete native validation: {name}")
+            (case / "native-report.json").write_text(native.stdout)
+            native_path = case / "native-report.ttl"
+            native_path.write_text(report["reportTurtle"])
+            oracle_path = case / "report.ttl"
+            if findings(native_path) != findings(oracle_path):
+                raise ValueError(f"Native/external complete findings differ: {name}")
+            graph = Graph().parse(oracle_path, format="turtle")
+            severities = list(graph.objects(None, SH.resultSeverity))
+            if any(value not in {SH.Info, SH.Warning, SH.Violation} for value in severities):
+                raise ValueError(f"Unknown severity in oracle report: {name}")
+            return {"id": name, "inputSha256": digest(source), "conforms": result["conforms"],
+                    "reportResults": result["reportResults"], "evidence": name + "/result.json",
+                    "violations": severities.count(SH.Violation), "warnings": severities.count(SH.Warning),
+                    "information": severities.count(SH.Info), "nativeCompleteFindingsMatch": True,
+                    "stage": "draft-creation"}
+
         def validate(name, source):
             case = output / name
             case.mkdir(exist_ok=True)
@@ -108,15 +138,12 @@ def main():
             result = json.loads((case / "result.json").read_text())
             if result["dataSha256"] != digest(source) or not result["validationRun"] or not result["globalSchedule"]:
                 raise ValueError(f"Incomplete or stale oracle evidence: {name}")
-            return {"id": name, "inputSha256": digest(source), "conforms": result["conforms"],
-                    "reportResults": result["reportResults"], "evidence": name + "/result.json"}
+            return checked_result(name, source, result)
 
         first_result = json.loads((output / first / "result.json").read_text())
         if first_result["dataSha256"] != digest(captured / (first + ".ttl")) or not first_result["validationRun"]:
             raise ValueError("Incomplete initial oracle setup evidence")
-        rows = [{"id": first, "inputSha256": first_result["dataSha256"],
-                 "conforms": first_result["conforms"], "reportResults": first_result["reportResults"],
-                 "evidence": first + "/result.json"}]
+        rows = [checked_result(first, captured / (first + ".ttl"), first_result)]
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
             jobs = [pool.submit(validate, row["id"], captured / (row["id"] + ".ttl")) for row in accepted[1:]]
             for job in as_completed(jobs):
@@ -140,8 +167,26 @@ def main():
                 break
         else:
             raise ValueError("No native boundary recipe available for mandatory negative control")
-        if any(not row["conforms"] or row["reportResults"] for row in rows):
-            raise ValueError("One or more native recipes violate the pinned shapes")
+        # A missing medium is a structural violation, unlike a draft's open port.
+        graph = Graph().parse(captured / (first + ".ttl"), format="turtle")
+        medium = URIRef("http://data.ashrae.org/standard223#hasMedium")
+        triple = next(graph.triples((None, medium, None)))
+        graph.remove(triple)
+        negative = captured / "invalid-missing-medium.ttl"
+        graph.serialize(negative, format="turtle")
+        invalid = validate("invalid-missing-medium", negative)
+        if invalid["violations"] == 0:
+            raise ValueError("Oracle/native validators failed the missing-medium structural negative")
+        if any(row["violations"] for row in rows):
+            raise ValueError("One or more authoring drafts have structural SHACL violations")
+        (output / "result.json").write_text(json.dumps({
+            "draftRecipes": len(rows), "draftRecipesFreeOfViolations": True,
+            "allCompleteNativeFindingsMatch": True,
+            "officialConformsCount": sum(row["conforms"] for row in rows),
+            "informationFindings": sum(row["information"] for row in rows),
+            "warningFindings": sum(row["warnings"] for row in rows),
+            "missingMediumViolationRejected": True,
+            "scope": provenance["scope"]}, indent=2) + "\n")
     print(f"Independently checked {len(rows)} isolated native recipes and {len(unavailable)} explicit unavailable rejections.")
 
 

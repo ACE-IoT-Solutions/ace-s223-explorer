@@ -1,0 +1,455 @@
+<urn:pid:reference-vav:cdl-parameter:cooling-loop:f_Ti> <http://data.ashrae.org/S231#isOfDataType> <http://data.ashrae.org/S231#Real> ;
+	<http://data.ashrae.org/S231#label> "Ti" ;
+	<http://data.ashrae.org/S231#value> "60"^^<http://www.w3.org/2001/XMLSchema#double> ;
+	a <http://data.ashrae.org/S231#Parameter> .
+<urn:pid:reference-vav:cdl-parameter:cooling-loop:f_controllerType> <http://data.ashrae.org/S231#isOfDataType> <http://data.ashrae.org/S231#EnumerationType> ;
+	<http://data.ashrae.org/S231#label> "controllerType" ;
+	<http://data.ashrae.org/S231#value> "PI"^^<http://data.ashrae.org/S231#EnumerationType> ;
+	a <http://data.ashrae.org/S231#Parameter> .
+<urn:pid:reference-vav:cdl-parameter:cooling-loop:f_k> <http://data.ashrae.org/S231#isOfDataType> <http://data.ashrae.org/S231#Real> ;
+	<http://data.ashrae.org/S231#label> "k" ;
+	<http://data.ashrae.org/S231#value> "0.5"^^<http://www.w3.org/2001/XMLSchema#double> ;
+	a <http://data.ashrae.org/S231#Parameter> .
+<urn:pid:reference-vav:cdl-parameter:cooling-loop:f_r> <http://data.ashrae.org/S231#isOfDataType> <http://data.ashrae.org/S231#Real> ;
+	<http://data.ashrae.org/S231#label> "r" ;
+	<http://data.ashrae.org/S231#value> "1"^^<http://www.w3.org/2001/XMLSchema#double> ;
+	a <http://data.ashrae.org/S231#Parameter> .
+<urn:pid:reference-vav:cdl-parameter:cooling-loop:f_reverseActing> <http://data.ashrae.org/S231#isOfDataType> <http://data.ashrae.org/S231#Boolean> ;
+	<http://data.ashrae.org/S231#label> "reverseActing" ;
+	<http://data.ashrae.org/S231#value> false ;
+	a <http://data.ashrae.org/S231#Parameter> .
+<urn:pid:reference-vav:cdl-parameter:cooling-loop:f_yMax> <http://data.ashrae.org/S231#isOfDataType> <http://data.ashrae.org/S231#Real> ;
+	<http://data.ashrae.org/S231#label> "yMax" ;
+	<http://data.ashrae.org/S231#value> "1"^^<http://www.w3.org/2001/XMLSchema#double> ;
+	a <http://data.ashrae.org/S231#Parameter> .
+<urn:pid:reference-vav:cdl-parameter:cooling-loop:f_yMin> <http://data.ashrae.org/S231#isOfDataType> <http://data.ashrae.org/S231#Real> ;
+	<http://data.ashrae.org/S231#label> "yMin" ;
+	<http://data.ashrae.org/S231#value> "0"^^<http://www.w3.org/2001/XMLSchema#double> ;
+	a <http://data.ashrae.org/S231#Parameter> .
+<urn:pid:reference-vav:cdl-port:cooling-loop:f_u_5fm> <http://data.ashrae.org/S231#label> "u_m" ;
+	a <http://data.ashrae.org/S231#RealInput> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#value> <urn:pid:reference-vav:entity:supply-temp> .
+<urn:pid:reference-vav:cdl-port:cooling-loop:f_u_5fs> <http://data.ashrae.org/S231#label> "u_s" ;
+	a <http://data.ashrae.org/S231#RealInput> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#value> <urn:pid:reference-vav:entity:supply-temp-setpoint> .
+<urn:pid:reference-vav:cdl-port:cooling-loop:f_y> <http://data.ashrae.org/S231#label> "y" ;
+	a <http://data.ashrae.org/S231#RealOutput> ;
+	<http://www.w3.org/1999/02/22-rdf-syntax-ns#value> <urn:pid:reference-vav:entity:cooling-valve-command> .
+<urn:pid:reference-vav:entity:ahu> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:port:ahu:chilled-water-in> , <urn:pid:reference-vav:port:ahu:chilled-water-out> , <urn:pid:reference-vav:port:ahu:outdoor-air-in> , <urn:pid:reference-vav:port:ahu:return-air-in> , <urn:pid:reference-vav:port:ahu:supply-air-out> ;
+	<http://data.ashrae.org/standard223#connected> <urn:pid:reference-vav:entity:chw-pump> , <urn:pid:reference-vav:entity:vav> , <urn:pid:reference-vav:entity:zone-air-space> ;
+	<http://data.ashrae.org/standard223#connectedFrom> <urn:pid:reference-vav:entity:chw-pump> , <urn:pid:reference-vav:entity:zone-air-space> ;
+	<http://data.ashrae.org/standard223#connectedThrough> <urn:pid:reference-vav:entity:c11> , <urn:pid:reference-vav:entity:c5> , <urn:pid:reference-vav:entity:c6> , <urn:pid:reference-vav:entity:c8> ;
+	<http://data.ashrae.org/standard223#connectedTo> <urn:pid:reference-vav:entity:chw-pump> , <urn:pid:reference-vav:entity:vav> ;
+	<http://data.ashrae.org/standard223#contains> <urn:pid:reference-vav:entity:coil> , <urn:pid:reference-vav:entity:fan> , <urn:pid:reference-vav:entity:filter> , <urn:pid:reference-vav:entity:mixing-box> , <urn:pid:reference-vav:entity:outdoor-air-damper> , <urn:pid:reference-vav:entity:return-air-damper> , <urn:pid:reference-vav:entity:sensor> , <urn:pid:reference-vav:entity:valve> ;
+	<http://data.ashrae.org/standard223#executes> <urn:pid:reference-vav:entity:cooling-loop> ;
+	<http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:reference-vav:port:ahu:chilled-water-in> , <urn:pid:reference-vav:port:ahu:chilled-water-out> , <urn:pid:reference-vav:port:ahu:outdoor-air-in> , <urn:pid:reference-vav:port:ahu:return-air-in> , <urn:pid:reference-vav:port:ahu:supply-air-out> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:reference-vav:entity:supply-temp-setpoint> ;
+	a <http://data.ashrae.org/standard223#AirHandlingUnit> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "AHU" .
+<urn:pid:reference-vav:entity:c10> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:port:vav:air-out> , <urn:pid:reference-vav:port:zone-air-space:supply-in> ;
+	<http://data.ashrae.org/standard223#connectsAt> <urn:pid:reference-vav:port:vav:air-out> , <urn:pid:reference-vav:port:zone-air-space:supply-in> ;
+	<http://data.ashrae.org/standard223#connectsFrom> <urn:pid:reference-vav:entity:vav> ;
+	<http://data.ashrae.org/standard223#connectsTo> <urn:pid:reference-vav:entity:zone-air-space> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:entity:c10" .
+<urn:pid:reference-vav:entity:c11> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:port:ahu:return-air-in> , <urn:pid:reference-vav:port:zone-air-space:return-out> ;
+	<http://data.ashrae.org/standard223#connectsAt> <urn:pid:reference-vav:port:ahu:return-air-in> , <urn:pid:reference-vav:port:zone-air-space:return-out> ;
+	<http://data.ashrae.org/standard223#connectsFrom> <urn:pid:reference-vav:entity:zone-air-space> ;
+	<http://data.ashrae.org/standard223#connectsTo> <urn:pid:reference-vav:entity:ahu> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:entity:c11" .
+<urn:pid:reference-vav:entity:c1> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:port:mixing-box:outside-in> , <urn:pid:reference-vav:port:outdoor-air-damper:air-out> ;
+	<http://data.ashrae.org/standard223#connectsAt> <urn:pid:reference-vav:port:mixing-box:outside-in> , <urn:pid:reference-vav:port:outdoor-air-damper:air-out> ;
+	<http://data.ashrae.org/standard223#connectsFrom> <urn:pid:reference-vav:entity:outdoor-air-damper> ;
+	<http://data.ashrae.org/standard223#connectsTo> <urn:pid:reference-vav:entity:mixing-box> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:entity:c1" .
+<urn:pid:reference-vav:entity:c2> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:port:filter:air-in> , <urn:pid:reference-vav:port:mixing-box:mixed-out> ;
+	<http://data.ashrae.org/standard223#connectsAt> <urn:pid:reference-vav:port:filter:air-in> , <urn:pid:reference-vav:port:mixing-box:mixed-out> ;
+	<http://data.ashrae.org/standard223#connectsFrom> <urn:pid:reference-vav:entity:mixing-box> ;
+	<http://data.ashrae.org/standard223#connectsTo> <urn:pid:reference-vav:entity:filter> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:entity:c2" .
+<urn:pid:reference-vav:entity:c3> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:port:coil:air-in> , <urn:pid:reference-vav:port:filter:air-out> ;
+	<http://data.ashrae.org/standard223#connectsAt> <urn:pid:reference-vav:port:coil:air-in> , <urn:pid:reference-vav:port:filter:air-out> ;
+	<http://data.ashrae.org/standard223#connectsFrom> <urn:pid:reference-vav:entity:filter> ;
+	<http://data.ashrae.org/standard223#connectsTo> <urn:pid:reference-vav:entity:coil> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:entity:c3" .
+<urn:pid:reference-vav:entity:c4> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:port:coil:air-out> , <urn:pid:reference-vav:port:fan:air-in> ;
+	<http://data.ashrae.org/standard223#connectsAt> <urn:pid:reference-vav:port:coil:air-out> , <urn:pid:reference-vav:port:fan:air-in> ;
+	<http://data.ashrae.org/standard223#connectsFrom> <urn:pid:reference-vav:entity:coil> ;
+	<http://data.ashrae.org/standard223#connectsTo> <urn:pid:reference-vav:entity:fan> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:entity:c4" .
+<urn:pid:reference-vav:entity:c5> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:port:ahu:supply-air-out> , <urn:pid:reference-vav:port:vav:air-in> ;
+	<http://data.ashrae.org/standard223#connectsAt> <urn:pid:reference-vav:port:ahu:supply-air-out> , <urn:pid:reference-vav:port:vav:air-in> ;
+	<http://data.ashrae.org/standard223#connectsFrom> <urn:pid:reference-vav:entity:ahu> ;
+	<http://data.ashrae.org/standard223#connectsTo> <urn:pid:reference-vav:entity:vav> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:entity:c5" .
+<urn:pid:reference-vav:entity:c6> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:port:ahu:chilled-water-in> , <urn:pid:reference-vav:port:chw-pump:water-out> ;
+	<http://data.ashrae.org/standard223#connectsAt> <urn:pid:reference-vav:port:ahu:chilled-water-in> , <urn:pid:reference-vav:port:chw-pump:water-out> ;
+	<http://data.ashrae.org/standard223#connectsFrom> <urn:pid:reference-vav:entity:chw-pump> ;
+	<http://data.ashrae.org/standard223#connectsTo> <urn:pid:reference-vav:entity:ahu> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Pipe> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:entity:c6" .
+<urn:pid:reference-vav:entity:c7> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:port:coil:water-in> , <urn:pid:reference-vav:port:valve:water-out> ;
+	<http://data.ashrae.org/standard223#connectsAt> <urn:pid:reference-vav:port:coil:water-in> , <urn:pid:reference-vav:port:valve:water-out> ;
+	<http://data.ashrae.org/standard223#connectsFrom> <urn:pid:reference-vav:entity:valve> ;
+	<http://data.ashrae.org/standard223#connectsTo> <urn:pid:reference-vav:entity:coil> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Pipe> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:entity:c7" .
+<urn:pid:reference-vav:entity:c8> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:port:ahu:chilled-water-out> , <urn:pid:reference-vav:port:chw-pump:water-in> ;
+	<http://data.ashrae.org/standard223#connectsAt> <urn:pid:reference-vav:port:ahu:chilled-water-out> , <urn:pid:reference-vav:port:chw-pump:water-in> ;
+	<http://data.ashrae.org/standard223#connectsFrom> <urn:pid:reference-vav:entity:ahu> ;
+	<http://data.ashrae.org/standard223#connectsTo> <urn:pid:reference-vav:entity:chw-pump> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Pipe> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:entity:c8" .
+<urn:pid:reference-vav:entity:c9> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:port:mixing-box:return-in> , <urn:pid:reference-vav:port:return-air-damper:air-out> ;
+	<http://data.ashrae.org/standard223#connectsAt> <urn:pid:reference-vav:port:mixing-box:return-in> , <urn:pid:reference-vav:port:return-air-damper:air-out> ;
+	<http://data.ashrae.org/standard223#connectsFrom> <urn:pid:reference-vav:entity:return-air-damper> ;
+	<http://data.ashrae.org/standard223#connectsTo> <urn:pid:reference-vav:entity:mixing-box> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:entity:c9" .
+<urn:pid:reference-vav:entity:chw-pump> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:port:chw-pump:water-in> , <urn:pid:reference-vav:port:chw-pump:water-out> ;
+	<http://data.ashrae.org/standard223#connected> <urn:pid:reference-vav:entity:ahu> ;
+	<http://data.ashrae.org/standard223#connectedFrom> <urn:pid:reference-vav:entity:ahu> ;
+	<http://data.ashrae.org/standard223#connectedThrough> <urn:pid:reference-vav:entity:c6> , <urn:pid:reference-vav:entity:c8> ;
+	<http://data.ashrae.org/standard223#connectedTo> <urn:pid:reference-vav:entity:ahu> ;
+	<http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:reference-vav:port:chw-pump:water-in> , <urn:pid:reference-vav:port:chw-pump:water-out> ;
+	a <http://data.ashrae.org/standard223#Pump> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "CHW pump" .
+<urn:pid:reference-vav:entity:coil> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:port:coil:air-in> , <urn:pid:reference-vav:port:coil:air-out> , <urn:pid:reference-vav:port:coil:water-in> , <urn:pid:reference-vav:port:coil:water-out> ;
+	<http://data.ashrae.org/standard223#connected> <urn:pid:reference-vav:entity:fan> , <urn:pid:reference-vav:entity:filter> , <urn:pid:reference-vav:entity:valve> ;
+	<http://data.ashrae.org/standard223#connectedFrom> <urn:pid:reference-vav:entity:filter> , <urn:pid:reference-vav:entity:valve> ;
+	<http://data.ashrae.org/standard223#connectedThrough> <urn:pid:reference-vav:entity:c3> , <urn:pid:reference-vav:entity:c4> , <urn:pid:reference-vav:entity:c7> ;
+	<http://data.ashrae.org/standard223#connectedTo> <urn:pid:reference-vav:entity:fan> ;
+	<http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:reference-vav:port:coil:air-in> , <urn:pid:reference-vav:port:coil:air-out> , <urn:pid:reference-vav:port:coil:water-in> , <urn:pid:reference-vav:port:coil:water-out> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Cooling> , <http://data.ashrae.org/standard223#Role-HeatTransfer> ;
+	a <http://data.ashrae.org/standard223#CoolingCoil> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Chilled water coil" .
+<urn:pid:reference-vav:entity:commissioning-particulate-sensor> <http://data.ashrae.org/standard223#isInternalReferenceOf> <urn:pid:reference-vav:entity:particulate-sensor-reading> ;
+	<http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Density> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/KiloGM-PER-M3> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableObservableProperty> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Explicit commissioning measurement" .
+<urn:pid:reference-vav:entity:cooling-loop> <http://data.ashrae.org/S231#hasInput> <urn:pid:reference-vav:cdl-port:cooling-loop:f_u_5fm> , <urn:pid:reference-vav:cdl-port:cooling-loop:f_u_5fs> ;
+	<http://data.ashrae.org/S231#hasOutput> <urn:pid:reference-vav:cdl-port:cooling-loop:f_y> ;
+	<http://data.ashrae.org/S231#hasParameter> <urn:pid:reference-vav:cdl-parameter:cooling-loop:f_Ti> , <urn:pid:reference-vav:cdl-parameter:cooling-loop:f_controllerType> , <urn:pid:reference-vav:cdl-parameter:cooling-loop:f_k> , <urn:pid:reference-vav:cdl-parameter:cooling-loop:f_r> , <urn:pid:reference-vav:cdl-parameter:cooling-loop:f_reverseActing> , <urn:pid:reference-vav:cdl-parameter:cooling-loop:f_yMax> , <urn:pid:reference-vav:cdl-parameter:cooling-loop:f_yMin> ;
+	<http://data.ashrae.org/standard223#hasInput> <urn:pid:reference-vav:entity:supply-temp-setpoint> , <urn:pid:reference-vav:entity:supply-temp> ;
+	<http://data.ashrae.org/standard223#hasOutput> <urn:pid:reference-vav:entity:cooling-valve-command> ;
+	a <http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.PID> , <http://data.ashrae.org/standard223#Function> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "cooling loop" .
+<urn:pid:reference-vav:entity:cooling-valve-command> <http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/UNITLESS> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableActuatableProperty> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Cooling valve command" .
+<urn:pid:reference-vav:entity:fan> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:port:fan:air-in> , <urn:pid:reference-vav:port:fan:air-out> ;
+	<http://data.ashrae.org/standard223#connected> <urn:pid:reference-vav:entity:coil> ;
+	<http://data.ashrae.org/standard223#connectedFrom> <urn:pid:reference-vav:entity:coil> ;
+	<http://data.ashrae.org/standard223#connectedThrough> <urn:pid:reference-vav:entity:c4> ;
+	<http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:reference-vav:port:fan:air-in> , <urn:pid:reference-vav:port:fan:air-out> ;
+	a <http://data.ashrae.org/standard223#Fan> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply fan" .
+<urn:pid:reference-vav:entity:filter> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:port:filter:air-in> , <urn:pid:reference-vav:port:filter:air-out> ;
+	<http://data.ashrae.org/standard223#connected> <urn:pid:reference-vav:entity:coil> , <urn:pid:reference-vav:entity:mixing-box> ;
+	<http://data.ashrae.org/standard223#connectedFrom> <urn:pid:reference-vav:entity:mixing-box> ;
+	<http://data.ashrae.org/standard223#connectedThrough> <urn:pid:reference-vav:entity:c2> , <urn:pid:reference-vav:entity:c3> ;
+	<http://data.ashrae.org/standard223#connectedTo> <urn:pid:reference-vav:entity:coil> ;
+	<http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:reference-vav:port:filter:air-in> , <urn:pid:reference-vav:port:filter:air-out> ;
+	a <http://data.ashrae.org/standard223#Filter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Filter" .
+<urn:pid:reference-vav:entity:mixing-box> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:port:mixing-box:mixed-out> , <urn:pid:reference-vav:port:mixing-box:outside-in> , <urn:pid:reference-vav:port:mixing-box:return-in> ;
+	<http://data.ashrae.org/standard223#connected> <urn:pid:reference-vav:entity:filter> , <urn:pid:reference-vav:entity:outdoor-air-damper> , <urn:pid:reference-vav:entity:return-air-damper> ;
+	<http://data.ashrae.org/standard223#connectedFrom> <urn:pid:reference-vav:entity:outdoor-air-damper> , <urn:pid:reference-vav:entity:return-air-damper> ;
+	<http://data.ashrae.org/standard223#connectedThrough> <urn:pid:reference-vav:entity:c1> , <urn:pid:reference-vav:entity:c2> , <urn:pid:reference-vav:entity:c9> ;
+	<http://data.ashrae.org/standard223#connectedTo> <urn:pid:reference-vav:entity:filter> ;
+	<http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:reference-vav:port:mixing-box:mixed-out> , <urn:pid:reference-vav:port:mixing-box:outside-in> , <urn:pid:reference-vav:port:mixing-box:return-in> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Junction> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Mixing box junction" .
+<urn:pid:reference-vav:entity:outdoor-air-damper> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:port:outdoor-air-damper:air-in> , <urn:pid:reference-vav:port:outdoor-air-damper:air-out> ;
+	<http://data.ashrae.org/standard223#connected> <urn:pid:reference-vav:entity:mixing-box> ;
+	<http://data.ashrae.org/standard223#connectedThrough> <urn:pid:reference-vav:entity:c1> ;
+	<http://data.ashrae.org/standard223#connectedTo> <urn:pid:reference-vav:entity:mixing-box> ;
+	<http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:reference-vav:port:outdoor-air-damper:air-in> , <urn:pid:reference-vav:port:outdoor-air-damper:air-out> ;
+	a <http://data.ashrae.org/standard223#Damper> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Outdoor air damper" .
+<urn:pid:reference-vav:entity:particulate-sensor-reading> <http://data.ashrae.org/standard223#hasInternalReference> <urn:pid:reference-vav:entity:commissioning-particulate-sensor> ;
+	<http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Density> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/KiloGM-PER-M3> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Explicit commissioning measurement reading" .
+<urn:pid:reference-vav:entity:particulate-sensor> <http://data.ashrae.org/standard223#hasObservationLocation> <urn:pid:reference-vav:entity:zone-air-space> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:reference-vav:entity:particulate-sensor-reading> ;
+	<http://data.ashrae.org/standard223#observes> <urn:pid:reference-vav:entity:commissioning-particulate-sensor> ;
+	a <http://data.ashrae.org/standard223#ParticulateSensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "ParticulateSensor" .
+<urn:pid:reference-vav:entity:return-air-damper> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:port:return-air-damper:air-in> , <urn:pid:reference-vav:port:return-air-damper:air-out> ;
+	<http://data.ashrae.org/standard223#connected> <urn:pid:reference-vav:entity:mixing-box> ;
+	<http://data.ashrae.org/standard223#connectedThrough> <urn:pid:reference-vav:entity:c9> ;
+	<http://data.ashrae.org/standard223#connectedTo> <urn:pid:reference-vav:entity:mixing-box> ;
+	<http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:reference-vav:port:return-air-damper:air-in> , <urn:pid:reference-vav:port:return-air-damper:air-out> ;
+	a <http://data.ashrae.org/standard223#Damper> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Return air damper" .
+<urn:pid:reference-vav:entity:sensor> <http://data.ashrae.org/standard223#hasObservationLocation> <urn:pid:reference-vav:port:ahu:supply-air-out> ;
+	<http://data.ashrae.org/standard223#observes> <urn:pid:reference-vav:entity:supply-temp> ;
+	a <http://data.ashrae.org/standard223#TemperatureSensor> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply air temperature sensor" .
+<urn:pid:reference-vav:entity:supply-temp-setpoint> <http://data.ashrae.org/standard223#hasAspect> <http://data.ashrae.org/standard223#Aspect-Setpoint> ;
+	<http://data.ashrae.org/standard223#hasValue> "21.0"^^<http://www.w3.org/2001/XMLSchema#double> ;
+	<http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/DEG_C> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply air temperature setpoint" .
+<urn:pid:reference-vav:entity:supply-temp> <http://data.ashrae.org/standard223#hasSetpoint> <urn:pid:reference-vav:entity:supply-temp-setpoint> ;
+	<http://data.ashrae.org/standard223#ofMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/DEG_C> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableObservableProperty> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Supply air temperature" .
+<urn:pid:reference-vav:entity:valve> <http://data.ashrae.org/standard223#actuatedByProperty> <urn:pid:reference-vav:entity:cooling-valve-command> ;
+	<http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:port:valve:water-in> , <urn:pid:reference-vav:port:valve:water-out> ;
+	<http://data.ashrae.org/standard223#connected> <urn:pid:reference-vav:entity:coil> ;
+	<http://data.ashrae.org/standard223#connectedThrough> <urn:pid:reference-vav:entity:c7> ;
+	<http://data.ashrae.org/standard223#connectedTo> <urn:pid:reference-vav:entity:coil> ;
+	<http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:reference-vav:port:valve:water-in> , <urn:pid:reference-vav:port:valve:water-out> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:reference-vav:entity:cooling-valve-command> ;
+	a <http://data.ashrae.org/standard223#TwoWayValve> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "CHW valve" .
+<urn:pid:reference-vav:entity:vav-damper> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:port:vav-damper:air-in> , <urn:pid:reference-vav:port:vav-damper:air-out> ;
+	<http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:reference-vav:port:vav-damper:air-in> , <urn:pid:reference-vav:port:vav-damper:air-out> ;
+	a <http://data.ashrae.org/standard223#Damper> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "VAV internal damper" .
+<urn:pid:reference-vav:entity:vav> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:port:vav:air-in> , <urn:pid:reference-vav:port:vav:air-out> ;
+	<http://data.ashrae.org/standard223#connected> <urn:pid:reference-vav:entity:ahu> , <urn:pid:reference-vav:entity:zone-air-space> ;
+	<http://data.ashrae.org/standard223#connectedFrom> <urn:pid:reference-vav:entity:ahu> ;
+	<http://data.ashrae.org/standard223#connectedThrough> <urn:pid:reference-vav:entity:c10> , <urn:pid:reference-vav:entity:c5> ;
+	<http://data.ashrae.org/standard223#connectedTo> <urn:pid:reference-vav:entity:zone-air-space> ;
+	<http://data.ashrae.org/standard223#contains> <urn:pid:reference-vav:entity:vav-damper> ;
+	<http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:reference-vav:port:vav:air-in> , <urn:pid:reference-vav:port:vav:air-out> ;
+	a <http://data.ashrae.org/standard223#SingleDuctTerminal> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "VAV box" .
+<urn:pid:reference-vav:entity:zone-1> <http://data.ashrae.org/standard223#encloses> <urn:pid:reference-vav:entity:zone-air-space> ;
+	a <http://data.ashrae.org/standard223#PhysicalSpace> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Office zone" .
+<urn:pid:reference-vav:entity:zone-air-space> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:port:zone-air-space:exhaust-out> , <urn:pid:reference-vav:port:zone-air-space:return-out> , <urn:pid:reference-vav:port:zone-air-space:supply-in> ;
+	<http://data.ashrae.org/standard223#connected> <urn:pid:reference-vav:entity:ahu> , <urn:pid:reference-vav:entity:vav> ;
+	<http://data.ashrae.org/standard223#connectedFrom> <urn:pid:reference-vav:entity:vav> ;
+	<http://data.ashrae.org/standard223#connectedThrough> <urn:pid:reference-vav:entity:c10> , <urn:pid:reference-vav:entity:c11> ;
+	<http://data.ashrae.org/standard223#connectedTo> <urn:pid:reference-vav:entity:ahu> ;
+	<http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:reference-vav:port:zone-air-space:exhaust-out> , <urn:pid:reference-vav:port:zone-air-space:return-out> , <urn:pid:reference-vav:port:zone-air-space:supply-in> ;
+	<http://data.ashrae.org/standard223#hasDomain> <http://data.ashrae.org/standard223#Domain-HVAC> ;
+	<http://data.ashrae.org/standard223#hasOptionalConnectionPoint> <urn:pid:reference-vav:port:zone-air-space:exhaust-out> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:reference-vav:entity:commissioning-particulate-sensor> ;
+	a <http://data.ashrae.org/standard223#DomainSpace> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Office air domain" .
+<urn:pid:reference-vav:port:ahu:chilled-water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:entity:ahu> , <urn:pid:reference-vav:entity:c6> ;
+	<http://data.ashrae.org/standard223#connectsThrough> <urn:pid:reference-vav:entity:c6> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	<http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:reference-vav:entity:ahu> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:port:ahu:chilled water in" .
+<urn:pid:reference-vav:port:ahu:chilled-water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:entity:ahu> , <urn:pid:reference-vav:entity:c8> ;
+	<http://data.ashrae.org/standard223#connectsThrough> <urn:pid:reference-vav:entity:c8> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	<http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:reference-vav:entity:ahu> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:port:ahu:chilled water out" .
+<urn:pid:reference-vav:port:ahu:outdoor-air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:entity:ahu> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-OutdoorAirIntake> ;
+	<http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:reference-vav:entity:ahu> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:port:ahu:outdoor air in" .
+<urn:pid:reference-vav:port:ahu:return-air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:entity:ahu> , <urn:pid:reference-vav:entity:c11> ;
+	<http://data.ashrae.org/standard223#connectsThrough> <urn:pid:reference-vav:entity:c11> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Return> ;
+	<http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:reference-vav:entity:ahu> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:port:ahu:return air in" .
+<urn:pid:reference-vav:port:ahu:supply-air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:entity:ahu> , <urn:pid:reference-vav:entity:c5> ;
+	<http://data.ashrae.org/standard223#connectsThrough> <urn:pid:reference-vav:entity:c5> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:reference-vav:entity:supply-temp> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Supply> ;
+	<http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:reference-vav:entity:ahu> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:port:ahu:supply air out" .
+<urn:pid:reference-vav:port:chw-pump:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:entity:c8> , <urn:pid:reference-vav:entity:chw-pump> ;
+	<http://data.ashrae.org/standard223#connectsThrough> <urn:pid:reference-vav:entity:c8> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	<http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:reference-vav:entity:chw-pump> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:port:chw pump:water in" .
+<urn:pid:reference-vav:port:chw-pump:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:entity:c6> , <urn:pid:reference-vav:entity:chw-pump> ;
+	<http://data.ashrae.org/standard223#connectsThrough> <urn:pid:reference-vav:entity:c6> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	<http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:reference-vav:entity:chw-pump> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:port:chw pump:water out" .
+<urn:pid:reference-vav:port:coil:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:entity:c3> , <urn:pid:reference-vav:entity:coil> ;
+	<http://data.ashrae.org/standard223#connectsThrough> <urn:pid:reference-vav:entity:c3> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:reference-vav:entity:coil> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:port:coil:air in" .
+<urn:pid:reference-vav:port:coil:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:entity:c4> , <urn:pid:reference-vav:entity:coil> ;
+	<http://data.ashrae.org/standard223#connectsThrough> <urn:pid:reference-vav:entity:c4> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:reference-vav:entity:coil> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:port:coil:air out" .
+<urn:pid:reference-vav:port:coil:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:entity:c7> , <urn:pid:reference-vav:entity:coil> ;
+	<http://data.ashrae.org/standard223#connectsThrough> <urn:pid:reference-vav:entity:c7> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	<http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:reference-vav:entity:coil> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:port:coil:water in" .
+<urn:pid:reference-vav:port:coil:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:entity:coil> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	<http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:reference-vav:entity:coil> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:reference-vav:port:ahu:chilled-water-out> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:port:coil:water out" .
+<urn:pid:reference-vav:port:fan:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:entity:c4> , <urn:pid:reference-vav:entity:fan> ;
+	<http://data.ashrae.org/standard223#connectsThrough> <urn:pid:reference-vav:entity:c4> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:reference-vav:entity:fan> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:port:fan:air in" .
+<urn:pid:reference-vav:port:fan:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:entity:fan> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Supply> ;
+	<http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:reference-vav:entity:fan> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:reference-vav:port:ahu:supply-air-out> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:port:fan:air out" .
+<urn:pid:reference-vav:port:filter:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:entity:c2> , <urn:pid:reference-vav:entity:filter> ;
+	<http://data.ashrae.org/standard223#connectsThrough> <urn:pid:reference-vav:entity:c2> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:reference-vav:entity:filter> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:port:filter:air in" .
+<urn:pid:reference-vav:port:filter:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:entity:c3> , <urn:pid:reference-vav:entity:filter> ;
+	<http://data.ashrae.org/standard223#connectsThrough> <urn:pid:reference-vav:entity:c3> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:reference-vav:entity:filter> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:port:filter:air out" .
+<urn:pid:reference-vav:port:mixing-box:mixed-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:entity:c2> , <urn:pid:reference-vav:entity:mixing-box> ;
+	<http://data.ashrae.org/standard223#connectsThrough> <urn:pid:reference-vav:entity:c2> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:reference-vav:entity:mixing-box> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:port:mixing box:mixed out" .
+<urn:pid:reference-vav:port:mixing-box:outside-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:entity:c1> , <urn:pid:reference-vav:entity:mixing-box> ;
+	<http://data.ashrae.org/standard223#connectsThrough> <urn:pid:reference-vav:entity:c1> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:reference-vav:entity:mixing-box> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:port:mixing box:outside in" .
+<urn:pid:reference-vav:port:mixing-box:return-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:entity:c9> , <urn:pid:reference-vav:entity:mixing-box> ;
+	<http://data.ashrae.org/standard223#connectsThrough> <urn:pid:reference-vav:entity:c9> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:reference-vav:entity:mixing-box> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:port:mixing box:return in" .
+<urn:pid:reference-vav:port:outdoor-air-damper:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:entity:outdoor-air-damper> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-OutdoorAirIntake> ;
+	<http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:reference-vav:entity:outdoor-air-damper> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:reference-vav:port:ahu:outdoor-air-in> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:port:outdoor air damper:air in" .
+<urn:pid:reference-vav:port:outdoor-air-damper:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:entity:c1> , <urn:pid:reference-vav:entity:outdoor-air-damper> ;
+	<http://data.ashrae.org/standard223#connectsThrough> <urn:pid:reference-vav:entity:c1> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:reference-vav:entity:outdoor-air-damper> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:port:outdoor air damper:air out" .
+<urn:pid:reference-vav:port:return-air-damper:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:entity:return-air-damper> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Return> ;
+	<http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:reference-vav:entity:return-air-damper> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:reference-vav:port:ahu:return-air-in> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:port:return air damper:air in" .
+<urn:pid:reference-vav:port:return-air-damper:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:entity:c9> , <urn:pid:reference-vav:entity:return-air-damper> ;
+	<http://data.ashrae.org/standard223#connectsThrough> <urn:pid:reference-vav:entity:c9> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:reference-vav:entity:return-air-damper> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:port:return air damper:air out" .
+<urn:pid:reference-vav:port:valve:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:entity:valve> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	<http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:reference-vav:entity:valve> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:reference-vav:port:ahu:chilled-water-in> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:port:valve:water in" .
+<urn:pid:reference-vav:port:valve:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:entity:c7> , <urn:pid:reference-vav:entity:valve> ;
+	<http://data.ashrae.org/standard223#connectsThrough> <urn:pid:reference-vav:entity:c7> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-ChilledWater> ;
+	<http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:reference-vav:entity:valve> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:port:valve:water out" .
+<urn:pid:reference-vav:port:vav-damper:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:entity:vav-damper> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:reference-vav:entity:vav-damper> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:reference-vav:port:vav:air-in> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:port:vav damper:air in" .
+<urn:pid:reference-vav:port:vav-damper:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:entity:vav-damper> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:reference-vav:entity:vav-damper> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:reference-vav:port:vav:air-out> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:port:vav damper:air out" .
+<urn:pid:reference-vav:port:vav:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:entity:c5> , <urn:pid:reference-vav:entity:vav> ;
+	<http://data.ashrae.org/standard223#connectsThrough> <urn:pid:reference-vav:entity:c5> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:reference-vav:entity:vav> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:port:vav:air in" .
+<urn:pid:reference-vav:port:vav:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:entity:c10> , <urn:pid:reference-vav:entity:vav> ;
+	<http://data.ashrae.org/standard223#connectsThrough> <urn:pid:reference-vav:entity:c10> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:reference-vav:entity:vav> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:port:vav:air out" .
+<urn:pid:reference-vav:port:zone-air-space:exhaust-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:entity:zone-air-space> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Exhaust> ;
+	<http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:reference-vav:entity:zone-air-space> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:port:zone air space:exhaust out" .
+<urn:pid:reference-vav:port:zone-air-space:return-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:entity:c11> , <urn:pid:reference-vav:entity:zone-air-space> ;
+	<http://data.ashrae.org/standard223#connectsThrough> <urn:pid:reference-vav:entity:c11> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:reference-vav:entity:zone-air-space> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:port:zone air space:return out" .
+<urn:pid:reference-vav:port:zone-air-space:supply-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:reference-vav:entity:c10> , <urn:pid:reference-vav:entity:zone-air-space> ;
+	<http://data.ashrae.org/standard223#connectsThrough> <urn:pid:reference-vav:entity:c10> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:reference-vav:entity:zone-air-space> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:reference vav:port:zone air space:supply in" .
+<urn:pid:reference-vav:system> <http://data.ashrae.org/standard223#hasBoundaryConnectionPoint> <urn:pid:reference-vav:port:ahu:outdoor-air-in> ;
+	<http://data.ashrae.org/standard223#hasMember> <urn:pid:reference-vav:entity:ahu> , <urn:pid:reference-vav:entity:chw-pump> , <urn:pid:reference-vav:entity:particulate-sensor> , <urn:pid:reference-vav:entity:vav> ;
+	a <http://data.ashrae.org/standard223#System> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Single duct VAV with chilled water" .
+

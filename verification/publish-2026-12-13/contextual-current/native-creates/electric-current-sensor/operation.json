@@ -1,0 +1,48 @@
+{
+  "applied": true,
+  "created": {
+    "id": "electric-current-sensor-sensor",
+    "kind": "sensor",
+    "owner": null
+  },
+  "createdTargets": [
+    {
+      "id": "electric-current-sensor-sensor",
+      "kind": "sensor",
+      "owner": null
+    }
+  ],
+  "diagnostics": [],
+  "exactSeedRecreated": true,
+  "observedPropertyPreserved": "commissioning-electric-current-sensor",
+  "removedActionArtifacts": {
+    "equipment": "electric-current-sensor",
+    "readingProperty": "electric-current-sensor-reading",
+    "sensorDescriptor": "electric-current-sensor-sensor"
+  },
+  "request": {
+    "operation": {
+      "kind": "sensor",
+      "op": "create",
+      "options": {
+        "assembly": null,
+        "boundaries": [],
+        "from": null,
+        "id": null,
+        "implementation": null,
+        "location": "motor:electricity-inlet-1",
+        "members": [],
+        "name": "ElectricCurrentSensor",
+        "observes": "commissioning-electric-current-sensor",
+        "owner": null,
+        "point": {
+          "x": 2020.0,
+          "y": 80.0
+        },
+        "reference": null,
+        "template": "electric-current-sensor",
+        "to": null
+      }
+    }
+  }
+}

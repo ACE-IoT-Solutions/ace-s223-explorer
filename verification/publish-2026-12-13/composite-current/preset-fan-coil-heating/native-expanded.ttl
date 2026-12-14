@@ -1,0 +1,105 @@
+<urn:pid:untitled:entity:fan-coil-coil-fan> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:untitled:port:fan-coil-coil:air-out> , <urn:pid:untitled:port:fan-coil-fan:air-in> ;
+	<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .
+<urn:pid:untitled:entity:fan-coil-coil> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:untitled:port:fan-coil-coil:air-in> , <urn:pid:untitled:port:fan-coil-coil:air-out> , <urn:pid:untitled:port:fan-coil-coil:water-in> , <urn:pid:untitled:port:fan-coil-coil:water-out> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Heating> ;
+	a <http://data.ashrae.org/standard223#HeatingCoil> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "HeatingCoil" .
+<urn:pid:untitled:entity:fan-coil-fan> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:untitled:port:fan-coil-fan:air-in> , <urn:pid:untitled:port:fan-coil-fan:air-out> ;
+	a <http://data.ashrae.org/standard223#Fan> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Fan" .
+<urn:pid:untitled:entity:fan-coil-point> <http://data.ashrae.org/standard223#ofMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Temperature> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/DEG_C> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableObservableProperty> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Fan coil unit: Supply temperature" .
+<urn:pid:untitled:entity:fan-coil> <http://data.ashrae.org/standard223#contains> <urn:pid:untitled:entity:fan-coil-coil> , <urn:pid:untitled:entity:fan-coil-fan> ;
+	<http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:untitled:port:fan-coil:air-in> , <urn:pid:untitled:port:fan-coil:air-out> , <urn:pid:untitled:port:fan-coil:water-in> , <urn:pid:untitled:port:fan-coil:water-out> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Heating> ;
+	a <http://data.ashrae.org/standard223#FanCoilUnit> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Fan coil unit" .
+<urn:pid:untitled:port:fan-coil-coil:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:untitled:port:fan-coil:air-in> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:untitled:port:fan-coil-coil:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:untitled:port:fan-coil-coil:water-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-HotWater> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:untitled:port:fan-coil:water-in> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:untitled:port:fan-coil-coil:water-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-HotWater> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:untitled:port:fan-coil:water-out> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:untitled:port:fan-coil-fan:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:untitled:port:fan-coil-fan:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:untitled:port:fan-coil:air-out> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:untitled:port:fan-coil:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:untitled:port:fan-coil:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:untitled:entity:fan-coil-point> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:untitled:port:fan-coil:water-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-HotWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:untitled:port:fan-coil:water-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Water-HotWater> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:untitled:system> <http://data.ashrae.org/standard223#hasBoundaryConnectionPoint> <urn:pid:untitled:port:fan-coil:air-in> , <urn:pid:untitled:port:fan-coil:air-out> , <urn:pid:untitled:port:fan-coil:water-in> , <urn:pid:untitled:port:fan-coil:water-out> ;
+	<http://data.ashrae.org/standard223#hasMember> <urn:pid:untitled:entity:fan-coil> ;
+	a <http://data.ashrae.org/standard223#System> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Untitled project" .
+<urn:pid:untitled:port:fan-coil-coil:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:untitled:port:fan coil coil:air in" .
+<urn:pid:untitled:port:fan-coil:water-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:untitled:port:fan coil:water out" .
+<urn:pid:untitled:port:fan-coil:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:untitled:port:fan coil:air out" .
+<urn:pid:untitled:port:fan-coil-coil:water-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:untitled:entity:fan-coil-coil> .
+<urn:pid:untitled:port:fan-coil:water-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:untitled:entity:fan-coil> .
+<urn:pid:untitled:port:fan-coil-coil:air-out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:untitled:entity:fan-coil-coil-fan> .
+<urn:pid:untitled:port:fan-coil-coil:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:untitled:port:fan coil coil:air out" .
+<urn:pid:untitled:port:fan-coil-fan:air-in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:untitled:entity:fan-coil-coil-fan> .
+<urn:pid:untitled:entity:fan-coil-coil> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:port:fan-coil-coil:air-out> .
+<urn:pid:untitled:entity:fan-coil-coil> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:port:fan-coil-coil:water-out> .
+<urn:pid:untitled:port:fan-coil:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:untitled:port:fan coil:air in" .
+<urn:pid:untitled:entity:fan-coil-fan> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:port:fan-coil-fan:air-in> .
+<urn:pid:untitled:port:fan-coil-fan:air-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:untitled:port:fan coil fan:air in" .
+<urn:pid:untitled:entity:fan-coil> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:port:fan-coil:air-in> .
+<urn:pid:untitled:entity:fan-coil-coil> <http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-HeatTransfer> .
+<urn:pid:untitled:entity:fan-coil-coil-fan> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:port:fan-coil-fan:air-in> .
+<urn:pid:untitled:port:fan-coil:water-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:untitled:port:fan coil:water in" .
+<urn:pid:untitled:port:fan-coil-coil:water-in> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:untitled:port:fan coil coil:water in" .
+<urn:pid:untitled:port:fan-coil:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:untitled:entity:fan-coil> .
+<urn:pid:untitled:entity:fan-coil-fan> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:port:fan-coil-fan:air-out> .
+<urn:pid:untitled:entity:fan-coil-coil-fan> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:untitled:entity:fan coil coil fan" .
+<urn:pid:untitled:port:fan-coil:water-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:untitled:entity:fan-coil> .
+<urn:pid:untitled:port:fan-coil:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:untitled:entity:fan-coil> .
+<urn:pid:untitled:port:fan-coil-fan:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:untitled:entity:fan-coil-fan> .
+<urn:pid:untitled:port:fan-coil-coil:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:untitled:entity:fan-coil-coil> .
+<urn:pid:untitled:entity:fan-coil> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:port:fan-coil:water-in> .
+<urn:pid:untitled:entity:fan-coil> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:port:fan-coil:water-out> .
+<urn:pid:untitled:port:fan-coil-fan:air-out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:untitled:entity:fan-coil-fan> .
+<urn:pid:untitled:port:fan-coil-coil:water-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:untitled:port:fan coil coil:water out" .
+<urn:pid:untitled:entity:fan-coil> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:port:fan-coil:air-out> .
+<urn:pid:untitled:entity:fan-coil-coil> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:port:fan-coil-coil:air-in> .
+<urn:pid:untitled:port:fan-coil-fan:air-out> <http://www.w3.org/2000/01/rdf-schema#label> "urn:pid:untitled:port:fan coil fan:air out" .
+<urn:pid:untitled:port:fan-coil-coil:water-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:untitled:entity:fan-coil-coil> .
+<urn:pid:untitled:entity:fan-coil-coil-fan> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:port:fan-coil-coil:air-out> .
+<urn:pid:untitled:port:fan-coil-coil:air-in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:untitled:entity:fan-coil-coil> .
+<urn:pid:untitled:entity:fan-coil-coil> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:port:fan-coil-coil:water-in> .
+<urn:pid:untitled:port:fan-coil-coil:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:entity:fan-coil-coil-fan> .
+<urn:pid:untitled:port:fan-coil-fan:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:entity:fan-coil-coil-fan> .
+<urn:pid:untitled:port:fan-coil-coil:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:entity:fan-coil-coil> .
+<urn:pid:untitled:port:fan-coil:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:entity:fan-coil> .
+<urn:pid:untitled:port:fan-coil-fan:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:entity:fan-coil-fan> .
+<urn:pid:untitled:port:fan-coil-coil:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:entity:fan-coil-coil> .
+<urn:pid:untitled:port:fan-coil:water-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:entity:fan-coil> .
+<urn:pid:untitled:port:fan-coil-coil:air-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:entity:fan-coil-coil> .
+<urn:pid:untitled:entity:fan-coil-coil-fan> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:untitled:entity:fan-coil-fan> .
+<urn:pid:untitled:entity:fan-coil-coil-fan> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:untitled:entity:fan-coil-coil> .
+<urn:pid:untitled:port:fan-coil:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:entity:fan-coil> .
+<urn:pid:untitled:entity:fan-coil-fan> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:untitled:entity:fan-coil-coil-fan> .
+<urn:pid:untitled:port:fan-coil-coil:water-in> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:entity:fan-coil-coil> .
+<urn:pid:untitled:port:fan-coil:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:entity:fan-coil> .
+<urn:pid:untitled:entity:fan-coil-coil> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:untitled:entity:fan-coil-coil-fan> .
+<urn:pid:untitled:port:fan-coil-fan:air-out> <http://data.ashrae.org/standard223#cnx> <urn:pid:untitled:entity:fan-coil-fan> .
+<urn:pid:untitled:entity:fan-coil-coil> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:untitled:entity:fan-coil-fan> .
+<urn:pid:untitled:entity:fan-coil-fan> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:untitled:entity:fan-coil-coil> .
+<urn:pid:untitled:entity:fan-coil-fan> <http://data.ashrae.org/standard223#connected> <urn:pid:untitled:entity:fan-coil-coil> .
+<urn:pid:untitled:entity:fan-coil-coil> <http://data.ashrae.org/standard223#connected> <urn:pid:untitled:entity:fan-coil-fan> .

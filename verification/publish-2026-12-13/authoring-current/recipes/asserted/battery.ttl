@@ -1,0 +1,8 @@
+<urn:pid:untitled:entity:equipment-battery> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:untitled:port:equipment-battery:electricity-out> ;
+	a <http://data.ashrae.org/standard223#Battery> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Battery" .
+<urn:pid:untitled:port:equipment-battery:electricity-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Constituent-Electricity> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:untitled:system> <http://data.ashrae.org/standard223#hasMember> <urn:pid:untitled:entity:equipment-battery> ;
+	a <http://data.ashrae.org/standard223#System> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Untitled project" .

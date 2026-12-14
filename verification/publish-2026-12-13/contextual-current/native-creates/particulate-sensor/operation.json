@@ -1,0 +1,48 @@
+{
+  "applied": true,
+  "created": {
+    "id": "particulate-sensor-sensor",
+    "kind": "sensor",
+    "owner": null
+  },
+  "createdTargets": [
+    {
+      "id": "particulate-sensor-sensor",
+      "kind": "sensor",
+      "owner": null
+    }
+  ],
+  "diagnostics": [],
+  "exactSeedRecreated": true,
+  "observedPropertyPreserved": "commissioning-particulate-sensor",
+  "removedActionArtifacts": {
+    "equipment": "particulate-sensor",
+    "readingProperty": "particulate-sensor-reading",
+    "sensorDescriptor": "particulate-sensor-sensor"
+  },
+  "request": {
+    "operation": {
+      "kind": "sensor",
+      "op": "create",
+      "options": {
+        "assembly": null,
+        "boundaries": [],
+        "from": null,
+        "id": null,
+        "implementation": null,
+        "location": "zone-air-space",
+        "members": [],
+        "name": "ParticulateSensor",
+        "observes": "commissioning-particulate-sensor",
+        "owner": null,
+        "point": {
+          "x": 1800.0,
+          "y": 80.0
+        },
+        "reference": null,
+        "template": "particulate-sensor",
+        "to": null
+      }
+    }
+  }
+}

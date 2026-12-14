@@ -1,0 +1,19 @@
+<urn:pid:untitled:port:equipment-cooling-tower:water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment cooling tower:water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-cooling-tower>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-cooling-tower> .
+
+<urn:pid:untitled:port:equipment-cooling-tower:water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment cooling tower:water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-cooling-tower>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-cooling-tower> .
+
+<urn:pid:untitled:entity:equipment-cooling-tower>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:port:equipment-cooling-tower:water-out> , <urn:pid:untitled:port:equipment-cooling-tower:water-in> .

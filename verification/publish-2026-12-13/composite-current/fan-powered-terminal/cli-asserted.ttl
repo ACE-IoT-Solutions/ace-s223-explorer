@@ -1,0 +1,21 @@
+<urn:pid:untitled:entity:equipment-fan-powered-terminal-fan> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:untitled:port:equipment-fan-powered-terminal-fan:air-in> , <urn:pid:untitled:port:equipment-fan-powered-terminal-fan:air-out> ;
+	a <http://data.ashrae.org/standard223#Fan> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Fan" .
+<urn:pid:untitled:entity:equipment-fan-powered-terminal> <http://data.ashrae.org/standard223#contains> <urn:pid:untitled:entity:equipment-fan-powered-terminal-fan> ;
+	<http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:untitled:port:equipment-fan-powered-terminal:air-in> , <urn:pid:untitled:port:equipment-fan-powered-terminal:air-out> ;
+	a <http://data.ashrae.org/standard223#FanPoweredTerminal> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "FanPoweredTerminal" .
+<urn:pid:untitled:port:equipment-fan-powered-terminal-fan:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:untitled:port:equipment-fan-powered-terminal:air-in> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:untitled:port:equipment-fan-powered-terminal-fan:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	<http://data.ashrae.org/standard223#mapsTo> <urn:pid:untitled:port:equipment-fan-powered-terminal:air-out> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:untitled:port:equipment-fan-powered-terminal:air-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:untitled:port:equipment-fan-powered-terminal:air-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:untitled:system> <http://data.ashrae.org/standard223#hasMember> <urn:pid:untitled:entity:equipment-fan-powered-terminal> ;
+	a <http://data.ashrae.org/standard223#System> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Untitled project" .
+

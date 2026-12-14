@@ -1,0 +1,39 @@
+<urn:pid:untitled:entity:vav-damper>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:port:vav-damper:air-out> , <urn:pid:untitled:port:vav-damper:air-in> .
+
+<urn:pid:untitled:port:vav:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:vav:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:vav>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:vav> .
+
+<urn:pid:untitled:entity:vav>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:port:vav:air-in> , <urn:pid:untitled:port:vav:air-out> .
+
+<urn:pid:untitled:port:vav:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:vav:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:vav>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:vav> .
+
+<urn:pid:untitled:port:vav-damper:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:vav damper:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:vav-damper>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:vav-damper> .
+
+<urn:pid:untitled:port:vav-damper:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:vav damper:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:vav-damper>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:vav-damper> .

@@ -1,0 +1,10 @@
+<urn:pid:untitled:entity:equipment-boiler> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:untitled:port:equipment-boiler:water-in> , <urn:pid:untitled:port:equipment-boiler:water-out> ;
+	a <http://data.ashrae.org/standard223#Boiler> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Boiler" .
+<urn:pid:untitled:port:equipment-boiler:water-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Water> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:untitled:port:equipment-boiler:water-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Water> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:untitled:system> <http://data.ashrae.org/standard223#hasMember> <urn:pid:untitled:entity:equipment-boiler> ;
+	a <http://data.ashrae.org/standard223#System> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Untitled project" .

@@ -1,0 +1,11 @@
+_:c530e27cb6ec2667c977c2984ad8732e <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> .
+_:c530e27cb6ec2667c977c2984ad8732e <http://www.w3.org/ns/shacl#result> _:ffc8d87e956b0eb854e7f8b07cd3a093 .
+_:c530e27cb6ec2667c977c2984ad8732e <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:ffc8d87e956b0eb854e7f8b07cd3a093 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:ffc8d87e956b0eb854e7f8b07cd3a093 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
+_:ffc8d87e956b0eb854e7f8b07cd3a093 <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." .
+_:ffc8d87e956b0eb854e7f8b07cd3a093 <http://www.w3.org/ns/shacl#focusNode> <urn:pid:untitled:entity:fan-coil-point> .
+_:ffc8d87e956b0eb854e7f8b07cd3a093 <http://www.w3.org/ns/shacl#sourceShape> _:source0c14n292 .
+_:ffc8d87e956b0eb854e7f8b07cd3a093 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:ffc8d87e956b0eb854e7f8b07cd3a093 <http://www.w3.org/ns/shacl#resultPath> _:source0c14n1006 .
+_:source0c14n1006 <http://www.w3.org/ns/shacl#inversePath> <http://data.ashrae.org/standard223#observes> .

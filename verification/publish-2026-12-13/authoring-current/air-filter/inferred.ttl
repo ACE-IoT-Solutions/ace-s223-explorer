@@ -1,0 +1,19 @@
+<urn:pid:untitled:port:equipment-air-filter:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment air filter:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-air-filter>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-air-filter> .
+
+<urn:pid:untitled:port:equipment-air-filter:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment air filter:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-air-filter>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-air-filter> .
+
+<urn:pid:untitled:entity:equipment-air-filter>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:port:equipment-air-filter:air-out> , <urn:pid:untitled:port:equipment-air-filter:air-in> .

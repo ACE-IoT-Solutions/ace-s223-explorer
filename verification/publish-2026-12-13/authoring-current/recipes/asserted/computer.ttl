@@ -1,0 +1,8 @@
+<urn:pid:untitled:entity:equipment-computer> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:untitled:port:equipment-computer:electricity-inlet-1> ;
+	a <http://data.ashrae.org/standard223#Computer> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Computer" .
+<urn:pid:untitled:port:equipment-computer:electricity-inlet-1> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Constituent-Electricity> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:untitled:system> <http://data.ashrae.org/standard223#hasMember> <urn:pid:untitled:entity:equipment-computer> ;
+	a <http://data.ashrae.org/standard223#System> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Untitled project" .

@@ -1,0 +1,19 @@
+<urn:pid:untitled:entity:physical-valve-actuator-command> <http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+	<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/UNITLESS> ;
+	a <http://data.ashrae.org/standard223#Property> , <http://data.ashrae.org/standard223#QuantifiableActuatableProperty> , <http://data.ashrae.org/standard223#QuantifiableProperty> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Modulating ratio command" .
+<urn:pid:untitled:entity:physical-valve-actuator> <http://data.ashrae.org/standard223#actuatedByProperty> <urn:pid:untitled:entity:physical-valve-actuator-command> ;
+	<http://data.ashrae.org/standard223#actuates> <urn:pid:untitled:entity:physical-valve> ;
+	<http://data.ashrae.org/standard223#hasProperty> <urn:pid:untitled:entity:physical-valve-actuator-command> ;
+	a <http://data.ashrae.org/standard223#Actuator> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "physical-valve actuator" .
+<urn:pid:untitled:entity:physical-valve> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:untitled:port:physical-valve:water-in> , <urn:pid:untitled:port:physical-valve:water-out> ;
+	a <http://data.ashrae.org/standard223#TwoWayValve> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "TwoWayValve" .
+<urn:pid:untitled:port:physical-valve:water-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Water> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:untitled:port:physical-valve:water-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Water> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:untitled:system> <http://data.ashrae.org/standard223#hasMember> <urn:pid:untitled:entity:physical-valve-actuator> , <urn:pid:untitled:entity:physical-valve> ;
+	a <http://data.ashrae.org/standard223#System> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Untitled project" .

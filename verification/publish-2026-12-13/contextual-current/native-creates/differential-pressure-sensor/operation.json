@@ -1,0 +1,48 @@
+{
+  "applied": true,
+  "created": {
+    "id": "differential-pressure-sensor-sensor",
+    "kind": "sensor",
+    "owner": null
+  },
+  "createdTargets": [
+    {
+      "id": "differential-pressure-sensor-sensor",
+      "kind": "sensor",
+      "owner": null
+    }
+  ],
+  "diagnostics": [],
+  "exactSeedRecreated": true,
+  "observedPropertyPreserved": "commissioning-differential-pressure-sensor",
+  "removedActionArtifacts": {
+    "equipment": "differential-pressure-sensor",
+    "readingProperty": "differential-pressure-sensor-reading",
+    "sensorDescriptor": "differential-pressure-sensor-sensor"
+  },
+  "request": {
+    "operation": {
+      "kind": "sensor",
+      "op": "create",
+      "options": {
+        "assembly": null,
+        "boundaries": [],
+        "from": null,
+        "id": null,
+        "implementation": null,
+        "location": "ahu:supply-air-out",
+        "members": [],
+        "name": "PressureSensor",
+        "observes": "commissioning-differential-pressure-sensor",
+        "owner": null,
+        "point": {
+          "x": 1800.0,
+          "y": 80.0
+        },
+        "reference": "zone-air-space",
+        "template": "differential-pressure-sensor",
+        "to": null
+      }
+    }
+  }
+}

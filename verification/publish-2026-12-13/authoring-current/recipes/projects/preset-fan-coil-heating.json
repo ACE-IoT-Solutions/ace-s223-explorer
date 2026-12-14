@@ -1,0 +1,154 @@
+{
+  "schema": "pid-project-v1",
+  "project": {
+    "id": "untitled",
+    "name": "Untitled project"
+  },
+  "equipment": [
+    {
+      "roles": [
+        "Role-Heating"
+      ],
+      "brickClassIri": "https://brickschema.org/schema/Brick#Fan_Coil_Unit",
+      "id": "fan-coil",
+      "template": "fan-coil-unit",
+      "name": "Fan coil unit",
+      "layout": {
+        "x": 88.0,
+        "y": 176.0
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet",
+          "isBoundary": true
+        },
+        {
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet",
+          "isBoundary": true
+        },
+        {
+          "id": "water-in",
+          "medium": "hot-water",
+          "role": "inlet",
+          "isBoundary": true
+        },
+        {
+          "id": "water-out",
+          "medium": "hot-water",
+          "role": "outlet",
+          "isBoundary": true
+        }
+      ]
+    },
+    {
+      "roles": [
+        "Role-Heating"
+      ],
+      "id": "fan-coil-coil",
+      "template": "heating-coil",
+      "name": "HeatingCoil",
+      "containedIn": "fan-coil",
+      "layout": {
+        "x": 88.0,
+        "y": 176.0
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet",
+          "mapsTo": {
+            "equipment": "fan-coil",
+            "port": "air-in"
+          }
+        },
+        {
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet"
+        },
+        {
+          "id": "water-in",
+          "medium": "hot-water",
+          "role": "inlet",
+          "mapsTo": {
+            "equipment": "fan-coil",
+            "port": "water-in"
+          }
+        },
+        {
+          "id": "water-out",
+          "medium": "hot-water",
+          "role": "outlet",
+          "mapsTo": {
+            "equipment": "fan-coil",
+            "port": "water-out"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fan-coil-fan",
+      "template": "fan",
+      "name": "Fan",
+      "containedIn": "fan-coil",
+      "layout": {
+        "x": 318.0,
+        "y": 176.0
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet",
+          "mapsTo": {
+            "equipment": "fan-coil",
+            "port": "air-out"
+          }
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "fan-coil-coil-fan",
+      "from": {
+        "equipment": "fan-coil-coil",
+        "port": "air-out"
+      },
+      "to": {
+        "equipment": "fan-coil-fan",
+        "port": "air-in"
+      },
+      "route": []
+    }
+  ],
+  "zones": [],
+  "properties": [
+    {
+      "id": "fan-coil-point",
+      "owner": "fan-coil:air-out",
+      "name": "Fan coil unit: Supply temperature",
+      "quantityKind": "http://qudt.org/vocab/quantitykind/Temperature",
+      "unit": "http://qudt.org/vocab/unit/DEG_C",
+      "behavior": "observable",
+      "ofMedium": "air",
+      "value": null
+    }
+  ],
+  "sensors": [],
+  "functionBlocks": [],
+  "brickContainers": []
+}

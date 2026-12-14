@@ -42,3 +42,12 @@ resources to local editor IDs; connection-point findings focus their equipment.
 Passing these checks establishes results under the declared pinned shape profile.
 It does not verify an installed building, commission controls, or establish a
 simulation's physical fidelity.
+
+The release's isolated Equipment/Preset/Actuator creation checks exercise drafts.
+They preserve the official all-severity `conforms` result, require exact complete
+native/external findings and reject structural Violations. Open-port Info and
+unobserved-point Warning findings remain explicit in their receipts; they are
+not described as conformant completed models. A missing-medium negative must
+produce an actual Violation. Composite checks also compare complete inferred
+graphs and reject missing children, roles and commands. The separate completed
+example and contextual-sensor gates still require zero findings.

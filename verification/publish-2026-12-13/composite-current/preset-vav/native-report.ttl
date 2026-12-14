@@ -1,0 +1,11 @@
+_:a1cbd70219806526e0a7eb76119d213d <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> .
+_:a1cbd70219806526e0a7eb76119d213d <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:a1cbd70219806526e0a7eb76119d213d <http://www.w3.org/ns/shacl#result> _:b291b0be632568fe03da354444284431 .
+_:b291b0be632568fe03da354444284431 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:b291b0be632568fe03da354444284431 <http://www.w3.org/ns/shacl#focusNode> <urn:pid:untitled:entity:vav-point> .
+_:b291b0be632568fe03da354444284431 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:b291b0be632568fe03da354444284431 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
+_:b291b0be632568fe03da354444284431 <http://www.w3.org/ns/shacl#resultPath> _:source0c14n1006 .
+_:b291b0be632568fe03da354444284431 <http://www.w3.org/ns/shacl#sourceShape> _:source0c14n292 .
+_:b291b0be632568fe03da354444284431 <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." .
+_:source0c14n1006 <http://www.w3.org/ns/shacl#inversePath> <http://data.ashrae.org/standard223#observes> .

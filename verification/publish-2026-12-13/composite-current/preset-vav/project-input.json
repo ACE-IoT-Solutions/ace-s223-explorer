@@ -1,0 +1,82 @@
+{
+  "schema": "pid-project-v1",
+  "project": {
+    "id": "untitled",
+    "name": "Untitled project"
+  },
+  "equipment": [
+    {
+      "brickClassIri": "https://brickschema.org/schema/Brick#VAV",
+      "id": "vav",
+      "template": "vav-terminal",
+      "name": "VAV terminal",
+      "layout": {
+        "x": 88.0,
+        "y": 176.0
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet",
+          "isBoundary": true
+        },
+        {
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet",
+          "isBoundary": true
+        }
+      ]
+    },
+    {
+      "id": "vav-damper",
+      "template": "damper",
+      "name": "Damper",
+      "containedIn": "vav",
+      "layout": {
+        "x": 88.0,
+        "y": 176.0
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet",
+          "mapsTo": {
+            "equipment": "vav",
+            "port": "air-in"
+          }
+        },
+        {
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet",
+          "mapsTo": {
+            "equipment": "vav",
+            "port": "air-out"
+          }
+        }
+      ]
+    }
+  ],
+  "connections": [],
+  "zones": [],
+  "properties": [
+    {
+      "id": "vav-point",
+      "owner": "vav:air-out",
+      "name": "VAV terminal: Supply temperature",
+      "quantityKind": "http://qudt.org/vocab/quantitykind/Temperature",
+      "unit": "http://qudt.org/vocab/unit/DEG_C",
+      "behavior": "observable",
+      "ofMedium": "air",
+      "value": null
+    }
+  ],
+  "sensors": [],
+  "functionBlocks": [],
+  "brickContainers": []
+}

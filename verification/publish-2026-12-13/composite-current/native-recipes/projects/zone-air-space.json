@@ -1,0 +1,47 @@
+{
+  "schema": "pid-project-v1",
+  "project": {
+    "id": "untitled",
+    "name": "Untitled project"
+  },
+  "equipment": [
+    {
+      "roles": [],
+      "id": "equipment-zone-air-space",
+      "template": "zone-air-space",
+      "name": "DomainSpace",
+      "layout": {
+        "x": 88.0,
+        "y": 176.0
+      },
+      "brickContainer": null,
+      "ports": []
+    }
+  ],
+  "connections": [],
+  "zones": [
+    {
+      "airSpace": "equipment-zone-air-space",
+      "id": "equipment-zone-air-space-physical-space",
+      "name": "DomainSpace physical space"
+    }
+  ],
+  "properties": [],
+  "sensors": [],
+  "functionBlocks": [],
+  "brickContainers": [],
+  "semanticZones": [
+    {
+      "layout": {
+        "x": 56.0,
+        "y": 112.0
+      },
+      "id": "equipment-zone-air-space-zone",
+      "name": "DomainSpace zone",
+      "domain": "Domain-HVAC",
+      "domainSpaces": [
+        "equipment-zone-air-space"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+<urn:pid:untitled:port:equipment-boiler:water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment boiler:water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-boiler>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-boiler> .
+
+<urn:pid:untitled:entity:equipment-boiler>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:port:equipment-boiler:water-in> , <urn:pid:untitled:port:equipment-boiler:water-out> .
+
+<urn:pid:untitled:port:equipment-boiler:water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment boiler:water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-boiler>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-boiler> .

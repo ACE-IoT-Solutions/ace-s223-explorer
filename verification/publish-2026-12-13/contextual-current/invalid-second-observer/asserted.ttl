@@ -1,0 +1,426 @@
+@prefix ns1: <http://data.ashrae.org/standard223#> .
+@prefix ns2: <http://data.ashrae.org/S231#> .
+@prefix ns3: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:ace:negative:second-temperature-sensor> a ns1:TemperatureSensor ;
+    ns1:hasObservationLocation <urn:pid:reference-vav:port:ahu:supply-air-out> ;
+    ns1:observes <urn:pid:reference-vav:entity:commissioning-temperature-sensor> .
+
+<urn:pid:reference-vav:entity:c1> a ns1:Connection,
+        ns1:Duct ;
+    ns1:connectsAt <urn:pid:reference-vav:port:mixing-box:outside-in>,
+        <urn:pid:reference-vav:port:outdoor-air-damper:air-out> ;
+    ns1:hasMedium ns1:Fluid-Air .
+
+<urn:pid:reference-vav:entity:c10> a ns1:Connection,
+        ns1:Duct ;
+    ns1:connectsAt <urn:pid:reference-vav:port:vav:air-out>,
+        <urn:pid:reference-vav:port:zone-air-space:supply-in> ;
+    ns1:hasMedium ns1:Fluid-Air .
+
+<urn:pid:reference-vav:entity:c11> a ns1:Connection,
+        ns1:Duct ;
+    ns1:connectsAt <urn:pid:reference-vav:port:ahu:return-air-in>,
+        <urn:pid:reference-vav:port:zone-air-space:return-out> ;
+    ns1:hasMedium ns1:Fluid-Air .
+
+<urn:pid:reference-vav:entity:c2> a ns1:Connection,
+        ns1:Duct ;
+    ns1:connectsAt <urn:pid:reference-vav:port:filter:air-in>,
+        <urn:pid:reference-vav:port:mixing-box:mixed-out> ;
+    ns1:hasMedium ns1:Fluid-Air .
+
+<urn:pid:reference-vav:entity:c3> a ns1:Connection,
+        ns1:Duct ;
+    ns1:connectsAt <urn:pid:reference-vav:port:coil:air-in>,
+        <urn:pid:reference-vav:port:filter:air-out> ;
+    ns1:hasMedium ns1:Fluid-Air .
+
+<urn:pid:reference-vav:entity:c4> a ns1:Connection,
+        ns1:Duct ;
+    ns1:connectsAt <urn:pid:reference-vav:port:coil:air-out>,
+        <urn:pid:reference-vav:port:fan:air-in> ;
+    ns1:hasMedium ns1:Fluid-Air .
+
+<urn:pid:reference-vav:entity:c5> a ns1:Connection,
+        ns1:Duct ;
+    ns1:connectsAt <urn:pid:reference-vav:port:ahu:supply-air-out>,
+        <urn:pid:reference-vav:port:vav:air-in> ;
+    ns1:hasMedium ns1:Fluid-Air .
+
+<urn:pid:reference-vav:entity:c6> a ns1:Connection,
+        ns1:Pipe ;
+    ns1:connectsAt <urn:pid:reference-vav:port:ahu:chilled-water-in>,
+        <urn:pid:reference-vav:port:chw-pump:water-out> ;
+    ns1:hasMedium ns1:Water-ChilledWater .
+
+<urn:pid:reference-vav:entity:c7> a ns1:Connection,
+        ns1:Pipe ;
+    ns1:connectsAt <urn:pid:reference-vav:port:coil:water-in>,
+        <urn:pid:reference-vav:port:valve:water-out> ;
+    ns1:hasMedium ns1:Water-ChilledWater .
+
+<urn:pid:reference-vav:entity:c8> a ns1:Connection,
+        ns1:Pipe ;
+    ns1:connectsAt <urn:pid:reference-vav:port:ahu:chilled-water-out>,
+        <urn:pid:reference-vav:port:chw-pump:water-in> ;
+    ns1:hasMedium ns1:Water-ChilledWater .
+
+<urn:pid:reference-vav:entity:c9> a ns1:Connection,
+        ns1:Duct ;
+    ns1:connectsAt <urn:pid:reference-vav:port:mixing-box:return-in>,
+        <urn:pid:reference-vav:port:return-air-damper:air-out> ;
+    ns1:hasMedium ns1:Fluid-Air .
+
+<urn:pid:reference-vav:entity:zone-1> a ns1:PhysicalSpace ;
+    rdfs:label "Office zone"^^xsd:string ;
+    ns1:encloses <urn:pid:reference-vav:entity:zone-air-space> .
+
+<urn:pid:reference-vav:system> a ns1:System ;
+    rdfs:label "Single duct VAV with chilled water"^^xsd:string ;
+    ns1:hasBoundaryConnectionPoint <urn:pid:reference-vav:port:ahu:outdoor-air-in> ;
+    ns1:hasMember <urn:pid:reference-vav:entity:ahu>,
+        <urn:pid:reference-vav:entity:chw-pump>,
+        <urn:pid:reference-vav:entity:temperature-sensor>,
+        <urn:pid:reference-vav:entity:vav> .
+
+<urn:pid:reference-vav:cdl-parameter:cooling-loop:f_Ti> a ns2:Parameter ;
+    ns2:isOfDataType ns2:Real ;
+    ns2:label "Ti"^^xsd:string ;
+    ns2:value 6e+01 .
+
+<urn:pid:reference-vav:cdl-parameter:cooling-loop:f_controllerType> a ns2:Parameter ;
+    ns2:isOfDataType ns2:EnumerationType ;
+    ns2:label "controllerType"^^xsd:string ;
+    ns2:value "PI"^^ns2:EnumerationType .
+
+<urn:pid:reference-vav:cdl-parameter:cooling-loop:f_k> a ns2:Parameter ;
+    ns2:isOfDataType ns2:Real ;
+    ns2:label "k"^^xsd:string ;
+    ns2:value 5e-01 .
+
+<urn:pid:reference-vav:cdl-parameter:cooling-loop:f_r> a ns2:Parameter ;
+    ns2:isOfDataType ns2:Real ;
+    ns2:label "r"^^xsd:string ;
+    ns2:value 1e+00 .
+
+<urn:pid:reference-vav:cdl-parameter:cooling-loop:f_reverseActing> a ns2:Parameter ;
+    ns2:isOfDataType ns2:Boolean ;
+    ns2:label "reverseActing"^^xsd:string ;
+    ns2:value false .
+
+<urn:pid:reference-vav:cdl-parameter:cooling-loop:f_yMax> a ns2:Parameter ;
+    ns2:isOfDataType ns2:Real ;
+    ns2:label "yMax"^^xsd:string ;
+    ns2:value 1e+00 .
+
+<urn:pid:reference-vav:cdl-parameter:cooling-loop:f_yMin> a ns2:Parameter ;
+    ns2:isOfDataType ns2:Real ;
+    ns2:label "yMin"^^xsd:string ;
+    ns2:value 0e+00 .
+
+<urn:pid:reference-vav:cdl-port:cooling-loop:f_u_5fm> a ns2:RealInput ;
+    ns2:label "u_m"^^xsd:string ;
+    rdf:value <urn:pid:reference-vav:entity:supply-temp> .
+
+<urn:pid:reference-vav:cdl-port:cooling-loop:f_u_5fs> a ns2:RealInput ;
+    ns2:label "u_s"^^xsd:string ;
+    rdf:value <urn:pid:reference-vav:entity:supply-temp-setpoint> .
+
+<urn:pid:reference-vav:cdl-port:cooling-loop:f_y> a ns2:RealOutput ;
+    ns2:label "y"^^xsd:string ;
+    rdf:value <urn:pid:reference-vav:entity:cooling-valve-command> .
+
+<urn:pid:reference-vav:entity:ahu> a ns1:AirHandlingUnit ;
+    rdfs:label "AHU"^^xsd:string ;
+    ns1:contains <urn:pid:reference-vav:entity:coil>,
+        <urn:pid:reference-vav:entity:fan>,
+        <urn:pid:reference-vav:entity:filter>,
+        <urn:pid:reference-vav:entity:mixing-box>,
+        <urn:pid:reference-vav:entity:outdoor-air-damper>,
+        <urn:pid:reference-vav:entity:return-air-damper>,
+        <urn:pid:reference-vav:entity:sensor>,
+        <urn:pid:reference-vav:entity:valve> ;
+    ns1:executes <urn:pid:reference-vav:entity:cooling-loop> ;
+    ns1:hasConnectionPoint <urn:pid:reference-vav:port:ahu:chilled-water-in>,
+        <urn:pid:reference-vav:port:ahu:chilled-water-out>,
+        <urn:pid:reference-vav:port:ahu:outdoor-air-in>,
+        <urn:pid:reference-vav:port:ahu:return-air-in>,
+        <urn:pid:reference-vav:port:ahu:supply-air-out> ;
+    ns1:hasProperty <urn:pid:reference-vav:entity:supply-temp-setpoint> .
+
+<urn:pid:reference-vav:entity:chw-pump> a ns1:Pump ;
+    rdfs:label "CHW pump"^^xsd:string ;
+    ns1:hasConnectionPoint <urn:pid:reference-vav:port:chw-pump:water-in>,
+        <urn:pid:reference-vav:port:chw-pump:water-out> .
+
+<urn:pid:reference-vav:entity:coil> a ns1:CoolingCoil ;
+    rdfs:label "Chilled water coil"^^xsd:string ;
+    ns1:hasConnectionPoint <urn:pid:reference-vav:port:coil:air-in>,
+        <urn:pid:reference-vav:port:coil:air-out>,
+        <urn:pid:reference-vav:port:coil:water-in>,
+        <urn:pid:reference-vav:port:coil:water-out> ;
+    ns1:hasRole ns1:Role-Cooling .
+
+<urn:pid:reference-vav:entity:cooling-loop> a ns2:Buildings.Controls.OBC.CDL.Reals.PID,
+        ns1:Function ;
+    rdfs:label "cooling loop"^^xsd:string ;
+    ns2:hasInput <urn:pid:reference-vav:cdl-port:cooling-loop:f_u_5fm>,
+        <urn:pid:reference-vav:cdl-port:cooling-loop:f_u_5fs> ;
+    ns2:hasOutput <urn:pid:reference-vav:cdl-port:cooling-loop:f_y> ;
+    ns2:hasParameter <urn:pid:reference-vav:cdl-parameter:cooling-loop:f_Ti>,
+        <urn:pid:reference-vav:cdl-parameter:cooling-loop:f_controllerType>,
+        <urn:pid:reference-vav:cdl-parameter:cooling-loop:f_k>,
+        <urn:pid:reference-vav:cdl-parameter:cooling-loop:f_r>,
+        <urn:pid:reference-vav:cdl-parameter:cooling-loop:f_reverseActing>,
+        <urn:pid:reference-vav:cdl-parameter:cooling-loop:f_yMax>,
+        <urn:pid:reference-vav:cdl-parameter:cooling-loop:f_yMin> ;
+    ns1:hasInput <urn:pid:reference-vav:entity:supply-temp>,
+        <urn:pid:reference-vav:entity:supply-temp-setpoint> ;
+    ns1:hasOutput <urn:pid:reference-vav:entity:cooling-valve-command> .
+
+<urn:pid:reference-vav:entity:fan> a ns1:Fan ;
+    rdfs:label "Supply fan"^^xsd:string ;
+    ns1:hasConnectionPoint <urn:pid:reference-vav:port:fan:air-in>,
+        <urn:pid:reference-vav:port:fan:air-out> .
+
+<urn:pid:reference-vav:entity:filter> a ns1:Filter ;
+    rdfs:label "Filter"^^xsd:string ;
+    ns1:hasConnectionPoint <urn:pid:reference-vav:port:filter:air-in>,
+        <urn:pid:reference-vav:port:filter:air-out> .
+
+<urn:pid:reference-vav:entity:mixing-box> a ns1:Junction ;
+    rdfs:label "Mixing box junction"^^xsd:string ;
+    ns1:hasConnectionPoint <urn:pid:reference-vav:port:mixing-box:mixed-out>,
+        <urn:pid:reference-vav:port:mixing-box:outside-in>,
+        <urn:pid:reference-vav:port:mixing-box:return-in> ;
+    ns1:hasMedium ns1:Fluid-Air .
+
+<urn:pid:reference-vav:entity:outdoor-air-damper> a ns1:Damper ;
+    rdfs:label "Outdoor air damper"^^xsd:string ;
+    ns1:hasConnectionPoint <urn:pid:reference-vav:port:outdoor-air-damper:air-in>,
+        <urn:pid:reference-vav:port:outdoor-air-damper:air-out> .
+
+<urn:pid:reference-vav:entity:return-air-damper> a ns1:Damper ;
+    rdfs:label "Return air damper"^^xsd:string ;
+    ns1:hasConnectionPoint <urn:pid:reference-vav:port:return-air-damper:air-in>,
+        <urn:pid:reference-vav:port:return-air-damper:air-out> .
+
+<urn:pid:reference-vav:entity:sensor> a ns1:TemperatureSensor ;
+    rdfs:label "Supply air temperature sensor"^^xsd:string ;
+    ns1:hasObservationLocation <urn:pid:reference-vav:port:ahu:supply-air-out> ;
+    ns1:observes <urn:pid:reference-vav:entity:supply-temp> .
+
+<urn:pid:reference-vav:entity:temperature-sensor> a ns1:TemperatureSensor ;
+    rdfs:label "TemperatureSensor"^^xsd:string ;
+    ns1:hasObservationLocation <urn:pid:reference-vav:port:ahu:supply-air-out> ;
+    ns1:hasProperty <urn:pid:reference-vav:entity:temperature-sensor-reading> ;
+    ns1:observes <urn:pid:reference-vav:entity:commissioning-temperature-sensor> .
+
+<urn:pid:reference-vav:entity:temperature-sensor-reading> a ns1:Property,
+        ns1:QuantifiableProperty ;
+    rdfs:label "Explicit commissioning measurement reading"^^xsd:string ;
+    ns1:hasInternalReference <urn:pid:reference-vav:entity:commissioning-temperature-sensor> ;
+    ns3:hasQuantityKind <http://qudt.org/vocab/quantitykind/Temperature> ;
+    ns3:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<urn:pid:reference-vav:entity:valve> a ns1:TwoWayValve ;
+    rdfs:label "CHW valve"^^xsd:string ;
+    ns1:actuatedByProperty <urn:pid:reference-vav:entity:cooling-valve-command> ;
+    ns1:hasConnectionPoint <urn:pid:reference-vav:port:valve:water-in>,
+        <urn:pid:reference-vav:port:valve:water-out> ;
+    ns1:hasProperty <urn:pid:reference-vav:entity:cooling-valve-command> .
+
+<urn:pid:reference-vav:entity:vav> a ns1:SingleDuctTerminal ;
+    rdfs:label "VAV box"^^xsd:string ;
+    ns1:contains <urn:pid:reference-vav:entity:vav-damper> ;
+    ns1:hasConnectionPoint <urn:pid:reference-vav:port:vav:air-in>,
+        <urn:pid:reference-vav:port:vav:air-out> .
+
+<urn:pid:reference-vav:entity:vav-damper> a ns1:Damper ;
+    rdfs:label "VAV internal damper"^^xsd:string ;
+    ns1:hasConnectionPoint <urn:pid:reference-vav:port:vav-damper:air-in>,
+        <urn:pid:reference-vav:port:vav-damper:air-out> .
+
+<urn:pid:reference-vav:entity:zone-air-space> a ns1:DomainSpace ;
+    rdfs:label "Office air domain"^^xsd:string ;
+    ns1:hasConnectionPoint <urn:pid:reference-vav:port:zone-air-space:exhaust-out>,
+        <urn:pid:reference-vav:port:zone-air-space:return-out>,
+        <urn:pid:reference-vav:port:zone-air-space:supply-in> ;
+    ns1:hasDomain ns1:Domain-HVAC ;
+    ns1:hasOptionalConnectionPoint <urn:pid:reference-vav:port:zone-air-space:exhaust-out> .
+
+<urn:pid:reference-vav:port:coil:water-out> a ns1:ConnectionPoint,
+        ns1:OutletConnectionPoint ;
+    ns1:hasMedium ns1:Water-ChilledWater ;
+    ns1:mapsTo <urn:pid:reference-vav:port:ahu:chilled-water-out> .
+
+<urn:pid:reference-vav:port:fan:air-out> a ns1:ConnectionPoint,
+        ns1:OutletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air ;
+    ns1:hasRole ns1:Role-Supply ;
+    ns1:mapsTo <urn:pid:reference-vav:port:ahu:supply-air-out> .
+
+<urn:pid:reference-vav:port:outdoor-air-damper:air-in> a ns1:ConnectionPoint,
+        ns1:InletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air ;
+    ns1:hasRole ns1:Role-OutdoorAirIntake ;
+    ns1:mapsTo <urn:pid:reference-vav:port:ahu:outdoor-air-in> .
+
+<urn:pid:reference-vav:port:return-air-damper:air-in> a ns1:ConnectionPoint,
+        ns1:InletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air ;
+    ns1:hasRole ns1:Role-Return ;
+    ns1:mapsTo <urn:pid:reference-vav:port:ahu:return-air-in> .
+
+<urn:pid:reference-vav:port:valve:water-in> a ns1:ConnectionPoint,
+        ns1:InletConnectionPoint ;
+    ns1:hasMedium ns1:Water-ChilledWater ;
+    ns1:mapsTo <urn:pid:reference-vav:port:ahu:chilled-water-in> .
+
+<urn:pid:reference-vav:port:vav-damper:air-in> a ns1:ConnectionPoint,
+        ns1:InletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air ;
+    ns1:mapsTo <urn:pid:reference-vav:port:vav:air-in> .
+
+<urn:pid:reference-vav:port:vav-damper:air-out> a ns1:ConnectionPoint,
+        ns1:OutletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air ;
+    ns1:mapsTo <urn:pid:reference-vav:port:vav:air-out> .
+
+<urn:pid:reference-vav:port:chw-pump:water-in> a ns1:ConnectionPoint,
+        ns1:InletConnectionPoint ;
+    ns1:hasMedium ns1:Water-ChilledWater .
+
+<urn:pid:reference-vav:port:chw-pump:water-out> a ns1:ConnectionPoint,
+        ns1:OutletConnectionPoint ;
+    ns1:hasMedium ns1:Water-ChilledWater .
+
+<urn:pid:reference-vav:port:coil:air-in> a ns1:ConnectionPoint,
+        ns1:InletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air .
+
+<urn:pid:reference-vav:port:coil:air-out> a ns1:ConnectionPoint,
+        ns1:OutletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air .
+
+<urn:pid:reference-vav:port:coil:water-in> a ns1:ConnectionPoint,
+        ns1:InletConnectionPoint ;
+    ns1:hasMedium ns1:Water-ChilledWater .
+
+<urn:pid:reference-vav:port:fan:air-in> a ns1:ConnectionPoint,
+        ns1:InletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air .
+
+<urn:pid:reference-vav:port:filter:air-in> a ns1:ConnectionPoint,
+        ns1:InletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air .
+
+<urn:pid:reference-vav:port:filter:air-out> a ns1:ConnectionPoint,
+        ns1:OutletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air .
+
+<urn:pid:reference-vav:port:mixing-box:mixed-out> a ns1:ConnectionPoint,
+        ns1:OutletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air .
+
+<urn:pid:reference-vav:port:mixing-box:outside-in> a ns1:ConnectionPoint,
+        ns1:InletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air .
+
+<urn:pid:reference-vav:port:mixing-box:return-in> a ns1:ConnectionPoint,
+        ns1:InletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air .
+
+<urn:pid:reference-vav:port:outdoor-air-damper:air-out> a ns1:ConnectionPoint,
+        ns1:OutletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air .
+
+<urn:pid:reference-vav:port:return-air-damper:air-out> a ns1:ConnectionPoint,
+        ns1:OutletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air .
+
+<urn:pid:reference-vav:port:valve:water-out> a ns1:ConnectionPoint,
+        ns1:OutletConnectionPoint ;
+    ns1:hasMedium ns1:Water-ChilledWater .
+
+<urn:pid:reference-vav:port:zone-air-space:exhaust-out> a ns1:ConnectionPoint,
+        ns1:OutletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air ;
+    ns1:hasRole ns1:Role-Exhaust .
+
+<urn:pid:reference-vav:port:zone-air-space:return-out> a ns1:ConnectionPoint,
+        ns1:OutletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air .
+
+<urn:pid:reference-vav:port:zone-air-space:supply-in> a ns1:ConnectionPoint,
+        ns1:InletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air .
+
+<urn:pid:reference-vav:port:ahu:chilled-water-in> a ns1:ConnectionPoint,
+        ns1:InletConnectionPoint ;
+    ns1:hasMedium ns1:Water-ChilledWater .
+
+<urn:pid:reference-vav:port:ahu:chilled-water-out> a ns1:ConnectionPoint,
+        ns1:OutletConnectionPoint ;
+    ns1:hasMedium ns1:Water-ChilledWater .
+
+<urn:pid:reference-vav:port:ahu:outdoor-air-in> a ns1:ConnectionPoint,
+        ns1:InletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air ;
+    ns1:hasRole ns1:Role-OutdoorAirIntake .
+
+<urn:pid:reference-vav:port:ahu:return-air-in> a ns1:ConnectionPoint,
+        ns1:InletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air ;
+    ns1:hasRole ns1:Role-Return .
+
+<urn:pid:reference-vav:port:vav:air-in> a ns1:ConnectionPoint,
+        ns1:InletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air .
+
+<urn:pid:reference-vav:port:vav:air-out> a ns1:ConnectionPoint,
+        ns1:OutletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air .
+
+<urn:pid:reference-vav:entity:commissioning-temperature-sensor> a ns1:Property,
+        ns1:QuantifiableObservableProperty,
+        ns1:QuantifiableProperty ;
+    rdfs:label "Explicit commissioning measurement"^^xsd:string ;
+    ns3:hasQuantityKind <http://qudt.org/vocab/quantitykind/Temperature> ;
+    ns3:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<urn:pid:reference-vav:entity:cooling-valve-command> a ns1:Property,
+        ns1:QuantifiableActuatableProperty,
+        ns1:QuantifiableProperty ;
+    rdfs:label "Cooling valve command"^^xsd:string ;
+    ns3:hasQuantityKind <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+    ns3:hasUnit <http://qudt.org/vocab/unit/UNITLESS> .
+
+<urn:pid:reference-vav:entity:supply-temp> a ns1:Property,
+        ns1:QuantifiableObservableProperty,
+        ns1:QuantifiableProperty ;
+    rdfs:label "Supply air temperature"^^xsd:string ;
+    ns1:hasSetpoint <urn:pid:reference-vav:entity:supply-temp-setpoint> ;
+    ns1:ofMedium ns1:Fluid-Air ;
+    ns3:hasQuantityKind <http://qudt.org/vocab/quantitykind/Temperature> ;
+    ns3:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<urn:pid:reference-vav:entity:supply-temp-setpoint> a ns1:Property,
+        ns1:QuantifiableProperty ;
+    rdfs:label "Supply air temperature setpoint"^^xsd:string ;
+    ns1:hasAspect ns1:Aspect-Setpoint ;
+    ns1:hasValue 2.1e+01 ;
+    ns3:hasQuantityKind <http://qudt.org/vocab/quantitykind/Temperature> ;
+    ns3:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<urn:pid:reference-vav:port:ahu:supply-air-out> a ns1:ConnectionPoint,
+        ns1:OutletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air ;
+    ns1:hasProperty <urn:pid:reference-vav:entity:commissioning-temperature-sensor>,
+        <urn:pid:reference-vav:entity:supply-temp> ;
+    ns1:hasRole ns1:Role-Supply .
+

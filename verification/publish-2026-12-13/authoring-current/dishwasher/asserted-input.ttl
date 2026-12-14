@@ -1,0 +1,12 @@
+<urn:pid:untitled:entity:equipment-dishwasher> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:untitled:port:equipment-dishwasher:electricity-inlet-1> , <urn:pid:untitled:port:equipment-dishwasher:water-inlet-1> , <urn:pid:untitled:port:equipment-dishwasher:water-outlet-1> ;
+	a <http://data.ashrae.org/standard223#Dishwasher> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Dishwasher" .
+<urn:pid:untitled:port:equipment-dishwasher:electricity-inlet-1> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Constituent-Electricity> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:untitled:port:equipment-dishwasher:water-inlet-1> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Water> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:untitled:port:equipment-dishwasher:water-outlet-1> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Water> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:untitled:system> <http://data.ashrae.org/standard223#hasMember> <urn:pid:untitled:entity:equipment-dishwasher> ;
+	a <http://data.ashrae.org/standard223#System> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Untitled project" .

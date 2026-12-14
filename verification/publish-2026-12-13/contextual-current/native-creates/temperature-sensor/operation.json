@@ -1,0 +1,48 @@
+{
+  "applied": true,
+  "created": {
+    "id": "temperature-sensor-sensor",
+    "kind": "sensor",
+    "owner": null
+  },
+  "createdTargets": [
+    {
+      "id": "temperature-sensor-sensor",
+      "kind": "sensor",
+      "owner": null
+    }
+  ],
+  "diagnostics": [],
+  "exactSeedRecreated": true,
+  "observedPropertyPreserved": "commissioning-temperature-sensor",
+  "removedActionArtifacts": {
+    "equipment": "temperature-sensor",
+    "readingProperty": "temperature-sensor-reading",
+    "sensorDescriptor": "temperature-sensor-sensor"
+  },
+  "request": {
+    "operation": {
+      "kind": "sensor",
+      "op": "create",
+      "options": {
+        "assembly": null,
+        "boundaries": [],
+        "from": null,
+        "id": null,
+        "implementation": null,
+        "location": "ahu:supply-air-out",
+        "members": [],
+        "name": "TemperatureSensor",
+        "observes": "commissioning-temperature-sensor",
+        "owner": null,
+        "point": {
+          "x": 1800.0,
+          "y": 80.0
+        },
+        "reference": null,
+        "template": "temperature-sensor",
+        "to": null
+      }
+    }
+  }
+}

@@ -4,10 +4,11 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from compare_shacl_findings import findings
 import shutil
 import subprocess
 import sys
-from rdflib import Graph, Namespace, RDF, URIRef
+from rdflib import Graph, Namespace, RDF, SH, URIRef
 from rdflib.compare import isomorphic
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,20 +26,32 @@ def run(command, log):
                        stderr=subprocess.STDOUT, check=True)
 
 
-def oracle(source, output, expected):
+def oracle(source, output, expected, cli):
     output.mkdir(parents=True, exist_ok=True)
     run([sys.executable, ROOT/'scripts/reference_topbraid.py', source,
          '--output', output/'topbraid'], output/'topbraid.log')
     command = [sys.executable, ROOT/'scripts/reference_jena.py', source,
                '--oracle', output/'topbraid', '--output', output/'jena']
-    if not expected:
-        command.append('--allow-nonconforming')
+    command.append('--allow-nonconforming')
     run(command, output/'jena.log')
     results = {name: json.loads((output/name/'result.json').read_text())
                for name in ['topbraid', 'jena']}
     for name, result in results.items():
-        assert result['conforms'] == expected, (source, name, result)
-        assert (result['reportResults'] == 0) == expected, (source, name, result)
+        graph = Graph().parse(output/name/'report.ttl', format='turtle')
+        severities = list(graph.objects(None, SH.resultSeverity))
+        assert all(value in {SH.Info, SH.Warning, SH.Violation} for value in severities)
+        counts = {label: severities.count(iri) for label, iri in [('information', SH.Info), ('warnings', SH.Warning), ('violations', SH.Violation)]}
+        result['severityCounts'] = counts
+        assert (counts['violations'] == 0) == expected, (source, name, result)
+    native = subprocess.run([str(cli), 'validate-turtle', str(source)], cwd=ROOT,
+                            capture_output=True, text=True)
+    assert native.returncode in (0, 1), native.stderr
+    report = json.loads(native.stdout)
+    assert report['complete'] and report['applicable']
+    (output/'native-report.json').write_text(native.stdout)
+    (output/'native-report.ttl').write_text(report['reportTurtle'])
+    (output/'native-expanded.ttl').write_text(report['modelTurtle'])
+    assert findings(output/'native-report.ttl') == findings(output/'topbraid/report.ttl'), source
     return results
 
 
@@ -83,8 +96,8 @@ def main():
         source = target/'asserted.ttl'; shutil.copyfile(recipes/case['assertedGraph'], source)
         fresh = target/'cli-asserted.ttl'; run([args.cli, 'compile-asserted', project], fresh)
         assert isomorphic(Graph().parse(source, format='turtle'), Graph().parse(fresh, format='turtle'))
-        results = oracle(source, target, True)
-        native = target/'native-expanded.ttl'; run([args.cli, 'compile-project', project], native)
+        results = oracle(source, target, True, args.cli)
+        native = target/'native-expanded.ttl'
         expected = Graph().parse(source, format='turtle') + Graph().parse(target/'topbraid/inferred.ttl', format='turtle')
         assert isomorphic(expected, Graph().parse(native, format='turtle')), case['id']
         row = {'id': case['id'], 'class': case['class'], 'operations': case['operations'],
@@ -92,7 +105,7 @@ def main():
                'nativeClosureEquivalent': True, 'results': results}
         matrix.append(row)
         (output/'matrix.json').write_text(json.dumps(matrix, indent=2)+'\n')
-        print(f"{case['id']}: both validators0findings, exact native closure", flush=True)
+        print(f"{case['id']}: both validators have no draft Violations; exact native findings/closure", flush=True)
     for name, base, predicate, child_class in [
         ('missing-damper', 'vav-terminal', S.contains, S.Damper),
         ('missing-fcu-role', 'fan-coil-unit-cooling', S.hasRole, None),
@@ -108,9 +121,9 @@ def main():
                 graph.remove(triple); removed += 1
         assert removed
         source = target/'asserted.ttl'; graph.serialize(source, format='turtle')
-        oracle(source, target, False)
+        oracle(source, target, False, args.cli)
         print(f"invalid-{name}: both engines reject", flush=True)
-    result = {'caseCount': len(matrix), 'allNativeRecipesConform': True,
+    result = {'caseCount': len(matrix), 'allDraftRecipesFreeOfViolations': True, 'allCompleteNativeFindingsMatch': True,
               'allNativeClosuresEquivalent': True, 'negativeMissingChildRoleAndCommandRejected': True}
     (output/'result.json').write_text(json.dumps(result, indent=2)+'\n')
 

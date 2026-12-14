@@ -1,0 +1,37 @@
+@prefix ns1: <http://data.ashrae.org/standard223#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<urn:pid:untitled:system> a ns1:System ;
+    rdfs:label "Untitled project" ;
+    ns1:hasMember <urn:pid:untitled:entity:equipment-air-handling-unit> .
+
+<urn:pid:untitled:entity:equipment-air-handling-unit> a ns1:AirHandlingUnit ;
+    rdfs:label "AirHandlingUnit" ;
+    ns1:hasConnectionPoint <urn:pid:untitled:port:equipment-air-handling-unit:chilled-water-in>,
+        <urn:pid:untitled:port:equipment-air-handling-unit:chilled-water-out>,
+        <urn:pid:untitled:port:equipment-air-handling-unit:outdoor-air-in>,
+        <urn:pid:untitled:port:equipment-air-handling-unit:return-air-in>,
+        <urn:pid:untitled:port:equipment-air-handling-unit:supply-air-out> .
+
+<urn:pid:untitled:port:equipment-air-handling-unit:chilled-water-in> a ns1:ConnectionPoint,
+        ns1:InletConnectionPoint .
+
+<urn:pid:untitled:port:equipment-air-handling-unit:chilled-water-out> a ns1:ConnectionPoint,
+        ns1:OutletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Water .
+
+<urn:pid:untitled:port:equipment-air-handling-unit:outdoor-air-in> a ns1:ConnectionPoint,
+        ns1:InletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air ;
+    ns1:hasRole ns1:Role-OutdoorAirIntake .
+
+<urn:pid:untitled:port:equipment-air-handling-unit:return-air-in> a ns1:ConnectionPoint,
+        ns1:InletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air ;
+    ns1:hasRole ns1:Role-Return .
+
+<urn:pid:untitled:port:equipment-air-handling-unit:supply-air-out> a ns1:ConnectionPoint,
+        ns1:OutletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air ;
+    ns1:hasRole ns1:Role-Supply .
+

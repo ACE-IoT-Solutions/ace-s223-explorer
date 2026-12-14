@@ -1,0 +1,18 @@
+<urn:pid:untitled:entity:equipment-hydronic-heat-exchanger> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:untitled:port:equipment-hydronic-heat-exchanger:fluid-1-in> , <urn:pid:untitled:port:equipment-hydronic-heat-exchanger:fluid-1-out> , <urn:pid:untitled:port:equipment-hydronic-heat-exchanger:fluid-2-in> , <urn:pid:untitled:port:equipment-hydronic-heat-exchanger:fluid-2-out> ;
+	a <http://data.ashrae.org/standard223#HydronicHeatExchanger> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "HydronicHeatExchanger" .
+<urn:pid:untitled:port:equipment-hydronic-heat-exchanger:fluid-1-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Mix-Fluid> ;
+	<http://data.ashrae.org/standard223#pairedConnectionPoint> <urn:pid:untitled:port:equipment-hydronic-heat-exchanger:fluid-1-out> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:untitled:port:equipment-hydronic-heat-exchanger:fluid-1-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Mix-Fluid> ;
+	<http://data.ashrae.org/standard223#pairedConnectionPoint> <urn:pid:untitled:port:equipment-hydronic-heat-exchanger:fluid-1-in> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:untitled:port:equipment-hydronic-heat-exchanger:fluid-2-in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Mix-Fluid> ;
+	<http://data.ashrae.org/standard223#pairedConnectionPoint> <urn:pid:untitled:port:equipment-hydronic-heat-exchanger:fluid-2-out> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:untitled:port:equipment-hydronic-heat-exchanger:fluid-2-out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Mix-Fluid> ;
+	<http://data.ashrae.org/standard223#pairedConnectionPoint> <urn:pid:untitled:port:equipment-hydronic-heat-exchanger:fluid-2-in> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:untitled:system> <http://data.ashrae.org/standard223#hasMember> <urn:pid:untitled:entity:equipment-hydronic-heat-exchanger> ;
+	a <http://data.ashrae.org/standard223#System> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Untitled project" .

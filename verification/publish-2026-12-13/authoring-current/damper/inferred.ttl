@@ -1,0 +1,19 @@
+<urn:pid:untitled:port:equipment-damper:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment damper:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-damper>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-damper> .
+
+<urn:pid:untitled:port:equipment-damper:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment damper:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-damper>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-damper> .
+
+<urn:pid:untitled:entity:equipment-damper>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:port:equipment-damper:air-out> , <urn:pid:untitled:port:equipment-damper:air-in> .

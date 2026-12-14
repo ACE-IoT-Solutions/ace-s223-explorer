@@ -1,0 +1,48 @@
+{
+  "applied": true,
+  "created": {
+    "id": "light-sensor-sensor",
+    "kind": "sensor",
+    "owner": null
+  },
+  "createdTargets": [
+    {
+      "id": "light-sensor-sensor",
+      "kind": "sensor",
+      "owner": null
+    }
+  ],
+  "diagnostics": [],
+  "exactSeedRecreated": true,
+  "observedPropertyPreserved": "commissioning-light-sensor",
+  "removedActionArtifacts": {
+    "equipment": "light-sensor",
+    "readingProperty": "light-sensor-reading",
+    "sensorDescriptor": "light-sensor-sensor"
+  },
+  "request": {
+    "operation": {
+      "kind": "sensor",
+      "op": "create",
+      "options": {
+        "assembly": null,
+        "boundaries": [],
+        "from": null,
+        "id": null,
+        "implementation": null,
+        "location": "zone-air-space",
+        "members": [],
+        "name": "LightSensor",
+        "observes": "commissioning-light-sensor",
+        "owner": null,
+        "point": {
+          "x": 1800.0,
+          "y": 80.0
+        },
+        "reference": null,
+        "template": "light-sensor",
+        "to": null
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+<urn:pid:untitled:entity:equipment-electric-oven> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:untitled:port:equipment-electric-oven:electricity-inlet-1> ;
+	a <http://data.ashrae.org/standard223#ElectricOven> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "ElectricOven" .
+<urn:pid:untitled:port:equipment-electric-oven:electricity-inlet-1> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Constituent-Electricity> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:untitled:system> <http://data.ashrae.org/standard223#hasMember> <urn:pid:untitled:entity:equipment-electric-oven> ;
+	a <http://data.ashrae.org/standard223#System> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Untitled project" .

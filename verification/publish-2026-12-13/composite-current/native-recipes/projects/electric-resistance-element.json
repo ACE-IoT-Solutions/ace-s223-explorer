@@ -1,0 +1,40 @@
+{
+  "schema": "pid-project-v1",
+  "project": {
+    "id": "untitled",
+    "name": "Untitled project"
+  },
+  "equipment": [
+    {
+      "roles": [
+        "Role-Heating"
+      ],
+      "id": "equipment-electric-resistance-element",
+      "template": "electric-resistance-element",
+      "name": "ElectricResistanceElement",
+      "layout": {
+        "x": 40.0,
+        "y": 80.0
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "electricity-inlet-1",
+          "medium": "electricity",
+          "role": "inlet"
+        },
+        {
+          "id": "thermal-side",
+          "medium": "mix-fluid",
+          "role": "bidirectional"
+        }
+      ]
+    }
+  ],
+  "connections": [],
+  "zones": [],
+  "properties": [],
+  "sensors": [],
+  "functionBlocks": [],
+  "brickContainers": []
+}

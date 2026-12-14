@@ -1,0 +1,10 @@
+<urn:pid:untitled:entity:equipment-door> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:untitled:port:equipment-door:air-bidirectional-1> , <urn:pid:untitled:port:equipment-door:air-bidirectional-2> ;
+	a <http://data.ashrae.org/standard223#Door> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Door" .
+<urn:pid:untitled:port:equipment-door:air-bidirectional-1> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#BidirectionalConnectionPoint> , <http://data.ashrae.org/standard223#ConnectionPoint> .
+<urn:pid:untitled:port:equipment-door:air-bidirectional-2> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#BidirectionalConnectionPoint> , <http://data.ashrae.org/standard223#ConnectionPoint> .
+<urn:pid:untitled:system> <http://data.ashrae.org/standard223#hasMember> <urn:pid:untitled:entity:equipment-door> ;
+	a <http://data.ashrae.org/standard223#System> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Untitled project" .

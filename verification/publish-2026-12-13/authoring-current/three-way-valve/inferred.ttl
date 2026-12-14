@@ -1,0 +1,27 @@
+<urn:pid:untitled:port:equipment-three-way-valve:water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment three way valve:water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-three-way-valve>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-three-way-valve> .
+
+<urn:pid:untitled:port:equipment-three-way-valve:water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment three way valve:water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-three-way-valve>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-three-way-valve> .
+
+<urn:pid:untitled:entity:equipment-three-way-valve>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:port:equipment-three-way-valve:water-out> , <urn:pid:untitled:port:equipment-three-way-valve:bypass> , <urn:pid:untitled:port:equipment-three-way-valve:water-in> .
+
+<urn:pid:untitled:port:equipment-three-way-valve:bypass>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment three way valve:bypass";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-three-way-valve>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-three-way-valve> .

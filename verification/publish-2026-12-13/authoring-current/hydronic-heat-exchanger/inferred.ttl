@@ -1,0 +1,37 @@
+<urn:pid:untitled:port:equipment-hydronic-heat-exchanger:fluid-2-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment hydronic heat exchanger:fluid 2 out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-hydronic-heat-exchanger>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-hydronic-heat-exchanger> .
+
+<urn:pid:untitled:port:equipment-hydronic-heat-exchanger:fluid-1-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment hydronic heat exchanger:fluid 1 in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-hydronic-heat-exchanger>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-hydronic-heat-exchanger> .
+
+<urn:pid:untitled:entity:equipment-hydronic-heat-exchanger>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:port:equipment-hydronic-heat-exchanger:fluid-1-out> , <urn:pid:untitled:port:equipment-hydronic-heat-exchanger:fluid-2-in> , <urn:pid:untitled:port:equipment-hydronic-heat-exchanger:fluid-1-in> , <urn:pid:untitled:port:equipment-hydronic-heat-exchanger:fluid-2-out>;
+        <http://data.ashrae.org/standard223#hasRole>
+                <http://data.ashrae.org/standard223#Role-HeatTransfer> .
+
+<urn:pid:untitled:port:equipment-hydronic-heat-exchanger:fluid-1-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment hydronic heat exchanger:fluid 1 out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-hydronic-heat-exchanger>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-hydronic-heat-exchanger> .
+
+<urn:pid:untitled:port:equipment-hydronic-heat-exchanger:fluid-2-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment hydronic heat exchanger:fluid 2 in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-hydronic-heat-exchanger>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-hydronic-heat-exchanger> .

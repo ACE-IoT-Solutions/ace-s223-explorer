@@ -1,0 +1,10 @@
+<urn:pid:untitled:entity:equipment-electric-energy-converter> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:untitled:port:equipment-electric-energy-converter:electricity-bidirectional-1> , <urn:pid:untitled:port:equipment-electric-energy-converter:electricity-bidirectional-2> ;
+	a <http://data.ashrae.org/standard223#ElectricEnergyConverter> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "ElectricEnergyConverter" .
+<urn:pid:untitled:port:equipment-electric-energy-converter:electricity-bidirectional-1> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Constituent-Electricity> ;
+	a <http://data.ashrae.org/standard223#BidirectionalConnectionPoint> , <http://data.ashrae.org/standard223#ConnectionPoint> .
+<urn:pid:untitled:port:equipment-electric-energy-converter:electricity-bidirectional-2> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Constituent-Electricity> ;
+	a <http://data.ashrae.org/standard223#BidirectionalConnectionPoint> , <http://data.ashrae.org/standard223#ConnectionPoint> .
+<urn:pid:untitled:system> <http://data.ashrae.org/standard223#hasMember> <urn:pid:untitled:entity:equipment-electric-energy-converter> ;
+	a <http://data.ashrae.org/standard223#System> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Untitled project" .

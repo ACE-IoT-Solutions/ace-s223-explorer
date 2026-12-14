@@ -1,0 +1,42 @@
+_:ef0c7dd51950dc5cacd84cc054f2460 <http://www.w3.org/ns/shacl#resultMessage> "s223: `ConnectionPoint` <urn:pid:untitled:port:equipment-vav-terminal:air-out> probably needs an association with a `Connection`, or use of `hasOptionalConnectionPoint` or `hasBoundaryConnectionPoint` qualifiers." .
+_:ef0c7dd51950dc5cacd84cc054f2460 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#connectsThrough> .
+_:ef0c7dd51950dc5cacd84cc054f2460 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
+_:ef0c7dd51950dc5cacd84cc054f2460 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:ef0c7dd51950dc5cacd84cc054f2460 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
+_:ef0c7dd51950dc5cacd84cc054f2460 <http://www.w3.org/ns/shacl#focusNode> <urn:pid:untitled:port:equipment-vav-terminal:air-out> .
+_:ef0c7dd51950dc5cacd84cc054f2460 <http://www.w3.org/ns/shacl#sourceShape> _:source0c14n560 .
+_:a57eb8e5954ea8044048e362c31ca352 <http://www.w3.org/ns/shacl#resultMessage> "s223: A `SingleDuctTerminal` shall contain at least one `Damper`." .
+_:a57eb8e5954ea8044048e362c31ca352 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#contains> .
+_:a57eb8e5954ea8044048e362c31ca352 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent> .
+_:a57eb8e5954ea8044048e362c31ca352 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:a57eb8e5954ea8044048e362c31ca352 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:a57eb8e5954ea8044048e362c31ca352 <http://www.w3.org/ns/shacl#focusNode> <urn:pid:untitled:entity:equipment-vav-terminal> .
+_:a57eb8e5954ea8044048e362c31ca352 <http://www.w3.org/ns/shacl#sourceShape> _:source0c14n281 .
+_:d096e7fd6172041d9081cfbdfd1e2a82 <http://www.w3.org/ns/shacl#resultMessage> "s223: `ConnectionPoint` <urn:pid:untitled:port:equipment-vav-terminal:air-in> probably needs an association with a `Connection`, or use of `hasOptionalConnectionPoint` or `hasBoundaryConnectionPoint` qualifiers." .
+_:d096e7fd6172041d9081cfbdfd1e2a82 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#connectsThrough> .
+_:d096e7fd6172041d9081cfbdfd1e2a82 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
+_:d096e7fd6172041d9081cfbdfd1e2a82 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:d096e7fd6172041d9081cfbdfd1e2a82 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
+_:d096e7fd6172041d9081cfbdfd1e2a82 <http://www.w3.org/ns/shacl#focusNode> <urn:pid:untitled:port:equipment-vav-terminal:air-in> .
+_:d096e7fd6172041d9081cfbdfd1e2a82 <http://www.w3.org/ns/shacl#sourceShape> _:source0c14n560 .
+_:d0fd5dbffd082896d1520c0f13417b1a <http://www.w3.org/ns/shacl#resultMessage> "s223: <urn:pid:untitled:entity:equipment-vav-terminal> should contain <urn:pid:untitled:entity:equipment-vav-terminal-damper> because `ConnectionPoint` <urn:pid:untitled:port:equipment-vav-terminal-damper:air-out> has a `mapsTo` relation." .
+_:d0fd5dbffd082896d1520c0f13417b1a <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#mapsTo> .
+_:d0fd5dbffd082896d1520c0f13417b1a <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
+_:d0fd5dbffd082896d1520c0f13417b1a <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:d0fd5dbffd082896d1520c0f13417b1a <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:d0fd5dbffd082896d1520c0f13417b1a <http://www.w3.org/ns/shacl#focusNode> <urn:pid:untitled:port:equipment-vav-terminal-damper:air-out> .
+_:d0fd5dbffd082896d1520c0f13417b1a <http://www.w3.org/ns/shacl#sourceShape> _:source0c14n475 .
+_:e56ac8842b919ac26910e909ea2c87f3 <http://www.w3.org/ns/shacl#resultMessage> "s223: <urn:pid:untitled:entity:equipment-vav-terminal> should contain <urn:pid:untitled:entity:equipment-vav-terminal-damper> because `ConnectionPoint` <urn:pid:untitled:port:equipment-vav-terminal-damper:air-in> has a `mapsTo` relation." .
+_:e56ac8842b919ac26910e909ea2c87f3 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#mapsTo> .
+_:e56ac8842b919ac26910e909ea2c87f3 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
+_:e56ac8842b919ac26910e909ea2c87f3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:e56ac8842b919ac26910e909ea2c87f3 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:e56ac8842b919ac26910e909ea2c87f3 <http://www.w3.org/ns/shacl#focusNode> <urn:pid:untitled:port:equipment-vav-terminal-damper:air-in> .
+_:e56ac8842b919ac26910e909ea2c87f3 <http://www.w3.org/ns/shacl#sourceShape> _:source0c14n475 .
+_:f257ad7cce403cbb3cf4e3f98a51241c <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> .
+_:f257ad7cce403cbb3cf4e3f98a51241c <http://www.w3.org/ns/shacl#result> _:ef0c7dd51950dc5cacd84cc054f2460 .
+_:f257ad7cce403cbb3cf4e3f98a51241c <http://www.w3.org/ns/shacl#result> _:a57eb8e5954ea8044048e362c31ca352 .
+_:f257ad7cce403cbb3cf4e3f98a51241c <http://www.w3.org/ns/shacl#result> _:d096e7fd6172041d9081cfbdfd1e2a82 .
+_:f257ad7cce403cbb3cf4e3f98a51241c <http://www.w3.org/ns/shacl#result> _:d0fd5dbffd082896d1520c0f13417b1a .
+_:f257ad7cce403cbb3cf4e3f98a51241c <http://www.w3.org/ns/shacl#result> _:e56ac8842b919ac26910e909ea2c87f3 .
+_:f257ad7cce403cbb3cf4e3f98a51241c <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .

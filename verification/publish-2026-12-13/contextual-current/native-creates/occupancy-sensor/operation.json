@@ -1,0 +1,48 @@
+{
+  "applied": true,
+  "created": {
+    "id": "occupancy-sensor-sensor",
+    "kind": "sensor",
+    "owner": null
+  },
+  "createdTargets": [
+    {
+      "id": "occupancy-sensor-sensor",
+      "kind": "sensor",
+      "owner": null
+    }
+  ],
+  "diagnostics": [],
+  "exactSeedRecreated": true,
+  "observedPropertyPreserved": "commissioning-occupancy-sensor",
+  "removedActionArtifacts": {
+    "equipment": "occupancy-sensor",
+    "readingProperty": "occupancy-sensor-reading",
+    "sensorDescriptor": "occupancy-sensor-sensor"
+  },
+  "request": {
+    "operation": {
+      "kind": "sensor",
+      "op": "create",
+      "options": {
+        "assembly": null,
+        "boundaries": [],
+        "from": null,
+        "id": null,
+        "implementation": null,
+        "location": "zone-air-space",
+        "members": [],
+        "name": "OccupancySensor",
+        "observes": "commissioning-occupancy-sensor",
+        "owner": null,
+        "point": {
+          "x": 1800.0,
+          "y": 80.0
+        },
+        "reference": null,
+        "template": "occupancy-sensor",
+        "to": null
+      }
+    }
+  }
+}

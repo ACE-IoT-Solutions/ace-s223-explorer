@@ -1,0 +1,39 @@
+<urn:pid:untitled:port:equipment-fan-powered-terminal:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment fan powered terminal:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-fan-powered-terminal>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-fan-powered-terminal> .
+
+<urn:pid:untitled:entity:equipment-fan-powered-terminal>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:port:equipment-fan-powered-terminal:air-out> , <urn:pid:untitled:port:equipment-fan-powered-terminal:air-in> .
+
+<urn:pid:untitled:port:equipment-fan-powered-terminal:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment fan powered terminal:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-fan-powered-terminal>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-fan-powered-terminal> .
+
+<urn:pid:untitled:entity:equipment-fan-powered-terminal-fan>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:port:equipment-fan-powered-terminal-fan:air-in> , <urn:pid:untitled:port:equipment-fan-powered-terminal-fan:air-out> .
+
+<urn:pid:untitled:port:equipment-fan-powered-terminal-fan:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment fan powered terminal fan:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-fan-powered-terminal-fan>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-fan-powered-terminal-fan> .
+
+<urn:pid:untitled:port:equipment-fan-powered-terminal-fan:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment fan powered terminal fan:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-fan-powered-terminal-fan>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-fan-powered-terminal-fan> .

@@ -1,0 +1,35 @@
+@prefix ns1: <http://data.ashrae.org/standard223#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<urn:pid:untitled:entity:equipment-vav-terminal-damper> a ns1:Damper ;
+    rdfs:label "Damper" ;
+    ns1:hasConnectionPoint <urn:pid:untitled:port:equipment-vav-terminal-damper:air-in>,
+        <urn:pid:untitled:port:equipment-vav-terminal-damper:air-out> .
+
+<urn:pid:untitled:system> a ns1:System ;
+    rdfs:label "Untitled project" ;
+    ns1:hasMember <urn:pid:untitled:entity:equipment-vav-terminal> .
+
+<urn:pid:untitled:entity:equipment-vav-terminal> a ns1:SingleDuctTerminal ;
+    rdfs:label "SingleDuctTerminal" ;
+    ns1:hasConnectionPoint <urn:pid:untitled:port:equipment-vav-terminal:air-in>,
+        <urn:pid:untitled:port:equipment-vav-terminal:air-out> .
+
+<urn:pid:untitled:port:equipment-vav-terminal-damper:air-in> a ns1:ConnectionPoint,
+        ns1:InletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air ;
+    ns1:mapsTo <urn:pid:untitled:port:equipment-vav-terminal:air-in> .
+
+<urn:pid:untitled:port:equipment-vav-terminal-damper:air-out> a ns1:ConnectionPoint,
+        ns1:OutletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air ;
+    ns1:mapsTo <urn:pid:untitled:port:equipment-vav-terminal:air-out> .
+
+<urn:pid:untitled:port:equipment-vav-terminal:air-in> a ns1:ConnectionPoint,
+        ns1:InletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air .
+
+<urn:pid:untitled:port:equipment-vav-terminal:air-out> a ns1:ConnectionPoint,
+        ns1:OutletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air .
+

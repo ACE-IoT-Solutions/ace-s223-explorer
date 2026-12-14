@@ -1,0 +1,29 @@
+<urn:pid:untitled:port:equipment-chilled-beam:water-outlet-1>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment chilled beam:water outlet 1";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-chilled-beam>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-chilled-beam> .
+
+<urn:pid:untitled:port:equipment-chilled-beam:water-inlet-1>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment chilled beam:water inlet 1";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-chilled-beam>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-chilled-beam> .
+
+<urn:pid:untitled:entity:equipment-chilled-beam>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:port:equipment-chilled-beam:air-bidirectional-1> , <urn:pid:untitled:port:equipment-chilled-beam:water-outlet-1> , <urn:pid:untitled:port:equipment-chilled-beam:water-inlet-1>;
+        <http://data.ashrae.org/standard223#hasRole>
+                <http://data.ashrae.org/standard223#Role-HeatTransfer> .
+
+<urn:pid:untitled:port:equipment-chilled-beam:air-bidirectional-1>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment chilled beam:air bidirectional 1";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-chilled-beam>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-chilled-beam> .

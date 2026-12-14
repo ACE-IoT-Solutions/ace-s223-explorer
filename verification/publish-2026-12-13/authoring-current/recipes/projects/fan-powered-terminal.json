@@ -1,0 +1,69 @@
+{
+  "schema": "pid-project-v1",
+  "project": {
+    "id": "untitled",
+    "name": "Untitled project"
+  },
+  "equipment": [
+    {
+      "roles": [],
+      "id": "equipment-fan-powered-terminal",
+      "template": "fan-powered-terminal",
+      "name": "FanPoweredTerminal",
+      "layout": {
+        "x": 88.0,
+        "y": 176.0
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet"
+        }
+      ]
+    },
+    {
+      "id": "equipment-fan-powered-terminal-fan",
+      "template": "fan",
+      "name": "Fan",
+      "containedIn": "equipment-fan-powered-terminal",
+      "layout": {
+        "x": 88.0,
+        "y": 176.0
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet",
+          "mapsTo": {
+            "equipment": "equipment-fan-powered-terminal",
+            "port": "air-in"
+          }
+        },
+        {
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet",
+          "mapsTo": {
+            "equipment": "equipment-fan-powered-terminal",
+            "port": "air-out"
+          }
+        }
+      ]
+    }
+  ],
+  "connections": [],
+  "zones": [],
+  "properties": [],
+  "sensors": [],
+  "functionBlocks": [],
+  "brickContainers": []
+}

@@ -1,0 +1,48 @@
+{
+  "applied": true,
+  "created": {
+    "id": "pressure-sensor-sensor",
+    "kind": "sensor",
+    "owner": null
+  },
+  "createdTargets": [
+    {
+      "id": "pressure-sensor-sensor",
+      "kind": "sensor",
+      "owner": null
+    }
+  ],
+  "diagnostics": [],
+  "exactSeedRecreated": true,
+  "observedPropertyPreserved": "commissioning-pressure-sensor",
+  "removedActionArtifacts": {
+    "equipment": "pressure-sensor",
+    "readingProperty": "pressure-sensor-reading",
+    "sensorDescriptor": "pressure-sensor-sensor"
+  },
+  "request": {
+    "operation": {
+      "kind": "sensor",
+      "op": "create",
+      "options": {
+        "assembly": null,
+        "boundaries": [],
+        "from": null,
+        "id": null,
+        "implementation": null,
+        "location": "ahu:supply-air-out",
+        "members": [],
+        "name": "PressureSensor",
+        "observes": "commissioning-pressure-sensor",
+        "owner": null,
+        "point": {
+          "x": 1800.0,
+          "y": 80.0
+        },
+        "reference": null,
+        "template": "pressure-sensor",
+        "to": null
+      }
+    }
+  }
+}

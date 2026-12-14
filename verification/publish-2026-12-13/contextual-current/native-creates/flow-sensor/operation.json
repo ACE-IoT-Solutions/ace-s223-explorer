@@ -1,0 +1,48 @@
+{
+  "applied": true,
+  "created": {
+    "id": "flow-sensor-sensor",
+    "kind": "sensor",
+    "owner": null
+  },
+  "createdTargets": [
+    {
+      "id": "flow-sensor-sensor",
+      "kind": "sensor",
+      "owner": null
+    }
+  ],
+  "diagnostics": [],
+  "exactSeedRecreated": true,
+  "observedPropertyPreserved": "commissioning-flow-sensor",
+  "removedActionArtifacts": {
+    "equipment": "flow-sensor",
+    "readingProperty": "flow-sensor-reading",
+    "sensorDescriptor": "flow-sensor-sensor"
+  },
+  "request": {
+    "operation": {
+      "kind": "sensor",
+      "op": "create",
+      "options": {
+        "assembly": null,
+        "boundaries": [],
+        "from": null,
+        "id": null,
+        "implementation": null,
+        "location": "ahu:supply-air-out",
+        "members": [],
+        "name": "FlowSensor",
+        "observes": "commissioning-flow-sensor",
+        "owner": null,
+        "point": {
+          "x": 1800.0,
+          "y": 80.0
+        },
+        "reference": null,
+        "template": "flow-sensor",
+        "to": null
+      }
+    }
+  }
+}

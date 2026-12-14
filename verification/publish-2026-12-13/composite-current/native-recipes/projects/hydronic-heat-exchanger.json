@@ -1,0 +1,52 @@
+{
+  "schema": "pid-project-v1",
+  "project": {
+    "id": "untitled",
+    "name": "Untitled project"
+  },
+  "equipment": [
+    {
+      "roles": [],
+      "id": "equipment-hydronic-heat-exchanger",
+      "template": "hydronic-heat-exchanger",
+      "name": "HydronicHeatExchanger",
+      "layout": {
+        "x": 40.0,
+        "y": 80.0
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "pairedWith": "fluid-1-out",
+          "id": "fluid-1-in",
+          "medium": "mix-fluid",
+          "role": "inlet"
+        },
+        {
+          "pairedWith": "fluid-1-in",
+          "id": "fluid-1-out",
+          "medium": "mix-fluid",
+          "role": "outlet"
+        },
+        {
+          "pairedWith": "fluid-2-out",
+          "id": "fluid-2-in",
+          "medium": "mix-fluid",
+          "role": "inlet"
+        },
+        {
+          "pairedWith": "fluid-2-in",
+          "id": "fluid-2-out",
+          "medium": "mix-fluid",
+          "role": "outlet"
+        }
+      ]
+    }
+  ],
+  "connections": [],
+  "zones": [],
+  "properties": [],
+  "sensors": [],
+  "functionBlocks": [],
+  "brickContainers": []
+}

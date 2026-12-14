@@ -1,0 +1,47 @@
+@prefix ns1: <http://data.ashrae.org/standard223#> .
+@prefix ns2: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<urn:pid:untitled:system> a ns1:System ;
+    rdfs:label "Untitled project" ;
+    ns1:hasBoundaryConnectionPoint <urn:pid:untitled:port:vav:air-out> ;
+    ns1:hasMember <urn:pid:untitled:entity:vav> .
+
+<urn:pid:untitled:entity:vav> a ns1:SingleDuctTerminal ;
+    rdfs:label "VAV terminal" ;
+    ns1:contains <urn:pid:untitled:entity:vav-damper> ;
+    ns1:hasConnectionPoint <urn:pid:untitled:port:vav:air-in>,
+        <urn:pid:untitled:port:vav:air-out> .
+
+<urn:pid:untitled:entity:vav-damper> a ns1:Damper ;
+    rdfs:label "Damper" ;
+    ns1:hasConnectionPoint <urn:pid:untitled:port:vav-damper:air-in>,
+        <urn:pid:untitled:port:vav-damper:air-out> .
+
+<urn:pid:untitled:entity:vav-point> a ns1:Property,
+        ns1:QuantifiableObservableProperty,
+        ns1:QuantifiableProperty ;
+    rdfs:label "VAV terminal: Supply temperature" ;
+    ns1:ofMedium ns1:Fluid-Air ;
+    ns2:hasQuantityKind <http://qudt.org/vocab/quantitykind/Temperature> ;
+    ns2:hasUnit <http://qudt.org/vocab/unit/DEG_C> .
+
+<urn:pid:untitled:port:vav-damper:air-in> a ns1:ConnectionPoint,
+        ns1:InletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air ;
+    ns1:mapsTo <urn:pid:untitled:port:vav:air-in> .
+
+<urn:pid:untitled:port:vav-damper:air-out> a ns1:ConnectionPoint,
+        ns1:OutletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air ;
+    ns1:mapsTo <urn:pid:untitled:port:vav:air-out> .
+
+<urn:pid:untitled:port:vav:air-in> a ns1:ConnectionPoint,
+        ns1:InletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air .
+
+<urn:pid:untitled:port:vav:air-out> a ns1:ConnectionPoint,
+        ns1:OutletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Air ;
+    ns1:hasProperty <urn:pid:untitled:entity:vav-point> .
+

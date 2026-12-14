@@ -1,0 +1,21 @@
+{
+  "conforms": false,
+  "complete": true,
+  "applicable": true,
+  "issues": [
+    {
+      "code": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+      "focus": "<urn:pid:untitled:system>",
+      "path": "<http://data.ashrae.org/standard223#hasMember>",
+      "value": null,
+      "severity": "http://www.w3.org/ns/shacl#Warning",
+      "component": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+      "message": "\"s223: A `System` shall be associated with at least one piece of `Equipment`, `Junction`, or `System` using the relation `hasMember`.\""
+    }
+  ],
+  "assertedTurtle": "<urn:pid:untitled:entity:equipment-zone-air-space-physical-space> <http://data.ashrae.org/standard223#encloses> <urn:pid:untitled:entity:equipment-zone-air-space> ;\n\ta <http://data.ashrae.org/standard223#PhysicalSpace> ;\n\t<http://www.w3.org/2000/01/rdf-schema#label> \"DomainSpace physical space\" .\n<urn:pid:untitled:entity:equipment-zone-air-space-zone> <http://data.ashrae.org/standard223#hasDomain> <http://data.ashrae.org/standard223#Domain-HVAC> ;\n\t<http://data.ashrae.org/standard223#hasDomainSpace> <urn:pid:untitled:entity:equipment-zone-air-space> ;\n\ta <http://data.ashrae.org/standard223#Zone> ;\n\t<http://www.w3.org/2000/01/rdf-schema#label> \"DomainSpace zone\" .\n<urn:pid:untitled:entity:equipment-zone-air-space> <http://data.ashrae.org/standard223#hasDomain> <http://data.ashrae.org/standard223#Domain-HVAC> ;\n\ta <http://data.ashrae.org/standard223#DomainSpace> ;\n\t<http://www.w3.org/2000/01/rdf-schema#label> \"DomainSpace\" .\n<urn:pid:untitled:system> a <http://data.ashrae.org/standard223#System> ;\n\t<http://www.w3.org/2000/01/rdf-schema#label> \"Untitled project\" .\n",
+  "inferredTurtle": "",
+  "modelTurtle": "<urn:pid:untitled:entity:equipment-zone-air-space-physical-space> <http://data.ashrae.org/standard223#encloses> <urn:pid:untitled:entity:equipment-zone-air-space> ;\n\ta <http://data.ashrae.org/standard223#PhysicalSpace> ;\n\t<http://www.w3.org/2000/01/rdf-schema#label> \"DomainSpace physical space\" .\n<urn:pid:untitled:entity:equipment-zone-air-space-zone> <http://data.ashrae.org/standard223#hasDomain> <http://data.ashrae.org/standard223#Domain-HVAC> ;\n\t<http://data.ashrae.org/standard223#hasDomainSpace> <urn:pid:untitled:entity:equipment-zone-air-space> ;\n\ta <http://data.ashrae.org/standard223#Zone> ;\n\t<http://www.w3.org/2000/01/rdf-schema#label> \"DomainSpace zone\" .\n<urn:pid:untitled:entity:equipment-zone-air-space> <http://data.ashrae.org/standard223#hasDomain> <http://data.ashrae.org/standard223#Domain-HVAC> ;\n\ta <http://data.ashrae.org/standard223#DomainSpace> ;\n\t<http://www.w3.org/2000/01/rdf-schema#label> \"DomainSpace\" .\n<urn:pid:untitled:system> a <http://data.ashrae.org/standard223#System> ;\n\t<http://www.w3.org/2000/01/rdf-schema#label> \"Untitled project\" .\n",
+  "reportTurtle": "_:ce16e1f8121b77921acdf8acc13b0aff <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> .\n_:ce16e1f8121b77921acdf8acc13b0aff <http://www.w3.org/ns/shacl#conforms> \"false\"^^<http://www.w3.org/2001/XMLSchema#boolean> .\n_:ce16e1f8121b77921acdf8acc13b0aff <http://www.w3.org/ns/shacl#result> _:f2c11e682ac2ad0837ca3306da79ea85 .\n_:f2c11e682ac2ad0837ca3306da79ea85 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .\n_:f2c11e682ac2ad0837ca3306da79ea85 <http://www.w3.org/ns/shacl#focusNode> <urn:pid:untitled:system> .\n_:f2c11e682ac2ad0837ca3306da79ea85 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .\n_:f2c11e682ac2ad0837ca3306da79ea85 <http://www.w3.org/ns/shacl#sourceShape> _:source0c14n356 .\n_:f2c11e682ac2ad0837ca3306da79ea85 <http://www.w3.org/ns/shacl#resultMessage> \"s223: A `System` shall be associated with at least one piece of `Equipment`, `Junction`, or `System` using the relation `hasMember`.\" .\n_:f2c11e682ac2ad0837ca3306da79ea85 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .\n_:f2c11e682ac2ad0837ca3306da79ea85 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#hasMember> .\n",
+  "scope": "Default graph; model focus nodes with ontology-readable Union evaluation"
+}

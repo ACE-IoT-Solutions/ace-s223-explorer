@@ -1,0 +1,19 @@
+_:b836762c0a6a810418edb22e921edfac <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:b836762c0a6a810418edb22e921edfac <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
+_:b836762c0a6a810418edb22e921edfac <http://www.w3.org/ns/shacl#focusNode> <urn:pid:untitled:entity:vav-point> .
+_:b836762c0a6a810418edb22e921edfac <http://www.w3.org/ns/shacl#resultPath> _:source0c14n1006 .
+_:b836762c0a6a810418edb22e921edfac <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ObservableProperty` is usually referred to by a `Sensor` using the relation `observes`." .
+_:b836762c0a6a810418edb22e921edfac <http://www.w3.org/ns/shacl#sourceShape> _:source0c14n292 .
+_:b836762c0a6a810418edb22e921edfac <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:bdaa850fe6f57674d6aaeaf7a9ccc6d9 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
+_:bdaa850fe6f57674d6aaeaf7a9ccc6d9 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
+_:bdaa850fe6f57674d6aaeaf7a9ccc6d9 <http://www.w3.org/ns/shacl#focusNode> <urn:pid:untitled:port:vav:air-in> .
+_:bdaa850fe6f57674d6aaeaf7a9ccc6d9 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#connectsThrough> .
+_:bdaa850fe6f57674d6aaeaf7a9ccc6d9 <http://www.w3.org/ns/shacl#resultMessage> "s223: `ConnectionPoint` <urn:pid:untitled:port:vav:air-in> probably needs an association with a `Connection`, or use of `hasOptionalConnectionPoint` or `hasBoundaryConnectionPoint` qualifiers." .
+_:bdaa850fe6f57674d6aaeaf7a9ccc6d9 <http://www.w3.org/ns/shacl#sourceShape> _:source0c14n560 .
+_:bdaa850fe6f57674d6aaeaf7a9ccc6d9 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:bfd09b90191d4e782ec6e7e659cbbd78 <http://www.w3.org/ns/shacl#result> _:b836762c0a6a810418edb22e921edfac .
+_:bfd09b90191d4e782ec6e7e659cbbd78 <http://www.w3.org/ns/shacl#result> _:bdaa850fe6f57674d6aaeaf7a9ccc6d9 .
+_:bfd09b90191d4e782ec6e7e659cbbd78 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:bfd09b90191d4e782ec6e7e659cbbd78 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> .
+_:source0c14n1006 <http://www.w3.org/ns/shacl#inversePath> <http://data.ashrae.org/standard223#observes> .

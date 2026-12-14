@@ -1,0 +1,138 @@
+{
+  "schema": "pid-project-v1",
+  "project": {
+    "id": "untitled",
+    "name": "Untitled project"
+  },
+  "equipment": [
+    {
+      "roles": [
+        "Role-Heating"
+      ],
+      "id": "equipment-fan-coil-unit-heating",
+      "template": "fan-coil-unit",
+      "name": "FanCoilUnit",
+      "layout": {
+        "x": 88.0,
+        "y": 176.0
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet"
+        },
+        {
+          "id": "water-in",
+          "medium": "hot-water",
+          "role": "inlet"
+        },
+        {
+          "id": "water-out",
+          "medium": "hot-water",
+          "role": "outlet"
+        }
+      ]
+    },
+    {
+      "roles": [
+        "Role-Heating"
+      ],
+      "id": "equipment-fan-coil-unit-heating-coil",
+      "template": "heating-coil",
+      "name": "HeatingCoil",
+      "containedIn": "equipment-fan-coil-unit-heating",
+      "layout": {
+        "x": 88.0,
+        "y": 176.0
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet",
+          "mapsTo": {
+            "equipment": "equipment-fan-coil-unit-heating",
+            "port": "air-in"
+          }
+        },
+        {
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet"
+        },
+        {
+          "id": "water-in",
+          "medium": "hot-water",
+          "role": "inlet",
+          "mapsTo": {
+            "equipment": "equipment-fan-coil-unit-heating",
+            "port": "water-in"
+          }
+        },
+        {
+          "id": "water-out",
+          "medium": "hot-water",
+          "role": "outlet",
+          "mapsTo": {
+            "equipment": "equipment-fan-coil-unit-heating",
+            "port": "water-out"
+          }
+        }
+      ]
+    },
+    {
+      "id": "equipment-fan-coil-unit-heating-fan",
+      "template": "fan",
+      "name": "Fan",
+      "containedIn": "equipment-fan-coil-unit-heating",
+      "layout": {
+        "x": 318.0,
+        "y": 176.0
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet",
+          "mapsTo": {
+            "equipment": "equipment-fan-coil-unit-heating",
+            "port": "air-out"
+          }
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "equipment-fan-coil-unit-heating-coil-fan",
+      "from": {
+        "equipment": "equipment-fan-coil-unit-heating-coil",
+        "port": "air-out"
+      },
+      "to": {
+        "equipment": "equipment-fan-coil-unit-heating-fan",
+        "port": "air-in"
+      },
+      "route": []
+    }
+  ],
+  "zones": [],
+  "properties": [],
+  "sensors": [],
+  "functionBlocks": [],
+  "brickContainers": []
+}

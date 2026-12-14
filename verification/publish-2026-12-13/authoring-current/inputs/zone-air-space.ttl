@@ -1,0 +1,12 @@
+<urn:pid:untitled:entity:equipment-zone-air-space-physical-space> <http://data.ashrae.org/standard223#encloses> <urn:pid:untitled:entity:equipment-zone-air-space> ;
+	a <http://data.ashrae.org/standard223#PhysicalSpace> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "DomainSpace physical space" .
+<urn:pid:untitled:entity:equipment-zone-air-space-zone> <http://data.ashrae.org/standard223#hasDomain> <http://data.ashrae.org/standard223#Domain-HVAC> ;
+	<http://data.ashrae.org/standard223#hasDomainSpace> <urn:pid:untitled:entity:equipment-zone-air-space> ;
+	a <http://data.ashrae.org/standard223#Zone> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "DomainSpace zone" .
+<urn:pid:untitled:entity:equipment-zone-air-space> <http://data.ashrae.org/standard223#hasDomain> <http://data.ashrae.org/standard223#Domain-HVAC> ;
+	a <http://data.ashrae.org/standard223#DomainSpace> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "DomainSpace" .
+<urn:pid:untitled:system> a <http://data.ashrae.org/standard223#System> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Untitled project" .

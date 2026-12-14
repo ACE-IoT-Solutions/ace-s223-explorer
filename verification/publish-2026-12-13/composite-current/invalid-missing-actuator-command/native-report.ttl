@@ -1,0 +1,35 @@
+_:bcdba18452fb720ccaca7e53525fd36 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:bcdba18452fb720ccaca7e53525fd36 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
+_:bcdba18452fb720ccaca7e53525fd36 <http://www.w3.org/ns/shacl#resultMessage> "s223: `ConnectionPoint` <urn:pid:untitled:port:physical-valve:water-in> probably needs an association with a `Connection`, or use of `hasOptionalConnectionPoint` or `hasBoundaryConnectionPoint` qualifiers." .
+_:bcdba18452fb720ccaca7e53525fd36 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
+_:bcdba18452fb720ccaca7e53525fd36 <http://www.w3.org/ns/shacl#sourceShape> _:source0c14n560 .
+_:bcdba18452fb720ccaca7e53525fd36 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#connectsThrough> .
+_:bcdba18452fb720ccaca7e53525fd36 <http://www.w3.org/ns/shacl#focusNode> <urn:pid:untitled:port:physical-valve:water-in> .
+_:d3480285f0a9fe6bdfffc75c9a734e60 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:d3480285f0a9fe6bdfffc75c9a734e60 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
+_:d3480285f0a9fe6bdfffc75c9a734e60 <http://www.w3.org/ns/shacl#resultMessage> "s223: `ConnectionPoint` <urn:pid:untitled:port:physical-valve:water-out> probably needs an association with a `Connection`, or use of `hasOptionalConnectionPoint` or `hasBoundaryConnectionPoint` qualifiers." .
+_:d3480285f0a9fe6bdfffc75c9a734e60 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Info> .
+_:d3480285f0a9fe6bdfffc75c9a734e60 <http://www.w3.org/ns/shacl#sourceShape> _:source0c14n560 .
+_:d3480285f0a9fe6bdfffc75c9a734e60 <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#connectsThrough> .
+_:d3480285f0a9fe6bdfffc75c9a734e60 <http://www.w3.org/ns/shacl#focusNode> <urn:pid:untitled:port:physical-valve:water-out> .
+_:dcfb4cfcf4717ab058a3b5f78596fe79 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> .
+_:dcfb4cfcf4717ab058a3b5f78596fe79 <http://www.w3.org/ns/shacl#result> _:bcdba18452fb720ccaca7e53525fd36 .
+_:dcfb4cfcf4717ab058a3b5f78596fe79 <http://www.w3.org/ns/shacl#result> _:d3480285f0a9fe6bdfffc75c9a734e60 .
+_:dcfb4cfcf4717ab058a3b5f78596fe79 <http://www.w3.org/ns/shacl#result> _:ee564535b5dce96aef5a9dd54a28a1eb .
+_:dcfb4cfcf4717ab058a3b5f78596fe79 <http://www.w3.org/ns/shacl#result> _:f62e1dd9ba8764e98ee3f334baddae57 .
+_:dcfb4cfcf4717ab058a3b5f78596fe79 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:ee564535b5dce96aef5a9dd54a28a1eb <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:ee564535b5dce96aef5a9dd54a28a1eb <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:ee564535b5dce96aef5a9dd54a28a1eb <http://www.w3.org/ns/shacl#resultMessage> "s223: An `Actuator` shall be associated with at least one `ActuatableProperty` using the relation `actuatedByProperty`." .
+_:ee564535b5dce96aef5a9dd54a28a1eb <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:ee564535b5dce96aef5a9dd54a28a1eb <http://www.w3.org/ns/shacl#sourceShape> _:source0c14n317 .
+_:ee564535b5dce96aef5a9dd54a28a1eb <http://www.w3.org/ns/shacl#resultPath> <http://data.ashrae.org/standard223#actuatedByProperty> .
+_:ee564535b5dce96aef5a9dd54a28a1eb <http://www.w3.org/ns/shacl#focusNode> <urn:pid:untitled:entity:physical-valve-actuator> .
+_:f62e1dd9ba8764e98ee3f334baddae57 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:f62e1dd9ba8764e98ee3f334baddae57 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:f62e1dd9ba8764e98ee3f334baddae57 <http://www.w3.org/ns/shacl#resultMessage> "s223: An `ActuatableProperty` normally is referred to by `Equipment` using the relation `actuatedByProperty`." .
+_:f62e1dd9ba8764e98ee3f334baddae57 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Warning> .
+_:f62e1dd9ba8764e98ee3f334baddae57 <http://www.w3.org/ns/shacl#sourceShape> _:source0c14n1 .
+_:f62e1dd9ba8764e98ee3f334baddae57 <http://www.w3.org/ns/shacl#resultPath> _:source0c14n559 .
+_:f62e1dd9ba8764e98ee3f334baddae57 <http://www.w3.org/ns/shacl#focusNode> <urn:pid:untitled:entity:physical-valve-actuator-command> .
+_:source0c14n559 <http://www.w3.org/ns/shacl#inversePath> <http://data.ashrae.org/standard223#actuatedByProperty> .

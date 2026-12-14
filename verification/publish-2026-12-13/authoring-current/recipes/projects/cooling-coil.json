@@ -1,0 +1,50 @@
+{
+  "schema": "pid-project-v1",
+  "project": {
+    "id": "untitled",
+    "name": "Untitled project"
+  },
+  "equipment": [
+    {
+      "roles": [
+        "Role-Cooling"
+      ],
+      "id": "equipment-cooling-coil",
+      "template": "cooling-coil",
+      "name": "CoolingCoil",
+      "layout": {
+        "x": 40.0,
+        "y": 80.0
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "id": "air-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "id": "air-out",
+          "medium": "air",
+          "role": "outlet"
+        },
+        {
+          "id": "water-in",
+          "medium": "chilled-water",
+          "role": "inlet"
+        },
+        {
+          "id": "water-out",
+          "medium": "chilled-water",
+          "role": "outlet"
+        }
+      ]
+    }
+  ],
+  "connections": [],
+  "zones": [],
+  "properties": [],
+  "sensors": [],
+  "functionBlocks": [],
+  "brickContainers": []
+}

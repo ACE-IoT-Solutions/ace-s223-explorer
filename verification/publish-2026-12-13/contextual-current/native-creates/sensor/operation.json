@@ -1,0 +1,48 @@
+{
+  "applied": true,
+  "created": {
+    "id": "sensor-2-sensor",
+    "kind": "sensor",
+    "owner": null
+  },
+  "createdTargets": [
+    {
+      "id": "sensor-2-sensor",
+      "kind": "sensor",
+      "owner": null
+    }
+  ],
+  "diagnostics": [],
+  "exactSeedRecreated": true,
+  "observedPropertyPreserved": "commissioning-sensor",
+  "removedActionArtifacts": {
+    "equipment": "sensor-2",
+    "readingProperty": "sensor-2-reading",
+    "sensorDescriptor": "sensor-2-sensor"
+  },
+  "request": {
+    "operation": {
+      "kind": "sensor",
+      "op": "create",
+      "options": {
+        "assembly": null,
+        "boundaries": [],
+        "from": null,
+        "id": null,
+        "implementation": null,
+        "location": "ahu:supply-air-out",
+        "members": [],
+        "name": "Sensor",
+        "observes": "commissioning-sensor",
+        "owner": null,
+        "point": {
+          "x": 1800.0,
+          "y": 80.0
+        },
+        "reference": null,
+        "template": "sensor",
+        "to": null
+      }
+    }
+  }
+}

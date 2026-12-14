@@ -1,0 +1,1102 @@
+[
+  {
+    "id": "vav-terminal",
+    "class": "SingleDuctTerminal",
+    "operations": [
+      {
+        "op": "new"
+      },
+      {
+        "op": "create",
+        "kind": "equipment",
+        "options": {
+          "id": "equipment-vav-terminal",
+          "template": "vav-terminal",
+          "owner": null,
+          "name": null,
+          "point": null,
+          "from": null,
+          "to": null,
+          "location": null,
+          "reference": null,
+          "observes": null,
+          "implementation": null,
+          "members": [],
+          "boundaries": [],
+          "assembly": null
+        }
+      }
+    ],
+    "projectSha256": "78571f3ffc98aaf2488869a9d73611f54150629ea58889510faf4492ecd85b9a",
+    "assertedSha256": "15ff36d16b4b3d54311f1d88647b49aefac647da5d92d316202e3d3a3ec448bc",
+    "nativeClosureEquivalent": true,
+    "results": {
+      "topbraid": {
+        "validator": "TopBraid SHACL",
+        "version": "1.4.4",
+        "dataSha256": "15ff36d16b4b3d54311f1d88647b49aefac647da5d92d316202e3d3a3ec448bc",
+        "globalSchedule": true,
+        "passAdditions": [
+          12,
+          4,
+          0
+        ],
+        "inferredTriples": 16,
+        "validationRun": true,
+        "conforms": false,
+        "reportResults": 2,
+        "elapsedSeconds": 3.416023083,
+        "severityCounts": {
+          "information": 2,
+          "warnings": 0,
+          "violations": 0
+        }
+      },
+      "jena": {
+        "validator": "Apache Jena SHACL",
+        "version": "5.2.0",
+        "scope": "All pinned constraints over model entry terms; AF delta supplied independently",
+        "independentAfExecutionClaimed": false,
+        "owlClassTargetMetadata": false,
+        "targetShapeCount": 878,
+        "shapeCount": 2395,
+        "sourceTriples": 141904,
+        "assertedTriples": 26,
+        "inferredTriples": 16,
+        "entryTerms": 21,
+        "conforms": true,
+        "reportResults": 0,
+        "elapsedSeconds": 3.090776625,
+        "dataSha256": "15ff36d16b4b3d54311f1d88647b49aefac647da5d92d316202e3d3a3ec448bc",
+        "inferredSha256": "a971b9c56050c99e2b437aac57fb371821801bc58ee1eea1447f62d5a87c7238",
+        "inferenceProvider": {
+          "validator": "TopBraid SHACL",
+          "version": "1.4.4"
+        },
+        "shapeProfile": "s223",
+        "allSeverities": true,
+        "shapeFiles": [
+          {
+            "path": "ontology/223p.ttl",
+            "sha256": "08f80bd6e15052f28cdfd354bdf46ff96e5e1afdba36a4dbed5186fc1ea51c41"
+          },
+          {
+            "iri": "http://qudt.org/3.4.0/shacl/qudt-all",
+            "source": "https://qudt.org/3.4.0/shacl/qudt-all",
+            "path": "ontology/imports/qudt-all-3.4.0.ttl",
+            "sha256": "fc7ab1041a382e18fccdda7a99bd2c2a5a3d27e2aaa407561d68c3cf089b562c",
+            "retrieved": "2026-12-02",
+            "triples": 131169
+          },
+          {
+            "iri": "http://www.w3.org/ns/shacl#",
+            "source": "https://www.w3.org/ns/shacl.ttl",
+            "path": "ontology/imports/shacl-2017.ttl",
+            "sha256": "0e5d8aea0eab98a072d4a02faaee1ee914ec99eab2ca473429726faed4a13f69",
+            "retrieved": "2026-12-02",
+            "triples": 1128
+          },
+          {
+            "iri": "http://www.linkedmodel.org/schema/vaem",
+            "source": "https://www.linkedmodel.org/schema/vaem",
+            "path": "ontology/imports/vaem.rdf",
+            "format": "xml",
+            "sha256": "b2f19510a089aeee23b7773b7f619fe06f05e6e4185f250a0829df1d8d9cf62c",
+            "retrieved": "2026-12-02",
+            "triples": 564
+          },
+          {
+            "iri": "http://www.w3.org/2004/02/skos/core",
+            "source": "https://www.w3.org/2004/02/skos/core",
+            "path": "ontology/imports/skos.rdf",
+            "format": "xml",
+            "sha256": "e79633b8d0564816cee8a99f5c9acf9a0e6fc7257c7209acd684ecad53a89dd6",
+            "retrieved": "2026-12-02",
+            "triples": 252
+          }
+        ],
+        "javaRunnerSha256": "355fb1c1b9fe2109170a962b2db10df50d329f4b05faf31c62ed6086e01ce0f7",
+        "severityCounts": {
+          "information": 0,
+          "warnings": 0,
+          "violations": 0
+        }
+      }
+    }
+  },
+  {
+    "id": "fan-powered-terminal",
+    "class": "FanPoweredTerminal",
+    "operations": [
+      {
+        "op": "new"
+      },
+      {
+        "op": "create",
+        "kind": "equipment",
+        "options": {
+          "id": "equipment-fan-powered-terminal",
+          "template": "fan-powered-terminal",
+          "owner": null,
+          "name": null,
+          "point": null,
+          "from": null,
+          "to": null,
+          "location": null,
+          "reference": null,
+          "observes": null,
+          "implementation": null,
+          "members": [],
+          "boundaries": [],
+          "assembly": null
+        }
+      }
+    ],
+    "projectSha256": "e3a92dd3048eedaf89f7972296ff48167c08c4f9f46aea418f346dbffaddce09",
+    "assertedSha256": "3bf476676c06515880571ec787eb832a881a8e62d5e2f2d98c1418405927021b",
+    "nativeClosureEquivalent": true,
+    "results": {
+      "topbraid": {
+        "validator": "TopBraid SHACL",
+        "version": "1.4.4",
+        "dataSha256": "3bf476676c06515880571ec787eb832a881a8e62d5e2f2d98c1418405927021b",
+        "globalSchedule": true,
+        "passAdditions": [
+          12,
+          4,
+          0
+        ],
+        "inferredTriples": 16,
+        "validationRun": true,
+        "conforms": false,
+        "reportResults": 2,
+        "elapsedSeconds": 3.581255791,
+        "severityCounts": {
+          "information": 2,
+          "warnings": 0,
+          "violations": 0
+        }
+      },
+      "jena": {
+        "validator": "Apache Jena SHACL",
+        "version": "5.2.0",
+        "scope": "All pinned constraints over model entry terms; AF delta supplied independently",
+        "independentAfExecutionClaimed": false,
+        "owlClassTargetMetadata": false,
+        "targetShapeCount": 878,
+        "shapeCount": 2395,
+        "sourceTriples": 141904,
+        "assertedTriples": 26,
+        "inferredTriples": 16,
+        "entryTerms": 21,
+        "conforms": true,
+        "reportResults": 0,
+        "elapsedSeconds": 2.783115791,
+        "dataSha256": "3bf476676c06515880571ec787eb832a881a8e62d5e2f2d98c1418405927021b",
+        "inferredSha256": "8549af84ccddfc65e7e911f430f4ad9365d7b9728fb8c36ee09e3b8ab36fb0ae",
+        "inferenceProvider": {
+          "validator": "TopBraid SHACL",
+          "version": "1.4.4"
+        },
+        "shapeProfile": "s223",
+        "allSeverities": true,
+        "shapeFiles": [
+          {
+            "path": "ontology/223p.ttl",
+            "sha256": "08f80bd6e15052f28cdfd354bdf46ff96e5e1afdba36a4dbed5186fc1ea51c41"
+          },
+          {
+            "iri": "http://qudt.org/3.4.0/shacl/qudt-all",
+            "source": "https://qudt.org/3.4.0/shacl/qudt-all",
+            "path": "ontology/imports/qudt-all-3.4.0.ttl",
+            "sha256": "fc7ab1041a382e18fccdda7a99bd2c2a5a3d27e2aaa407561d68c3cf089b562c",
+            "retrieved": "2026-12-02",
+            "triples": 131169
+          },
+          {
+            "iri": "http://www.w3.org/ns/shacl#",
+            "source": "https://www.w3.org/ns/shacl.ttl",
+            "path": "ontology/imports/shacl-2017.ttl",
+            "sha256": "0e5d8aea0eab98a072d4a02faaee1ee914ec99eab2ca473429726faed4a13f69",
+            "retrieved": "2026-12-02",
+            "triples": 1128
+          },
+          {
+            "iri": "http://www.linkedmodel.org/schema/vaem",
+            "source": "https://www.linkedmodel.org/schema/vaem",
+            "path": "ontology/imports/vaem.rdf",
+            "format": "xml",
+            "sha256": "b2f19510a089aeee23b7773b7f619fe06f05e6e4185f250a0829df1d8d9cf62c",
+            "retrieved": "2026-12-02",
+            "triples": 564
+          },
+          {
+            "iri": "http://www.w3.org/2004/02/skos/core",
+            "source": "https://www.w3.org/2004/02/skos/core",
+            "path": "ontology/imports/skos.rdf",
+            "format": "xml",
+            "sha256": "e79633b8d0564816cee8a99f5c9acf9a0e6fc7257c7209acd684ecad53a89dd6",
+            "retrieved": "2026-12-02",
+            "triples": 252
+          }
+        ],
+        "javaRunnerSha256": "355fb1c1b9fe2109170a962b2db10df50d329f4b05faf31c62ed6086e01ce0f7",
+        "severityCounts": {
+          "information": 0,
+          "warnings": 0,
+          "violations": 0
+        }
+      }
+    }
+  },
+  {
+    "id": "fan-coil-unit-cooling",
+    "class": "FanCoilUnit",
+    "operations": [
+      {
+        "op": "new"
+      },
+      {
+        "op": "create",
+        "kind": "equipment",
+        "options": {
+          "thermalMode": "cooling",
+          "id": "equipment-fan-coil-unit-cooling",
+          "template": "fan-coil-unit",
+          "owner": null,
+          "name": null,
+          "point": null,
+          "from": null,
+          "to": null,
+          "location": null,
+          "reference": null,
+          "observes": null,
+          "implementation": null,
+          "members": [],
+          "boundaries": [],
+          "assembly": null
+        }
+      }
+    ],
+    "projectSha256": "5e5ea66d7b414df73b9e88861d15bddb0cd3d15fb115a906746aecf90cd22b5a",
+    "assertedSha256": "e0ea4825d4439f70cdbd0a824f16e5877fa1344b14f050d67e0d208f3490f833",
+    "nativeClosureEquivalent": true,
+    "results": {
+      "topbraid": {
+        "validator": "TopBraid SHACL",
+        "version": "1.4.4",
+        "dataSha256": "e0ea4825d4439f70cdbd0a824f16e5877fa1344b14f050d67e0d208f3490f833",
+        "globalSchedule": true,
+        "passAdditions": [
+          36,
+          16,
+          4,
+          0
+        ],
+        "inferredTriples": 56,
+        "validationRun": true,
+        "conforms": false,
+        "reportResults": 4,
+        "elapsedSeconds": 3.79717975,
+        "severityCounts": {
+          "information": 4,
+          "warnings": 0,
+          "violations": 0
+        }
+      },
+      "jena": {
+        "validator": "Apache Jena SHACL",
+        "version": "5.2.0",
+        "scope": "All pinned constraints over model entry terms; AF delta supplied independently",
+        "independentAfExecutionClaimed": false,
+        "owlClassTargetMetadata": false,
+        "targetShapeCount": 878,
+        "shapeCount": 2395,
+        "sourceTriples": 141904,
+        "assertedTriples": 62,
+        "inferredTriples": 56,
+        "entryTerms": 43,
+        "conforms": true,
+        "reportResults": 0,
+        "elapsedSeconds": 3.22011675,
+        "dataSha256": "e0ea4825d4439f70cdbd0a824f16e5877fa1344b14f050d67e0d208f3490f833",
+        "inferredSha256": "e56dabdd5bc5d6ca3318c0c36ab67ac9959d4d5dd9c68ff3cca32ae01180c385",
+        "inferenceProvider": {
+          "validator": "TopBraid SHACL",
+          "version": "1.4.4"
+        },
+        "shapeProfile": "s223",
+        "allSeverities": true,
+        "shapeFiles": [
+          {
+            "path": "ontology/223p.ttl",
+            "sha256": "08f80bd6e15052f28cdfd354bdf46ff96e5e1afdba36a4dbed5186fc1ea51c41"
+          },
+          {
+            "iri": "http://qudt.org/3.4.0/shacl/qudt-all",
+            "source": "https://qudt.org/3.4.0/shacl/qudt-all",
+            "path": "ontology/imports/qudt-all-3.4.0.ttl",
+            "sha256": "fc7ab1041a382e18fccdda7a99bd2c2a5a3d27e2aaa407561d68c3cf089b562c",
+            "retrieved": "2026-12-02",
+            "triples": 131169
+          },
+          {
+            "iri": "http://www.w3.org/ns/shacl#",
+            "source": "https://www.w3.org/ns/shacl.ttl",
+            "path": "ontology/imports/shacl-2017.ttl",
+            "sha256": "0e5d8aea0eab98a072d4a02faaee1ee914ec99eab2ca473429726faed4a13f69",
+            "retrieved": "2026-12-02",
+            "triples": 1128
+          },
+          {
+            "iri": "http://www.linkedmodel.org/schema/vaem",
+            "source": "https://www.linkedmodel.org/schema/vaem",
+            "path": "ontology/imports/vaem.rdf",
+            "format": "xml",
+            "sha256": "b2f19510a089aeee23b7773b7f619fe06f05e6e4185f250a0829df1d8d9cf62c",
+            "retrieved": "2026-12-02",
+            "triples": 564
+          },
+          {
+            "iri": "http://www.w3.org/2004/02/skos/core",
+            "source": "https://www.w3.org/2004/02/skos/core",
+            "path": "ontology/imports/skos.rdf",
+            "format": "xml",
+            "sha256": "e79633b8d0564816cee8a99f5c9acf9a0e6fc7257c7209acd684ecad53a89dd6",
+            "retrieved": "2026-12-02",
+            "triples": 252
+          }
+        ],
+        "javaRunnerSha256": "355fb1c1b9fe2109170a962b2db10df50d329f4b05faf31c62ed6086e01ce0f7",
+        "severityCounts": {
+          "information": 0,
+          "warnings": 0,
+          "violations": 0
+        }
+      }
+    }
+  },
+  {
+    "id": "fan-coil-unit-heating",
+    "class": "FanCoilUnit",
+    "operations": [
+      {
+        "op": "new"
+      },
+      {
+        "op": "create",
+        "kind": "equipment",
+        "options": {
+          "thermalMode": "heating",
+          "id": "equipment-fan-coil-unit-heating",
+          "template": "fan-coil-unit",
+          "owner": null,
+          "name": null,
+          "point": null,
+          "from": null,
+          "to": null,
+          "location": null,
+          "reference": null,
+          "observes": null,
+          "implementation": null,
+          "members": [],
+          "boundaries": [],
+          "assembly": null
+        }
+      }
+    ],
+    "projectSha256": "5c431e176f0fca052b2a1f3813b1cd72673c963a2073eca056d0c176606ddb55",
+    "assertedSha256": "cacab2253b0d4b605f92aee3ed98eb1166cb08c214377669c8e082113148b93b",
+    "nativeClosureEquivalent": true,
+    "results": {
+      "topbraid": {
+        "validator": "TopBraid SHACL",
+        "version": "1.4.4",
+        "dataSha256": "cacab2253b0d4b605f92aee3ed98eb1166cb08c214377669c8e082113148b93b",
+        "globalSchedule": true,
+        "passAdditions": [
+          36,
+          16,
+          4,
+          0
+        ],
+        "inferredTriples": 56,
+        "validationRun": true,
+        "conforms": false,
+        "reportResults": 4,
+        "elapsedSeconds": 3.668913833,
+        "severityCounts": {
+          "information": 4,
+          "warnings": 0,
+          "violations": 0
+        }
+      },
+      "jena": {
+        "validator": "Apache Jena SHACL",
+        "version": "5.2.0",
+        "scope": "All pinned constraints over model entry terms; AF delta supplied independently",
+        "independentAfExecutionClaimed": false,
+        "owlClassTargetMetadata": false,
+        "targetShapeCount": 878,
+        "shapeCount": 2395,
+        "sourceTriples": 141904,
+        "assertedTriples": 62,
+        "inferredTriples": 56,
+        "entryTerms": 43,
+        "conforms": true,
+        "reportResults": 0,
+        "elapsedSeconds": 4.302160792,
+        "dataSha256": "cacab2253b0d4b605f92aee3ed98eb1166cb08c214377669c8e082113148b93b",
+        "inferredSha256": "45c8af87b7b7ae54b82e2cffc62ad60fd43a58722e456ed78cb705a99f139a20",
+        "inferenceProvider": {
+          "validator": "TopBraid SHACL",
+          "version": "1.4.4"
+        },
+        "shapeProfile": "s223",
+        "allSeverities": true,
+        "shapeFiles": [
+          {
+            "path": "ontology/223p.ttl",
+            "sha256": "08f80bd6e15052f28cdfd354bdf46ff96e5e1afdba36a4dbed5186fc1ea51c41"
+          },
+          {
+            "iri": "http://qudt.org/3.4.0/shacl/qudt-all",
+            "source": "https://qudt.org/3.4.0/shacl/qudt-all",
+            "path": "ontology/imports/qudt-all-3.4.0.ttl",
+            "sha256": "fc7ab1041a382e18fccdda7a99bd2c2a5a3d27e2aaa407561d68c3cf089b562c",
+            "retrieved": "2026-12-02",
+            "triples": 131169
+          },
+          {
+            "iri": "http://www.w3.org/ns/shacl#",
+            "source": "https://www.w3.org/ns/shacl.ttl",
+            "path": "ontology/imports/shacl-2017.ttl",
+            "sha256": "0e5d8aea0eab98a072d4a02faaee1ee914ec99eab2ca473429726faed4a13f69",
+            "retrieved": "2026-12-02",
+            "triples": 1128
+          },
+          {
+            "iri": "http://www.linkedmodel.org/schema/vaem",
+            "source": "https://www.linkedmodel.org/schema/vaem",
+            "path": "ontology/imports/vaem.rdf",
+            "format": "xml",
+            "sha256": "b2f19510a089aeee23b7773b7f619fe06f05e6e4185f250a0829df1d8d9cf62c",
+            "retrieved": "2026-12-02",
+            "triples": 564
+          },
+          {
+            "iri": "http://www.w3.org/2004/02/skos/core",
+            "source": "https://www.w3.org/2004/02/skos/core",
+            "path": "ontology/imports/skos.rdf",
+            "format": "xml",
+            "sha256": "e79633b8d0564816cee8a99f5c9acf9a0e6fc7257c7209acd684ecad53a89dd6",
+            "retrieved": "2026-12-02",
+            "triples": 252
+          }
+        ],
+        "javaRunnerSha256": "355fb1c1b9fe2109170a962b2db10df50d329f4b05faf31c62ed6086e01ce0f7",
+        "severityCounts": {
+          "information": 0,
+          "warnings": 0,
+          "violations": 0
+        }
+      }
+    }
+  },
+  {
+    "id": "context-actuator-modulating",
+    "class": "Actuator",
+    "operations": [
+      {
+        "op": "new"
+      },
+      {
+        "op": "create",
+        "kind": "equipment",
+        "options": {
+          "id": "physical-valve",
+          "template": "control-valve",
+          "owner": null,
+          "name": null,
+          "point": null,
+          "from": null,
+          "to": null,
+          "location": null,
+          "reference": null,
+          "observes": null,
+          "implementation": null,
+          "members": [],
+          "boundaries": [],
+          "assembly": null
+        }
+      },
+      {
+        "op": "actuator",
+        "target": "physical-valve",
+        "signal": "modulating",
+        "point": null
+      }
+    ],
+    "projectSha256": "452e9fe0d8fd02bf6d134c71613adeb3103e4ecc3b0327c717a1056341727a28",
+    "assertedSha256": "3867ff7bcfa88e6182db567c6b4394b50b3d3c1e3e45cee00fe90aac6bb55f68",
+    "nativeClosureEquivalent": true,
+    "results": {
+      "topbraid": {
+        "validator": "TopBraid SHACL",
+        "version": "1.4.4",
+        "dataSha256": "3867ff7bcfa88e6182db567c6b4394b50b3d3c1e3e45cee00fe90aac6bb55f68",
+        "globalSchedule": true,
+        "passAdditions": [
+          6,
+          2,
+          0
+        ],
+        "inferredTriples": 8,
+        "validationRun": true,
+        "conforms": false,
+        "reportResults": 2,
+        "elapsedSeconds": 3.36495,
+        "severityCounts": {
+          "information": 2,
+          "warnings": 0,
+          "violations": 0
+        }
+      },
+      "jena": {
+        "validator": "Apache Jena SHACL",
+        "version": "5.2.0",
+        "scope": "All pinned constraints over model entry terms; AF delta supplied independently",
+        "independentAfExecutionClaimed": false,
+        "owlClassTargetMetadata": false,
+        "targetShapeCount": 878,
+        "shapeCount": 2395,
+        "sourceTriples": 141904,
+        "assertedTriples": 25,
+        "inferredTriples": 8,
+        "entryTerms": 24,
+        "conforms": true,
+        "reportResults": 0,
+        "elapsedSeconds": 2.550445708,
+        "dataSha256": "3867ff7bcfa88e6182db567c6b4394b50b3d3c1e3e45cee00fe90aac6bb55f68",
+        "inferredSha256": "41eff16ebe39f3f9d58bc660309a1e043e045acc36de6c9a9ebc6d1724359e94",
+        "inferenceProvider": {
+          "validator": "TopBraid SHACL",
+          "version": "1.4.4"
+        },
+        "shapeProfile": "s223",
+        "allSeverities": true,
+        "shapeFiles": [
+          {
+            "path": "ontology/223p.ttl",
+            "sha256": "08f80bd6e15052f28cdfd354bdf46ff96e5e1afdba36a4dbed5186fc1ea51c41"
+          },
+          {
+            "iri": "http://qudt.org/3.4.0/shacl/qudt-all",
+            "source": "https://qudt.org/3.4.0/shacl/qudt-all",
+            "path": "ontology/imports/qudt-all-3.4.0.ttl",
+            "sha256": "fc7ab1041a382e18fccdda7a99bd2c2a5a3d27e2aaa407561d68c3cf089b562c",
+            "retrieved": "2026-12-02",
+            "triples": 131169
+          },
+          {
+            "iri": "http://www.w3.org/ns/shacl#",
+            "source": "https://www.w3.org/ns/shacl.ttl",
+            "path": "ontology/imports/shacl-2017.ttl",
+            "sha256": "0e5d8aea0eab98a072d4a02faaee1ee914ec99eab2ca473429726faed4a13f69",
+            "retrieved": "2026-12-02",
+            "triples": 1128
+          },
+          {
+            "iri": "http://www.linkedmodel.org/schema/vaem",
+            "source": "https://www.linkedmodel.org/schema/vaem",
+            "path": "ontology/imports/vaem.rdf",
+            "format": "xml",
+            "sha256": "b2f19510a089aeee23b7773b7f619fe06f05e6e4185f250a0829df1d8d9cf62c",
+            "retrieved": "2026-12-02",
+            "triples": 564
+          },
+          {
+            "iri": "http://www.w3.org/2004/02/skos/core",
+            "source": "https://www.w3.org/2004/02/skos/core",
+            "path": "ontology/imports/skos.rdf",
+            "format": "xml",
+            "sha256": "e79633b8d0564816cee8a99f5c9acf9a0e6fc7257c7209acd684ecad53a89dd6",
+            "retrieved": "2026-12-02",
+            "triples": 252
+          }
+        ],
+        "javaRunnerSha256": "355fb1c1b9fe2109170a962b2db10df50d329f4b05faf31c62ed6086e01ce0f7",
+        "severityCounts": {
+          "information": 0,
+          "warnings": 0,
+          "violations": 0
+        }
+      }
+    }
+  },
+  {
+    "id": "context-actuator-binary",
+    "class": "Actuator",
+    "operations": [
+      {
+        "op": "new"
+      },
+      {
+        "op": "create",
+        "kind": "equipment",
+        "options": {
+          "id": "physical-valve",
+          "template": "control-valve",
+          "owner": null,
+          "name": null,
+          "point": null,
+          "from": null,
+          "to": null,
+          "location": null,
+          "reference": null,
+          "observes": null,
+          "implementation": null,
+          "members": [],
+          "boundaries": [],
+          "assembly": null
+        }
+      },
+      {
+        "op": "actuator",
+        "target": "physical-valve",
+        "signal": "binary",
+        "point": null
+      }
+    ],
+    "projectSha256": "a137a31ad4eff4a47a9f686ac3cb09cb390acda7f73995453c789a0c5a53079f",
+    "assertedSha256": "92a73e9f7f9d8edfb48e7f7ba51dc2e092bb6738765136819eba7e69d7291282",
+    "nativeClosureEquivalent": true,
+    "results": {
+      "topbraid": {
+        "validator": "TopBraid SHACL",
+        "version": "1.4.4",
+        "dataSha256": "92a73e9f7f9d8edfb48e7f7ba51dc2e092bb6738765136819eba7e69d7291282",
+        "globalSchedule": true,
+        "passAdditions": [
+          6,
+          2,
+          0
+        ],
+        "inferredTriples": 8,
+        "validationRun": true,
+        "conforms": false,
+        "reportResults": 2,
+        "elapsedSeconds": 2.416924917,
+        "severityCounts": {
+          "information": 2,
+          "warnings": 0,
+          "violations": 0
+        }
+      },
+      "jena": {
+        "validator": "Apache Jena SHACL",
+        "version": "5.2.0",
+        "scope": "All pinned constraints over model entry terms; AF delta supplied independently",
+        "independentAfExecutionClaimed": false,
+        "owlClassTargetMetadata": false,
+        "targetShapeCount": 878,
+        "shapeCount": 2395,
+        "sourceTriples": 141904,
+        "assertedTriples": 24,
+        "inferredTriples": 8,
+        "entryTerms": 23,
+        "conforms": true,
+        "reportResults": 0,
+        "elapsedSeconds": 2.071222292,
+        "dataSha256": "92a73e9f7f9d8edfb48e7f7ba51dc2e092bb6738765136819eba7e69d7291282",
+        "inferredSha256": "41eff16ebe39f3f9d58bc660309a1e043e045acc36de6c9a9ebc6d1724359e94",
+        "inferenceProvider": {
+          "validator": "TopBraid SHACL",
+          "version": "1.4.4"
+        },
+        "shapeProfile": "s223",
+        "allSeverities": true,
+        "shapeFiles": [
+          {
+            "path": "ontology/223p.ttl",
+            "sha256": "08f80bd6e15052f28cdfd354bdf46ff96e5e1afdba36a4dbed5186fc1ea51c41"
+          },
+          {
+            "iri": "http://qudt.org/3.4.0/shacl/qudt-all",
+            "source": "https://qudt.org/3.4.0/shacl/qudt-all",
+            "path": "ontology/imports/qudt-all-3.4.0.ttl",
+            "sha256": "fc7ab1041a382e18fccdda7a99bd2c2a5a3d27e2aaa407561d68c3cf089b562c",
+            "retrieved": "2026-12-02",
+            "triples": 131169
+          },
+          {
+            "iri": "http://www.w3.org/ns/shacl#",
+            "source": "https://www.w3.org/ns/shacl.ttl",
+            "path": "ontology/imports/shacl-2017.ttl",
+            "sha256": "0e5d8aea0eab98a072d4a02faaee1ee914ec99eab2ca473429726faed4a13f69",
+            "retrieved": "2026-12-02",
+            "triples": 1128
+          },
+          {
+            "iri": "http://www.linkedmodel.org/schema/vaem",
+            "source": "https://www.linkedmodel.org/schema/vaem",
+            "path": "ontology/imports/vaem.rdf",
+            "format": "xml",
+            "sha256": "b2f19510a089aeee23b7773b7f619fe06f05e6e4185f250a0829df1d8d9cf62c",
+            "retrieved": "2026-12-02",
+            "triples": 564
+          },
+          {
+            "iri": "http://www.w3.org/2004/02/skos/core",
+            "source": "https://www.w3.org/2004/02/skos/core",
+            "path": "ontology/imports/skos.rdf",
+            "format": "xml",
+            "sha256": "e79633b8d0564816cee8a99f5c9acf9a0e6fc7257c7209acd684ecad53a89dd6",
+            "retrieved": "2026-12-02",
+            "triples": 252
+          }
+        ],
+        "javaRunnerSha256": "355fb1c1b9fe2109170a962b2db10df50d329f4b05faf31c62ed6086e01ce0f7",
+        "severityCounts": {
+          "information": 0,
+          "warnings": 0,
+          "violations": 0
+        }
+      }
+    }
+  },
+  {
+    "id": "preset-vav",
+    "class": "http://data.ashrae.org/standard223#SingleDuctTerminal",
+    "operations": [
+      {
+        "op": "new"
+      },
+      {
+        "op": "preset",
+        "class": "https://brickschema.org/schema/Brick#VAV",
+        "point": null
+      }
+    ],
+    "projectSha256": "3974611dff11a221648597d826a0b8bc6b59c9d10ff7656330b492cee9ca3b07",
+    "assertedSha256": "2a34e0d41d820196d4435503c87256c5634bc83097eab5494de39faf42a1bf7b",
+    "nativeClosureEquivalent": true,
+    "results": {
+      "topbraid": {
+        "validator": "TopBraid SHACL",
+        "version": "1.4.4",
+        "dataSha256": "2a34e0d41d820196d4435503c87256c5634bc83097eab5494de39faf42a1bf7b",
+        "globalSchedule": true,
+        "passAdditions": [
+          12,
+          4,
+          0
+        ],
+        "inferredTriples": 16,
+        "validationRun": true,
+        "conforms": false,
+        "reportResults": 1,
+        "elapsedSeconds": 3.333841208,
+        "severityCounts": {
+          "information": 0,
+          "warnings": 1,
+          "violations": 0
+        }
+      },
+      "jena": {
+        "validator": "Apache Jena SHACL",
+        "version": "5.2.0",
+        "scope": "All pinned constraints over model entry terms; AF delta supplied independently",
+        "independentAfExecutionClaimed": false,
+        "owlClassTargetMetadata": false,
+        "targetShapeCount": 878,
+        "shapeCount": 2395,
+        "sourceTriples": 141904,
+        "assertedTriples": 36,
+        "inferredTriples": 16,
+        "entryTerms": 28,
+        "conforms": false,
+        "reportResults": 1,
+        "elapsedSeconds": 2.830033958,
+        "dataSha256": "2a34e0d41d820196d4435503c87256c5634bc83097eab5494de39faf42a1bf7b",
+        "inferredSha256": "9441623ccf41d02d69ae977c35c6de8ebe34e9cd7ffd1d178bb5a25fb40210ce",
+        "inferenceProvider": {
+          "validator": "TopBraid SHACL",
+          "version": "1.4.4"
+        },
+        "shapeProfile": "s223",
+        "allSeverities": true,
+        "shapeFiles": [
+          {
+            "path": "ontology/223p.ttl",
+            "sha256": "08f80bd6e15052f28cdfd354bdf46ff96e5e1afdba36a4dbed5186fc1ea51c41"
+          },
+          {
+            "iri": "http://qudt.org/3.4.0/shacl/qudt-all",
+            "source": "https://qudt.org/3.4.0/shacl/qudt-all",
+            "path": "ontology/imports/qudt-all-3.4.0.ttl",
+            "sha256": "fc7ab1041a382e18fccdda7a99bd2c2a5a3d27e2aaa407561d68c3cf089b562c",
+            "retrieved": "2026-12-02",
+            "triples": 131169
+          },
+          {
+            "iri": "http://www.w3.org/ns/shacl#",
+            "source": "https://www.w3.org/ns/shacl.ttl",
+            "path": "ontology/imports/shacl-2017.ttl",
+            "sha256": "0e5d8aea0eab98a072d4a02faaee1ee914ec99eab2ca473429726faed4a13f69",
+            "retrieved": "2026-12-02",
+            "triples": 1128
+          },
+          {
+            "iri": "http://www.linkedmodel.org/schema/vaem",
+            "source": "https://www.linkedmodel.org/schema/vaem",
+            "path": "ontology/imports/vaem.rdf",
+            "format": "xml",
+            "sha256": "b2f19510a089aeee23b7773b7f619fe06f05e6e4185f250a0829df1d8d9cf62c",
+            "retrieved": "2026-12-02",
+            "triples": 564
+          },
+          {
+            "iri": "http://www.w3.org/2004/02/skos/core",
+            "source": "https://www.w3.org/2004/02/skos/core",
+            "path": "ontology/imports/skos.rdf",
+            "format": "xml",
+            "sha256": "e79633b8d0564816cee8a99f5c9acf9a0e6fc7257c7209acd684ecad53a89dd6",
+            "retrieved": "2026-12-02",
+            "triples": 252
+          }
+        ],
+        "javaRunnerSha256": "355fb1c1b9fe2109170a962b2db10df50d329f4b05faf31c62ed6086e01ce0f7",
+        "severityCounts": {
+          "information": 0,
+          "warnings": 1,
+          "violations": 0
+        }
+      }
+    }
+  },
+  {
+    "id": "preset-fan-coil-cooling",
+    "class": "http://data.ashrae.org/standard223#FanCoilUnit",
+    "operations": [
+      {
+        "op": "new"
+      },
+      {
+        "op": "preset",
+        "thermalMode": "cooling",
+        "class": "https://brickschema.org/schema/Brick#Fan_Coil_Unit",
+        "point": null
+      }
+    ],
+    "projectSha256": "41d20df1c35d16ad84e904d699b1fcff747a577608842bf8e8c894877de99a7d",
+    "assertedSha256": "1766ed63ae61f8b702355461ef2ee47f163209f724a784f187ddc6b3b8393955",
+    "nativeClosureEquivalent": true,
+    "results": {
+      "topbraid": {
+        "validator": "TopBraid SHACL",
+        "version": "1.4.4",
+        "dataSha256": "1766ed63ae61f8b702355461ef2ee47f163209f724a784f187ddc6b3b8393955",
+        "globalSchedule": true,
+        "passAdditions": [
+          36,
+          16,
+          4,
+          0
+        ],
+        "inferredTriples": 56,
+        "validationRun": true,
+        "conforms": false,
+        "reportResults": 1,
+        "elapsedSeconds": 2.825359667,
+        "severityCounts": {
+          "information": 0,
+          "warnings": 1,
+          "violations": 0
+        }
+      },
+      "jena": {
+        "validator": "Apache Jena SHACL",
+        "version": "5.2.0",
+        "scope": "All pinned constraints over model entry terms; AF delta supplied independently",
+        "independentAfExecutionClaimed": false,
+        "owlClassTargetMetadata": false,
+        "targetShapeCount": 878,
+        "shapeCount": 2395,
+        "sourceTriples": 141904,
+        "assertedTriples": 74,
+        "inferredTriples": 56,
+        "entryTerms": 50,
+        "conforms": false,
+        "reportResults": 1,
+        "elapsedSeconds": 2.109620708,
+        "dataSha256": "1766ed63ae61f8b702355461ef2ee47f163209f724a784f187ddc6b3b8393955",
+        "inferredSha256": "d9953f30ed13f5f0fb4d84d38503c5f0b3d9db38474c237e0b630f694a1d9df6",
+        "inferenceProvider": {
+          "validator": "TopBraid SHACL",
+          "version": "1.4.4"
+        },
+        "shapeProfile": "s223",
+        "allSeverities": true,
+        "shapeFiles": [
+          {
+            "path": "ontology/223p.ttl",
+            "sha256": "08f80bd6e15052f28cdfd354bdf46ff96e5e1afdba36a4dbed5186fc1ea51c41"
+          },
+          {
+            "iri": "http://qudt.org/3.4.0/shacl/qudt-all",
+            "source": "https://qudt.org/3.4.0/shacl/qudt-all",
+            "path": "ontology/imports/qudt-all-3.4.0.ttl",
+            "sha256": "fc7ab1041a382e18fccdda7a99bd2c2a5a3d27e2aaa407561d68c3cf089b562c",
+            "retrieved": "2026-12-02",
+            "triples": 131169
+          },
+          {
+            "iri": "http://www.w3.org/ns/shacl#",
+            "source": "https://www.w3.org/ns/shacl.ttl",
+            "path": "ontology/imports/shacl-2017.ttl",
+            "sha256": "0e5d8aea0eab98a072d4a02faaee1ee914ec99eab2ca473429726faed4a13f69",
+            "retrieved": "2026-12-02",
+            "triples": 1128
+          },
+          {
+            "iri": "http://www.linkedmodel.org/schema/vaem",
+            "source": "https://www.linkedmodel.org/schema/vaem",
+            "path": "ontology/imports/vaem.rdf",
+            "format": "xml",
+            "sha256": "b2f19510a089aeee23b7773b7f619fe06f05e6e4185f250a0829df1d8d9cf62c",
+            "retrieved": "2026-12-02",
+            "triples": 564
+          },
+          {
+            "iri": "http://www.w3.org/2004/02/skos/core",
+            "source": "https://www.w3.org/2004/02/skos/core",
+            "path": "ontology/imports/skos.rdf",
+            "format": "xml",
+            "sha256": "e79633b8d0564816cee8a99f5c9acf9a0e6fc7257c7209acd684ecad53a89dd6",
+            "retrieved": "2026-12-02",
+            "triples": 252
+          }
+        ],
+        "javaRunnerSha256": "355fb1c1b9fe2109170a962b2db10df50d329f4b05faf31c62ed6086e01ce0f7",
+        "severityCounts": {
+          "information": 0,
+          "warnings": 1,
+          "violations": 0
+        }
+      }
+    }
+  },
+  {
+    "id": "preset-fan-coil-heating",
+    "class": "http://data.ashrae.org/standard223#FanCoilUnit",
+    "operations": [
+      {
+        "op": "new"
+      },
+      {
+        "op": "preset",
+        "thermalMode": "heating",
+        "class": "https://brickschema.org/schema/Brick#Fan_Coil_Unit",
+        "point": null
+      }
+    ],
+    "projectSha256": "b14723f8a624966858d1b249458cae8e69e0869927a497ed7e2b6103f82a314d",
+    "assertedSha256": "ea3f106a6eb88b85da06a8d61e3adbc88a96345aef4764d7864ba92749aecfbb",
+    "nativeClosureEquivalent": true,
+    "results": {
+      "topbraid": {
+        "validator": "TopBraid SHACL",
+        "version": "1.4.4",
+        "dataSha256": "ea3f106a6eb88b85da06a8d61e3adbc88a96345aef4764d7864ba92749aecfbb",
+        "globalSchedule": true,
+        "passAdditions": [
+          36,
+          16,
+          4,
+          0
+        ],
+        "inferredTriples": 56,
+        "validationRun": true,
+        "conforms": false,
+        "reportResults": 1,
+        "elapsedSeconds": 2.944021167,
+        "severityCounts": {
+          "information": 0,
+          "warnings": 1,
+          "violations": 0
+        }
+      },
+      "jena": {
+        "validator": "Apache Jena SHACL",
+        "version": "5.2.0",
+        "scope": "All pinned constraints over model entry terms; AF delta supplied independently",
+        "independentAfExecutionClaimed": false,
+        "owlClassTargetMetadata": false,
+        "targetShapeCount": 878,
+        "shapeCount": 2395,
+        "sourceTriples": 141904,
+        "assertedTriples": 74,
+        "inferredTriples": 56,
+        "entryTerms": 50,
+        "conforms": false,
+        "reportResults": 1,
+        "elapsedSeconds": 2.462903708,
+        "dataSha256": "ea3f106a6eb88b85da06a8d61e3adbc88a96345aef4764d7864ba92749aecfbb",
+        "inferredSha256": "d9953f30ed13f5f0fb4d84d38503c5f0b3d9db38474c237e0b630f694a1d9df6",
+        "inferenceProvider": {
+          "validator": "TopBraid SHACL",
+          "version": "1.4.4"
+        },
+        "shapeProfile": "s223",
+        "allSeverities": true,
+        "shapeFiles": [
+          {
+            "path": "ontology/223p.ttl",
+            "sha256": "08f80bd6e15052f28cdfd354bdf46ff96e5e1afdba36a4dbed5186fc1ea51c41"
+          },
+          {
+            "iri": "http://qudt.org/3.4.0/shacl/qudt-all",
+            "source": "https://qudt.org/3.4.0/shacl/qudt-all",
+            "path": "ontology/imports/qudt-all-3.4.0.ttl",
+            "sha256": "fc7ab1041a382e18fccdda7a99bd2c2a5a3d27e2aaa407561d68c3cf089b562c",
+            "retrieved": "2026-12-02",
+            "triples": 131169
+          },
+          {
+            "iri": "http://www.w3.org/ns/shacl#",
+            "source": "https://www.w3.org/ns/shacl.ttl",
+            "path": "ontology/imports/shacl-2017.ttl",
+            "sha256": "0e5d8aea0eab98a072d4a02faaee1ee914ec99eab2ca473429726faed4a13f69",
+            "retrieved": "2026-12-02",
+            "triples": 1128
+          },
+          {
+            "iri": "http://www.linkedmodel.org/schema/vaem",
+            "source": "https://www.linkedmodel.org/schema/vaem",
+            "path": "ontology/imports/vaem.rdf",
+            "format": "xml",
+            "sha256": "b2f19510a089aeee23b7773b7f619fe06f05e6e4185f250a0829df1d8d9cf62c",
+            "retrieved": "2026-12-02",
+            "triples": 564
+          },
+          {
+            "iri": "http://www.w3.org/2004/02/skos/core",
+            "source": "https://www.w3.org/2004/02/skos/core",
+            "path": "ontology/imports/skos.rdf",
+            "format": "xml",
+            "sha256": "e79633b8d0564816cee8a99f5c9acf9a0e6fc7257c7209acd684ecad53a89dd6",
+            "retrieved": "2026-12-02",
+            "triples": 252
+          }
+        ],
+        "javaRunnerSha256": "355fb1c1b9fe2109170a962b2db10df50d329f4b05faf31c62ed6086e01ce0f7",
+        "severityCounts": {
+          "information": 0,
+          "warnings": 1,
+          "violations": 0
+        }
+      }
+    }
+  }
+]

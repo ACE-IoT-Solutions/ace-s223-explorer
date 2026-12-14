@@ -1,0 +1,52 @@
+{
+  "schema": "pid-project-v1",
+  "project": {
+    "id": "untitled",
+    "name": "Untitled project"
+  },
+  "equipment": [
+    {
+      "roles": [],
+      "id": "equipment-air-heat-exchanger",
+      "template": "air-heat-exchanger",
+      "name": "AirHeatExchanger",
+      "layout": {
+        "x": 40.0,
+        "y": 80.0
+      },
+      "brickContainer": null,
+      "ports": [
+        {
+          "pairedWith": "air-1-out",
+          "id": "air-1-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "pairedWith": "air-1-in",
+          "id": "air-1-out",
+          "medium": "air",
+          "role": "outlet"
+        },
+        {
+          "pairedWith": "air-2-out",
+          "id": "air-2-in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "pairedWith": "air-2-in",
+          "id": "air-2-out",
+          "medium": "air",
+          "role": "outlet"
+        }
+      ]
+    }
+  ],
+  "connections": [],
+  "zones": [],
+  "properties": [],
+  "sensors": [],
+  "functionBlocks": [],
+  "brickContainers": []
+}

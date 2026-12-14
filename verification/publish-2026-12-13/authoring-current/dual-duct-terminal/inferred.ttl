@@ -1,0 +1,27 @@
+<urn:pid:untitled:port:equipment-dual-duct-terminal:hot-air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment dual duct terminal:hot air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-dual-duct-terminal>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-dual-duct-terminal> .
+
+<urn:pid:untitled:port:equipment-dual-duct-terminal:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment dual duct terminal:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-dual-duct-terminal>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-dual-duct-terminal> .
+
+<urn:pid:untitled:entity:equipment-dual-duct-terminal>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:port:equipment-dual-duct-terminal:hot-air-in> , <urn:pid:untitled:port:equipment-dual-duct-terminal:air-out> , <urn:pid:untitled:port:equipment-dual-duct-terminal:cold-air-in> .
+
+<urn:pid:untitled:port:equipment-dual-duct-terminal:cold-air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment dual duct terminal:cold air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-dual-duct-terminal>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-dual-duct-terminal> .

@@ -1,0 +1,13 @@
+<urn:pid:untitled:entity:equipment-chilled-beam> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:untitled:port:equipment-chilled-beam:air-bidirectional-1> , <urn:pid:untitled:port:equipment-chilled-beam:water-inlet-1> , <urn:pid:untitled:port:equipment-chilled-beam:water-outlet-1> ;
+	<http://data.ashrae.org/standard223#hasRole> <http://data.ashrae.org/standard223#Role-Cooling> ;
+	a <http://data.ashrae.org/standard223#ChilledBeam> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "ChilledBeam" .
+<urn:pid:untitled:port:equipment-chilled-beam:air-bidirectional-1> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;
+	a <http://data.ashrae.org/standard223#BidirectionalConnectionPoint> , <http://data.ashrae.org/standard223#ConnectionPoint> .
+<urn:pid:untitled:port:equipment-chilled-beam:water-inlet-1> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Water> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:untitled:port:equipment-chilled-beam:water-outlet-1> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Water> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .
+<urn:pid:untitled:system> <http://data.ashrae.org/standard223#hasMember> <urn:pid:untitled:entity:equipment-chilled-beam> ;
+	a <http://data.ashrae.org/standard223#System> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Untitled project" .

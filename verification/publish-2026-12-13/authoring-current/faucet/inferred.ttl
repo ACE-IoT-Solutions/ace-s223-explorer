@@ -1,0 +1,19 @@
+<urn:pid:untitled:entity:equipment-faucet>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:port:equipment-faucet:water-outlet-1> , <urn:pid:untitled:port:equipment-faucet:water-inlet-1> .
+
+<urn:pid:untitled:port:equipment-faucet:water-outlet-1>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment faucet:water outlet 1";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-faucet>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-faucet> .
+
+<urn:pid:untitled:port:equipment-faucet:water-inlet-1>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment faucet:water inlet 1";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-faucet>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-faucet> .

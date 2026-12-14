@@ -1,0 +1,37 @@
+<urn:pid:untitled:entity:equipment-air-heat-exchanger>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:port:equipment-air-heat-exchanger:air-1-in> , <urn:pid:untitled:port:equipment-air-heat-exchanger:air-2-in> , <urn:pid:untitled:port:equipment-air-heat-exchanger:air-2-out> , <urn:pid:untitled:port:equipment-air-heat-exchanger:air-1-out>;
+        <http://data.ashrae.org/standard223#hasRole>
+                <http://data.ashrae.org/standard223#Role-HeatTransfer> .
+
+<urn:pid:untitled:port:equipment-air-heat-exchanger:air-1-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment air heat exchanger:air 1 in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-air-heat-exchanger>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-air-heat-exchanger> .
+
+<urn:pid:untitled:port:equipment-air-heat-exchanger:air-2-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment air heat exchanger:air 2 out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-air-heat-exchanger>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-air-heat-exchanger> .
+
+<urn:pid:untitled:port:equipment-air-heat-exchanger:air-2-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment air heat exchanger:air 2 in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-air-heat-exchanger>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-air-heat-exchanger> .
+
+<urn:pid:untitled:port:equipment-air-heat-exchanger:air-1-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment air heat exchanger:air 1 out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-air-heat-exchanger>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-air-heat-exchanger> .

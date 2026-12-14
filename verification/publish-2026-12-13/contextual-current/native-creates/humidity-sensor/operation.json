@@ -1,0 +1,48 @@
+{
+  "applied": true,
+  "created": {
+    "id": "humidity-sensor-sensor",
+    "kind": "sensor",
+    "owner": null
+  },
+  "createdTargets": [
+    {
+      "id": "humidity-sensor-sensor",
+      "kind": "sensor",
+      "owner": null
+    }
+  ],
+  "diagnostics": [],
+  "exactSeedRecreated": true,
+  "observedPropertyPreserved": "commissioning-humidity-sensor",
+  "removedActionArtifacts": {
+    "equipment": "humidity-sensor",
+    "readingProperty": "humidity-sensor-reading",
+    "sensorDescriptor": "humidity-sensor-sensor"
+  },
+  "request": {
+    "operation": {
+      "kind": "sensor",
+      "op": "create",
+      "options": {
+        "assembly": null,
+        "boundaries": [],
+        "from": null,
+        "id": null,
+        "implementation": null,
+        "location": "zone-air-space",
+        "members": [],
+        "name": "HumiditySensor",
+        "observes": "commissioning-humidity-sensor",
+        "owner": null,
+        "point": {
+          "x": 1800.0,
+          "y": 80.0
+        },
+        "reference": null,
+        "template": "humidity-sensor",
+        "to": null
+      }
+    }
+  }
+}

@@ -30,5 +30,12 @@ broken coil/leakage controls are retained. The bundled historical evidence stays
 byte-identical; [current economizer parity](economizer-simulation/result.json) is a
 separate receipt.
 
+Fresh [creation drafts](authoring-current/result.json) and
+[composite drafts](composite-current/result.json) retain all official Info/Warning
+findings and match the native reports exactly; no structural Violations are
+allowed. These are distinct from the zero-findings completed-model gate.
+[Contextual sensors](contextual-current/result.json) cover all 19 recipes/18 classes
+with zero findings and a rejected duplicate-observer control.
+
 Publication status and hosted verification are recorded separately after GitHub
 Actions completes the required build and independent conformance gates.

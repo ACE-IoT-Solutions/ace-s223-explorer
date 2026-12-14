@@ -1,0 +1,119 @@
+<urn:pid:untitled:port:equipment-fan-coil-unit-cooling:water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment fan coil unit cooling:water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling> .
+
+<urn:pid:untitled:port:equipment-fan-coil-unit-cooling-coil:water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment fan coil unit cooling coil:water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling-coil>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling-coil> .
+
+<urn:pid:untitled:port:equipment-fan-coil-unit-cooling-coil:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment fan coil unit cooling coil:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling-coil-fan> , <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling-coil>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling-coil-fan>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling-coil> .
+
+<urn:pid:untitled:port:equipment-fan-coil-unit-cooling-fan:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment fan coil unit cooling fan:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling-fan>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling-fan> .
+
+<urn:pid:untitled:port:equipment-fan-coil-unit-cooling-coil:water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment fan coil unit cooling coil:water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling-coil>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling-coil> .
+
+<urn:pid:untitled:port:equipment-fan-coil-unit-cooling:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment fan coil unit cooling:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling> .
+
+<urn:pid:untitled:entity:equipment-fan-coil-unit-cooling-coil-fan>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:entity:equipment fan coil unit cooling coil fan";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:port:equipment-fan-coil-unit-cooling-coil:air-out> , <urn:pid:untitled:port:equipment-fan-coil-unit-cooling-fan:air-in>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling-coil>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling-fan> .
+
+<urn:pid:untitled:entity:equipment-fan-coil-unit-cooling-coil>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:port:equipment-fan-coil-unit-cooling-coil:air-in> , <urn:pid:untitled:port:equipment-fan-coil-unit-cooling-coil:air-out> , <urn:pid:untitled:port:equipment-fan-coil-unit-cooling-coil:water-out> , <urn:pid:untitled:port:equipment-fan-coil-unit-cooling-coil:water-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling-fan>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling-coil-fan>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling-fan>;
+        <http://data.ashrae.org/standard223#hasRole>
+                <http://data.ashrae.org/standard223#Role-HeatTransfer> .
+
+<urn:pid:untitled:entity:equipment-fan-coil-unit-cooling-fan>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:port:equipment-fan-coil-unit-cooling-fan:air-out> , <urn:pid:untitled:port:equipment-fan-coil-unit-cooling-fan:air-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling-coil>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling-coil>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling-coil-fan> .
+
+<urn:pid:untitled:port:equipment-fan-coil-unit-cooling-coil:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment fan coil unit cooling coil:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling-coil>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling-coil> .
+
+<urn:pid:untitled:port:equipment-fan-coil-unit-cooling:water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment fan coil unit cooling:water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling> .
+
+<urn:pid:untitled:port:equipment-fan-coil-unit-cooling:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment fan coil unit cooling:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling> .
+
+<urn:pid:untitled:port:equipment-fan-coil-unit-cooling-fan:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment fan coil unit cooling fan:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling-fan> , <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling-coil-fan>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling-coil-fan>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-fan-coil-unit-cooling-fan> .
+
+<urn:pid:untitled:entity:equipment-fan-coil-unit-cooling>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:port:equipment-fan-coil-unit-cooling:air-in> , <urn:pid:untitled:port:equipment-fan-coil-unit-cooling:water-out> , <urn:pid:untitled:port:equipment-fan-coil-unit-cooling:water-in> , <urn:pid:untitled:port:equipment-fan-coil-unit-cooling:air-out> .

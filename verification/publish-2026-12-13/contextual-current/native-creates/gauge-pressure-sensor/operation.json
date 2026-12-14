@@ -1,0 +1,48 @@
+{
+  "applied": true,
+  "created": {
+    "id": "gauge-pressure-sensor-sensor",
+    "kind": "sensor",
+    "owner": null
+  },
+  "createdTargets": [
+    {
+      "id": "gauge-pressure-sensor-sensor",
+      "kind": "sensor",
+      "owner": null
+    }
+  ],
+  "diagnostics": [],
+  "exactSeedRecreated": true,
+  "observedPropertyPreserved": "commissioning-gauge-pressure-sensor",
+  "removedActionArtifacts": {
+    "equipment": "gauge-pressure-sensor",
+    "readingProperty": "gauge-pressure-sensor-reading",
+    "sensorDescriptor": "gauge-pressure-sensor-sensor"
+  },
+  "request": {
+    "operation": {
+      "kind": "sensor",
+      "op": "create",
+      "options": {
+        "assembly": null,
+        "boundaries": [],
+        "from": null,
+        "id": null,
+        "implementation": null,
+        "location": "ahu:supply-air-out",
+        "members": [],
+        "name": "GaugePressureSensor",
+        "observes": "commissioning-gauge-pressure-sensor",
+        "owner": null,
+        "point": {
+          "x": 1800.0,
+          "y": 80.0
+        },
+        "reference": null,
+        "template": "gauge-pressure-sensor",
+        "to": null
+      }
+    }
+  }
+}

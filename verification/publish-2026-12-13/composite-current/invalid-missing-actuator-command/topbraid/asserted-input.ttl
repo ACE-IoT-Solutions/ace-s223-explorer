@@ -1,0 +1,34 @@
+@prefix ns1: <http://data.ashrae.org/standard223#> .
+@prefix ns2: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<urn:pid:untitled:system> a ns1:System ;
+    rdfs:label "Untitled project" ;
+    ns1:hasMember <urn:pid:untitled:entity:physical-valve>,
+        <urn:pid:untitled:entity:physical-valve-actuator> .
+
+<urn:pid:untitled:entity:physical-valve-actuator> a ns1:Actuator ;
+    rdfs:label "physical-valve actuator" ;
+    ns1:actuates <urn:pid:untitled:entity:physical-valve> ;
+    ns1:hasProperty <urn:pid:untitled:entity:physical-valve-actuator-command> .
+
+<urn:pid:untitled:entity:physical-valve-actuator-command> a ns1:Property,
+        ns1:QuantifiableActuatableProperty,
+        ns1:QuantifiableProperty ;
+    rdfs:label "Modulating ratio command" ;
+    ns2:hasQuantityKind <http://qudt.org/vocab/quantitykind/DimensionlessRatio> ;
+    ns2:hasUnit <http://qudt.org/vocab/unit/UNITLESS> .
+
+<urn:pid:untitled:port:physical-valve:water-in> a ns1:ConnectionPoint,
+        ns1:InletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Water .
+
+<urn:pid:untitled:port:physical-valve:water-out> a ns1:ConnectionPoint,
+        ns1:OutletConnectionPoint ;
+    ns1:hasMedium ns1:Fluid-Water .
+
+<urn:pid:untitled:entity:physical-valve> a ns1:TwoWayValve ;
+    rdfs:label "TwoWayValve" ;
+    ns1:hasConnectionPoint <urn:pid:untitled:port:physical-valve:water-in>,
+        <urn:pid:untitled:port:physical-valve:water-out> .
+

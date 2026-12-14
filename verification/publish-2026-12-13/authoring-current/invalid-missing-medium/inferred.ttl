@@ -1,0 +1,43 @@
+<urn:pid:untitled:port:equipment-air-handling-unit:outdoor-air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment air handling unit:outdoor air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-air-handling-unit>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-air-handling-unit> .
+
+<urn:pid:untitled:port:equipment-air-handling-unit:return-air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment air handling unit:return air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-air-handling-unit>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-air-handling-unit> .
+
+<urn:pid:untitled:port:equipment-air-handling-unit:chilled-water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment air handling unit:chilled water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-air-handling-unit>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-air-handling-unit> .
+
+<urn:pid:untitled:port:equipment-air-handling-unit:supply-air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment air handling unit:supply air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-air-handling-unit>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-air-handling-unit> .
+
+<urn:pid:untitled:entity:equipment-air-handling-unit>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:port:equipment-air-handling-unit:supply-air-out> , <urn:pid:untitled:port:equipment-air-handling-unit:return-air-in> , <urn:pid:untitled:port:equipment-air-handling-unit:chilled-water-in> , <urn:pid:untitled:port:equipment-air-handling-unit:outdoor-air-in> , <urn:pid:untitled:port:equipment-air-handling-unit:chilled-water-out> .
+
+<urn:pid:untitled:port:equipment-air-handling-unit:chilled-water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:untitled:port:equipment air handling unit:chilled water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:untitled:entity:equipment-air-handling-unit>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:untitled:entity:equipment-air-handling-unit> .

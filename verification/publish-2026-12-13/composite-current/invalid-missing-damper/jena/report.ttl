@@ -1,0 +1,34 @@
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:   <http://www.w3.org/ns/shacl#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  <urn:pid:untitled:port:equipment-vav-terminal-damper:air-out>;
+                 sh:resultMessage              "s223: <urn:pid:untitled:entity:equipment-vav-terminal> should contain <urn:pid:untitled:entity:equipment-vav-terminal-damper> because `ConnectionPoint` <urn:pid:untitled:port:equipment-vav-terminal-damper:air-out> has a `mapsTo` relation.";
+                 sh:resultPath                 <http://data.ashrae.org/standard223#mapsTo>;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:SPARQLConstraintComponent;
+                 sh:sourceShape                _:b0;
+                 sh:value                      <urn:pid:untitled:port:equipment-vav-terminal:air-out>
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  <urn:pid:untitled:port:equipment-vav-terminal-damper:air-in>;
+                 sh:resultMessage              "s223: <urn:pid:untitled:entity:equipment-vav-terminal> should contain <urn:pid:untitled:entity:equipment-vav-terminal-damper> because `ConnectionPoint` <urn:pid:untitled:port:equipment-vav-terminal-damper:air-in> has a `mapsTo` relation.";
+                 sh:resultPath                 <http://data.ashrae.org/standard223#mapsTo>;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:SPARQLConstraintComponent;
+                 sh:sourceShape                _:b0;
+                 sh:value                      <urn:pid:untitled:port:equipment-vav-terminal:air-in>
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  <urn:pid:untitled:entity:equipment-vav-terminal>;
+                 sh:resultMessage              "s223: A `SingleDuctTerminal` shall contain at least one `Damper`.";
+                 sh:resultPath                 <http://data.ashrae.org/standard223#contains>;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:QualifiedMinCountConstraintComponent;
+                 sh:sourceShape                [] 
+               ]
+] .

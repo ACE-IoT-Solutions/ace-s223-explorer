@@ -1,0 +1,10 @@
+<urn:pid:untitled:entity:equipment-ice-maker> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:untitled:port:equipment-ice-maker:electricity-inlet-1> , <urn:pid:untitled:port:equipment-ice-maker:water-inlet-1> ;
+	a <http://data.ashrae.org/standard223#IceMaker> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "IceMaker" .
+<urn:pid:untitled:port:equipment-ice-maker:electricity-inlet-1> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Constituent-Electricity> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:untitled:port:equipment-ice-maker:water-inlet-1> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Water> ;
+	a <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .
+<urn:pid:untitled:system> <http://data.ashrae.org/standard223#hasMember> <urn:pid:untitled:entity:equipment-ice-maker> ;
+	a <http://data.ashrae.org/standard223#System> ;
+	<http://www.w3.org/2000/01/rdf-schema#label> "Untitled project" .
