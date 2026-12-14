@@ -5,6 +5,9 @@ import hashlib
 from pathlib import Path
 import shutil
 import tempfile
+import time
+import urllib.error
+import urllib.parse
 import urllib.request
 import zipfile
 
@@ -27,8 +30,27 @@ def pinned_download(pin, target):
             with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as stream:
                 temporary = Path(stream.name)
                 try:
-                    with urllib.request.urlopen(pin['source'], timeout=60) as response:
-                        shutil.copyfileobj(response, stream)
+                    source = pin['source']
+                    locations = [source]
+                    parsed = urllib.parse.urlsplit(source)
+                    mirrors = {'repo.maven.apache.org': 'repo1.maven.org',
+                               'repo1.maven.org': 'repo.maven.apache.org'}
+                    if parsed.scheme == 'https' and parsed.netloc in mirrors:
+                        locations.append(urllib.parse.urlunsplit(parsed._replace(netloc=mirrors[parsed.netloc])))
+                    for attempt in range(6):
+                        stream.seek(0)
+                        stream.truncate()
+                        try:
+                            with urllib.request.urlopen(locations[attempt % len(locations)], timeout=60) as response:
+                                shutil.copyfileobj(response, stream)
+                            break
+                        except (urllib.error.URLError, TimeoutError) as error:
+                            retryable = (not isinstance(error, urllib.error.HTTPError)
+                                         or error.code in {408, 429, 500, 502, 503, 504}
+                                         or (error.code == 404 and len(locations) > 1))
+                            if not retryable or attempt == 5:
+                                raise
+                            time.sleep(min(2 ** attempt, 8))
                     stream.close()
                     if hashlib.sha256(temporary.read_bytes()).hexdigest() != pin['sha256']:
                         raise ValueError('External tool archive checksum mismatch')

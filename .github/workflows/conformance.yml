@@ -39,6 +39,11 @@ jobs:
         run: python3 scripts/fetch-conformance-tools.py
       - name: Build actual generator and published CXF validation adapter
         run: cargo build --release --locked -p s223-cli -p s223-cdl -p pid-model --bins
+      - name: Restore checksum-verified oracle archives
+        uses: actions/cache@v4
+        with:
+          path: target/reference-tools
+          key: oracle-tools-${{ runner.os }}-${{ hashFiles('verification/topbraid-toolchain.json', 'verification/followups/toolchain.json') }}
       - name: Validate each actual native authoring recipe independently
         if: matrix.shard == 1
         run: python3 scripts/check-authoring-conformance.py

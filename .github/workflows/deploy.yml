@@ -53,6 +53,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Restore checksum-verified oracle archives
+        uses: actions/cache@v4
+        with:
+          path: target/reference-tools
+          key: oracle-tools-${{ runner.os }}-${{ hashFiles('verification/topbraid-toolchain.json', 'verification/followups/toolchain.json') }}
       - name: Compare complete current and published-model inference and SHACL findings
         run: |
           python3 -m pip install jsonschema==4.26.0 rdflib==7.6.0 pyoxigraph==0.5.13 pymoca==0.9.3

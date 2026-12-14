@@ -66,3 +66,50 @@ class OracleCacheTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'checksum mismatch'):
             pinned_distribution(pin, self.root / 'cache')
         self.assertFalse(list((self.root / 'cache').glob('topbraid-*')))
+
+class DownloadRetryTests(unittest.TestCase):
+    def test_maven_rate_limit_uses_same_digest_verified_mirror(self):
+        import io
+        import urllib.error
+        from unittest.mock import patch
+        from oracle_tools import pinned_download
+        body = b'complete pinned bytes'
+        pin = {'source': 'https://repo.maven.apache.org/maven2/example/tool.zip',
+               'sha256': hashlib.sha256(body).hexdigest()}
+        calls = []
+        def fetch(url, **kwargs):
+            calls.append(url)
+            if len(calls) == 1:
+                raise urllib.error.HTTPError(url, 429, 'Too Many Requests', {}, None)
+            return io.BytesIO(body)
+        with tempfile.TemporaryDirectory() as folder, patch('oracle_tools.urllib.request.urlopen', side_effect=fetch), patch('oracle_tools.time.sleep'):
+            target = pinned_download(pin, Path(folder)/'tool.zip')
+            self.assertEqual(target.read_bytes(), body)
+            self.assertEqual(calls, [pin['source'], pin['source'].replace('repo.maven.apache.org', 'repo1.maven.org')])
+
+    def test_checksum_mismatch_never_falls_back_or_publishes(self):
+        import io
+        from unittest.mock import patch
+        from oracle_tools import pinned_download
+        pin = {'source': 'https://repo.maven.apache.org/maven2/example/tool.zip',
+               'sha256': hashlib.sha256(b'expected').hexdigest()}
+        with tempfile.TemporaryDirectory() as folder, patch('oracle_tools.urllib.request.urlopen', return_value=io.BytesIO(b'tampered')) as fetch:
+            target = Path(folder)/'tool.zip'
+            with self.assertRaisesRegex(ValueError, 'checksum mismatch'):
+                pinned_download(pin, target)
+            self.assertFalse(target.exists())
+            self.assertEqual(fetch.call_count, 1)
+
+    def test_retry_count_is_bounded_and_partial_file_is_removed(self):
+        import urllib.error
+        from unittest.mock import patch
+        from oracle_tools import pinned_download
+        pin = {'source': 'https://repo.maven.apache.org/maven2/example/tool.zip',
+               'sha256': hashlib.sha256(b'expected').hexdigest()}
+        with tempfile.TemporaryDirectory() as folder, patch('oracle_tools.urllib.request.urlopen', side_effect=urllib.error.URLError('unavailable')) as fetch, patch('oracle_tools.time.sleep'):
+            target = Path(folder)/'tool.zip'
+            with self.assertRaises(urllib.error.URLError):
+                pinned_download(pin, target)
+            self.assertEqual(fetch.call_count, 6)
+            self.assertFalse(target.exists())
+            self.assertEqual([p.name for p in Path(folder).iterdir()], ['tool.zip.lock'])
