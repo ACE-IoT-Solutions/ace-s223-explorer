@@ -10,7 +10,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]
+        include:
+          - { phase: models, shard: 1 }
+          - { phase: models, shard: 2 }
+          - { phase: models, shard: 3 }
+          - { phase: authoring, shard: 4 }
+          - { phase: physical, shard: 5 }
     steps:
       - uses: actions/checkout@v4
       - name: Verify clean-checkout oracle inputs
@@ -27,6 +32,7 @@ jobs:
           distribution: temurin
           java-version: '17'
       - name: Install pinned OpenModelica compiler
+        if: matrix.phase != 'authoring'
         uses: OpenModelica/setup-openmodelica@a7cd5d2f28118944f412b5cb99e936b9210ad21b # Linux 1.27.1 catalog, upstream #503
         with:
           version: '1.27.1'
@@ -36,6 +42,7 @@ jobs:
       - name: Verify pinned sensor compatibility metadata
         run: python3 scripts/generate-sensor-constraints.py --check
       - name: Fetch checksum-pinned Buildings and Modelica libraries
+        if: matrix.phase != 'authoring'
         run: python3 scripts/fetch-conformance-tools.py
       - name: Build actual generator and published CXF validation adapter
         run: cargo build --release --locked -p s223-cli -p s223-cdl -p pid-model --bins
@@ -45,14 +52,15 @@ jobs:
           path: target/reference-tools
           key: oracle-tools-${{ runner.os }}-${{ hashFiles('verification/topbraid-toolchain.json', 'verification/followups/toolchain.json') }}
       - name: Validate each actual native authoring recipe independently
-        if: matrix.shard == 1
+        if: matrix.phase == 'authoring'
         run: python3 scripts/check-authoring-conformance.py
       - name: Validate freshly authored contextual sensors and composite equipment
-        if: matrix.shard == 1
+        if: matrix.phase == 'authoring'
         run: |
           python3 scripts/check-contextual-sensor-conformance.py --cli target/release/s223-cli --output target/contextual-sensor-conformance
           python3 scripts/check-composite-authoring.py --cli target/release/s223-cli --output target/composite-authoring-conformance
       - name: Validate freshly emitted Brick, CXF and Modelica
+        if: matrix.phase == 'models'
         run: |
           mapfile -t projects < <(python3 scripts/conformance-projects.py --shard ${{ matrix.shard }} --shards 3)
           python3 scripts/check-generated-conformance.py "${projects[@]}"
@@ -62,25 +70,27 @@ jobs:
           matrix = json.load(open('target/generated-conformance/matrix.json'))
           assert sorted(row['project'] for row in matrix) == sorted(expected)
           PY
-      - name: Execute all physical APAR healthy and fault scenarios
-        if: matrix.shard == 1
+      - name: Execute current reviewed physical APAR scenarios
+        if: matrix.phase == 'physical'
         run: |
           cargo test --release --locked -p s223-wasm --lib apar_physical_matrix_tests
           cargo test --release --locked -p s223-wasm --lib apar_instability_tests
-          python3 scripts/record-apar-physical-matrix.py --output target/apar-physical-evidence
+          cargo build --release --locked -p s223-wasm --example closed-loop-apar
+          python3 scripts/check-fourth-closed-loop-faults.py --runner target/release/examples/closed-loop-apar --output target/current-closed-loop
+          python3 scripts/record-current-physical-apar.py --closed-loop target/current-closed-loop --output target/apar-physical-evidence
       - name: Independently validate every physical APAR scenario graph
-        if: matrix.shard == 1
+        if: matrix.phase == 'physical'
         run: python3 scripts/check-physical-apar-oracle.py --cli target/release/s223-cli --report target/apar-physical-evidence/report.json --output target/apar-physical-external
       - name: Independently execute the declared educational physical balances
-        if: matrix.shard == 1
+        if: matrix.phase == 'physical'
         run: |
           python3 -m unittest discover -s scripts/tests -p 'test_independent_physics_identity.py'
           python3 scripts/check-independent-physics.py --cli target/release/s223-cli --output target/independent-physics
       - name: Generate normalized scalar, vector and difference-unit execution witness
-        if: matrix.shard == 1
+        if: matrix.phase == 'physical'
         run: cargo test --release --locked -p s223-cdl unit_boundary_tests::normalized_temperature_boundary_witness_preserves_scalar_array_and_delta_execution --lib
       - name: Execute actual Modelica SI interface and compare normalized native results
-        if: matrix.shard == 1
+        if: matrix.phase == 'physical'
         run: |
           python3 - <<'PY'
           import json, subprocess
@@ -93,7 +103,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: generated-artifact-conformance-${{ matrix.shard }}
+          name: generated-artifact-conformance-${{ matrix.phase }}-${{ matrix.shard }}
           path: |
             target/generated-conformance
             target/authoring-conformance
@@ -102,5 +112,6 @@ jobs:
             target/a21-modelica-unit-witness
             target/modelica-unit-execution
             target/apar-physical-evidence
+            target/current-closed-loop
             target/apar-physical-external
             target/independent-physics

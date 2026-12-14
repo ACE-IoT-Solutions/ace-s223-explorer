@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Replay every archived physical APAR project's S223 graph in pinned external validators.
 
-Identical source projects share a result by content hash; each of the56 physical
-cases is still checked against its archived source and full compressed trace.
+Identical source projects share a result by content hash; every declared physical
+scenario is checked against its archived source and full compressed trace.
+The current18-scenario schema and historical56-case schema retain distinct scopes.
 Jena supplies independent constraints over the recorded TopBraid AF closure.
 """
 import argparse
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -37,10 +39,17 @@ def main():
     if args.report is None and digest(report_path) != selection['reportSha256']:
         raise ValueError('Selected native physical report checksum mismatch')
     report = json.loads(report_path.read_text())
-    expected = {(rule, state) for rule in range(1, 29) for state in ['healthy', 'fault']}
-    actual = {(case['rule'], case['case']) for case in report['cases']}
-    if actual != expected or len(report['cases']) != 56:
-        raise ValueError('Physical report does not cover all56 rule/state pairs')
+    current = report.get('schema') == 'current-physical-apar-v1'
+    if current:
+        fixture = json.loads((ROOT/'verification/fixtures/fourth-closed-loop-cases.json').read_text())['cases']
+        expected = {case['id'] for case in fixture} | {'thermal-healthy', 'thermal-unstable'}
+        if {case['id'] for case in report['cases']} != expected or len(report['cases']) != 18:
+            raise ValueError('Current physical report must cover all16 reviewed scenarios and both thermal cases')
+    else:
+        expected = {(rule, state) for rule in range(1, 29) for state in ['healthy', 'fault']}
+        actual = {(case['rule'], case['case']) for case in report['cases']}
+        if actual != expected or len(report['cases']) != 56:
+            raise ValueError('Historical physical report does not cover all56 rule/state pairs')
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     provenance = {
@@ -53,14 +62,20 @@ def main():
     unique = {}
     matrix = []
     for case in report['cases']:
-        stem = f"rule-{case['rule']:02}-{case['case']}"
+        stem = case['id'] if current else f"rule-{case['rule']:02}-{case['case']}"
         project = report_path.parent / 'projects' / (stem + '.json')
         trace = report_path.parent / case['tracePath']
         source_hash = digest(project)
         if source_hash != case['sourceProjectSha256'] or digest(trace) != case['traceSha256']:
             raise ValueError(f'Archived physical evidence changed: {stem}')
-        if case['selected']['state'] != case['case'] or len(case['allRuleOutcomes']) != 28:
+        if (not current and case['selected']['state'] != case['case']) or len(case['allRuleOutcomes']) != 28:
             raise ValueError(f'Incomplete native outcomes: {stem}')
+        if current:
+            record = json.loads(gzip.decompress(trace.read_bytes()))
+            if record['evaluation']['results'] != case['allRuleOutcomes'] or record['project'] != json.loads(project.read_text()):
+                raise ValueError(f'Physical record/source/outcomes disagree: {stem}')
+            if abs(record['trace']['combinedEnergyBalanceResidualJ']) >= 1e-3:
+                raise ValueError(f'Physical conservation bound failed: {stem}')
         if source_hash not in unique:
             target = output / source_hash
             target.mkdir(exist_ok=True)
@@ -86,7 +101,8 @@ def main():
                                   'assertedSha256': digest(asserted),
                                   'path': str(target.relative_to(output)), 'results': results}
             print(f'{stem}: external validators pass ({len(unique)} unique projects)', flush=True)
-        matrix.append({'rule': case['rule'], 'case': case['case'],
+        identity = {'id': stem} if current else {'rule': case['rule'], 'case': case['case']}
+        matrix.append({**identity,
                        'sourceProjectSha256': source_hash,
                        'oracle': unique[source_hash]['path']})
         (output / 'matrix.json').write_text(json.dumps({'cases': matrix, 'projects': list(unique.values())}, indent=2) + '\n')
@@ -105,7 +121,7 @@ def main():
             raise ValueError('External validator missed invalid Fan negative control')
     summary = {'physicalCases': len(matrix), 'uniqueProjects': len(unique),
                'bothConstraintEnginesConform': True, 'negativeControlRejectedByBoth': True,
-               'independentSecondAFEngine': False}
+               'independentSecondAFEngine': False, 'scenarioSchema': report.get('schema', 'historical56'), 'scope': report.get('scope')}
     (output / 'result.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
 

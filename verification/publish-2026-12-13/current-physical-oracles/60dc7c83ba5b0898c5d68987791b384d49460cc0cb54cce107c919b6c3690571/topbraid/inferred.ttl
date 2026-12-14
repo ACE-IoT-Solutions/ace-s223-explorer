@@ -1,0 +1,708 @@
+<urn:pid:apar-instrumented-ahu:port:heating-pump:water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:heating pump:water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:heating-pump> , <urn:pid:apar-instrumented-ahu:entity:heating-return>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:apar-instrumented-ahu:entity:heating-return>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:heating-pump> .
+
+<urn:pid:apar-instrumented-ahu:entity:c4>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:entity:c4";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:port:coil:air-out> , <urn:pid:apar-instrumented-ahu:port:fan:air-in>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:apar-instrumented-ahu:entity:coil>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:apar-instrumented-ahu:entity:fan> .
+
+<urn:pid:apar-instrumented-ahu:port:ahu:return-air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:ahu:return air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:c11> , <urn:pid:apar-instrumented-ahu:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c11>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:ahu> .
+
+<urn:pid:apar-instrumented-ahu:port:heating-pump:water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:heating pump:water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:heating-pump> , <urn:pid:apar-instrumented-ahu:entity:heating-supply>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:apar-instrumented-ahu:entity:heating-supply>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:heating-pump> .
+
+<urn:pid:apar-instrumented-ahu:port:chw-pump:water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:chw pump:water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:c8> , <urn:pid:apar-instrumented-ahu:entity:chw-pump>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c8>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:chw-pump> .
+
+<urn:pid:apar-instrumented-ahu:port:filter:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:filter:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:c2> , <urn:pid:apar-instrumented-ahu:entity:filter>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c2>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:filter> .
+
+<urn:pid:apar-instrumented-ahu:entity:filter>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:port:filter:air-in> , <urn:pid:apar-instrumented-ahu:port:filter:air-out>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:apar-instrumented-ahu:entity:heating-coil> , <urn:pid:apar-instrumented-ahu:entity:mixing-box>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:apar-instrumented-ahu:entity:mixing-box>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c2> , <urn:pid:apar-instrumented-ahu:entity:c3>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:apar-instrumented-ahu:entity:heating-coil> .
+
+<urn:pid:apar-instrumented-ahu:port:ahu:chilled-water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:ahu:chilled water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:ahu> , <urn:pid:apar-instrumented-ahu:entity:c8>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c8>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:ahu> .
+
+<urn:pid:apar-instrumented-ahu:port:vav:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:vav:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:c5> , <urn:pid:apar-instrumented-ahu:entity:vav>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c5>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:vav> .
+
+<urn:pid:apar-instrumented-ahu:entity:heating-valve-coil>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:entity:heating valve coil";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:port:heating-coil:water-in> , <urn:pid:apar-instrumented-ahu:port:heating-valve:water-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:apar-instrumented-ahu:entity:heating-valve>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:apar-instrumented-ahu:entity:heating-coil> .
+
+<urn:pid:apar-instrumented-ahu:port:mixing-box:outside-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:mixing box:outside in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:c1> , <urn:pid:apar-instrumented-ahu:entity:mixing-box>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c1>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:mixing-box> .
+
+<urn:pid:apar-instrumented-ahu:entity:heating-supply>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:entity:heating supply";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:port:ahu:hot-water-in> , <urn:pid:apar-instrumented-ahu:port:heating-pump:water-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:apar-instrumented-ahu:entity:heating-pump>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:apar-instrumented-ahu:entity:ahu> .
+
+<urn:pid:apar-instrumented-ahu:entity:mixing-box>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:port:mixing-box:mixed-out> , <urn:pid:apar-instrumented-ahu:port:mixing-box:return-in> , <urn:pid:apar-instrumented-ahu:port:mixing-box:outside-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:apar-instrumented-ahu:entity:return-air-damper> , <urn:pid:apar-instrumented-ahu:entity:filter> , <urn:pid:apar-instrumented-ahu:entity:outdoor-air-damper>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:apar-instrumented-ahu:entity:return-air-damper> , <urn:pid:apar-instrumented-ahu:entity:outdoor-air-damper>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c9> , <urn:pid:apar-instrumented-ahu:entity:c2> , <urn:pid:apar-instrumented-ahu:entity:c1>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:apar-instrumented-ahu:entity:filter> .
+
+<urn:pid:apar-instrumented-ahu:port:ahu:supply-air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:ahu:supply air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:c5> , <urn:pid:apar-instrumented-ahu:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c5>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:ahu> .
+
+<urn:pid:apar-instrumented-ahu:port:chw-pump:water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:chw pump:water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:chw-pump> , <urn:pid:apar-instrumented-ahu:entity:c6>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c6>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:chw-pump> .
+
+<urn:pid:apar-instrumented-ahu:entity:c6>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:entity:c6";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:port:ahu:chilled-water-in> , <urn:pid:apar-instrumented-ahu:port:chw-pump:water-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:apar-instrumented-ahu:entity:chw-pump>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:apar-instrumented-ahu:entity:ahu> .
+
+<urn:pid:apar-instrumented-ahu:port:heating-valve:water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:heating valve:water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:heating-valve-coil> , <urn:pid:apar-instrumented-ahu:entity:heating-valve>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:apar-instrumented-ahu:entity:heating-valve-coil>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:heating-valve> .
+
+<urn:pid:apar-instrumented-ahu:port:return-air-damper:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:return air damper:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:return-air-damper> , <urn:pid:apar-instrumented-ahu:entity:c9>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c9>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:return-air-damper> .
+
+<urn:pid:apar-instrumented-ahu:entity:c11>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:entity:c11";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:port:zone-air-space:return-out> , <urn:pid:apar-instrumented-ahu:port:ahu:return-air-in>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:apar-instrumented-ahu:entity:zone-air-space>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:apar-instrumented-ahu:entity:ahu> .
+
+<urn:pid:apar-instrumented-ahu:port:vav-damper:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:vav damper:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:vav-damper>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:vav-damper> .
+
+<urn:pid:apar-instrumented-ahu:port:outdoor-air-damper:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:outdoor air damper:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:outdoor-air-damper>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:outdoor-air-damper> .
+
+<urn:pid:apar-instrumented-ahu:port:fan:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:fan:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:fan> , <urn:pid:apar-instrumented-ahu:entity:c4>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c4>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:fan> .
+
+<urn:pid:apar-instrumented-ahu:entity:c1>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:entity:c1";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:port:outdoor-air-damper:air-out> , <urn:pid:apar-instrumented-ahu:port:mixing-box:outside-in>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:apar-instrumented-ahu:entity:outdoor-air-damper>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:apar-instrumented-ahu:entity:mixing-box> .
+
+<urn:pid:apar-instrumented-ahu:port:coil:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:coil:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:c4> , <urn:pid:apar-instrumented-ahu:entity:coil>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c4>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:coil> .
+
+<urn:pid:apar-instrumented-ahu:port:fan:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:fan:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:fan>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:fan> .
+
+<urn:pid:apar-instrumented-ahu:port:return-air-damper:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:return air damper:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:return-air-damper>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:return-air-damper> .
+
+<urn:pid:apar-instrumented-ahu:port:ahu:hot-water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:ahu:hot water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:heating-return> , <urn:pid:apar-instrumented-ahu:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:apar-instrumented-ahu:entity:heating-return>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:ahu> .
+
+<urn:pid:apar-instrumented-ahu:entity:heating-coil>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:port:heating-coil:air-out> , <urn:pid:apar-instrumented-ahu:port:heating-coil:water-in> , <urn:pid:apar-instrumented-ahu:port:heating-coil:water-out> , <urn:pid:apar-instrumented-ahu:port:heating-coil:air-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:apar-instrumented-ahu:entity:coil> , <urn:pid:apar-instrumented-ahu:entity:filter> , <urn:pid:apar-instrumented-ahu:entity:heating-valve>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:apar-instrumented-ahu:entity:filter> , <urn:pid:apar-instrumented-ahu:entity:heating-valve>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:apar-instrumented-ahu:entity:heating-air> , <urn:pid:apar-instrumented-ahu:entity:c3> , <urn:pid:apar-instrumented-ahu:entity:heating-valve-coil>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:apar-instrumented-ahu:entity:coil>;
+        <http://data.ashrae.org/standard223#hasRole>
+                <http://data.ashrae.org/standard223#Role-HeatTransfer> .
+
+<urn:pid:apar-instrumented-ahu:port:vav:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:vav:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:c10> , <urn:pid:apar-instrumented-ahu:entity:vav>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c10>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:vav> .
+
+<urn:pid:apar-instrumented-ahu:entity:c8>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:entity:c8";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:port:chw-pump:water-in> , <urn:pid:apar-instrumented-ahu:port:ahu:chilled-water-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:apar-instrumented-ahu:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:apar-instrumented-ahu:entity:chw-pump> .
+
+<urn:pid:apar-instrumented-ahu:port:mixing-box:return-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:mixing box:return in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:mixing-box> , <urn:pid:apar-instrumented-ahu:entity:c9>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c9>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:mixing-box> .
+
+<urn:pid:apar-instrumented-ahu:entity:coil>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:port:coil:water-out> , <urn:pid:apar-instrumented-ahu:port:coil:air-out> , <urn:pid:apar-instrumented-ahu:port:coil:air-in> , <urn:pid:apar-instrumented-ahu:port:coil:water-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:apar-instrumented-ahu:entity:heating-coil> , <urn:pid:apar-instrumented-ahu:entity:valve> , <urn:pid:apar-instrumented-ahu:entity:fan>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:apar-instrumented-ahu:entity:heating-coil> , <urn:pid:apar-instrumented-ahu:entity:valve>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c4> , <urn:pid:apar-instrumented-ahu:entity:c7> , <urn:pid:apar-instrumented-ahu:entity:heating-air>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:apar-instrumented-ahu:entity:fan>;
+        <http://data.ashrae.org/standard223#hasRole>
+                <http://data.ashrae.org/standard223#Role-HeatTransfer> .
+
+<urn:pid:apar-instrumented-ahu:entity:c3>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:entity:c3";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:port:filter:air-out> , <urn:pid:apar-instrumented-ahu:port:heating-coil:air-in>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:apar-instrumented-ahu:entity:filter>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:apar-instrumented-ahu:entity:heating-coil> .
+
+<urn:pid:apar-instrumented-ahu:entity:vav-damper>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:port:vav-damper:air-in> , <urn:pid:apar-instrumented-ahu:port:vav-damper:air-out> .
+
+<urn:pid:apar-instrumented-ahu:entity:sat-deadband>
+        <http://data.ashrae.org/standard223#hasAspect>
+                <http://data.ashrae.org/standard223#Aspect-Deadband> .
+
+<urn:pid:apar-instrumented-ahu:entity:heating-valve>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:port:heating-valve:water-in> , <urn:pid:apar-instrumented-ahu:port:heating-valve:water-out>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:apar-instrumented-ahu:entity:heating-coil>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:apar-instrumented-ahu:entity:heating-valve-coil>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:apar-instrumented-ahu:entity:heating-coil> .
+
+<urn:pid:apar-instrumented-ahu:port:zone-air-space:exhaust-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:zone air space:exhaust out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:zone-air-space>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:zone-air-space> .
+
+<urn:pid:apar-instrumented-ahu:port:heating-coil:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:heating coil:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:heating-coil> , <urn:pid:apar-instrumented-ahu:entity:c3>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c3>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:heating-coil> .
+
+<urn:pid:apar-instrumented-ahu:port:zone-air-space:supply-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:zone air space:supply in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:zone-air-space> , <urn:pid:apar-instrumented-ahu:entity:c10>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c10>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:zone-air-space> .
+
+<urn:pid:apar-instrumented-ahu:entity:heating-pump>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:port:heating-pump:water-out> , <urn:pid:apar-instrumented-ahu:port:heating-pump:water-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:apar-instrumented-ahu:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:apar-instrumented-ahu:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:apar-instrumented-ahu:entity:heating-supply> , <urn:pid:apar-instrumented-ahu:entity:heating-return>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:apar-instrumented-ahu:entity:ahu> .
+
+<urn:pid:apar-instrumented-ahu:entity:return-air-damper>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:port:return-air-damper:air-in> , <urn:pid:apar-instrumented-ahu:port:return-air-damper:air-out>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:apar-instrumented-ahu:entity:mixing-box>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c9>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:apar-instrumented-ahu:entity:mixing-box> .
+
+<urn:pid:apar-instrumented-ahu:port:coil:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:coil:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:coil> , <urn:pid:apar-instrumented-ahu:entity:heating-air>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:apar-instrumented-ahu:entity:heating-air>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:coil> .
+
+<urn:pid:apar-instrumented-ahu:entity:c5>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:entity:c5";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:port:ahu:supply-air-out> , <urn:pid:apar-instrumented-ahu:port:vav:air-in>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:apar-instrumented-ahu:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:apar-instrumented-ahu:entity:vav> .
+
+<urn:pid:apar-instrumented-ahu:port:ahu:hot-water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:ahu:hot water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:ahu> , <urn:pid:apar-instrumented-ahu:entity:heating-supply>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:apar-instrumented-ahu:entity:heating-supply>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:ahu> .
+
+<urn:pid:apar-instrumented-ahu:port:filter:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:filter:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:filter> , <urn:pid:apar-instrumented-ahu:entity:c3>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c3>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:filter> .
+
+<urn:pid:apar-instrumented-ahu:entity:c10>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:entity:c10";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:port:zone-air-space:supply-in> , <urn:pid:apar-instrumented-ahu:port:vav:air-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:apar-instrumented-ahu:entity:vav>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:apar-instrumented-ahu:entity:zone-air-space> .
+
+<urn:pid:apar-instrumented-ahu:port:mixing-box:mixed-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:mixing box:mixed out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:mixing-box> , <urn:pid:apar-instrumented-ahu:entity:c2>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c2>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:mixing-box> .
+
+<urn:pid:apar-instrumented-ahu:entity:heating-return>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:entity:heating return";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:port:heating-pump:water-in> , <urn:pid:apar-instrumented-ahu:port:ahu:hot-water-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:apar-instrumented-ahu:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:apar-instrumented-ahu:entity:heating-pump> .
+
+<urn:pid:apar-instrumented-ahu:port:heating-coil:water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:heating coil:water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:heating-coil>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:heating-coil> .
+
+<urn:pid:apar-instrumented-ahu:port:coil:water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:coil:water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:coil>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:coil> .
+
+<urn:pid:apar-instrumented-ahu:port:heating-coil:water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:heating coil:water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:heating-valve-coil> , <urn:pid:apar-instrumented-ahu:entity:heating-coil>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:apar-instrumented-ahu:entity:heating-valve-coil>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:heating-coil> .
+
+<urn:pid:apar-instrumented-ahu:entity:vav>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:port:vav:air-in> , <urn:pid:apar-instrumented-ahu:port:vav:air-out>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:apar-instrumented-ahu:entity:zone-air-space> , <urn:pid:apar-instrumented-ahu:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:apar-instrumented-ahu:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c10> , <urn:pid:apar-instrumented-ahu:entity:c5>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:apar-instrumented-ahu:entity:zone-air-space> .
+
+<urn:pid:apar-instrumented-ahu:entity:outdoor-air-damper>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:port:outdoor-air-damper:air-in> , <urn:pid:apar-instrumented-ahu:port:outdoor-air-damper:air-out>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:apar-instrumented-ahu:entity:mixing-box>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c1>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:apar-instrumented-ahu:entity:mixing-box> .
+
+<urn:pid:apar-instrumented-ahu:port:outdoor-air-damper:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:outdoor air damper:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:c1> , <urn:pid:apar-instrumented-ahu:entity:outdoor-air-damper>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c1>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:outdoor-air-damper> .
+
+<urn:pid:apar-instrumented-ahu:entity:heating-air>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:entity:heating air";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:port:coil:air-in> , <urn:pid:apar-instrumented-ahu:port:heating-coil:air-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:apar-instrumented-ahu:entity:heating-coil>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:apar-instrumented-ahu:entity:coil> .
+
+<urn:pid:apar-instrumented-ahu:entity:zone-air-space>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:port:zone-air-space:supply-in> , <urn:pid:apar-instrumented-ahu:port:zone-air-space:exhaust-out> , <urn:pid:apar-instrumented-ahu:port:zone-air-space:return-out>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:apar-instrumented-ahu:entity:vav> , <urn:pid:apar-instrumented-ahu:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:apar-instrumented-ahu:entity:vav>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c11> , <urn:pid:apar-instrumented-ahu:entity:c10>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:apar-instrumented-ahu:entity:ahu> .
+
+<urn:pid:apar-instrumented-ahu:entity:c7>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:entity:c7";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:port:valve:water-out> , <urn:pid:apar-instrumented-ahu:port:coil:water-in>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:apar-instrumented-ahu:entity:valve>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:apar-instrumented-ahu:entity:coil> .
+
+<urn:pid:apar-instrumented-ahu:entity:fan>
+        a       <http://data.ashrae.org/standard223/1.0/extensions/g36#Fan>;
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:port:fan:air-out> , <urn:pid:apar-instrumented-ahu:port:fan:air-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:apar-instrumented-ahu:entity:coil>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:apar-instrumented-ahu:entity:coil>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c4> .
+
+<urn:pid:apar-instrumented-ahu:entity:chw-pump>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:port:chw-pump:water-in> , <urn:pid:apar-instrumented-ahu:port:chw-pump:water-out>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:apar-instrumented-ahu:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:apar-instrumented-ahu:entity:ahu>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c6> , <urn:pid:apar-instrumented-ahu:entity:c8>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:apar-instrumented-ahu:entity:ahu> .
+
+<urn:pid:apar-instrumented-ahu:port:ahu:chilled-water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:ahu:chilled water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:ahu> , <urn:pid:apar-instrumented-ahu:entity:c6>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c6>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:ahu> .
+
+<urn:pid:apar-instrumented-ahu:port:valve:water-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:valve:water out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:c7> , <urn:pid:apar-instrumented-ahu:entity:valve>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c7>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:valve> .
+
+<urn:pid:apar-instrumented-ahu:entity:c2>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:entity:c2";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:port:filter:air-in> , <urn:pid:apar-instrumented-ahu:port:mixing-box:mixed-out>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:apar-instrumented-ahu:entity:mixing-box>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:apar-instrumented-ahu:entity:filter> .
+
+<urn:pid:apar-instrumented-ahu:port:vav-damper:air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:vav damper:air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:vav-damper>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:vav-damper> .
+
+<urn:pid:apar-instrumented-ahu:port:coil:water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:coil:water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:coil> , <urn:pid:apar-instrumented-ahu:entity:c7>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c7>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:coil> .
+
+<urn:pid:apar-instrumented-ahu:entity:ahu>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:port:ahu:hot-water-in> , <urn:pid:apar-instrumented-ahu:port:ahu:chilled-water-out> , <urn:pid:apar-instrumented-ahu:port:ahu:return-air-in> , <urn:pid:apar-instrumented-ahu:port:ahu:outdoor-air-in> , <urn:pid:apar-instrumented-ahu:port:ahu:hot-water-out> , <urn:pid:apar-instrumented-ahu:port:ahu:supply-air-out> , <urn:pid:apar-instrumented-ahu:port:ahu:chilled-water-in>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:apar-instrumented-ahu:entity:vav> , <urn:pid:apar-instrumented-ahu:entity:zone-air-space> , <urn:pid:apar-instrumented-ahu:entity:chw-pump> , <urn:pid:apar-instrumented-ahu:entity:heating-pump>;
+        <http://data.ashrae.org/standard223#connectedFrom>
+                <urn:pid:apar-instrumented-ahu:entity:chw-pump> , <urn:pid:apar-instrumented-ahu:entity:zone-air-space> , <urn:pid:apar-instrumented-ahu:entity:heating-pump>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c6> , <urn:pid:apar-instrumented-ahu:entity:heating-return> , <urn:pid:apar-instrumented-ahu:entity:c11> , <urn:pid:apar-instrumented-ahu:entity:heating-supply> , <urn:pid:apar-instrumented-ahu:entity:c8> , <urn:pid:apar-instrumented-ahu:entity:c5>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:apar-instrumented-ahu:entity:vav> , <urn:pid:apar-instrumented-ahu:entity:heating-pump> , <urn:pid:apar-instrumented-ahu:entity:chw-pump> .
+
+<urn:pid:apar-instrumented-ahu:port:ahu:outdoor-air-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:ahu:outdoor air in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:ahu>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:ahu> .
+
+<urn:pid:apar-instrumented-ahu:port:heating-valve:water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:heating valve:water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:heating-valve>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:heating-valve> .
+
+<urn:pid:apar-instrumented-ahu:entity:valve>
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:port:valve:water-in> , <urn:pid:apar-instrumented-ahu:port:valve:water-out>;
+        <http://data.ashrae.org/standard223#connected>
+                <urn:pid:apar-instrumented-ahu:entity:coil>;
+        <http://data.ashrae.org/standard223#connectedThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c7>;
+        <http://data.ashrae.org/standard223#connectedTo>
+                <urn:pid:apar-instrumented-ahu:entity:coil> .
+
+<urn:pid:apar-instrumented-ahu:port:zone-air-space:return-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:zone air space:return out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:c11> , <urn:pid:apar-instrumented-ahu:entity:zone-air-space>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:apar-instrumented-ahu:entity:c11>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:zone-air-space> .
+
+<urn:pid:apar-instrumented-ahu:port:valve:water-in>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:valve:water in";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:valve>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:valve> .
+
+<urn:pid:apar-instrumented-ahu:entity:c9>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:entity:c9";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:port:return-air-damper:air-out> , <urn:pid:apar-instrumented-ahu:port:mixing-box:return-in>;
+        <http://data.ashrae.org/standard223#connectsFrom>
+                <urn:pid:apar-instrumented-ahu:entity:return-air-damper>;
+        <http://data.ashrae.org/standard223#connectsTo>
+                <urn:pid:apar-instrumented-ahu:entity:mixing-box> .
+
+<urn:pid:apar-instrumented-ahu:port:heating-coil:air-out>
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "urn:pid:apar instrumented ahu:port:heating coil:air out";
+        <http://data.ashrae.org/standard223#cnx>
+                <urn:pid:apar-instrumented-ahu:entity:heating-air> , <urn:pid:apar-instrumented-ahu:entity:heating-coil>;
+        <http://data.ashrae.org/standard223#connectsThrough>
+                <urn:pid:apar-instrumented-ahu:entity:heating-air>;
+        <http://data.ashrae.org/standard223#isConnectionPointOf>
+                <urn:pid:apar-instrumented-ahu:entity:heating-coil> .

@@ -39,3 +39,12 @@ with zero findings and a rejected duplicate-observer control.
 
 Publication status and hosted verification are recorded separately after GitHub
 Actions completes the required build and independent conformance gates.
+
+Current [physical replay](current-physical-apar/report.json) contains sixteen
+reviewed unchanged-controller scenarios plus the two actual thermal-instability
+cases. [External source-graph validation](current-physical-oracles/result.json)
+checks all eighteen archived scenarios and rejects a malformed Fan. All 28
+detector outcomes are retained in each trace; per-rule physical coverage is a
+separate bounded claim. Model, authoring and physical CI groups run independently.
+The cold benchmark runs in a fresh Node process immediately after the WASM build,
+as in the core workflow; native Rust checks remain required afterward.

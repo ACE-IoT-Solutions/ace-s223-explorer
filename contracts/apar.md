@@ -84,3 +84,11 @@ This does not close A16: every rule still needs a physical healthy/fault witness
 with actual modeled prerequisites. Sensor-bias feedback, commanded-vs-actual
 stuck valves, damper mixing/flow and fan heat/work mechanisms remain implementation
 work. Fan pressure or damper dynamics are not inferred from a declared status.
+
+Current release physical replay retains the reviewed sixteen unchanged-controller
+fault/operating scenarios and the actual stable/unstable thermal-feedback pair
+for rule 28. Every case archives all 28 detector outcomes and its complete native
+trace, model and request. External validators check every distinct source graph,
+with a malformed-Fan negative. These eighteen scenarios establish their stated
+operating and detection limits; physical coverage of every detector rule is not
+claimed. Earlier forced-command witness captures remain dated historical evidence.

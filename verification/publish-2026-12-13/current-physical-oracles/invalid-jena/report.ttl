@@ -1,0 +1,24 @@
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:   <http://www.w3.org/ns/shacl#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  <urn:ace:oracle:invalid-fan>;
+                 sh:resultMessage              "s223: A `Fan` shall have at least one outlet using the medium `Fluid-Air`.";
+                 sh:resultPath                 <http://data.ashrae.org/standard223#hasConnectionPoint>;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:QualifiedMinCountConstraintComponent;
+                 sh:sourceShape                [] 
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  <urn:ace:oracle:invalid-fan>;
+                 sh:resultMessage              "s223: A `Fan` shall have at least one inlet using the medium `Fluid-Air`.";
+                 sh:resultPath                 <http://data.ashrae.org/standard223#hasConnectionPoint>;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:QualifiedMinCountConstraintComponent;
+                 sh:sourceShape                [] 
+               ]
+] .

@@ -38,12 +38,12 @@ jobs:
         run: RUSTUP_TOOLCHAIN=1.85.0 scripts/build-wasm.sh
       - name: Verify native and browser contract
         run: |
-          RUSTUP_TOOLCHAIN=1.85.0 scripts/check-rust.sh
           node scripts/check-wasm.mjs
           node scripts/check-published-models.mjs
           node scripts/check-branched-wasm.mjs
           node scripts/check-editor-clipboard-wasm.mjs
           node scripts/check-fourth-closed-loop-wasm.mjs
+          RUSTUP_TOOLCHAIN=1.85.0 scripts/check-rust.sh
           cargo build --release --locked -p s223-cli
           node scripts/check-economizer-wasm.mjs
       - uses: actions/setup-python@v5
