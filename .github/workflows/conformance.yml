@@ -25,7 +25,7 @@ jobs:
           distribution: temurin
           java-version: '17'
       - name: Install pinned OpenModelica compiler
-        uses: OpenModelica/setup-openmodelica@419f31141aa79a22f7033def5626047dd3bb5069 # v1.2.0
+        uses: OpenModelica/setup-openmodelica@a7cd5d2f28118944f412b5cb99e936b9210ad21b # Linux 1.27.1 catalog, upstream #503
         with:
           version: '1.27.1'
           packages: omc
