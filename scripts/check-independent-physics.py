@@ -66,7 +66,11 @@ def execute_modelica(tools, case, folder, tolerance, suffix, duration):
     variables += [f'air[{i}].T' for i in range(1, 8)] + [f'water[{i}].T' for i in range(1, 3)]
     script = folder/f'execute-{suffix}.mos'
     quote=json.dumps
-    script.write_text(f'''setModelicaPath({quote(str(Path(tools['modelicaRoot']).resolve())+os.pathsep)} + getModelicaPath());
+    # Keep the physical linear system intact at exactly zero conductance.
+    # Tearing can choose a division by valve.G on OpenModelica 1.27; adding
+    # artificial leakage would change the closed-valve reference physics.
+    script.write_text(f'''setCommandLineOptions("--tearingMethod=noTearing");
+setModelicaPath({quote(str(Path(tools['modelicaRoot']).resolve())+os.pathsep)} + getModelicaPath());
 {load_pinned_modelica(tools['modelicaRoot'])}
 loadFile({quote(str(Path(tools['buildingsRoot'])/'Buildings/package.mo'))});
 loadFile({quote(str(REFERENCE))});
@@ -80,9 +84,10 @@ getErrorString();
         (folder/f'compiler-{suffix}.log').write_text(process.stdout+process.stderr)
         result=Path(work)/'PhysicsHarness_res.csv'
         mat = Path(work)/'PhysicsHarness_res.mat'
-        assert process.returncode==0 and mat.exists(), f'Actual Modelica execution failed: {folder}/compiler-{suffix}.log'
-        export_mat_csv(mat, result, variables)
+        assert process.returncode==0 and mat.exists() and 'The simulation finished successfully.' in process.stdout, f'Actual Modelica execution failed: {folder}/compiler-{suffix}.log'
+        # Preserve the executed result even if decoding detects invalid data.
         (folder/f'modelica-{suffix}.mat.gz').write_bytes(gzip.compress(mat.read_bytes(),mtime=0))
+        export_mat_csv(mat, result, variables)
         data=result.read_bytes();(folder/f'modelica-{suffix}.csv.gz').write_bytes(gzip.compress(data,mtime=0))
     rows=list(csv.DictReader(data.decode().splitlines()))
     assert rows and set(variables) <= set(rows[0]), 'Independent result export omitted required variables'
@@ -123,7 +128,7 @@ def main():
     default_duration=7200
     tools['omc']=str(Path(tools['omc']).resolve(strict=True))
     version=subprocess.run([tools['omc'],'--version'],check=True,capture_output=True,text=True).stdout.strip()
-    provenance={'tool':'OpenModelica','version':version,'method':'DASSL','library':'Modelica4.1.0; Buildings15.0.0 for published PID',
+    provenance={'tool':'OpenModelica','version':version,'method':'DASSL','tearingMethod':'noTearing','library':'Modelica4.1.0; Buildings15.0.0 for published PID',
                 'nativeCliSha256':sha(cli),'omcSha256':sha(Path(tools['omc'])),
                 'toolPathsSha256':sha(args.tool_paths),'adapterSha256':sha(Path(__file__)),
                 'fixtureSha256':sha(REFERENCE),'casesSha256':sha(case_file),

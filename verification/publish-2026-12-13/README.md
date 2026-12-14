@@ -55,3 +55,18 @@ when CSV omits parameter aliases. SciPy decodes the MAT container; the adapter
 resolves signed dataInfo references and expands only verified constant parameter
 blocks onto the actual simulation time axis. Missing outputs and varying
 parameter blocks fail; no native expected values fill missing columns.
+
+The independent physical harness disables algebraic tearing so its linear
+electrical flow analogue remains intact at exactly zero valve conductance.
+OpenModelica 1.27's default tearing failed that case with a singular DASSL
+iteration matrix; adding artificial leakage would change the reference physics.
+The supported setting is documented in the
+[compiler flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/v1.27.1/omchelptext.html#tearingmethod).
+The adapter requires a successful integration message as well as a result file:
+a partial MAT left by a failed solve is rejected before decoding.
+
+[Bulk-memory measurements](bulk-memory-performance.json) compare three cold,
+fresh-process reference compiles per browser binary. LLVM bulk-memory instructions
+reduce the measured local range from 833–857 ms to 664–727 ms, with the same full
+semantic checks. The two-second CI limit remains unchanged. Browser requirements
+are recorded in the runtime contract; hosted verification follows deployment.

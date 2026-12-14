@@ -4,6 +4,11 @@ All functions are synchronous Rust operations behind the web worker; arguments a
 are UTF-8 JSON strings. The browser renders outputs and handles files/presentation. It does not
 reimplement graph compilation, template selection, fault evaluation, controls or physics.
 
+The browser module requires WebAssembly bulk-memory support (`memory.copy` and
+`memory.fill`), available in current Chrome, Edge, Firefox and Safari. The browser
+build enables those LLVM instructions for copying model and ontology buffers;
+native compiler settings and semantic checks are unchanged.
+
 - `generate_artifacts(projectJson)`: returns `GeneratedArtifacts` from
   [`artifacts-generated.ts`](artifacts-generated.ts): `{diagnostics,brick,scene,svg,fdd,cdl}`.
   Each artifact is nullable independently; failed prerequisites yield focusable diagnostics rather
