@@ -2,6 +2,7 @@ import {test,expect} from '@playwright/test';
 
 test('exported CXF uses the published viewer, selection, camera and local inspection worker',async({page},info)=>{
  test.setTimeout(180000);
+ let documentLoads=0;page.on('load',()=>{documentLoads+=1;});
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('./#workspace/example/reference?layer=control');
  const exportDetails=page.locator('details').filter({has:page.locator('summary',{hasText:'Inspect exported CXF block diagram'})});
@@ -18,11 +19,12 @@ test('exported CXF uses the published viewer, selection, camera and local inspec
  await page.getByRole('combobox',{name:'Appearance'}).selectOption('light');
  await expect(viewer.locator('.cdl-node').first()).toBeVisible();
  const themed=await viewer.locator('.cdl-viewport').evaluate(element=>getComputedStyle(element).backgroundColor);expect(themed).not.toBe('rgb(23, 27, 36)');
- expect(errors).toEqual([]);
+ expect(errors).toEqual([]);expect(documentLoads).toBe(1);
 });
 
 test('generated source uses shared composite navigation and retains model Property and Function provenance',async({page},info)=>{
  test.setTimeout(180000);
+ let documentLoads=0;page.on('load',()=>{documentLoads+=1;});
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('./#workspace/example/guideline36-two-zone?layer=control');
  const source=page.locator('.source-control-browser');
@@ -39,5 +41,5 @@ test('generated source uses shared composite navigation and retains model Proper
  const bindings=source.locator('.source-model-bindings');await bindings.locator('summary').click();const point=bindings.locator('button[data-property-id]').first();const iri=await point.getAttribute('data-property-id');await point.click();await expect(page.locator('.native-source')).toHaveText(iri!);
  await viewer.screenshot({path:info.outputPath('generated-source.png')});
  expect(await source.textContent()).toContain('generated instance');
- expect(errors).toEqual([]);
+ expect(errors).toEqual([]);expect(documentLoads).toBe(1);
 });

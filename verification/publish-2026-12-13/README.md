@@ -70,3 +70,12 @@ fresh-process reference compiles per browser binary. LLVM bulk-memory instructio
 reduce the measured local range from 833–857 ms to 664–727 ms, with the same full
 semantic checks. The two-second CI limit remains unchanged. Browser requirements
 are recorded in the runtime contract; hosted verification follows deployment.
+
+Fresh-cache development acceptance exposed a late Vite dependency-discovery
+reload that closed the newly opened CDL viewer. The shared diagram, Vue viewer
+and inspector packages are now prepared up front. Both viewer flows pass from
+a new development cache and assert exactly one document load. The browser-test
+budgets also honor their existing two-minute readiness waits. Quiz consent tests
+use keyboard activation of the actual checkbox, avoiding the privacy-policy
+link embedded in its label. These changes preserve the production bundle's
+bytes; the comparison is recorded in `prebundle-production-parity.json`.
