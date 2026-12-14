@@ -1,0 +1,301 @@
+[
+  {
+    "id": "reference-full-open",
+    "projectSha256": "48a7221a6843578642a14d245cc30cd08c140a3c2a7daf322f16a03c4478ea1c",
+    "dasslSupplyToleranceConvergenceC": 2.054585604582826e-05,
+    "maximumIndependentEnergyResidualJ": 2.0748120732605457e-07,
+    "nativeTemperatureComparisons": {
+      "60": {
+        "maximumAbsoluteTemperatureErrorC": 0.36536728752231085,
+        "worst": {
+          "time": 60.0,
+          "node": "air:vav-damper"
+        }
+      },
+      "30": {
+        "maximumAbsoluteTemperatureErrorC": 0.4438716971869958,
+        "worst": {
+          "time": 30.0,
+          "node": "air:fan"
+        }
+      },
+      "15": {
+        "maximumAbsoluteTemperatureErrorC": 0.43221758820111944,
+        "worst": {
+          "time": 15.0,
+          "node": "air:fan"
+        }
+      }
+    },
+    "independentFinalSupplyAirC": 12.115277438279122,
+    "nativeFinalSupplyAirC": 12.115277438279124,
+    "independentFinalWaterFlowKgS": 0.8,
+    "independentFinalCommand": 1.0,
+    "nativeTransientAccuracyScope": "Measured discretization error against continuous independent solution; no product transient-accuracy threshold is asserted.",
+    "nativeAdaptiveSubstepScope": "Public15\u2013300s requests; internal passive substeps can make30s and15s identical. First-order convergence is tested separately with slow storage.",
+    "independentAnalyticSteadyAirC": 12.115277438279149,
+    "steadyAnalyticVsDASSLErrorC": 2.6645352591003757e-14,
+    "nativeSteadyVsIndependentErrorC": 1.7763568394002505e-15
+  },
+  {
+    "id": "partial-valve",
+    "projectSha256": "933eadfa28869cf1752578c94632e07dfddba24f406f74a5bb826a28290293de",
+    "dasslSupplyToleranceConvergenceC": 1.4732603176526027e-05,
+    "maximumIndependentEnergyResidualJ": 1.1158408597111702e-07,
+    "nativeTemperatureComparisons": {
+      "60": {
+        "maximumAbsoluteTemperatureErrorC": 0.6177397976497261,
+        "worst": {
+          "time": 60.0,
+          "node": "air:vav-damper"
+        }
+      },
+      "30": {
+        "maximumAbsoluteTemperatureErrorC": 0.7298962369407604,
+        "worst": {
+          "time": 30.0,
+          "node": "air:fan"
+        }
+      },
+      "15": {
+        "maximumAbsoluteTemperatureErrorC": 0.7995050848636769,
+        "worst": {
+          "time": 15.0,
+          "node": "air:coil"
+        }
+      }
+    },
+    "independentFinalSupplyAirC": 19.606618732461015,
+    "nativeFinalSupplyAirC": 19.606618732458223,
+    "independentFinalWaterFlowKgS": 0.11536789000556391,
+    "independentFinalCommand": 0.25,
+    "nativeTransientAccuracyScope": "Measured discretization error against continuous independent solution; no product transient-accuracy threshold is asserted.",
+    "nativeAdaptiveSubstepScope": "Public15\u2013300s requests; internal passive substeps can make30s and15s identical. First-order convergence is tested separately with slow storage.",
+    "independentAnalyticSteadyAirC": 19.60661873245831,
+    "steadyAnalyticVsDASSLErrorC": 2.7071678232459817e-12,
+    "nativeSteadyVsIndependentErrorC": 2.7924329515371937e-12
+  },
+  {
+    "id": "closed-valve",
+    "projectSha256": "c206779452f728e0b746ff02459184199aad5bd83883163c2d3ba252fb3b7505",
+    "dasslSupplyToleranceConvergenceC": 2.843137559693787e-05,
+    "maximumIndependentEnergyResidualJ": 1.2631062418222427e-08,
+    "nativeTemperatureComparisons": {
+      "60": {
+        "maximumAbsoluteTemperatureErrorC": 0.8204830084719674,
+        "worst": {
+          "time": 60.0,
+          "node": "air:vav-damper"
+        }
+      },
+      "30": {
+        "maximumAbsoluteTemperatureErrorC": 0.8676908868989699,
+        "worst": {
+          "time": 30.0,
+          "node": "air:coil"
+        }
+      },
+      "15": {
+        "maximumAbsoluteTemperatureErrorC": 1.0150917634821894,
+        "worst": {
+          "time": 15.0,
+          "node": "air:mixing-box"
+        }
+      }
+    },
+    "independentFinalSupplyAirC": 25.19999999999999,
+    "nativeFinalSupplyAirC": 25.2,
+    "independentFinalWaterFlowKgS": 0.0,
+    "independentFinalCommand": 0.0,
+    "nativeTransientAccuracyScope": "Measured discretization error against continuous independent solution; no product transient-accuracy threshold is asserted.",
+    "nativeAdaptiveSubstepScope": "Public15\u2013300s requests; internal passive substeps can make30s and15s identical. First-order convergence is tested separately with slow storage.",
+    "independentAnalyticSteadyAirC": 25.200000000000003,
+    "steadyAnalyticVsDASSLErrorC": 1.4210854715202004e-14,
+    "nativeSteadyVsIndependentErrorC": 1.0658141036401503e-14
+  },
+  {
+    "id": "zero-conductance",
+    "projectSha256": "48a7221a6843578642a14d245cc30cd08c140a3c2a7daf322f16a03c4478ea1c",
+    "dasslSupplyToleranceConvergenceC": 2.843137559693787e-05,
+    "maximumIndependentEnergyResidualJ": 1.2631062418222427e-08,
+    "nativeTemperatureComparisons": {
+      "60": {
+        "maximumAbsoluteTemperatureErrorC": 0.8204830084719674,
+        "worst": {
+          "time": 60.0,
+          "node": "air:vav-damper"
+        }
+      },
+      "30": {
+        "maximumAbsoluteTemperatureErrorC": 0.8676908868989699,
+        "worst": {
+          "time": 30.0,
+          "node": "air:coil"
+        }
+      },
+      "15": {
+        "maximumAbsoluteTemperatureErrorC": 1.0150917634821894,
+        "worst": {
+          "time": 15.0,
+          "node": "air:mixing-box"
+        }
+      }
+    },
+    "independentFinalSupplyAirC": 25.19999999999999,
+    "nativeFinalSupplyAirC": 25.2,
+    "independentFinalWaterFlowKgS": 0.8,
+    "independentFinalCommand": 1.0,
+    "nativeTransientAccuracyScope": "Measured discretization error against continuous independent solution; no product transient-accuracy threshold is asserted.",
+    "nativeAdaptiveSubstepScope": "Public15\u2013300s requests; internal passive substeps can make30s and15s identical. First-order convergence is tested separately with slow storage.",
+    "independentAnalyticSteadyAirC": 25.200000000000003,
+    "steadyAnalyticVsDASSLErrorC": 1.4210854715202004e-14,
+    "nativeSteadyVsIndependentErrorC": 1.0658141036401503e-14
+  },
+  {
+    "id": "reverse-heat",
+    "projectSha256": "48a7221a6843578642a14d245cc30cd08c140a3c2a7daf322f16a03c4478ea1c",
+    "dasslSupplyToleranceConvergenceC": 5.4590378795182914e-06,
+    "maximumIndependentEnergyResidualJ": 2.2246968001127243e-07,
+    "nativeTemperatureComparisons": {
+      "60": {
+        "maximumAbsoluteTemperatureErrorC": 0.2421308116277885,
+        "worst": {
+          "time": 60.0,
+          "node": "air:vav-damper"
+        }
+      },
+      "30": {
+        "maximumAbsoluteTemperatureErrorC": 0.2952572063469461,
+        "worst": {
+          "time": 30.0,
+          "node": "air:fan"
+        }
+      },
+      "15": {
+        "maximumAbsoluteTemperatureErrorC": 0.2807378470394255,
+        "worst": {
+          "time": 15.0,
+          "node": "air:fan"
+        }
+      }
+    },
+    "independentFinalSupplyAirC": 38.69362014177466,
+    "nativeFinalSupplyAirC": 38.69362014177477,
+    "independentFinalWaterFlowKgS": 0.8,
+    "independentFinalCommand": 1.0,
+    "nativeTransientAccuracyScope": "Measured discretization error against continuous independent solution; no product transient-accuracy threshold is asserted.",
+    "nativeAdaptiveSubstepScope": "Public15\u2013300s requests; internal passive substeps can make30s and15s identical. First-order convergence is tested separately with slow storage.",
+    "independentAnalyticSteadyAirC": 38.69362014177463,
+    "steadyAnalyticVsDASSLErrorC": 2.842170943040401e-14,
+    "nativeSteadyVsIndependentErrorC": 1.1368683772161603e-13
+  },
+  {
+    "id": "slow-storage-convergence",
+    "projectSha256": "48a7221a6843578642a14d245cc30cd08c140a3c2a7daf322f16a03c4478ea1c",
+    "dasslSupplyToleranceConvergenceC": 1.2670333944697632e-05,
+    "maximumIndependentEnergyResidualJ": 5.870591849088669e-06,
+    "nativeTemperatureComparisons": {
+      "60": {
+        "maximumAbsoluteTemperatureErrorC": 2.500632231794855,
+        "worst": {
+          "time": 120.0,
+          "node": "air:coil"
+        }
+      },
+      "30": {
+        "maximumAbsoluteTemperatureErrorC": 1.0892246339717104,
+        "worst": {
+          "time": 90.0,
+          "node": "air:coil"
+        }
+      },
+      "15": {
+        "maximumAbsoluteTemperatureErrorC": 0.51436845166808,
+        "worst": {
+          "time": 105.0,
+          "node": "air:coil"
+        }
+      }
+    },
+    "independentFinalSupplyAirC": 12.115277438278042,
+    "nativeFinalSupplyAirC": 12.115277438279,
+    "independentFinalWaterFlowKgS": 0.8,
+    "independentFinalCommand": 1.0,
+    "nativeTransientAccuracyScope": "Measured discretization error against continuous independent solution; no product transient-accuracy threshold is asserted.",
+    "nativeStepHalvingConvergenceVerified": true,
+    "independentAnalyticSteadyAirC": 12.115277438279149,
+    "steadyAnalyticVsDASSLErrorC": 1.106670310946356e-12,
+    "nativeSteadyVsIndependentErrorC": 9.57456336436735e-13
+  },
+  {
+    "id": "regulated-reference",
+    "projectSha256": "8096242912e2f4e0084b0627f8f46c7c659ff420be7d9773a2a6e62737fba284",
+    "dasslSupplyToleranceConvergenceC": 1.5793661191310093e-05,
+    "maximumIndependentEnergyResidualJ": 2.309097908437252e-07,
+    "nativeTemperatureComparisons": {
+      "60": {
+        "maximumAbsoluteTemperatureErrorC": 5.325579209816674,
+        "worst": {
+          "time": 120.0,
+          "node": "air:coil"
+        }
+      },
+      "30": {
+        "maximumAbsoluteTemperatureErrorC": 1.5326221836780078,
+        "worst": {
+          "time": 60.0,
+          "node": "air:coil"
+        }
+      },
+      "15": {
+        "maximumAbsoluteTemperatureErrorC": 1.0305276863785746,
+        "worst": {
+          "time": 45.0,
+          "node": "air:coil"
+        }
+      }
+    },
+    "independentFinalSupplyAirC": 13.000148424598933,
+    "nativeFinalSupplyAirC": 13.000151082332033,
+    "independentFinalWaterFlowKgS": 0.5908673694182756,
+    "independentFinalCommand": 0.8150339011892562,
+    "independentAndNativeRegulateWithoutSaturation": true,
+    "closedLoopScope": "Steady regulation/reachability comparison; continuous published PID vs native sampled PID, not exact trajectory equivalence."
+  },
+  {
+    "id": "unreachable-target",
+    "projectSha256": "62b6ccd517521b5844939640aa2e2bbbd38130bf6d3420757d4dbe0f6bceeffe",
+    "dasslSupplyToleranceConvergenceC": 5.025002622005559e-06,
+    "maximumIndependentEnergyResidualJ": 4.1148450691252947e-07,
+    "nativeTemperatureComparisons": {
+      "60": {
+        "maximumAbsoluteTemperatureErrorC": 0.37683447194121555,
+        "worst": {
+          "time": 60.0,
+          "node": "air:vav-damper"
+        }
+      },
+      "30": {
+        "maximumAbsoluteTemperatureErrorC": 0.4438716921784085,
+        "worst": {
+          "time": 30.0,
+          "node": "air:fan"
+        }
+      },
+      "15": {
+        "maximumAbsoluteTemperatureErrorC": 0.43221753013238384,
+        "worst": {
+          "time": 15.0,
+          "node": "air:fan"
+        }
+      }
+    },
+    "independentFinalSupplyAirC": 12.115277438279122,
+    "nativeFinalSupplyAirC": 12.115277438279191,
+    "independentFinalWaterFlowKgS": 0.8,
+    "independentFinalCommand": 1.0,
+    "independentAndNativeReportUnreachableTargetBySaturation": true,
+    "unreachableTargetC": 6,
+    "closedLoopScope": "Steady regulation/reachability comparison; continuous published PID vs native sampled PID, not exact trajectory equivalence."
+  }
+]

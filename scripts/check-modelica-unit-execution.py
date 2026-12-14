@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import tempfile
 from modelica_libraries import load_pinned_modelica
+from modelica_results import export_mat_csv
 
 
 def main():
@@ -50,6 +51,7 @@ def main():
     harness.write_text('within;\nmodel UnitBoundaryHarness\n'
                        '  S223Generated.GeneratedControl control;\nequation\n'
                        + equations + '\nend UnitBoundaryHarness;\n')
+    variables = ['time'] + ['control.' + identifier(port) for port in witness['siExpectedOutputs']]
     script = output / 'execute.mos'
     quote = json.dumps
     script.write_text(f'''setModelicaPath({quote(str(args.modelica_root.resolve()) + os.pathsep)} + getModelicaPath());
@@ -57,7 +59,7 @@ def main():
 loadFile({quote(str((args.buildings_root / 'Buildings/package.mo').resolve(strict=True)))});
 loadFile({quote(str(model))});
 loadFile({quote(str(harness))});
-simulate(UnitBoundaryHarness, startTime=0, stopTime=2, numberOfIntervals=2, tolerance=1e-10, outputFormat="csv");
+simulate(UnitBoundaryHarness, startTime=0, stopTime=2, numberOfIntervals=2, tolerance=1e-10, outputFormat="mat");
 getErrorString();
 ''')
     scratch = Path(__file__).resolve().parents[1] / 'target/followup-tools/unit-execution'
@@ -67,8 +69,10 @@ getErrorString();
                                  capture_output=True, text=True, timeout=300)
         (output / 'compiler.log').write_text(process.stdout + process.stderr)
         result = Path(work) / 'UnitBoundaryHarness_res.csv'
-        if process.returncode != 0 or not result.exists():
+        mat = Path(work)/'UnitBoundaryHarness_res.mat'
+        if process.returncode != 0 or not mat.exists():
             raise SystemExit('Actual Modelica execution failed; see compiler.log')
+        export_mat_csv(mat, result, variables)
         shutil.copy2(result, output / 'simulation.csv')
     rows = list(csv.DictReader((output / 'simulation.csv').open()))
     checks = []

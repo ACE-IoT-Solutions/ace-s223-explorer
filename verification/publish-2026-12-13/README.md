@@ -48,3 +48,10 @@ detector outcomes are retained in each trace; per-rule physical coverage is a
 separate bounded claim. Model, authoring and physical CI groups run independently.
 The cold benchmark runs in a fresh Node process immediately after the WASM build,
 as in the core workflow; native Rust checks remain required afterward.
+
+The portable [MAT-based physical capture](mat-physics-current/result.json) and
+[unit execution](mat-units/result.json) retain actual independent compiler values
+when CSV omits parameter aliases. SciPy decodes the MAT container; the adapter
+resolves signed dataInfo references and expands only verified constant parameter
+blocks onto the actual simulation time axis. Missing outputs and varying
+parameter blocks fail; no native expected values fill missing columns.

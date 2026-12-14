@@ -17,6 +17,7 @@ import shutil
 import subprocess
 import tempfile
 from modelica_libraries import load_pinned_modelica
+from modelica_results import export_mat_csv
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT/'verification/fixtures/independent-physics'
@@ -61,6 +62,8 @@ def execute_modelica(tools, case, folder, tolerance, suffix, duration):
         return str(value).lower() if isinstance(value,bool) else repr(float(value))
     harness = folder/f'Harness-{suffix}.mo'
     harness.write_text('within;\nmodel PhysicsHarness\n  extends ReferenceBalances('+', '.join(f'{k}={literal(v)}' for k,v in parameters.items())+');\nend PhysicsHarness;\n')
+    variables = ['time', 'supplyAirC', 'waterFlow', 'command', 'energyResidualJ', 'coilHeatW']
+    variables += [f'air[{i}].T' for i in range(1, 8)] + [f'water[{i}].T' for i in range(1, 3)]
     script = folder/f'execute-{suffix}.mos'
     quote=json.dumps
     script.write_text(f'''setModelicaPath({quote(str(Path(tools['modelicaRoot']).resolve())+os.pathsep)} + getModelicaPath());
@@ -68,7 +71,7 @@ def execute_modelica(tools, case, folder, tolerance, suffix, duration):
 loadFile({quote(str(Path(tools['buildingsRoot'])/'Buildings/package.mo'))});
 loadFile({quote(str(REFERENCE))});
 loadFile({quote(str(harness))});
-simulate(PhysicsHarness, startTime=0, stopTime={duration}, numberOfIntervals={int(duration)}, method="dassl", tolerance={tolerance}, outputFormat="csv", variableFilter="time|supplyAirC|waterFlow|command|energyResidualJ|coilHeatW|air.*T|water.*T");
+simulate(PhysicsHarness, startTime=0, stopTime={duration}, numberOfIntervals={int(duration)}, method="dassl", tolerance={tolerance}, outputFormat="mat", variableFilter=".*");
 getErrorString();
 ''')
     scratch=ROOT/'target/followup-tools/physics-execution';scratch.mkdir(exist_ok=True,parents=True)
@@ -76,9 +79,13 @@ getErrorString();
         process=subprocess.run([tools['omc'],str(script)],cwd=work,capture_output=True,text=True,timeout=300)
         (folder/f'compiler-{suffix}.log').write_text(process.stdout+process.stderr)
         result=Path(work)/'PhysicsHarness_res.csv'
-        assert process.returncode==0 and result.exists(), f'Actual Modelica execution failed: {folder}/compiler-{suffix}.log'
+        mat = Path(work)/'PhysicsHarness_res.mat'
+        assert process.returncode==0 and mat.exists(), f'Actual Modelica execution failed: {folder}/compiler-{suffix}.log'
+        export_mat_csv(mat, result, variables)
+        (folder/f'modelica-{suffix}.mat.gz').write_bytes(gzip.compress(mat.read_bytes(),mtime=0))
         data=result.read_bytes();(folder/f'modelica-{suffix}.csv.gz').write_bytes(gzip.compress(data,mtime=0))
     rows=list(csv.DictReader(data.decode().splitlines()))
+    assert rows and set(variables) <= set(rows[0]), 'Independent result export omitted required variables'
     # Event duplicates retain the final value at each exact output instant.
     by_time={round(float(row['time']),7):{k:float(v) for k,v in row.items()} for row in rows}
     assert all(math.isfinite(v) for row in by_time.values() for v in row.values())

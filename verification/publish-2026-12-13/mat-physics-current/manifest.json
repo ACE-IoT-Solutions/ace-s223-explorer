@@ -1,0 +1,925 @@
+{
+  "files": [
+    {
+      "path": "ReferenceBalances.mo",
+      "sha256": "2d3ea2910fb5c930ee21c407a20b16656ffb7a6e2e33dac0e4fd82670f7b854d",
+      "bytes": 4086
+    },
+    {
+      "path": "cases.json",
+      "sha256": "6e5cdcc44bfd2df53080d1b1e25d9eb0a4ac9f9900a093452e844c9570f3e1fb",
+      "bytes": 1557
+    },
+    {
+      "path": "checker.py",
+      "sha256": "872b2a831e015f20451bf04599bb39e0d1c9afc7e804c3744e4bfe144f434c53",
+      "bytes": 17878
+    },
+    {
+      "path": "closed-valve/Harness-coarse.mo",
+      "sha256": "f87a28618256f5d04c9252454a0f447c866b3e922d09a3643546f85f372dbad1",
+      "bytes": 292
+    },
+    {
+      "path": "closed-valve/Harness-fine.mo",
+      "sha256": "f87a28618256f5d04c9252454a0f447c866b3e922d09a3643546f85f372dbad1",
+      "bytes": 292
+    },
+    {
+      "path": "closed-valve/compiler-coarse.log",
+      "sha256": "dd2fd424927ae6bbe94811cd8ee327cf88ac18220492778869352a013e627701",
+      "bytes": 1005
+    },
+    {
+      "path": "closed-valve/compiler-fine.log",
+      "sha256": "2fa8f826c1ea23fc511eb230a3b70ff779ea7b8f5c89b347228273fc9ec256ad",
+      "bytes": 1008
+    },
+    {
+      "path": "closed-valve/execute-coarse.mos",
+      "sha256": "34be2c4126341fe01465281dad8373c35ca44da5c6b39244fdd33843d5174ea3",
+      "bytes": 1607
+    },
+    {
+      "path": "closed-valve/execute-fine.mos",
+      "sha256": "b65382a44af45bd9c4572ceed5c87735fef24937bd509e231a93a58e7e266694",
+      "bytes": 1605
+    },
+    {
+      "path": "closed-valve/modelica-coarse.csv.gz",
+      "sha256": "c65dfc001509ed10f7d9cac505f38a6eeea07b5d965579ed9ea088d46c4dc7cd",
+      "bytes": 111407
+    },
+    {
+      "path": "closed-valve/modelica-coarse.mat.gz",
+      "sha256": "a401a05196003dbd6a9ac9400cf6b74327358553c8d8ab43bb92009c9cf6b0b2",
+      "bytes": 354567
+    },
+    {
+      "path": "closed-valve/modelica-fine.csv.gz",
+      "sha256": "74ea0234da7c4d8dd53a0b27f1cc84bb08c28cd36a96bd2682b46486de158a40",
+      "bytes": 87774
+    },
+    {
+      "path": "closed-valve/modelica-fine.mat.gz",
+      "sha256": "42f92a3a9d0e9b0075bf88bed6479495ce18d16d3c0a8775ea85603434c79291",
+      "bytes": 243921
+    },
+    {
+      "path": "closed-valve/native-dt15.json.gz",
+      "sha256": "dd8c2e5f6628fb3145d6d9e33373f0cdaf8203f714509845281e3bc58e8ef4bc",
+      "bytes": 33840
+    },
+    {
+      "path": "closed-valve/native-dt15.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "closed-valve/native-dt30.json.gz",
+      "sha256": "83cf587d031b10f6a343512fcd4194d14ddec8ba40814c9a671bb7bd397161af",
+      "bytes": 22368
+    },
+    {
+      "path": "closed-valve/native-dt30.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "closed-valve/native-dt60.json.gz",
+      "sha256": "f433f9b23ed4b28fc425f242954ea1344ab380d865956cf226d715324f7943a2",
+      "bytes": 16213
+    },
+    {
+      "path": "closed-valve/native-dt60.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "closed-valve/project-input.json",
+      "sha256": "c206779452f728e0b746ff02459184199aad5bd83883163c2d3ba252fb3b7505",
+      "bytes": 12174
+    },
+    {
+      "path": "closed-valve/request-dt15.json",
+      "sha256": "d7cb93cf020d1a2d15af813cf03098e75f24c5b47061a9cf2f1000593caa8b1b",
+      "bytes": 343
+    },
+    {
+      "path": "closed-valve/request-dt30.json",
+      "sha256": "fe9567593bcbd77fb8ed34c496cc3542bf01d181b238aa6e3686462c27cf7e21",
+      "bytes": 343
+    },
+    {
+      "path": "closed-valve/request-dt60.json",
+      "sha256": "7565182bd50581eecab85c6c0c2bb9b35ac4611cb0bb9295363cda91747a76f6",
+      "bytes": 343
+    },
+    {
+      "path": "large-conductance-limit/Harness-limit.mo",
+      "sha256": "681da6a891f9da2b53f35a33bcdb8f56c2fcd8759c340b6415379358926ec6f9",
+      "bytes": 298
+    },
+    {
+      "path": "large-conductance-limit/compiler-limit.log",
+      "sha256": "650d421be320724cf6caeb234764833db8bb6da0afa0f52007ef4b654e7407b9",
+      "bytes": 1006
+    },
+    {
+      "path": "large-conductance-limit/execute-limit.mos",
+      "sha256": "dd6cf314a9fbb7a53d6259b2c0c12d206065e7844d6a77d37ee2518cc6f34425",
+      "bytes": 1617
+    },
+    {
+      "path": "large-conductance-limit/modelica-limit.csv.gz",
+      "sha256": "4fc7e39cb015a2a6e1ff8db8dc88691636aaf1dbcc03e4f0859c1d7219720835",
+      "bytes": 236035
+    },
+    {
+      "path": "large-conductance-limit/modelica-limit.mat.gz",
+      "sha256": "930d1e08be6d9d4a063bd370a08952578643e0144af6dbd35669d3f71987f9b8",
+      "bytes": 493329
+    },
+    {
+      "path": "large-conductance-limit/result.json",
+      "sha256": "5e1e12e494dcd3ea445a57cc4dac8585e320b225b42cb318283bf8d298744b47",
+      "bytes": 280
+    },
+    {
+      "path": "matrix.json",
+      "sha256": "da94b805f1a72b9acd8d6d08cc7ce1595edc03be0537830c2ce1de6c5671ddd2",
+      "bytes": 11439
+    },
+    {
+      "path": "negative-leaking-closed-valve/Harness-leak.mo",
+      "sha256": "4ecb4e3e4d31069c0c93d53bce9666d1019e8408c57e8c96020a841387d0e6c4",
+      "bytes": 294
+    },
+    {
+      "path": "negative-leaking-closed-valve/compiler-leak.log",
+      "sha256": "d0fb063de96981a8024b8c21e97e230c92d6be6ec5c8c45a01a467e17daa2e7e",
+      "bytes": 1004
+    },
+    {
+      "path": "negative-leaking-closed-valve/execute-leak.mos",
+      "sha256": "5ed3c2c75b77078d07524b73667342a40b9b3fbd8dbdd6147c91f89fca6961b5",
+      "bytes": 1622
+    },
+    {
+      "path": "negative-leaking-closed-valve/modelica-leak.csv.gz",
+      "sha256": "ed6cd16dd7671d0f36136289a249f43f9e584a220cd6f3a2764cc94495290f95",
+      "bytes": 769461
+    },
+    {
+      "path": "negative-leaking-closed-valve/modelica-leak.mat.gz",
+      "sha256": "93bfa235bf99c1f02c616d531757148d250f22ae449eda6f8267506ec5cac690",
+      "bytes": 2636780
+    },
+    {
+      "path": "negative-leaking-closed-valve/result.json",
+      "sha256": "031bb8ed1936ab95ef030e5bbbd65877c5b9869a855766e1542cda8ebf7bf00d",
+      "bytes": 216
+    },
+    {
+      "path": "negative-missing-coil/Harness-broken.mo",
+      "sha256": "3e58ac712c6f59f8cb3342a9ace45ad5cfc8af0c37f8b6783056beeeb95caa3d",
+      "bytes": 292
+    },
+    {
+      "path": "negative-missing-coil/compiler-broken.log",
+      "sha256": "e7d675c42671dc3c1547af74536d5727d21f2070b8a649f07b0c157a002067ab",
+      "bytes": 1006
+    },
+    {
+      "path": "negative-missing-coil/execute-broken.mos",
+      "sha256": "857990d18bd9870682b17a4cce1dd892d3a0a402b759ca2f06cafa8484af0dbf",
+      "bytes": 1616
+    },
+    {
+      "path": "negative-missing-coil/modelica-broken.csv.gz",
+      "sha256": "949202ddffb8181fccf04adb64622a5bd3cbbec187c420c693a3b64421d7e19c",
+      "bytes": 87779
+    },
+    {
+      "path": "negative-missing-coil/modelica-broken.mat.gz",
+      "sha256": "d26286f51c62c5c70901ac178d0365ea66c2987ae0a065049fa551dcc775dc06",
+      "bytes": 243962
+    },
+    {
+      "path": "negative-missing-coil/result.json",
+      "sha256": "4c196d1519740b64b2073bcb684fdafb63943f22b2a5dcfdbe06ec177c864e7a",
+      "bytes": 141
+    },
+    {
+      "path": "partial-valve/Harness-coarse.mo",
+      "sha256": "30cd2e56f3465cde3ba485f87a57b93892def7f84d918b2294205352f51482f0",
+      "bytes": 293
+    },
+    {
+      "path": "partial-valve/Harness-fine.mo",
+      "sha256": "30cd2e56f3465cde3ba485f87a57b93892def7f84d918b2294205352f51482f0",
+      "bytes": 293
+    },
+    {
+      "path": "partial-valve/compiler-coarse.log",
+      "sha256": "932393b4577f51d2cf0394d5a001fcfac3a8fd4b4f3926c0d87299e1f4285eca",
+      "bytes": 1008
+    },
+    {
+      "path": "partial-valve/compiler-fine.log",
+      "sha256": "a0e3f241737895ea138b9c9cf20181fbb2fbaff578ab6a2730021ec1b6048bb4",
+      "bytes": 1009
+    },
+    {
+      "path": "partial-valve/execute-coarse.mos",
+      "sha256": "17165d805178b9b1f466c20230787e1ed4232b2676142a368b57e13e2bfefec5",
+      "bytes": 1608
+    },
+    {
+      "path": "partial-valve/execute-fine.mos",
+      "sha256": "169661960a43f5731505e2af97541e7ebc796f31c6ffc992df04d2fe0531efce",
+      "bytes": 1606
+    },
+    {
+      "path": "partial-valve/modelica-coarse.csv.gz",
+      "sha256": "83321ef870ea73acb8b219ff8ab8dee26986ea6c457d7d7e1599146f7ef19015",
+      "bytes": 514654
+    },
+    {
+      "path": "partial-valve/modelica-coarse.mat.gz",
+      "sha256": "3929467e1bea0cc65969ad93f8eba35e2d40865f3d253ac1afae399b73430eff",
+      "bytes": 1958513
+    },
+    {
+      "path": "partial-valve/modelica-fine.csv.gz",
+      "sha256": "77c6643c3cfb52721041561cb5645231a726f1a87a0147a6136eec2fa45ab719",
+      "bytes": 435952
+    },
+    {
+      "path": "partial-valve/modelica-fine.mat.gz",
+      "sha256": "9680c68f3412f1b2eb23721bb55f0eb2aa3fd5213727c6d66f6902044a317583",
+      "bytes": 1593636
+    },
+    {
+      "path": "partial-valve/native-dt15.json.gz",
+      "sha256": "eaa6eb93bd5a1f93a0db00569e3160c61ee192b1cb30d707d61361dbf82c24e2",
+      "bytes": 74810
+    },
+    {
+      "path": "partial-valve/native-dt15.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "partial-valve/native-dt30.json.gz",
+      "sha256": "7883fb68de2ae979cad7569c030486dcae5ed502aa9e328f402a9bf82c57fe48",
+      "bytes": 43477
+    },
+    {
+      "path": "partial-valve/native-dt30.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "partial-valve/native-dt60.json.gz",
+      "sha256": "bed342d72faad3e81e9e40329e75f8e486a2f1e0376a4bdc6fb5108d6650304b",
+      "bytes": 27215
+    },
+    {
+      "path": "partial-valve/native-dt60.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "partial-valve/project-input.json",
+      "sha256": "933eadfa28869cf1752578c94632e07dfddba24f406f74a5bb826a28290293de",
+      "bytes": 12177
+    },
+    {
+      "path": "partial-valve/request-dt15.json",
+      "sha256": "d7cb93cf020d1a2d15af813cf03098e75f24c5b47061a9cf2f1000593caa8b1b",
+      "bytes": 343
+    },
+    {
+      "path": "partial-valve/request-dt30.json",
+      "sha256": "fe9567593bcbd77fb8ed34c496cc3542bf01d181b238aa6e3686462c27cf7e21",
+      "bytes": 343
+    },
+    {
+      "path": "partial-valve/request-dt60.json",
+      "sha256": "7565182bd50581eecab85c6c0c2bb9b35ac4611cb0bb9295363cda91747a76f6",
+      "bytes": 343
+    },
+    {
+      "path": "provenance.json",
+      "sha256": "c037fe4bcbc90b3c7cd10c4ff597aa7d626433ca34d62030129bdba1a8eb41a1",
+      "bytes": 2037
+    },
+    {
+      "path": "reference-full-open/Harness-coarse.mo",
+      "sha256": "188e8d6a4bf365353143b9d2fd42d4d9d95be22613c002a33045129ed365d1d3",
+      "bytes": 292
+    },
+    {
+      "path": "reference-full-open/Harness-fine.mo",
+      "sha256": "188e8d6a4bf365353143b9d2fd42d4d9d95be22613c002a33045129ed365d1d3",
+      "bytes": 292
+    },
+    {
+      "path": "reference-full-open/compiler-coarse.log",
+      "sha256": "992cb579be9bfc7c369952c3d24bcf90687f03ab411e3caeb824e8668ad7cf2f",
+      "bytes": 1004
+    },
+    {
+      "path": "reference-full-open/compiler-fine.log",
+      "sha256": "8d1fe3d88853ab2b39580d4cc56f41a12dc5788549c3b75d1268ed88fe8335c6",
+      "bytes": 1007
+    },
+    {
+      "path": "reference-full-open/execute-coarse.mos",
+      "sha256": "30827da72840a1346860b8d08abf01a2bb712b62547ed0d44881d5822471b037",
+      "bytes": 1614
+    },
+    {
+      "path": "reference-full-open/execute-fine.mos",
+      "sha256": "3ad813007957b3132b9a69b43548d9f18245cff0efc2603fcf530453d6e15f51",
+      "bytes": 1612
+    },
+    {
+      "path": "reference-full-open/modelica-coarse.csv.gz",
+      "sha256": "af888ca32d1b49ed9d1de04a0378f682696455ce25b6d0819314e478466038e6",
+      "bytes": 238991
+    },
+    {
+      "path": "reference-full-open/modelica-coarse.mat.gz",
+      "sha256": "ef8b1084db43aa50ec4e6dedbf62d6b06e093c2ba2b26e369227a39435bcffd8",
+      "bytes": 648865
+    },
+    {
+      "path": "reference-full-open/modelica-fine.csv.gz",
+      "sha256": "2951e82dba5f4fb0f65011d0c0224e97864b8d9ede3f53d382d0e396e41d827d",
+      "bytes": 186021
+    },
+    {
+      "path": "reference-full-open/modelica-fine.mat.gz",
+      "sha256": "770e7be4262ce3daf95240a452ef4ff8003cec42776e899164cd095e02078cdf",
+      "bytes": 484745
+    },
+    {
+      "path": "reference-full-open/native-dt15.json.gz",
+      "sha256": "d02ad3daddedd3957ce7204554b9a4629743f4566ad6797e754d0440307cb264",
+      "bytes": 47396
+    },
+    {
+      "path": "reference-full-open/native-dt15.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "reference-full-open/native-dt30.json.gz",
+      "sha256": "768d4629a11e16eb0ab550789618e3c44813ff5d437f9e8640ba6f4a20cb0eee",
+      "bytes": 29367
+    },
+    {
+      "path": "reference-full-open/native-dt30.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "reference-full-open/native-dt60.json.gz",
+      "sha256": "e80c8982ea67b8670449623a94b7a77a8a08faaeada50987b175e52f1649af67",
+      "bytes": 19811
+    },
+    {
+      "path": "reference-full-open/native-dt60.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "reference-full-open/project-input.json",
+      "sha256": "48a7221a6843578642a14d245cc30cd08c140a3c2a7daf322f16a03c4478ea1c",
+      "bytes": 12174
+    },
+    {
+      "path": "reference-full-open/request-dt15.json",
+      "sha256": "d7cb93cf020d1a2d15af813cf03098e75f24c5b47061a9cf2f1000593caa8b1b",
+      "bytes": 343
+    },
+    {
+      "path": "reference-full-open/request-dt30.json",
+      "sha256": "fe9567593bcbd77fb8ed34c496cc3542bf01d181b238aa6e3686462c27cf7e21",
+      "bytes": 343
+    },
+    {
+      "path": "reference-full-open/request-dt60.json",
+      "sha256": "7565182bd50581eecab85c6c0c2bb9b35ac4611cb0bb9295363cda91747a76f6",
+      "bytes": 343
+    },
+    {
+      "path": "regulated-reference/Harness-coarse.mo",
+      "sha256": "0ffb2cf1c2c3862b74db432e48699195e373bf666fc92c65d1fc673315f9eac6",
+      "bytes": 291
+    },
+    {
+      "path": "regulated-reference/Harness-fine.mo",
+      "sha256": "0ffb2cf1c2c3862b74db432e48699195e373bf666fc92c65d1fc673315f9eac6",
+      "bytes": 291
+    },
+    {
+      "path": "regulated-reference/compiler-coarse.log",
+      "sha256": "df4072f399902c2f0f3d33422bcd9eb695a47e8b926a444eaf8f9b53db5dd429",
+      "bytes": 1008
+    },
+    {
+      "path": "regulated-reference/compiler-fine.log",
+      "sha256": "c9d5412c6f0eda35ea747ca0d8ede06d3a1a81cc3078f10a8132a3f8ddfe98ea",
+      "bytes": 1008
+    },
+    {
+      "path": "regulated-reference/execute-coarse.mos",
+      "sha256": "4014c7ad937129a9b2175ea8a2f2b52c7d853f2cf0b45019faef461d8a1a9591",
+      "bytes": 1614
+    },
+    {
+      "path": "regulated-reference/execute-fine.mos",
+      "sha256": "c3c9441d0e1247a5625ce9e2567b6a6b0234fe28eb5eabe4ff03d6d21d8392cd",
+      "bytes": 1612
+    },
+    {
+      "path": "regulated-reference/modelica-coarse.csv.gz",
+      "sha256": "95228e714cba8f7d67b7db7cf3f5a7b63ae85f80de92e901ce407a50f14f8915",
+      "bytes": 1012566
+    },
+    {
+      "path": "regulated-reference/modelica-coarse.mat.gz",
+      "sha256": "105a4375af3d396323c3a2910569f9c4abea99eda1f05d304c6967fc6c161e51",
+      "bytes": 3926024
+    },
+    {
+      "path": "regulated-reference/modelica-fine.csv.gz",
+      "sha256": "19191f5022455fae4417b6dfad3703ac292f61259bc01f83985ed3267790b537",
+      "bytes": 1010022
+    },
+    {
+      "path": "regulated-reference/modelica-fine.mat.gz",
+      "sha256": "2547f33f398dd36d99b75feb256b167355bde51a23953b83c087681795d44737",
+      "bytes": 3921681
+    },
+    {
+      "path": "regulated-reference/native-dt15.json.gz",
+      "sha256": "5a55b05b58d2f94c6ba630eda17c23a0f8846b6822c7d198f6ed81f3c79796bf",
+      "bytes": 172974
+    },
+    {
+      "path": "regulated-reference/native-dt15.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "regulated-reference/native-dt30.json.gz",
+      "sha256": "569f1c4dce2453f8d4f525e634610ba9005bf5ea0f7e029347723763fb35310d",
+      "bytes": 93338
+    },
+    {
+      "path": "regulated-reference/native-dt30.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "regulated-reference/native-dt60.json.gz",
+      "sha256": "99a5e2766302be4e1a8e75abc6c9bc93a4a264a6fd7c8f49f26292dd701f3341",
+      "bytes": 52875
+    },
+    {
+      "path": "regulated-reference/native-dt60.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "regulated-reference/project-input.json",
+      "sha256": "8096242912e2f4e0084b0627f8f46c7c659ff420be7d9773a2a6e62737fba284",
+      "bytes": 12831
+    },
+    {
+      "path": "regulated-reference/request-dt15.json",
+      "sha256": "d7cb93cf020d1a2d15af813cf03098e75f24c5b47061a9cf2f1000593caa8b1b",
+      "bytes": 343
+    },
+    {
+      "path": "regulated-reference/request-dt30.json",
+      "sha256": "fe9567593bcbd77fb8ed34c496cc3542bf01d181b238aa6e3686462c27cf7e21",
+      "bytes": 343
+    },
+    {
+      "path": "regulated-reference/request-dt60.json",
+      "sha256": "7565182bd50581eecab85c6c0c2bb9b35ac4611cb0bb9295363cda91747a76f6",
+      "bytes": 343
+    },
+    {
+      "path": "result.json",
+      "sha256": "1892c99695eabcd0f88e96a8be0ddcfa998c4ceda9118842c0a96520a21eafab",
+      "bytes": 716
+    },
+    {
+      "path": "reverse-heat/Harness-coarse.mo",
+      "sha256": "6ec8c6fbdc4c244ff25e87c93fbb6c46678f5b2238307e65e36602a4ecb49426",
+      "bytes": 294
+    },
+    {
+      "path": "reverse-heat/Harness-fine.mo",
+      "sha256": "6ec8c6fbdc4c244ff25e87c93fbb6c46678f5b2238307e65e36602a4ecb49426",
+      "bytes": 294
+    },
+    {
+      "path": "reverse-heat/compiler-coarse.log",
+      "sha256": "07d11082cb0682e92bed483a69efb2869831f3f52bc0a881652f2ccd357b565c",
+      "bytes": 1006
+    },
+    {
+      "path": "reverse-heat/compiler-fine.log",
+      "sha256": "3f1648d969f61abcc2f0f433986bad6bc224e176c1c0a445af2658747474613b",
+      "bytes": 1009
+    },
+    {
+      "path": "reverse-heat/execute-coarse.mos",
+      "sha256": "54befaf23e2054a7c3a328186e9fb5c828e3d4d7bcc546b1ca1346850ce15e38",
+      "bytes": 1607
+    },
+    {
+      "path": "reverse-heat/execute-fine.mos",
+      "sha256": "5f48ec85078fe595f10e46f6f2d43a0c5a2951e95700eca8f004bb010e60ada3",
+      "bytes": 1605
+    },
+    {
+      "path": "reverse-heat/modelica-coarse.csv.gz",
+      "sha256": "b4905f9c0f10149064cea7d87e63e743ddb5a0a754640be46c11300a25094cfa",
+      "bytes": 231785
+    },
+    {
+      "path": "reverse-heat/modelica-coarse.mat.gz",
+      "sha256": "9693030e0e3d942f50a08076ef82da61bd89dfe0358fa7b37bd7ab70d4768b93",
+      "bytes": 729714
+    },
+    {
+      "path": "reverse-heat/modelica-fine.csv.gz",
+      "sha256": "b92b55be45f3b63af41d2c3d415ff2d70e7d757581a5654e3f4f5ee10f84ac4f",
+      "bytes": 181411
+    },
+    {
+      "path": "reverse-heat/modelica-fine.mat.gz",
+      "sha256": "7f070acf10c233a4ddbba32b4eb307904fc48ee452d0876f12c09ec7df0ca4d2",
+      "bytes": 543158
+    },
+    {
+      "path": "reverse-heat/native-dt15.json.gz",
+      "sha256": "5894a60efcfb38f9da99fe033c0b0603d7cd042b685ba2986758b3e30d6f5a6a",
+      "bytes": 47076
+    },
+    {
+      "path": "reverse-heat/native-dt15.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "reverse-heat/native-dt30.json.gz",
+      "sha256": "d689d524e6cdcf7995448f62f0cf245bc8db3cab0749b3c023d997507a971ca8",
+      "bytes": 29252
+    },
+    {
+      "path": "reverse-heat/native-dt30.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "reverse-heat/native-dt60.json.gz",
+      "sha256": "adf3e5fbc04ebef040733b75f11dc47932cb6eff5726ca02ff071fef953e300f",
+      "bytes": 19722
+    },
+    {
+      "path": "reverse-heat/native-dt60.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "reverse-heat/project-input.json",
+      "sha256": "48a7221a6843578642a14d245cc30cd08c140a3c2a7daf322f16a03c4478ea1c",
+      "bytes": 12174
+    },
+    {
+      "path": "reverse-heat/request-dt15.json",
+      "sha256": "96c226cc19967b7aa30fa82df43793278b72b876b32f82e0fff30b97910fa58a",
+      "bytes": 345
+    },
+    {
+      "path": "reverse-heat/request-dt30.json",
+      "sha256": "da4f8a83b52291f7ca79c1ce732eccb09c64423770e275b8de855e6a606b45bb",
+      "bytes": 345
+    },
+    {
+      "path": "reverse-heat/request-dt60.json",
+      "sha256": "56b0ab6cdaf2071bfc63674b66b1ba51a6827f9cdbd3ad222c44a0099e8fdf72",
+      "bytes": 345
+    },
+    {
+      "path": "slow-storage-convergence/Harness-coarse.mo",
+      "sha256": "61913257242c6c8b0c28a14c8a59aaf7348a9a20dca918e93ee96e31139e7596",
+      "bytes": 292
+    },
+    {
+      "path": "slow-storage-convergence/Harness-fine.mo",
+      "sha256": "61913257242c6c8b0c28a14c8a59aaf7348a9a20dca918e93ee96e31139e7596",
+      "bytes": 292
+    },
+    {
+      "path": "slow-storage-convergence/compiler-coarse.log",
+      "sha256": "729a0c517cfecfb9f8c93a0a029f4ac93c9dea5669956916ad250a3af8e5e53c",
+      "bytes": 1008
+    },
+    {
+      "path": "slow-storage-convergence/compiler-fine.log",
+      "sha256": "53b386cbfae19658170d775e70b4099288d7815a5b1400d93b3d3fd612472571",
+      "bytes": 1008
+    },
+    {
+      "path": "slow-storage-convergence/execute-coarse.mos",
+      "sha256": "f18dc8ab7623eb15f1a0da53336cff63e4f3ed3507fa1f6112498594fcbbbe4b",
+      "bytes": 1621
+    },
+    {
+      "path": "slow-storage-convergence/execute-fine.mos",
+      "sha256": "a412aeefc95041c3f300e05785ebd31360733da2681fb346abe93ce489b2ca5c",
+      "bytes": 1619
+    },
+    {
+      "path": "slow-storage-convergence/modelica-coarse.csv.gz",
+      "sha256": "467af81e25fcd75f66b4f0bb4594d3b242811de43c3097dcdffa6d42f006a182",
+      "bytes": 4967048
+    },
+    {
+      "path": "slow-storage-convergence/modelica-coarse.mat.gz",
+      "sha256": "e942cfe353fb0659ba8b6db236c61f8e20e91612f0c7c1a87145a4b1070aa7fd",
+      "bytes": 15203679
+    },
+    {
+      "path": "slow-storage-convergence/modelica-fine.csv.gz",
+      "sha256": "6eea045b9d4191bd3c4ab5e8bd2ab74f73eb31fa9bc42a641d65707c07ec7001",
+      "bytes": 4528029
+    },
+    {
+      "path": "slow-storage-convergence/modelica-fine.mat.gz",
+      "sha256": "c27773309862d29e2fede39e44f56ada62bc54dcff3b55f0fc3ab9d67d710b7c",
+      "bytes": 13428427
+    },
+    {
+      "path": "slow-storage-convergence/native-dt15.json.gz",
+      "sha256": "50c8a05e65198fb2919585d2c9cf4fb9d1dbacee0c04f478ec4756f4a20e2e0d",
+      "bytes": 645807
+    },
+    {
+      "path": "slow-storage-convergence/native-dt15.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "slow-storage-convergence/native-dt30.json.gz",
+      "sha256": "7cac94b821a7141493f9dccc19dca464f2873bd8018e6461941dab5fe888a02a",
+      "bytes": 336091
+    },
+    {
+      "path": "slow-storage-convergence/native-dt30.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "slow-storage-convergence/native-dt60.json.gz",
+      "sha256": "d812444dc60e6a6dc6262233f7fb59f6410e68449eed9e9248fc7cda0f5f82cc",
+      "bytes": 180078
+    },
+    {
+      "path": "slow-storage-convergence/native-dt60.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "slow-storage-convergence/project-input.json",
+      "sha256": "48a7221a6843578642a14d245cc30cd08c140a3c2a7daf322f16a03c4478ea1c",
+      "bytes": 12174
+    },
+    {
+      "path": "slow-storage-convergence/request-dt15.json",
+      "sha256": "39834bf9d3b6082fb8cf0c662c0fd6f413a770a915889a1dbc9e7c465aaa0bd5",
+      "bytes": 342
+    },
+    {
+      "path": "slow-storage-convergence/request-dt30.json",
+      "sha256": "ad31b29336d80c66f0b59c38118ec19b7e0e2362dc275e859dd55518ead7dbc6",
+      "bytes": 342
+    },
+    {
+      "path": "slow-storage-convergence/request-dt60.json",
+      "sha256": "51f63c1747d210add7ae3963f479e8529e3e80f0ec88269f2b003724e148897f",
+      "bytes": 342
+    },
+    {
+      "path": "unreachable-target/Harness-coarse.mo",
+      "sha256": "f6304306bae25565dc899bb798368079910d980ebd286b948d8c81149c10bfb9",
+      "bytes": 290
+    },
+    {
+      "path": "unreachable-target/Harness-fine.mo",
+      "sha256": "f6304306bae25565dc899bb798368079910d980ebd286b948d8c81149c10bfb9",
+      "bytes": 290
+    },
+    {
+      "path": "unreachable-target/compiler-coarse.log",
+      "sha256": "03fa3632168804c6f1e51ad5a3ef520ff2b31b7ca2e6606cbaa4fbbce6473b1c",
+      "bytes": 1008
+    },
+    {
+      "path": "unreachable-target/compiler-fine.log",
+      "sha256": "ccbe84e265d610e24fe2bff55df18681826bae3f9d9b23205fea60fa22c13f4e",
+      "bytes": 1005
+    },
+    {
+      "path": "unreachable-target/execute-coarse.mos",
+      "sha256": "621a891d2ca6d0cf98d915121d5b3ef3b4fcfb1ca0f801ebe14647d82b3a9485",
+      "bytes": 1613
+    },
+    {
+      "path": "unreachable-target/execute-fine.mos",
+      "sha256": "42c774e89399ae2e58971e507491235f99a5720c426ced3e35340e00db00b633",
+      "bytes": 1611
+    },
+    {
+      "path": "unreachable-target/modelica-coarse.csv.gz",
+      "sha256": "56ed15502ed49967d59561731435ffabd032183923f63a36914dd80d1c981853",
+      "bytes": 513262
+    },
+    {
+      "path": "unreachable-target/modelica-coarse.mat.gz",
+      "sha256": "39c7ab4ffb09c689200c1d3a3a39c81e8f5489538466ce7aaa580c1742060581",
+      "bytes": 2338961
+    },
+    {
+      "path": "unreachable-target/modelica-fine.csv.gz",
+      "sha256": "809f975a6fb0240d4ede88de7ddbd915b1d6191db428e1f017d8ea2abe506e66",
+      "bytes": 275404
+    },
+    {
+      "path": "unreachable-target/modelica-fine.mat.gz",
+      "sha256": "06af4fc278865d4f92b56e5f6b4c35e8c47e139d574cc47cfc9bf7d9618068e7",
+      "bytes": 1159423
+    },
+    {
+      "path": "unreachable-target/native-dt15.json.gz",
+      "sha256": "84ea353ef4caaa78ea61ee192cd60125e3d2fad2d19b85c16d246002142eabd9",
+      "bytes": 52568
+    },
+    {
+      "path": "unreachable-target/native-dt15.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "unreachable-target/native-dt30.json.gz",
+      "sha256": "8893fbb23c3671c033927fee8c75662b461899339ab1d46b65fe37b7c323aea1",
+      "bytes": 31835
+    },
+    {
+      "path": "unreachable-target/native-dt30.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "unreachable-target/native-dt60.json.gz",
+      "sha256": "967cc0c62f2514d880561b30c8e45d5eed8ef835152ed43634b626ac9dabd9ac",
+      "bytes": 21378
+    },
+    {
+      "path": "unreachable-target/native-dt60.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "unreachable-target/project-input.json",
+      "sha256": "62b6ccd517521b5844939640aa2e2bbbd38130bf6d3420757d4dbe0f6bceeffe",
+      "bytes": 12830
+    },
+    {
+      "path": "unreachable-target/request-dt15.json",
+      "sha256": "d7cb93cf020d1a2d15af813cf03098e75f24c5b47061a9cf2f1000593caa8b1b",
+      "bytes": 343
+    },
+    {
+      "path": "unreachable-target/request-dt30.json",
+      "sha256": "fe9567593bcbd77fb8ed34c496cc3542bf01d181b238aa6e3686462c27cf7e21",
+      "bytes": 343
+    },
+    {
+      "path": "unreachable-target/request-dt60.json",
+      "sha256": "7565182bd50581eecab85c6c0c2bb9b35ac4611cb0bb9295363cda91747a76f6",
+      "bytes": 343
+    },
+    {
+      "path": "zero-conductance/Harness-coarse.mo",
+      "sha256": "5ac40ec748f2d11e4096b54057b33f40d30e56e7fb5d1726b124812f3112122d",
+      "bytes": 292
+    },
+    {
+      "path": "zero-conductance/Harness-fine.mo",
+      "sha256": "5ac40ec748f2d11e4096b54057b33f40d30e56e7fb5d1726b124812f3112122d",
+      "bytes": 292
+    },
+    {
+      "path": "zero-conductance/compiler-coarse.log",
+      "sha256": "427690fb668d9b2717eff049d6f2273526a9154e95b39a7d4dccf632b26395aa",
+      "bytes": 1009
+    },
+    {
+      "path": "zero-conductance/compiler-fine.log",
+      "sha256": "3542a9cefa0a6f64bf36aa03d64999ebd6d97afa90112b765fdfd46de0baa634",
+      "bytes": 1008
+    },
+    {
+      "path": "zero-conductance/execute-coarse.mos",
+      "sha256": "bd5e48d51b4dd5593b498ddc0062219ce68902c0494160f26f2cd76b77df374b",
+      "bytes": 1611
+    },
+    {
+      "path": "zero-conductance/execute-fine.mos",
+      "sha256": "c26daba7439e81fa9e506f5c894dccdb29659d82d69ebe95d3ff06f3fc2dee0e",
+      "bytes": 1609
+    },
+    {
+      "path": "zero-conductance/modelica-coarse.csv.gz",
+      "sha256": "c100777dd0b123f1f7e493d0b389b3e8befc6c8b0a015a03814c19493f71fccd",
+      "bytes": 111409
+    },
+    {
+      "path": "zero-conductance/modelica-coarse.mat.gz",
+      "sha256": "1ea53bca29e09b71f1228ad814f2bb4d0c295a745767a3ee9a9c543f09ba5801",
+      "bytes": 354559
+    },
+    {
+      "path": "zero-conductance/modelica-fine.csv.gz",
+      "sha256": "949202ddffb8181fccf04adb64622a5bd3cbbec187c420c693a3b64421d7e19c",
+      "bytes": 87779
+    },
+    {
+      "path": "zero-conductance/modelica-fine.mat.gz",
+      "sha256": "4f2d0a9a8ccb9bb0c5148a50068c7727b0cf3ab730ae5c1bbc144070f05caa00",
+      "bytes": 243959
+    },
+    {
+      "path": "zero-conductance/native-dt15.json.gz",
+      "sha256": "66a95fbea9d8fabbd5ba7265607a40f5749a4eb09950c737cf9581f49af48899",
+      "bytes": 34158
+    },
+    {
+      "path": "zero-conductance/native-dt15.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "zero-conductance/native-dt30.json.gz",
+      "sha256": "ac9aee247470a60c5fd872160d2dc1c008f885b07fd3107d6e60ac1aa679d679",
+      "bytes": 22591
+    },
+    {
+      "path": "zero-conductance/native-dt30.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "zero-conductance/native-dt60.json.gz",
+      "sha256": "f5c95324703ca0de5ba0f3b927e508087f48dffb20c9d5034a1013caa6df5f2c",
+      "bytes": 16306
+    },
+    {
+      "path": "zero-conductance/native-dt60.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "zero-conductance/project-input.json",
+      "sha256": "48a7221a6843578642a14d245cc30cd08c140a3c2a7daf322f16a03c4478ea1c",
+      "bytes": 12174
+    },
+    {
+      "path": "zero-conductance/request-dt15.json",
+      "sha256": "638ff1ac640bfe61fe4eda8f1595f10a2423be0b8c92f18e0067823343086721",
+      "bytes": 343
+    },
+    {
+      "path": "zero-conductance/request-dt30.json",
+      "sha256": "16fde92cc48e5fe92a682a50594387c3ad4fde9602d475ef9b9b8dab9251d0d6",
+      "bytes": 343
+    },
+    {
+      "path": "zero-conductance/request-dt60.json",
+      "sha256": "f23d5605cf43babb8886bee53b3736aecc490c8f035ee25ab757c182edb3c642",
+      "bytes": 343
+    }
+  ],
+  "scope": "Exact captured numerical receipts, Modelica sources, native requests/results, adapter and provenance."
+}
