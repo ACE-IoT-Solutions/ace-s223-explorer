@@ -1,0 +1,14 @@
+setModelicaPath("/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/OpenModelica-ModelicaStandardLibrary-8df0769a9cee6ad04ddfff95faee64cd70f662ec:" + getModelicaPath());
+pinnedComplexLoaded := loadFile("/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/OpenModelica-ModelicaStandardLibrary-8df0769a9cee6ad04ddfff95faee64cd70f662ec/Complex.mo");
+pinnedServicesLoaded := loadFile("/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/OpenModelica-ModelicaStandardLibrary-8df0769a9cee6ad04ddfff95faee64cd70f662ec/ModelicaServices/package.mo");
+pinnedModelicaLoaded := loadFile("/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/OpenModelica-ModelicaStandardLibrary-8df0769a9cee6ad04ddfff95faee64cd70f662ec/Modelica/package.mo");
+if not (pinnedComplexLoaded and pinnedServicesLoaded and pinnedModelicaLoaded) or getVersion(Modelica) <> "4.1.0" then
+  print("Pinned Modelica library loading/version check failed\n");
+  exit(1);
+end if;
+writeFile("/Users/acedrew/aceiot-projects/ace-s223-explorer/target/publish/final-libraries-translation/compiler-results.txt", "modelica=" + String((pinnedComplexLoaded and pinnedServicesLoaded and pinnedModelicaLoaded)) + "\n");
+writeFile("/Users/acedrew/aceiot-projects/ace-s223-explorer/target/publish/final-libraries-translation/compiler-results.txt", "buildings=" + String(loadFile("/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/modelica-buildings-d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7/Buildings/package.mo")) + "\n", true);
+writeFile("/Users/acedrew/aceiot-projects/ace-s223-explorer/target/publish/final-libraries-translation/compiler-results.txt", "model=" + String(loadFile("/Users/acedrew/aceiot-projects/ace-s223-explorer/verification/publish-2026-12-13/generated-conformance-final/apar-air-handling-system/control.mo")) + "\n", true);
+writeFile("/Users/acedrew/aceiot-projects/ace-s223-explorer/target/publish/final-libraries-translation/compiler-results.txt", checkModel(S223Generated.GeneratedControl) + "\n", true);
+writeFile("/Users/acedrew/aceiot-projects/ace-s223-explorer/target/publish/final-libraries-translation/compiler-results.txt", "translate=" + String(translateModel(S223Generated.GeneratedControl)) + "\n", true);
+getErrorString();

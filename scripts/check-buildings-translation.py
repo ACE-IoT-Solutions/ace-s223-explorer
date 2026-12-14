@@ -42,9 +42,11 @@ def main():
     script = output / "translate.mos"
     proof = output / "compiler-results.txt"
     search = ""
+    modelica_load = f"loadModel(Modelica, {{{quote(args.modelica_version)}}})"
     if args.modelica_root:
         search = f"setModelicaPath({quote(str(args.modelica_root.resolve()) + os.pathsep)} + getModelicaPath());\n" + load_pinned_modelica(args.modelica_root, args.modelica_version)
-    script.write_text(search + f'''writeFile({quote(str(proof))}, "modelica=" + String(loadModel(Modelica, {{{quote(args.modelica_version)}}})) + "\\n");
+        modelica_load = "(pinnedComplexLoaded and pinnedServicesLoaded and pinnedModelicaLoaded)"
+    script.write_text(search + f'''writeFile({quote(str(proof))}, "modelica=" + String({modelica_load}) + "\\n");
 writeFile({quote(str(proof))}, "buildings=" + String(loadFile({quote(str(library))})) + "\\n", true);
 writeFile({quote(str(proof))}, "model=" + String(loadFile({quote(str(model))})) + "\\n", true);
 writeFile({quote(str(proof))}, checkModel({args.class_name}) + "\\n", true);

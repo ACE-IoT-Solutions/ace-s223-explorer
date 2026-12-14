@@ -13,4 +13,10 @@ def load_pinned_modelica(root, expected_version='4.1.0'):
     version = re.search(r'(?m)^\s*version\s*=\s*"([^"]+)"', package)
     if not version or version.group(1) != expected_version:
         raise ValueError(f'Pinned Modelica version does not match {expected_version}')
-    return ''.join(f'loadFile({json.dumps(str(path))});\n' for path in files)
+    variables = ['pinnedComplexLoaded', 'pinnedServicesLoaded', 'pinnedModelicaLoaded']
+    script = ''.join(f'{name} := loadFile({json.dumps(str(path))});\n' for name, path in zip(variables, files))
+    script += ('if not (' + ' and '.join(variables) + ') or getVersion(Modelica) <> '
+               + json.dumps(expected_version) + ' then\n'
+               + '  print("Pinned Modelica library loading/version check failed\\n");\n'
+               + '  exit(1);\nend if;\n')
+    return script

@@ -64,7 +64,7 @@ def execute_modelica(tools, case, folder, tolerance, suffix, duration):
     script = folder/f'execute-{suffix}.mos'
     quote=json.dumps
     script.write_text(f'''setModelicaPath({quote(str(Path(tools['modelicaRoot']).resolve())+os.pathsep)} + getModelicaPath());
-{load_pinned_modelica(tools['modelicaRoot'])}loadModel(Modelica, {{"4.1.0"}});
+{load_pinned_modelica(tools['modelicaRoot'])}
 loadFile({quote(str(Path(tools['buildingsRoot'])/'Buildings/package.mo'))});
 loadFile({quote(str(REFERENCE))});
 loadFile({quote(str(harness))});
