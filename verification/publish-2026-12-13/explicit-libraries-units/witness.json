@@ -1,0 +1,229 @@
+{
+  "bindings": [
+    {
+      "cdlPort": "f_mean.y",
+      "direction": "internal-output",
+      "functionId": "urn:pid:reference-vav:entity:mean",
+      "portName": "y",
+      "propertyId": "urn:pid:reference-vav:control-signal:mean:f_y"
+    },
+    {
+      "cdlPort": "f_mean_2draised.u",
+      "direction": "internal-input",
+      "functionId": "urn:pid:reference-vav:entity:mean-raised",
+      "portName": "u",
+      "propertyId": "urn:pid:reference-vav:control-signal:mean:f_y"
+    },
+    {
+      "cdlPort": "f_delta_u",
+      "direction": "input",
+      "functionId": "urn:pid:reference-vav:entity:delta",
+      "portName": "u",
+      "propertyId": "urn:pid:reference-vav:entity:temperature-delta"
+    },
+    {
+      "cdlPort": "f_delta_y",
+      "direction": "output",
+      "functionId": "urn:pid:reference-vav:entity:delta",
+      "portName": "y",
+      "propertyId": "urn:pid:reference-vav:entity:doubled-delta"
+    },
+    {
+      "cdlPort": "f_mean_u",
+      "direction": "input",
+      "functionId": "urn:pid:reference-vav:entity:mean",
+      "portName": "u",
+      "propertyId": "urn:pid:reference-vav:entity:temperature-pair"
+    },
+    {
+      "cdlPort": "f_mean_2draised_y",
+      "direction": "output",
+      "functionId": "urn:pid:reference-vav:entity:mean-raised",
+      "portName": "y",
+      "propertyId": "urn:pid:reference-vav:entity:raised-mean"
+    },
+    {
+      "cdlPort": "f_shift_u",
+      "direction": "input",
+      "functionId": "urn:pid:reference-vav:entity:shift",
+      "portName": "u",
+      "propertyId": "urn:pid:reference-vav:entity:supply-temp"
+    },
+    {
+      "cdlPort": "f_shift_y",
+      "direction": "output",
+      "functionId": "urn:pid:reference-vav:entity:shift",
+      "portName": "y",
+      "propertyId": "urn:pid:reference-vav:entity:raised-temperature"
+    }
+  ],
+  "className": "S223Generated.GeneratedControl",
+  "meaning": "Manual physical-unit normalization:20 C +3.5 K =296.65 K; mean20/25 C +3.5 K =299.15 K; double18 F difference =20 K difference",
+  "nativeRequest": {
+    "inputs": {
+      "supply-temp": [
+        {
+          "type": "real",
+          "value": 20.0
+        },
+        {
+          "type": "real",
+          "value": 20.0
+        }
+      ],
+      "temperature-delta": [
+        {
+          "type": "real",
+          "value": 18.0
+        },
+        {
+          "type": "real",
+          "value": 18.0
+        }
+      ],
+      "temperature-pair": [
+        {
+          "type": "array",
+          "value": [
+            {
+              "type": "real",
+              "value": 20.0
+            },
+            {
+              "type": "real",
+              "value": 25.0
+            }
+          ]
+        },
+        {
+          "type": "array",
+          "value": [
+            {
+              "type": "real",
+              "value": 20.0
+            },
+            {
+              "type": "real",
+              "value": 25.0
+            }
+          ]
+        }
+      ]
+    },
+    "steps": 2,
+    "timestepSeconds": 1
+  },
+  "nativeResult": {
+    "dimensions": {
+      "urn:pid:reference-vav:control-signal:mean:f_y": [],
+      "urn:pid:reference-vav:entity:doubled-delta": [],
+      "urn:pid:reference-vav:entity:raised-mean": [],
+      "urn:pid:reference-vav:entity:raised-temperature": [],
+      "urn:pid:reference-vav:entity:supply-temp": [],
+      "urn:pid:reference-vav:entity:temperature-delta": [],
+      "urn:pid:reference-vav:entity:temperature-pair": [
+        2
+      ]
+    },
+    "samples": [
+      {
+        "timeSeconds": 1.0,
+        "values": {
+          "urn:pid:reference-vav:control-signal:mean:f_y": {
+            "type": "real",
+            "value": 22.5
+          },
+          "urn:pid:reference-vav:entity:doubled-delta": {
+            "type": "real",
+            "value": 36.0
+          },
+          "urn:pid:reference-vav:entity:raised-mean": {
+            "type": "real",
+            "value": 26.0
+          },
+          "urn:pid:reference-vav:entity:raised-temperature": {
+            "type": "real",
+            "value": 23.5
+          },
+          "urn:pid:reference-vav:entity:supply-temp": {
+            "type": "real",
+            "value": 20.0
+          },
+          "urn:pid:reference-vav:entity:temperature-delta": {
+            "type": "real",
+            "value": 18.0
+          },
+          "urn:pid:reference-vav:entity:temperature-pair": {
+            "type": "array",
+            "value": [
+              {
+                "type": "real",
+                "value": 20.0
+              },
+              {
+                "type": "real",
+                "value": 25.0
+              }
+            ]
+          }
+        }
+      },
+      {
+        "timeSeconds": 2.0,
+        "values": {
+          "urn:pid:reference-vav:control-signal:mean:f_y": {
+            "type": "real",
+            "value": 22.5
+          },
+          "urn:pid:reference-vav:entity:doubled-delta": {
+            "type": "real",
+            "value": 36.0
+          },
+          "urn:pid:reference-vav:entity:raised-mean": {
+            "type": "real",
+            "value": 26.0
+          },
+          "urn:pid:reference-vav:entity:raised-temperature": {
+            "type": "real",
+            "value": 23.5
+          },
+          "urn:pid:reference-vav:entity:supply-temp": {
+            "type": "real",
+            "value": 20.0
+          },
+          "urn:pid:reference-vav:entity:temperature-delta": {
+            "type": "real",
+            "value": 18.0
+          },
+          "urn:pid:reference-vav:entity:temperature-pair": {
+            "type": "array",
+            "value": [
+              {
+                "type": "real",
+                "value": 20.0
+              },
+              {
+                "type": "real",
+                "value": 25.0
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "timestepSeconds": 1
+  },
+  "siExpectedOutputs": {
+    "f_delta_y": 20.0,
+    "f_mean_2draised_y": 299.15,
+    "f_shift_y": 296.65
+  },
+  "siInputs": {
+    "f_delta_u": 10.0,
+    "f_mean_u": [
+      293.15,
+      298.15
+    ],
+    "f_shift_u": 293.15
+  }
+}

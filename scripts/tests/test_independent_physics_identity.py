@@ -2,6 +2,8 @@
 import importlib.util
 from pathlib import Path
 import unittest
+import sys
+sys.path.insert(0, str(Path(__file__).parents[1]))
 
 spec = importlib.util.spec_from_file_location('physics', Path(__file__).parents[1] / 'check-independent-physics.py')
 physics = importlib.util.module_from_spec(spec)

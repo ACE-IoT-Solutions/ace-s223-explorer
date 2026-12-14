@@ -16,6 +16,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+from modelica_libraries import load_pinned_modelica
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT/'verification/fixtures/independent-physics'
@@ -63,7 +64,7 @@ def execute_modelica(tools, case, folder, tolerance, suffix, duration):
     script = folder/f'execute-{suffix}.mos'
     quote=json.dumps
     script.write_text(f'''setModelicaPath({quote(str(Path(tools['modelicaRoot']).resolve())+os.pathsep)} + getModelicaPath());
-loadModel(Modelica, {{"4.1.0"}});
+{load_pinned_modelica(tools['modelicaRoot'])}loadModel(Modelica, {{"4.1.0"}});
 loadFile({quote(str(Path(tools['buildingsRoot'])/'Buildings/package.mo'))});
 loadFile({quote(str(REFERENCE))});
 loadFile({quote(str(harness))});

@@ -11,6 +11,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+from modelica_libraries import load_pinned_modelica
 
 
 def main():
@@ -52,7 +53,7 @@ def main():
     script = output / 'execute.mos'
     quote = json.dumps
     script.write_text(f'''setModelicaPath({quote(str(args.modelica_root.resolve()) + os.pathsep)} + getModelicaPath());
-loadModel(Modelica, {{"4.1.0"}});
+{load_pinned_modelica(args.modelica_root)}loadModel(Modelica, {{"4.1.0"}});
 loadFile({quote(str((args.buildings_root / 'Buildings/package.mo').resolve(strict=True)))});
 loadFile({quote(str(model))});
 loadFile({quote(str(harness))});
