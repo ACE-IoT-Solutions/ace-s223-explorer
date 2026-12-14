@@ -48,7 +48,7 @@ for(const [name,equipmentClass] of [['hot-water-plant','Boiler'],['chilled-water
  assert.ok(named.length,JSON.stringify(outcome.diagnostics));
  unsupported.push({project:name,diagnostics:named});
 }
-const output=resolve(root,process.env.ECONOMIZER_PROOF_OUTPUT??'verification/followups/economizer-simulation');fs.mkdirSync(output,{recursive:true});
+const output=resolve(root,process.env.ECONOMIZER_PROOF_OUTPUT??'target/economizer-simulation');fs.mkdirSync(output,{recursive:true});
 fs.writeFileSync(resolve(output,'project-input.json'),project);fs.writeFileSync(resolve(output,'request-input.json'),request);
 const trace=gzipSync(JSON.stringify({result:actual.result,series:actual.series}));fs.writeFileSync(resolve(output,'actual-wasm-trace.json.gz'),trace);
 const proof={wasmSha256:digest(bytes),nativeCliSha256:digest(fs.readFileSync(cli)),scriptSha256:digest(fs.readFileSync(fileURLToPath(import.meta.url))),projectSha256:digest(project),requestSha256:digest(request),traceSha256:digest(trace),capabilities:JSON.parse(capabilities()),fullNativeTraceParity:true,samples:result.samples.length,explicitOutdoorFlowKgS:.2,explicitReliefFlowKgS:.2,recirculationFlowKgS:.8,supplyFlowKgS:1,combinedEnergyResidualJ:result.combinedEnergyBalanceResidualJ,unsupported};

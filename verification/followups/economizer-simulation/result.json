@@ -1,10 +1,10 @@
 {
-  "wasmSha256": "6ec92a8773bf6b9d558ab47950ad313abb39a0de7b45eac2928d51f1e40246a9",
-  "nativeCliSha256": "f07cc4b31d32288f9fc8c7b5b3c081a9bd2932ddaea8f24d5fa7fbc16cecfa91",
-  "scriptSha256": "e68d60fae06fae45cfc1a4da17b45dc39100b7ed695ffe4fade9a91e531592f5",
-  "projectSha256": "9b4c522f7d0c6eb8160903d9ba2849ceeea8831bc8f61aaf3f63ceaf7962accc",
-  "requestSha256": "6d8e0476614d2d182759adc276015159b331a2205c7320fed392dbe568548e13",
-  "traceSha256": "80caf2c306ed40ff30eb50d7e2966b6de3d6ec4476e2999734466833f51cab3e",
+  "wasmSha256": "657040aed91af34b5f49f5c7f3d038cbcc0eef372169b3fd597343e24e2cf7dc",
+  "nativeCliSha256": "ce8c74477a387937652bbb6ff49ee99c0d2b7927cc13eae80dbf34c7aca93f6f",
+  "scriptSha256": "5a0ec703b2d2896a15037d61cbbbbebde46bdde2369cf8ce45ea2beaab7b57c6",
+  "projectSha256": "27ec6c15f6b0dcb11ffd49dfd2f1f66d2f1bf3d0548e1b6ca0bfd374d3a1589f",
+  "requestSha256": "07c4d4e01db59049a66fb817fa9122a56e35b4aba94aa7f69391031b13612354",
+  "traceSha256": "c8bfc08e19d49f2128e9e02161c0dec011d4c4d9323494eedefadda90f22b280",
   "capabilities": {
     "generators": [
       "brick",
@@ -13,7 +13,7 @@
       "cdl",
       "modelica"
     ],
-    "projectContractFingerprint": "e3cf01bb027bb8aa",
+    "projectContractFingerprint": "148f41bf097a6609",
     "schema": "pid-project-v1",
     "semanticConformance": "reported-per-graph",
     "shaclSupported": [
@@ -25,27 +25,26 @@
     "simulation": true,
     "simulationScope": "graph-derived-branched-air-water-networks-with-explicit-flow-and-thermal-boundaries",
     "validation": "official-shacl-core-sparql-shacl-af",
-    "workerProtocolRevision": 8
+    "workerProtocolRevision": 5
   },
   "fullNativeTraceParity": true,
-  "samples": 1441,
+  "samples": 121,
   "explicitOutdoorFlowKgS": 0.2,
   "explicitReliefFlowKgS": 0.2,
   "recirculationFlowKgS": 0.8,
   "supplyFlowKgS": 1,
-  "combinedEnergyResidualJ": 5.960464477539063e-8,
+  "combinedEnergyResidualJ": 1.862645149230957e-9,
   "unsupported": [
     {
       "project": "hot-water-plant",
       "diagnostics": [
         {
-          "layer": "simulation",
           "code": "UnsupportedPhysicalEquipment",
           "severity": "error",
           "message": "No thermal/actuation model is implemented for Boiler (boiler)",
           "targets": [
-            "urn:pid:hot-water-plant:entity:source",
-            "urn:pid:hot-water-plant:entity:boiler"
+            "source",
+            "boiler"
           ]
         }
       ]
@@ -54,13 +53,12 @@
       "project": "chilled-water-plant",
       "diagnostics": [
         {
-          "layer": "simulation",
           "code": "UnsupportedPhysicalEquipment",
           "severity": "error",
           "message": "No thermal/actuation model is implemented for Chiller (chiller)",
           "targets": [
-            "urn:pid:chilled-water-plant:entity:source",
-            "urn:pid:chilled-water-plant:entity:chiller"
+            "source",
+            "chiller"
           ]
         }
       ]

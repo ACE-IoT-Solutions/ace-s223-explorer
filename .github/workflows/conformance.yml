@@ -13,6 +13,8 @@ jobs:
         shard: [1, 2, 3]
     steps:
       - uses: actions/checkout@v4
+      - name: Verify clean-checkout oracle inputs
+        run: python3 scripts/check-release-inputs.py
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: 1.85.0
@@ -66,7 +68,9 @@ jobs:
         run: python3 scripts/check-physical-apar-oracle.py --cli target/release/s223-cli --report target/apar-physical-evidence/report.json --output target/apar-physical-external
       - name: Independently execute the declared educational physical balances
         if: matrix.shard == 1
-        run: python3 scripts/check-independent-physics.py --cli target/release/s223-cli --output target/independent-physics
+        run: |
+          python3 -m unittest discover -s scripts/tests -p 'test_independent_physics_identity.py'
+          python3 scripts/check-independent-physics.py --cli target/release/s223-cli --output target/independent-physics
       - name: Generate normalized scalar, vector and difference-unit execution witness
         if: matrix.shard == 1
         run: cargo test --release --locked -p s223-cdl unit_boundary_tests::normalized_temperature_boundary_witness_preserves_scalar_array_and_delta_execution --lib

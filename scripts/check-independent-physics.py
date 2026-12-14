@@ -19,6 +19,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT/'verification/fixtures/independent-physics'
+REFERENCE = FIXTURE/'GraphReferenceBalances.mo'
 AIR = ['outdoor-air-damper','return-air-damper','mixing-box','filter','coil','fan','vav-damper']
 WATER = ['valve','coil']
 
@@ -64,7 +65,7 @@ def execute_modelica(tools, case, folder, tolerance, suffix, duration):
     script.write_text(f'''setModelicaPath({quote(str(Path(tools['modelicaRoot']).resolve())+os.pathsep)} + getModelicaPath());
 loadModel(Modelica, {{"4.1.0"}});
 loadFile({quote(str(Path(tools['buildingsRoot'])/'Buildings/package.mo'))});
-loadFile({quote(str(FIXTURE/'ReferenceBalances.mo'))});
+loadFile({quote(str(REFERENCE))});
 loadFile({quote(str(harness))});
 simulate(PhysicsHarness, startTime=0, stopTime={duration}, numberOfIntervals={int(duration)}, method="dassl", tolerance={tolerance}, outputFormat="csv", variableFilter="time|supplyAirC|waterFlow|command|energyResidualJ|coilHeatW|air.*T|water.*T");
 getErrorString();
@@ -83,13 +84,13 @@ getErrorString();
     return by_time
 
 
-def compare_temperatures(native, reference):
+def compare_temperatures(native, reference, namespace):
     maximum=0.; worst=None
     for sample in native['samples']:
         t=round(sample['timeSeconds'],7);expected=reference[t]
         for medium,nodes in [('air',AIR),('water',WATER)]:
             for index,node in enumerate(nodes,1):
-                actual=sample['nodeTemperaturesC'][f'{medium}:{node}']
+                actual=sample['nodeTemperaturesC'][f'{medium}:{namespace}{node}']
                 error=abs(actual-(expected[f'{medium}[{index}].T']-273.15))
                 if error>maximum:maximum=error;worst={'time':t,'node':f'{medium}:{node}'}
     return {'maximumAbsoluteTemperatureErrorC':maximum,'worst':worst}
@@ -100,7 +101,7 @@ def main():
     parser.add_argument('--cli',type=Path,required=True)
     parser.add_argument('--tool-paths',type=Path,default=ROOT/'target/followup-tools/tool-paths.json')
     parser.add_argument('--output',type=Path,default=ROOT/'verification/followups/independent-physics')
-    parser.add_argument('--cases',type=Path,default=FIXTURE/'cases.json',help='Explicit physical design cases; original defaults remain historical and reproducible')
+    parser.add_argument('--cases',type=Path,default=FIXTURE/'current-reference-cases.json',help='Current reviewed physical design cases; original cases remain available explicitly')
     parser.add_argument('--case',action='append',help='Focused development selection; omitted runs every case')
     args=parser.parse_args();output=args.output.resolve();output.mkdir(exist_ok=True,parents=True)
     (output/'result.json').unlink(missing_ok=True)
@@ -117,7 +118,7 @@ def main():
     provenance={'tool':'OpenModelica','version':version,'method':'DASSL','library':'Modelica4.1.0; Buildings15.0.0 for published PID',
                 'nativeCliSha256':sha(cli),'omcSha256':sha(Path(tools['omc'])),
                 'toolPathsSha256':sha(args.tool_paths),'adapterSha256':sha(Path(__file__)),
-                'fixtureSha256':sha(FIXTURE/'ReferenceBalances.mo'),'casesSha256':sha(case_file),
+                'fixtureSha256':sha(REFERENCE),'casesSha256':sha(case_file),
                 'referenceProjectSha256':sha(ROOT/'examples/single-duct-vav.json'),
                 'scope':'Independent continuous physical balances in published MSL components, manually specified reference topology. Native transient comparisons require timestep convergence. No measured-building calibration or arbitrary-network proof.'}
     library_files=['Modelica/Thermal/HeatTransfer/Components/HeatCapacitor.mo',
@@ -127,9 +128,10 @@ def main():
                    'Modelica/Electrical/Analog/Basic/Conductor.mo',
                    'Modelica/Electrical/Analog/Sources/ConstantVoltage.mo']
     provenance['publishedComponentHashes']={name:sha(Path(tools['modelicaRoot'])/name) for name in library_files}
+    provenance['publishedValveCharacteristicSha256']=sha(Path(tools['buildingsRoot'])/'Buildings/Fluid/Actuators/BaseClasses/equalPercentage.mo')
     provenance['publishedPidSha256']=sha(Path(tools['buildingsRoot'])/'Buildings/Controls/OBC/CDL/Reals/PID.mo')
     write(output/'provenance.json',provenance)
-    shutil.copyfile(FIXTURE/'ReferenceBalances.mo',output/'ReferenceBalances.mo')
+    shutil.copyfile(REFERENCE,output/'ReferenceBalances.mo')
     shutil.copyfile(case_file,output/'cases.json')
     shutil.copyfile(Path(__file__),output/'checker.py')
     results=[]
@@ -157,7 +159,8 @@ def main():
         max_residual=max(abs(row['energyResidualJ']) for row in fine.values())
         assert max_residual<0.05,('independent energy balance',case['id'],max_residual)
         native_runs={step:capture_native(cli,project_path,request,folder,step) for step in [60,30,15]}
-        errors={step:compare_temperatures(run,fine) for step,run in native_runs.items()}
+        namespace=f"urn:pid:{project['project']['id']}:entity:"
+        errors={step:compare_temperatures(run,fine,namespace) for step,run in native_runs.items()}
         assert all(abs(run['combinedEnergyBalanceResidualJ'])<1e-3 for run in native_runs.values())
         last=fine[float(duration)];native_last=native_runs[15]['samples'][-1]
         checks={'id':case['id'],'projectSha256':sha(project_path),'dasslSupplyToleranceConvergenceC':convergence,
@@ -173,7 +176,7 @@ def main():
             else:
                 checks['nativeAdaptiveSubstepScope']='Public15–300s requests; internal passive substeps can make30s and15s identical. First-order convergence is tested separately with slow storage.'
             for sample in native_runs[15]['samples']:
-                assert abs(sample['edgeMassFlowsKgS']['c7']-last['waterFlow'])<1e-10
+                assert abs(sample['edgeMassFlowsKgS'][namespace+'c7']-last['waterFlow'])<1e-10
             q=last['waterFlow'];ca=1006.;cw=q*4182.;ua=case.get('ratio',0.8)*min(ca,cw)
             entering=0.2*30+0.8*24
             expected=entering if ua==0 else entering-(entering-case.get('waterBoundaryC',6))/(1/ca+1/ua+1/cw)/ca

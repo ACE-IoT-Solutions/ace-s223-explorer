@@ -23,5 +23,12 @@ explicit; these checks do not establish field calibration or universal coverage.
 isolated mocked retry checks. No browser acceptance run submits real quiz rows.
 The workbook-bound receiver and current-sheet-only OAuth scope remain unchanged.
 
+The [current independent physical reference](independent-physics-current/result.json)
+executes all eight reviewed design cases with the published Buildings equal-percentage
+valve function. Full traces, compiler logs, convergence results and deliberately
+broken coil/leakage controls are retained. The bundled historical evidence stays
+byte-identical; [current economizer parity](economizer-simulation/result.json) is a
+separate receipt.
+
 Publication status and hosted verification are recorded separately after GitHub
 Actions completes the required build and independent conformance gates.

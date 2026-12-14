@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Verify clean-checkout oracle inputs
+        run: python3 scripts/check-release-inputs.py
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: 1.85.0
