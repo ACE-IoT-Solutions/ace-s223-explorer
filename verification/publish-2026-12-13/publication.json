@@ -1,0 +1,93 @@
+{
+  "status": "published and verified",
+  "checkedAt": "2026-12-14T05:56:59.918545+00:00",
+  "sourceSha": "757255a5d669ef724318638c5c057bd00b65b064",
+  "url": "https://ace-iot-solutions.github.io/ace-s223-explorer/",
+  "pagesRun": 49217710315,
+  "coreRun": 49217711781,
+  "allCiJobsPassed": true,
+  "hostedBrowserPassed": 42,
+  "hostedBrowserSkippedDevelopmentOnlyFixture": 1,
+  "ciDevelopmentBrowserPassed": 43,
+  "ciProductionBrowserPassed": 42,
+  "localFreshCacheDevelopmentBrowserPassed": 43,
+  "rustTestsPassed": 579,
+  "frontendTestsPassed": 69,
+  "pythonOracleToolTestsPassed": 24,
+  "independentlyValidatedCurrentModels": 15,
+  "independentlyTranslatedModelicaControls": 13,
+  "freshNativeWasmArtifactMatches": 15,
+  "nativeWasmClosedLoopScenarios": 16,
+  "independentPhysicalBalanceCases": 8,
+  "externallyValidatedPhysicalScenarioArchive": 18,
+  "independentAuthoringDraftRecipes": 76,
+  "independentCompositeRecipes": 9,
+  "independentContextualSensorRecipes": 19,
+  "sharedPackages": {
+    "@ace-iot/cdl-diagram": "0.1.1",
+    "@ace-iot/cdl-diagram-vue": "0.1.1",
+    "@ace-iot/cdl-inspector": "0.1.0"
+  },
+  "referenceCompilePerformance": {
+    "limitMs": 2000,
+    "limitUnchanged": true,
+    "coreColdMs": 1850,
+    "coreWarmTurtleMs": 343,
+    "pagesColdMs": 1853,
+    "pagesWarmTurtleMs": 371,
+    "gzipBytes": 6609416,
+    "wasmSha256": "c284e50a4b19bcb2687780b546afa10ef6e099b5ac1923c38f56a831d4dc2139",
+    "scope": "Fresh-process reference compilation after module initialization; runner-dependent timings, not a worst-case page-load guarantee."
+  },
+  "hostedIndexAndAllWasmMatchActualCiArtifact": true,
+  "wasmAssets": [
+    {
+      "path": "assets/cdl_inspect_bg-CGtSBSWs.wasm",
+      "bytes": 1867278,
+      "sha256": "0ca5d4555b74f842e880c5696f2d421878e30e0ace51ee49fdc877da8a179d9c",
+      "matchesCiArtifact": true
+    },
+    {
+      "path": "assets/s223_wasm_bg-BcldmGb3.wasm",
+      "bytes": 37165474,
+      "sha256": "c284e50a4b19bcb2687780b546afa10ef6e099b5ac1923c38f56a831d4dc2139",
+      "matchesCiArtifact": true
+    }
+  ],
+  "quiz": {
+    "configuredMode": "remote",
+    "receiverHealth": "receiver-health.json",
+    "receiverVersion": "1.2.0",
+    "storage": "bound_workbook",
+    "oauthScopePreserved": "https://www.googleapis.com/auth/spreadsheets.currentonly",
+    "acceptanceSubmissions": "Mocked browser delivery; receiver verification used read-only health GET."
+  },
+  "earlierCandidateFailures": [
+    {
+      "run": 49202945933,
+      "coldCompileMs": 2054,
+      "reason": "Unchanged 2000ms limit exceeded"
+    },
+    {
+      "run": 49207264583,
+      "coldCompileMs": 2079,
+      "reason": "Unchanged 2000ms limit exceeded"
+    },
+    {
+      "run": 49207264636,
+      "coldCompileMs": 2031,
+      "reason": "Unchanged 2000ms limit exceeded"
+    },
+    {
+      "run": 49210810004,
+      "coldCompileMs": 2022,
+      "reason": "Unchanged 2000ms limit exceeded"
+    },
+    {
+      "run": 49212693301,
+      "coldCompileMs": 1857,
+      "reason": "Cold limit passed; development browser checks found late Vite dependency reload, inconsistent whole-test/readiness budgets and consent-label privacy-link hit. Fixed in current source."
+    }
+  ],
+  "scope": "Educational S223 authoring, independently generated views and bounded physical/control/APAR simulation. The runtime and APAR contracts retain their documented model and coverage limits."
+}

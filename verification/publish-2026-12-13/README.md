@@ -37,8 +37,10 @@ allowed. These are distinct from the zero-findings completed-model gate.
 [Contextual sensors](contextual-current/result.json) cover all 19 recipes/18 classes
 with zero findings and a rejected duplicate-observer control.
 
-Publication status and hosted verification are recorded separately after GitHub
-Actions completes the required build and independent conformance gates.
+Published and verified on December 14: [publication manifest](publication.json),
+[all-green CI receipts](ci-workflows.json), [hosted acceptance](hosted-browser.log)
+and [hosted asset hashes](hosted-assets.json). The [release record](../release.md)
+identifies the exact deployed source and current verification scope.
 
 Current [physical replay](current-physical-apar/report.json) contains sixteen
 reviewed unchanged-controller scenarios plus the two actual thermal-instability

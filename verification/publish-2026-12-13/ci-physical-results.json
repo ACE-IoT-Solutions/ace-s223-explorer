@@ -1,0 +1,99 @@
+{
+  "sourceSha": "757255a5d669ef724318638c5c057bd00b65b064",
+  "workflowUrl": "https://github.com/ACE-IoT-Solutions/ace-s223-explorer/actions/runs/49217710315",
+  "artifact": {
+    "digest": "sha256:01f150c9d2b2e936930af2633068d011a22146290c3d3df50d22500e09983181",
+    "id": 16718934343,
+    "name": "generated-artifact-conformance-physical-5",
+    "size_in_bytes": 69854597
+  },
+  "artifactUrl": "https://github.com/ACE-IoT-Solutions/ace-s223-explorer/actions/runs/49217710315/artifacts/16718934343",
+  "files": {
+    "independent-physics/result.json": {
+      "sha256": "0fba62a6547da6afb11780e4af92177c3035e4770b52528b491bd2401e2d2a07",
+      "result": {
+        "caseCount": 8,
+        "allIndependentModelicaBalanceAndSteadyChecksPass": true,
+        "nativeTransientAccuracyScope": "Allnode maximum errors and separate first-order convergence witness reported; no unsupported exact transient equivalence or installed calibration claim.",
+        "fullCaseSet": true,
+        "nativeCliSha256": "26f9e4028fe3227f83fb8ac846df030f25efb031e489449c8bf041d16b7582b2",
+        "provenanceSha256": "2c336fd317ade32d3106d2f18ef8e81517d66c4ccc9de1f1a41d47ccab51e608",
+        "scope": "Independent continuous physical balances in published MSL components, manually specified reference topology. Native transient comparisons require timestep convergence. No measured-building calibration or arbitrary-network proof."
+      }
+    },
+    "independent-physics/provenance.json": {
+      "sha256": "2c336fd317ade32d3106d2f18ef8e81517d66c4ccc9de1f1a41d47ccab51e608",
+      "result": {
+        "tool": "OpenModelica",
+        "version": "OpenModelica 1.27.1",
+        "method": "DASSL",
+        "tearingMethod": "noTearing",
+        "library": "Modelica4.1.0; Buildings15.0.0 for published PID",
+        "nativeCliSha256": "26f9e4028fe3227f83fb8ac846df030f25efb031e489449c8bf041d16b7582b2",
+        "omcSha256": "3e2d95049eb840595f534afa116ad553debe30fe7f9f4b6a28ee05ef6d087996",
+        "toolPathsSha256": "b4165ee860f84b71a570862d3a464b2cd30e5a301d98a8eae8556012204be909",
+        "adapterSha256": "4256396290d01fe972bde7cab624ba296f928a6e96c54759d826110d7e4598c6",
+        "fixtureSha256": "2d3ea2910fb5c930ee21c407a20b16656ffb7a6e2e33dac0e4fd82670f7b854d",
+        "casesSha256": "6e5cdcc44bfd2df53080d1b1e25d9eb0a4ac9f9900a093452e844c9570f3e1fb",
+        "referenceProjectSha256": "b9d4248851ef8400b031783fcef0841acdf2bc0e7e5c4b4dab322e5871a189e2",
+        "scope": "Independent continuous physical balances in published MSL components, manually specified reference topology. Native transient comparisons require timestep convergence. No measured-building calibration or arbitrary-network proof.",
+        "publishedComponentHashes": {
+          "Modelica/Thermal/HeatTransfer/Components/HeatCapacitor.mo": "98ab41cf170afbb5a9ffd18c76da2859b77cee2bf37d5ef57981b758c0e3bda2",
+          "Modelica/Thermal/HeatTransfer/Components/Convection.mo": "d4ef0b38dd0e32a794f280e59bae0cbd8debe2d432289526dff14eaebd289402",
+          "Modelica/Thermal/HeatTransfer/Sources/PrescribedHeatFlow.mo": "0eceec226c25a44abb93ecae11970d2fc8ab79d07f8dde04a754c422b480856f",
+          "Modelica/Electrical/Analog/Basic/VariableConductor.mo": "e1b2404e28f8726aa5e3f33c5483e57dcb1f7d3354ff72a799771c694480d98a",
+          "Modelica/Electrical/Analog/Basic/Conductor.mo": "ba7d0584ed6887612b97cf49dd75251fea06b4f8bea2dc328a75686439dd5fef",
+          "Modelica/Electrical/Analog/Sources/ConstantVoltage.mo": "b797da179ce119f6649af23c9ce8948327e8882ac9858a364dba282cb3d48789"
+        },
+        "publishedValveCharacteristicSha256": "d99dfb3efcedd0d62a8d174657020bf8253ee0835a855c64aa27b0f34a6db8e4",
+        "publishedPidSha256": "c476ade9490114c470d3a5f24fa5245f33e0996787b35cc45052647e35998d9c"
+      }
+    },
+    "modelica-unit-execution/result.json": {
+      "sha256": "6556dbcc87e336a8f5f4406e152c9f5d73af72fe866fff000a27e9f4b38b6c2b",
+      "result": {
+        "tool": "OpenModelica",
+        "version": "OpenModelica 1.27.1",
+        "executed": true,
+        "normalizedEquivalent": true,
+        "modelSha256": "52f130bf86e22bc2744e4cdd8411a3ea94d02402bf771fec38c9d3122b6c637d",
+        "witnessSha256": "819c4f02021e93e08390962d622bee3f08be18f4b16afceff9cdce9037d6e5a5",
+        "harnessSha256": "580abdc96ad1880aa2caab592b79a2f74e1825742b48ebe040f9e2bc8a7e5dbc",
+        "checks": [
+          {
+            "port": "f_delta_y",
+            "expectedSi": 20.0,
+            "samples": 4,
+            "maximumAbsoluteError": 0.0
+          },
+          {
+            "port": "f_mean_2draised_y",
+            "expectedSi": 299.15,
+            "samples": 4,
+            "maximumAbsoluteError": 0.0
+          },
+          {
+            "port": "f_shift_y",
+            "expectedSi": 296.65,
+            "samples": 4,
+            "maximumAbsoluteError": 0.0
+          }
+        ],
+        "scope": "Actual scalar/vector absolute-Celsius and Fahrenheit-difference SI boundary execution against manually normalized native outputs; no plant-physics equivalence claim"
+      }
+    },
+    "apar-physical-external/result.json": {
+      "sha256": "964dc29a66f6ff21827a363e4b8ae7989e8494052318c87913a6afda00fe675c",
+      "result": {
+        "physicalCases": 18,
+        "uniqueProjects": 4,
+        "bothConstraintEnginesConform": true,
+        "negativeControlRejectedByBoth": true,
+        "independentSecondAFEngine": false,
+        "scenarioSchema": "current-physical-apar-v1",
+        "scope": "16 reviewed unchanged-controller fault/operating scenarios plus two actual thermal-feedback rule28 cases; no claim of physical witnesses for every rule."
+      }
+    }
+  },
+  "scope": "Summaries and provenance copied from the successful physical CI artifact; complete execution traces and compiler logs are in that artifact."
+}
