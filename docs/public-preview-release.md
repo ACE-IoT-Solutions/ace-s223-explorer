@@ -23,6 +23,10 @@ building design tool or whole-building energy certification.
   acceptance: 599 Rust, 69 frontend and 44 Python guard tests; 51 development and
   51 production-path browser checks. One isolated receiver fixture is skipped
   in each local browser run. [Executed local receipt](../verification/public-preview-2026-12-20/result.json).
+  The first Linux benchmark run exposed package-cache-dependent Modelica
+  discovery. The harness now loads pinned dependencies explicitly; all 47 local
+  Python guard tests pass. [Failure and follow-up evidence](../verification/public-preview-2026-12-20/linux-loader-followup/result.json)
+  retains the original failure and pending Linux retry separately.
 - [ ] Run the candidate's independent benchmark jobs on Linux and retain their
   actual outcomes. Existing December 14–15 local physical captures remain dated
   and scoped to their recorded inputs and binaries.
