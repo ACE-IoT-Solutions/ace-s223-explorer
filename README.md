@@ -21,6 +21,8 @@ coverage. Its corpus checks do not establish universal standards conformance.
 See the [roadmap](docs/plans/README.md), [API contract](contracts/api.md),
 [semantic profile](contracts/semantic-validation.md), and
 [verification evidence](verification/README.md).
+The [public-preview checklist](docs/public-preview-release.md) records the current
+candidate's scope, release gates and remaining review work.
 
 ## Run locally
 

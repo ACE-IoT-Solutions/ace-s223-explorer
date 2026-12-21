@@ -1,0 +1,86 @@
+{
+  "durationSeconds": 7200,
+  "timestepSeconds": 60,
+  "outdoorAirC": 30,
+  "initialSupplyAirC": 16,
+  "chilledWaterC": 6,
+  "airMassFlowKgS": 1,
+  "airVolumeM3": 120,
+  "waterMassFlowKgS": 0.8,
+  "outdoorAirFraction": 0.2,
+  "returnAirC": 24,
+  "waterVolumeM3": 0.15,
+  "initialWaterC": 6,
+  "coilConductanceRatio": 0,
+  "occupied": true,
+  "network": {
+    "boundaryFlowsKgS": {
+      "inlet": 0.1,
+      "outlet": -0.1
+    },
+    "boundaryTemperaturesC": {
+      "inlet": 16,
+      "outlet": 24
+    },
+    "dynamicZoneIds": [
+      "room-a",
+      "room-b"
+    ],
+    "nodeVolumesM3": {
+      "room-a": 100,
+      "room-b": 200
+    },
+    "thermalEnvelope": {
+      "network": {
+        "parameterSource": "Illustrative teaching model, not measured or construction-derived. Room air: rho=1.2 kg/m3, cp=1006 J/(kg K), V=100 m3. Internal mass: assumed C=1,000,000 J/K; exchange G=50 W/K; load=100 W. Full assumptions and input provenance: thermal-inputs/README.md.",
+        "durationSeconds": 7200,
+        "timestepSeconds": 30,
+        "outputIntervalSeconds": 60,
+        "nodes": [
+          {
+            "id": "room-air",
+            "spaceId": "urn:pid:room-validation:entity:room-a",
+            "capacityJPerK": 120720,
+            "initialTemperatureC": 24
+          },
+          {
+            "id": "internal-mass",
+            "spaceId": "urn:pid:room-validation:entity:room-a",
+            "capacityJPerK": 1000000,
+            "initialTemperatureC": 30,
+            "heatInputW": {
+              "interpolation": "step",
+              "points": [
+                {
+                  "timeSeconds": 0,
+                  "value": 100
+                }
+              ]
+            }
+          }
+        ],
+        "links": [
+          {
+            "id": "mass-to-air",
+            "from": "internal-mass",
+            "to": "room-air",
+            "conductanceWPerK": 50,
+            "kind": "convection"
+          }
+        ]
+      },
+      "airNodeBindings": {
+        "room-air": "urn:pid:room-validation:entity:room-a"
+      }
+    },
+    "fanRatedPressuresPa": {},
+    "splitWeights": {},
+    "coilConductanceRatios": {},
+    "pumpRatedFlowsKgS": {},
+    "edgeResistances": {},
+    "pumpHeads": {},
+    "nodeThroughflowsKgS": {},
+    "defaultFlowKgS": null,
+    "physicsTimestepSeconds": 30
+  }
+}

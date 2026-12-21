@@ -249,3 +249,11 @@ Solo performance follow-up: [review and evidence](../../verification/performance
 
 
 Performance continuation checkpoint: native geometry equivalence and demand-driven workspace consumers are implemented. Layout edits and history retain valid physics; requested views keep other consumers explicitly pending; deletion checks full layer uses before confirmation. Validation passes 575 native tests, 63 frontend tests, 13 workspace and five lesson browser cases, plus actual native/WASM artifact/full-trace, incremental/full and RDF lexical/dataset parity. [Rendered evidence](../../verification/performance-followup/review.html), [review source](../../verification/performance-followup/review.md). The separate candidate is localhost:4191. The first-HMI target and seventh-pass follow-ups remain open; earlier review receipts and previews are preserved.
+
+## Published benchmark checkpoint — December 14, 2026
+
+[Published benchmark validation](05-published-benchmark-validation.md) records four locally passing OBC/G36 control families, independent Modelica comparisons and the remaining BOPTEST/physical-model scope. The new CI gate is configured but has not yet run on Linux. This checkpoint does not close whole-building or field-validation requirements.
+
+## Building-physics checkpoint — December 14, 2026
+
+[Executed room-air validation](../../verification/building-validation-2026-12-14/review.html) checks sensible storage and ventilation against independent Buildings volumes. The [new standalone thermal network](06-building-thermal-networks.md) adds wall mass, surface exchange and scheduled gains, with selected 60-day VDI room-envelope comparisons. The earlier air/water API remains blocked for those envelope assumptions; selected two-way coupling and interzone checks now pass with illustrative parameters; automatic construction-data conversion and whole-building validation remain open. See the [benchmark plan](05-published-benchmark-validation.md).

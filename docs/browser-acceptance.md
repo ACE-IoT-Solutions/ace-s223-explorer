@@ -8,6 +8,11 @@ repair, generated control detachment, HMI/Brick/analytics/RDF identity, physical
 simulation, fault context, project replacement, lessons, sourced quiz review,
 collection/consent, accessibility, themes, mobile layout and public evidence.
 
+For the existing single local preview, run `npx playwright test --config
+playwright.local.config.ts` from `web/`. It attaches to port 4191 without starting
+additional app servers. CI's development/production configurations start their
+own isolated servers; hosted acceptance uses `playwright.live.config.ts`.
+
 Older specifications remain in `web/tests/browser` as historical screen-level
 fixtures. They describe the retired standalone Editor/Generated screens, earlier
 default models, uncollapsed toolbars and source canvases. They are not silently
@@ -20,6 +25,9 @@ For example, `sixth-workspace` covers model editing, observations, physical runs
 property lineage, layers and atomic undo; `workspace-authoring` creates and wires
 real typed Functions, validates the downloaded CXF with the published inspector
 and checks undo; `shared-cdl` checks both source and exported-CXF viewers; the
+`workspace-readiness` holds actual native physical-run, operator-render and
+control-inspection replies to check that pending work cannot be reported as
+complete, and checks reset and exact-dataset inspection reuse; the
 learning/quiz suites cover completion, revisions, sourcing, consent, persistence,
 export and review. The native workspace and independent conformance gates remain
 separate required gates and have not been reduced.
@@ -37,3 +45,12 @@ remain mandatory. Runtime maps use the full graph-derived RDF identities.
 Economizer checks derive sample counts and exchanged mass from the authored
 duration, and use the reviewed ledger-conditioning comparator for energy
 subtraction roundoff; state and observation tolerances remain unchanged.
+
+The final Validation page is covered by `validation-status`: last navigation position, scoped claims and blocked native building cases, exact selected-receipt hashes, working evidence links, missing-evidence behavior and ACE theme/accessibility at narrow widths. Its generated summary is checked separately by `scripts/package-validation-status.py --check`; the historical evidence archive remains unchanged.
+
+
+Thermal data sourcing and additive inputs (`thermal-inputs.spec.ts`) checks the
+visible source/units/format explanation, truthful IFC/gbXML conversion limits,
+worked JSON/model downloads, light/dark mobile accessibility, preview-before-apply,
+malformed-file rejection, sidecar export, unchanged authored S223 and the worked
+example's actual coupled run with visible parameter provenance.

@@ -1,0 +1,18 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {createHash,webcrypto} from 'node:crypto';
+import os from 'node:os';
+globalThis.crypto??=webcrypto;
+const [pkg,name]=process.argv.slice(2),api=await import(pathToFileURL(resolve(pkg,'s223_wasm.js')));
+const bytes=readFileSync(resolve(pkg,'s223_wasm_bg.wasm')),exports=await api.default({module_or_path:bytes});
+const measure=fn=>{const start=performance.now(),value=fn();return{value,ms:performance.now()-start}};
+const loadBefore=os.loadavg(),source=readFileSync('examples/guideline36-two-zone.json','utf8');
+const compiled=measure(()=>JSON.parse(api.compile_project(source)));if(!compiled.value.semantic.complete)throw Error('Incomplete validation');
+const hmi=measure(()=>JSON.parse(api.generate_workspace_layer(compiled.value.dataset,'hmi','')));
+const renamed=compiled.value.document??JSON.parse(source);renamed.equipment.find(e=>e.id==='vav-1').name='PerfVAV';
+const changed=measure(()=>JSON.parse(api.compile_project(JSON.stringify(renamed))));
+const updated=measure(()=>JSON.parse(api.generate_workspace_layer(changed.value.dataset,'hmi','')));
+for(const [suffix,value]of [['hmi',hmi.value],['renamed',updated.value]])writeFileSync(new URL(`${name}-${suffix}.json`,import.meta.url),JSON.stringify({scene:value.scene,svg:value.svg,layers:value.layers,lineage:value.lineage}));
+const result={name,wasmSha256:createHash('sha256').update(bytes).digest('hex'),compileMs:compiled.ms,hmiMs:hmi.ms,renameCompileMs:changed.ms,renameHmiMs:updated.ms,linearMemoryBytes:exports.memory.buffer.byteLength,loadBefore,loadAfter:os.loadavg()};
+writeFileSync(new URL(`${name}.json`,import.meta.url),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));

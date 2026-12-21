@@ -417,8 +417,24 @@ pub(super) fn prepare_network(
             return Err(vec![error("InvalidControlSubstep","Control cadence requires an executable controller and positive whole seconds no greater than the output interval",vec![])]);
         }
     }
+    if let Some(dt) = params.physics_timestep_seconds {
+        if !dt.is_finite()
+            || dt < 1.
+            || dt.fract() != 0.
+            || dt > request.timestep_seconds
+            || params.control_timestep_seconds.is_some()
+            || !project.function_blocks.is_empty()
+        {
+            return Err(vec![error("InvalidPhysicsSubstep", "Internal physics cadence requires an open-loop model, positive whole seconds no greater than the output interval, and no control cadence", vec![])]);
+        }
+    }
     let (controller, dt) = if project.function_blocks.is_empty() {
-        (None, request.timestep_seconds)
+        (
+            None,
+            params
+                .physics_timestep_seconds
+                .unwrap_or(request.timestep_seconds),
+        )
     } else {
         let session = control::ControlSession::prepare(graph, project, &network)?;
         session.validate_paths(project, graph, &network)?;
@@ -429,13 +445,13 @@ pub(super) fn prepare_network(
         )?;
         (Some(session), dt)
     };
-    if params.control_timestep_seconds.is_some()
+    if (params.control_timestep_seconds.is_some() || params.physics_timestep_seconds.is_some())
         && ((request.timestep_seconds / dt).fract() != 0.
             || (request.duration_seconds / request.timestep_seconds).fract() != 0.)
     {
         return Err(vec![error(
             "UnalignedOutputInterval",
-            "Output interval and duration must align with the explicit control cadence",
+            "Output interval and duration must align with the explicit cadence",
             vec![],
         )]);
     }

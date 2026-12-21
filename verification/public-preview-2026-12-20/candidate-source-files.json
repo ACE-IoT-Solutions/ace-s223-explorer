@@ -1,0 +1,381 @@
+{
+  "scope": "Selected changed source and configuration files, excluding immutable historical captures. Base commit supplies unchanged sources.",
+  "baseCommit": "f2acd826d8af47e194582722e8645c7917b9ea66",
+  "files": [
+    {
+      "path": ".github/workflows/building-physics.yml",
+      "sha256": "d9e963ada94b9b74b66f20b2c80a3b2e63280d9db64bd7acba15ca1735584a70",
+      "bytes": 2376
+    },
+    {
+      "path": ".github/workflows/checks.yml",
+      "sha256": "6449a993b6cd2d6f26d7b1f57c02959b2a6a14f35ea3f4584d548f06713b5893",
+      "bytes": 6199
+    },
+    {
+      "path": ".github/workflows/deploy.yml",
+      "sha256": "b3acc62df2d4bab83f27d2ade57356826bfc5db3f899027d05a3b4fd45ca281c",
+      "bytes": 4409
+    },
+    {
+      "path": ".github/workflows/obc-benchmarks.yml",
+      "sha256": "0d549bc90349cbd517a7859f20138958616102c67db0b0db1e63d93a7c508747",
+      "bytes": 1214
+    },
+    {
+      "path": "contracts/simulation-generated.ts",
+      "sha256": "fc244be09bf39eaca6b9893c108309069fcf9fa38e5ccbff5d17e5b367c1f981",
+      "bytes": 17881
+    },
+    {
+      "path": "contracts/thermal-generated.ts",
+      "sha256": "bf3f478a3eb481716316a9439167dd2b825ea49345982d4093d6e5135af9a493",
+      "bytes": 5238
+    },
+    {
+      "path": "crates/s223-cli/src/main.rs",
+      "sha256": "b7c2924d34f20de1f376254005e60812cdd2ccfa1997a13e5c92b8d880fa50a0",
+      "bytes": 9224
+    },
+    {
+      "path": "crates/s223-plant-sim/src/identity.rs",
+      "sha256": "3a151749c1523c8196d2b348a3c23d789fe54777cfea46a98b7fffa0579f0351",
+      "bytes": 8847
+    },
+    {
+      "path": "crates/s223-plant-sim/src/lib.rs",
+      "sha256": "25cf578ad120eb3619010c59cbe27125a516fcbfefbd2788135d8422d949daf2",
+      "bytes": 5503
+    },
+    {
+      "path": "crates/s223-plant-sim/src/network_runtime.rs",
+      "sha256": "c54f434f9531b72cc305598f315e48b76448a4a8274b05d65519aa6c5272d39b",
+      "bytes": 20589
+    },
+    {
+      "path": "crates/s223-plant-sim/src/network_runtime/envelope.rs",
+      "sha256": "539f1ebf29f797e7ddbcfac9e93cc074a99ae83ccbf48788b1815dec55a48bec",
+      "bytes": 5626
+    },
+    {
+      "path": "crates/s223-plant-sim/src/network_runtime/prepare.rs",
+      "sha256": "03b5122b22498d296c26c4d5f70d8caa00df74f06ba9f3f86a1dca91e4d1ae83",
+      "bytes": 19885
+    },
+    {
+      "path": "crates/s223-plant-sim/src/network_runtime/result.rs",
+      "sha256": "302cc1c984fb68b100c4d46cff07e0cec1a604aafe87fce42aed87132e272973",
+      "bytes": 17356
+    },
+    {
+      "path": "crates/s223-plant-sim/src/thermal/linear.rs",
+      "sha256": "d9e36e2940cdcd69aa1b494a81fc868a9725ab5ebd7dcf9b5fed94d814fd15e5",
+      "bytes": 1569
+    },
+    {
+      "path": "crates/s223-plant-sim/src/thermal/mod.rs",
+      "sha256": "55291b199db6671b354a3c5b681b85bb4aab9e3916dbfbb18886f9230621accc",
+      "bytes": 7608
+    },
+    {
+      "path": "crates/s223-plant-sim/src/thermal/runtime.rs",
+      "sha256": "f797963954ea39b36700060964e4c7b5fc24613ed74b3fb45e5aee1ae6f9d77d",
+      "bytes": 10177
+    },
+    {
+      "path": "crates/s223-plant-sim/src/thermal/signal.rs",
+      "sha256": "2954fa04c0ddd540203a1161697af95ec6036519822d6884e851001eb0a22c2d",
+      "bytes": 2952
+    },
+    {
+      "path": "crates/s223-plant-sim/src/thermal/types.rs",
+      "sha256": "cc5ab4d2b05b9dcbe7561188cc9a5c28b2b992b37d367d77adede2e059289e12",
+      "bytes": 8236
+    },
+    {
+      "path": "crates/s223-plant-sim/src/types.rs",
+      "sha256": "7a2a4c42cc151ef7a9a46eeda7de53d0bf0cc665e41861213e13440591aa23c4",
+      "bytes": 18843
+    },
+    {
+      "path": "crates/s223-plant-sim/tests/physics_cadence.rs",
+      "sha256": "ce490e84bd4f94a957dafb7ec0e5367dce90aa99c1ba502fa2688feba6e82941",
+      "bytes": 3156
+    },
+    {
+      "path": "crates/s223-plant-sim/tests/thermal_coupling.rs",
+      "sha256": "06aba6e336a7625e92d7577d01c2542fd141cdf0c39186e6bce2d5aeff55a44d",
+      "bytes": 10210
+    },
+    {
+      "path": "crates/s223-plant-sim/tests/thermal_network.rs",
+      "sha256": "01dc49b2bcdd1e9ed148e8ea48917239bee0cbff34029433a7f2dc8feb69bfa6",
+      "bytes": 8187
+    },
+    {
+      "path": "crates/s223-wasm/src/bin/export-artifact-types.rs",
+      "sha256": "3af07063ea162001fe9d1b43c7dfda86dedae30e73e85efd68d6f13a16fd7a5e",
+      "bytes": 6663
+    },
+    {
+      "path": "crates/s223-wasm/src/generation_profile_tests.rs",
+      "sha256": "11efa8ea30e5cb0fc44551d6781c2f91909f98d5eaa77c332908e68295ae03a3",
+      "bytes": 6003
+    },
+    {
+      "path": "crates/s223-wasm/src/graph_api.rs",
+      "sha256": "c18dfdf8c64bab44a575979547c32d4fdad40321ceb53b39cad1c4789fa38122",
+      "bytes": 10732
+    },
+    {
+      "path": "crates/s223-wasm/src/graph_api_tests.rs",
+      "sha256": "4ff71d0e064a52e1449fa74ed0fd525697a570a1615737b2a4ba0408acc5628f",
+      "bytes": 5827
+    },
+    {
+      "path": "crates/s223-wasm/src/layer_context.rs",
+      "sha256": "8c115d1366716f3812765c6d4c37c20c8db7fc4edf72ef3853aa6ed069703aad",
+      "bytes": 12932
+    },
+    {
+      "path": "crates/s223-wasm/src/layer_manifest.rs",
+      "sha256": "d2c166783064a79515c6078f0ea744bd53eb81586f94e21a8a6cf6b4b94d4565",
+      "bytes": 12859
+    },
+    {
+      "path": "crates/s223-wasm/src/layer_observation.rs",
+      "sha256": "5d7bf68b442dbef860c7313d80b0a96129e23cb2d41bbae8ba3ae0cfefc72765",
+      "bytes": 8296
+    },
+    {
+      "path": "crates/s223-wasm/src/layer_requirements.rs",
+      "sha256": "8cbfa7dc6b21703075b7750717bc979213714f6434532faa9c9ca15e91f30d18",
+      "bytes": 3469
+    },
+    {
+      "path": "crates/s223-wasm/src/layer_resources.rs",
+      "sha256": "fff3fee21c7d84e8c442bb5e28257bebed9fe978a038f4bb5e92fe87d5f1af20",
+      "bytes": 12391
+    },
+    {
+      "path": "crates/s223-wasm/src/layer_simulation.rs",
+      "sha256": "87ddabbbc4f0dc8e96a36d7f4790773ffa8b5a45fa823b40b3ca6fac68f152b8",
+      "bytes": 5174
+    },
+    {
+      "path": "crates/s223-wasm/src/lib.rs",
+      "sha256": "168a7e44cc9ac000322a1e2c7391129c68fba22c97e0b0ab77b023b96a1361dc",
+      "bytes": 17196
+    },
+    {
+      "path": "crates/s223-wasm/src/thermal_api.rs",
+      "sha256": "9fc105af3bd4b8a28d4f9fe6aec086b0a9b60db45a4531c9dffeb5b94582cb49",
+      "bytes": 6122
+    },
+    {
+      "path": "data/validation-review.json",
+      "sha256": "91de2e25e2457140e7a0d4dc61a7603954125fc67b34b924db8e55cfe28ba60f",
+      "bytes": 192
+    },
+    {
+      "path": "scripts/check-building-room-negative-controls.py",
+      "sha256": "d0cceac07c0dee3c6ef81cb6a8e615cb61f83fa6b516b6f40b359745d1c33f92",
+      "bytes": 2148
+    },
+    {
+      "path": "scripts/check-building-room-physics.py",
+      "sha256": "698961d77dcbd4dcfe9d3d68dd71f6001ab39a543866fc1337cde7dd72f60f06",
+      "bytes": 9052
+    },
+    {
+      "path": "scripts/check-building-room-wasm.mjs",
+      "sha256": "10eef1a946664362b8ea6c13516543fbb6ec2e16c3057a6e060f900b4afe2cef",
+      "bytes": 2252
+    },
+    {
+      "path": "scripts/check-g36-buildings-reference.py",
+      "sha256": "862be90472264fef87643a31f8410984a0469b5d8c98ca9f4ce50c508c7a99b8",
+      "bytes": 2595
+    },
+    {
+      "path": "scripts/check-obc-published-benchmarks.py",
+      "sha256": "967fb96d944b8238686b4d199da4ae88c91bc08571f78b056f36f8e6015d8d9e",
+      "bytes": 13342
+    },
+    {
+      "path": "scripts/check-release-inputs.py",
+      "sha256": "2561fadda5e02e370c59b583a936c095a799c1cbe0e97079d07f6aafd27ca638",
+      "bytes": 2406
+    },
+    {
+      "path": "scripts/check-thermal-coupling-wasm.mjs",
+      "sha256": "b8e34e08a833a71bf5fed338ec45971eaa89b4a2a731c92e668babb4f5c57832",
+      "bytes": 2742
+    },
+    {
+      "path": "scripts/check-thermal-coupling.py",
+      "sha256": "103b099154def2effbef4a63f89798d837a07cb22149150dfa2b48b60d3096a4",
+      "bytes": 6972
+    },
+    {
+      "path": "scripts/check-thermal-envelope-wasm.mjs",
+      "sha256": "82076e67390ac80e96aef556af2508d0ab0bd4eabc2f1273168aa2dcdae1a7a2",
+      "bytes": 3301
+    },
+    {
+      "path": "scripts/check-thermal-envelope.py",
+      "sha256": "b567d4a900a65931fdd6450392c704af15e11a370e0b5ada6a203ccd397c8067",
+      "bytes": 9132
+    },
+    {
+      "path": "scripts/check-thermal-input-assets.py",
+      "sha256": "c94e77d589080c6160ba7c14d2bcd3511ff151ce9531881319822797ef38770e",
+      "bytes": 1143
+    },
+    {
+      "path": "scripts/check-vdi-building-admission.py",
+      "sha256": "7d2e84036a8e816a97428dcf3a807a6f5c0d3dea7be54e65f3121ef022f44f19",
+      "bytes": 5420
+    },
+    {
+      "path": "scripts/import-buildings-g36.py",
+      "sha256": "d74ca9a811b16e209837224b2a331c09fd468a23248a3521116d964833e116d5",
+      "bytes": 14882
+    },
+    {
+      "path": "scripts/omc-building-reference-container.sh",
+      "sha256": "4636208f35005cd06cbb110fe802e65c7241ec028688e4904883979368df80c5",
+      "bytes": 1114
+    },
+    {
+      "path": "scripts/package-validation-status.py",
+      "sha256": "324fc31fd76dc9c492b0f13668634a8a4718c581a21a21bf3154251f19a87778",
+      "bytes": 11920
+    },
+    {
+      "path": "scripts/plot-building-validation.py",
+      "sha256": "105f5b2fa407a12398d89ace5363b06ee51387c2b93e92df1ef8654aabb1fda6",
+      "bytes": 2593
+    },
+    {
+      "path": "scripts/plot-thermal-envelope.py",
+      "sha256": "c5cc1f20be2386d8ce27aab15f94e038868bf794c28ff6a5f6a332cfd8f4583f",
+      "bytes": 2762
+    },
+    {
+      "path": "scripts/run-building-validation.sh",
+      "sha256": "f7af95e46c98f7b400761588040e64ccf5d53464907b5dbf3a5f51ddf25fc751",
+      "bytes": 2321
+    },
+    {
+      "path": "scripts/run-obc-benchmarks.sh",
+      "sha256": "ff3649882c805336fa769a8d8e9d0ff48a1b6b055a2f5f9cc03c214f30c1aa5e",
+      "bytes": 1391
+    },
+    {
+      "path": "scripts/tests/test_building_room_physics.py",
+      "sha256": "964d2fca0165247e83154164ff008b6ccfd9b3648611064a5930d9285d55658d",
+      "bytes": 2638
+    },
+    {
+      "path": "scripts/tests/test_obc_published_benchmarks.py",
+      "sha256": "f11b2f29d425a57f5e3e775a177b045145703fe90467c93f816dc36534577b0f",
+      "bytes": 3404
+    },
+    {
+      "path": "scripts/tests/test_validation_status_packaging.py",
+      "sha256": "33ac9255810b327aef8e1c5632bddf9751a9a3f7fe62775513becc4536e714f3",
+      "bytes": 4709
+    },
+    {
+      "path": "web/browser-acceptance.ts",
+      "sha256": "a9da37808533c5920efc6894b2fb76036f5e4aeba9ef62753f3a4185cfd545bd",
+      "bytes": 663
+    },
+    {
+      "path": "web/playwright.local.config.ts",
+      "sha256": "0de7768860020fd49d689e7dd6c86a3421c3e1cd7eaf2a2155d61329eab6df55",
+      "bytes": 723
+    },
+    {
+      "path": "web/src/App.vue",
+      "sha256": "41a94f6c9fd1c9ab07e2dcec835bc959999e61eaf8fba59449c7ce16292a750d",
+      "bytes": 4181
+    },
+    {
+      "path": "web/src/components/ValidationPage.vue",
+      "sha256": "24570817fb92082ad4ae7dfacaf26acfbebafa6695f5e9380e1102d285450ff6",
+      "bytes": 17274
+    },
+    {
+      "path": "web/src/components/WorkspacePage.vue",
+      "sha256": "6a0ea202f18e9e2c9176a30a5569d01be90b2d75712242ce699b72ca186f36d5",
+      "bytes": 15931
+    },
+    {
+      "path": "web/src/components/generated/GraphicsView.vue",
+      "sha256": "7479677cf700bbf7ce83c1262d22393775d8092c8efab19966ca85cfa531adc1",
+      "bytes": 10990
+    },
+    {
+      "path": "web/src/components/generated/NetworkResults.vue",
+      "sha256": "3148824d102dde4935b340791bd8a559934ed7ead3d8963d052c8cf60992ec4e",
+      "bytes": 5517
+    },
+    {
+      "path": "web/src/components/generated/SimulationView.vue",
+      "sha256": "c08e5c5be39d4440b4d21a3fb5c596b51cc4785373e2c37dd276c8ee0ae963f3",
+      "bytes": 12006
+    },
+    {
+      "path": "web/src/components/generated/ThermalInputsGuide.vue",
+      "sha256": "58efa6f446f4df3a4495e11fd53c0696c6c1a65d46447444e79a27c71fc7a414",
+      "bytes": 11878
+    },
+    {
+      "path": "web/src/components/workspace/GuidelineControlView.vue",
+      "sha256": "bd483d683d0cf5c9a560b03ae35cae0d6df47f9aff46053c519d64e8a268ffac",
+      "bytes": 12871
+    },
+    {
+      "path": "web/src/data/labs-followups.ts",
+      "sha256": "f0e566c4b6bb3b4717852f1a228ae88d61c8f3938990cb6a1424d4c2e885e403",
+      "bytes": 10935
+    },
+    {
+      "path": "web/src/lib/project-examples.ts",
+      "sha256": "7c0e47f6cfb71e427c78a119e91b3f3ff3ab61e15c8b25262be8daa583ecb2ca",
+      "bytes": 5850
+    },
+    {
+      "path": "web/src/lib/project.ts",
+      "sha256": "4f64fbedf5aa017bbca69e9b212d6aadd0d7075ae5c158be1d12ac709fdb872a",
+      "bytes": 21838
+    },
+    {
+      "path": "web/src/lib/use-live-workspace.ts",
+      "sha256": "d740de8c79308dadafe745843dab1184c9a5ce339d210c1c55bbd4f15894cdf6",
+      "bytes": 6534
+    },
+    {
+      "path": "web/tests/browser/thermal-inputs.spec.ts",
+      "sha256": "08e2ee6261848dc837a449d00716b01a760b1ed548ff04242857d7e11a50bfa3",
+      "bytes": 4799
+    },
+    {
+      "path": "web/tests/browser/validation-status.spec.ts",
+      "sha256": "5e117dbdae7925c8dbe97e680cb4599cfaec6534ee511b7f97e17f0bd3b83cae",
+      "bytes": 4111
+    },
+    {
+      "path": "web/tests/browser/workspace-readiness.spec.ts",
+      "sha256": "64fa3f0c26c4886f50b2ebc8aead6745aafe4f71698bb34cc9d5883dc4b1ea82",
+      "bytes": 4409
+    },
+    {
+      "path": "web/tests/layer-demand.test.ts",
+      "sha256": "9abf4d4ead9af9e427afd6a03fa8f1a884a83ea47d86e4fa88620ab2c54a7ce2",
+      "bytes": 3189
+    }
+  ]
+}

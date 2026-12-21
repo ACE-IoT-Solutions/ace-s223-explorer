@@ -11,8 +11,12 @@ import {g36RequestPaths} from '../../lib/g36-request-paths';
 import SourceControlBrowser from './SourceControlBrowser.vue';
 import G36RequestRoutes from './G36RequestRoutes.vue';
 const sourceBrowser=ref<InstanceType<typeof SourceControlBrowser>|null>(null);
+const emit=defineEmits<{pending:[value:boolean]}>();
+const inspectionPending=ref(false);
 const inspection=ref<G36Inspection|null>(null),owner=ref(''),values=ref<Record<string,number|null>>({}),status=ref('Reading equipment configuration'),busy=ref(false),errors=ref<string[]>([]);
 let revision=0;
+let inspectedDataset:string|null=null,pendingDataset:string|null=null;
+watch([inspectionPending,busy],()=>emit('pending',inspectionPending.value||busy.value),{immediate:true,flush:'sync'});
 const configuration=computed(()=>inspection.value?.configurations.find(item=>item.id===owner.value)??inspection.value?.configurations[0]??null);
 const bound=computed(()=>configuration.value?.requiredPoints.filter(point=>!!point.propertyIri&&!point.missingReason).length??0);
 const sourceRecord=computed(()=>readOnlyMode.value?undefined:project.value.generatedControls?.find(item=>item.owner===configuration.value?.id));
@@ -20,11 +24,11 @@ const activeFunctionIds=computed(()=>new Set(project.value.functionBlocks.map(it
 const generated=computed(()=>!!sourceRecord.value&&!sourceRecord.value.detached&&!sourceRecord.value.suspended&&!!sourceRecord.value.functionIds.length&&sourceRecord.value.functionIds.every(id=>activeFunctionIds.value.has(id)));
 const designReady=computed(()=>configuration.value?.designValues.every(item=>item.sourceIri||typeof values.value[item.key]==='number')??false);
 watch([artifacts,compileResult,readOnlyDataset,readOnlyGraph],async()=>{
- const dataset=readOnlyDataset.value??readOnlyGraph.value??compileResult.value?.dataset;if(!dataset)return;const token=++revision;
- try{const available=await readEngineOperations();if(!available.includes('inspect_guideline36')){status.value='Equipment recognition is unavailable in this engine.';return}const result=await inspectGuideline36(dataset);if(token!==revision)return;if(!('configurations' in result)){inspection.value=null;const failure=result as {diagnostics?:{message:string}[]};errors.value=failure.diagnostics?.map(item=>item.message)??[];status.value='Equipment recognition needs the listed model corrections';return}inspection.value=result;if(generatedControlOwner.value&&!result.configurations.some(item=>item.id===generatedControlOwner.value))generatedControlOwner.value=null;if(!result.configurations.some(item=>item.id===owner.value))owner.value=result.configurations.find(item=>item.kind.includes('ahu'))?.id??result.configurations[0]?.id??'';status.value=result.configurations.length?'Equipment configurations read from the model':'This equipment configuration uses authored control'}catch(error){if(token===revision)status.value=String(error)}
+ const dataset=readOnlyDataset.value??readOnlyGraph.value??compileResult.value?.dataset;if(!dataset){revision++;pendingDataset=null;inspectedDataset=null;inspectionPending.value=false;inspection.value=null;status.value='Waiting for model checks';return}if(dataset===inspectedDataset||dataset===pendingDataset)return;const token=++revision;pendingDataset=dataset;inspectionPending.value=true;status.value='Reading equipment configuration';
+ try{const available=await readEngineOperations();if(!available.includes('inspect_guideline36')){status.value='Equipment recognition is unavailable in this engine.';return}if(token!==revision)return;const result=await inspectGuideline36(dataset);if(token!==revision)return;inspectedDataset=dataset;if(!('configurations' in result)){inspection.value=null;const failure=result as {diagnostics?:{message:string}[]};errors.value=failure.diagnostics?.map(item=>item.message)??[];status.value='Equipment recognition needs the listed model corrections';return}inspection.value=result;if(generatedControlOwner.value&&!result.configurations.some(item=>item.id===generatedControlOwner.value))generatedControlOwner.value=null;if(!result.configurations.some(item=>item.id===owner.value))owner.value=result.configurations.find(item=>item.kind.includes('ahu'))?.id??result.configurations[0]?.id??'';status.value=result.configurations.length?'Equipment configurations read from the model':'This equipment configuration uses authored control'}catch(error){if(token===revision)status.value=String(error)}finally{if(token===revision){pendingDataset=null;inspectionPending.value=false}}
 },{immediate:true});
 watch(inspection,value=>{const unique=new Map((value?.configurations.flatMap(item=>item.servedZones)??[]).map(route=>[route.zoneIri+'|'+route.terminalIri+'|'+route.handlerIri,route]));g36RequestPaths.value=[...unique.values()]});
-onUnmounted(()=>g36RequestPaths.value=[]);
+onUnmounted(()=>{revision++;pendingDataset=null;inspectionPending.value=false;emit('pending',false);g36RequestPaths.value=[]});
 watch(selectedSource,iri=>{if(inspection.value?.configurations.some(item=>item.id===iri))owner.value=iri!});
 watch(configuration,item=>{values.value=Object.fromEntries((item?.designValues??[]).filter(value=>!value.sourceIri).map(value=>[value.key,value.value??null]));errors.value=[]});
 function sequenceLabel(id:string){return inspection.value?.sequenceDiagrams.find(item=>item.sequenceId===id&&item.root)?.label??displayName(id)}

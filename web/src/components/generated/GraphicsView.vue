@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {spatialOperator,faultAwareOperatorSvg,type InjectedFault} from '../../lib/spatial-operator';
 import {selectSource,sourceLabel} from '../../lib/layers';
-import {computed,onUnmounted,ref,watch} from 'vue';
+import {computed,nextTick,onUnmounted,ref,watch} from 'vue';
 import {editorIdle,whenEditorIdle} from '../../lib/editor-activity';
 import SimulationProgress from '../workspace/SimulationProgress.vue';
 import {AceBadge,AceButton,AceField,AceNumberInput} from '../../vendor/ace';
@@ -10,6 +10,7 @@ import type {AparEvaluation,AparInstance} from '../../../../contracts/fdd-genera
 import type {OperatorOutput} from '../../../../contracts/operator-generated';
 import {readEngineOperations,renderOperator} from '../../lib/wasm';
 const props=defineProps<{scene:Scene;svg:string|null;series:PointSeries[];aparInstances:AparInstance[];aparEvaluation:AparEvaluation|null;injectedFaults?:InjectedFault[];stale?:boolean;simulationRunning?:boolean;simulationTime?:number|null}>();
+const emit=defineEmits<{pending:[value:boolean]}>();
 const viewport=ref<HTMLElement|null>(null),zoom=ref<number|null>(100),displayMode=ref<'spatial'|'operator'|'engineering'>('spatial');
 const imageWidth=computed(()=>zoom.value===null?'100%':`${(displayMode.value==='operator'&&output.value?output.value.width:displayMode.value==='spatial'&&output.value?.spatialSvg?output.value.spatialWidth:props.scene.width)*zoom.value/100}px`);
 function pan(left:number,top:number){viewport.value?.scrollBy({left,top,behavior:'smooth'})}
@@ -18,16 +19,16 @@ const sampleCount=computed(()=>Math.max(0,...props.series.map(series=>series.sam
 watch(sampleCount,count=>{sampleIndex.value=Math.max(0,count-1)},{immediate:true});
 let revision=0,disposed=false;
 watch(()=>[props.scene,props.series,props.aparInstances,props.aparEvaluation,props.injectedFaults,sampleIndex.value,clock.value,maximumAge.value,editorIdle.value],async()=>{
- const token=++revision;if(!editorIdle.value)return;if(!output.value)status.value='Preparing operator display';
+ const token=++revision;emit('pending',true);if(!editorIdle.value){status.value='Previous display · waiting for editor interaction';return}status.value=output.value?'Updating operator display':'Preparing operator display';
  try{
   const operations=await readEngineOperations();if(token!==revision||disposed)return;
   if(!operations.includes('render_operator')){output.value=null;status.value='The current engine provides the engineering graphic. A matching engine update is needed for operator readings.';return}
   const options={sampleIndex:sampleCount.value?sampleIndex.value:null,currentTimeSeconds:clock.value,staleAfterSeconds:maximumAge.value,aparInstances:props.aparInstances,aparEvaluation:props.aparEvaluation,injectedFaults:props.injectedFaults??[]};
   const result=await renderOperator(props.scene,props.series,options);
-  await whenEditorIdle();if(token!==revision||disposed)return;output.value=result;status.value='Operator display ready';
- }catch(error){if(token===revision&&!disposed){output.value=null;status.value=String(error)}}
+  await whenEditorIdle();if(token!==revision||disposed)return;output.value=result;await nextTick();if(token!==revision||disposed)return;status.value='Operator display ready';
+ }catch(error){if(token===revision&&!disposed){output.value=null;status.value=String(error)}}finally{if(token===revision&&!disposed)emit('pending',false)}
 },{immediate:true});
-onUnmounted(()=>{disposed=true;revision++});
+onUnmounted(()=>{disposed=true;revision++;emit('pending',false)});
 const pointReadings=computed(()=>[...new Map((output.value?.readings??[]).map(reading=>[reading.propertyId,reading])).values()]);
 const modelReadings=computed(()=>pointReadings.value.filter(reading=>reading.quality==='model-value'));
 function owners(propertyId:string){return [...new Set(output.value?.readings.filter(reading=>reading.propertyId===propertyId).map(reading=>sourceLabel(reading.symbolId)))].join(', ')}

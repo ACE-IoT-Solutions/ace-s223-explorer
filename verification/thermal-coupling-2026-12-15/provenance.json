@@ -1,0 +1,224 @@
+{
+  "capturedOn": "2026-12-15",
+  "scope": "coupled-sensible-room-air-and-explicit-thermal-mass",
+  "wholeBuildingValidated": false,
+  "sourceParameters": "Explicit illustrative inputs; source and derivation notes retained with the downloadable worked example. Not a surveyed building or published whole-building case.",
+  "reference": "Fresh OpenModelica execution of an authored harness using unchanged pinned Buildings mixing volumes and MSL HeatCapacitor/ThermalConductor",
+  "buildingsPin": {
+    "version": "15.0.0",
+    "modelicaVersion": "4.1.0",
+    "commit": "d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7",
+    "source": "https://codeload.github.com/lbl-srg/modelica-buildings/tar.gz/d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7",
+    "sha256": "f49bcf930801691424ce9ec4a923c868f67e3225787afdec528c22af3f1b5dd0",
+    "license": "Modelica Buildings Library License, Buildings/UsersGuide/License.mo",
+    "licenseFiles": [
+      "Buildings/UsersGuide/License.mo",
+      "Buildings/Resources/src/fmi-library/doc/FMILibrary/FMILIB_License.txt"
+    ],
+    "scope": "Imported actual Buildings15 implementations: complete multi-zone VAV AHU Controller, model-selected conditional VAV reheat controllers, standalone AHU supply-temperature and supply-fan resets, and generic TrimAndRespond. Current generated full-AHU profile: shared outdoor-air damper, passive relief, water-based cooling, optional water-based heating and no freeze-protection sequence. Other fan/outdoor-air specializations remain explicit unsupported configurations.",
+    "editionEvidence": {
+      "vav-reheat": {
+        "source": "Buildings/Controls/OBC/ASHRAE/G36/TerminalUnits/Reheat/Controller.mo",
+        "lines": [
+          834,
+          836
+        ],
+        "declaredBasis": "ASHRAE Guideline36, May2020, section5.6"
+      },
+      "otherReleasePackages": "Plants/package.mo explicitly identifies Guideline36-2021; this is not evidence that every selected air-side sequence implements every2021/2024 addendum.",
+      "ahu-controller": {
+        "source": "Buildings/Controls/OBC/ASHRAE/G36/AHUs/MultiZone/VAV/Controller.mo",
+        "lines": [
+          1500,
+          1507,
+          1542,
+          1562,
+          1599
+        ],
+        "declaredBasis": "ASHRAE Guideline36, May2020, section5.16, including sections5.16.1,5.16.2,5.16.12 and5.16.16."
+      },
+      "supply-temperature": {
+        "source": "Buildings/Controls/OBC/ASHRAE/G36/AHUs/MultiZone/VAV/SetPoints/SupplyTemperature.mo",
+        "declaredBasis": "ASHRAE Guideline36, May2020, section5.16.2; operating modes sections5.1.14.3\u20134."
+      },
+      "supply-fan": {
+        "source": "Buildings/Controls/OBC/ASHRAE/G36/AHUs/MultiZone/VAV/SetPoints/SupplyFan.mo",
+        "declaredBasis": "ASHRAE Guideline36, May2020, section5.16.1."
+      }
+    },
+    "licenseFile": "licenses/modelica-buildings-15-License.mo",
+    "licenseSha256": "2a6390a2c10c9af282832c0853e0fd9f8fa3d476c8ef742eddc834a533345cc3",
+    "thirdPartyNotice": "licenses/Buildings-G36-NOTICE.md",
+    "importer": "scripts/import-buildings-g36.py",
+    "compilerAst": "OpenModelica getModelInstance, typed Modelica components and connections; no handwritten sequence substitution",
+    "pinnedCdlCrates": "cdl-model/cdl-cxf/cdl-blocks/cdl-exec0.2.0",
+    "implementedSequences": [
+      {
+        "id": "vav-reheat",
+        "sourceClass": "Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.Reheat.Controller",
+        "document": "data/g36/vav-reheat/document.json",
+        "importEvidence": "data/g36/vav-reheat/import.json",
+        "documentSha256": "8e0ba48d65d570403ad2eece08531cebce8334c5862906e642f8dd43fcf6e5c5",
+        "importSha256": "0548050e91717470ed0ecf98819f292f9c6ca1b595aede9bedd7e25543ae440d"
+      },
+      {
+        "id": "supply-temperature",
+        "sourceClass": "Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.SupplyTemperature",
+        "document": "data/g36/supply-temperature/document.json",
+        "importEvidence": "data/g36/supply-temperature/import.json",
+        "documentSha256": "b20386b1fb78f108cbe3039e21dbe2b58710ea1cde9e68d829b37cb3ccdcd585",
+        "importSha256": "a363491367f73777e91e3f3036ce6cf994cca908cbb4c1ee353162afa0758c7e"
+      },
+      {
+        "id": "supply-fan",
+        "sourceClass": "Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.SupplyFan",
+        "document": "data/g36/supply-fan/document.json",
+        "importEvidence": "data/g36/supply-fan/import.json",
+        "documentSha256": "284a493610292bf4cbfee600a8735841333bde8c69abf298f5478e7d606bc7c7",
+        "importSha256": "35c959abd454b3da2e0b469a6741551c36f407d81afc696f87845b4115c8cd45"
+      },
+      {
+        "id": "trim-respond",
+        "sourceClass": "Buildings.Controls.OBC.ASHRAE.G36.Generic.TrimAndRespond",
+        "document": "data/g36/trim-respond/document.json",
+        "importEvidence": "data/g36/trim-respond/import.json",
+        "documentSha256": "0c6e9c29636a24caa4e335e25815341b62c75c6086185c32ac31d49e0f2524a0",
+        "importSha256": "92a296447e22316fb36eda9bef92b1786f28f9e9b35ff7de7398acdc7230b100"
+      },
+      {
+        "id": "ahu-controller",
+        "sourceClass": "Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Controller",
+        "document": "data/g36/ahu-controller/document.json",
+        "importEvidence": "data/g36/ahu-controller/import.json",
+        "documentSha256": "83ef204a2c4faf4ba1562034c21cf28fd996f7d5a7d13eceaa233d32bc166694",
+        "importSha256": "50af3a2323d5369df8831ce2f87071892698a5b7c24d201f66681d06959c3139"
+      }
+    ],
+    "buildImporter": "scripts/build-g36-import.py",
+    "importerSha256": "4c34632ba10c9b747bc6e8f9f67623fc6f2c664fa6aad1c212eba6c86257ca34",
+    "runtimePatch": "verification/fifth-pass/g36/cdl-patch-provenance.json",
+    "generationProfile": "Source numeric declaration defaults plus explicit persisted model designer values; sensor-dependent terminal branches selected from actual model observations. No operator override is represented by documented neutral CDL adapters, not invented sensor Properties. One model operating schedule serves the AHU and its zones.",
+    "runtimeOutputPolicy": "Generated runtime output Properties have no invented numeric or enumeration value; detached outputs without an actual producer become missing evidence.",
+    "conditionalConfigurations": [
+      {
+        "id": "ahu-controller",
+        "configuration": "data/g36/ahu-controller/configuration.json",
+        "configurationSha256": "fc2e18b5c95db3ea0b40ed26365ab0102e9ba6af12b8124d8b6d85886a79f5a6",
+        "documentSha256": "83ef204a2c4faf4ba1562034c21cf28fd996f7d5a7d13eceaa233d32bc166694",
+        "importSha256": "50af3a2323d5369df8831ce2f87071892698a5b7c24d201f66681d06959c3139"
+      },
+      {
+        "id": "ahu-controller-no-heat",
+        "configuration": "data/g36/ahu-controller-no-heat/configuration.json",
+        "configurationSha256": "c3d9089ee49ff083cb2c4920a07b13de7560d6e28a2974094657f60fd8998fea",
+        "documentSha256": "df3ceb72bf66ecfb839d8857f3081962ec890c744e16c2e1f6bbba0534a29d22",
+        "importSha256": "b035d4b36d1b0d1a15ed8ce59c4945682086a2dc3d2675fc566e68418dad050a"
+      },
+      {
+        "id": "vav-reheat-c0",
+        "configuration": "data/g36/vav-reheat-c0/configuration.json",
+        "configurationSha256": "602c80ae96be82afe6a3486ca50b930c644a4eb69ccadebf30185085734f3f62",
+        "documentSha256": "2ba1399c48cea21e562ddd86c14ff50c7b860e20960b159505b43383d91ada92",
+        "importSha256": "e57978fdfa0e22587fa1cd6aa8bfd61e8f3dc09f5d06aa353616b8774cda1ee6"
+      },
+      {
+        "id": "vav-reheat-c1",
+        "configuration": "data/g36/vav-reheat-c1/configuration.json",
+        "configurationSha256": "6756dd30563873f7deb6f8303b3f3326d89bbf84ad4f69ceb32483c1a83a8e64",
+        "documentSha256": "2277975c68085e6831e43a0ef13a37f3b560e21e55e6392673b519df38942b74",
+        "importSha256": "ff4d7850bb01fff78f39cf14b963d1a471f342ee8711152f8da605ce9debf68d"
+      },
+      {
+        "id": "vav-reheat-c2",
+        "configuration": "data/g36/vav-reheat-c2/configuration.json",
+        "configurationSha256": "d36d4c95d953881178a154497e0c833b2a2eacb4926ed224c1d0eb8d6dc8555a",
+        "documentSha256": "7db57a3348e09ed816a302b53e4e1056d33057a552040fa687f8e1cd313d7934",
+        "importSha256": "db128cf2673cd28418ac9edcf8cbdb738b28942f46fc43feb42b24d5fe2e9faa"
+      },
+      {
+        "id": "vav-reheat-c3",
+        "configuration": "data/g36/vav-reheat-c3/configuration.json",
+        "configurationSha256": "557887e60ef8ad10935c57a316db0762edbc3c48fccf56f131616e53f1b33daf",
+        "documentSha256": "6c2560ebabc54855dc5bd67ee81003aca543ec5a70202fc75a01f837b724707e",
+        "importSha256": "58223ae136d165ed0db5a4403bb135e39c11ec995ff2565d2000edca02094498"
+      },
+      {
+        "id": "vav-reheat-c4",
+        "configuration": "data/g36/vav-reheat-c4/configuration.json",
+        "configurationSha256": "f8e18b067e974a086a0e9b3e238fd22cc32d46bfcc92a67337d57fb771aad18b",
+        "documentSha256": "8b61ae9d69075ea5aacf2409cbd875800614bd819ed241bd2a6676fbaa8cb52e",
+        "importSha256": "aa7b3bc9a319dfe64ba27194ff09f501f7ceba492e1bdf26c37e9fac29b2384d"
+      },
+      {
+        "id": "vav-reheat-c5",
+        "configuration": "data/g36/vav-reheat-c5/configuration.json",
+        "configurationSha256": "b0c2160682727beea6de0924bb05856f1aa9126e661d37eb34d46d6f35e38db6",
+        "documentSha256": "f7315e740b214ab8409341521b7dc8c7adcb8747159cad8c97b019b3adfd53cb",
+        "importSha256": "745fa4fbf23eec16fc6b9138fb4ce741e9bd77aec05634fc2b57976daabfc326"
+      },
+      {
+        "id": "vav-reheat-c6",
+        "configuration": "data/g36/vav-reheat-c6/configuration.json",
+        "configurationSha256": "e056fe5e767245386a4e3c6932379bb0dd858b90c51432f60062c63bcd600056",
+        "documentSha256": "02068d494b767697892edfba41c3e6269b0c4b302b8be84b9577ec7088000128",
+        "importSha256": "3f91204b2566b0fe5d25504adbd5d25127d2c8bd26c07f86836985162fbbd97f"
+      },
+      {
+        "id": "vav-reheat-c7",
+        "configuration": "data/g36/vav-reheat-c7/configuration.json",
+        "configurationSha256": "0079f9d67252e9d9fbe527921b74136ad97c0d97a98f2344817e48efb2828b74",
+        "documentSha256": "ba586b2e72a8e80cb0dabe98b408b6ca1ba17d1adaf5f19f2d5fb7aa89d56ed9",
+        "importSha256": "05956708c0848bba8f928f0bd51a72b23cf70a1a766000c85c3b95468c5b5ac7"
+      }
+    ],
+    "configurationImporter": "scripts/build-g36-configurations.py",
+    "configurationImporterSha256": "5db97fb282565f936276ee58fdde01f238dd4a2834818853f7810384e794edcf",
+    "runtimeScheduling": "Imported hierarchy and composite parameter ASTs remain inspectable and round-trip. Execution resolves original wire aliases into a leaf scheduling view; it adds no delays, changes no equations and still rejects genuine elementary algebraic cycles. This addresses CDL0.2.0 composite dependency overapproximation in the host; upstream sampler/PID-reset fixes still require release.",
+    "referenceComparisons": {
+      "ahu-controller": "verification/sixth-pass/g36/ahu-controller-reference/comparison.json",
+      "reheat-heating": "verification/sixth-pass/g36/reheat-heating-reference/comparison.json",
+      "priorFourValidationFamilies": "verification/fifth-pass/g36/"
+    }
+  },
+  "referenceContainer": "docker.io/openmodelica/openmodelica@sha256:a7f9f5f747a6a2ee98bbace787a6946e03d61282fee8ac1058ee71adce05b89d",
+  "nativeCliSha256": "c5265a4b3c0db4c5f069b40628cb00e4458243c687812003b8b1961b2f0d1008",
+  "wasmSha256": "e086b0c39b21efbe0d0ef1658041d3e72a809366dda09784e936c4ea492d4c1d",
+  "sourceSnapshots": [
+    "crates/s223-plant-sim/src/network_runtime/envelope.rs",
+    "crates/s223-plant-sim/src/thermal/runtime.rs",
+    "crates/s223-plant-sim/src/thermal/mod.rs",
+    "crates/s223-plant-sim/src/thermal/types.rs",
+    "crates/s223-plant-sim/src/network_runtime.rs",
+    "crates/s223-plant-sim/src/network_runtime/result.rs",
+    "crates/s223-plant-sim/tests/thermal_coupling.rs",
+    "scripts/check-thermal-coupling.py",
+    "scripts/check-thermal-coupling-wasm.mjs",
+    "web/public/thermal-inputs/README.md",
+    "web/src/components/generated/ThermalInputsGuide.vue",
+    "web/src/components/generated/NetworkResults.vue",
+    "web/src/lib/project.ts",
+    "web/src/lib/project-examples.ts",
+    "web/src/components/generated/SimulationView.vue",
+    "web/tests/browser/thermal-inputs.spec.ts",
+    "web/src/components/ValidationPage.vue",
+    "scripts/check-thermal-input-assets.py",
+    "contracts/thermal-generated.ts",
+    "contracts/simulation-generated.ts",
+    "crates/s223-plant-sim/src/identity.rs",
+    "crates/s223-plant-sim/src/types.rs",
+    "crates/s223-wasm/src/thermal_api.rs"
+  ],
+  "commands": [
+    "rustup run 1.85.0 cargo build --release --locked -p s223-cli",
+    "RUSTUP_TOOLCHAIN=1.85.0 sh scripts/build-wasm.sh",
+    ".venv/bin/python scripts/check-thermal-coupling.py --output target/thermal-coupling-2026-12-15/release --omc scripts/omc-building-reference-container.sh",
+    "node scripts/check-thermal-coupling-wasm.mjs target/thermal-coupling-2026-12-15/release target/thermal-coupling-2026-12-15/release/wasm-parity.json"
+  ],
+  "notImplemented": [
+    "Automatic IFC/gbXML conversion",
+    "Material-library or measured-building parameter inference",
+    "Weather, solar/window, nonlinear radiation and moisture calculations",
+    "Whole-building energy or field calibration"
+  ],
+  "externalIdentityChecks": "Native coupled and graph-API regressions use https building space URIs and preserve source citations; no example namespace is required."
+}

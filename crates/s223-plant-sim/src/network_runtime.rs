@@ -34,6 +34,8 @@ pub(super) fn simulate_network(
     let mut fan = fan::Model::prepare(project, &network, params, controller.as_ref())?;
     let fan_multiplier = fan_fault::prepare(&network, params)?;
     thermal_sources::validate(&network, params)?;
+    let mut envelope =
+        envelope::Envelope::prepare(project, graph, request, params, &volumes, &temperatures)?;
     let faults = faults::Faults::prepare(project, graph, &network, params.faults.as_ref())?;
     let mut samples = Vec::new();
     let mut total_coil_heat = 0.0;
@@ -180,7 +182,9 @@ pub(super) fn simulate_network(
             })
             .collect();
         typed_values.extend(watch::operating(project, &network, request, &running)?);
-        let output_stride = if params.control_timestep_seconds.is_some() {
+        let output_stride = if params.control_timestep_seconds.is_some()
+            || params.physics_timestep_seconds.is_some()
+        {
             (request.timestep_seconds / dt).round() as usize
         } else {
             1
@@ -286,9 +290,38 @@ pub(super) fn simulate_network(
                 vec![],
             )]);
         }
-        let subdt = dt / substeps as f64;
+        let passive_subdt = dt / substeps as f64;
         let mut this_step_coil_heat = 0.0;
-        for _ in 0..substeps {
+        let mut physical_time = step as f64 * dt;
+        let physical_end = (step + 1) as f64 * dt;
+        let mut passive_step_count = 0;
+        while if envelope.is_some() {
+            physical_time < physical_end
+        } else {
+            passive_step_count < substeps
+        } {
+            passive_step_count += 1;
+            if passive_step_count > 10_000 {
+                return Err(vec![error(
+                    "ThermalSubstepBudget",
+                    "Combined flow/envelope events exceed 10,000 substeps per controller interval",
+                    vec![],
+                )]);
+            }
+            let next = (physical_time + passive_subdt).min(physical_end);
+            let next = envelope.as_ref().map_or(next, |e| e.next_boundary(next));
+            let subdt = if envelope.is_some() {
+                next - physical_time
+            } else {
+                passive_subdt
+            };
+            if subdt <= 0.0 {
+                return Err(vec![error(
+                    "ThermalSubstepTime",
+                    "Thermal subdivision cannot advance time at the requested precision",
+                    vec![],
+                )]);
+            }
             let old = temperatures.clone();
             let mut heat = BTreeMap::<String, f64>::new();
             thermal_sources::apply(
@@ -412,6 +445,10 @@ pub(super) fn simulate_network(
                     old[&key] + heat.get(&key).copied().unwrap_or(0.0) * subdt / cap,
                 );
             }
+            if let Some(envelope) = envelope.as_mut() {
+                envelope.step(next, &heat, &mut temperatures, &mut coupled_by_node)?;
+            }
+            physical_time = next;
         }
         for pump in network
             .nodes
@@ -445,6 +482,7 @@ pub(super) fn simulate_network(
             node_mass_residuals,
             metadata,
             command_map,
+            envelope: envelope.map(|e| e.finish()).transpose()?,
         },
     )?;
     result.diagnostics = diagnostics;
@@ -468,6 +506,7 @@ mod watch;
 
 mod faults;
 
+mod envelope;
 mod thermal_sources;
 
 mod closed_circuit;

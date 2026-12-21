@@ -25,7 +25,11 @@ def main():
     for path in ['verification/topbraid-toolchain.json', 'verification/followups/toolchain.json',
                  'verification/followups/physical-apar-evidence.json',
                  'verification/fixtures/independent-physics/GraphReferenceBalances.mo',
-                 'verification/fixtures/independent-physics/current-reference-cases.json']:
+                 'verification/fixtures/independent-physics/current-reference-cases.json',
+                 'verification/fixtures/building-thermal/RoomReference.mo',
+                 'verification/fixtures/building-thermal/CoupledReference.mo',
+                 'verification/fixtures/building-thermal/project.json',
+                 'verification/fixtures/building-thermal/cases.json']:
         read(path)
     seeds = json.loads(read('verification/followups/a20-contextual-sensors/native-matrix.json'))
     for case in seeds['cases']:
@@ -37,6 +41,8 @@ def main():
     for record in json.loads(read(f'{folder}/manifest.json'))['files']:
         checked(f"{folder}/{record['path']}", record['sha256'])
     subprocess.run([sys.executable, str(ROOT / 'scripts/package-public-evidence.py'), '--check'], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, str(ROOT / 'scripts/package-validation-status.py'), '--check'], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, str(ROOT / 'scripts/check-thermal-input-assets.py')], cwd=ROOT, check=True)
     print('Release oracle sources, contextual seeds and simulation receipt inputs are present and intact')
 
 

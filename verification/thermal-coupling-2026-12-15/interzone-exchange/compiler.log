@@ -1,0 +1,24 @@
+true
+true
+true
+
+true
+true
+true
+true
+record SimulationResult
+    resultFile = "/Users/acedrew/aceiot-projects/ace-s223-explorer/target/thermal-coupling-2026-12-15/release/interzone-exchange/reference_res.csv",
+    simulationOptions = "startTime = 0.0, stopTime = 7200.0, numberOfIntervals = 120, tolerance = 1e-10, method = 'dassl', fileNamePrefix = 'reference', options = '', outputFormat = 'csv', variableFilter = 'time|roomA.T|roomB.T|internalMass.T|combinedEnergyResidualJ', cflags = '', simflags = ''",
+    messages = "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
+LOG_SUCCESS       | info    | The simulation finished successfully.
+",
+    timeFrontend = 0.025480500000000003,
+    timeBackend = 0.012233167000000001,
+    timeSimCode = 0.003163875,
+    timeTemplates = 0.019301500000000003,
+    timeCompile = 0.562546417,
+    timeSimulation = 0.009821542,
+    timeTotal = 0.632716959
+end SimulationResult;
+"Warning: The model contains alias variables with redundant start and/or conflicting nominal values. It is recommended to resolve the conflicts, because otherwise the system could be hard to solve. To print the conflicting alias sets and the chosen candidates please use -d=aliasConflicts.
+"

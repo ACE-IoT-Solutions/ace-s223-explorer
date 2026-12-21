@@ -21,7 +21,7 @@ pub(super) fn actual(
     let mut layer = crate::layer_manifest::layer("simulation", "Simulation");
     let mut index = ReadIndex::new(graph);
     apply_request(projection, &mut layer, &mut index, &mut vec![], request);
-    crate::layer_requirements::finish(graph, &mut layer);
+    crate::layer_requirements::finish_indexed(&index, &mut layer);
     crate::layer_observation::apply(projection, &mut layer);
     layer
 }

@@ -45,6 +45,7 @@ pub fn default_layer_context(dataset: &str, series_json: Option<String>) -> Stri
     };
     let mut inputs = BTreeMap::new();
     let mut diagnostics = vec![];
+    let names = crate::layer_resources::ReadIndex::new(&graph);
     if let Ok(cdl) = s223_cdl::generate_graph(&graph) {
         for binding in cdl.bindings.iter().filter(|b| b.direction == "input") {
             let id = projection.model_id(&binding.property_id);
@@ -131,7 +132,7 @@ pub fn default_layer_context(dataset: &str, series_json: Option<String>) -> Stri
                     severity: pid_model::Severity::Warning,
                     message: format!(
                         "Supply a typed input for {} or run the connected plant",
-                        crate::layer_manifest::label(&graph, &binding.property_id)
+                        names.name(&binding.property_id)
                     ),
                     targets: vec![binding.property_id.clone()],
                 });

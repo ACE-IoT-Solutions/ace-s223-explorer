@@ -33,7 +33,8 @@ export const simulation = ref<SimulationEnvelope | null>(null);
 export const simulationProgress=ref<import('../../../contracts/simulation-generated').Sample|null>(null);
 export const simulationPreset = ref<SimulationRequest>(clone(defaultRequest));
 /** UI request selection is persisted; the native simulator validates its contents. */
-export function setSimulationPreset(request: SimulationRequest) {
+export function setSimulationPreset(request: SimulationRequest, supersedeRunning=false) {
+  if(supersedeRunning){stopSimulation();simulationStale.value=!!simulation.value;}
   simulationPreset.value = clone(request);
   try { localStorage.setItem(SIMULATION_PRESET_KEY, JSON.stringify({projectId:project.value.project.id,request})); } catch { /* Storage is optional. */ }
 }
@@ -254,7 +255,7 @@ async function generateArtifactSnapshot(layer:string) {
     artifacts.value = result;
     lastArtifactRevision=revision;
     artifactsStale.value=false;
-    artifactState.value = result.diagnostics.some(diagnostic => diagnostic.severity === 'error') ? 'Generated views contain errors' : 'Generated views ready';
+    artifactState.value = result.diagnostics.some(diagnostic => diagnostic.severity === 'error') ? 'Generated views contain errors' : result.layers.some(layer=>layer.pending) ? 'Current view generated · other layers prepare when opened' : 'All model views generated';
   } catch (error) {
     if (token !== artifactGeneration) return;
     artifactsStale.value=!!artifacts.value;
@@ -339,8 +340,8 @@ export async function runApar(series:PointSeries[],parameters:unknown={}) {
  aparState.value='Evaluating APAR';
  try{const dataset=readOnlyDataset.value??readOnlyGraph.value??compileResult.value?.dataset;const result=dataset?await evaluateAparFromGraph(dataset,clone(instances),clone(series),parameters):await evaluateApar(clone(instances),clone(series),parameters);if(token!==fddGeneration||revision!==executionRevision.value)return;aparEvaluation.value=result;aparState.value=result.diagnostics.some(item=>item.severity==='error')?'APAR evaluation needs attention':'APAR evaluation complete'}catch(error){if(token===fddGeneration)aparState.value=`APAR evaluation failed: ${String(error)}`}
 }
-export async function loadReference(intent=beginProjectReplacement()) { if(await importProject(JSON.stringify(reference),intent)) setSimulationPreset(referenceRequest); }
-export async function loadBranched(intent=beginProjectReplacement()) { if(await importProject(JSON.stringify(branched),intent)) setSimulationPreset(branchedRequest); }
+export async function loadReference(intent=beginProjectReplacement()) { if(await importProject(JSON.stringify(reference),intent)) setSimulationPreset(referenceRequest,true); }
+export async function loadBranched(intent=beginProjectReplacement()) { if(await importProject(JSON.stringify(branched),intent)) setSimulationPreset(branchedRequest,true); }
 export async function resetProject() {
   const intent=beginProjectReplacement(),result=await operateEditorDocument(project.value,{op:'new'});
   if(!isProjectReplacementCurrent(intent))return;

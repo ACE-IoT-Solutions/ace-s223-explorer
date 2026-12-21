@@ -1,0 +1,123 @@
+{
+  "status": "pass",
+  "scope": "standalone-linear-sensible-room-envelope",
+  "wholeBuildingValidated": false,
+  "hvacCoupled": false,
+  "criteria": {
+    "referenceError60sK": 0.02,
+    "publishedHourlyErrorK": 0.15,
+    "energyResidualJ": 0.05,
+    "minimumRefinementRatio": 1.6
+  },
+  "buildingsCommit": "d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7",
+  "nativeCliSha256": "c5265a4b3c0db4c5f069b40628cb00e4458243c687812003b8b1961b2f0d1008",
+  "graphSha256": "a545e8b8c4a7c08fc97de575b3bcf25edd5a50390e84d29c4ffcb1c88702f784",
+  "checkerSha256": "b567d4a900a65931fdd6450392c704af15e11a370e0b5ada6a203ccd397c8067",
+  "cases": {
+    "TestCase1": {
+      "status": "pass",
+      "cadences": {
+        "300": {
+          "maximumHourlyMeanErrorK": 0.009175688902367085,
+          "maximumPointErrorK": 0.0018130554872684002,
+          "maximumPublishedHourlyErrorK": 0.050769147681243965,
+          "hoursCompared": 1440,
+          "publishedHoursCompared": 72,
+          "maximumNodeEnergyResidualJ": 0.0012225508689880371,
+          "globalEnergyResidualJ": -0.0011017322540283203
+        },
+        "150": {
+          "maximumHourlyMeanErrorK": 0.004589114094674329,
+          "maximumPointErrorK": 0.0009066212166430887,
+          "maximumPublishedHourlyErrorK": 0.05304101369485181,
+          "hoursCompared": 1440,
+          "publishedHoursCompared": 72,
+          "maximumNodeEnergyResidualJ": 0.0012142062187194824,
+          "globalEnergyResidualJ": -0.0015363693237304688
+        },
+        "60": {
+          "maximumHourlyMeanErrorK": 0.0018359007478814249,
+          "maximumPointErrorK": 0.0003626361242652365,
+          "maximumPublishedHourlyErrorK": 0.054404158936669944,
+          "hoursCompared": 1440,
+          "publishedHoursCompared": 72,
+          "maximumNodeEnergyResidualJ": 0.0029171109199523926,
+          "globalEnergyResidualJ": 0.0019116401672363281
+        },
+        "30": {
+          "maximumHourlyMeanErrorK": 0.0009179501766070075,
+          "maximumPointErrorK": 0.00018128702038211486,
+          "maximumPublishedHourlyErrorK": 0.054858544677337306,
+          "hoursCompared": 1440,
+          "publishedHoursCompared": 72,
+          "maximumNodeEnergyResidualJ": 0.003932058811187744,
+          "globalEnergyResidualJ": 0.004689455032348633
+        }
+      },
+      "negativeControl": {
+        "maximumHourlyMeanErrorK": 1.1450141291829894,
+        "maximumPointErrorK": 1.1511358223542487,
+        "maximumPublishedHourlyErrorK": 1.173210004644126,
+        "hoursCompared": 1440,
+        "publishedHoursCompared": 72,
+        "maximumNodeEnergyResidualJ": 0.006555080413818359,
+        "globalEnergyResidualJ": 0.004509687423706055
+      },
+      "sourceSha256": "a44a8b21dc5474396fc424d37f610917be334415f1f51e528fdc96bfac256882",
+      "referenceCsvSha256": "8a3b96b6a04aa739128363c83184e6a1fb5d3df13468240ca8cecc93c707d1b3"
+    },
+    "TestCase2": {
+      "status": "pass",
+      "cadences": {
+        "300": {
+          "maximumHourlyMeanErrorK": 0.009130143293440085,
+          "maximumPointErrorK": 0.001800733868137172,
+          "maximumPublishedHourlyErrorK": 0.05181706287417853,
+          "hoursCompared": 1440,
+          "publishedHoursCompared": 72,
+          "maximumNodeEnergyResidualJ": 0.001033008098602295,
+          "globalEnergyResidualJ": -0.001186370849609375
+        },
+        "150": {
+          "maximumHourlyMeanErrorK": 0.004566148677579207,
+          "maximumPointErrorK": 0.0009004485627386316,
+          "maximumPublishedHourlyErrorK": 0.04921822886670668,
+          "hoursCompared": 1440,
+          "publishedHoursCompared": 72,
+          "maximumNodeEnergyResidualJ": 0.0019999146461486816,
+          "globalEnergyResidualJ": -0.0026373863220214844
+        },
+        "60": {
+          "maximumHourlyMeanErrorK": 0.0018266783758988936,
+          "maximumPointErrorK": 0.0003601686836489648,
+          "maximumPublishedHourlyErrorK": 0.05065450882650424,
+          "hoursCompared": 1440,
+          "publishedHoursCompared": 72,
+          "maximumNodeEnergyResidualJ": 0.004075169563293457,
+          "globalEnergyResidualJ": 0.004083871841430664
+        },
+        "30": {
+          "maximumHourlyMeanErrorK": 0.0009133416337618883,
+          "maximumPointErrorK": 0.0001800573242363157,
+          "maximumPublishedHourlyErrorK": 0.051133339993455706,
+          "hoursCompared": 1440,
+          "publishedHoursCompared": 72,
+          "maximumNodeEnergyResidualJ": 0.003467738628387451,
+          "globalEnergyResidualJ": -0.0066564083099365234
+        }
+      },
+      "negativeControl": {
+        "maximumHourlyMeanErrorK": 5.070906264564677,
+        "maximumPointErrorK": 5.0691559056381905,
+        "maximumPublishedHourlyErrorK": 5.113616121877083,
+        "hoursCompared": 1440,
+        "publishedHoursCompared": 72,
+        "maximumNodeEnergyResidualJ": 0.0029171109199523926,
+        "globalEnergyResidualJ": 0.0019116401672363281
+      },
+      "sourceSha256": "4b191d69bf7319adcca86252d7cdfdacbe4fdb1e55121790bdd2178a8d49fd20",
+      "referenceCsvSha256": "bde5b44c72c49c157d6710a1d6a2ef563133bdf2653a54c27ef5a4a81a8b8360"
+    }
+  },
+  "criterionScope": "All 1440 hourly means and point temperatures against actual Modelica; 72 raw hourly comparisons to the original rounded published table (stricter than filtered tolerance at these times). Original continuous filtered/hysteresis assertion was executed externally, not reimplemented natively."
+}

@@ -236,10 +236,27 @@ pub fn simulate_from_graph(input: &str, request_json: &str) -> String {
         crate::layer_manifest::diagnostics(manifest, &output.diagnostics);
         crate::layer_requirements::finish(&graph, manifest);
     }
+    simulation_json(&projection, &output)
+}
+
+/// Identity projections already expose source IRIs. Avoid materializing and
+/// deserializing the complete physical trace just to perform no substitutions.
+/// Imported resource mappings retain the original restoration path.
+pub(crate) fn simulation_json(
+    projection: &pid_model::GraphProjection,
+    output: &SimulationEnvelope,
+) -> String {
+    if projection
+        .resources
+        .iter()
+        .all(|(internal, source)| internal == source)
+    {
+        return serde_json::to_string(output).unwrap();
+    }
     // Preserve external source IRIs in property-bound series and all RDF-valued artifacts.
     let mut value = serde_json::to_value(&output).unwrap();
     projection.restore_json(&mut value);
-    output = serde_json::from_value(value).unwrap();
+    let output: SimulationEnvelope = serde_json::from_value(value).unwrap();
     serde_json::to_string(&output).unwrap()
 }
 

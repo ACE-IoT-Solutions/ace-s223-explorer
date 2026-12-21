@@ -1,0 +1,279 @@
+{
+  "manifest": {
+    "pending": false,
+    "id": "simulation",
+    "label": "Simulation",
+    "consumed": [
+      {
+        "iri": "urn:pid:room-validation:entity:fan",
+        "label": "Supply air transport",
+        "role": "solved physical component"
+      },
+      {
+        "iri": "urn:pid:room-validation:entity:inlet",
+        "label": "inlet",
+        "role": "solved physical component"
+      },
+      {
+        "iri": "urn:pid:room-validation:entity:outlet",
+        "label": "outlet",
+        "role": "solved physical component"
+      },
+      {
+        "iri": "urn:pid:room-validation:entity:room-a",
+        "label": "room-a",
+        "role": "solved physical component"
+      },
+      {
+        "iri": "urn:pid:room-validation:entity:room-b",
+        "label": "room-b",
+        "role": "solved physical component"
+      },
+      {
+        "iri": "urn:pid:room-validation:entity:c1",
+        "label": "urn:pid:room validation:entity:c1",
+        "role": "solved flow path"
+      },
+      {
+        "iri": "urn:pid:room-validation:entity:c2",
+        "label": "urn:pid:room validation:entity:c2",
+        "role": "solved flow path"
+      },
+      {
+        "iri": "urn:pid:room-validation:entity:c3",
+        "label": "urn:pid:room validation:entity:c3",
+        "role": "solved flow path"
+      },
+      {
+        "iri": "urn:pid:room-validation:entity:inlet-fan",
+        "label": "urn:pid:room validation:entity:inlet fan",
+        "role": "solved flow path"
+      }
+    ],
+    "implementation": [],
+    "addedContext": [
+      {
+        "key": "airMassFlowKgS",
+        "label": "Rated air mass flow (kg/s)",
+        "source": "Declared simulation request; editable independently of S223",
+        "value": 1.0
+      },
+      {
+        "key": "airVolumeM3",
+        "label": "Air storage volume (m\u00b3)",
+        "source": "Declared simulation request; editable independently of S223",
+        "value": 120.0
+      },
+      {
+        "key": "chilledWaterC",
+        "label": "Chilled water supply temperature (\u00b0C)",
+        "source": "Declared simulation request; editable independently of S223",
+        "value": 6.0
+      },
+      {
+        "key": "coilConductanceRatio",
+        "label": "Coil conductance ratio",
+        "source": "Declared simulation request; editable independently of S223",
+        "value": 0.0
+      },
+      {
+        "key": "durationSeconds",
+        "label": "Duration (s)",
+        "source": "Declared simulation request; editable independently of S223",
+        "value": 5184000.0
+      },
+      {
+        "key": "initialSupplyAirC",
+        "label": "Initial supply air temperature (\u00b0C)",
+        "source": "Declared simulation request; editable independently of S223",
+        "value": 30.0
+      },
+      {
+        "key": "initialWaterC",
+        "label": "Initial water temperature (\u00b0C)",
+        "source": "Declared simulation request; editable independently of S223",
+        "value": 6.0
+      },
+      {
+        "key": "network",
+        "label": "Network flow and thermal assumptions",
+        "source": "Declared simulation request; editable independently of S223",
+        "value": {
+          "boundaryFlowsKgS": {
+            "inlet": 0.0,
+            "outlet": 0.0
+          },
+          "boundaryTemperaturesC": {
+            "inlet": 22.0,
+            "outlet": 22.0
+          },
+          "coilConductanceRatios": {},
+          "defaultFlowKgS": null,
+          "dynamicZoneIds": [
+            "room-a"
+          ],
+          "edgeResistances": {},
+          "nodeThroughflowsKgS": {},
+          "nodeVolumesM3": {
+            "room-a": 0.0
+          },
+          "pumpHeads": {},
+          "pumpRatedFlowsKgS": {},
+          "splitWeights": {},
+          "zoneHeatLoadsW": {
+            "room-a": 0.0
+          }
+        }
+      },
+      {
+        "key": "occupied",
+        "label": "Occupied operating boundary",
+        "source": "Declared simulation request; editable independently of S223",
+        "value": true
+      },
+      {
+        "key": "outdoorAirC",
+        "label": "Outdoor air temperature (\u00b0C)",
+        "source": "Declared simulation request; editable independently of S223",
+        "value": 30.0
+      },
+      {
+        "key": "outdoorAirFraction",
+        "label": "Fixed-flow outdoor air fraction",
+        "source": "Declared simulation request; editable independently of S223",
+        "value": 0.2
+      },
+      {
+        "key": "returnAirC",
+        "label": "Initial room / return air temperature (\u00b0C)",
+        "source": "Declared simulation request; editable independently of S223",
+        "value": 24.0
+      },
+      {
+        "key": "timestepSeconds",
+        "label": "Sampling interval (s)",
+        "source": "Declared simulation request; editable independently of S223",
+        "value": 300.0
+      },
+      {
+        "key": "waterMassFlowKgS",
+        "label": "Rated water mass flow (kg/s)",
+        "source": "Declared simulation request; editable independently of S223",
+        "value": 0.8
+      },
+      {
+        "key": "waterVolumeM3",
+        "label": "Water storage volume (m\u00b3)",
+        "source": "Declared simulation request; editable independently of S223",
+        "value": 0.15
+      },
+      {
+        "key": "solverConstants",
+        "label": "Fluid property constants",
+        "source": "Native thermal solver constant-property approximation",
+        "value": {
+          "airDensityKgM3": 1.2,
+          "airSpecificHeatJKgK": 1006.0,
+          "waterDensityKgM3": 998.0,
+          "waterSpecificHeatJKgK": 4182.0
+        }
+      }
+    ],
+    "coverage": {
+      "required": [
+        {
+          "iri": "urn:pid:room-validation:entity:c1",
+          "label": "urn:pid:room validation:entity:c1",
+          "role": "solved flow path"
+        },
+        {
+          "iri": "urn:pid:room-validation:entity:c2",
+          "label": "urn:pid:room validation:entity:c2",
+          "role": "solved flow path"
+        },
+        {
+          "iri": "urn:pid:room-validation:entity:c3",
+          "label": "urn:pid:room validation:entity:c3",
+          "role": "solved flow path"
+        },
+        {
+          "iri": "urn:pid:room-validation:entity:fan",
+          "label": "Supply air transport",
+          "role": "solved physical component"
+        },
+        {
+          "iri": "urn:pid:room-validation:entity:inlet",
+          "label": "inlet",
+          "role": "solved physical component"
+        },
+        {
+          "iri": "urn:pid:room-validation:entity:inlet-fan",
+          "label": "urn:pid:room validation:entity:inlet fan",
+          "role": "solved flow path"
+        },
+        {
+          "iri": "urn:pid:room-validation:entity:outlet",
+          "label": "outlet",
+          "role": "solved physical component"
+        },
+        {
+          "iri": "urn:pid:room-validation:entity:room-a",
+          "label": "room-a",
+          "role": "solved physical component"
+        },
+        {
+          "iri": "urn:pid:room-validation:entity:room-b",
+          "label": "room-b",
+          "role": "solved physical component"
+        }
+      ],
+      "supported": 9,
+      "total": 9,
+      "missing": []
+    },
+    "diagnostics": [
+      {
+        "layer": "simulation",
+        "code": "InvalidNetworkParameters",
+        "severity": "error",
+        "message": "Network flow, volume, pump, and coil overrides must be finite with physically valid signs",
+        "targets": [
+          "urn:pid:room-validation:entity:c1"
+        ]
+      },
+      {
+        "layer": "simulation",
+        "code": "InvalidNetworkParameters",
+        "severity": "error",
+        "message": "Network flow, volume, pump, and coil overrides must be finite with physically valid signs",
+        "targets": [
+          "urn:pid:room-validation:entity:c1"
+        ]
+      }
+    ]
+  },
+  "series": [],
+  "result": null,
+  "diagnostics": [
+    {
+      "layer": "simulation",
+      "code": "InvalidNetworkParameters",
+      "severity": "error",
+      "message": "Network flow, volume, pump, and coil overrides must be finite with physically valid signs",
+      "targets": []
+    }
+  ],
+  "semantic": {
+    "conforms": true,
+    "complete": true,
+    "applicable": true,
+    "issues": [],
+    "assertedTurtle": "<urn:pid:room-validation:entity:c1> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:room-validation:port:fan:out> , <urn:pid:room-validation:port:room-a:in> ;\n\t<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;\n\ta <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .\n<urn:pid:room-validation:entity:c2> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:room-validation:port:room-a:out> , <urn:pid:room-validation:port:room-b:in> ;\n\t<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;\n\ta <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .\n<urn:pid:room-validation:entity:c3> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:room-validation:port:outlet:in> , <urn:pid:room-validation:port:room-b:out> ;\n\t<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;\n\ta <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .\n<urn:pid:room-validation:entity:fan> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:room-validation:port:fan:in> , <urn:pid:room-validation:port:fan:out> ;\n\ta <http://data.ashrae.org/standard223#Fan> ;\n\t<http://www.w3.org/2000/01/rdf-schema#label> \"Supply air transport\" .\n<urn:pid:room-validation:entity:inlet-fan> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:room-validation:port:fan:in> , <urn:pid:room-validation:port:inlet:out> ;\n\t<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;\n\ta <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .\n<urn:pid:room-validation:entity:inlet> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:room-validation:port:inlet:out> ;\n\t<http://data.ashrae.org/standard223#hasDomain> <http://data.ashrae.org/standard223#Domain-HVAC> ;\n\ta <http://data.ashrae.org/standard223#DomainSpace> ;\n\t<http://www.w3.org/2000/01/rdf-schema#label> \"inlet\" .\n<urn:pid:room-validation:entity:outlet> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:room-validation:port:outlet:in> ;\n\t<http://data.ashrae.org/standard223#hasDomain> <http://data.ashrae.org/standard223#Domain-HVAC> ;\n\ta <http://data.ashrae.org/standard223#DomainSpace> ;\n\t<http://www.w3.org/2000/01/rdf-schema#label> \"outlet\" .\n<urn:pid:room-validation:entity:physical-inlet> <http://data.ashrae.org/standard223#encloses> <urn:pid:room-validation:entity:inlet> ;\n\ta <http://data.ashrae.org/standard223#PhysicalSpace> ;\n\t<http://www.w3.org/2000/01/rdf-schema#label> \"inlet\" .\n<urn:pid:room-validation:entity:physical-outlet> <http://data.ashrae.org/standard223#encloses> <urn:pid:room-validation:entity:outlet> ;\n\ta <http://data.ashrae.org/standard223#PhysicalSpace> ;\n\t<http://www.w3.org/2000/01/rdf-schema#label> \"outlet\" .\n<urn:pid:room-validation:entity:physical-room-a> <http://data.ashrae.org/standard223#encloses> <urn:pid:room-validation:entity:room-a> ;\n\ta <http://data.ashrae.org/standard223#PhysicalSpace> ;\n\t<http://www.w3.org/2000/01/rdf-schema#label> \"room-a\" .\n<urn:pid:room-validation:entity:physical-room-b> <http://data.ashrae.org/standard223#encloses> <urn:pid:room-validation:entity:room-b> ;\n\ta <http://data.ashrae.org/standard223#PhysicalSpace> ;\n\t<http://www.w3.org/2000/01/rdf-schema#label> \"room-b\" .\n<urn:pid:room-validation:entity:room-a> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:room-validation:port:room-a:in> , <urn:pid:room-validation:port:room-a:out> ;\n\t<http://data.ashrae.org/standard223#hasDomain> <http://data.ashrae.org/standard223#Domain-HVAC> ;\n\ta <http://data.ashrae.org/standard223#DomainSpace> ;\n\t<http://www.w3.org/2000/01/rdf-schema#label> \"room-a\" .\n<urn:pid:room-validation:entity:room-b> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:room-validation:port:room-b:in> , <urn:pid:room-validation:port:room-b:out> ;\n\t<http://data.ashrae.org/standard223#hasDomain> <http://data.ashrae.org/standard223#Domain-HVAC> ;\n\ta <http://data.ashrae.org/standard223#DomainSpace> ;\n\t<http://www.w3.org/2000/01/rdf-schema#label> \"room-b\" .\n<urn:pid:room-validation:port:fan:in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;\n\ta <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .\n<urn:pid:room-validation:port:fan:out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;\n\ta <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .\n<urn:pid:room-validation:port:inlet:out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;\n\ta <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .\n<urn:pid:room-validation:port:outlet:in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;\n\ta <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .\n<urn:pid:room-validation:port:room-a:in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;\n\ta <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .\n<urn:pid:room-validation:port:room-a:out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;\n\ta <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .\n<urn:pid:room-validation:port:room-b:in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;\n\ta <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .\n<urn:pid:room-validation:port:room-b:out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;\n\ta <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .\n<urn:pid:room-validation:system> <http://data.ashrae.org/standard223#hasMember> <urn:pid:room-validation:entity:fan> ;\n\ta <http://data.ashrae.org/standard223#System> ;\n\t<http://www.w3.org/2000/01/rdf-schema#label> \"Room thermal validation\" .\n",
+    "inferredTurtle": "<urn:pid:room-validation:port:fan:out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:room-validation:entity:fan> .\n<urn:pid:room-validation:entity:c1> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:fan:out> .\n<urn:pid:room-validation:port:room-b:out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:room-validation:entity:room-b> .\n<urn:pid:room-validation:port:room-a:in> <http://www.w3.org/2000/01/rdf-schema#label> \"urn:pid:room validation:port:room a:in\" .\n<urn:pid:room-validation:port:outlet:in> <http://www.w3.org/2000/01/rdf-schema#label> \"urn:pid:room validation:port:outlet:in\" .\n<urn:pid:room-validation:entity:c2> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:room-b:in> .\n<urn:pid:room-validation:port:fan:in> <http://www.w3.org/2000/01/rdf-schema#label> \"urn:pid:room validation:port:fan:in\" .\n<urn:pid:room-validation:entity:c2> <http://www.w3.org/2000/01/rdf-schema#label> \"urn:pid:room validation:entity:c2\" .\n<urn:pid:room-validation:port:outlet:in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:room-validation:entity:outlet> .\n<urn:pid:room-validation:port:room-a:in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:room-validation:entity:c1> .\n<urn:pid:room-validation:port:room-a:in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:room-validation:entity:room-a> .\n<urn:pid:room-validation:port:room-b:in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:room-validation:entity:room-b> .\n<urn:pid:room-validation:port:fan:in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:room-validation:entity:fan> .\n<urn:pid:room-validation:entity:c2> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:room-a:out> .\n<urn:pid:room-validation:port:room-b:out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:room-validation:entity:c3> .\n<urn:pid:room-validation:entity:c3> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:outlet:in> .\n<urn:pid:room-validation:port:fan:in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:room-validation:entity:inlet-fan> .\n<urn:pid:room-validation:entity:c3> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:room-b:out> .\n<urn:pid:room-validation:entity:inlet-fan> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:fan:in> .\n<urn:pid:room-validation:entity:inlet-fan> <http://www.w3.org/2000/01/rdf-schema#label> \"urn:pid:room validation:entity:inlet fan\" .\n<urn:pid:room-validation:entity:inlet-fan> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:inlet:out> .\n<urn:pid:room-validation:port:outlet:in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:room-validation:entity:c3> .\n<urn:pid:room-validation:entity:room-a> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:room-a:out> .\n<urn:pid:room-validation:port:room-a:out> <http://www.w3.org/2000/01/rdf-schema#label> \"urn:pid:room validation:port:room a:out\" .\n<urn:pid:room-validation:port:inlet:out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:room-validation:entity:inlet> .\n<urn:pid:room-validation:entity:outlet> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:outlet:in> .\n<urn:pid:room-validation:port:inlet:out> <http://www.w3.org/2000/01/rdf-schema#label> \"urn:pid:room validation:port:inlet:out\" .\n<urn:pid:room-validation:entity:room-b> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:room-b:in> .\n<urn:pid:room-validation:entity:c3> <http://www.w3.org/2000/01/rdf-schema#label> \"urn:pid:room validation:entity:c3\" .\n<urn:pid:room-validation:entity:c1> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:room-a:in> .\n<urn:pid:room-validation:entity:room-b> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:room-b:out> .\n<urn:pid:room-validation:port:room-b:out> <http://www.w3.org/2000/01/rdf-schema#label> \"urn:pid:room validation:port:room b:out\" .\n<urn:pid:room-validation:port:room-b:in> <http://www.w3.org/2000/01/rdf-schema#label> \"urn:pid:room validation:port:room b:in\" .\n<urn:pid:room-validation:port:fan:out> <http://www.w3.org/2000/01/rdf-schema#label> \"urn:pid:room validation:port:fan:out\" .\n<urn:pid:room-validation:entity:fan> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:fan:out> .\n<urn:pid:room-validation:entity:room-a> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:room-a:in> .\n<urn:pid:room-validation:entity:fan> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:fan:in> .\n<urn:pid:room-validation:port:room-a:out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:room-validation:entity:c2> .\n<urn:pid:room-validation:entity:c1> <http://www.w3.org/2000/01/rdf-schema#label> \"urn:pid:room validation:entity:c1\" .\n<urn:pid:room-validation:entity:inlet> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:inlet:out> .\n<urn:pid:room-validation:port:room-b:in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:room-validation:entity:c2> .\n<urn:pid:room-validation:port:inlet:out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:room-validation:entity:inlet-fan> .\n<urn:pid:room-validation:port:room-a:out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:room-validation:entity:room-a> .\n<urn:pid:room-validation:port:fan:out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:room-validation:entity:c1> .\n<urn:pid:room-validation:entity:inlet-fan> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:room-validation:entity:inlet> .\n<urn:pid:room-validation:port:room-b:out> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:c3> .\n<urn:pid:room-validation:port:room-b:in> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:c2> .\n<urn:pid:room-validation:port:fan:out> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:c1> .\n<urn:pid:room-validation:entity:c3> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:room-validation:entity:room-b> .\n<urn:pid:room-validation:entity:c1> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:room-validation:entity:fan> .\n<urn:pid:room-validation:port:inlet:out> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:inlet-fan> .\n<urn:pid:room-validation:entity:fan> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:room-validation:entity:c1> .\n<urn:pid:room-validation:port:room-a:in> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:room-a> .\n<urn:pid:room-validation:port:inlet:out> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:inlet> .\n<urn:pid:room-validation:entity:room-b> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:room-validation:entity:c2> .\n<urn:pid:room-validation:port:fan:in> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:inlet-fan> .\n<urn:pid:room-validation:entity:c1> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:room-validation:entity:room-a> .\n<urn:pid:room-validation:port:outlet:in> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:c3> .\n<urn:pid:room-validation:port:room-a:out> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:room-a> .\n<urn:pid:room-validation:port:room-b:in> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:room-b> .\n<urn:pid:room-validation:entity:outlet> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:room-validation:entity:c3> .\n<urn:pid:room-validation:entity:c3> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:room-validation:entity:outlet> .\n<urn:pid:room-validation:entity:inlet-fan> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:room-validation:entity:fan> .\n<urn:pid:room-validation:entity:inlet> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:room-validation:entity:inlet-fan> .\n<urn:pid:room-validation:entity:room-a> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:room-validation:entity:c2> .\n<urn:pid:room-validation:port:fan:in> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:fan> .\n<urn:pid:room-validation:port:fan:out> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:fan> .\n<urn:pid:room-validation:entity:room-a> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:room-validation:entity:c1> .\n<urn:pid:room-validation:port:room-a:in> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:c1> .\n<urn:pid:room-validation:port:outlet:in> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:outlet> .\n<urn:pid:room-validation:port:room-b:out> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:room-b> .\n<urn:pid:room-validation:entity:room-b> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:room-validation:entity:c3> .\n<urn:pid:room-validation:entity:c2> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:room-validation:entity:room-a> .\n<urn:pid:room-validation:entity:c2> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:room-validation:entity:room-b> .\n<urn:pid:room-validation:entity:fan> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:room-validation:entity:inlet-fan> .\n<urn:pid:room-validation:port:room-a:out> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:c2> .\n<urn:pid:room-validation:entity:outlet> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:room-validation:entity:room-b> .\n<urn:pid:room-validation:entity:room-a> <http://data.ashrae.org/standard223#connected> <urn:pid:room-validation:entity:fan> .\n<urn:pid:room-validation:entity:fan> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:room-validation:entity:room-a> .\n<urn:pid:room-validation:entity:room-b> <http://data.ashrae.org/standard223#connected> <urn:pid:room-validation:entity:outlet> .\n<urn:pid:room-validation:entity:room-a> <http://data.ashrae.org/standard223#connected> <urn:pid:room-validation:entity:room-b> .\n<urn:pid:room-validation:entity:inlet> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:room-validation:entity:fan> .\n<urn:pid:room-validation:entity:room-b> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:room-validation:entity:room-a> .\n<urn:pid:room-validation:entity:room-a> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:room-validation:entity:fan> .\n<urn:pid:room-validation:entity:fan> <http://data.ashrae.org/standard223#connected> <urn:pid:room-validation:entity:inlet> .\n<urn:pid:room-validation:entity:inlet> <http://data.ashrae.org/standard223#connected> <urn:pid:room-validation:entity:fan> .\n<urn:pid:room-validation:entity:room-b> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:room-validation:entity:outlet> .\n<urn:pid:room-validation:entity:room-a> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:room-validation:entity:room-b> .\n<urn:pid:room-validation:entity:outlet> <http://data.ashrae.org/standard223#connected> <urn:pid:room-validation:entity:room-b> .\n<urn:pid:room-validation:entity:fan> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:room-validation:entity:inlet> .\n<urn:pid:room-validation:entity:room-b> <http://data.ashrae.org/standard223#connected> <urn:pid:room-validation:entity:room-a> .\n<urn:pid:room-validation:entity:fan> <http://data.ashrae.org/standard223#connected> <urn:pid:room-validation:entity:room-a> .\n",
+    "modelTurtle": "<urn:pid:room-validation:entity:c1> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:room-validation:port:fan:out> , <urn:pid:room-validation:port:room-a:in> ;\n\t<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;\n\ta <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .\n<urn:pid:room-validation:entity:c2> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:room-validation:port:room-a:out> , <urn:pid:room-validation:port:room-b:in> ;\n\t<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;\n\ta <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .\n<urn:pid:room-validation:entity:c3> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:room-validation:port:outlet:in> , <urn:pid:room-validation:port:room-b:out> ;\n\t<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;\n\ta <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .\n<urn:pid:room-validation:entity:fan> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:room-validation:port:fan:in> , <urn:pid:room-validation:port:fan:out> ;\n\ta <http://data.ashrae.org/standard223#Fan> ;\n\t<http://www.w3.org/2000/01/rdf-schema#label> \"Supply air transport\" .\n<urn:pid:room-validation:entity:inlet-fan> <http://data.ashrae.org/standard223#connectsAt> <urn:pid:room-validation:port:fan:in> , <urn:pid:room-validation:port:inlet:out> ;\n\t<http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;\n\ta <http://data.ashrae.org/standard223#Connection> , <http://data.ashrae.org/standard223#Duct> .\n<urn:pid:room-validation:entity:inlet> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:room-validation:port:inlet:out> ;\n\t<http://data.ashrae.org/standard223#hasDomain> <http://data.ashrae.org/standard223#Domain-HVAC> ;\n\ta <http://data.ashrae.org/standard223#DomainSpace> ;\n\t<http://www.w3.org/2000/01/rdf-schema#label> \"inlet\" .\n<urn:pid:room-validation:entity:outlet> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:room-validation:port:outlet:in> ;\n\t<http://data.ashrae.org/standard223#hasDomain> <http://data.ashrae.org/standard223#Domain-HVAC> ;\n\ta <http://data.ashrae.org/standard223#DomainSpace> ;\n\t<http://www.w3.org/2000/01/rdf-schema#label> \"outlet\" .\n<urn:pid:room-validation:entity:physical-inlet> <http://data.ashrae.org/standard223#encloses> <urn:pid:room-validation:entity:inlet> ;\n\ta <http://data.ashrae.org/standard223#PhysicalSpace> ;\n\t<http://www.w3.org/2000/01/rdf-schema#label> \"inlet\" .\n<urn:pid:room-validation:entity:physical-outlet> <http://data.ashrae.org/standard223#encloses> <urn:pid:room-validation:entity:outlet> ;\n\ta <http://data.ashrae.org/standard223#PhysicalSpace> ;\n\t<http://www.w3.org/2000/01/rdf-schema#label> \"outlet\" .\n<urn:pid:room-validation:entity:physical-room-a> <http://data.ashrae.org/standard223#encloses> <urn:pid:room-validation:entity:room-a> ;\n\ta <http://data.ashrae.org/standard223#PhysicalSpace> ;\n\t<http://www.w3.org/2000/01/rdf-schema#label> \"room-a\" .\n<urn:pid:room-validation:entity:physical-room-b> <http://data.ashrae.org/standard223#encloses> <urn:pid:room-validation:entity:room-b> ;\n\ta <http://data.ashrae.org/standard223#PhysicalSpace> ;\n\t<http://www.w3.org/2000/01/rdf-schema#label> \"room-b\" .\n<urn:pid:room-validation:entity:room-a> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:room-validation:port:room-a:in> , <urn:pid:room-validation:port:room-a:out> ;\n\t<http://data.ashrae.org/standard223#hasDomain> <http://data.ashrae.org/standard223#Domain-HVAC> ;\n\ta <http://data.ashrae.org/standard223#DomainSpace> ;\n\t<http://www.w3.org/2000/01/rdf-schema#label> \"room-a\" .\n<urn:pid:room-validation:entity:room-b> <http://data.ashrae.org/standard223#hasConnectionPoint> <urn:pid:room-validation:port:room-b:in> , <urn:pid:room-validation:port:room-b:out> ;\n\t<http://data.ashrae.org/standard223#hasDomain> <http://data.ashrae.org/standard223#Domain-HVAC> ;\n\ta <http://data.ashrae.org/standard223#DomainSpace> ;\n\t<http://www.w3.org/2000/01/rdf-schema#label> \"room-b\" .\n<urn:pid:room-validation:port:fan:in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;\n\ta <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .\n<urn:pid:room-validation:port:fan:out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;\n\ta <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .\n<urn:pid:room-validation:port:inlet:out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;\n\ta <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .\n<urn:pid:room-validation:port:outlet:in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;\n\ta <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .\n<urn:pid:room-validation:port:room-a:in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;\n\ta <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .\n<urn:pid:room-validation:port:room-a:out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;\n\ta <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .\n<urn:pid:room-validation:port:room-b:in> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;\n\ta <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#InletConnectionPoint> .\n<urn:pid:room-validation:port:room-b:out> <http://data.ashrae.org/standard223#hasMedium> <http://data.ashrae.org/standard223#Fluid-Air> ;\n\ta <http://data.ashrae.org/standard223#ConnectionPoint> , <http://data.ashrae.org/standard223#OutletConnectionPoint> .\n<urn:pid:room-validation:system> <http://data.ashrae.org/standard223#hasMember> <urn:pid:room-validation:entity:fan> ;\n\ta <http://data.ashrae.org/standard223#System> ;\n\t<http://www.w3.org/2000/01/rdf-schema#label> \"Room thermal validation\" .\n<urn:pid:room-validation:port:fan:out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:room-validation:entity:fan> .\n<urn:pid:room-validation:entity:c1> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:fan:out> .\n<urn:pid:room-validation:port:room-b:out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:room-validation:entity:room-b> .\n<urn:pid:room-validation:port:room-a:in> <http://www.w3.org/2000/01/rdf-schema#label> \"urn:pid:room validation:port:room a:in\" .\n<urn:pid:room-validation:port:outlet:in> <http://www.w3.org/2000/01/rdf-schema#label> \"urn:pid:room validation:port:outlet:in\" .\n<urn:pid:room-validation:entity:c2> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:room-b:in> .\n<urn:pid:room-validation:port:fan:in> <http://www.w3.org/2000/01/rdf-schema#label> \"urn:pid:room validation:port:fan:in\" .\n<urn:pid:room-validation:entity:c2> <http://www.w3.org/2000/01/rdf-schema#label> \"urn:pid:room validation:entity:c2\" .\n<urn:pid:room-validation:port:outlet:in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:room-validation:entity:outlet> .\n<urn:pid:room-validation:port:room-a:in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:room-validation:entity:c1> .\n<urn:pid:room-validation:port:room-a:in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:room-validation:entity:room-a> .\n<urn:pid:room-validation:port:room-b:in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:room-validation:entity:room-b> .\n<urn:pid:room-validation:port:fan:in> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:room-validation:entity:fan> .\n<urn:pid:room-validation:entity:c2> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:room-a:out> .\n<urn:pid:room-validation:port:room-b:out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:room-validation:entity:c3> .\n<urn:pid:room-validation:entity:c3> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:outlet:in> .\n<urn:pid:room-validation:port:fan:in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:room-validation:entity:inlet-fan> .\n<urn:pid:room-validation:entity:c3> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:room-b:out> .\n<urn:pid:room-validation:entity:inlet-fan> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:fan:in> .\n<urn:pid:room-validation:entity:inlet-fan> <http://www.w3.org/2000/01/rdf-schema#label> \"urn:pid:room validation:entity:inlet fan\" .\n<urn:pid:room-validation:entity:inlet-fan> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:inlet:out> .\n<urn:pid:room-validation:port:outlet:in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:room-validation:entity:c3> .\n<urn:pid:room-validation:entity:room-a> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:room-a:out> .\n<urn:pid:room-validation:port:room-a:out> <http://www.w3.org/2000/01/rdf-schema#label> \"urn:pid:room validation:port:room a:out\" .\n<urn:pid:room-validation:port:inlet:out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:room-validation:entity:inlet> .\n<urn:pid:room-validation:entity:outlet> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:outlet:in> .\n<urn:pid:room-validation:port:inlet:out> <http://www.w3.org/2000/01/rdf-schema#label> \"urn:pid:room validation:port:inlet:out\" .\n<urn:pid:room-validation:entity:room-b> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:room-b:in> .\n<urn:pid:room-validation:entity:c3> <http://www.w3.org/2000/01/rdf-schema#label> \"urn:pid:room validation:entity:c3\" .\n<urn:pid:room-validation:entity:c1> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:room-a:in> .\n<urn:pid:room-validation:entity:room-b> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:room-b:out> .\n<urn:pid:room-validation:port:room-b:out> <http://www.w3.org/2000/01/rdf-schema#label> \"urn:pid:room validation:port:room b:out\" .\n<urn:pid:room-validation:port:room-b:in> <http://www.w3.org/2000/01/rdf-schema#label> \"urn:pid:room validation:port:room b:in\" .\n<urn:pid:room-validation:port:fan:out> <http://www.w3.org/2000/01/rdf-schema#label> \"urn:pid:room validation:port:fan:out\" .\n<urn:pid:room-validation:entity:fan> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:fan:out> .\n<urn:pid:room-validation:entity:room-a> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:room-a:in> .\n<urn:pid:room-validation:entity:fan> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:fan:in> .\n<urn:pid:room-validation:port:room-a:out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:room-validation:entity:c2> .\n<urn:pid:room-validation:entity:c1> <http://www.w3.org/2000/01/rdf-schema#label> \"urn:pid:room validation:entity:c1\" .\n<urn:pid:room-validation:entity:inlet> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:port:inlet:out> .\n<urn:pid:room-validation:port:room-b:in> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:room-validation:entity:c2> .\n<urn:pid:room-validation:port:inlet:out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:room-validation:entity:inlet-fan> .\n<urn:pid:room-validation:port:room-a:out> <http://data.ashrae.org/standard223#isConnectionPointOf> <urn:pid:room-validation:entity:room-a> .\n<urn:pid:room-validation:port:fan:out> <http://data.ashrae.org/standard223#connectsThrough> <urn:pid:room-validation:entity:c1> .\n<urn:pid:room-validation:entity:inlet-fan> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:room-validation:entity:inlet> .\n<urn:pid:room-validation:port:room-b:out> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:c3> .\n<urn:pid:room-validation:port:room-b:in> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:c2> .\n<urn:pid:room-validation:port:fan:out> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:c1> .\n<urn:pid:room-validation:entity:c3> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:room-validation:entity:room-b> .\n<urn:pid:room-validation:entity:c1> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:room-validation:entity:fan> .\n<urn:pid:room-validation:port:inlet:out> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:inlet-fan> .\n<urn:pid:room-validation:entity:fan> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:room-validation:entity:c1> .\n<urn:pid:room-validation:port:room-a:in> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:room-a> .\n<urn:pid:room-validation:port:inlet:out> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:inlet> .\n<urn:pid:room-validation:entity:room-b> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:room-validation:entity:c2> .\n<urn:pid:room-validation:port:fan:in> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:inlet-fan> .\n<urn:pid:room-validation:entity:c1> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:room-validation:entity:room-a> .\n<urn:pid:room-validation:port:outlet:in> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:c3> .\n<urn:pid:room-validation:port:room-a:out> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:room-a> .\n<urn:pid:room-validation:port:room-b:in> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:room-b> .\n<urn:pid:room-validation:entity:outlet> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:room-validation:entity:c3> .\n<urn:pid:room-validation:entity:c3> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:room-validation:entity:outlet> .\n<urn:pid:room-validation:entity:inlet-fan> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:room-validation:entity:fan> .\n<urn:pid:room-validation:entity:inlet> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:room-validation:entity:inlet-fan> .\n<urn:pid:room-validation:entity:room-a> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:room-validation:entity:c2> .\n<urn:pid:room-validation:port:fan:in> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:fan> .\n<urn:pid:room-validation:port:fan:out> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:fan> .\n<urn:pid:room-validation:entity:room-a> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:room-validation:entity:c1> .\n<urn:pid:room-validation:port:room-a:in> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:c1> .\n<urn:pid:room-validation:port:outlet:in> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:outlet> .\n<urn:pid:room-validation:port:room-b:out> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:room-b> .\n<urn:pid:room-validation:entity:room-b> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:room-validation:entity:c3> .\n<urn:pid:room-validation:entity:c2> <http://data.ashrae.org/standard223#connectsFrom> <urn:pid:room-validation:entity:room-a> .\n<urn:pid:room-validation:entity:c2> <http://data.ashrae.org/standard223#connectsTo> <urn:pid:room-validation:entity:room-b> .\n<urn:pid:room-validation:entity:fan> <http://data.ashrae.org/standard223#connectedThrough> <urn:pid:room-validation:entity:inlet-fan> .\n<urn:pid:room-validation:port:room-a:out> <http://data.ashrae.org/standard223#cnx> <urn:pid:room-validation:entity:c2> .\n<urn:pid:room-validation:entity:outlet> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:room-validation:entity:room-b> .\n<urn:pid:room-validation:entity:room-a> <http://data.ashrae.org/standard223#connected> <urn:pid:room-validation:entity:fan> .\n<urn:pid:room-validation:entity:fan> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:room-validation:entity:room-a> .\n<urn:pid:room-validation:entity:room-b> <http://data.ashrae.org/standard223#connected> <urn:pid:room-validation:entity:outlet> .\n<urn:pid:room-validation:entity:room-a> <http://data.ashrae.org/standard223#connected> <urn:pid:room-validation:entity:room-b> .\n<urn:pid:room-validation:entity:inlet> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:room-validation:entity:fan> .\n<urn:pid:room-validation:entity:room-b> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:room-validation:entity:room-a> .\n<urn:pid:room-validation:entity:room-a> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:room-validation:entity:fan> .\n<urn:pid:room-validation:entity:fan> <http://data.ashrae.org/standard223#connected> <urn:pid:room-validation:entity:inlet> .\n<urn:pid:room-validation:entity:inlet> <http://data.ashrae.org/standard223#connected> <urn:pid:room-validation:entity:fan> .\n<urn:pid:room-validation:entity:room-b> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:room-validation:entity:outlet> .\n<urn:pid:room-validation:entity:room-a> <http://data.ashrae.org/standard223#connectedTo> <urn:pid:room-validation:entity:room-b> .\n<urn:pid:room-validation:entity:outlet> <http://data.ashrae.org/standard223#connected> <urn:pid:room-validation:entity:room-b> .\n<urn:pid:room-validation:entity:fan> <http://data.ashrae.org/standard223#connectedFrom> <urn:pid:room-validation:entity:inlet> .\n<urn:pid:room-validation:entity:room-b> <http://data.ashrae.org/standard223#connected> <urn:pid:room-validation:entity:room-a> .\n<urn:pid:room-validation:entity:fan> <http://data.ashrae.org/standard223#connected> <urn:pid:room-validation:entity:room-a> .\n",
+    "reportTurtle": "_:c197e29fc12924d2925ebc94e6f3293e <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> .\n_:c197e29fc12924d2925ebc94e6f3293e <http://www.w3.org/ns/shacl#conforms> \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean> .\n",
+    "scope": "Default graph; model focus nodes with ontology-readable Union evaluation"
+  },
+  "semanticConformance": "official-shacl-conforms",
+  "injectedFaults": []
+}

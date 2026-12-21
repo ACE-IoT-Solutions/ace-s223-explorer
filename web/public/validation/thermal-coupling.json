@@ -1,0 +1,115 @@
+{
+  "status": "pass",
+  "scope": "coupled-sensible-room-air-and-explicit-thermal-mass",
+  "wholeBuildingValidated": false,
+  "hvacCoupled": true,
+  "criteria": {
+    "temperature15sK": 0.1,
+    "temperature1sK": 0.01,
+    "energyResidualJ": 0.001,
+    "minimumRefinementRatio": 1.7
+  },
+  "cases": {
+    "mass-and-ventilation": {
+      "status": "pass",
+      "cadences": {
+        "60": {
+          "maximumTemperatureErrorK": 0.01871994562756285,
+          "maximumEnergyResidualJ": 1.6624107956886292e-07,
+          "comparisons": 363,
+          "samples": 121
+        },
+        "30": {
+          "maximumTemperatureErrorK": 0.00918074880679498,
+          "maximumEnergyResidualJ": 3.5623088479042053e-07,
+          "comparisons": 363,
+          "samples": 121
+        },
+        "15": {
+          "maximumTemperatureErrorK": 0.004546574388598401,
+          "maximumEnergyResidualJ": 1.7741695046424866e-07,
+          "comparisons": 363,
+          "samples": 121
+        },
+        "1": {
+          "maximumTemperatureErrorK": 0.00030044353764679954,
+          "maximumEnergyResidualJ": 6.972812116146088e-06,
+          "comparisons": 363,
+          "samples": 121
+        }
+      },
+      "oracleEnergyResidualJ": 3.167660906910896e-07,
+      "oracleCsvSha256": "4c5f883f1e502c3f7a25094ebb0f0a9651000a629056e4eb03274d0eea31131d",
+      "projectRdfEqual": true
+    },
+    "off-grid-gain": {
+      "status": "pass",
+      "cadences": {
+        "60": {
+          "maximumTemperatureErrorK": 0.018237829556905893,
+          "maximumEnergyResidualJ": 1.862645149230957e-07,
+          "comparisons": 363,
+          "samples": 121
+        },
+        "30": {
+          "maximumTemperatureErrorK": 0.009046077462414814,
+          "maximumEnergyResidualJ": 3.711320459842682e-07,
+          "comparisons": 363,
+          "samples": 121
+        },
+        "15": {
+          "maximumTemperatureErrorK": 0.0045292594078638615,
+          "maximumEnergyResidualJ": 1.3131648302078247e-07,
+          "comparisons": 363,
+          "samples": 121
+        },
+        "1": {
+          "maximumTemperatureErrorK": 0.0003004355191755792,
+          "maximumEnergyResidualJ": 6.8838708102703094e-06,
+          "comparisons": 363,
+          "samples": 121
+        }
+      },
+      "oracleEnergyResidualJ": 2.65135895460844e-07,
+      "oracleCsvSha256": "e5ba39113e99dde4715349587a2e8afd492e93dfbf5e1c343f07a3e2f1c2661c",
+      "projectRdfEqual": true
+    },
+    "interzone-exchange": {
+      "status": "pass",
+      "cadences": {
+        "60": {
+          "maximumTemperatureErrorK": 0.010548255536178885,
+          "maximumEnergyResidualJ": 2.578599378466606e-07,
+          "comparisons": 363,
+          "samples": 121
+        },
+        "30": {
+          "maximumTemperatureErrorK": 0.005245970427658619,
+          "maximumEnergyResidualJ": 2.9383227229118347e-07,
+          "comparisons": 363,
+          "samples": 121
+        },
+        "15": {
+          "maximumTemperatureErrorK": 0.002616011755453229,
+          "maximumEnergyResidualJ": 8.991919457912445e-07,
+          "comparisons": 363,
+          "samples": 121
+        },
+        "1": {
+          "maximumTemperatureErrorK": 0.00017396898478949652,
+          "maximumEnergyResidualJ": 6.421003490686417e-06,
+          "comparisons": 363,
+          "samples": 121
+        }
+      },
+      "oracleEnergyResidualJ": 3.666500560939312e-07,
+      "oracleCsvSha256": "37476fb15e90e4aa100d600bcab2d0aced43145f9ee1a3293dc3658cb963f185",
+      "projectRdfEqual": true
+    }
+  },
+  "buildingsCommit": "d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7",
+  "nativeCliSha256": "c5265a4b3c0db4c5f069b40628cb00e4458243c687812003b8b1961b2f0d1008",
+  "graphSha256": "a545e8b8c4a7c08fc97de575b3bcf25edd5a50390e84d29c4ffcb1c88702f784",
+  "checkerSha256": "103b099154def2effbef4a63f89798d837a07cb22149150dfa2b48b60d3096a4",
+  "reference": "Fresh authored harness of unchanged published Buildings MixingVolume and MSL HeatCapacitor/ThermalConductor. Illustrative parameters, not a published VDI/BESTEST building case or field calibration."
+}

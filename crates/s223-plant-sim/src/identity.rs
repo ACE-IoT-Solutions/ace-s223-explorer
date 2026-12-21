@@ -20,6 +20,14 @@ impl SimulationResult {
     /// Restore all resource-valued fields and map keys to original source graph identities.
     /// Canonical authored projects and imported models both expose full source IRIs.
     pub fn restore_source_ids(&mut self, projection: &pid_model::GraphProjection) {
+        if let Some(envelope) = &mut self.thermal_envelope {
+            for id in envelope.air_node_bindings.values_mut() {
+                *id = source(projection, id);
+            }
+            for balance in envelope.network.balances.values_mut() {
+                balance.space_id = source(projection, &balance.space_id);
+            }
+        }
         let exhaust_key = format!("{}:{}", self.zone_space_id, self.exhaust_boundary_id);
         let exhaust = source(projection, &exhaust_key);
         if exhaust != exhaust_key && !self.exhaust_boundary_id.is_empty() {
@@ -102,6 +110,20 @@ impl SimulationRequest {
             faults.stuck_valve_positions = map_keys(&faults.stuck_valve_positions, projection)?;
         }
         if let Some(p) = self.network.as_mut() {
+            if let Some(envelope) = &mut p.thermal_envelope {
+                for node in &mut envelope.network.nodes {
+                    if let Some((internal, _)) = projection
+                        .resources
+                        .iter()
+                        .find(|(_, original)| **original == node.space_id)
+                    {
+                        node.space_id = internal.clone();
+                    }
+                }
+                for id in envelope.air_node_bindings.values_mut() {
+                    *id = projection.model_id(id);
+                }
+            }
             p.zone_heat_loads_w = map_keys(&p.zone_heat_loads_w, projection)?;
             p.dynamic_zone_ids = p
                 .dynamic_zone_ids

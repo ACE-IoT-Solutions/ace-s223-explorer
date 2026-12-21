@@ -1,0 +1,124 @@
+@prefix ns1: <urn:ace:s223-portal:> .
+@prefix ns2: <http://data.ashrae.org/standard223#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ns1:application {
+    <urn:pid:room-validation:entity:fan> ns1:equipmentTemplate "fan" .
+
+    <urn:pid:room-validation:entity:inlet> ns1:equipmentTemplate "zone-air-space" .
+
+    <urn:pid:room-validation:entity:outlet> ns1:equipmentTemplate "zone-air-space" .
+
+    <urn:pid:room-validation:entity:room-a> ns1:equipmentTemplate "zone-air-space" .
+
+    <urn:pid:room-validation:entity:room-b> ns1:equipmentTemplate "zone-air-space" .
+
+    <urn:pid:room-validation:system> ns1:projectRoot true .
+}
+
+{
+    <urn:pid:room-validation:entity:c1> a ns2:Connection,
+            ns2:Duct ;
+        ns2:connectsAt <urn:pid:room-validation:port:fan:out>,
+            <urn:pid:room-validation:port:room-a:in> ;
+        ns2:hasMedium ns2:Fluid-Air .
+
+    <urn:pid:room-validation:entity:c2> a ns2:Connection,
+            ns2:Duct ;
+        ns2:connectsAt <urn:pid:room-validation:port:room-a:out>,
+            <urn:pid:room-validation:port:room-b:in> ;
+        ns2:hasMedium ns2:Fluid-Air .
+
+    <urn:pid:room-validation:entity:c3> a ns2:Connection,
+            ns2:Duct ;
+        ns2:connectsAt <urn:pid:room-validation:port:outlet:in>,
+            <urn:pid:room-validation:port:room-b:out> ;
+        ns2:hasMedium ns2:Fluid-Air .
+
+    <urn:pid:room-validation:entity:inlet-fan> a ns2:Connection,
+            ns2:Duct ;
+        ns2:connectsAt <urn:pid:room-validation:port:fan:in>,
+            <urn:pid:room-validation:port:inlet:out> ;
+        ns2:hasMedium ns2:Fluid-Air .
+
+    <urn:pid:room-validation:entity:physical-inlet> a ns2:PhysicalSpace ;
+        rdfs:label "inlet" ;
+        ns2:encloses <urn:pid:room-validation:entity:inlet> .
+
+    <urn:pid:room-validation:entity:physical-outlet> a ns2:PhysicalSpace ;
+        rdfs:label "outlet" ;
+        ns2:encloses <urn:pid:room-validation:entity:outlet> .
+
+    <urn:pid:room-validation:entity:physical-room-a> a ns2:PhysicalSpace ;
+        rdfs:label "room-a" ;
+        ns2:encloses <urn:pid:room-validation:entity:room-a> .
+
+    <urn:pid:room-validation:entity:physical-room-b> a ns2:PhysicalSpace ;
+        rdfs:label "room-b" ;
+        ns2:encloses <urn:pid:room-validation:entity:room-b> .
+
+    <urn:pid:room-validation:system> a ns2:System ;
+        rdfs:label "Room thermal validation" ;
+        ns2:hasMember <urn:pid:room-validation:entity:fan> .
+
+    <urn:pid:room-validation:entity:fan> a ns2:Fan ;
+        rdfs:label "Supply air transport" ;
+        ns2:hasConnectionPoint <urn:pid:room-validation:port:fan:in>,
+            <urn:pid:room-validation:port:fan:out> .
+
+    <urn:pid:room-validation:entity:inlet> a ns2:DomainSpace ;
+        rdfs:label "inlet" ;
+        ns2:hasConnectionPoint <urn:pid:room-validation:port:inlet:out> ;
+        ns2:hasDomain ns2:Domain-HVAC .
+
+    <urn:pid:room-validation:entity:outlet> a ns2:DomainSpace ;
+        rdfs:label "outlet" ;
+        ns2:hasConnectionPoint <urn:pid:room-validation:port:outlet:in> ;
+        ns2:hasDomain ns2:Domain-HVAC .
+
+    <urn:pid:room-validation:entity:room-a> a ns2:DomainSpace ;
+        rdfs:label "room-a" ;
+        ns2:hasConnectionPoint <urn:pid:room-validation:port:room-a:in>,
+            <urn:pid:room-validation:port:room-a:out> ;
+        ns2:hasDomain ns2:Domain-HVAC .
+
+    <urn:pid:room-validation:entity:room-b> a ns2:DomainSpace ;
+        rdfs:label "room-b" ;
+        ns2:hasConnectionPoint <urn:pid:room-validation:port:room-b:in>,
+            <urn:pid:room-validation:port:room-b:out> ;
+        ns2:hasDomain ns2:Domain-HVAC .
+
+    <urn:pid:room-validation:port:fan:in> a ns2:ConnectionPoint,
+            ns2:InletConnectionPoint ;
+        ns2:hasMedium ns2:Fluid-Air .
+
+    <urn:pid:room-validation:port:fan:out> a ns2:ConnectionPoint,
+            ns2:OutletConnectionPoint ;
+        ns2:hasMedium ns2:Fluid-Air .
+
+    <urn:pid:room-validation:port:inlet:out> a ns2:ConnectionPoint,
+            ns2:OutletConnectionPoint ;
+        ns2:hasMedium ns2:Fluid-Air .
+
+    <urn:pid:room-validation:port:outlet:in> a ns2:ConnectionPoint,
+            ns2:InletConnectionPoint ;
+        ns2:hasMedium ns2:Fluid-Air .
+
+    <urn:pid:room-validation:port:room-a:in> a ns2:ConnectionPoint,
+            ns2:InletConnectionPoint ;
+        ns2:hasMedium ns2:Fluid-Air .
+
+    <urn:pid:room-validation:port:room-a:out> a ns2:ConnectionPoint,
+            ns2:OutletConnectionPoint ;
+        ns2:hasMedium ns2:Fluid-Air .
+
+    <urn:pid:room-validation:port:room-b:in> a ns2:ConnectionPoint,
+            ns2:InletConnectionPoint ;
+        ns2:hasMedium ns2:Fluid-Air .
+
+    <urn:pid:room-validation:port:room-b:out> a ns2:ConnectionPoint,
+            ns2:OutletConnectionPoint ;
+        ns2:hasMedium ns2:Fluid-Air .
+}
+

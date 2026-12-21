@@ -1,0 +1,55 @@
+{
+  "status": "External tool installation verified; acceptance awaits final corrected artifacts",
+  "pyshacl": {
+    "version": "0.40.2",
+    "rdflibVersion": "7.6.0",
+    "source": "https://pypi.org/project/pyshacl/0.40.2/",
+    "runner": "scripts/reference_pyshacl.py",
+    "dependencies": "scripts/requirements-oracles.txt"
+  },
+  "buildings": {
+    "version": "15.0.0",
+    "modelicaVersion": "4.1.0",
+    "commit": "d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7",
+    "source": "https://codeload.github.com/lbl-srg/modelica-buildings/tar.gz/d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7",
+    "sha256": "f49bcf930801691424ce9ec4a923c868f67e3225787afdec528c22af3f1b5dd0",
+    "license": "Modelica Buildings Library License, Buildings/UsersGuide/License.mo",
+    "licenseFiles": [
+      "Buildings/UsersGuide/License.mo",
+      "Buildings/Resources/src/fmi-library/doc/FMILibrary/FMILIB_License.txt"
+    ]
+  },
+  "openmodelica": {
+    "status": "CLI verified; baseline Buildings translation passes with Modelica4.1.0",
+    "source": "https://build.openmodelica.org/omc/builds/mac/binaries/rust-1.28/OpenModelica-CLI-rust-1.28-macos-universal.tar.gz",
+    "sha256": "e48426bbd3d9314c86aed4114dd7f6ab7fb339e3524bd40ab79b72d67433943e",
+    "archive": "OpenModelica-CLI-rust-1.28-macos-universal.tar.gz",
+    "version": "v1.28.0-dev.2226+g4870f778ea.rust",
+    "versionCommand": "target/followup-tools/openmodelica-mac/bin/omc --version",
+    "upstream": "https://openmodelica.org/download/download-mac/",
+    "smokeEvidence": "verification/followups/toolchain-buildings-smoke/result.json",
+    "smokeScope": "Historical pre-A15 generated control source; tool setup only, not A15 acceptance",
+    "linuxCi": {
+      "version": "1.27.1",
+      "action": "OpenModelica/setup-openmodelica",
+      "actionVersion": "v1.2.0",
+      "actionCommit": "419f31141aa79a22f7033def5626047dd3bb5069",
+      "authority": "https://github.com/OpenModelica/setup-openmodelica/tree/v1.2.0",
+      "localExecutionClaimed": false
+    }
+  },
+  "modelicaStandardLibrary": {
+    "version": "4.1.0+maint.om",
+    "commit": "8df0769a9cee6ad04ddfff95faee64cd70f662ec",
+    "source": "https://codeload.github.com/OpenModelica/OpenModelica-ModelicaStandardLibrary/tar.gz/8df0769a9cee6ad04ddfff95faee64cd70f662ec",
+    "authority": "OpenModelica package index, Modelica4.1.0+maint.om with Complex/ModelicaServices4.1.0",
+    "sha256": "b2e909388bff6e539d2bf3dca2eb86b12dd094101a4b512943447e283823dd1e"
+  },
+  "jenaShacl": {
+    "version": "5.2.0",
+    "source": "https://repo.maven.apache.org/maven2/org/apache/jena/jena-shacl/5.2.0/jena-shacl-5.2.0.jar",
+    "sha256": "3543aee23558c2113db4d8fca9e68672a6e068ae8d2014d74066fc83b6665ded",
+    "upstreamSha1": "8b947fdfd14b49cb8f000a006f8d6a25e7c1042e",
+    "scope": "Independent Core/SPARQL constraint engine; consumes separately recorded AF inferred graph, not a second AF implementation"
+  }
+}

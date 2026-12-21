@@ -33,13 +33,11 @@ pub(super) fn root(graph: &Graph) -> String {
     subjects.into_iter().next().unwrap_or_default()
 }
 pub(super) fn finish(graph: &Graph, layer: &mut LayerManifest) {
-    let subjects: BTreeSet<_> = graph
-        .store()
-        .iter()
-        .filter_map(Result::ok)
-        .map(|q| q.subject.to_string().trim_matches(['<', '>']).to_owned())
-        .collect();
-    let root = root(graph);
+    finish_indexed(&crate::layer_resources::ReadIndex::new(graph), layer);
+}
+pub(super) fn finish_indexed(index: &crate::layer_resources::ReadIndex, layer: &mut LayerManifest) {
+    let subjects = &index.subjects;
+    let root = &index.root;
     for diagnostic in &mut layer.diagnostics {
         diagnostic.targets = diagnostic
             .targets
@@ -74,7 +72,7 @@ pub(super) fn finish(graph: &Graph, layer: &mut LayerManifest) {
         require(
             layer,
             &entry.iri,
-            crate::layer_resources::label(graph, &entry.iri),
+            index.name(&entry.iri),
             "unavailable prerequisite",
         );
     }

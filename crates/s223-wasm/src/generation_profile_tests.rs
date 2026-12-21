@@ -38,6 +38,7 @@ fn frozen_generation_profile() {
         layer_lineage::joined(&output.layers, &output, &consumers)
     });
     let projection = pid_model::project_graph(&graph, None).unwrap();
+
     phase("control_manifest_alone", || {
         let mut layer = layer_manifest::layer("control", "Control");
         let mut index = layer_resources::ReadIndex::new(&graph);
@@ -48,6 +49,9 @@ fn frozen_generation_profile() {
         let mut index = layer_resources::ReadIndex::new(&graph);
         layer_simulation::apply(&projection, &mut layer, &mut index, &mut vec![]);
     });
+    if std::env::var_os("S223_PROFILE_STAGES").is_some() {
+        output = phase("stages", || layer_stages::finish(&graph, output));
+    }
     if let Ok(path) = std::env::var("S223_PROFILE_OUTPUT") {
         std::fs::write(path, serde_json::to_string(&output).unwrap()).unwrap();
     }
@@ -81,5 +85,50 @@ fn compile_stage_profile() {
     });
     if let Ok(path) = std::env::var("S223_PROFILE_OUTPUT") {
         std::fs::write(path, output).unwrap();
+    }
+}
+
+#[test]
+#[ignore = "manual full-model simulation packaging profile"]
+fn simulation_packaging_profile() {
+    let path = std::env::var("S223_PROFILE_DOCUMENT").expect("explicit model input");
+    let request_path = std::env::var("S223_PROFILE_REQUEST").expect("explicit physical request");
+    let compiled: serde_json::Value =
+        serde_json::from_str(&compile_project(&std::fs::read_to_string(path).unwrap())).unwrap();
+    let dataset = compiled["dataset"].as_str().unwrap();
+    let encoded = phase("simulation_envelope", || {
+        simulate_from_graph(dataset, &std::fs::read_to_string(request_path).unwrap())
+    });
+    let output: SimulationEnvelope = serde_json::from_str(&encoded).unwrap();
+    assert!(output.result.is_some());
+    let (graph, _) = graph_api::prepare(dataset).unwrap();
+    let projection = pid_model::project_graph(&graph, None).unwrap();
+    eprintln!(
+        "SIMULATION_IDENTITY_MAP {}",
+        projection
+            .resources
+            .iter()
+            .all(|(internal, source)| internal == source)
+    );
+    let legacy = phase("legacy_packaging", || {
+        let mut value = serde_json::to_value(&output).unwrap();
+        projection.restore_json(&mut value);
+        let output: SimulationEnvelope = serde_json::from_value(value).unwrap();
+        serde_json::to_string(&output).unwrap()
+    });
+    let current = phase("current_packaging", || {
+        graph_api::simulation_json(&projection, &output)
+    });
+    assert_eq!(
+        serde_json::from_str::<serde_json::Value>(&legacy).unwrap(),
+        serde_json::from_str::<serde_json::Value>(&current).unwrap()
+    );
+    eprintln!(
+        "SIMULATION_BYTES {} SAMPLES {}",
+        current.len(),
+        output.result.as_ref().unwrap().samples.len()
+    );
+    if let Ok(path) = std::env::var("S223_PROFILE_OUTPUT") {
+        std::fs::write(path, current).unwrap();
     }
 }

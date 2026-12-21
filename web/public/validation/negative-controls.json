@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "negativeControls": {
+    "omitted-room-gain": {
+      "detected": true,
+      "maximumTemperatureDisagreementK": 2.3605481914627475,
+      "expectedToleranceK": 0.5,
+      "maximumEnergyResidualJ": 9.807990863919258e-09,
+      "meaning": "A conserving solve with deliberately incorrect physical input must not match the unchanged independent reference."
+    },
+    "wrong-room-storage": {
+      "detected": true,
+      "maximumTemperatureDisagreementK": 4.610848216276803,
+      "expectedToleranceK": 0.5,
+      "maximumEnergyResidualJ": 7.450580596923828e-09,
+      "meaning": "A conserving solve with deliberately incorrect physical input must not match the unchanged independent reference."
+    }
+  },
+  "nativeCliSha256": "eeef44baa2285d56a1fc8d0d3c0a726ec5b53aad1248218a13fd223dcbaaea59",
+  "checkerSha256": "d0cceac07c0dee3c6ef81cb6a8e615cb61f83fa6b516b6f40b359745d1c33f92"
+}

@@ -47,6 +47,7 @@ pub use control_api::{
 };
 pub use layer_types::*;
 mod graph_api;
+mod thermal_api;
 pub use generated_api::semantic_diagnostics_for_cli;
 pub use generated_api::semantic_report_usable;
 pub use generated_api::{
@@ -54,6 +55,7 @@ pub use generated_api::{
     SimulationEnvelope,
 };
 pub use graph_api::{export_brick, generate_from_graph, simulate_from_graph};
+pub use thermal_api::simulate_thermal_from_graph;
 
 fn error(message: String) -> serde_json::Value {
     let code = message

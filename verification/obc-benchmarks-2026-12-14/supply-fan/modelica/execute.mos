@@ -1,0 +1,5 @@
+setModelicaPath("/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/OpenModelica-ModelicaStandardLibrary-8df0769a9cee6ad04ddfff95faee64cd70f662ec:"+getModelicaPath());
+loadModel(Modelica,{"4.1.0"});
+loadFile("/Users/acedrew/aceiot-projects/ace-s223-explorer/target/followup-tools/modelica-buildings-d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7/Buildings/package.mo");
+simulate(Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.Validation.SupplyFan,startTime=0,stopTime=28800,numberOfIntervals=960,tolerance=1e-9,outputFormat="csv",fileNamePrefix="reference");
+getErrorString();

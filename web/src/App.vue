@@ -8,13 +8,14 @@ import {activeLayer,layerOrder,type LayerId} from "./lib/layers";
 import GlossaryPage from "./components/GlossaryPage.vue";
 import QuizPage from "./components/QuizPage.vue";
 import SupportedSubsetPage from "./components/SupportedSubsetPage.vue";
+import ValidationPage from "./components/ValidationPage.vue";
 import { AceBadge, AceField } from "./vendor/ace";
 import aceMark from "./assets/brand/ace-mark.svg";
 
-type Route = "learn" | "workspace" | "editor" | "generated" | "glossary" | "quiz" | "supported";
+type Route = "learn" | "workspace" | "editor" | "generated" | "glossary" | "quiz" | "supported" | "validation";
 const nav: { id: Route; label: string }[] = [
   { id: "learn", label: "Learn" }, { id: "workspace", label: "Workspace" }, { id: "glossary", label: "Glossary" },
-  { id: "quiz", label: "Quiz" }, { id: "supported", label: "Supported subset" },
+  { id: "quiz", label: "Quiz" }, { id: "supported", label: "Supported subset" }, { id: "validation", label: "Validation" },
 ];
 const route = ref<Route>("learn");
 const appearance = ref(document.documentElement.dataset.aceAppearance ?? 'system');
@@ -56,7 +57,7 @@ onUnmounted(() => window.removeEventListener("hashchange", syncRoute));
     <LearnPage v-if="route === 'learn'" />
     <WorkspacePage v-else-if="isWorkspace" />
     <GlossaryPage v-else-if="route === 'glossary'" />
-    <QuizPage v-else-if="route === 'quiz'" /><SupportedSubsetPage v-else />
+    <QuizPage v-else-if="route === 'quiz'" /><SupportedSubsetPage v-else-if="route === 'supported'" /><ValidationPage v-else />
   </main>
-  <footer v-if="!isWorkspace" class="site-footer"><span>ACE IoT · S223 Explorer</span><span>Learning content and generated outputs are clearly labeled by availability.</span></footer>
+  <footer v-if="!isWorkspace" class="site-footer"><span>ACE IoT · S223 Explorer</span><a href="#validation">Validation and limitations</a></footer>
 </template>
