@@ -49,6 +49,8 @@ pub use control_api::{
 };
 pub use layer_types::*;
 mod graph_api;
+mod retained_dataset;
+pub use retained_dataset::{invoke_retained_dataset, release_dataset, retain_dataset};
 mod thermal_api;
 pub use generated_api::semantic_diagnostics_for_cli;
 pub use generated_api::semantic_report_usable;

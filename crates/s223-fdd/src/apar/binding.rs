@@ -1,4 +1,4 @@
-use super::*;
+use super::{diag, AparInstance, BTreeMap, BTreeSet, Diagnostic, Signal};
 use s223_rdf::{Graph, QueryResults, RdfTerm};
 pub(super) fn candidates(
     graph: &Graph,
@@ -47,7 +47,7 @@ pub fn generate_apar(graph: &Graph) -> Result<Vec<AparInstance>, Vec<Diagnostic>
         .application_union()
         .map_err(|e| vec![diag("AparGraph", e.to_string(), vec![])])?;
     // SELECT * variable order is not a semantic contract; use explicit projection here.
-    let pattern = r#"?coil a s223:Coil; s223:hasConnectionPoint ?coilOut.
+    let pattern = r"?coil a s223:Coil; s223:hasConnectionPoint ?coilOut.
       ?coilOut a s223:OutletConnectionPoint; s223:hasMedium s223:Fluid-Air.
       ?connection s223:connectsAt ?coilOut,?fanIn.
       ?fan a s223:Fan; s223:hasConnectionPoint ?fanIn,?fanOut.
@@ -63,7 +63,7 @@ pub fn generate_apar(graph: &Graph) -> Result<Vec<AparInstance>, Vec<Diagnostic>
         FILTER NOT EXISTS {?handler app:projectRoot true}
         FILTER NOT EXISTS {?handler s223:hasMember+ ?physical. ?physical a s223:AirHandlingUnit; s223:contains+ ?fan,?coil}
         FILTER NOT EXISTS {?handler s223:hasMember+ ?nested. ?nested a s223:System; s223:hasMember+ ?fan,?coil}
-      }"#;
+      }";
     let query=format!("PREFIX s223:<{}> PREFIX qudt:<http://qudt.org/schema/qudt/> PREFIX app:<{}> SELECT DISTINCT ?handler ?location ?property ?fan ?coil WHERE {{ {pattern} }} ORDER BY ?handler ?location ?property",s223_rdf::S223_NS,pid_model::APP_NS);
     let QueryResults::Solutions(rows) = graph
         .query(&query)

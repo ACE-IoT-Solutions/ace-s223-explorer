@@ -1,5 +1,5 @@
 //! Reuse the APAR physical point binding, extending it with pressure/fan/coil roles.
-use super::*;
+use super::{diag, BTreeMap, Instance};
 use s223_rdf::{Graph, QueryResults, RdfTerm};
 fn candidates(graph: &Graph, pattern: &str) -> Vec<String> {
     let query=format!("PREFIX s223:<{}> PREFIX qudt:<http://qudt.org/schema/qudt/> SELECT DISTINCT ?p WHERE {{ {pattern} }}",s223_rdf::S223_NS);

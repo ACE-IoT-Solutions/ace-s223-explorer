@@ -1,6 +1,6 @@
 //! Resolve equipment observations against visible bodies or their actual assembly frames.
 use super::measurement::{rect_frame, rect_symbol, scope_for, Target};
-use super::*;
+use super::{Point, Scene};
 
 pub(super) fn target(scene: &Scene, id: &str, source: &str) -> Option<Target> {
     if let Some(frame) = scene

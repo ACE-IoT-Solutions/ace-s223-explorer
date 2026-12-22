@@ -61,7 +61,7 @@ pub(super) fn frames_for(
             y,
             width: (right - x)
                 .max(header_width + 24.0)
-                .max(own.map(|node| node.width + 28.0).unwrap_or(0.0)),
+                .max(own.map_or(0.0, |node| node.width + 28.0)),
             height: bottom - y,
         });
     }

@@ -1,7 +1,7 @@
-use super::*;
+use super::{AparParameters, Signal, Values};
 /// Input channels needed by each canonical TN1924 expression (gating adds commands/proofs).
 pub fn required(rule: u8) -> &'static [Signal] {
-    use Signal::*;
+    use Signal::{Cooling, Damper, Heating, Mixed, Outdoor, Return, Setpoint, Supply};
     match rule {
         1 | 11 | 16 => &[Supply, Mixed],
         2 | 18 => &[Mixed, Return, Outdoor],
@@ -60,7 +60,7 @@ pub(super) fn expression(
     p: &AparParameters,
     transitions: usize,
 ) -> Option<bool> {
-    use Signal::*;
+    use Signal::{Cooling, Damper, Heating, Mixed, Outdoor, Return, Setpoint, Supply};
     if required(rule).iter().any(|s| !v.contains_key(s)) {
         return None;
     }

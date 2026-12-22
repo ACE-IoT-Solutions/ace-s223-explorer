@@ -1,5 +1,5 @@
 //! Split alias continuations at the immediate enclosing equipment/System interface.
-use super::*;
+use super::{Point, Scene};
 pub(super) fn apply(scene: &mut Scene) {
     let snapshot = scene.clone();
     let original = &snapshot.groups;

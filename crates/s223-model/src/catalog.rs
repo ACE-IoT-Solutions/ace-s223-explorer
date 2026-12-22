@@ -2096,6 +2096,7 @@ pub fn equipment_catalog() -> &'static [EquipmentTemplate] {
 }
 
 /// Ontology subclass depth for deterministic most-specific class selection.
+#[must_use]
 pub fn class_priority(class: &str) -> Option<usize> {
     match class {
         "Concept" => Some(1),
@@ -2676,6 +2677,7 @@ pub fn class_priority(class: &str) -> Option<usize> {
 }
 
 /// Pinned S223 subclass closure, including the class itself.
+#[must_use]
 pub fn class_ancestors(class: &str) -> &'static [&'static str] {
     match class {
         "12V-12V-Neg" => &[
@@ -6813,6 +6815,7 @@ pub fn class_ancestors(class: &str) -> &'static [&'static str] {
 }
 
 /// Pinned S223 subclass closure, including the class itself.
+#[must_use]
 pub fn class_descendants(class: &str) -> &'static [&'static str] {
     match class {
         "12V-12V-Neg" => &["12V-12V-Neg"],
@@ -10371,6 +10374,7 @@ pub fn class_descendants(class: &str) -> &'static [&'static str] {
 }
 
 /// Whether the first pinned class is a subclass of the second.
+#[must_use]
 pub fn class_is_a(child: &str, parent: &str) -> bool {
     class_ancestors(child).contains(&parent)
 }

@@ -1,5 +1,5 @@
 //! Operation-local query snapshots; mutation invalidates every retained result.
-use super::*;
+use super::{op, QueryResults, QuerySolutionIter, QueryTripleIter, RdfError, RdfTerm, RefCell};
 use oxigraph::model::Triple;
 use oxigraph::sparql::{QuerySolution, Variable};
 use std::{collections::BTreeMap, sync::Arc};

@@ -1,4 +1,7 @@
-use super::*;
+use super::{
+    d, escape_svg, iri, Deserialize, Diagnostic, Graph, Line, Point, QueryResults, RdfTerm,
+    Serialize, Symbol, TS,
+};
 mod boundaries;
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -331,11 +334,7 @@ pub(super) fn frame_svg(frame: &SystemFrame, lines: &[Line]) -> String {
         let service = lines.iter().find(|line| {
             matches(&line.from_connection_point_id) || matches(&line.to_connection_point_id)
         });
-        let class = escape_svg(
-            service
-                .map(|line| line.line_class.as_str())
-                .unwrap_or("unclassified"),
-        );
+        let class = escape_svg(service.map_or("unclassified", |line| line.line_class.as_str()));
         let medium = escape_svg(
             service
                 .and_then(|line| line.medium_iri.as_deref())

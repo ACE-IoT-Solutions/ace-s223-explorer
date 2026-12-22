@@ -27,10 +27,18 @@ test('two rapid committed edits produce one current unopened-layer summary',asyn
  test.setTimeout(180000);
  await page.addInitScript(()=>{
   Object.assign(window,{__summaryLabels:[]});const Base=window.Worker;
-  window.Worker=class extends Base {postMessage(message:any,...rest:any[]){
-   if(message.operation==='workspace_manifests') (window as any).__summaryLabels.push(message.args[0].includes('Second training label')?'second':message.args[0].includes('First training label')?'first':'baseline');
-   super.postMessage(message,...rest as [any]);
-  }};
+  window.Worker=class extends Base {
+   registrations=new Map<number,string>();sources=new Map<string,string>();
+   constructor(...args:ConstructorParameters<typeof Worker>){super(...args);this.addEventListener('message',event=>{const source=this.registrations.get(event.data.id);if(source&&event.data.value?.handle)this.sources.set(event.data.value.handle,source)})}
+   postMessage(message:any,...rest:any[]){
+    if(message.operation==='retain_dataset')this.registrations.set(message.id,message.args[0]);
+    if(message.operation==='workspace_manifests'){
+     const source=message.retainedDataset?this.sources.get(message.args[0])??'':message.args[0];
+     (window as any).__summaryLabels.push(source.includes('Second training label')?'second':source.includes('First training label')?'first':'baseline');
+    }
+    super.postMessage(message,...rest as [any]);
+   }
+  };
  });
  await page.goto(`./#workspace/example/guideline36-two-zone?layer=hmi&select=${encodeURIComponent(evidence.propertyIri)}`);
  await expect(page.locator('.native-source')).toHaveText(evidence.propertyIri,{timeout:120000});

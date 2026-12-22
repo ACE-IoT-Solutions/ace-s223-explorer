@@ -222,3 +222,27 @@ with canonical `cxfJson`, exact root-relative `scopePath`, model Property
 `bindings`, and attached `functionIds`. The npm inspector and diagram packages
 own source visualization. S223 provenance uses exact JSON-encoded root-inclusive
 instance/connector IDs. See [shared CDL visualization](../docs/shared-cdl-diagrams.md).
+
+## Worker-owned datasets (worker protocol 9)
+
+`retain_dataset(source, session)` returns an opaque session-scoped handle and a
+`prepared` flag. It retains the immutable graph/report or the original preparation
+diagnostic; a handle does not imply graph conformance. `invoke_retained_dataset`
+accepts that handle, an allowed operation and a JSON array of remaining string
+arguments. Current operations are `generate_workspace_layer`, `workspace_manifests`,
+`inspect_guideline36` and `simulate_from_graph`. Their values, input diagnostics and
+simulation progress retain the stateless export contracts. Stateless exports
+remain supported.
+
+A worker accepts at most three live handles. Callers release unused handles with
+`release_dataset`; native code never silently evicts a live handle. Session
+identifiers belong to one worker, IDs are not reused, and malformed/released or
+foreign-session handles fail explicitly. Registration failures do not consume a
+handle. Failed RDF preparation can be retained so each consumer still emits its
+original diagnostic shape.
+
+The mechanical browser channel sends source text once per retained revision per
+worker, uses LRU release between completed operations, and fences queued or late
+results after worker cancellation/restart. A restarted worker receives a new
+session and fresh registrations. The editor and physical worker retain separate
+registries. Saved projects and RDF contain source identities, never runtime handles.

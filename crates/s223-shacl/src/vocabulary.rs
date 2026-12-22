@@ -1,4 +1,4 @@
-use super::*;
+use super::{EngineError, HashSet, NamedNodeRef, S223};
 pub(super) fn classes(graph: &oxrdf::Graph) -> HashSet<String> {
     let rdf_type = NamedNodeRef::new_unchecked("http://www.w3.org/1999/02/22-rdf-syntax-ns#type");
     graph
@@ -40,6 +40,8 @@ pub(super) fn check(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::Engine;
+    use s223_rdf::Graph;
     #[test]
     fn nonexistent_standard_classes_are_rejected_but_extension_classes_are_allowed() {
         let engine = Engine::official().unwrap();

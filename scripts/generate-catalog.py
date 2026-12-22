@@ -357,7 +357,7 @@ def main():
         depth_cache[node] = value
         return value
     lines += ["    ])", "}", "", "/// Ontology subclass depth for deterministic most-specific class selection.",
-              "pub fn class_priority(class: &str) -> Option<usize> {", "    match class {"]
+              "#[must_use]", "pub fn class_priority(class: &str) -> Option<usize> {", "    match class {"]
     by_depth = {}
     for name in sorted(classes):
         by_depth.setdefault(depth(S223[name]), []).append(name)
@@ -365,13 +365,13 @@ def main():
         lines.append("        " + " | ".join(json.dumps(name) for name in names) + f" => Some({value}),")
     lines += ["        _ => None", "    }", "}", ""]
     for function, direction in [("class_ancestors", "ancestors"), ("class_descendants", "descendants")]:
-        lines += ["/// Pinned S223 subclass closure, including the class itself.", f"pub fn {function}(class: &str) -> &'static [&'static str] {{", "    match class {"]
+        lines += ["/// Pinned S223 subclass closure, including the class itself.", "#[must_use]", f"pub fn {function}(class: &str) -> &'static [&'static str] {{", "    match class {"]
         for name in sorted(classes):
             found = ancestors(graph, S223[name]) if direction == "ancestors" else closure(graph, S223[name]) | {S223[name]}
             names = sorted(local(c) for c in found if str(c).startswith(str(S223)))
             lines.append(f"        {json.dumps(name)} => &[" + ", ".join(json.dumps(c) for c in names) + "],")
         lines += ["        _ => &[]", "    }", "}", ""]
-    lines += ["/// Whether the first pinned class is a subclass of the second.", "pub fn class_is_a(child: &str, parent: &str) -> bool { class_ancestors(child).contains(&parent) }", ""]
+    lines += ["/// Whether the first pinned class is a subclass of the second.", "#[must_use]", "pub fn class_is_a(child: &str, parent: &str) -> bool { class_ancestors(child).contains(&parent) }", ""]
     lines += """#[cfg(test)]
 mod tests {
     use super::{class_priority, equipment_catalog};

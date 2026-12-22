@@ -1,9 +1,9 @@
-use super::*;
+use super::{diag, BTreeMap, BTreeSet, Diagnostic};
 use s223_rdf::{Graph, QueryResults, RdfTerm};
 /// Actual directed air paths, including exposed mapsTo aliases; water links never qualify.
 pub(crate) fn reaches(graph: &Graph, from: &str, target: &str) -> Result<bool, Vec<Diagnostic>> {
     let query = format!(
-        r#"PREFIX s223:<{}>
+        r"PREFIX s223:<{}>
       SELECT DISTINCT ?from ?to WHERE {{
         ?from s223:hasConnectionPoint ?out.
         ?out a s223:OutletConnectionPoint; s223:hasMedium s223:Fluid-Air.
@@ -13,7 +13,7 @@ pub(crate) fn reaches(graph: &Graph, from: &str, target: &str) -> Result<bool, V
         ?in (s223:mapsTo|^s223:mapsTo)* ?b.
         ?connection s223:connectsAt ?a,?b.
         FILTER(?a != ?b && ?from != ?to)
-      }}"#,
+      }}",
         s223_rdf::S223_NS
     );
     let QueryResults::Solutions(rows) = graph

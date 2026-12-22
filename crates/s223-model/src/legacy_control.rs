@@ -2,6 +2,7 @@ use crate::ControlValue;
 use std::collections::BTreeMap;
 /// Exact standard PID assignments of the retained private supply-temperature alias.
 /// These are compatibility values, not defaults for newly authored standard blocks.
+#[must_use]
 pub fn legacy_supply_control_parameters() -> BTreeMap<String, ControlValue> {
     BTreeMap::from([
         (

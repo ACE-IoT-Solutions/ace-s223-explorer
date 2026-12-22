@@ -1,6 +1,7 @@
-use super::*;
+use super::{glyphs, groups, measurement, Scene};
 
 /// Escape text for a safe SVG text node or attribute.
+#[must_use]
 pub fn escape_svg(text: &str) -> String {
     text.replace('&', "&amp;")
         .replace('<', "&lt;")
@@ -16,6 +17,7 @@ pub(super) fn line_class(medium: Option<&str>) -> &'static str {
 
 /// Render graph-derived engineering marks with semantic portal theme tokens.
 /// Standalone SVG viewers use the light-surface fallbacks in these declarations.
+#[must_use]
 pub fn to_svg(scene: &Scene) -> String {
     to_svg_height(scene, scene.height)
 }

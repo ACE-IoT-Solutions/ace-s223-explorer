@@ -1,5 +1,5 @@
 //! NIST APAR: TN1924 Table2 expressions and IR7365 Appendix1 temporal algorithm.
-use super::*;
+use super::{diag, Deserialize, Diagnostic, PointSeries, Serialize, State, TS};
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 mod binding;
 mod catalog;
@@ -15,6 +15,7 @@ const C: &str = "http://qudt.org/vocab/unit/DEG_C";
 const ONE: &str = "http://qudt.org/vocab/unit/UNITLESS";
 /// Evaluate all28 APAR rules per instance; no interpolation or invented signal values.
 /// Sampling gaps, unoccupied/fan-off periods and mode changes reset persistence.
+#[must_use]
 pub fn evaluate_apar(
     instances: &[AparInstance],
     series: &[PointSeries],

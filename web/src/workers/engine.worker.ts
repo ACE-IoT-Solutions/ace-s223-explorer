@@ -18,8 +18,8 @@ const ready = (async () => {
 })();
 const allowed = new Set<string>(operations);
 const entryPoints = module as unknown as Record<string, unknown>;
-self.onmessage = async (event: MessageEvent<{ id: number; operation: Operation; args: string[]; identity?: unknown }>) => {
-  const { id, operation, args, identity } = event.data;
+self.onmessage = async (event: MessageEvent<{ id: number; operation: Operation; args: string[]; identity?: unknown; retainedDataset?: boolean }>) => {
+  const { id, operation, args, identity, retainedDataset } = event.data;
   try {
     assertWorkerIdentity(identity);
     await ready;
@@ -27,7 +27,11 @@ self.onmessage = async (event: MessageEvent<{ id: number; operation: Operation; 
     const entryPoint = entryPoints[operation];
     if (!allowed.has(operation) || typeof entryPoint !== 'function') throw new Error(`Engine operation unavailable: ${operation}`);
     activeProgressId=operation==='simulate_from_graph'?id:null;
-    const value = (entryPoint as (...args: string[]) => string)(...args);
+    const retained=entryPoints.invoke_retained_dataset;
+    if(retainedDataset&&typeof retained!=='function')throw new Error('Retained dataset protocol is unavailable');
+    const value = retainedDataset
+      ? (retained as (...args:string[])=>string)(args[0]!,operation,JSON.stringify(args.slice(1)))
+      : (entryPoint as (...args: string[]) => string)(...args);
     activeProgressId=null;
     self.postMessage({ id, identity: expectedEngineIdentity, value: operation === 'export_brick' ? value : JSON.parse(value) });
   } catch (error) {

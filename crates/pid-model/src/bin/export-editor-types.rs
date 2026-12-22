@@ -1,5 +1,14 @@
 //! Generate the independent browser editor protocol from its Rust DTOs.
-use pid_model::editor::*;
+use pid_model::editor::{
+    routing, CreateOptions, EditorAction, EditorBoundary, EditorCandidates, EditorCatalog,
+    EditorChange, EditorChoice, EditorClipboard, EditorControlBinding, EditorControlCandidate,
+    EditorControlCategory, EditorControlDiagram, EditorControlNode, EditorControlParameter,
+    EditorControlPort, EditorControlScope, EditorControlWire, EditorEntity,
+    EditorEquipmentCategory, EditorEquipmentRecipe, EditorField, EditorFieldView, EditorFrame,
+    EditorKind, EditorLeader, EditorLine, EditorNode, EditorOperation, EditorPort, EditorRequest,
+    EditorResponse, EditorSensorRecipe, EditorState, EditorTarget, ObservationRecipe,
+    QuantityChoice,
+};
 use std::{env, fs, path::PathBuf, process};
 use ts_rs::TS;
 

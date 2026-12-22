@@ -1,5 +1,5 @@
 //! Distinct diagram terminals from actual CPs and media, independent of equipment classes.
-use super::*;
+use super::{d, iri, Diagnostic, Graph, Point, QueryResults, Scene};
 use std::collections::{BTreeMap, BTreeSet};
 
 #[derive(Clone)]

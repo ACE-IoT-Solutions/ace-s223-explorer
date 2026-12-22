@@ -1,5 +1,5 @@
 //! Exact property matching and quantity-aware telemetry conversion.
-use super::*;
+use super::{Diagnostic, OperatorOptions, OperatorReading, OperatorSeries, PointBinding, Severity};
 pub(super) fn diag(code: &str, message: String, id: &str) -> Diagnostic {
     Diagnostic {
         layer: Some("hmi".into()),

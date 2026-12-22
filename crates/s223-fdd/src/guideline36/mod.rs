@@ -93,8 +93,7 @@ fn value(
     let sampling = p
         .point_windows
         .get(role)
-        .map(|w| w.sampling_seconds)
-        .unwrap_or(p.sampling_seconds);
+        .map_or(p.sampling_seconds, |w| w.sampling_seconds);
     let (latest, last) = channel.range(..=time).next_back()?;
     if time - latest >= sampling {
         return None;
@@ -105,8 +104,7 @@ fn value(
     let window = p
         .point_windows
         .get(role)
-        .map(|w| w.averaging_seconds)
-        .unwrap_or(p.averaging_seconds);
+        .map_or(p.averaging_seconds, |w| w.averaging_seconds);
     let start = time - window;
     let mut samples = vec![];
     let mut previous = None;
@@ -153,6 +151,7 @@ fn mode(v: &BTreeMap<String, f64>, configuration: &str) -> Option<u8> {
 }
 /// Evaluate the cited15 conditions with actual units, rolling averages, mode gates and persistence.
 /// Gaps and missing/ambiguous channels break persistence; no interpolation or zeros are invented.
+#[must_use]
 pub fn evaluate(instances: &[Instance], series: &[PointSeries], p: &Parameters) -> Evaluation {
     let mut out=Evaluation{parameters:p.clone(),source:SOURCE.into(),relationship:"G36 AHU AFDD and NIST APAR share physical point bindings but have separate numbering, mode tables, uncertainties and persistence; neither result substitutes for the other.".into(),instances:instances.to_vec(),results:vec![],diagnostics:vec![]};
     let parameters_valid = valid(p);
@@ -335,7 +334,7 @@ pub fn evaluate(instances: &[Instance], series: &[PointSeries], p: &Parameters) 
                 row.missing = expressions::required(n)
                     .iter()
                     .filter(|key| !values.contains_key(**key))
-                    .map(|key| key.to_string())
+                    .map(|key| (*key).to_string())
                     .collect();
                 row.violation_seconds = 0;
                 row.state = State::Unknown;

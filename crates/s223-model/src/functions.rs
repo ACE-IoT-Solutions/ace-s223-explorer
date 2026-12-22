@@ -208,6 +208,7 @@ pub struct FunctionInterface {
     pub outputs: Vec<String>,
 }
 /// Resolve a supported control implementation interface from the authoritative registry.
+#[must_use]
 pub fn function_interface(class_iri: &str) -> Option<FunctionInterface> {
     let implementation = crate::control_implementation(class_iri)?;
     Some(FunctionInterface {
@@ -228,6 +229,7 @@ pub fn function_interface(class_iri: &str) -> Option<FunctionInterface> {
 
 /// Lower a URI-safe editor identifier to an injective Modelica/CDL instance name.
 /// Underscores and punctuation are escaped so `a-b` and `a_b` can never merge.
+#[must_use]
 pub fn control_instance_name(id: &str) -> String {
     let mut name = String::from("f_");
     for byte in id.bytes() {

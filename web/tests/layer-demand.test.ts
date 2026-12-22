@@ -6,10 +6,11 @@ test('requested-layer calls coalesce and a full dependency check completes befor
  const original=globalThis.Worker,requests:{worker:FakeWorker;id:number;operation:string;args:string[]}[]=[],ready=new Set<string>();
  let held=false;
  class FakeWorker{
-  onmessage:((event:MessageEvent)=>void)|null=null;onerror:unknown;
+  onmessage:((event:MessageEvent)=>void)|null=null;onerror:unknown;handles=0;
   postMessage(request:{id:number;operation:string;args:string[]}){const job={worker:this,...request};requests.push(job);if(!held||!request.operation.startsWith('generate_workspace'))queueMicrotask(()=>this.reply(job))}
   reply(job:{id:number;operation:string;args:string[]}){
    let value:unknown={};
+   if(job.operation==='retain_dataset')value={handle:`${job.args[1]}:${++this.handles}`};
    if(job.operation==='migrate_project')value={document:JSON.parse(job.args[0]!),diagnostics:[]};
    if(job.operation==='compile_project')value={document:null,dataset:'exact-dataset',diagnostics:[]};
    if(job.operation.startsWith('generate_workspace')){

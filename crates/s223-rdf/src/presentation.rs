@@ -1,11 +1,17 @@
 //! Readable presentation serialization without rewriting RDF terms or graphs.
-use super::*;
+use super::{op, quad_order, Graph, RdfError, RdfFormat, RdfSerializer, S223_NS};
 impl Graph {
     /// Serialize the default graph as Turtle using standard vocabulary prefixes.
+    ///
+    /// # Errors
+    /// Returns an operation error if the snapshot or serializer cannot be prepared.
     pub fn to_prefixed_turtle(&self) -> Result<String, RdfError> {
         self.prefixed(RdfFormat::Turtle)
     }
-    /// Serialize every named/default graph as TriG using standard prefixes.
+    /// Serialize every named/default graph as `TriG` using standard prefixes.
+    ///
+    /// # Errors
+    /// Returns an operation error if the snapshot or serializer cannot be prepared.
     pub fn to_prefixed_trig(&self) -> Result<String, RdfError> {
         self.prefixed(RdfFormat::TriG)
     }

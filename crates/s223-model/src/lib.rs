@@ -182,10 +182,12 @@ pub use catalog::equipment_catalog;
 pub use catalog::{class_ancestors, class_descendants, class_is_a, class_priority};
 
 /// Pinned S223 medium local name for an editor medium key.
+#[must_use]
 pub fn medium_class(key: &str) -> Option<&'static str> {
     vocabulary::medium_class(key)
 }
 /// Physical family used by the thermal solver, retaining service in the RDF model.
+#[must_use]
 pub fn medium_family(key: &str) -> &str {
     match key {
         "chilled-water" | "hot-water" => "water",

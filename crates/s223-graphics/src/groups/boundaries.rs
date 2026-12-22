@@ -1,4 +1,7 @@
-use super::*;
+use super::{
+    d, iri, BTreeMap, BTreeSet, BoundaryAnchor, Diagnostic, FrameKind, Graph, Point, QueryResults,
+    Symbol, SystemFrame,
+};
 
 pub(super) fn boundary_anchors(
     graph: &Graph,
@@ -16,7 +19,7 @@ pub(super) fn boundary_anchors(
     } else {
         let id = &frame.id;
         format!(
-            r#"{{ <{id}> <{ns}hasMember>*/<{ns}hasBoundaryConnectionPoint> ?cp. }} UNION {{
+            r"{{ <{id}> <{ns}hasMember>*/<{ns}hasBoundaryConnectionPoint> ?cp. }} UNION {{
           <{id}> (<{ns}hasMember>|<{ns}contains>)+ ?owner.
           ?owner <{ns}hasConnectionPoint> ?cp.
           ?cp <{ns}mapsTo>* ?external.
@@ -32,7 +35,7 @@ pub(super) fn boundary_anchors(
             <{id}> (<{ns}hasMember>|<{ns}contains>)+ ?parentOwner.
             ?parentOwner <{ns}hasConnectionPoint> ?parentCp.
           }}
-        }}"#
+        }}"
         )
     };
     let query = format!("SELECT DISTINCT ?cp ?owner ?direction WHERE {{ {{ {selection} }} ?owner <{ns}hasConnectionPoint> ?cp. ?cp a ?direction. VALUES ?direction {{ <{ns}InletConnectionPoint> <{ns}OutletConnectionPoint> <{ns}BidirectionalConnectionPoint> }} }}");
@@ -75,12 +78,12 @@ pub(super) fn boundary_anchors(
             let (member_connection_point_ids, member_paths) =
                 member_paths(graph, &connection_point_id, x, y, symbols, hidden)?;
             anchors.push(BoundaryAnchor {
-                member_paths,
-                member_connection_point_ids,
                 connection_point_id,
                 owner_id,
                 x,
                 y,
+                member_paths,
+                member_connection_point_ids,
             });
         }
     }

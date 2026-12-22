@@ -54,6 +54,9 @@ impl std::ops::Deref for DatasetSnapshot {
 impl DatasetStore {
     /// Order-independent cache digest of exact typed quads, including lexical
     /// literals, graph names and scoped blank nodes. Not an interchange identity.
+    ///
+    /// # Errors
+    /// Returns an operation error if a conflicting dataset borrow prevents access.
     pub fn fingerprint(&self) -> Result<[u8; 32], RdfError> {
         use sha2::{Digest, Sha256};
         use std::hash::{Hash, Hasher};
@@ -83,6 +86,9 @@ impl DatasetStore {
         }))
     }
     /// Inserts an exact quad, returning whether the dataset changed.
+    ///
+    /// # Errors
+    /// Returns an operation error if a conflicting dataset borrow prevents access.
     pub fn insert(&self, quad: &Quad) -> Result<bool, RdfError> {
         let mut data = self.data.try_borrow_mut().map_err(op)?;
         if data.contains(quad) {
@@ -97,6 +103,9 @@ impl DatasetStore {
         Ok(changed)
     }
     /// Removes an exact quad, returning whether the dataset changed.
+    ///
+    /// # Errors
+    /// Returns an operation error if a conflicting dataset borrow prevents access.
     pub fn remove(&self, quad: &Quad) -> Result<bool, RdfError> {
         let mut data = self.data.try_borrow_mut().map_err(op)?;
         if !data.contains(quad) {
@@ -112,21 +121,34 @@ impl DatasetStore {
     }
     /// Iterates an owned snapshot without holding a dataset borrow.
     pub fn iter(&self) -> std::vec::IntoIter<Result<Quad, RdfError>> {
-        self.data
-            .borrow()
-            .iter()
-            .map(|quad| Ok(quad.into_owned()))
-            .collect::<Vec<_>>()
-            .into_iter()
+        match self.data.try_borrow() {
+            Ok(data) => data
+                .iter()
+                .map(|quad| Ok(quad.into_owned()))
+                .collect::<Vec<_>>()
+                .into_iter(),
+            Err(error) => vec![Err(op(error))].into_iter(),
+        }
     }
     /// Visit borrowed quads without cloning the dataset. Mutation during a visit
     /// returns a borrow diagnostic from `insert`/`remove` rather than panicking.
+    ///
+    /// # Errors
+    /// Returns an operation error if a conflicting dataset borrow prevents access.
     pub fn visit_quads(&self, mut visit: impl FnMut(QuadRef<'_>)) -> Result<(), RdfError> {
         let data = self.data.try_borrow().map_err(op)?;
         for quad in data.iter() {
             visit(quad);
         }
         Ok(())
+    }
+}
+
+impl IntoIterator for &DatasetStore {
+    type Item = Result<Quad, RdfError>;
+    type IntoIter = std::vec::IntoIter<Self::Item>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
     }
 }
 
@@ -140,6 +162,9 @@ mod query_cache;
 
 impl Graph {
     /// Creates an empty in-memory graph.
+    ///
+    /// # Errors
+    /// Currently infallible; the result type preserves the graph backend API.
     pub fn new() -> Result<Self, RdfError> {
         Ok(Self {
             store: DatasetStore::default(),
@@ -152,18 +177,28 @@ impl Graph {
     }
     /// Memoize successful queries for a bounded, read-mostly operation such as
     /// candidate layout evaluation. Exact dataset mutations invalidate entries.
-    pub fn memoize_queries(&self) {
-        *self.queries.borrow_mut() = Some(query_cache::Cache::default());
+    ///
+    /// # Errors
+    /// Returns an operation error if the query cache is already borrowed.
+    pub fn memoize_queries(&self) -> Result<(), RdfError> {
+        *self.queries.try_borrow_mut().map_err(op)? = Some(query_cache::Cache::default());
+        Ok(())
     }
     /// Returns the exact RDF dataset facade mutably.
     pub fn store_mut(&mut self) -> &mut DatasetStore {
         &mut self.store
     }
-    /// Inserts a quad into the default graph.
-    pub fn insert(&self, quad: Quad) -> Result<(), RdfError> {
-        self.store.insert(&quad).map(|_| ()).map_err(op)
+    /// Inserts an owned or borrowed exact quad, preserving its graph name.
+    ///
+    /// # Errors
+    /// Returns an operation error if a conflicting dataset borrow prevents access.
+    pub fn insert(&self, quad: impl std::borrow::Borrow<Quad>) -> Result<(), RdfError> {
+        self.store.insert(quad.borrow()).map(|_| ()).map_err(op)
     }
     /// Adds an IRI object triple to the default graph.
+    ///
+    /// # Errors
+    /// Returns an operation error for invalid subject, predicate or object IRIs, or a conflicting dataset borrow.
     pub fn add_iri(&self, subject: &str, predicate: &str, object: &str) -> Result<(), RdfError> {
         self.insert(Quad::new(
             NamedOrBlankNode::NamedNode(nn(subject)?),
@@ -173,6 +208,9 @@ impl Graph {
         ))
     }
     /// Adds a plain string literal triple to the default graph.
+    ///
+    /// # Errors
+    /// Returns an operation error for invalid subject or predicate IRIs, or a conflicting dataset borrow.
     pub fn add_literal(&self, subject: &str, predicate: &str, value: &str) -> Result<(), RdfError> {
         self.insert(Quad::new(
             NamedOrBlankNode::NamedNode(nn(subject)?),
@@ -182,6 +220,9 @@ impl Graph {
         ))
     }
     /// Adds a datatype-qualified literal to the default graph.
+    ///
+    /// # Errors
+    /// Returns an operation error for invalid resource/datatype IRIs, or a conflicting dataset borrow.
     pub fn add_typed_literal(
         &self,
         subject: &str,
@@ -197,23 +238,35 @@ impl Graph {
         ))
     }
     /// Parses Turtle into the default graph.
+    ///
+    /// # Errors
+    /// Returns an operation error for malformed Turtle or a conflicting dataset borrow.
     pub fn load_turtle(&self, turtle: &str) -> Result<(), RdfError> {
         self.load(turtle, RdfFormat::Turtle)
     }
-    /// Parses a TriG dataset, preserving named graphs.
+    /// Parses a `TriG` dataset, preserving named graphs.
+    ///
+    /// # Errors
+    /// Returns an operation error for malformed `TriG` or a conflicting dataset borrow.
     pub fn load_trig(&self, trig: &str) -> Result<(), RdfError> {
         self.load(trig, RdfFormat::TriG)
     }
     /// Parses RDF/XML into the default graph.
+    ///
+    /// # Errors
+    /// Returns an operation error for malformed RDF/XML or a conflicting dataset borrow.
     pub fn load_rdfxml(&self, rdfxml: &str) -> Result<(), RdfError> {
         self.load(rdfxml, RdfFormat::RdfXml)
     }
     /// Parses JSON-LD, preserving named graphs when present.
+    ///
+    /// # Errors
+    /// Returns an operation error for invalid JSON-LD input or a conflicting dataset borrow.
     pub fn load_jsonld(&self, jsonld: &str) -> Result<(), RdfError> {
         self.load(
             jsonld,
             RdfFormat::JsonLd {
-                profile: Default::default(),
+                profile: oxigraph::io::JsonLdProfileSet::default(),
             },
         )
     }
@@ -238,17 +291,26 @@ impl Graph {
         Ok(())
     }
     /// Serializes the default graph as Turtle.
+    ///
+    /// # Errors
+    /// Returns an operation error if the dataset cannot be borrowed or serialized as Turtle.
     pub fn to_turtle(&self) -> Result<String, RdfError> {
         self.serialize(RdfFormat::Turtle)
     }
-    /// Serializes the dataset as TriG, preserving named graphs.
+    /// Serializes the dataset as `TriG`, preserving named graphs.
+    ///
+    /// # Errors
+    /// Returns an operation error if the dataset cannot be borrowed or serialized as `TriG`.
     pub fn to_trig(&self) -> Result<String, RdfError> {
         self.serialize(RdfFormat::TriG)
     }
     /// Serializes the dataset as JSON-LD, preserving named graphs.
+    ///
+    /// # Errors
+    /// Returns an operation error if the dataset cannot be borrowed or serialized as JSON-LD.
     pub fn to_jsonld(&self) -> Result<String, RdfError> {
         self.serialize(RdfFormat::JsonLd {
-            profile: Default::default(),
+            profile: oxigraph::io::JsonLdProfileSet::default(),
         })
     }
     fn serialize(&self, format: RdfFormat) -> Result<String, RdfError> {
@@ -267,6 +329,9 @@ impl Graph {
         String::from_utf8(out).map_err(op)
     }
     /// Evaluates SPARQL over exact RDF terms, returning an owned result snapshot.
+    ///
+    /// # Errors
+    /// Returns an operation error for invalid SPARQL, evaluation failure or a conflicting snapshot/cache borrow.
     pub fn query(&self, query: &str) -> Result<QueryResults<'static>, RdfError> {
         if let Some(found) = self
             .queries
@@ -311,7 +376,7 @@ fn term_key(term: oxigraph::model::TermRef<'_>) -> (u8, &str, &str, Option<&str>
     }
 }
 fn quad_order(a: &QuadRef<'_>, b: &QuadRef<'_>) -> std::cmp::Ordering {
-    fn graph<'a>(q: QuadRef<'a>) -> (u8, &'a str) {
+    fn graph(q: QuadRef<'_>) -> (u8, &str) {
         match q.graph_name {
             oxigraph::model::GraphNameRef::DefaultGraph => (0, ""),
             oxigraph::model::GraphNameRef::NamedNode(n) => (1, n.as_str()),
@@ -370,7 +435,7 @@ mod tests {
     #[test]
     fn operation_query_memoization_observes_insert_remove_and_loaded_mutations() {
         let graph = Graph::new().unwrap();
-        graph.memoize_queries();
+        graph.memoize_queries().unwrap();
         let query =
             "SELECT ?s ?missing WHERE { ?s <urn:p> ?v OPTIONAL { ?s <urn:absent> ?missing } }";
         let count = || match graph.query(query).unwrap() {
@@ -458,8 +523,46 @@ mod tests {
 }
 
 /// Validate an absolute RDF IRI without modifying a graph.
+///
+/// # Errors
+/// Returns an operation error if the value is not an absolute RDF IRI.
 pub fn validate_iri(value: &str) -> Result<(), RdfError> {
     nn(value).map(|_| ())
+}
+
+#[cfg(test)]
+mod boundary_recovery_tests {
+    use super::{Graph, QueryResults};
+    #[test]
+    fn contended_snapshot_and_cache_return_errors_then_recover() {
+        let graph = Graph::new().unwrap();
+        graph.add_iri("urn:s", "urn:p", "urn:o").unwrap();
+        {
+            let _write = graph.store.data.borrow_mut();
+            assert!(graph.store.iter().next().unwrap().is_err());
+            assert!(graph.to_trig().is_err());
+            assert!(graph.query("ASK { ?s ?p ?o }").is_err());
+        }
+        {
+            let _cache = graph.queries.borrow_mut();
+            assert!(graph.memoize_queries().is_err());
+            assert!(graph.query("ASK { ?s ?p ?o }").is_err());
+        }
+        graph.memoize_queries().unwrap();
+        assert!(matches!(
+            graph.query("ASK { ?s ?p ?o }").unwrap(),
+            QueryResults::Boolean(true)
+        ));
+        assert_eq!(
+            graph
+                .store()
+                .into_iter()
+                .collect::<Result<Vec<_>, _>>()
+                .unwrap()
+                .len(),
+            1
+        );
+    }
 }
 
 #[cfg(test)]

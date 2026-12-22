@@ -72,12 +72,13 @@ fn leaves(doc: &ProjectDocument, endpoint: &Endpoint) -> Vec<Endpoint> {
             .equipment
             .iter()
             .flat_map(|e| {
-                e.ports.iter().filter_map(|p| {
-                    (p.maps_to.as_ref() == Some(&current)).then(|| Endpoint {
+                e.ports
+                    .iter()
+                    .filter(|&p| (p.maps_to.as_ref() == Some(&current)))
+                    .map(|p| Endpoint {
                         equipment: e.id.clone(),
                         port: p.id.clone(),
                     })
-                })
             })
             .collect();
         if inner.is_empty() {
@@ -128,7 +129,7 @@ fn scope(
             };
             visiting.remove(&equipment.id);
             let mut result = result;
-            if result.positions.len() > 0 {
+            if !result.positions.is_empty() {
                 result.width = result
                     .width
                     .max(128. + equipment.name.chars().count() as f64 * 16.);

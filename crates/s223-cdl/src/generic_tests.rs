@@ -15,7 +15,7 @@ fn function(
         parameters: Some(
             parameters
                 .iter()
-                .map(|(k, v)| (k.to_string(), v.clone()))
+                .map(|(k, v)| ((*k).to_string(), v.clone()))
                 .collect(),
         ),
         bindings,

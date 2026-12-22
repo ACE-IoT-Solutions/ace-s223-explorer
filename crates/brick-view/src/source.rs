@@ -12,57 +12,6 @@ pub(crate) struct Model {
     inverse: BTreeMap<String, BTreeMap<String, Vec<String>>>,
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn inverse_matches_exact_named_node_relations_across_graphs_and_mutations() {
-        let graph = Graph::new().unwrap();
-        graph
-            .load_trig(
-                r#"
-            <urn:z> <urn:p> <urn:target> .
-            <urn:a> <urn:p> <urn:target>, "urn:target" .
-            <urn:literal> <urn:p> "urn:target" .
-            _:anonymous <urn:p> <urn:target> .
-            <urn:metadata> {
-                <urn:a> <urn:p> <urn:target> .
-                <urn:b> <urn:p> <urn:target> .
-                <urn:b> <urn:q> <urn:elsewhere> .
-            }
-        "#,
-            )
-            .unwrap();
-        let original = Model::read(&graph).unwrap();
-        assert_eq!(
-            original.inverse("urn:p", "urn:target"),
-            ["urn:a", "urn:b", "urn:z"]
-        );
-        for (predicate, object) in [
-            ("urn:p", "urn:target"),
-            ("urn:q", "urn:elsewhere"),
-            ("urn:absent", "urn:target"),
-            ("urn:p", "urn:absent"),
-        ] {
-            let scanned: Vec<_> = original
-                .subjects()
-                .filter(|s| original.has(s, predicate, object))
-                .cloned()
-                .collect();
-            assert_eq!(original.inverse(predicate, object), scanned);
-        }
-        graph.load_turtle("<urn:c> <urn:p> <urn:target> .").unwrap();
-        let updated = Model::read(&graph).unwrap();
-        assert_eq!(
-            updated.inverse("urn:p", "urn:target"),
-            ["urn:a", "urn:b", "urn:c", "urn:z"]
-        );
-        assert_eq!(original.inverse("urn:p", "urn:target").len(), 3);
-        assert_eq!(original.terms("urn:a", "urn:p").len(), 2);
-    }
-}
-
 impl Model {
     pub(crate) fn read(graph: &Graph) -> ProjectionResult<Self> {
         let mut facts: BTreeMap<String, BTreeMap<String, Vec<RdfTerm>>> = BTreeMap::new();
@@ -119,8 +68,7 @@ impl Model {
         self.facts
             .get(s)
             .and_then(|v| v.get(p))
-            .map(Vec::as_slice)
-            .unwrap_or(&[])
+            .map_or(&[], Vec::as_slice)
     }
     pub(crate) fn iris(&self, s: &str, p: &str) -> Vec<String> {
         self.terms(s, p)
@@ -184,5 +132,56 @@ impl Model {
             .and_then(|objects| objects.get(o))
             .cloned()
             .unwrap_or_default()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn inverse_matches_exact_named_node_relations_across_graphs_and_mutations() {
+        let graph = Graph::new().unwrap();
+        graph
+            .load_trig(
+                r#"
+            <urn:z> <urn:p> <urn:target> .
+            <urn:a> <urn:p> <urn:target>, "urn:target" .
+            <urn:literal> <urn:p> "urn:target" .
+            _:anonymous <urn:p> <urn:target> .
+            <urn:metadata> {
+                <urn:a> <urn:p> <urn:target> .
+                <urn:b> <urn:p> <urn:target> .
+                <urn:b> <urn:q> <urn:elsewhere> .
+            }
+        "#,
+            )
+            .unwrap();
+        let original = Model::read(&graph).unwrap();
+        assert_eq!(
+            original.inverse("urn:p", "urn:target"),
+            ["urn:a", "urn:b", "urn:z"]
+        );
+        for (predicate, object) in [
+            ("urn:p", "urn:target"),
+            ("urn:q", "urn:elsewhere"),
+            ("urn:absent", "urn:target"),
+            ("urn:p", "urn:absent"),
+        ] {
+            let scanned: Vec<_> = original
+                .subjects()
+                .filter(|s| original.has(s, predicate, object))
+                .cloned()
+                .collect();
+            assert_eq!(original.inverse(predicate, object), scanned);
+        }
+        graph.load_turtle("<urn:c> <urn:p> <urn:target> .").unwrap();
+        let updated = Model::read(&graph).unwrap();
+        assert_eq!(
+            updated.inverse("urn:p", "urn:target"),
+            ["urn:a", "urn:b", "urn:c", "urn:z"]
+        );
+        assert_eq!(original.inverse("urn:p", "urn:target").len(), 3);
+        assert_eq!(original.terms("urn:a", "urn:p").len(), 2);
     }
 }

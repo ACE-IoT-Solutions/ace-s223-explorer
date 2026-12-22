@@ -1,7 +1,7 @@
 //! Structural compatibility handshake for cached browser engines.
 use ts_rs::TS;
 /// Browser worker protocol revision. Project shape changes are also fingerprinted.
-pub const WORKER_PROTOCOL_REVISION: u32 = 8;
+pub const WORKER_PROTOCOL_REVISION: u32 = 9;
 /// Deterministic noncryptographic fingerprint of every project serialization type.
 /// This detects accidental stale assets; it is not a security authenticity check.
 pub fn contract_fingerprint() -> String {

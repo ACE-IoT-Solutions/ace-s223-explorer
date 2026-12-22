@@ -73,7 +73,7 @@ fn main() {
         }
         println!("Generated TypeScript contract is current");
     } else if let Err(error) =
-        fs::write(&protocol_path, protocol).and_then(|_| fs::write(&destination, output))
+        fs::write(&protocol_path, protocol).and_then(|()| fs::write(&destination, output))
     {
         eprintln!("Cannot write {}: {error}", destination.display());
         process::exit(1);

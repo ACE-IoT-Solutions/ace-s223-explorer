@@ -6,6 +6,7 @@ pub use text::{escape, fit_text, text_width};
 
 /// Local SVG geometry; no layout, document IDs, or editor card geometry is embedded.
 /// `measurement` is an ISA first-letter code derived from actual property metadata.
+#[must_use]
 pub fn equipment_mark(class: &str, measurement: Option<&str>) -> String {
     if crate::class_is_a(class, "Sensor") {
         let letter = measurement.unwrap_or("X");
@@ -16,6 +17,7 @@ pub fn equipment_mark(class: &str, measurement: Option<&str>) -> String {
 
 /// Render a Sensor instrument bubble with generated function letters and loop ordinal.
 /// Both inputs are native presentation metadata; text remains escaped for SVG safety.
+#[must_use]
 pub fn instrument_bubble(code: &str, tag: &str) -> String {
     let split = tag.find(|c: char| c.is_ascii_digit()).unwrap_or(tag.len());
     let (letters, ordinal) = tag.split_at(split);
@@ -25,6 +27,7 @@ pub fn instrument_bubble(code: &str, tag: &str) -> String {
 
 /// Render a real Controller host with one PID loop, or an explicit multiple-loop aggregate.
 /// An aggregate retains every exact Function label in its accessible title.
+#[must_use]
 pub fn controller_bubble(tags: &[String], identities: &[String]) -> String {
     let title = escape(&format!(
         "Presentation PID loops: {}; Functions: {}",
@@ -42,6 +45,7 @@ pub fn controller_bubble(tags: &[String], identities: &[String]) -> String {
 
 /// Measurement code from the observed Property, never from a Sensor class label.
 /// `A` covers analysis quantities; `X` explicitly denotes unclassified measurements.
+#[must_use]
 pub fn measurement_code(
     quantity_kind: &str,
     enumeration_kind: Option<&str>,
@@ -94,6 +98,7 @@ pub fn measurement_code(
 
 /// Format a presentation loop label, not an authored plant tag.
 /// Only registered PID controllers should request `controller=true`.
+#[must_use]
 pub fn instrument_tag(code: &str, ordinal: usize, controller: bool) -> String {
     format!("{}{}{}", code, if controller { "IC" } else { "T" }, ordinal)
 }

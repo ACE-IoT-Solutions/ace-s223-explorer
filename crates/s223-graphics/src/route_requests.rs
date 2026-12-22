@@ -1,6 +1,6 @@
 //! Terminals shared by initial and improvement routing, including nested frame portals.
 use super::routes::{body_normal, frame_rect, obstacles, point, terminal};
-use super::*;
+use super::{Point, Scene};
 use pid_model::editor::routing::{Rect, RouteRequest, Terminal, Track};
 
 pub(super) fn continuation(

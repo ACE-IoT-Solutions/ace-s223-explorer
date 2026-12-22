@@ -388,6 +388,7 @@ pub struct Coverage {
 }
 
 /// Returns runtime coverage labels; actual encountered unsupported features fail validation.
+#[must_use]
 pub fn coverage() -> Coverage {
     Coverage {
         supported: vec!["SHACL Core", "SHACL-SPARQL", "SHACL-AF rules"],

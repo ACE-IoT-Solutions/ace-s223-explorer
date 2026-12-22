@@ -1,4 +1,7 @@
-use super::*;
+use super::{
+    diagnostic, Assignment, BlockClass, BlockKind, ClassId, Connection, Connector, DataType,
+    Diagnostic, Direction, Endpoint, Instance, Meta, Units, TS,
+};
 pub(super) fn library() -> Result<cdl_model::Library, Vec<Diagnostic>> {
     let definition = s223_model::control_catalog()
         .into_iter()

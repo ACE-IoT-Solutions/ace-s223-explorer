@@ -69,6 +69,7 @@ pub struct ControlParameter {
     pub quantity_kind: Option<String>,
 }
 /// Registry data type name used consistently by catalog and validation.
+#[must_use]
 pub fn control_data_type(value: &cdl_model::DataType) -> &'static str {
     use cdl_model::DataType;
     match value {
@@ -80,6 +81,7 @@ pub fn control_data_type(value: &cdl_model::DataType) -> &'static str {
     }
 }
 /// Dimensions are losslessly described even when the current executor rejects vectors.
+#[must_use]
 pub fn control_dimensions(values: &[cdl_model::Dimension]) -> Vec<String> {
     values
         .iter()
@@ -92,6 +94,7 @@ pub fn control_dimensions(values: &[cdl_model::Dimension]) -> Vec<String> {
 
 /// Bridge the bundled CXF core's historical QUDT hash IRIs to actual pinned QUDT resources.
 /// Unknown aliases are preserved for an explicit unsupported-vocabulary diagnostic.
+#[must_use]
 pub fn control_qudt_iri(iri: &str) -> String {
     let candidate = if let Some(tail) = iri.strip_prefix("http://qudt.org/vocab/unit#") {
         format!("http://qudt.org/vocab/unit/{tail}")

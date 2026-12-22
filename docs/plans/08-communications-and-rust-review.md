@@ -125,7 +125,7 @@ Every finding below is grounded in direct inspection of the codebase and `cargo 
 - [x] **A36.4 — Streamline `workspace_manifests`, `validate_project`, and `s223-plant-sim` inner loop**
   - Avoid computing/discarding SVG + CXF/Modelica strings and re-running `prepare()` inside `workspace_manifests` (`crates/s223-wasm/src/workspace_api.rs`), and avoid parsing `compile_project` output in `validate_project` (`crates/s223-wasm/src/lib.rs`).
   - Pre-index simulation nodes and properties as dense `usize` IDs in `crates/s223-plant-sim/src/network_runtime/prepare.rs` so the timestep loop operates on flat `Vec<f64>` slices instead of cloning `BTreeMap<String, _>`.
-- [ ] **A36.5 — Stateful WASM dataset handle (stretch / protocol v2)**
+- [x] **A36.5 — Stateful WASM dataset handle (stretch / protocol v2)**
   - Retain parsed/compiled graph snapshots in a WASM-side registry keyed by handle/revision so `generate_workspace_layer`, `workspace_manifests`, `inspect_guideline36`, and `simulate_from_graph` do not re-transfer and re-parse full TriG strings across JS↔WASM.
 - [ ] **A37.1 — Boundary error-handling, idiomatic RDF term matching, and clippy cleanliness**
   - Replace wildcard import in `crates/s223-rdf/src/application.rs`, eliminate boundary `.unwrap()` / panicking `RefCell` borrows in `s223-rdf`, `s223-graphics`, and `s223-wasm`, and replace hot-loop `quad.*.to_string()` / `format!` checks with `TermRef` / `NamedNodeRef` comparisons.
@@ -150,8 +150,9 @@ and plan 07's appended follow-up.
   buffers. Reporting, property and control boundaries still use ID maps. Summaries
   still validate controls and compute the HMI scene; they skip discarded export
   strings and repeated graph preparation.
-- A36.5 remains deferred. Existing worker calls still transfer TriG; this pass does
-  not introduce a registry lifecycle or protocol change.
+- At this December 21 checkpoint, A36.5 was deferred. That build still transfers
+  TriG. The December 22 continuation below implements the registry lifecycle and
+  worker protocol change.
 - A37.1 is partial: fallible RDF borrows, missing physical endpoints, typed
   membership/comparisons and an explicit application import are implemented.
   Global non-test panic removal and zero authored pedantic warnings are not
@@ -213,3 +214,46 @@ configuring this job neither closes A37 nor establishes a successful remote run.
 The complete development and production-base-path browser matrices each pass 59
 cases, skip the one unconfigured receiver fixture case, and report zero failures
 or flaky cases. See `review.json` for actual report hashes and capture timestamps.
+
+## Continuation — December 22, 2026
+
+Worker protocol 9 adds explicit worker-session dataset registration, four retained
+operation dispatches and release. Browser transport reuses a handle for
+`generate_workspace_layer`, `workspace_manifests`, `inspect_guideline36` and
+`simulate_from_graph`. Each worker owns at most three live snapshots; LRU release
+occurs between completed calls. Cancellation fences queued work and late replies,
+and a restarted worker obtains a new session. Stateless APIs remain available.
+Failed RDF preparation retains its diagnostic outcome rather than changing the
+consumer's error shape. Other stateless operations still accept source text.
+
+Native checks cover complete retained/stateless values, parse-cache eviction,
+immutable copies, capacity, explicit release, stale/foreign handles, malformed
+calls, contention and ID exhaustion. Actual WASM checks retain all four complete
+outputs, simulation progress and complete current native physical/series parity.
+The focused six-case browser run passes; complete development/production
+acceptance and new whole-build performance medians are recorded separately in
+`verification/rust-quality-followup-2026-12-22/` as they execute.
+
+The full native suite passes 611 tests with nine manual checks ignored; frontend
+checks pass 80 tests. The RDF crate passes all-targets Clippy with ordinary and
+pedantic warnings denied, without new suppressions. Its fallible snapshot/cache
+access and typed subject matching replace remaining borrowed-state panics and
+hot-loop formatting. Simulation diagnostic extraction and restoration now return
+failure envelopes instead of panicking on an empty diagnostic list or JSON
+restoration failure.
+
+Machine-applicable cleanup, explicit test imports and documented RDF API errors
+reduce the captured handwritten warning count from 1,295 to 1,119; four generated
+catalog warnings remain. A37.1 and the few-seconds interactive target remain open.
+No human learning or new independent physical accuracy is inferred from runtime
+parity. Publication of the preceding protocol-8 build has its own Linux run and
+hosted checks, separate from this implementation.
+
+
+Protocol-9 continuation acceptance passes 60 development and 60 production-base-path
+browser cases, with the configured-receiver fixture skipped in each. Actual
+retained/stateless outputs, native physical/series parity and all 15 complete
+artifact comparisons pass. Whole production-build medians remain effectively
+unchanged: HMI 6.14 → 6.11 s, simulation 17.71 → 17.64 s and rename 8.71 → 8.59 s.
+This does not close the few-seconds target. The new lifecycle/transport behavior
+is verified for the four listed operations; other stateless APIs still take text.
