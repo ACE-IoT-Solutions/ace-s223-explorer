@@ -1,0 +1,88 @@
+{
+  "status": "pass",
+  "sourceCommit": "88d68fa0f70ed5ab0672b99446e4a20ae87d4111",
+  "mainMergeCommit": "3ea25138bdae3995fa4a3d535e6f793a47240caf",
+  "sourceTree": "5c3aa685b01913aca0ff5c4a40b4f7361446aa02",
+  "coreRun": 50986363829,
+  "pagesRun": 50986356949,
+  "workerProtocolRevision": 8,
+  "url": "https://ace-iot-solutions.github.io/ace-s223-explorer/",
+  "scope": "This preceding publishing candidate is separate from the protocol-9 follow-up PR. Runtime checks do not certify human learning or all building physics.",
+  "inputSha256": {
+    "Cargo.lock": "15b75fe454ce73424b1a0b0b95ad31e0b6bb404d7849d13e3854a4d324258dda",
+    "web/package-lock.json": "78dd0b41c6c9de4ab98b7e1b8cb590ee1cde7f76efbecff7e053a7318e5fe885",
+    "contracts/engine-protocol.json": "3b1ccc4ac7b6c68086966f0aae4f02cd9bdc1cca32f71967c27588b9421db9b3",
+    ".github/workflows/deploy.yml": "070dd9ebea5ab8a0b7e18dae91b792f982c971544c808b16a319132361806303"
+  },
+  "tools": {
+    "browserModuleRustToolchain": "1.85.0",
+    "wasmPack": "0.15.1",
+    "wasmBindgen": "0.2.130",
+    "ciNode": "22.24.0",
+    "ciNpm": "10.9.9"
+  },
+  "retainedFailures": [
+    {
+      "source": "366be128ddb1a24556423f9fb8c2eb23591a4ab2",
+      "coreRun": 50978996898,
+      "pagesRun": 50980662010,
+      "reason": "Two inspector identity assertions used a five-second wait for native work; exact assertions retained with explicit consistent deadline."
+    },
+    {
+      "source": "6931a2bc936f169c6b4b13911cc8615fc617d414",
+      "coreRun": 50983959700,
+      "pagesRun": 50983951520,
+      "reason": "Restored Rust caches contained old benchmark output directories. Fixed run/attempt-scoped outputs outside Rust target caches; overwrite guards and numeric criteria retained."
+    }
+  ],
+  "capturedAt": "2026-12-22T06:59:25.521690+00:00",
+  "hostedBrowser": {
+    "status": "pass",
+    "passed": 59,
+    "skipped": 1,
+    "failed": 0,
+    "flaky": 0,
+    "durationMs": 446939.104,
+    "startedAt": "2026-12-22T06:51:10.561Z",
+    "reportSha256": "adb4ce0bc17cc154127b4e824432883b6ee47e180e352b67d94c0a78b1d880f1",
+    "skipScope": "The configured-receiver acknowledgement fixture requires its own development-only origin. Submissions in other browser cases are mocked; live result delivery is not validated."
+  },
+  "cleanup": {
+    "planned": [
+      "ace-s223-publish-receipt"
+    ],
+    "primaryRetained": true,
+    "preview": "http://127.0.0.1:4191/",
+    "removed": [
+      "ace-s223-publish-inspector-waits"
+    ]
+  },
+  "evidenceSha256": {
+    "README.md": "d4eb4272bf4e90293d31ad28995b12c0b66cb43b5f2d647b8e22065c5cdb3a47",
+    "benchmark-output-isolation/157402507697-failure.log": "bf56156692dc15aaac977deb7b04eb97be62ed6d778e124e9392dad7ff2c5911",
+    "benchmark-output-isolation/157402507885-failure.log": "062653c7d11815c18068ef32fa6d551ccfaa5b43edce9ddbc548d30f1845bdc4",
+    "benchmark-output-isolation/README.md": "bbf91313a509ee56e95f7c9044f068045141e9678b88be625e2cefd4150c18e5",
+    "benchmark-output-isolation/local-regression.log": "121a8c46dc569fa3abc871d569cfafceb86973dc072049bcc17035cad2deb335",
+    "benchmark-output-isolation/result.json": "d7bd89c2b1811f5a6e7422ac74a07b1ff7cc4229cb7f001907e9a4995fb60e1c",
+    "ci-workflows.json": "2ba91e206d355c0e0007585b6b2715f3ab08871dcbca301ac9a1c1922a56e1bd",
+    "hosted-assets.json": "9ce56b42edc584615fbf375b681b1df64d33f82313e02781601908d390e18f49",
+    "hosted-browser.json": "adb4ce0bc17cc154127b4e824432883b6ee47e180e352b67d94c0a78b1d880f1",
+    "hosted-browser.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hosted-captures/c-learning-portal.png": "fef09a7aa9422e98a8a8ef82028e5aa57a262a5daa5f38a338d197c569f8f66d",
+    "hosted-captures/c-visual-quiz-light-mobile.png": "2f58f7c9c5c6fe5066b071df704dcd2dbaa84a9ee1043c2fe53fe7d9fe931305",
+    "hosted-captures/c-visual-quiz-mobile.png": "c111b0432cc3178aee08cdaaf9a5bbaaa09bd5674df080dde4006cb465deff44",
+    "hosted-captures/learner-review/result-dark.png": "d6aefba45eb11b405c2aac02c01b34a1287bc90cb7aba589934bebb2f45216a8",
+    "hosted-captures/learner-review/result-light.png": "d503de96d04e64bc2ec64623ac85a4a3059618194fd3bf984f55111803f53274",
+    "hosted-captures/learner-review/result.json": "995c2f19fecab7b949df3835ce6c7da2a4c37c8139d42f667397785ca9bd9ca5",
+    "hosted-captures/learner-review/review-mobile.png": "34c57a972af162031ac8e72498d7bb30a9a19ba7a905637b2b3b5563ee60f8bc",
+    "hosted-captures/learner-review/summary.txt": "23cbae26ea104c94116a8d1f3ecc07acfe82d01bededb48e50f237f9b0ff4a1b",
+    "inspector-readiness/README.md": "30cf84559ad066151b114daf81888dc657c845f252d2bbd8d570f2bb935f9bc8",
+    "inspector-readiness/ci-failure-excerpt.log": "f51040dad5f57aefbe2dfb279619e6289dafbf46804898845e71ceb232d38b8f",
+    "inspector-readiness/local-browser.json": "54d5bbf3561ad8704738dd1e99b1d25a79c3bdea7f9730031f34d9b306247185",
+    "inspector-readiness/local-browser.log": "6b2cd76f32153454e54534da3cbe686dfae6305d1b512a49a4212c44050b5f11",
+    "inspector-readiness/result.json": "2d476b0b3c6046a52b664b011774f372914e4309a7c41d30cd4e69f1ae75c134",
+    "local-inspector-captures/shared-cdl-generated-sourc-c5868-rty-and-Function-provenance/generated-source.png": "fe823817aec9518970cf22edc161a78d93211312d2b5aea847982d650a0c2469",
+    "local-inspector-captures/sixth-workspace-a-readable-cc745-ontrol-and-Undo-restores-it/rename-reheat-delete-undo.png": "f7527ccdde8da1243dd9303f71ad89dbbaf176143de0db05b2a78929e1d555c8",
+    "receiver-health.json": "5c9789e28d05335ebe09224237331689299e114710b0e7e3cd02188fbfc7669d"
+  }
+}

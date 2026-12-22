@@ -1,0 +1,568 @@
+{
+  "format": "ace-s223-practice-result-v1",
+  "title": "S223 Explorer practice result",
+  "bankVersion": 11,
+  "sessionId": "bd42c7e1-75f3-4528-aaee-202472da60f0",
+  "startedAt": "2026-12-22T06:52:26.420Z",
+  "completedAt": "2026-12-22T06:52:27.919Z",
+  "score": 14,
+  "total": 15,
+  "percentage": 93.33,
+  "questions": [
+    {
+      "id": "fdd-topology",
+      "revision": 4,
+      "prompt": "An AHU cooling rule needs a coil, airflow path and supply measurement. What should bind those inputs?",
+      "selectedIndex": 3,
+      "selectedAnswer": "A query joining one room’s occupancy and temperature values",
+      "correctIndex": 2,
+      "correctAnswer": "A graph pattern joining topology and property locations",
+      "correct": false,
+      "explanation": "A topology pattern reproducibly selects the intended coil, path and property. Labels alone can match unrelated assets.",
+      "lessons": [
+        {
+          "id": "lesson-8",
+          "title": "Analytics: rules bound to model evidence",
+          "href": "#learn/lesson-8"
+        }
+      ],
+      "sections": [
+        {
+          "id": "lesson-8-rule-patterns",
+          "title": "Analytics: rules bound to model evidence: A rule begins with a matched pattern",
+          "href": "#learn/lesson-8/lesson-8-rule-patterns"
+        }
+      ],
+      "sources": [
+        {
+          "id": "doe-fdd-overview",
+          "title": "DOE EMIS capabilities: automated fault detection",
+          "url": "https://www.energy.gov/cmei/femp/energy-management-information-system-capabilities",
+          "basis": "DOE FEMP primary guidance; AFDD, operating context and rule-based analytics. Tutorial examples are educational applications"
+        },
+        {
+          "id": "pinned-ontology",
+          "title": "Standard 223 model — open223.info publication",
+          "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl",
+          "basis": "Accepted open223.info publication of the Standard 223 model at commit 0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8; pinned file and checksum are recorded in this repository"
+        },
+        {
+          "id": "open223-patterns",
+          "title": "Open223 modeling design patterns",
+          "url": "https://docs.open223.info/design-patterns/",
+          "basis": "Community examples of modeling patterns"
+        }
+      ]
+    },
+    {
+      "id": "semantic-report-separation",
+      "revision": 4,
+      "prompt": "Unrelated RDF yields no findings under a building-model check. What must still be established?",
+      "selectedIndex": 2,
+      "selectedAnswer": "That evaluation completed and the model was applicable",
+      "correctIndex": 2,
+      "correctAnswer": "That evaluation completed and the model was applicable",
+      "correct": true,
+      "explanation": "An empty report is not enough when the submitted graph is outside the relevant profile or evaluation did not finish.",
+      "lessons": [
+        {
+          "id": "lesson-4",
+          "title": "Checking and exchanging the model",
+          "href": "#learn/lesson-4"
+        }
+      ],
+      "sections": [
+        {
+          "id": "lesson-4-shacl-reports",
+          "title": "Checking and exchanging the model: Use findings to repair specific facts",
+          "href": "#learn/lesson-4/lesson-4-shacl-reports"
+        }
+      ],
+      "sources": [
+        {
+          "id": "w3c-shacl",
+          "title": "Shapes Constraint Language (SHACL)",
+          "url": "https://www.w3.org/TR/shacl/",
+          "basis": "W3C Recommendation; validation model"
+        }
+      ]
+    },
+    {
+      "id": "layer-observation-versus-sample-analysis",
+      "revision": 1,
+      "prompt": "Telemetry delivers a new value for an existing Property. What changes without editing the S223 topology?",
+      "selectedIndex": 2,
+      "selectedAnswer": "The HMI reading and time-dependent rule evidence",
+      "correctIndex": 2,
+      "correctAnswer": "The HMI reading and time-dependent rule evidence",
+      "correct": true,
+      "explanation": "Samples change the displayed value and temporal analytics evidence without requiring new equipment identities or connections.",
+      "lessons": [
+        {
+          "id": "lesson-7",
+          "title": "HMI: values at modeled equipment",
+          "href": "#learn/lesson-7"
+        }
+      ],
+      "sections": [
+        {
+          "id": "lesson-7-graphic-identity",
+          "title": "HMI: values at modeled equipment: Read the symbol, interface and source together",
+          "href": "#learn/lesson-7/lesson-7-graphic-identity"
+        }
+      ],
+      "sources": [
+        {
+          "id": "pinned-ontology",
+          "title": "Standard 223 model — open223.info publication",
+          "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl",
+          "basis": "Accepted open223.info publication of the Standard 223 model at commit 0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8; pinned file and checksum are recorded in this repository"
+        }
+      ]
+    },
+    {
+      "id": "shacl-shapes-purpose",
+      "revision": 3,
+      "prompt": "Which description fits SHACL shapes in their graph-validation role?",
+      "selectedIndex": 3,
+      "selectedAnswer": "Constraints applied to RDF graph data",
+      "correctIndex": 3,
+      "correctAnswer": "Constraints applied to RDF graph data",
+      "correct": true,
+      "explanation": "Shapes describe graph constraints; rules derive statements and validation reports record check results. A profile’s selected imports do not themselves constitute the constraint definitions.",
+      "lessons": [
+        {
+          "id": "lesson-4",
+          "title": "Checking and exchanging the model",
+          "href": "#learn/lesson-4"
+        }
+      ],
+      "sections": [
+        {
+          "id": "lesson-4-shacl-reports",
+          "title": "Checking and exchanging the model: Use findings to repair specific facts",
+          "href": "#learn/lesson-4/lesson-4-shacl-reports"
+        }
+      ],
+      "sources": [
+        {
+          "id": "w3c-shacl",
+          "title": "Shapes Constraint Language (SHACL)",
+          "url": "https://www.w3.org/TR/shacl/",
+          "basis": "W3C Recommendation; validation model"
+        }
+      ]
+    },
+    {
+      "id": "layer-missing-observation-applied",
+      "revision": 1,
+      "prompt": "A required Sensor is deleted while its Property remains. Which result distinguishes missing evidence from a fault?",
+      "selectedIndex": 0,
+      "selectedAnswer": "Analytics reports a prerequisite gap; the graph retains the Property",
+      "correctIndex": 0,
+      "correctAnswer": "Analytics reports a prerequisite gap; the graph retains the Property",
+      "correct": true,
+      "explanation": "A missing observation is an evidence prerequisite, not proof that equipment has failed. Inspect each consumer’s requirements.",
+      "lessons": [
+        {
+          "id": "lesson-8",
+          "title": "Analytics: rules bound to model evidence",
+          "href": "#learn/lesson-8"
+        }
+      ],
+      "sections": [
+        {
+          "id": "lesson-8-evaluation-evidence",
+          "title": "Analytics: rules bound to model evidence: Keep conclusions proportional to the evidence",
+          "href": "#learn/lesson-8/lesson-8-evaluation-evidence"
+        }
+      ],
+      "sources": [
+        {
+          "id": "pinned-ontology",
+          "title": "Standard 223 model — open223.info publication",
+          "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl",
+          "basis": "Accepted open223.info publication of the Standard 223 model at commit 0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8; pinned file and checksum are recorded in this repository"
+        }
+      ]
+    },
+    {
+      "id": "enumerated-occupancy",
+      "revision": 2,
+      "prompt": "A point reports occupied or unoccupied. Which value model fits that information?",
+      "selectedIndex": 3,
+      "selectedAnswer": "An EnumerableProperty with an enumeration value",
+      "correctIndex": 3,
+      "correctAnswer": "An EnumerableProperty with an enumeration value",
+      "correct": true,
+      "explanation": "Occupancy is an enumerated state rather than a continuous temperature quantity. Preserve the state vocabulary and resource identity separately.",
+      "lessons": [
+        {
+          "id": "lesson-5",
+          "title": "Points: Properties, observations and actuation",
+          "href": "#learn/lesson-5"
+        }
+      ],
+      "sections": [
+        {
+          "id": "lesson-5-property-kinds",
+          "title": "Points: Properties, observations and actuation: Choose a value model that matches the meaning",
+          "href": "#learn/lesson-5/lesson-5-property-kinds"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s223-enumerations",
+          "title": "S223 EnumerableProperty",
+          "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl#L6473",
+          "basis": "Term definition in the accepted open223.info Standard 223 model publication at the pinned commit"
+        }
+      ]
+    },
+    {
+      "id": "direction-evidence",
+      "revision": 2,
+      "prompt": "Which fact specifies that an interface is expected to receive a medium?",
+      "selectedIndex": 2,
+      "selectedAnswer": "Its InletConnectionPoint class",
+      "correctIndex": 2,
+      "correctAnswer": "Its InletConnectionPoint class",
+      "correct": true,
+      "explanation": "Direction is expressed by the connection-point class. A functional role, medium or measured property does not replace that class.",
+      "lessons": [
+        {
+          "id": "lesson-2",
+          "title": "Things, interfaces and connected paths",
+          "href": "#learn/lesson-2"
+        }
+      ],
+      "sections": [
+        {
+          "id": "lesson-2-interfaces",
+          "title": "Things, interfaces and connected paths: Model the interface, not just the equipment",
+          "href": "#learn/lesson-2/lesson-2-interfaces"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s223-interfaces",
+          "title": "S223 ConnectionPoint and direction classes",
+          "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl#L9072",
+          "basis": "Term definition in the accepted open223.info Standard 223 model publication at the pinned commit"
+        },
+        {
+          "id": "s223-roles",
+          "title": "S223 hasRole and functional roles",
+          "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl#L8745",
+          "basis": "Term definition in the accepted open223.info Standard 223 model publication at the pinned commit"
+        }
+      ]
+    },
+    {
+      "id": "quantifiable-observable-actuatable",
+      "revision": 3,
+      "prompt": "Which statement correctly interprets these two Properties?",
+      "selectedIndex": 0,
+      "selectedAnswer": "Temperature is an observed number; command is an actuation value",
+      "correctIndex": 0,
+      "correctAnswer": "Temperature is an observed number; command is an actuation value",
+      "correct": true,
+      "explanation": "QuantifiableObservableProperty and QuantifiableActuatableProperty distinguish observed and actuation information. Both inherit numeric quantity semantics; QuantifiableProperty alone can describe a static numeric characteristic.",
+      "lessons": [
+        {
+          "id": "lesson-5",
+          "title": "Points: Properties, observations and actuation",
+          "href": "#learn/lesson-5"
+        }
+      ],
+      "sections": [
+        {
+          "id": "lesson-5-property-kinds",
+          "title": "Points: Properties, observations and actuation: Choose a value model that matches the meaning",
+          "href": "#learn/lesson-5/lesson-5-property-kinds"
+        }
+      ],
+      "sources": [
+        {
+          "id": "pinned-ontology",
+          "title": "Standard 223 model — open223.info publication",
+          "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl",
+          "basis": "Accepted open223.info publication of the Standard 223 model at commit 0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8; pinned file and checksum are recorded in this repository"
+        },
+        {
+          "id": "s223-properties",
+          "title": "S223 QuantifiableProperty",
+          "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl#L9246",
+          "basis": "Term definition in the accepted open223.info Standard 223 model publication at the pinned commit"
+        }
+      ]
+    },
+    {
+      "id": "semantic-ecosystem-bacnet",
+      "revision": 3,
+      "prompt": "A BACnet object address is known, but its measured location is unclear. Which additional model evidence resolves that location?",
+      "selectedIndex": 2,
+      "selectedAnswer": "An observation-location link to the intended interface",
+      "correctIndex": 2,
+      "correctAnswer": "An observation-location link to the intended interface",
+      "correct": true,
+      "explanation": "The observation-location relationship identifies the physical interface being measured. Units describe the value, the protocol reference locates its source, and timestamps/quality describe samples; those facts do not identify the measurement location.",
+      "lessons": [
+        {
+          "id": "lesson-1",
+          "title": "One model, many uses",
+          "href": "#learn/lesson-1"
+        }
+      ],
+      "sections": [
+        {
+          "id": "lesson-1-semantic-ecosystem",
+          "title": "One model, many uses: How the neighboring technologies fit",
+          "href": "#learn/lesson-1/lesson-1-semantic-ecosystem"
+        }
+      ],
+      "sources": [
+        {
+          "id": "bacnet",
+          "title": "BACnet standard and committee",
+          "url": "https://bacnet.org/about-bacnet-standard/",
+          "basis": "Primary communications-standard context; external-reference vocabulary is checked in the pinned S223 model"
+        },
+        {
+          "id": "pinned-ontology",
+          "title": "Standard 223 model — open223.info publication",
+          "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl",
+          "basis": "Accepted open223.info publication of the Standard 223 model at commit 0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8; pinned file and checksum are recorded in this repository"
+        }
+      ]
+    },
+    {
+      "id": "generated-control-recognition",
+      "revision": 3,
+      "prompt": "What should select a supported generated control configuration?",
+      "selectedIndex": 3,
+      "selectedAnswer": "Equipment, required points and connected served relationships",
+      "correctIndex": 3,
+      "correctAnswer": "Equipment, required points and connected served relationships",
+      "correct": true,
+      "explanation": "The recogniser uses S223 equipment structure and point context. Design settings parameterise a supported sequence and may already be supplied by model Properties or an example. Authored blocks remain available for other configurations.",
+      "lessons": [
+        {
+          "id": "lesson-9",
+          "title": "Control: generate from equipment and points",
+          "href": "#learn/lesson-9"
+        }
+      ],
+      "sections": [
+        {
+          "id": "lesson-9-generated-sequences",
+          "title": "Control: generate from equipment and points: Recognise equipment, bind points, then review design settings",
+          "href": "#learn/lesson-9/lesson-9-generated-sequences"
+        }
+      ],
+      "sources": [
+        {
+          "id": "pinned-ontology",
+          "title": "Standard 223 model — open223.info publication",
+          "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl",
+          "basis": "Accepted open223.info publication of the Standard 223 model at commit 0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8; pinned file and checksum are recorded in this repository"
+        },
+        {
+          "id": "buildings-g36",
+          "title": "Buildings 15.0.0 open Guideline 36 CDL sources",
+          "url": "https://github.com/lbl-srg/modelica-buildings/tree/d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7/Buildings/Controls/OBC/ASHRAE/G36",
+          "basis": "Buildings15.0.0 at d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7; reheat Controller explicitly cites Guideline36 May2020 section5.6, while selected AHU classes use the general Guideline36 designation. Exact imported classes, licence and executable reference comparisons are recorded with the sequence library"
+        }
+      ]
+    },
+    {
+      "id": "layer-thermal-input-applied",
+      "revision": 1,
+      "prompt": "Measured wall mass is added as simulation context for existing spaces. Which result preserves additive modeling?",
+      "selectedIndex": 3,
+      "selectedAnswer": "Bind the thermal states to the existing space identities",
+      "correctIndex": 3,
+      "correctAnswer": "Bind the thermal states to the existing space identities",
+      "correct": true,
+      "explanation": "Thermal context supplies explicit physical parameters while preserving the space identities used by other consumers.",
+      "lessons": [
+        {
+          "id": "lesson-10",
+          "title": "Simulation: review physical inputs",
+          "href": "#learn/lesson-10"
+        }
+      ],
+      "sections": [
+        {
+          "id": "lesson-10-model-boundaries",
+          "title": "Simulation: review physical inputs: Declare the question and the boundaries",
+          "href": "#learn/lesson-10/lesson-10-model-boundaries"
+        }
+      ],
+      "sources": [
+        {
+          "id": "portal-model-basis",
+          "title": "Explorer validation and reference-model basis",
+          "url": "./model-basis.html",
+          "basis": "Application implementation and declared assumptions; distinguishes report policy, physical boundaries and coil equations from standard requirements"
+        },
+        {
+          "id": "pinned-ontology",
+          "title": "Standard 223 model — open223.info publication",
+          "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl",
+          "basis": "Accepted open223.info publication of the Standard 223 model at commit 0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8; pinned file and checksum are recorded in this repository"
+        }
+      ]
+    },
+    {
+      "id": "trig-named-graph-exchange",
+      "revision": 1,
+      "prompt": "A dataset separates standards facts and application metadata into named graphs. Which format can preserve that structure?",
+      "selectedIndex": 3,
+      "selectedAnswer": "TriG dataset syntax",
+      "correctIndex": 3,
+      "correctAnswer": "TriG dataset syntax",
+      "correct": true,
+      "explanation": "TriG represents RDF datasets including named graphs. A default-graph-only Turtle serialization does not preserve every graph name and its statements.",
+      "lessons": [
+        {
+          "id": "lesson-4",
+          "title": "Checking and exchanging the model",
+          "href": "#learn/lesson-4"
+        }
+      ],
+      "sections": [
+        {
+          "id": "lesson-4-model-exchange",
+          "title": "Checking and exchanging the model: Exchange graphs while retaining their meaning",
+          "href": "#learn/lesson-4/lesson-4-model-exchange"
+        }
+      ],
+      "sources": [
+        {
+          "id": "w3c-rdf",
+          "title": "RDF 1.1 Concepts and Abstract Syntax",
+          "url": "https://www.w3.org/TR/rdf11-concepts/",
+          "basis": "W3C Recommendation; RDF graph and term concepts"
+        }
+      ]
+    },
+    {
+      "id": "shared-property-five-uses",
+      "revision": 2,
+      "prompt": "Which fact lets the running model’s supply-temperature value be reused across the HMI, control, APAR and Brick views?",
+      "selectedIndex": 1,
+      "selectedAnswer": "A shared Property identity with its exact observation context",
+      "correctIndex": 1,
+      "correctAnswer": "A shared Property identity with its exact observation context",
+      "correct": true,
+      "explanation": "The consumers trace the same Property IRI and modeled observation context. The label can change while that identity remains stable.",
+      "lessons": [
+        {
+          "id": "lesson-1",
+          "title": "One model, many uses",
+          "href": "#learn/lesson-1"
+        }
+      ],
+      "sections": [
+        {
+          "id": "lesson-1-standard-status",
+          "title": "One model, many uses: What Standard 223 describes",
+          "href": "#learn/lesson-1/lesson-1-standard-status"
+        }
+      ],
+      "sources": [
+        {
+          "id": "pinned-ontology",
+          "title": "Standard 223 model — open223.info publication",
+          "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl",
+          "basis": "Accepted open223.info publication of the Standard 223 model at commit 0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8; pinned file and checksum are recorded in this repository"
+        },
+        {
+          "id": "portal-model-basis",
+          "title": "Explorer validation and reference-model basis",
+          "url": "./model-basis.html",
+          "basis": "Application implementation and declared assumptions; distinguishes report policy, physical boundaries and coil equations from standard requirements"
+        }
+      ]
+    },
+    {
+      "id": "same-property-label-change",
+      "revision": 3,
+      "prompt": "A Property label changes and its IRI stays fixed. What should the layer comparison show?",
+      "selectedIndex": 2,
+      "selectedAnswer": "Updated display wording attached to the original Property IRI",
+      "correctIndex": 2,
+      "correctAnswer": "Updated display wording attached to the original Property IRI",
+      "correct": true,
+      "explanation": "Labels support reading, while the Property identity connects its uses. The actual layer experiment changes one label triple and regenerates outputs for that same IRI.",
+      "lessons": [
+        {
+          "id": "lesson-9",
+          "title": "Control: generate from equipment and points",
+          "href": "#learn/lesson-9"
+        }
+      ],
+      "sections": [
+        {
+          "id": "lesson-9-change-one-triple",
+          "title": "Control: generate from equipment and points: Change one triple, watch the layers",
+          "href": "#learn/lesson-9/lesson-9-change-one-triple"
+        }
+      ],
+      "sources": [
+        {
+          "id": "pinned-ontology",
+          "title": "Standard 223 model — open223.info publication",
+          "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl",
+          "basis": "Accepted open223.info publication of the Standard 223 model at commit 0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8; pinned file and checksum are recorded in this repository"
+        },
+        {
+          "id": "portal-model-basis",
+          "title": "Explorer validation and reference-model basis",
+          "url": "./model-basis.html",
+          "basis": "Application implementation and declared assumptions; distinguishes report policy, physical boundaries and coil equations from standard requirements"
+        }
+      ]
+    },
+    {
+      "id": "inference-and-source-graph",
+      "revision": 4,
+      "prompt": "Why keep authored and inferred statements distinguishable?",
+      "selectedIndex": 2,
+      "selectedAnswer": "To trace what the author supplied and what rules concluded",
+      "correctIndex": 2,
+      "correctAnswer": "To trace what the author supplied and what rules concluded",
+      "correct": true,
+      "explanation": "Separating statement provenance makes the reasoning path inspectable. Inference does not create new field measurements.",
+      "lessons": [
+        {
+          "id": "lesson-2",
+          "title": "Things, interfaces and connected paths",
+          "href": "#learn/lesson-2"
+        }
+      ],
+      "sections": [
+        {
+          "id": "lesson-2-asserted-inferred",
+          "title": "Things, interfaces and connected paths: Read a connection from several perspectives",
+          "href": "#learn/lesson-2/lesson-2-asserted-inferred"
+        }
+      ],
+      "sources": [
+        {
+          "id": "open223-inference",
+          "title": "Open223 model inference",
+          "url": "https://docs.open223.info/model-inference/",
+          "basis": "Community walkthrough of SHACL rules and inference"
+        },
+        {
+          "id": "w3c-rdf",
+          "title": "RDF 1.1 Concepts and Abstract Syntax",
+          "url": "https://www.w3.org/TR/rdf11-concepts/",
+          "basis": "W3C Recommendation; RDF graph and term concepts"
+        }
+      ]
+    }
+  ]
+}
