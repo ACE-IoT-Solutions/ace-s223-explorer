@@ -1,5 +1,5 @@
 import type {Lab} from './content';
-const layerHref=(layer:string)=>`#workspace/example/apar-instrumented-ahu?layer=${layer}`;
+const layerHref=(layer:string)=>`#workspace/example/guideline36-two-zone?layer=${layer}`;
 export const layerLabs:Lab[]=[
  {id:'lab-move-supply-observation',title:'Move one observation and inspect its five uses',summary:'Change the supply-temperature observation location and compare layer coverage.',objective:'Explain why the exact observed interface matters to several consumers of one Property.',lessonIds:['lesson-5','lesson-7','lesson-8'],resources:[{label:'Open the running model and HMI',href:layerHref('hmi')}],steps:[
   'Open the running instrumented AHU. Select its Supply air temperature sensor and record the AHU supply-outlet observation location.',

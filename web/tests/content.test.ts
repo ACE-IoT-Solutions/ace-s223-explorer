@@ -142,7 +142,7 @@ test('guided lab resources resolve to packaged assets or supported model routes'
     assert.ok(resource.label.trim());
     if (resource.href.startsWith('#editor/example/')) assert.ok(routes.has(resource.href.split('/')[2]));
     else if(resource.href.startsWith('#workspace/example/')) { const [example,query]=resource.href.slice('#workspace/example/'.length).split('?'); assert.ok(routes.has(example!)); assert.ok(['hmi','brick','analytics','simulation','control','rdf'].includes(new URLSearchParams(query).get('layer')??'')); }
-    else if (resource.href.startsWith('#')) assert.equal(resource.href, '#workspace/published/open223-vav?layer=rdf');
+    else if (resource.href.startsWith('#')) {const [path,query]=resource.href.split('?');assert.equal(path,'#workspace/published/open223-vav');const params=new URLSearchParams(query);assert.equal(params.get('layer'),'rdf');assert.match(params.get('return')??'',/^learn\/lab\/lab-[\w-]+\/step-1$/);}
     else {
       assert.ok(!resource.href.startsWith('/') && !resource.href.split('/').includes('..'));
       const file = new URL(`../public/${resource.href}`, import.meta.url);

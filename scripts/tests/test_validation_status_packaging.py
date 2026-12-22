@@ -89,4 +89,32 @@ class ValidationStatusTests(unittest.TestCase):
    return value
   with patch.object(package,'load',side_effect=changed):
    with self.assertRaisesRegex(ValueError,'Coupled thermal receipts'):package.package()
+
+class PedagogyScopeTests(unittest.TestCase):
+ def test_functional_receipts_cannot_claim_human_learning_validation(self):
+  load=package.load
+  def changed(path):
+   value=load(path)
+   if path.endswith('/acceptance.json'):value['humanLearningValidated']=True
+   return value
+  with patch.object(package,'load',side_effect=changed):
+   with self.assertRaisesRegex(ValueError,'Pedagogy scope'):package.package()
+ def test_pending_browser_work_cannot_be_promoted_to_pass(self):
+  load=package.load
+  def changed(path):
+   value=load(path)
+   if path.endswith('/acceptance.json'):
+    value['status']='pass';value['browser']['development']['status']='pending'
+   return value
+  with patch.object(package,'load',side_effect=changed):
+   with self.assertRaisesRegex(ValueError,'browser acceptance'):package.package()
+ def test_functional_receipts_cannot_recertify_independent_physics(self):
+  load=package.load
+  def changed(path):
+   value=load(path)
+   if path.endswith('/acceptance.json'):value['independentPhysicalValidation']=True
+   return value
+  with patch.object(package,'load',side_effect=changed):
+   with self.assertRaisesRegex(ValueError,'Pedagogy scope'):package.package()
+
 if __name__=='__main__':unittest.main()

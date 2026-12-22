@@ -14,13 +14,13 @@ test('the observation experiment replaces exactly one relationship and preserves
  assert.throws(()=>moveLessonObservation(updated),/exactly one/);
 });
 
-test('the course names its two example roles and current lab workflows',()=>{
+test('the course follows one model and exposes current lab workflows',()=>{
  const first=lessons.find(lesson=>lesson.id==='lesson-1')!.sections.flatMap(section=>section.body).join(' ');
- assert.match(first,/Two named examples/);assert.match(first,/authored PI/);
+ assert.match(first,/two-zone system/);assert.doesNotMatch(first,/Two named examples/);
  const labSteps=labs.flatMap(lab=>lab.steps).join(' ');
  assert.doesNotMatch(labSteps,/\*\*Generated\*\*|APAR point series JSON|APAR parameters JSON|Mapped building view|Pinned ontology profile|k real/);
  const control=lessons.find(lesson=>lesson.id==='lesson-9')!;
- assert.match(control.sections.find(section=>section.id==='lesson-9-control-execution')!.body.join(' '),/cooling-pi-enable/);
+ assert.match(control.sections.find(section=>section.id==='lesson-9-control-execution')!.body.join(' '),/generated control/);
  assert.match(control.sections.find(section=>section.id==='lesson-9-generated-sequences')!.body.join(' '),/5\.16\.1/);
  assert.match(lessons.find(lesson=>lesson.id==='lesson-8')!.sections.flatMap(section=>section.body).join(' '),/Addendum p/);
 });

@@ -44,6 +44,7 @@ test('malformed or unrelated JSON leaves thermal context unapplied',async({page}
  }
 });
 test('worked thermal example loads matching settings and produces sourced coupled results',async({page})=>{
+ page.once('dialog',dialog=>{expect(dialog.type()).toBe('confirm');void dialog.accept()});
  await page.getByRole('link',{name:'Open worked thermal example',exact:true}).click();
  await expect(page.getByRole('spinbutton',{name:'Duration (s)',exact:true})).toHaveValue('7200');
  await expect(page.getByRole('spinbutton',{name:'Time step (s)',exact:true})).toHaveValue('60');

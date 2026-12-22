@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 DEST=ROOT/'web/public/validation'
 SOURCES={
+ 'pedagogy.json':'verification/pedagogy-review-2026-12-20/acceptance.json',
  'thermal-coupling.json':'verification/thermal-coupling-2026-12-15/result.json',
  'thermal-coupling-wasm.json':'verification/thermal-coupling-2026-12-15/wasm-parity.json',
  'thermal-envelope.json':'verification/thermal-envelope-2026-12-15/result.json',
@@ -63,6 +64,10 @@ def package():
   for dt,run in case['cadences'].items():
    if any(not math.isfinite(value) for value in run.values()) or run['samples']!=121 or run['comparisons']!=363 or run['maximumEnergyResidualJ']>=0.001 or (int(dt)<=15 and run['maximumTemperatureErrorK']>=(0.01 if dt=='1' else 0.1)):raise ValueError('Coupled thermal acceptance failed')
  status['coupledThermal']={'cases':len(coupled['cases']),'runtimeComparisons':len(coupled_wasm['checks']),'maximumError15sK':max(c['cadences']['15']['maximumTemperatureErrorK'] for c in coupled['cases'].values()),'maximumError1sK':max(c['cadences']['1']['maximumTemperatureErrorK'] for c in coupled['cases'].values()),'capturedOn':'2026-12-15'}
+ pedagogy=data['pedagogy.json']
+ if pedagogy['status'] not in ['pending','pass'] or pedagogy['humanLearningValidated'] or pedagogy['independentPhysicalValidation'] or pedagogy['publishedVerification'] or pedagogy['scope']!='local-functional-learning-workflows':raise ValueError('Pedagogy scope requires review')
+ if pedagogy['status']=='pass' and (any(row['status']!='pass' or row['passed']<1 for row in pedagogy['browser'].values()) or pedagogy['browser']['productionBasePath']['basePath']!='/ace-s223-explorer/'):raise ValueError('Pedagogy browser acceptance is incomplete')
+ status['pedagogy']={key:pedagogy[key] for key in ['status','capturedOn','runningExample','browser']}
  output={key:(ROOT/source).read_bytes() for key,source in SOURCES.items()};output['status.json']=encode(status)
  manifest={'scope':'Selected captured summary receipts, not a new validation run or certification of the currently served module. Original full captures remain in the repository.','files':[{'path':name,'source':SOURCES.get(name,'data/validation-review.json + captured receipts'),'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)} for name,raw in sorted(output.items())]}
  output['manifest.json']=encode(manifest)

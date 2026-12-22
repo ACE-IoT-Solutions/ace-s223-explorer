@@ -1,0 +1,47 @@
+{
+  "scope": "Post-packaging local Validation-page check; no human, physical or hosted acceptance",
+  "rawReportSha256": "b0eacb142298074edf6ab7adbd8029eda51aa85979d7c375edcac72e18f2aec3",
+  "stats": {
+    "startTime": "2026-12-21T03:32:38.406Z",
+    "duration": 2860.262,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "cases": [
+    {
+      "file": "validation-status.spec.ts",
+      "title": "final portal page distinguishes native checks, external references and unvalidated scope",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1239
+        }
+      ]
+    },
+    {
+      "file": "validation-status.spec.ts",
+      "title": "validation page follows ACE themes and fits narrow screens",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 900
+        }
+      ]
+    },
+    {
+      "file": "validation-status.spec.ts",
+      "title": "missing validation evidence does not render successful check cards",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 350
+        }
+      ]
+    }
+  ]
+}

@@ -54,3 +54,18 @@ visible source/units/format explanation, truthful IFC/gbXML conversion limits,
 worked JSON/model downloads, light/dark mobile accessibility, preview-before-apply,
 malformed-file rejection, sidecar export, unchanged authored S223 and the worked
 example's actual coupled run with visible parameter provenance.
+
+The pedagogy review suite (`pedagogy-review.spec.ts`) opens the shared two-zone
+Property from a lesson, returns to that lesson, keeps worked answers hidden until
+requested, checks persistent change badges on unopened uses after a rename,
+compares both the observation and actual PI-response experiments, protects saved
+work when an example replacement is cancelled, and keeps both workspace panes at
+1024 pixels. It runs the native WASM worker rather than substituting layer results.
+The same selected checks run under `/ace-s223-explorer/` for production path
+acceptance. These are functional checks, not evidence of human learning outcomes
+or a completed practitioner walkthrough of every lab.
+
+Set `S223_ACCEPTANCE_REPORT=../target/<capture>.json` with the local configuration
+to retain a machine-readable report alongside terminal progress. Only the current
+preview on 4191 is used; restart that preview in place when switching between
+development and the production build.

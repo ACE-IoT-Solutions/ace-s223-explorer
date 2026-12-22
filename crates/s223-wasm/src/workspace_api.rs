@@ -11,6 +11,7 @@ const ALL: &[&str] = &[
     "guideline36",
     "rdf",
 ];
+#[derive(Clone)]
 struct Current {
     dataset: String,
     hints: String,
@@ -163,6 +164,41 @@ pub fn generate_workspace_layer(dataset: &str, layer: &str, hints_json: &str) ->
 #[wasm_bindgen]
 pub fn generate_workspace_layers(dataset: &str, hints_json: &str) -> String {
     generate_workspace_layer(dataset, "all", hints_json)
+}
+/// Return complete consumer manifests and lineage without transporting diagrams or code.
+/// Callers defer this background work until editing is idle. Native projections are
+/// reused through their existing caches; detailed views remain demand-driven.
+/// This operation never runs a simulation or marks an unopened view as requested.
+#[wasm_bindgen]
+pub fn workspace_manifests(dataset: &str) -> String {
+    let retained = CURRENT.with(|cache| cache.borrow().clone());
+    let summary = generate(dataset, "", "all");
+    CURRENT.with(|cache| *cache.borrow_mut() = retained);
+    match summary {
+        Ok(mut output) => {
+            use std::hash::{Hash, Hasher};
+            let fingerprint = |value: serde_json::Value| {
+                let mut hash = std::collections::hash_map::DefaultHasher::new();
+                value.to_string().hash(&mut hash);
+                format!("{:016x}", hash.finish())
+            };
+            let projection = crate::graph_api::prepare(dataset)
+                .ok()
+                .and_then(|(graph, _)| pid_model::project_graph(&graph, None).ok());
+            let fingerprints = serde_json::json!({
+                "hmi": fingerprint(serde_json::json!(output.scene)),
+                "brick": fingerprint(serde_json::json!(output.brick)),
+                "analytics": fingerprint(serde_json::json!(output.fdd)),
+                "simulation": fingerprint(serde_json::json!(projection.map(|p|p.document))),
+                "control": fingerprint(serde_json::json!(output.cdl)),
+            });
+            for layer in &mut output.layers {
+                layer.implementation.clear();
+            }
+            serde_json::json!({"layers":output.layers,"lineage":output.lineage,"diagnostics":output.diagnostics,"fingerprints":fingerprints}).to_string()
+        }
+        Err(output) => output,
+    }
 }
 /// Full baseline comparisons are an explicit request, even after partial generation.
 #[wasm_bindgen]

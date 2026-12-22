@@ -1,0 +1,256 @@
+{
+  "scope": "Unscored reference questions retained with their historical identities and revisions.",
+  "questions": [
+    {
+      "id": "standard-status-edition",
+      "revision": 4,
+      "prompt": "What is the stated scope of published ANSI/ASHRAE Standard 223-2026 in this course?",
+      "choices": [
+        "Communications services for automation-device object transport",
+        "Executable operations and connectors of a control language",
+        "Tag-based data formats and telemetry exchange APIs",
+        "Semantic context for building-system data and relationships"
+      ],
+      "correctIndex": 3,
+      "explanation": "ANSI/ASHRAE Standard 223-2026 describes semantic building-system context and relationships. ASHRAE’s December 4, 2026 publication notice establishes the published designation. The pinned ontology revision is recorded separately from that standard edition.",
+      "sourceIds": [
+        "ashrae-223-publication",
+        "ashrae-223",
+        "pinned-ontology"
+      ],
+      "lessonIds": [
+        "lesson-1"
+      ],
+      "sectionIds": [
+        "lesson-1-standard-status"
+      ],
+      "topic": "foundations",
+      "difficulty": "analysis"
+    },
+    {
+      "id": "semantic-ecosystem-haystack",
+      "revision": 3,
+      "prompt": "Which description fits Project Haystack in the lesson?",
+      "choices": [
+        "A device-object communications protocol and service model",
+        "A constraint language for inferred-graph validation",
+        "A real-estate ontology for architectural space relationships",
+        "An ontology plus data types, formats and APIs"
+      ],
+      "correctIndex": 3,
+      "explanation": "Haystack supplies ontology terms alongside a broader data exchange stack. It is not simply a transport protocol or drawing format.",
+      "sourceIds": [
+        "haystack"
+      ],
+      "lessonIds": [
+        "lesson-1"
+      ],
+      "sectionIds": [
+        "lesson-1-semantic-ecosystem"
+      ],
+      "topic": "foundations",
+      "difficulty": "foundation"
+    },
+    {
+      "id": "connection-point-medium",
+      "revision": 1,
+      "prompt": "Which relation states that an S223 ConnectionPoint carries Fluid-Air?",
+      "choices": [
+        "hasRole",
+        "ofMedium",
+        "hasDomain",
+        "hasMedium"
+      ],
+      "correctIndex": 3,
+      "explanation": "hasMedium associates a ConnectionPoint or Connection with its conveyed medium. ofMedium qualifies a Property; hasDomain and hasRole describe different contexts.",
+      "sourceIds": [
+        "s223-interfaces",
+        "s223-media"
+      ],
+      "lessonIds": [
+        "lesson-2"
+      ],
+      "sectionIds": [
+        "lesson-2-medium-paths"
+      ],
+      "topic": "interfaces",
+      "difficulty": "foundation"
+    },
+    {
+      "id": "cnx-inference-purpose",
+      "revision": 3,
+      "prompt": "Which additional inverse triple is supported by this asserted connection fact?",
+      "choices": [
+        "ex:inlet s223:connectsAt ex:duct .",
+        "ex:duct s223:connectsThrough ex:inlet .",
+        "ex:inlet s223:connectedThrough ex:duct .",
+        "ex:inlet s223:connectsThrough ex:duct ."
+      ],
+      "correctIndex": 3,
+      "explanation": "connectsThrough is the inverse perspective from a ConnectionPoint to its Connection. connectedThrough instead relates a Connectable to a conveying Connection.",
+      "sourceIds": [
+        "s223-path-relations"
+      ],
+      "lessonIds": [
+        "lesson-2"
+      ],
+      "sectionIds": [
+        "lesson-2-asserted-inferred"
+      ],
+      "topic": "interfaces",
+      "difficulty": "analysis",
+      "turtle": "@prefix ex: <urn:lesson:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\nex:duct a s223:Duct ; s223:connectsAt ex:inlet .\nex:inlet a s223:InletConnectionPoint ."
+    },
+    {
+      "id": "zone-label-class",
+      "revision": 2,
+      "prompt": "The reference resource labeled Office zone is typed PhysicalSpace. How should its modeled meaning be read?",
+      "choices": [
+        "Use the declared class, not the word zone in its label",
+        "Treat the label as overriding the declared RDF class",
+        "Classify the resource as Zone from its display label",
+        "Replace the PhysicalSpace IRI with its enclosed DomainSpace"
+      ],
+      "correctIndex": 0,
+      "explanation": "Labels are human-readable text. The declared RDF class and relations establish whether the resource is a PhysicalSpace, Zone or another concept.",
+      "sourceIds": [
+        "w3c-rdf",
+        "s223-zone"
+      ],
+      "lessonIds": [
+        "lesson-3"
+      ],
+      "sectionIds": [
+        "lesson-3-space-zone"
+      ],
+      "topic": "organization",
+      "difficulty": "analysis"
+    },
+    {
+      "id": "differential-sensor-reference",
+      "revision": 3,
+      "prompt": "Which addition is required on pressureDifference by the pinned Sensor reference-location constraint?",
+      "choices": [
+        "ex:pressureDifference qudt:isDeltaQuantity false .",
+        "ex:pressureDifference s223:hasReferenceLocation ex:inlet .",
+        "ex:pressureDifference s223:hasAspect s223:Aspect-Setpoint .",
+        "ex:pressureDifference qudt:isDeltaQuantity true ."
+      ],
+      "correctIndex": 3,
+      "explanation": "For this explicitly quantified observed Property, the pinned Sensor constraint requires qudt:isDeltaQuantity true when hasReferenceLocation is given. This includes differential pressure, even when its unit conversion does not need a temperature-style offset.",
+      "sourceIds": [
+        "pinned-ontology"
+      ],
+      "lessonIds": [
+        "lesson-5"
+      ],
+      "sectionIds": [
+        "lesson-5-observation-location"
+      ],
+      "topic": "properties",
+      "difficulty": "analysis",
+      "turtle": "@prefix ex: <urn:lesson:> .\n@prefix s223: <http://data.ashrae.org/standard223#> .\nex:sensor a s223:Sensor ; s223:observes ex:pressureDifference ;\n  s223:hasObservationLocation ex:outlet ;\n  s223:hasReferenceLocation ex:inlet .\nex:pressureDifference a s223:QuantifiableObservableProperty .\n@prefix qudt: <http://qudt.org/schema/qudt/> ."
+    },
+    {
+      "id": "brick-space-deprecation",
+      "revision": 3,
+      "prompt": "A model uses Brick Space and Brick HVAC_Zone under the pinned Brick 1.5 file. Which review is accurate?",
+      "choices": [
+        "Introduced as new nondeprecated classes in 1.5.0",
+        "Deprecated since 1.4.0, with REC replacements",
+        "Deprecated as a consequence of importing S223",
+        "Replaced by S223 DomainSpace and Zone in the 1.5 class hierarchy"
+      ],
+      "correctIndex": 1,
+      "explanation": "The pinned Brick file marks both deprecated since 1.4.0 and recommends REC replacements. A replacement still needs an intentional mapping.",
+      "sourceIds": [
+        "brick-pinned",
+        "rec-model"
+      ],
+      "lessonIds": [
+        "lesson-6"
+      ],
+      "sectionIds": [
+        "lesson-6-brick-alignment"
+      ],
+      "topic": "brick",
+      "difficulty": "analysis"
+    },
+    {
+      "id": "brick-aggregate-flow-export",
+      "revision": 2,
+      "prompt": "Which flow scale does the portal’s default Brick Turtle assert?",
+      "choices": [
+        "Aggregate equipment flow, with internal paths retained separately",
+        "Direct internal equipment adjacency as the same relationship set",
+        "Equipment composition lifted into downstream service relationships",
+        "Measurement ownership interpreted as a material-flow relationship"
+      ],
+      "correctIndex": 0,
+      "explanation": "The default relationships and Turtle assert aggregate feeds. Internal equipment adjacency remains available separately in leafFlows, with medium and source evidence.",
+      "sourceIds": [
+        "portal-model-basis",
+        "brick-relationships"
+      ],
+      "lessonIds": [
+        "lesson-6"
+      ],
+      "sectionIds": [
+        "lesson-6-container-views",
+        "lesson-6-points-feeds"
+      ],
+      "topic": "brick",
+      "difficulty": "analysis"
+    },
+    {
+      "id": "fdd-apar-mixed-high",
+      "revision": 1,
+      "prompt": "What condition does APAR rule27 test in the taught NIST rule set?",
+      "choices": [
+        "Mixed air exceeds both inlet temperatures plus tolerance",
+        "Supply air exceeds its setpoint plus temperature tolerance",
+        "Mixed air falls below both inlet temperatures minus tolerance",
+        "Outdoor air is below economizer changeover minus tolerance"
+      ],
+      "correctIndex": 0,
+      "explanation": "TN1924 Table2 rule27 is Tma > max(Tra,Toa) + epsilonT. It compares mixed-air temperature with the warmer inlet and a temperature-difference tolerance; applicability and persistence are checked separately.",
+      "sourceIds": [
+        "nist-apar-rules"
+      ],
+      "lessonIds": [
+        "lesson-8"
+      ],
+      "sectionIds": [
+        "lesson-8-rule-patterns"
+      ],
+      "topic": "fdd",
+      "difficulty": "applied"
+    },
+    {
+      "id": "cxf-exchange",
+      "revision": 1,
+      "prompt": "What is CXF in the course vocabulary?",
+      "choices": [
+        "A control execution runtime",
+        "A physical topology graph syntax",
+        "A BACnet messaging protocol",
+        "A JSON-LD control exchange representation"
+      ],
+      "correctIndex": 3,
+      "explanation": "CXF is the Control eXchange Format, an exchange representation. Exporting it does not mean the sequence is running.",
+      "sourceIds": [
+        "cdl-vocabulary",
+        "obc-cdl",
+        "cdl"
+      ],
+      "lessonIds": [
+        "lesson-9"
+      ],
+      "sectionIds": [
+        "lesson-9-cdl-cxf"
+      ],
+      "topic": "controls",
+      "difficulty": "foundation"
+    }
+  ]
+}

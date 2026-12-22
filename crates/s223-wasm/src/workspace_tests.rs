@@ -147,3 +147,56 @@ fn reverse_navigation_matches_full_generation_for_distinct_topologies_and_failur
         assert_eq!(accumulated[key], full[key], "unsupported Function: {key}");
     }
 }
+
+#[test]
+fn manifest_summaries_cover_unopened_views_without_shipping_rendered_artifacts() {
+    let mut project =
+        pid_model::parse(include_str!("../../../examples/apar-instrumented-ahu.json")).unwrap();
+    let dataset = pid_model::compile(&project).unwrap().to_trig().unwrap();
+    generate_workspace_layer(&dataset, "hmi", "");
+    let before: Value = serde_json::from_str(&workspace_manifests(&dataset)).unwrap();
+    assert!(before.get("svg").is_none() && before.get("cdl").is_none());
+    assert!(before["layers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|l| l["pending"] == false));
+    let active: Value =
+        serde_json::from_str(&generate_workspace_layer(&dataset, "hmi", "")).unwrap();
+    assert!(
+        active["layers"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|l| l["id"] == "control" && l["pending"] == true),
+        "summary must not force unopened views into foreground exports"
+    );
+    let repeat: Value = serde_json::from_str(&workspace_manifests(&dataset)).unwrap();
+    assert_eq!(before["fingerprints"], repeat["fingerprints"]);
+    let function = project
+        .function_blocks
+        .iter_mut()
+        .find(|f| f.class_iri.ends_with(".PID"))
+        .unwrap();
+    function
+        .parameters
+        .as_mut()
+        .unwrap()
+        .insert("k".into(), s223_model::ControlValue::Real(0.123));
+    let changed = pid_model::compile(&project).unwrap().to_trig().unwrap();
+    let after: Value = serde_json::from_str(&workspace_manifests(&changed)).unwrap();
+    assert_ne!(
+        before["fingerprints"]["control"],
+        after["fingerprints"]["control"]
+    );
+    assert_ne!(
+        before["fingerprints"]["simulation"],
+        after["fingerprints"]["simulation"]
+    );
+    for id in ["hmi", "brick", "analytics"] {
+        assert_eq!(
+            before["fingerprints"][id], after["fingerprints"][id],
+            "{id}"
+        );
+    }
+}

@@ -57,6 +57,7 @@ export const graphValidation = ref<CompileResult | null>(null);
 export const graphValidationState = ref('Not validated');
 export const importDiagnostics = ref<Diagnostic[]>([]);
 export const modelRevision = ref(0);
+export const projectNeedsPreserving=ref(false);
 /** Advances only when Rust has not established geometry-only equivalence. */
 export const executionRevision = ref(0);
 type HistoryEntry={document:ProjectDocument;presentationOnly:boolean};
@@ -98,6 +99,7 @@ export function updateProject(next: ProjectDocument,presentationOnly=false) {
   presentationOnly=presentationOnly&&!replacing&&!readOnlyMode.value;
   past.value = [...past.value.slice(-49), {document:clone(project.value),presentationOnly}];
   future.value = [];
+  projectNeedsPreserving.value=true;
   project.value = clone(next);
   compileResult.value = null;
   exitReadOnlyGraph();
@@ -166,7 +168,7 @@ export async function importProject(text: string,intent=beginProjectReplacement(
     if(!isProjectReplacementCurrent(intent))return false;
     if (!migrated.document) { diagnostics.value = migrated.diagnostics; return false; }
     updateProject(migrated.document);
-    past.value=[];future.value=[];
+    past.value=[];future.value=[];projectNeedsPreserving.value=false;
     return true;
   } catch (error) {
     if(!isProjectReplacementCurrent(intent))return false;
@@ -362,6 +364,7 @@ async function bootstrapProject() {
     controlCatalog.value = controls;
     let saved: string | null = null;
     try { saved = localStorage.getItem(STORAGE_KEY); readOnlyGraph.value = localStorage.getItem(READONLY_STORAGE_KEY); readOnlyDataset.value = localStorage.getItem(DATASET_STORAGE_KEY) ?? readOnlyGraph.value; } catch { /* Storage is optional. */ }
+    projectNeedsPreserving.value=!!saved;
     const migrated=await migrateProject(saved ?? JSON.stringify(project.value));
     if(migrated.document){
       if(revision===modelRevision.value){project.value=migrated.document;generation+=1;compileResult.value=null;invalidateArtifacts();if(saved){persist();saveStatus.value='Restored from this browser'}}

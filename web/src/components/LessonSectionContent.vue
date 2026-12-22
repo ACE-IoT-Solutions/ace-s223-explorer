@@ -17,6 +17,7 @@ const publicAsset = (src: string) => `${import.meta.env.BASE_URL}${src.replace(/
     <OneSensorTrace v-if="section.sensorTrace" />
     <G36SourceScope v-if="section.g36Source" />
     <p v-for="(paragraph, p) in section.body" :key="p"><ContentText :text="paragraph" :term-ids="section.termIds" /></p>
+    <details v-if="section.deeper?.length"><summary>Deeper: what the shapes do</summary><p v-for="(paragraph,i) in section.deeper" :key="i"><ContentText :text="paragraph" /></p></details>
     <figure v-if="section.figure" class="lesson-figure">
       <img :src="publicAsset(section.figure.src)" :alt="section.figure.alt" loading="lazy" />
       <figcaption>{{ section.figure.caption }}</figcaption>
@@ -24,13 +25,13 @@ const publicAsset = (src: string) => `${import.meta.env.BASE_URL}${src.replace(/
     <figure v-for="(example,index) in [section.turtleExample,...(section.additionalExamples??[])].filter(Boolean)" :key="index" class="turtle-example">
       <figcaption><span class="example-format">{{example!.format==='trig'?'TriG dataset':example!.format==='sparql'?'SPARQL query':'Turtle graph'}}</span> · {{ example!.caption }}</figcaption>
       <pre tabindex="0" :aria-label="example!.caption"><code>{{ example!.code }}</code></pre>
-      <details class="example-source"><summary>View source provenance</summary><p><code>{{ example!.sourcePath }}</code></p></details>
+      <details class="example-source"><summary>Inspect source graph</summary><a :href="publicAsset(example!.sourcePath.replace(/^web\/public\//,''))" target="_blank" rel="noopener">Open the source graph for this excerpt</a></details>
     </figure>
     <aside v-if="section.workedExample" class="worked-example" :aria-label="`Worked example: ${section.heading}`">
       <h5>Worked example</h5>
       <p><ContentText :text="section.workedExample.prompt" :term-ids="section.termIds" /></p>
-      <ol><li v-for="(step, i) in section.workedExample.reasoning" :key="i"><ContentText :text="step" :term-ids="section.termIds" /></li></ol>
-      <p class="worked-answer"><strong>Answer:</strong> <ContentText :text="section.workedExample.answer" :term-ids="section.termIds" /></p>
+      <details><summary>Show answer</summary><ol><li v-for="(step, i) in section.workedExample.reasoning" :key="i"><ContentText :text="step" :term-ids="section.termIds" /></li></ol>
+      <p class="worked-answer"><strong>Answer:</strong> <ContentText :text="section.workedExample.answer" :term-ids="section.termIds" /></p></details>
     </aside>
     <LessonInferenceDemo v-if="section.interactive==='inference'" />
     <LessonLayerDemo v-if="section.interactive==='layers'" />

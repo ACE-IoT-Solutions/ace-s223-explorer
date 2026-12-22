@@ -3,7 +3,7 @@
 The fifth-pass learning path starts with one S223 model and follows its reuse in
 HMI, Brick, analytics, simulation and control. Each consumer reads shared model
 facts and adds task-specific context. The running specimen is
-`examples/apar-instrumented-ahu.json`; source-exact excerpts and actual native
+`examples/guideline36-two-zone.json`; source-exact excerpts and actual native
 layer/simulation witnesses are recorded in
 `verification/fifth-pass/learning/source.json`.
 
@@ -43,7 +43,7 @@ cites the May 2020 guideline; the selected AHU classes use the general Guideline
 and full-edition conformance are distinct claims; Control exposes the supported
 scope and its evidence. Authored CDL remains the path for other configurations.
 
-Quiz bank 9 includes 101 revisioned questions, with eight cross-layer/generated
+Quiz bank 11 includes 101 revisioned questions, with eight cross-layer/generated
 control items and a corrected published-standard question. Lesson/topic filters
 are intersected before sampling. Browser-only practice starts without collecting
 email or consent; a configured remote receiver retains the email/consent gate.

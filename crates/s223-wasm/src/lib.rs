@@ -33,6 +33,7 @@ mod simulation_progress;
 mod workspace_api;
 pub use workspace_api::{
     generate_workspace_layer, generate_workspace_layers, generate_workspace_stages,
+    workspace_manifests,
 };
 mod context_labels;
 mod layer_types;

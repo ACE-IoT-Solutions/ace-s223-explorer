@@ -9,12 +9,12 @@ for(const width of [1440,1024])test(`workspace uses readable docked canvases at 
  await expect(page.locator('.native-editor-status')).toHaveText('Editor ready',{timeout:120000});
  const svg=page.locator('.native-canvas-svg');await expect(svg).toBeVisible();
  const dimensions=await svg.boundingBox();expect(dimensions!.height).toBeGreaterThan(350);
- if(width===1024){await page.getByRole('button',{name:'HMI layer',exact:true}).click();await expect(svg).toBeHidden();}
+ await expect(page.getByRole('region',{name:'Generated layers'})).toBeVisible();
  await expect(page.locator('.graphics-panel .generated-svg svg')).toBeVisible({timeout:120000});
  await expect(page.locator('.graphics-panel').getByRole('spinbutton',{name:'Generated graphic zoom percent'})).toHaveValue('100');
  await page.screenshot({path:info.outputPath(`workspace-${width}.png`)});
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- if(width===1024)await page.getByRole('button',{name:'Model',exact:true}).click();
+
  await page.getByRole('button',{name:'Inspector',exact:true}).click();
  const overlap=await page.evaluate(()=>{const canvas=document.querySelector('.canvas-panel')!.getBoundingClientRect(),inspector=document.querySelector('.inspector-stack')!.getBoundingClientRect();return Math.min(canvas.right,inspector.right)-Math.max(canvas.left,inspector.left)});expect(overlap).toBeLessThanOrEqual(1);
  await page.screenshot({path:info.outputPath(`docked-inspector-${width}.png`)});expect(errors).toEqual([]);
