@@ -1,0 +1,51 @@
+{
+  "status": "pass",
+  "independentPhysicalValidation": false,
+  "publishedVerification": false,
+  "scope": "Actual retained/stateless WASM parity and current native physical/observation runtime comparison; not independent physical validation.",
+  "capturedAt": "2026-12-22T22:39:23.283Z",
+  "wasmSha256": "598fb54729d4cb651d70685008172bd9782f61296fd20fac8c7e942a5989b456",
+  "nativeCliSha256": "75cae09a2386b835bb0d27b6589381bd30c81ddfa4166bf2e510a05a64ae3ba6",
+  "project": "examples/single-duct-vav.json",
+  "projectSha256": "b9d4248851ef8400b031783fcef0841acdf2bc0e7e5c4b4dab322e5871a189e2",
+  "datasetSha256": "82f30c6373315cf57e6271fd197cade513e5a6f211750de7fe3ba6d98c79db62",
+  "requestSha256": "415e3d729250149df281d8ab7d0655162c17553612b3b4d60970d1144bfb742b",
+  "checkerSha256": "b9e14d263dfd98ac40955814ac9db8fcca5880553a7b3ea5ce3bf996798eec47",
+  "checks": [
+    {
+      "operation": "generate_workspace_layer",
+      "completeStatelessResultEqual": true
+    },
+    {
+      "operation": "workspace_manifests",
+      "completeStatelessResultEqual": true
+    },
+    {
+      "operation": "inspect_guideline36",
+      "completeStatelessResultEqual": true
+    },
+    {
+      "operation": "simulate_from_graph",
+      "completeStatelessResultEqual": true
+    },
+    {
+      "operation": "native-physical-and-series",
+      "completePhysicalAndSeriesEqual": true,
+      "residualComparison": {
+        "residualComparisons": 59,
+        "maximumResidualDifferenceJ": 7.275957614183426e-12,
+        "maximumResidualConditioningAllowanceJ": 3.729167247864994e-8,
+        "maximumOtherToleranceRatio": 0.0000044039007772728954
+      },
+      "progressEvents": 21
+    }
+  ],
+  "lifecycle": {
+    "boundedCapacity": true,
+    "explicitRelease": true,
+    "staleHandleRejected": true,
+    "foreignSessionRejected": true,
+    "malformedCallRejected": true,
+    "invalidRdfDiagnosticContractPreserved": true
+  }
+}

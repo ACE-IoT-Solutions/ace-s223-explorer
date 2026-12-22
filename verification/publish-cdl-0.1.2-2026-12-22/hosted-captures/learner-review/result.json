@@ -1,0 +1,580 @@
+{
+  "format": "ace-s223-practice-result-v1",
+  "title": "S223 Explorer practice result",
+  "bankVersion": 11,
+  "sessionId": "689f946f-853a-405f-b364-2a5d3ffc2936",
+  "startedAt": "2026-12-22T23:13:07.928Z",
+  "completedAt": "2026-12-22T23:13:09.427Z",
+  "score": 14,
+  "total": 15,
+  "percentage": 93.33,
+  "questions": [
+    {
+      "id": "fdd-temperature-difference",
+      "revision": 1,
+      "prompt": "An APAR temperature tolerance is a difference of 2°C. What is the equivalent Fahrenheit difference?",
+      "selectedIndex": 2,
+      "selectedAnswer": "2°F as a temperature difference",
+      "correctIndex": 1,
+      "correctAnswer": "3.6°F as a temperature difference",
+      "correct": false,
+      "explanation": "Temperature differences use the scale factor 1.8, so 2°C corresponds to a 3.6°F difference. An absolute-temperature offset is not applied to a tolerance.",
+      "lessons": [
+        {
+          "id": "lesson-8",
+          "title": "Analytics: rules bound to model evidence",
+          "href": "#learn/lesson-8"
+        }
+      ],
+      "sections": [
+        {
+          "id": "lesson-8-operating-context",
+          "title": "Analytics: rules bound to model evidence: Specify mode, units, threshold and persistence",
+          "href": "#learn/lesson-8/lesson-8-operating-context"
+        }
+      ],
+      "sources": [
+        {
+          "id": "qudt-units",
+          "title": "QUDT units and quantity kinds",
+          "url": "https://qudt.org/",
+          "basis": "QUDT project documentation; units, quantity kinds, dimensional analysis and compatible conversions"
+        },
+        {
+          "id": "nist-apar-operation",
+          "title": "NISTIR7365: APAR operating and temporal guidance",
+          "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=861015",
+          "basis": "Public primary research source, Table4.1 recommended parameters and Appendix1 operating/EWMA/delay guidance; differences from TN1924 are recorded in contracts/apar.md"
+        }
+      ]
+    },
+    {
+      "id": "generated-control-request-path",
+      "revision": 2,
+      "prompt": "How should a served zone’s trim-and-respond requests reach the appropriate AHU?",
+      "selectedIndex": 0,
+      "selectedAnswer": "Follow the model’s served connections to the matching AHU",
+      "correctIndex": 0,
+      "correctAnswer": "Follow the model’s served connections to the matching AHU",
+      "correct": true,
+      "explanation": "The same modeled connections used to interpret the air path identify which AHU serves a zone. Sequence request routing follows those relationships.",
+      "lessons": [
+        {
+          "id": "lesson-9",
+          "title": "Control: generate from equipment and points",
+          "href": "#learn/lesson-9"
+        }
+      ],
+      "sections": [
+        {
+          "id": "lesson-9-generated-sequences",
+          "title": "Control: generate from equipment and points: Recognise equipment, bind points, then review design settings",
+          "href": "#learn/lesson-9/lesson-9-generated-sequences"
+        }
+      ],
+      "sources": [
+        {
+          "id": "pinned-ontology",
+          "title": "Standard 223 model — open223.info publication",
+          "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl",
+          "basis": "Accepted open223.info publication of the Standard 223 model at commit 0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8; pinned file and checksum are recorded in this repository"
+        },
+        {
+          "id": "buildings-g36",
+          "title": "Buildings 15.0.0 open Guideline 36 CDL sources",
+          "url": "https://github.com/lbl-srg/modelica-buildings/tree/d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7/Buildings/Controls/OBC/ASHRAE/G36",
+          "basis": "Buildings15.0.0 at d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7; reheat Controller explicitly cites Guideline36 May2020 section5.6, while selected AHU classes use the general Guideline36 designation. Exact imported classes, licence and executable reference comparisons are recorded with the sequence library"
+        }
+      ]
+    },
+    {
+      "id": "same-property-label-change",
+      "revision": 3,
+      "prompt": "A Property label changes and its IRI stays fixed. What should the layer comparison show?",
+      "selectedIndex": 2,
+      "selectedAnswer": "Updated display wording attached to the original Property IRI",
+      "correctIndex": 2,
+      "correctAnswer": "Updated display wording attached to the original Property IRI",
+      "correct": true,
+      "explanation": "Labels support reading, while the Property identity connects its uses. The actual layer experiment changes one label triple and regenerates outputs for that same IRI.",
+      "lessons": [
+        {
+          "id": "lesson-9",
+          "title": "Control: generate from equipment and points",
+          "href": "#learn/lesson-9"
+        }
+      ],
+      "sections": [
+        {
+          "id": "lesson-9-change-one-triple",
+          "title": "Control: generate from equipment and points: Change one triple, watch the layers",
+          "href": "#learn/lesson-9/lesson-9-change-one-triple"
+        }
+      ],
+      "sources": [
+        {
+          "id": "pinned-ontology",
+          "title": "Standard 223 model — open223.info publication",
+          "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl",
+          "basis": "Accepted open223.info publication of the Standard 223 model at commit 0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8; pinned file and checksum are recorded in this repository"
+        },
+        {
+          "id": "portal-model-basis",
+          "title": "Explorer validation and reference-model basis",
+          "url": "./model-basis.html",
+          "basis": "Application implementation and declared assumptions; distinguishes report policy, physical boundaries and coil equations from standard requirements"
+        }
+      ]
+    },
+    {
+      "id": "observation-move-shared-effects",
+      "revision": 3,
+      "prompt": "After moving a supply Sensor’s observation location to a return inlet while retaining its Property, which pair describes the expected cross-layer review?",
+      "selectedIndex": 3,
+      "selectedAnswer": "The revised location and the supply-specific binding coverage",
+      "correctIndex": 3,
+      "correctAnswer": "The revised location and the supply-specific binding coverage",
+      "correct": true,
+      "explanation": "The observation location changes the interpretation used by supply-specific consumers. Coverage and lineage show which required model facts and bindings were affected.",
+      "lessons": [
+        {
+          "id": "lesson-5",
+          "title": "Points: Properties, observations and actuation",
+          "href": "#learn/lesson-5"
+        }
+      ],
+      "sections": [
+        {
+          "id": "lesson-5-observation-location",
+          "title": "Points: Properties, observations and actuation: Put the observation at its actual interface",
+          "href": "#learn/lesson-5/lesson-5-observation-location"
+        }
+      ],
+      "sources": [
+        {
+          "id": "pinned-ontology",
+          "title": "Standard 223 model — open223.info publication",
+          "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl",
+          "basis": "Accepted open223.info publication of the Standard 223 model at commit 0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8; pinned file and checksum are recorded in this repository"
+        },
+        {
+          "id": "portal-model-basis",
+          "title": "Explorer validation and reference-model basis",
+          "url": "./model-basis.html",
+          "basis": "Application implementation and declared assumptions; distinguishes report policy, physical boundaries and coil equations from standard requirements"
+        }
+      ]
+    },
+    {
+      "id": "actuator-equipment-target",
+      "revision": 1,
+      "prompt": "Which pair is related by actuates?",
+      "selectedIndex": 1,
+      "selectedAnswer": "An Actuator and the Equipment it acts on",
+      "correctIndex": 1,
+      "correctAnswer": "An Actuator and the Equipment it acts on",
+      "correct": true,
+      "explanation": "actuates describes the physical actuator-to-equipment relationship. A command property remains a separate information resource.",
+      "lessons": [
+        {
+          "id": "lesson-5",
+          "title": "Points: Properties, observations and actuation",
+          "href": "#learn/lesson-5"
+        }
+      ],
+      "sections": [
+        {
+          "id": "lesson-5-actuation-references",
+          "title": "Points: Properties, observations and actuation: Connect a value to action and to its data source",
+          "href": "#learn/lesson-5/lesson-5-actuation-references"
+        }
+      ],
+      "sources": [
+        {
+          "id": "pinned-ontology",
+          "title": "Standard 223 model — open223.info publication",
+          "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl",
+          "basis": "Accepted open223.info publication of the Standard 223 model at commit 0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8; pinned file and checksum are recorded in this repository"
+        }
+      ]
+    },
+    {
+      "id": "brick-system-membership",
+      "revision": 1,
+      "prompt": "A System groups a remote pump with an AHU for an operational purpose. Which view should represent this?",
+      "selectedIndex": 3,
+      "selectedAnswer": "REC includes for logical membership",
+      "correctIndex": 3,
+      "correctAnswer": "REC includes for logical membership",
+      "correct": true,
+      "explanation": "Logical System membership is distinct from physical contains. A view may use REC includes for that grouping rather than assert a physical part.",
+      "lessons": [
+        {
+          "id": "lesson-6",
+          "title": "Brick: another view of the same model",
+          "href": "#learn/lesson-6"
+        }
+      ],
+      "sections": [
+        {
+          "id": "lesson-6-container-views",
+          "title": "Brick: another view of the same model: Compare the expanded model with its application view",
+          "href": "#learn/lesson-6/lesson-6-container-views"
+        }
+      ],
+      "sources": [
+        {
+          "id": "brick-relationships",
+          "title": "Brick relationships",
+          "url": "https://docs.brickschema.org/brick/relationships",
+          "basis": "Brick project guidance on composition, location, topology, telemetry, controls, hosts, and inverse relationships"
+        },
+        {
+          "id": "pinned-ontology",
+          "title": "Standard 223 model — open223.info publication",
+          "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl",
+          "basis": "Accepted open223.info publication of the Standard 223 model at commit 0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8; pinned file and checksum are recorded in this repository"
+        },
+        {
+          "id": "rec-model",
+          "title": "RealEstateCore ontology",
+          "url": "https://www.realestatecore.io/",
+          "basis": "Primary ontology project; exact Brick replacement targets are checked in the pinned Brick file"
+        }
+      ]
+    },
+    {
+      "id": "layer-pi-context-analysis",
+      "revision": 1,
+      "prompt": "A PI gain changes in S231 algorithm context. Which comparison separates model structure from response?",
+      "selectedIndex": 1,
+      "selectedAnswer": "Compare simulated response and retain the S223 identities",
+      "correctIndex": 1,
+      "correctAnswer": "Compare simulated response and retain the S223 identities",
+      "correct": true,
+      "explanation": "The algorithm and response may change while equipment, observations and topology retain their S223 identities.",
+      "lessons": [
+        {
+          "id": "lesson-9",
+          "title": "Control: generate from equipment and points",
+          "href": "#learn/lesson-9"
+        }
+      ],
+      "sections": [
+        {
+          "id": "lesson-9-functions-blocks",
+          "title": "Control: generate from equipment and points: A Function describes information transformation",
+          "href": "#learn/lesson-9/lesson-9-functions-blocks"
+        }
+      ],
+      "sources": [
+        {
+          "id": "pinned-ontology",
+          "title": "Standard 223 model — open223.info publication",
+          "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl",
+          "basis": "Accepted open223.info publication of the Standard 223 model at commit 0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8; pinned file and checksum are recorded in this repository"
+        }
+      ]
+    },
+    {
+      "id": "layer-missing-observation-applied",
+      "revision": 1,
+      "prompt": "A required Sensor is deleted while its Property remains. Which result distinguishes missing evidence from a fault?",
+      "selectedIndex": 0,
+      "selectedAnswer": "Analytics reports a prerequisite gap; the graph retains the Property",
+      "correctIndex": 0,
+      "correctAnswer": "Analytics reports a prerequisite gap; the graph retains the Property",
+      "correct": true,
+      "explanation": "A missing observation is an evidence prerequisite, not proof that equipment has failed. Inspect each consumer’s requirements.",
+      "lessons": [
+        {
+          "id": "lesson-8",
+          "title": "Analytics: rules bound to model evidence",
+          "href": "#learn/lesson-8"
+        }
+      ],
+      "sections": [
+        {
+          "id": "lesson-8-evaluation-evidence",
+          "title": "Analytics: rules bound to model evidence: Keep conclusions proportional to the evidence",
+          "href": "#learn/lesson-8/lesson-8-evaluation-evidence"
+        }
+      ],
+      "sources": [
+        {
+          "id": "pinned-ontology",
+          "title": "Standard 223 model — open223.info publication",
+          "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl",
+          "basis": "Accepted open223.info publication of the Standard 223 model at commit 0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8; pinned file and checksum are recorded in this repository"
+        }
+      ]
+    },
+    {
+      "id": "layer-observation-versus-sample-analysis",
+      "revision": 1,
+      "prompt": "Telemetry delivers a new value for an existing Property. What changes without editing the S223 topology?",
+      "selectedIndex": 2,
+      "selectedAnswer": "The HMI reading and time-dependent rule evidence",
+      "correctIndex": 2,
+      "correctAnswer": "The HMI reading and time-dependent rule evidence",
+      "correct": true,
+      "explanation": "Samples change the displayed value and temporal analytics evidence without requiring new equipment identities or connections.",
+      "lessons": [
+        {
+          "id": "lesson-7",
+          "title": "HMI: values at modeled equipment",
+          "href": "#learn/lesson-7"
+        }
+      ],
+      "sections": [
+        {
+          "id": "lesson-7-graphic-identity",
+          "title": "HMI: values at modeled equipment: Read the symbol, interface and source together",
+          "href": "#learn/lesson-7/lesson-7-graphic-identity"
+        }
+      ],
+      "sources": [
+        {
+          "id": "pinned-ontology",
+          "title": "Standard 223 model — open223.info publication",
+          "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl",
+          "basis": "Accepted open223.info publication of the Standard 223 model at commit 0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8; pinned file and checksum are recorded in this repository"
+        }
+      ]
+    },
+    {
+      "id": "space-domain-multiple-services",
+      "revision": 2,
+      "prompt": "One room has HVAC and lighting service regions. Which model keeps architectural and service meaning separate?",
+      "selectedIndex": 1,
+      "selectedAnswer": "One PhysicalSpace with distinct service DomainSpaces",
+      "correctIndex": 1,
+      "correctAnswer": "One PhysicalSpace with distinct service DomainSpaces",
+      "correct": true,
+      "explanation": "DomainSpaces distinguish service context within a physical region. A second service does not by itself require a second architectural room.",
+      "lessons": [
+        {
+          "id": "lesson-3",
+          "title": "Assemblies, Systems and served spaces",
+          "href": "#learn/lesson-3"
+        }
+      ],
+      "sections": [
+        {
+          "id": "lesson-3-roles-domains",
+          "title": "Assemblies, Systems and served spaces: State function and service explicitly",
+          "href": "#learn/lesson-3/lesson-3-roles-domains"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s223-zone",
+          "title": "S223 Zone and service-space grouping",
+          "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl#L7987",
+          "basis": "Term definition in the accepted open223.info Standard 223 model publication at the pinned commit"
+        },
+        {
+          "id": "pinned-ontology",
+          "title": "Standard 223 model — open223.info publication",
+          "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl",
+          "basis": "Accepted open223.info publication of the Standard 223 model at commit 0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8; pinned file and checksum are recorded in this repository"
+        }
+      ]
+    },
+    {
+      "id": "property-aspect-context",
+      "revision": 1,
+      "prompt": "What does hasAspect add to a modeled property?",
+      "selectedIndex": 1,
+      "selectedAnswer": "Context such as a setpoint or deadband interpretation",
+      "correctIndex": 1,
+      "correctAnswer": "Context such as a setpoint or deadband interpretation",
+      "correct": true,
+      "explanation": "hasAspect qualifies the property meaning using enumerations. Direction, transport configuration and geometry are separate concerns.",
+      "lessons": [
+        {
+          "id": "lesson-5",
+          "title": "Points: Properties, observations and actuation",
+          "href": "#learn/lesson-5"
+        }
+      ],
+      "sections": [
+        {
+          "id": "lesson-5-property-kinds",
+          "title": "Points: Properties, observations and actuation: Choose a value model that matches the meaning",
+          "href": "#learn/lesson-5/lesson-5-property-kinds"
+        }
+      ],
+      "sources": [
+        {
+          "id": "pinned-ontology",
+          "title": "Standard 223 model — open223.info publication",
+          "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl",
+          "basis": "Accepted open223.info publication of the Standard 223 model at commit 0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8; pinned file and checksum are recorded in this repository"
+        }
+      ]
+    },
+    {
+      "id": "fdd-explanation-evidence",
+      "revision": 3,
+      "prompt": "What should a useful rule explanation expose?",
+      "selectedIndex": 2,
+      "selectedAnswer": "Matched inputs and the evaluated conditions",
+      "correctIndex": 2,
+      "correctAnswer": "Matched inputs and the evaluated conditions",
+      "correct": true,
+      "explanation": "Matched property IDs, time window, units, threshold, mode context and unmet prerequisites allow a reader to trace a rule conclusion to its evaluated evidence.",
+      "lessons": [
+        {
+          "id": "lesson-8",
+          "title": "Analytics: rules bound to model evidence",
+          "href": "#learn/lesson-8"
+        }
+      ],
+      "sections": [
+        {
+          "id": "lesson-8-evaluation-evidence",
+          "title": "Analytics: rules bound to model evidence: Keep conclusions proportional to the evidence",
+          "href": "#learn/lesson-8/lesson-8-evaluation-evidence"
+        }
+      ],
+      "sources": [
+        {
+          "id": "nist-apar-rules",
+          "title": "NIST TN1924: APAR rule expressions",
+          "url": "https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1924.pdf",
+          "basis": "Public primary research source, Table2 expressions/numbering and Table1 nomenclature; pinned with hash in ontology/fdd/sources.json, not an S223 or G36 requirement"
+        },
+        {
+          "id": "nist-apar-operation",
+          "title": "NISTIR7365: APAR operating and temporal guidance",
+          "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=861015",
+          "basis": "Public primary research source, Table4.1 recommended parameters and Appendix1 operating/EWMA/delay guidance; differences from TN1924 are recorded in contracts/apar.md"
+        }
+      ]
+    },
+    {
+      "id": "bacnet-property-reference",
+      "revision": 2,
+      "prompt": "A property has a BACnetExternalReference. What does that add?",
+      "selectedIndex": 2,
+      "selectedAnswer": "An address for obtaining the Property’s telemetry values",
+      "correctIndex": 2,
+      "correctAnswer": "An address for obtaining the Property’s telemetry values",
+      "correct": true,
+      "explanation": "The reference identifies protocol source information. Reading values, authenticating and checking freshness or unit quality require additional behavior.",
+      "lessons": [
+        {
+          "id": "lesson-5",
+          "title": "Points: Properties, observations and actuation",
+          "href": "#learn/lesson-5"
+        }
+      ],
+      "sections": [
+        {
+          "id": "lesson-5-actuation-references",
+          "title": "Points: Properties, observations and actuation: Connect a value to action and to its data source",
+          "href": "#learn/lesson-5/lesson-5-actuation-references"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s223-external",
+          "title": "S223 BACnetExternalReference",
+          "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl#L4288",
+          "basis": "Term definition in the accepted open223.info Standard 223 model publication at the pinned commit"
+        },
+        {
+          "id": "bacnet",
+          "title": "BACnet standard and committee",
+          "url": "https://bacnet.org/about-bacnet-standard/",
+          "basis": "Primary communications-standard context; external-reference vocabulary is checked in the pinned S223 model"
+        }
+      ]
+    },
+    {
+      "id": "simulation-binding-substitution",
+      "revision": 4,
+      "prompt": "A supply-temperature loop is accidentally bound to mixed-air temperature. What can change?",
+      "selectedIndex": 1,
+      "selectedAnswer": "The loop response changes with its substituted measurement",
+      "correctIndex": 1,
+      "correctAnswer": "The loop response changes with its substituted measurement",
+      "correct": true,
+      "explanation": "Using a different observed location changes what the loop measures and can alter its response without changing controller code.",
+      "lessons": [
+        {
+          "id": "lesson-10",
+          "title": "Simulation: review physical inputs",
+          "href": "#learn/lesson-10"
+        }
+      ],
+      "sections": [
+        {
+          "id": "lesson-10-feedback-response",
+          "title": "Simulation: review physical inputs: Follow measurement, decision and physical response",
+          "href": "#learn/lesson-10/lesson-10-feedback-response"
+        }
+      ],
+      "sources": [
+        {
+          "id": "portal-model-basis",
+          "title": "Explorer validation and reference-model basis",
+          "url": "./model-basis.html",
+          "basis": "Application implementation and declared assumptions; distinguishes report policy, physical boundaries and coil equations from standard requirements"
+        },
+        {
+          "id": "cdl-vocabulary",
+          "title": "ace-cdl-explorer: pinned Standard 231 vocabulary",
+          "url": "https://github.com/ACE-IoT-Solutions/ace-cdl-explorer/tree/main/crates/cxf",
+          "basis": "Accepted Standard 231/CDL authority: published cdl-model/cdl-cxf/cdl-blocks/cdl-exec 0.2.0 and bundled CXF core; exact versions/checksums are in Cargo.lock; publication is separate from complete portal execution/translation acceptance"
+        },
+        {
+          "id": "pinned-ontology",
+          "title": "Standard 223 model — open223.info publication",
+          "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl",
+          "basis": "Accepted open223.info publication of the Standard 223 model at commit 0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8; pinned file and checksum are recorded in this repository"
+        }
+      ]
+    },
+    {
+      "id": "graphic-stale-value",
+      "revision": 3,
+      "prompt": "A badge displays the last sample from an hour ago. Which context should accompany it?",
+      "selectedIndex": 3,
+      "selectedAnswer": "Retained sample with its original time and stale status",
+      "correctIndex": 3,
+      "correctAnswer": "Retained sample with its original time and stale status",
+      "correct": true,
+      "explanation": "A retained sample can remain useful if its age is clear. It should not be presented as a newly observed condition.",
+      "lessons": [
+        {
+          "id": "lesson-7",
+          "title": "HMI: values at modeled equipment",
+          "href": "#learn/lesson-7"
+        }
+      ],
+      "sections": [
+        {
+          "id": "lesson-7-value-quality",
+          "title": "HMI: values at modeled equipment: A value needs a time and an interpretation",
+          "href": "#learn/lesson-7/lesson-7-value-quality"
+        }
+      ],
+      "sources": [
+        {
+          "id": "pinned-ontology",
+          "title": "Standard 223 model — open223.info publication",
+          "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl",
+          "basis": "Accepted open223.info publication of the Standard 223 model at commit 0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8; pinned file and checksum are recorded in this repository"
+        },
+        {
+          "id": "doe-fdd-overview",
+          "title": "DOE EMIS capabilities: automated fault detection",
+          "url": "https://www.energy.gov/cmei/femp/energy-management-information-system-capabilities",
+          "basis": "DOE FEMP primary guidance; AFDD, operating context and rule-based analytics. Tutorial examples are educational applications"
+        }
+      ]
+    }
+  ]
+}
