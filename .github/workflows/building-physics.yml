@@ -10,6 +10,11 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Choose a fresh benchmark evidence directory
+        id: benchmark-output
+        run: echo "directory=$RUNNER_TEMP/s223-building-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - name: Verify benchmark output isolation and evidence preservation
+        run: python3 -m unittest discover -s scripts/tests -p 'test_ci_benchmark_outputs.py'
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: 1.85.0
@@ -34,24 +39,24 @@ jobs:
       - name: Fetch pinned Modelica sources
         run: python3 scripts/fetch-conformance-tools.py
       - name: Validate sensible rooms and VDI envelopes with separate HVAC admission audit
-        run: RUSTUP_TOOLCHAIN=1.85.0 sh scripts/run-building-validation.sh target/building-validation
+        run: RUSTUP_TOOLCHAIN=1.85.0 sh scripts/run-building-validation.sh "${{ steps.benchmark-output.outputs.directory }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: building-room-physics-and-vdi-admission
           path: |
-            target/building-validation/rooms/result.json
-            target/building-validation/rooms/model-without-source-project.trig
-            target/building-validation/rooms/*/result.json
-            target/building-validation/rooms/*/*-request.json
-            target/building-validation/rooms/*/*-native.json.gz
-            target/building-validation/rooms/*/reference_res.csv
-            target/building-validation/rooms/*/Harness.mo
-            target/building-validation/rooms/*/execute.mos
-            target/building-validation/rooms/*/compiler.log
-            target/building-validation/rooms/*/process.json
-            target/building-validation/vdi
-            target/building-validation/negative-controls
-            target/building-validation/wasm-parity.json
-            target/building-validation/thermal
-            target/building-validation/coupled
+            ${{ steps.benchmark-output.outputs.directory }}/rooms/result.json
+            ${{ steps.benchmark-output.outputs.directory }}/rooms/model-without-source-project.trig
+            ${{ steps.benchmark-output.outputs.directory }}/rooms/*/result.json
+            ${{ steps.benchmark-output.outputs.directory }}/rooms/*/*-request.json
+            ${{ steps.benchmark-output.outputs.directory }}/rooms/*/*-native.json.gz
+            ${{ steps.benchmark-output.outputs.directory }}/rooms/*/reference_res.csv
+            ${{ steps.benchmark-output.outputs.directory }}/rooms/*/Harness.mo
+            ${{ steps.benchmark-output.outputs.directory }}/rooms/*/execute.mos
+            ${{ steps.benchmark-output.outputs.directory }}/rooms/*/compiler.log
+            ${{ steps.benchmark-output.outputs.directory }}/rooms/*/process.json
+            ${{ steps.benchmark-output.outputs.directory }}/vdi
+            ${{ steps.benchmark-output.outputs.directory }}/negative-controls
+            ${{ steps.benchmark-output.outputs.directory }}/wasm-parity.json
+            ${{ steps.benchmark-output.outputs.directory }}/thermal
+            ${{ steps.benchmark-output.outputs.directory }}/coupled

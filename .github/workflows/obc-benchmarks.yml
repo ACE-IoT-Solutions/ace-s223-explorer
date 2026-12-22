@@ -10,6 +10,11 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Choose a fresh benchmark evidence directory
+        id: benchmark-output
+        run: echo "directory=$RUNNER_TEMP/s223-obc-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - name: Verify benchmark output isolation and evidence preservation
+        run: python3 -m unittest discover -s scripts/tests -p 'test_ci_benchmark_outputs.py'
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: 1.85.0
@@ -25,12 +30,12 @@ jobs:
       - name: Fetch checksum-pinned Buildings and Modelica libraries
         run: python3 scripts/fetch-conformance-tools.py
       - name: Compare current CDL runtime with published vectors and fresh Modelica
-        run: sh scripts/run-obc-benchmarks.sh target/obc-benchmarks
+        run: sh scripts/run-obc-benchmarks.sh "${{ steps.benchmark-output.outputs.directory }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: published-obc-benchmarks
           path: |
-            target/obc-benchmarks/published
-            target/obc-benchmarks/modelica
-            target/obc-benchmarks/imports/*compiler.log
+            ${{ steps.benchmark-output.outputs.directory }}/published
+            ${{ steps.benchmark-output.outputs.directory }}/modelica
+            ${{ steps.benchmark-output.outputs.directory }}/imports/*compiler.log
