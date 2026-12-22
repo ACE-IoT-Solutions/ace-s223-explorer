@@ -1,35 +1,36 @@
-# Shared CDL viewer release — 2026-12-14
+# Educational preview release — December 22, 2026
 
 Published and verified: [ACE S223 Explorer](https://ace-iot-solutions.github.io/ace-s223-explorer/).
-Deployed source: `757255a5d669ef724318638c5c057bd00b65b064` on `deploy`.
-Both the [Pages release](https://github.com/ACE-IoT-Solutions/ace-s223-explorer/actions/runs/49217710315)
-and [core workflow](https://github.com/ACE-IoT-Solutions/ace-s223-explorer/actions/runs/49217711781)
-passed every job. Subsequent evidence-only commits preserve that deployed source.
+Deployed source: `88d68fa0f70ed5ab0672b99446e4a20ae87d4111` on `deploy`
+(worker protocol 8). Its full source tree equals the reviewed main merge
+`3ea25138bdae3995fa4a3d535e6f793a47240caf`.
 
-Exported CXF and generated control source use the published shared CDL diagram,
-Vue viewer and inspector packages, including routing, selection, camera controls
-and composite navigation. The local inspector preserves model Property and
-Function provenance. Physical S223 editing and model-derived engineering views
-remain in Rust/WASM. Bulk-memory instructions reduce buffer-copy work, and eager
-development dependency preparation prevents the first diagram from reloading
-the page. Browser acceptance asserts that each viewer retains one document load.
+This preview brings the model-first workspace, additive thermal inputs, explicit
+validation limits, source-backed designer-input counts, persistent layer-change
+badges and native generation improvements into the public build. Human learning
+acceptance and the few-seconds interactive performance target remain open.
 
 | Verification | Result and evidence |
 | --- | --- |
-| CI | All 15 jobs across the release and core workflows pass. [Receipts](publish-2026-12-13/ci-workflows.json). |
-| Native and frontend | 579 Rust, 69 frontend and 24 Python oracle-tool checks pass. [Local evidence](publish-2026-12-13/README.md). |
-| Browsers | 43 CI development, 42 CI production and 42 hosted checks pass; production/hosted skip one development-only fixture. Fresh-cache local acceptance passes all 43. [Hosted log](publish-2026-12-13/hosted-browser.log), [fresh-cache log](publish-2026-12-13/local-checks/full-cold-development-browser.log). |
-| Semantic and generated artifacts | 15 current examples independently validated; 13 Modelica controls translated; complete fresh native/WASM artifacts match the captured independent inputs. Draft recipes cover 76 creation, 9 composite and 19 contextual-sensor cases. [Evidence index](publish-2026-12-13/README.md). |
-| Physical and control execution | 16 full native/WASM closed-loop scenarios match. Eight independent balance cases and actual scalar/vector unit execution pass on OpenModelica 1.27.1; both external constraint engines validate the 18-scenario graph archive. [CI physical results](publish-2026-12-13/ci-physical-results.json). |
-| Reference performance | Core cold/warm: 1,850/343 ms. Pages cold/warm: 1,853/371 ms. Both pass the unchanged 2,000 ms limits; gzip WASM is 6,609,416 bytes. [Core](publish-2026-12-13/ci-core-runtime.json), [Pages](publish-2026-12-13/ci-pages-runtime.json). |
-| Hosted assets | HTML and both native/shared-inspector WASM assets match the actual successful Pages artifact byte-for-byte. [Hashes](publish-2026-12-13/hosted-assets.json). |
-| Quiz receiver | Remote collection remains configured through the repository secret. Receiver health reports version 1.2.0 and bound-workbook storage; current-sheet-only OAuth scope is preserved. Browser submissions are mocked in release acceptance. [Health](publish-2026-12-13/receiver-health.json). |
+| CI | All ten core and nine Pages jobs pass, including generated conformance, independent constraints, published control benchmarks and physical/reference execution. [Receipts](publish-2026-12-22/ci-workflows.json). |
+| Native | The Pages build executes 606 passing tests, with nine manual checks explicitly ignored. [Evidence index](publish-2026-12-22/README.md). |
+| Browsers | Pages development: 60 pass. Production and core: 59 pass, one development-only receiver fixture skipped. Fresh hosted acceptance: 59 pass, one skip, no failures or flaky cases. [Complete hosted report](publish-2026-12-22/hosted-browser.json). |
+| Hosted assets | All 26 selected HTML, JavaScript, CSS, WASM and validation-receipt files match the actual successful Pages artifact byte for byte. [Hashes](publish-2026-12-22/hosted-assets.json). |
+| Quiz receiver | Read-only health reports receiver 1.2.0 and bound-workbook storage. Current-sheet-only access is preserved. Browser result submissions are mocked; live workbook delivery is not established by these checks. [Health](publish-2026-12-22/receiver-health.json). |
 
-[Publication manifest](publish-2026-12-13/publication.json) binds these results to
-the deployed source and retains earlier candidate failures. Reference compilation
-timings vary with runner hardware; the measured gates retain their original
-limits and are separate from whole-page loading time.
+[Publication manifest](publish-2026-12-22/publication.json) binds these checks to
+the deployed source, input locks, binaries and tool versions. Earlier failed
+attempts are retained. Inspector deadlines now match neighboring native operations;
+benchmark evidence uses fresh run/attempt paths outside restored Rust caches.
+Exact assertions, no-overwrite guards and numerical criteria remain enabled.
 
-Simulation and APAR coverage follow the [runtime](../contracts/runtime-api.md)
-and [APAR](../contracts/apar.md) contracts. The [previous release record](release-2026-12-03.md)
-preserves the December 3 deployment and its historical timing failures.
+The portal's final **Validation** page keeps the dates, binary identities,
+physical detection limits and case scope of its original captures. Passing
+runtime checks do not certify arbitrary building physics or human comprehension.
+The protocol-9 worker-dataset/RDF continuation in
+[PR #3](https://github.com/ACE-IoT-Solutions/ace-s223-explorer/pull/3) is separate
+from this published build. Its local timing comparison shows no material further
+speed improvement; remaining workspace lint work also stays open.
+
+[Previous release record](release-2026-12-14.md) preserves the December 14
+deployment and its original evidence without changing its claims or dates.
