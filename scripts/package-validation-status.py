@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 DEST=ROOT/'web/public/validation'
 SOURCES={
+ 'shared-cdl.json':'verification/shared-cdl-0.1.2-2026-12-22/review.json',
  'dataset-performance.json':'verification/rust-quality-followup-2026-12-22/browser-performance.json',
  'rust-quality.json':'verification/rust-quality-followup-2026-12-22/review.json',
  'retained-runtime.json':'verification/rust-quality-followup-2026-12-22/retained-runtime/result.json',
@@ -109,6 +110,25 @@ def package():
  if dataset_perf['after']['runtimeWasmIdentities']!=[quality['wasmSha256']]:raise ValueError('Dataset performance build differs from reviewed runtime')
  status['rustQuality']={key:quality[key] for key in ['status','capturedOn','workerProtocolRevision','nativeTests','frontendTests','rdfPedanticClean','remainingHandwrittenWarnings','browser','openItems']}
  status['rustQuality']['performance']={key:dataset_perf[key] for key in ['capturedOn','before','after','interpretation']}
+ shared=data['shared-cdl.json']
+ if shared['scope']!='local-shared-CDL-package-crossing-update' or shared['humanLearningValidated'] or shared['independentPhysicalValidation'] or shared['publishedVerification']:raise ValueError('Shared CDL capture scope requires review')
+ if shared['status'] not in ['pending','pass']:raise ValueError('Unknown shared CDL capture status')
+ current=load('web/package.json')['dependencies']
+ if set(shared['packages'])!={'@ace-iot/cdl-diagram','@ace-iot/cdl-diagram-vue','@ace-iot/cdl-inspector'} or any(current.get(name)!=version for name,version in shared['packages'].items()):raise ValueError('Shared CDL capture package pins differ')
+ if shared['status']=='pass':
+  if shared['visualReceipt']!='verification/shared-cdl-0.1.2-2026-12-22/pixels/result.json':raise ValueError('Shared CDL visual receipt outside selected capture')
+  if shared['lockSha256']!=hashlib.sha256((ROOT/'web/package-lock.json').read_bytes()).hexdigest():raise ValueError('Shared CDL lock identity differs')
+  visual=load(shared['visualReceipt'])
+  if visual['status']!='pass' or visual['errors'] or len(visual['checks'])!=24 or any(not check['pass'] for check in visual['checks']) or visual['packages']!={name.removeprefix('@ace-iot/'):version for name,version in shared['packages'].items() if name!='@ace-iot/cdl-inspector'}:raise ValueError('Shared CDL visual evidence incomplete')
+  negative=load('verification/shared-cdl-0.1.2-2026-12-22/negative-control/result.json')
+  if negative['status']!='fail' or len(negative['checks'])!=24 or sum(check['pass'] for check in negative['checks'])!=12 or negative['packages']!={'cdl-diagram':'0.1.1','cdl-diagram-vue':'0.1.1'}:raise ValueError('Shared CDL old-package control differs')
+  if set(shared['browser'])!={'root','productionBasePath'} or shared['browser']['productionBasePath']['basePath']!='/ace-s223-explorer/':raise ValueError('Shared CDL browser coverage incomplete')
+  for row in shared['browser'].values():
+   path=(ROOT/row['report']).resolve()
+   if not path.is_relative_to(ROOT/'verification/shared-cdl-0.1.2-2026-12-22'):raise ValueError('Shared CDL report outside selected capture')
+   raw=path.read_bytes();stats=json.loads(raw)['stats']
+   if hashlib.sha256(raw).hexdigest()!=row['reportSha256'] or stats['expected']!=5 or stats['unexpected'] or stats['flaky'] or stats['skipped']:raise ValueError('Shared CDL browser evidence incomplete')
+ status['sharedCdl']={key:shared[key] for key in ['status','capturedOn','packages']}
  output={key:(ROOT/source).read_bytes() for key,source in SOURCES.items()};output['status.json']=encode(status)
  manifest={'scope':'Selected captured summary receipts, not a new validation run or certification of the currently served module. Original full captures remain in the repository.','files':[{'path':name,'source':SOURCES.get(name,'data/validation-review.json + captured receipts'),'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)} for name,raw in sorted(output.items())]}
  output['manifest.json']=encode(manifest)

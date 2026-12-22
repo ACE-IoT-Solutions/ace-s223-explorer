@@ -185,4 +185,23 @@ class RetainedDatasetScopeTests(unittest.TestCase):
   with patch.object(package,'load',side_effect=changed):
    with self.assertRaisesRegex(ValueError,'runtime evidence incomplete'):package.package()
 
+class SharedCdlCaptureTests(unittest.TestCase):
+ def test_shared_viewer_checks_cannot_certify_unrelated_scope(self):
+  load=package.load
+  for field in ['humanLearningValidated','independentPhysicalValidation','publishedVerification']:
+   def changed(path):
+    value=load(path)
+    if path=='verification/shared-cdl-0.1.2-2026-12-22/review.json':value[field]=True
+    return value
+   with patch.object(package,'load',side_effect=changed):
+    with self.assertRaisesRegex(ValueError,'Shared CDL capture scope'):package.package()
+ def test_shared_capture_must_match_installed_package_pins(self):
+  load=package.load
+  def changed(path):
+   value=load(path)
+   if path=='verification/shared-cdl-0.1.2-2026-12-22/review.json':value['packages']['@ace-iot/cdl-diagram']='0.1.1'
+   return value
+  with patch.object(package,'load',side_effect=changed):
+   with self.assertRaisesRegex(ValueError,'Shared CDL capture package pins differ'):package.package()
+
 if __name__=='__main__':unittest.main()

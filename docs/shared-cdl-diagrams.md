@@ -5,8 +5,8 @@ CDL and CXF inspection views use the published ACE CDL Explorer packages directl
 | Package | Pinned version | Used for |
 | --- | --- | --- |
 | `@ace-iot/cdl-inspector` | 0.1.0 | Canonical CXF parsing, exact instance/connector IDs and effective parameters |
-| `@ace-iot/cdl-diagram` | 0.1.1 | Source-graph layout, routing, symbols and signal presentation |
-| `@ace-iot/cdl-diagram-vue` | 0.1.1 | Shared viewer, nodes, wires, composite navigation, selection, pan and zoom |
+| `@ace-iot/cdl-diagram` | 0.1.2 | Source-graph layout, routing, symbols and signal presentation |
+| `@ace-iot/cdl-diagram-vue` | 0.1.2 | Shared viewer, nodes, wires, composite navigation, selection, pan and zoom |
 
 The npm lockfile records registry integrity hashes. Builds require no sibling
 checkout, source alias, copied package implementation or runtime CDN. The npm
@@ -42,3 +42,10 @@ engines are rejected before use.
 
 Upstream API and release documentation:
 https://github.com/ACE-IoT-Solutions/ace-cdl-explorer/blob/main/docs/reusable-packages.md
+
+The 0.1.2 diagram packages carry the upstream crossing-gap fix. Registration
+of gaps follows the owning vertical signal, and the viewer masks only that
+carrier instead of painting a disk over every intersecting wire. Local acceptance
+and selected dark/light pixel fixtures are recorded separately in
+`verification/shared-cdl-0.1.2-2026-12-22/`; these do not certify arbitrary graphs
+or change physical validation scope.

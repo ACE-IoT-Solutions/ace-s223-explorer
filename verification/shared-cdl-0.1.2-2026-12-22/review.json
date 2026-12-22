@@ -1,0 +1,144 @@
+{
+  "status": "pass",
+  "scope": "local-shared-CDL-package-crossing-update",
+  "capturedOn": "2026-12-22",
+  "packages": {
+    "@ace-iot/cdl-diagram": "0.1.2",
+    "@ace-iot/cdl-diagram-vue": "0.1.2",
+    "@ace-iot/cdl-inspector": "0.1.0"
+  },
+  "upstreamSourceCommit": "8c4484c6022325868b9bcc9fbeff9524220fab16",
+  "humanLearningValidated": false,
+  "independentPhysicalValidation": false,
+  "publishedVerification": false,
+  "visualReceipt": "verification/shared-cdl-0.1.2-2026-12-22/pixels/result.json",
+  "browser": {
+    "root": {
+      "report": "verification/shared-cdl-0.1.2-2026-12-22/browser-root.json",
+      "reportSha256": "c9962b8a11c1ddf4d79de9abde93d99e14a20f95e062e2bf023ad7d22f6a86bd",
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "startedAt": "2026-12-22T22:26:28.717Z",
+      "durationMs": 24651.268
+    },
+    "productionBasePath": {
+      "report": "verification/shared-cdl-0.1.2-2026-12-22/browser-production.json",
+      "reportSha256": "84f9fbe2fd45860bad7050645dfcd8a4002bc9fd8da17b706c3e2251577d93e7",
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "startedAt": "2026-12-22T22:27:08.775Z",
+      "durationMs": 24132.953999999998,
+      "basePath": "/ace-s223-explorer/"
+    }
+  },
+  "limits": [
+    "Selected synthetic crossing fixtures and existing source/exported application diagrams; arbitrary CDL graphs are not certified.",
+    "No new physical, semantic, human-learning, performance or hosted verification is established.",
+    "The exact user screenshot location has not been reproduced."
+  ],
+  "capturedAt": "2026-12-22T22:28:14.791854+00:00",
+  "baseCommit": "84f50a11b965fc72a001762645062c80f705eaeb",
+  "lockSha256": "9c282f6715ff8dd6a8b08fc76e9f22205fa7e3010ff9ebcd20c61c80c980733a",
+  "wasmSha256": "21764c26340acf2454a5a3f25c647be84369baa53dab5e782cf5673f968943ba",
+  "frontendTests": {
+    "passed": 80,
+    "failed": 0
+  },
+  "visualChecks": {
+    "passed": 24,
+    "failed": 0,
+    "negativeControlPassed": 12,
+    "negativeControlFailed": 12,
+    "themes": [
+      "dark",
+      "light"
+    ]
+  },
+  "tools": {
+    "node": "v26.13.1",
+    "chromium": "159.0.8154.6"
+  },
+  "packageIntegrity": {
+    "@ace-iot/cdl-diagram": {
+      "version": "0.1.2",
+      "resolved": "https://registry.npmjs.org/@ace-iot/cdl-diagram/-/cdl-diagram-0.1.2.tgz",
+      "integrity": "sha512-CaZ7xhfuvFlvOgjonbiKI4iVAl/4wV3LWWBcmzCyGc4AAQk5SjEKYBhuF4aKbQpKQB2WfEOVfJy96XpiZfTg7w=="
+    },
+    "@ace-iot/cdl-diagram-vue": {
+      "version": "0.1.2",
+      "resolved": "https://registry.npmjs.org/@ace-iot/cdl-diagram-vue/-/cdl-diagram-vue-0.1.2.tgz",
+      "integrity": "sha512-P7N4KK5GoixvSibLrA8+4K9mPKFHmSbeWJM3g9OR2V7OrRg32UQOYowSWXVDp2b0X9YKfHQvRZUOAI9kuTe9NA=="
+    },
+    "@ace-iot/cdl-inspector": {
+      "version": "0.1.0",
+      "resolved": "https://registry.npmjs.org/@ace-iot/cdl-inspector/-/cdl-inspector-0.1.0.tgz",
+      "integrity": "sha512-jngMue21Y2jNZw1juDgz7reYXAZEBlxz+Kjt+qp2V612NzUIw3X9bQewFwTT+EnmXIB6mnKONsjvhPL7qIQrBA=="
+    }
+  },
+  "upstreamReleases": {
+    "@ace-iot/cdl-diagram": {
+      "package": "@ace-iot/cdl-diagram",
+      "version": "0.1.2",
+      "sourceCommit": "8c4484c6022325868b9bcc9fbeff9524220fab16",
+      "sourceDirty": false,
+      "viewSchemaVersion": 1,
+      "geometryVersion": "explorer-1",
+      "symbolCatalogRevision": "d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7",
+      "licenseNotices": "THIRD_PARTY_NOTICES.md",
+      "runtimePathConvention": "cdl-exec-dot-v1"
+    },
+    "@ace-iot/cdl-diagram-vue": {
+      "package": "@ace-iot/cdl-diagram-vue",
+      "version": "0.1.2",
+      "sourceCommit": "8c4484c6022325868b9bcc9fbeff9524220fab16",
+      "sourceDirty": false,
+      "viewSchemaVersion": 1,
+      "geometryVersion": "explorer-1",
+      "symbolCatalogRevision": "d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7",
+      "licenseNotices": "THIRD_PARTY_NOTICES.md",
+      "runtimePathConvention": "cdl-exec-dot-v1"
+    }
+  },
+  "postPackagingValidation": {
+    "root": {
+      "passed": 3,
+      "report": "final-validation-root.json"
+    },
+    "productionBasePath": {
+      "passed": 3,
+      "report": "final-validation-production.json"
+    }
+  },
+  "evidenceSha256": {
+    "README.md": "230e2c59a51034af4b7dcd4af7b2560ce87074e844268024d0482679b8f31341",
+    "browser-production-captures/shared-cdl-exported-CXF-us-90ad8-and-local-inspection-worker/exported-cxf.png": "67a1c366072c7dd4e1cdcf258cfd335181da216f3960cff1352606854643208e",
+    "browser-production-captures/shared-cdl-generated-sourc-c5868-rty-and-Function-provenance/generated-source.png": "24a46f6c1ec57e270fe2f30406630e5c0b70bfee06809078b1d6a0363a1448f4",
+    "browser-production.json": "84f9fbe2fd45860bad7050645dfcd8a4002bc9fd8da17b706c3e2251577d93e7",
+    "browser-root-captures/shared-cdl-exported-CXF-us-90ad8-and-local-inspection-worker/exported-cxf.png": "67a1c366072c7dd4e1cdcf258cfd335181da216f3960cff1352606854643208e",
+    "browser-root-captures/shared-cdl-generated-sourc-c5868-rty-and-Function-provenance/generated-source.png": "24a46f6c1ec57e270fe2f30406630e5c0b70bfee06809078b1d6a0363a1448f4",
+    "browser-root.json": "c9962b8a11c1ddf4d79de9abde93d99e14a20f95e062e2bf023ad7d22f6a86bd",
+    "check-crossings.mjs": "9462aaa12b8c905ed69b8e61b2fc6194c5b957348131ec6c9efbe1b6489e4202",
+    "crossings.json": "4bbdcd4f904a43a21ec040717956be28de45fe92c1914ebec830278c5a35240d",
+    "final-validation-production.json": "e393ac937bb2f1068869c1c5d6dd95e043d58cf5f00ca96810c0cf5f8f04344e",
+    "final-validation-root.json": "b8ee773f05795e20e4ce67bcf933e6bc40c8bebc77de5984490688134b6f6067",
+    "logs/build.log": "2765951c92136ca6fc2b7a8ec1b61f80809e070029381a7dac17dcbb67eedda1",
+    "logs/final-build.log": "575caec0320da97e6733dcfc7f65f0e744b5e94a7bdc6095082436ac5b3f0094",
+    "logs/final-validation-production.log": "77c30367a9c9638e913d09ea3995217110d8c8ecc41b606858e9fe32a314c879",
+    "logs/final-validation-root.log": "e2a939757007141a9d8e6aa3e849d4eaef22f8a108fae15a6b64c848388bb32c",
+    "logs/packaging-final.log": "32ab347b43cc0fa6295ea5495d0eda150c7f2f2e8f825a1a6c60d917e37f0856",
+    "logs/packaging.log": "5e59f69863ea99f062e0cbc934fab2e6322880d0aacdfec671e0875383080d9d",
+    "logs/production.log": "980d574362d540482c5015bab76a445f23e07bd6a066543b19440972306ed0c7",
+    "logs/root.log": "b0255df7d2591ce5f1fbc887aa5ff9d373b36352c7ce4fa96a13d0c233c12923",
+    "logs/unit.log": "1970a8ae77adf604450a593037866acb387c2351177566522940cdd122eccd5d",
+    "negative-control/dark.png": "6875d62881407db0c5cfcbc825d62401df60a749151311794851c3f26424f296",
+    "negative-control/light.png": "0ecfd97cb1e05ab98ea1af191955f16c176587c04d3e09f3b303b5e5d37f86c9",
+    "negative-control/result.json": "44a8916b249e172a2c4d424705223e83eb3780e2531ff4f48883f5163e2d9306",
+    "pixels/dark.png": "c03dc7b538596e82d2349a944d9790bb89ef8a7c8741940c83399d413525966c",
+    "pixels/light.png": "10c38ba9ee440fe52ee0d052f3ac2d5b58913f4fb558560c7871d28835607972",
+    "pixels/result.json": "60f2457624c3757a7bce5ffbc9b1d1a3f5dc5a62d936bc20687664c5f377904b"
+  }
+}
