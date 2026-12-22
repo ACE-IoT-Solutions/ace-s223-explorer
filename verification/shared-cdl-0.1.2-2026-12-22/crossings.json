@@ -1,0 +1,46 @@
+{
+  "cases": [
+    {
+      "name": "different-unit-crossing",
+      "wires": [
+        {"source":"temperature.y","unit":"°C","points":[{"x":120,"y":20},{"x":120,"y":210}]},
+        {"source":"enable.y","unit":"Boolean","points":[{"x":20,"y":100},{"x":370,"y":100}]}
+      ],
+      "samples": [
+        {"meaning":"horizontal signal remains continuous","x":120,"y":100,"unit":"Boolean"},
+        {"meaning":"loop retains vertical signal color","x":126,"y":100,"unit":"°C"}
+      ]
+    },
+    {
+      "name": "overlapping-source-branches",
+      "wires": [
+        {"source":"temperature.y","unit":"°C","points":[{"x":120,"y":20},{"x":120,"y":210}]},
+        {"source":"temperature.y","unit":"°C","points":[{"x":120,"y":30},{"x":120,"y":190}]},
+        {"source":"enable.y","unit":"Boolean","points":[{"x":20,"y":100},{"x":370,"y":100}]}
+      ],
+      "samples": [
+        {"meaning":"duplicate branches do not refill the horizontal gap","x":120,"y":100,"unit":"Boolean"},
+        {"meaning":"shared-source bridge retains its color","x":126,"y":100,"unit":"°C"}
+      ]
+    },
+    {
+      "name": "nearby-mixed-crossings",
+      "wires": [
+        {"source":"temperature.y","unit":"°C","points":[{"x":120,"y":20},{"x":120,"y":210}]},
+        {"source":"flow.y","unit":"kg/s","points":[{"x":138,"y":20},{"x":138,"y":210}]},
+        {"source":"enable.y","unit":"Boolean","points":[{"x":20,"y":100},{"x":370,"y":100}]},
+        {"source":"pressure.y","unit":"Pa","points":[{"x":20,"y":120},{"x":370,"y":120}]}
+      ],
+      "samples": [
+        {"meaning":"first crossing keeps Boolean through-wire","x":120,"y":100,"unit":"Boolean"},
+        {"meaning":"nearby crossing keeps Boolean through-wire","x":138,"y":100,"unit":"Boolean"},
+        {"meaning":"second horizontal unit stays continuous","x":120,"y":120,"unit":"Pa"},
+        {"meaning":"second nearby unit stays continuous","x":138,"y":120,"unit":"Pa"},
+        {"meaning":"first loop keeps temperature color","x":126,"y":100,"unit":"°C"},
+        {"meaning":"second loop keeps flow color","x":144,"y":100,"unit":"kg/s"},
+        {"meaning":"lower first loop keeps temperature color","x":126,"y":120,"unit":"°C"},
+        {"meaning":"lower second loop keeps flow color","x":144,"y":120,"unit":"kg/s"}
+      ]
+    }
+  ]
+}

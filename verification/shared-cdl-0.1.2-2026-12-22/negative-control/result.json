@@ -1,0 +1,498 @@
+{
+  "status": "fail",
+  "scope": "installed-shared-CDL-wire-pixel-regression",
+  "capturedAt": "2026-12-22T22:25:37.268Z",
+  "packages": {
+    "cdl-diagram": "0.1.1",
+    "cdl-diagram-vue": "0.1.1"
+  },
+  "browser": "159.0.8154.6",
+  "fixtureSha256": "4bbdcd4f904a43a21ec040717956be28de45fe92c1914ebec830278c5a35240d",
+  "method": "Server-render the actual published Vue WireLayer, render its SVG in Chromium, then sample full-page screenshot pixels. Checks cover horizontal continuity and vertical loop colors, shared-source overlap, nearby mixed-type crossings, multiple viewers and both themes. Existing application browser acceptance separately exercises live viewer interaction.",
+  "checks": [
+    {
+      "meaning": "horizontal signal remains continuous",
+      "x": 132,
+      "y": 138,
+      "unit": "Boolean",
+      "case": "different-unit-crossing",
+      "rgb": [
+        23,
+        27,
+        36
+      ],
+      "theme": "dark",
+      "expected": [
+        211,
+        154,
+        223
+      ],
+      "maximumError": 188,
+      "pass": false
+    },
+    {
+      "meaning": "loop retains vertical signal color",
+      "x": 138,
+      "y": 138,
+      "unit": "°C",
+      "case": "different-unit-crossing",
+      "rgb": [
+        233,
+        145,
+        108
+      ],
+      "theme": "dark",
+      "expected": [
+        232,
+        144,
+        106
+      ],
+      "maximumError": 2,
+      "pass": true
+    },
+    {
+      "meaning": "duplicate branches do not refill the horizontal gap",
+      "x": 132,
+      "y": 445,
+      "unit": "Boolean",
+      "case": "overlapping-source-branches",
+      "rgb": [
+        23,
+        27,
+        36
+      ],
+      "theme": "dark",
+      "expected": [
+        211,
+        154,
+        223
+      ],
+      "maximumError": 188,
+      "pass": false
+    },
+    {
+      "meaning": "shared-source bridge retains its color",
+      "x": 138,
+      "y": 445,
+      "unit": "°C",
+      "case": "overlapping-source-branches",
+      "rgb": [
+        233,
+        145,
+        108
+      ],
+      "theme": "dark",
+      "expected": [
+        232,
+        144,
+        106
+      ],
+      "maximumError": 2,
+      "pass": true
+    },
+    {
+      "meaning": "first crossing keeps Boolean through-wire",
+      "x": 132,
+      "y": 752,
+      "unit": "Boolean",
+      "case": "nearby-mixed-crossings",
+      "rgb": [
+        23,
+        27,
+        36
+      ],
+      "theme": "dark",
+      "expected": [
+        211,
+        154,
+        223
+      ],
+      "maximumError": 188,
+      "pass": false
+    },
+    {
+      "meaning": "nearby crossing keeps Boolean through-wire",
+      "x": 150,
+      "y": 752,
+      "unit": "Boolean",
+      "case": "nearby-mixed-crossings",
+      "rgb": [
+        23,
+        27,
+        36
+      ],
+      "theme": "dark",
+      "expected": [
+        211,
+        154,
+        223
+      ],
+      "maximumError": 188,
+      "pass": false
+    },
+    {
+      "meaning": "second horizontal unit stays continuous",
+      "x": 132,
+      "y": 772,
+      "unit": "Pa",
+      "case": "nearby-mixed-crossings",
+      "rgb": [
+        23,
+        27,
+        36
+      ],
+      "theme": "dark",
+      "expected": [
+        158,
+        144,
+        233
+      ],
+      "maximumError": 197,
+      "pass": false
+    },
+    {
+      "meaning": "second nearby unit stays continuous",
+      "x": 150,
+      "y": 772,
+      "unit": "Pa",
+      "case": "nearby-mixed-crossings",
+      "rgb": [
+        23,
+        27,
+        36
+      ],
+      "theme": "dark",
+      "expected": [
+        158,
+        144,
+        233
+      ],
+      "maximumError": 197,
+      "pass": false
+    },
+    {
+      "meaning": "first loop keeps temperature color",
+      "x": 138,
+      "y": 752,
+      "unit": "°C",
+      "case": "nearby-mixed-crossings",
+      "rgb": [
+        233,
+        145,
+        108
+      ],
+      "theme": "dark",
+      "expected": [
+        232,
+        144,
+        106
+      ],
+      "maximumError": 2,
+      "pass": true
+    },
+    {
+      "meaning": "second loop keeps flow color",
+      "x": 156,
+      "y": 752,
+      "unit": "kg/s",
+      "case": "nearby-mixed-crossings",
+      "rgb": [
+        100,
+        195,
+        212
+      ],
+      "theme": "dark",
+      "expected": [
+        99,
+        194,
+        211
+      ],
+      "maximumError": 1,
+      "pass": true
+    },
+    {
+      "meaning": "lower first loop keeps temperature color",
+      "x": 138,
+      "y": 772,
+      "unit": "°C",
+      "case": "nearby-mixed-crossings",
+      "rgb": [
+        233,
+        145,
+        108
+      ],
+      "theme": "dark",
+      "expected": [
+        232,
+        144,
+        106
+      ],
+      "maximumError": 2,
+      "pass": true
+    },
+    {
+      "meaning": "lower second loop keeps flow color",
+      "x": 156,
+      "y": 772,
+      "unit": "kg/s",
+      "case": "nearby-mixed-crossings",
+      "rgb": [
+        100,
+        195,
+        212
+      ],
+      "theme": "dark",
+      "expected": [
+        99,
+        194,
+        211
+      ],
+      "maximumError": 1,
+      "pass": true
+    },
+    {
+      "meaning": "horizontal signal remains continuous",
+      "x": 132,
+      "y": 138,
+      "unit": "Boolean",
+      "case": "different-unit-crossing",
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "theme": "light",
+      "expected": [
+        234,
+        177,
+        245
+      ],
+      "maximumError": 78,
+      "pass": false
+    },
+    {
+      "meaning": "loop retains vertical signal color",
+      "x": 138,
+      "y": 138,
+      "unit": "°C",
+      "case": "different-unit-crossing",
+      "rgb": [
+        255,
+        167,
+        128
+      ],
+      "theme": "light",
+      "expected": [
+        255,
+        167,
+        128
+      ],
+      "maximumError": 0,
+      "pass": true
+    },
+    {
+      "meaning": "duplicate branches do not refill the horizontal gap",
+      "x": 132,
+      "y": 445,
+      "unit": "Boolean",
+      "case": "overlapping-source-branches",
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "theme": "light",
+      "expected": [
+        234,
+        177,
+        245
+      ],
+      "maximumError": 78,
+      "pass": false
+    },
+    {
+      "meaning": "shared-source bridge retains its color",
+      "x": 138,
+      "y": 445,
+      "unit": "°C",
+      "case": "overlapping-source-branches",
+      "rgb": [
+        255,
+        167,
+        128
+      ],
+      "theme": "light",
+      "expected": [
+        255,
+        167,
+        128
+      ],
+      "maximumError": 0,
+      "pass": true
+    },
+    {
+      "meaning": "first crossing keeps Boolean through-wire",
+      "x": 132,
+      "y": 752,
+      "unit": "Boolean",
+      "case": "nearby-mixed-crossings",
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "theme": "light",
+      "expected": [
+        234,
+        177,
+        245
+      ],
+      "maximumError": 78,
+      "pass": false
+    },
+    {
+      "meaning": "nearby crossing keeps Boolean through-wire",
+      "x": 150,
+      "y": 752,
+      "unit": "Boolean",
+      "case": "nearby-mixed-crossings",
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "theme": "light",
+      "expected": [
+        234,
+        177,
+        245
+      ],
+      "maximumError": 78,
+      "pass": false
+    },
+    {
+      "meaning": "second horizontal unit stays continuous",
+      "x": 132,
+      "y": 772,
+      "unit": "Pa",
+      "case": "nearby-mixed-crossings",
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "theme": "light",
+      "expected": [
+        181,
+        167,
+        255
+      ],
+      "maximumError": 88,
+      "pass": false
+    },
+    {
+      "meaning": "second nearby unit stays continuous",
+      "x": 150,
+      "y": 772,
+      "unit": "Pa",
+      "case": "nearby-mixed-crossings",
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "theme": "light",
+      "expected": [
+        181,
+        167,
+        255
+      ],
+      "maximumError": 88,
+      "pass": false
+    },
+    {
+      "meaning": "first loop keeps temperature color",
+      "x": 138,
+      "y": 752,
+      "unit": "°C",
+      "case": "nearby-mixed-crossings",
+      "rgb": [
+        255,
+        167,
+        128
+      ],
+      "theme": "light",
+      "expected": [
+        255,
+        167,
+        128
+      ],
+      "maximumError": 0,
+      "pass": true
+    },
+    {
+      "meaning": "second loop keeps flow color",
+      "x": 156,
+      "y": 752,
+      "unit": "kg/s",
+      "case": "nearby-mixed-crossings",
+      "rgb": [
+        122,
+        217,
+        232
+      ],
+      "theme": "light",
+      "expected": [
+        122,
+        217,
+        233
+      ],
+      "maximumError": 1,
+      "pass": true
+    },
+    {
+      "meaning": "lower first loop keeps temperature color",
+      "x": 138,
+      "y": 772,
+      "unit": "°C",
+      "case": "nearby-mixed-crossings",
+      "rgb": [
+        255,
+        167,
+        128
+      ],
+      "theme": "light",
+      "expected": [
+        255,
+        167,
+        128
+      ],
+      "maximumError": 0,
+      "pass": true
+    },
+    {
+      "meaning": "lower second loop keeps flow color",
+      "x": 156,
+      "y": 772,
+      "unit": "kg/s",
+      "case": "nearby-mixed-crossings",
+      "rgb": [
+        122,
+        217,
+        232
+      ],
+      "theme": "light",
+      "expected": [
+        122,
+        217,
+        233
+      ],
+      "maximumError": 1,
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "independentPhysicalValidation": false,
+  "humanLearningValidated": false,
+  "publishedVerification": false
+}
