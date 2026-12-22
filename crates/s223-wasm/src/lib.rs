@@ -30,9 +30,11 @@ mod layer_simulation;
 mod layer_stages;
 mod simulation_context;
 mod simulation_progress;
+mod stream_fingerprint;
 mod workspace_api;
 pub use workspace_api::{
     generate_workspace_layer, generate_workspace_layers, generate_workspace_stages,
+    workspace_manifests,
 };
 mod context_labels;
 mod layer_types;
@@ -69,9 +71,30 @@ fn error(message: String) -> serde_json::Value {
 /// Validate a project document and return its focusable diagnostic array as JSON.
 #[wasm_bindgen]
 pub fn validate_project(json: &str) -> String {
-    let compiled: serde_json::Value =
-        serde_json::from_str(&compile_project(json)).expect("native compile envelope serializes");
-    compiled["diagnostics"].to_string()
+    let document = match pid_model::parse(json) {
+        Ok(value) => value,
+        Err(message) => return serde_json::json!([error(message)]).to_string(),
+    };
+    let (document, mut diagnostics) = project_refresh::refresh(document);
+    match pid_model::compile_layers(&document) {
+        Err(mut failures) => {
+            failures.append(&mut diagnostics);
+            diagnostics = failures;
+        }
+        Ok(graph) => {
+            let mut checked = pid_model::validate(&document);
+            checked.append(&mut diagnostics);
+            match crate::prepared_model::prepare(&graph) {
+                Ok((_, report)) => {
+                    checked.extend(generated_api::semantic_diagnostics(&document, &report))
+                }
+                Err(failure) => checked.push(failure),
+            }
+            diagnostics = checked;
+        }
+    }
+    project_refresh::qualify(&document, &mut diagnostics);
+    serde_json::json!(diagnostics).to_string()
 }
 
 /// Compile a project through the official SHACL validation and inference pipeline.
@@ -306,6 +329,8 @@ mod tests {
             complete: true,
             applicable: true,
             issues: vec![s223_shacl::SemanticIssue {
+                focus_label: None,
+                focus_exists: true,
                 code: "urn:component".into(),
                 focus: "<urn:focus>".into(),
                 path: None,

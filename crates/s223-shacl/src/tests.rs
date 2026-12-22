@@ -1,6 +1,22 @@
 use super::*;
 
 #[test]
+fn findings_identify_model_subjects_and_labels_without_generated_artifacts() {
+    let graph = Graph::new().unwrap();
+    graph.load_turtle("@prefix s223:<http://data.ashrae.org/standard223#>. @prefix rdfs:<http://www.w3.org/2000/01/rdf-schema#>. <urn:review:sensor> a s223:TemperatureSensor; rdfs:label \"Z training sensor\", \"A training sensor\"; s223:observes <urn:review:temperature> .").unwrap();
+    let report = Engine::official().unwrap().validate_infer(&graph).unwrap();
+    assert!(report.complete);
+    assert!(!report.conforms);
+    let finding = report
+        .issues
+        .iter()
+        .find(|issue| issue.focus == "<urn:review:sensor>")
+        .unwrap();
+    assert!(finding.focus_exists);
+    assert_eq!(finding.focus_label.as_deref(), Some("A training sensor"));
+}
+
+#[test]
 fn sparql_property_reports_do_not_fabricate_missing_value_nodes() {
     let cases = [
         (

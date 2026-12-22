@@ -40,7 +40,7 @@ fn compatible_equipment_port_profiles_share_the_generic_routing_path() {
     // unavailable/partial authoring recipes. This is layout admission, not SHACL certification.
     let mut seen = BTreeSet::new();
     let templates: Vec<_> = s223_model::equipment_catalog()
-        .into_iter()
+        .iter()
         .filter(|t| {
             seen.insert((
                 t.s223_class.clone(),

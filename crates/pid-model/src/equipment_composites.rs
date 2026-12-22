@@ -58,8 +58,9 @@ fn child(
     x: f64,
 ) -> Equipment {
     let template = s223_model::equipment_catalog()
-        .into_iter()
+        .iter()
         .find(|t| t.id == template)
+        .cloned()
         .expect("source-checked child template");
     let id = allocate(doc, &format!("{}-{suffix}", parent.id));
     let ports = template

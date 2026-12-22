@@ -11,12 +11,14 @@ const ALL: &[&str] = &[
     "guideline36",
     "rdf",
 ];
+#[derive(Clone)]
 struct Current {
     dataset: String,
     hints: String,
     output: GeneratedArtifacts,
     evaluated: BTreeSet<String>,
     consumers: Vec<(String, crate::LayerUse)>,
+    fingerprints: std::collections::BTreeMap<String, String>,
 }
 thread_local! {
     static CURRENT:RefCell<Option<Current>>=const{RefCell::new(None)};
@@ -45,7 +47,12 @@ fn dependencies(layer: &str) -> Option<BTreeSet<String>> {
     };
     Some(ids.iter().map(|id| (*id).into()).collect())
 }
-fn generate(dataset: &str, hints_json: &str, layer: &str) -> Result<GeneratedArtifacts, String> {
+fn generate(
+    dataset: &str,
+    hints_json: &str,
+    layer: &str,
+    summary: bool,
+) -> Result<GeneratedArtifacts, String> {
     let requested = dependencies(layer)
         .ok_or_else(|| error("UnknownLayer", format!("Unknown workspace layer: {layer}")))?;
     let hints = if hints_json.trim().is_empty() {
@@ -91,6 +98,7 @@ fn generate(dataset: &str, hints_json: &str, layer: &str) -> Result<GeneratedArt
             output,
             evaluated: BTreeSet::new(),
             consumers: vec![],
+            fingerprints: Default::default(),
         }
     });
     let new: BTreeSet<_> = requested.difference(&current.evaluated).cloned().collect();
@@ -99,8 +107,14 @@ fn generate(dataset: &str, hints_json: &str, layer: &str) -> Result<GeneratedArt
         let scene = new.contains("hmi");
         let fdd = new.contains("analytics");
         if brick || scene || fdd {
-            let parts =
-                crate::static_layers::generate_selected(&graph, hints.as_ref(), brick, scene, fdd);
+            let parts = crate::static_layers::selected_mode(
+                &graph,
+                hints.as_ref(),
+                brick,
+                scene,
+                fdd,
+                !summary,
+            );
             current.output.diagnostics.extend(parts.diagnostics);
             if brick {
                 current.output.brick = parts.brick;
@@ -114,8 +128,15 @@ fn generate(dataset: &str, hints_json: &str, layer: &str) -> Result<GeneratedArt
             }
         }
         if new.contains("control") {
-            current.output.cdl =
-                crate::optional_controls::generate(&graph, &mut current.output.diagnostics);
+            let (artifact, stamp) = crate::optional_controls::generate_mode(
+                &graph,
+                &mut current.output.diagnostics,
+                !summary,
+            );
+            current.output.cdl = artifact;
+            current
+                .fingerprints
+                .insert("control".into(), stamp.unwrap_or_default());
         }
         let (layers, consumers) =
             crate::layer_manifest::build_selected(&graph, &current.output, &new);
@@ -146,6 +167,23 @@ fn generate(dataset: &str, hints_json: &str, layer: &str) -> Result<GeneratedArt
             &current.consumers,
         );
     }
+    if summary {
+        use crate::stream_fingerprint::fingerprint;
+        current
+            .fingerprints
+            .insert("hmi".into(), fingerprint(&current.output.scene));
+        current
+            .fingerprints
+            .insert("brick".into(), fingerprint(&current.output.brick));
+        current
+            .fingerprints
+            .insert("analytics".into(), fingerprint(&current.output.fdd));
+        if let Ok(projection) = pid_model::project_graph(&graph, None) {
+            current
+                .fingerprints
+                .insert("simulation".into(), fingerprint(&projection.document));
+        }
+    }
     let output = current.output.clone();
     CURRENT.with(|cache| *cache.borrow_mut() = Some(current));
     Ok(output)
@@ -154,7 +192,7 @@ fn generate(dataset: &str, hints_json: &str, layer: &str) -> Result<GeneratedArt
 /// remain pending, and subsequent requests accumulate only for this exact dataset/hints.
 #[wasm_bindgen]
 pub fn generate_workspace_layer(dataset: &str, layer: &str, hints_json: &str) -> String {
-    match generate(dataset, hints_json, layer) {
+    match generate(dataset, hints_json, layer, false) {
         Ok(output) => serde_json::to_string(&output).unwrap(),
         Err(output) => output,
     }
@@ -163,6 +201,32 @@ pub fn generate_workspace_layer(dataset: &str, layer: &str, hints_json: &str) ->
 #[wasm_bindgen]
 pub fn generate_workspace_layers(dataset: &str, hints_json: &str) -> String {
     generate_workspace_layer(dataset, "all", hints_json)
+}
+/// Return complete consumer manifests and lineage without transporting diagrams or code.
+/// Callers defer this background work until editing is idle. Native projections are
+/// reused through their existing caches; detailed views remain demand-driven.
+/// This operation never runs a simulation or marks an unopened view as requested.
+#[wasm_bindgen]
+pub fn workspace_manifests(dataset: &str) -> String {
+    let retained = CURRENT.with(|cache| cache.borrow_mut().take());
+    let summary = generate(dataset, "", "all", true);
+    let fingerprints = CURRENT.with(|cache| {
+        cache
+            .borrow()
+            .as_ref()
+            .map(|value| value.fingerprints.clone())
+            .unwrap_or_default()
+    });
+    CURRENT.with(|cache| *cache.borrow_mut() = retained);
+    match summary {
+        Ok(mut output) => {
+            for layer in &mut output.layers {
+                layer.implementation.clear();
+            }
+            serde_json::json!({"layers":output.layers,"lineage":output.lineage,"diagnostics":output.diagnostics,"fingerprints":fingerprints}).to_string()
+        }
+        Err(output) => output,
+    }
 }
 /// Full baseline comparisons are an explicit request, even after partial generation.
 #[wasm_bindgen]
@@ -177,7 +241,7 @@ pub fn generate_workspace_stages(dataset: &str) -> String {
             .unwrap()
         }
     };
-    match generate(dataset, "", "all") {
+    match generate(dataset, "", "all", false) {
         Ok(output) => {
             let output = crate::layer_stages::finish(&graph, output);
             serde_json::to_string(&GenerationStagesResult {

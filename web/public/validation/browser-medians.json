@@ -1,24 +1,122 @@
 {
+  "scope": "local-browser-engine-comparison",
+  "capturedOn": "2026-12-22",
+  "method": "Three fresh Chromium contexts per engine, same Vite development frontend and host, sequential runs at the sole app preview on 127.0.0.1:4191. Worker completion and DOM milestones; compilation and other acceptance jobs paused during timing. Candidate runs preceded baseline runs; not randomized. Host load is retained per run.",
+  "independentPhysicalValidation": false,
+  "publishedVerification": false,
+  "runs": {
+    "before": [
+      {
+        "path": "verification/communications-rust-review-2026-12-21/baseline-1.json",
+        "sha256": "6a0c56f8c6057132c09da7d9fa7ca26522434b82ea86a6a48e74225bfad4cc0b",
+        "completedAt": "2026-12-22T04:46:22.157375+00:00"
+      },
+      {
+        "path": "verification/communications-rust-review-2026-12-21/baseline-2.json",
+        "sha256": "cf6db066e641901f923f408de6c3e41f5001f0d721b09910317a8dfd1b04c368",
+        "completedAt": "2026-12-22T04:47:10.869045+00:00"
+      },
+      {
+        "path": "verification/communications-rust-review-2026-12-21/baseline-3.json",
+        "sha256": "dd66a88acaac4609f87075d4caa71bcdb6f692a99bfa6b624b67cc74aa08377d",
+        "completedAt": "2026-12-22T04:47:56.966589+00:00"
+      }
+    ],
+    "after": [
+      {
+        "path": "verification/communications-rust-review-2026-12-21/candidate-1.json",
+        "sha256": "3abd1e6ee47463eded22f77ce6a4c681ebdc23c3ba7e593c48b587e595e7b88f",
+        "completedAt": "2026-12-22T04:43:50.465939+00:00"
+      },
+      {
+        "path": "verification/communications-rust-review-2026-12-21/candidate-2.json",
+        "sha256": "acb7b46bdeca9884f4fce8234cae59e67fd95aa3f4a9bb4bba52a8a0a67a98fe",
+        "completedAt": "2026-12-22T04:44:33.979522+00:00"
+      },
+      {
+        "path": "verification/communications-rust-review-2026-12-21/candidate-3.json",
+        "sha256": "3ca1a96d03bcf9185935cebb19dc2b8b2da5ef07d6db6129fcea1d16ad2723ac",
+        "completedAt": "2026-12-22T04:45:16.419302+00:00"
+      }
+    ]
+  },
+  "probeSha256": "c17d1b759fed8a7edd3ed68eac73c88dc3a1cecd54e843a115931e5ce9e61d12",
+  "tools": {
+    "node": "v26.13.1",
+    "playwright": "1.65.2",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O"
+  },
+  "baselineReceipt": "verification/pedagogy-review-2026-12-20/acceptance.json",
   "before": {
-    "hmiMs": 7244,
-    "completedSimulationMs": 20736.799999952316,
-    "firstGoodDomReadingMs": 21402.900000095367,
-    "renameHmiMs": 10136.099999904633,
-    "renameCompletedSimulationMs": 22091.200000047684,
+    "hmiMs": 8100.400000095367,
+    "completedSimulationMs": 22701.200000047684,
+    "firstGoodDomReadingMs": 22945.800000190735,
+    "renameHmiMs": 10980.200000047684,
+    "renameCompletedSimulationMs": 24034.900000095367,
     "runtimeWasmIdentities": [
-      "55086f296923d96b9d4bd5e751e86bda2320787765a7025004e82fc1059bae95"
+      "ba5579f64cee4638e9fc4388ed955be0b5f21fec1128b4d39e770b23e12cbf40"
     ],
     "pageErrors": []
   },
   "after": {
-    "hmiMs": 7346.399999856949,
-    "completedSimulationMs": 20856.700000047684,
-    "firstGoodDomReadingMs": 21086.599999904633,
-    "renameHmiMs": 10202.299999952316,
-    "renameCompletedSimulationMs": 22527.900000095367,
+    "hmiMs": 6667.199999809265,
+    "completedSimulationMs": 19051.099999904633,
+    "firstGoodDomReadingMs": 19325.5,
+    "renameHmiMs": 9088.100000143051,
+    "renameCompletedSimulationMs": 21416,
     "runtimeWasmIdentities": [
-      "db777a4a6436f8e1b08b94951a1b0226a0709659262dd6431619cd8da73778d9"
+      "a4fab12b09f5054d3dd8cd62567c85825171ee99bcbb7b4467abd133d799336f"
     ],
     "pageErrors": []
+  },
+  "improvementPercent": {
+    "hmiMs": 17.692953437721947,
+    "completedSimulationMs": 16.078885698268742,
+    "firstGoodDomReadingMs": 15.777615076225892,
+    "renameHmiMs": 17.231926557771406,
+    "renameCompletedSimulationMs": 10.89623838703292
+  },
+  "postTimingChanges": "Validation receipt presentation/packaging and a browser assertion wording were updated after timing. Workspace/editor/worker implementation and the compared engines were unchanged.",
+  "workspaceSourceSha256": {
+    "web/src/components/WorkspacePage.vue": "33b603b908b1b3a7e5f8d78cc075632e5d33ffbfbda52b6b25d40c1ce7a8c05f",
+    "web/src/components/workspace/G36RequestRoutes.vue": "8473b135a419bf298cd4efb09228c48753a727aad9e12c5059eed6842630ac4a",
+    "web/src/components/workspace/GenerationStages.vue": "584c09229c44b42d4ac68550ff4975458877d8789b61d0094dadd534bcc42c78",
+    "web/src/components/workspace/GuidelineAhuAnalytics.vue": "9521ad23355aa287dfb090018782b50ea07a0cd8cc670d468242fb47549cbdfd",
+    "web/src/components/workspace/GuidelineAnalytics.vue": "b961ec164e23ddd3b90e97e547054290e8a64b84c4351f0376e5e46418e0b284",
+    "web/src/components/workspace/GuidelineControlView.vue": "bd483d683d0cf5c9a560b03ae35cae0d6df47f9aff46053c519d64e8a268ffac",
+    "web/src/components/workspace/LayerContextValue.vue": "fca56887d0799bc4dbbed297c27e55b63994b5218ca3e7b815e192ed1b04cc49",
+    "web/src/components/workspace/LayerHeader.vue": "5429cb083b62b0e908535acf95f0e060e7bc43a8cd17bbaefb398ffd7c217b90",
+    "web/src/components/workspace/LayerTour.vue": "f659e7c8f6667292d9ad5423ea85b5bec253cdeb7e5c7dc89987d2c4a5e86fde",
+    "web/src/components/workspace/LineagePanel.vue": "e3e98ba64607687a4eeff075760ebeb0d395ad0eba7b8f23d7d737d5fc656dfe",
+    "web/src/components/workspace/SharedModelValues.vue": "52e69080d2d971260264186369e34bdbad8771dce3e64df4026710a7f1f77c2d",
+    "web/src/components/workspace/SimulationProgress.vue": "67ea451db79fb7c596e29d2a00614df8e2a3d7fdb98f55cdece42a4eae2da32b",
+    "web/src/components/workspace/SourceControlBrowser.vue": "a16da471259823c7cb4ce9f985c0cb78070594546ffb5295bb5d34b244970ca9",
+    "web/src/lib/cdl-diagram-client.ts": "cf2441a17c9ed06fbc4163e2396a98aaf8555cf0b90f94a2b3eae33a8c5ee234",
+    "web/src/lib/diagnostic-label.ts": "4744f3c803a338867f92e033f66fd1dc92347075cc9797fd8073dd998fc5a0a2",
+    "web/src/lib/editor-activity.ts": "f4d1e837c2089143cd88dfbfffbe98dd29004efbcd785f8384ddd639936a08ce",
+    "web/src/lib/engine-compatibility.ts": "491b147e522bc3ebbef07a0da29cd55cfd9308abaa1adca560109656468616d5",
+    "web/src/lib/engine-identity.ts": "5a2e5b28357deddd3e4e9466bfa0ee457a5e8f1c7aac5c8069e16d3908ab51c3",
+    "web/src/lib/g36-request-paths.ts": "fbacff11b6262dc22e105247b8e0906337baabbeab816a9fb2920ee120da4ac2",
+    "web/src/lib/layer-change-tracker.ts": "13cd97ee15b36a53db9438875d0a2d0170e1f3c5764a61691db7a39b2a0b6f6f",
+    "web/src/lib/layer-context.ts": "cade539c402bb1f8ba7d251f3bd5a1066b77636566cf70ce7d0a8f11a304cd82",
+    "web/src/lib/layers.ts": "1725872f5e65a898d318010945dbf605b814de0f0c30fe1575a35fab28c2eb5a",
+    "web/src/lib/learning-citations.ts": "ffc2f2d3512647524eac6bb3d38d49c98b7833fc4d96c5d3bc1af23623e9cb64",
+    "web/src/lib/learning-navigation.ts": "9cff8eb65b5cf3b65527c0fcbaa172a09964ca2a0251c202a7e4845ec620ab86",
+    "web/src/lib/lesson-experiment.ts": "a84043cd3b2b8df0a0c1b0233272736efff57048a34dc57ab785b760eb3bc4d0",
+    "web/src/lib/model-session.ts": "b948adcd721389b67a17f1d078725e315c1c392d662bfce0d78ac2fe651efa47",
+    "web/src/lib/native-clipboard.ts": "b1cde1129e1121e4e1a08342e8b2bc0532e4d3d1fff77d677151d7ea023a5554",
+    "web/src/lib/native-editor.ts": "4f2a4b6e7fabe17e0de8cf51ee40da6526a77fa66b54ffd3f296aefea8504b58",
+    "web/src/lib/native-unit-labels.ts": "a999efb5890c68dd24ae297a1fb054918b5bf7faa09f207af2daffbd712787a1",
+    "web/src/lib/presentation-labels.ts": "fe78bcf744a4cdc744129ecc3d54f4b432d471962ae08fec88266232f9d34b91",
+    "web/src/lib/project-examples.ts": "ee470446be03181239fe967fc5899f3b9705a72a8fddac6fe7267ea22698df18",
+    "web/src/lib/project.ts": "85a939b39c90da82f3d8635382584571d36d53c5417b4d6aeca831d48d665f89",
+    "web/src/lib/quiz-delivery.ts": "61f5ffd96db88e197f9d2ad7d869c095e81ec1a668da10d3134db2dbf9f69159",
+    "web/src/lib/quiz-review.ts": "a2ef03ca5c8885a51499483e68d4f9ae860c4bc0db9b01cd48bd02c25eece1ff",
+    "web/src/lib/quiz.ts": "0d3256639b291b4ca4d123ec55dc014fd915be2b78e3a957554d436a440192c9",
+    "web/src/lib/spatial-operator.ts": "f5fa43c8e5e141d1f1e7c75918756c621cbdf5f4dad0113b012f92a3ffc48ed6",
+    "web/src/lib/use-live-workspace.ts": "85d8dc7dc99d63574b714f607cae353f4cd3a8d1ea87531c0968dbcf90d72a79",
+    "web/src/lib/useBrickOverlay.ts": "6defbae6d6bcf15c3b8e3bdfe32893ea54b74e22a7f8c074a781071c63f34079",
+    "web/src/lib/wasm-protocol.ts": "4d31ba0fe813392eb0e27931eb422124b27c780c5cec7506581b5d30924f34ae",
+    "web/src/lib/wasm.ts": "5e41201a62229e9e0028a46c530aa10501dcb5e2d37a9064faf43273fca4447b"
   }
 }

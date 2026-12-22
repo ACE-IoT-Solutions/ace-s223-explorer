@@ -70,6 +70,7 @@ export const evaluateFaults = (rules: Rule[], series: PointSeries[]) => model.in
 export const simulateProject = (json: string, request: SimulationRequest) => simulation.invoke<SimulationEnvelope>('simulate_project', [json, JSON.stringify(request)]);
 export const stopSimulationWorker = () => simulation.cancel('Simulation stopped');
 
+export const readWorkspaceManifests=(dataset:string)=>model.invoke<Pick<GeneratedArtifacts,'layers'|'lineage'|'diagnostics'>&{fingerprints:Record<string,string>}>('workspace_manifests',[dataset]);
 export const generateGraphArtifacts = (dataset: string) => model.invoke<GeneratedArtifacts>('generate_workspace_layers', [dataset, '']);
 export const generateGraphLayerArtifacts = (dataset:string,layer:string) => model.invoke<GeneratedArtifacts>('generate_workspace_layer',[dataset,layer,'']);
 export const simulateGraph = (dataset: string, request: SimulationRequest,progress?:(sample:Sample)=>void) => simulation.invoke<SimulationEnvelope>('simulate_from_graph', [dataset, JSON.stringify(request)],value=>progress?.(value as Sample));

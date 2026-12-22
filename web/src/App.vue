@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import {loadNamedExample,loadPublishedExample} from "./lib/project-examples";
-import { initializeProject } from "./lib/project";
+import {learningReturn,readLearningReturn} from "./lib/learning-navigation";
+import {selectSource} from "./lib/layers";
+import { initializeProject,focusTarget } from "./lib/project";
 import LearnPage from "./components/LearnPage.vue";
 import WorkspacePage from "./components/WorkspacePage.vue";
 import {activeLayer,layerOrder,type LayerId} from "./lib/layers";
@@ -26,11 +28,16 @@ function changeAppearance(event: Event) {
 const isWorkspace=computed(()=>["workspace","editor","generated"].includes(route.value));
 const routeLabel = computed(() => isWorkspace.value?"Workspace":nav.find((n) => n.id === route.value)?.label ?? "Learn");
 watch(route, (next) => { if (['workspace','editor','generated'].includes(next)) void initializeProject(); });
-function syncRoute() {
+let navigationEpoch=0;
+async function syncRoute() {
+  const token=++navigationEpoch;
   const [path='',query='']=location.hash.slice(1).split('?'),parts=path.split('/'),id=parts[0] as Route;
   route.value = nav.some(item=>item.id===id)||id==='editor'||id==='generated'?id:'learn';
-  const layer=new URLSearchParams(query).get('layer');if(layer&&layerOrder.includes(layer as LayerId))activeLayer.value=layer as LayerId;
-  if(['workspace','editor','generated'].includes(id)&&parts[1]==='example'&&parts[2])void loadNamedExample(parts[2]);
+  const params=new URLSearchParams(query);
+  const layer=params.get('layer');if(layer&&layerOrder.includes(layer as LayerId))activeLayer.value=layer as LayerId;
+  if(['workspace','editor','generated'].includes(id)&&parts[1]==='example'&&parts[2]){const loaded=await loadNamedExample(parts[2],!!params.get('return'));if(token!==navigationEpoch)return;if(!loaded){history.replaceState(null,'',`${location.pathname}${location.search}#workspace?layer=${activeLayer.value}`);return}}
+  if(token!==navigationEpoch)return;
+  if(['workspace','editor','generated'].includes(id)){learningReturn.value=readLearningReturn(params.get('return'));const selected=params.get('select');if(selected){selectSource(selected);focusTarget.value=selected}}
   if(['workspace','editor','generated'].includes(id)&&parts[1]==='published'&&parts[2]==='open223-vav')void loadPublishedExample();
 }
 

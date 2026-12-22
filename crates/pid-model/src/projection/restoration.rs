@@ -27,6 +27,17 @@ fn text(input: &str, entries: &Entries<'_>) -> String {
 pub(super) fn restore_text(resources: &BTreeMap<String, String>, input: &str) -> String {
     text(input, &entries(resources))
 }
+pub(super) fn restore_strings<'a>(
+    resources: &BTreeMap<String, String>,
+    values: impl IntoIterator<Item = &'a mut String>,
+) {
+    let entries = entries(resources);
+    if !entries.is_empty() {
+        for value in values {
+            *value = text(value, &entries);
+        }
+    }
+}
 pub(super) fn restore_json(resources: &BTreeMap<String, String>, value: &mut serde_json::Value) {
     fn apply(value: &mut serde_json::Value, entries: &Entries<'_>) {
         match value {

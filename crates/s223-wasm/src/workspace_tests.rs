@@ -1,5 +1,57 @@
 //! Lazy native stage evidence must equal the original complete-generation contract.
 use super::*;
+
+#[test]
+fn diagnostics_only_validation_matches_compile_without_export_roundtrips() {
+    for source in [
+        "",
+        "{}",
+        include_str!("../../../examples/single-duct-vav.json"),
+        include_str!("../../../examples/guideline36-two-zone.json"),
+    ] {
+        let validation: serde_json::Value =
+            serde_json::from_str(&validate_project(source)).unwrap();
+        let compiled: serde_json::Value = serde_json::from_str(&compile_project(source)).unwrap();
+        assert_eq!(validation, compiled["diagnostics"]);
+    }
+}
+
+#[test]
+fn additional_input_counts_exclude_supplied_defaults_and_follow_model_values() {
+    let source = include_str!("../../../examples/guideline36-two-zone.json");
+    let before: serde_json::Value = serde_json::from_str(&generate_artifacts(source)).unwrap();
+    let layers = before["layers"].as_array().unwrap();
+    let analytics = layers.iter().find(|l| l["id"] == "analytics").unwrap();
+    assert_eq!(analytics["designerInputs"].as_array().unwrap().len(), 1);
+    assert_eq!(analytics["designerInputs"][0]["key"], "coolingChangeoverC");
+    for id in ["hmi", "brick", "simulation", "control"] {
+        assert!(
+            layers.iter().find(|l| l["id"] == id).unwrap()["designerInputs"]
+                .as_array()
+                .unwrap()
+                .is_empty()
+        );
+    }
+    let simulation = layers.iter().find(|l| l["id"] == "simulation").unwrap();
+    assert_eq!(
+        simulation["coverage"]["supported"],
+        simulation["coverage"]["total"]
+    );
+    let mut document: serde_json::Value = serde_json::from_str(source).unwrap();
+    document["properties"].as_array_mut().unwrap().push(serde_json::json!({"id":"training-changeover","owner":"ahu","name":"Cooling changeover temperature","quantityKind":"http://qudt.org/vocab/quantitykind/Temperature","unit":"http://qudt.org/vocab/unit/DEG_C","behavior":"value","value":"20"}));
+    document["designValues"].as_array_mut().unwrap().push(serde_json::json!({"property":"training-changeover","keys":["urn:ace:s223-context:coolingChangeoverC"]}));
+    let after: serde_json::Value =
+        serde_json::from_str(&generate_artifacts(&document.to_string())).unwrap();
+    assert!(after["layers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|l| l["id"] == "analytics")
+        .unwrap()["designerInputs"]
+        .as_array()
+        .unwrap()
+        .is_empty());
+}
 use serde_json::Value;
 #[test]
 fn lazy_workspace_current_layers_equal_complete_exports_and_native_stages_are_exact() {
@@ -145,5 +197,58 @@ fn reverse_navigation_matches_full_generation_for_distinct_topologies_and_failur
     let full: Value = serde_json::from_str(&generate_from_graph(dataset, "")).unwrap();
     for key in ["layers", "lineage", "diagnostics"] {
         assert_eq!(accumulated[key], full[key], "unsupported Function: {key}");
+    }
+}
+
+#[test]
+fn manifest_summaries_cover_unopened_views_without_shipping_rendered_artifacts() {
+    let mut project =
+        pid_model::parse(include_str!("../../../examples/apar-instrumented-ahu.json")).unwrap();
+    let dataset = pid_model::compile(&project).unwrap().to_trig().unwrap();
+    generate_workspace_layer(&dataset, "hmi", "");
+    let before: Value = serde_json::from_str(&workspace_manifests(&dataset)).unwrap();
+    assert!(before.get("svg").is_none() && before.get("cdl").is_none());
+    assert!(before["layers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|l| l["pending"] == false));
+    let active: Value =
+        serde_json::from_str(&generate_workspace_layer(&dataset, "hmi", "")).unwrap();
+    assert!(
+        active["layers"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|l| l["id"] == "control" && l["pending"] == true),
+        "summary must not force unopened views into foreground exports"
+    );
+    let repeat: Value = serde_json::from_str(&workspace_manifests(&dataset)).unwrap();
+    assert_eq!(before["fingerprints"], repeat["fingerprints"]);
+    let function = project
+        .function_blocks
+        .iter_mut()
+        .find(|f| f.class_iri.ends_with(".PID"))
+        .unwrap();
+    function
+        .parameters
+        .as_mut()
+        .unwrap()
+        .insert("k".into(), s223_model::ControlValue::Real(0.123));
+    let changed = pid_model::compile(&project).unwrap().to_trig().unwrap();
+    let after: Value = serde_json::from_str(&workspace_manifests(&changed)).unwrap();
+    assert_ne!(
+        before["fingerprints"]["control"],
+        after["fingerprints"]["control"]
+    );
+    assert_ne!(
+        before["fingerprints"]["simulation"],
+        after["fingerprints"]["simulation"]
+    );
+    for id in ["hmi", "brick", "analytics"] {
+        assert_eq!(
+            before["fingerprints"][id], after["fingerprints"][id],
+            "{id}"
+        );
     }
 }

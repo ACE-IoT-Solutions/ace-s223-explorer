@@ -15,6 +15,11 @@ pub(super) fn generate(
     graph: &Graph,
     document: &ProjectDocument,
 ) -> Result<Scene, Vec<Diagnostic>> {
+    let application = graph
+        .application_union()
+        .map_err(|e| vec![d("GraphicsLayoutInput", e.to_string(), vec![])])?;
+    application.memoize_queries();
+    let graph = &application;
     let mut best: Option<(quality::Metrics, Scene)> = None;
     let mut seen = BTreeSet::new();
     for variant in [1, 0, 2] {

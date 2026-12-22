@@ -59,18 +59,7 @@ pub(super) fn apply(projection: &GraphProjection, layer: &mut LayerManifest) {
     if candidates.is_empty() {
         return;
     }
-    let generated = projection
-        .graph
-        .store()
-        .iter()
-        .filter_map(Result::ok)
-        .filter(|quad| quad.predicate.as_str() == format!("{}generatedProperty", pid_model::APP_NS))
-        .filter_map(|quad| match quad.object {
-            s223_rdf::RdfTerm::NamedNode(node) => Some(node.as_str().to_owned()),
-            _ => None,
-        })
-        .collect::<std::collections::BTreeSet<_>>();
-    let mut catalog = s223_model::equipment_catalog();
+    let mut catalog = s223_model::equipment_catalog().to_vec();
     // Prefer a class with a matching declared observation constraint. Merely
     // being an unrestricted quantitative Sensor (for example FlowSensor) does
     // not justify choosing that quantity-specific nominal class for Temperature.

@@ -28,6 +28,21 @@ pub struct LayerContext {
     #[ts(type = "unknown")]
     pub value: serde_json::Value,
 }
+/// An additional designer value still required after model values and supplied
+/// settings have been considered. Optional overrides and implementation records
+/// are excluded; model relationship repairs remain coverage prerequisites.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct DesignerInput {
+    /// Stable setting or assumption key.
+    pub key: String,
+    /// Human-readable input name.
+    pub label: String,
+    /// Resource that needs this value.
+    pub owner: String,
+    /// Native requirement or form source, not a guessed UI count.
+    pub source: String,
+}
 /// A prerequisite that prevents support for an actual model resource.
 #[derive(Clone, Debug, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]
@@ -59,6 +74,9 @@ pub struct LayerCoverage {
 #[derive(Clone, Debug, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct LayerManifest {
+    /// Designer values still needed; supplied defaults are not manual work.
+    #[serde(default)]
+    pub designer_inputs: Vec<DesignerInput>,
     /// This consumer has not been evaluated for the current dataset yet.
     #[serde(default)]
     pub pending: bool,

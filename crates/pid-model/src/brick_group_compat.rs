@@ -107,7 +107,7 @@ fn compatible_inner(
         return false;
     };
     let Some(t) = s223_model::equipment_catalog()
-        .into_iter()
+        .iter()
         .find(|t| t.id == e.template)
     else {
         return false;

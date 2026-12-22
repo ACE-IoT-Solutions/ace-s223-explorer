@@ -51,9 +51,9 @@ test('the closing lesson changes one observation relationship and compares actua
  const demo=page.getByRole('complementary',{name:'Change one triple, watch the layers',exact:true});
  await demo.getByRole('button',{name:'Move observation and regenerate layers',exact:true}).click();
  await expect(demo.getByRole('status')).toContainText('Comparison complete',{timeout:120000});
- expect(await demo.locator('.layer-results>li').count()).toBeGreaterThanOrEqual(6);
- await expect(demo).toContainText('urn:pid:apar-instrumented-ahu:entity:supply-temp');
- await expect(demo).toContainText('urn:pid:apar-instrumented-ahu:port:ahu:return-air-in');
+ expect(await demo.locator('.layer-results>li').count()).toBe(5);
+ await expect(demo).toContainText('urn:pid:guideline36-two-zone:entity:supply-temp');
+ await expect(demo).toContainText('urn:pid:guideline36-two-zone:port:ahu:return-air-in');
  await expect(demo).toContainText(/observation|Observed/);
  await expect(demo.locator('.layer-results')).toContainText('requirements satisfied');
  const comparisons=await demo.locator('.layer-results>li>p').allTextContents();

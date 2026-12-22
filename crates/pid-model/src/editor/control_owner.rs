@@ -178,7 +178,7 @@ fn connection_exit_normal(
 
 /// Resolve an authored owner key to its own body edge or exact CP/alias boundary.
 pub(super) fn resolve(
-    doc: &ProjectDocument,
+    _doc: &ProjectDocument,
     key: &str,
     nodes: &[EditorNode],
     frames: &[EditorFrame],

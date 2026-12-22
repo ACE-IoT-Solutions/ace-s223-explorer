@@ -118,7 +118,7 @@ pub fn model_design_value(
             && matches!(&q.object,s223_rdf::RdfTerm::Literal(v) if v.value()==key)
         {
             let subject = q.subject.to_string();
-            if owner.is_none_or(|owner| {
+            if owner.is_none_or(|_| {
                 rows.iter().any(|q| {
                     owners.contains(&q.subject.to_string())
                         && q.predicate.as_str() == format!("{}hasProperty", s223_rdf::S223_NS)

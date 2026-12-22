@@ -9,6 +9,19 @@ pub(crate) fn physical_defaults() -> s223_plant_sim::SimulationRequest {
     serde_json::from_str(include_str!("../../../examples/simulation-request.json"))
         .expect("checked physical defaults")
 }
+/// The running example's supplied sidecar is context, never inferred model fact.
+pub(crate) fn physical_defaults_for(
+    document: &pid_model::ProjectDocument,
+) -> s223_plant_sim::SimulationRequest {
+    if document.project.id == "guideline36-two-zone" {
+        serde_json::from_str(include_str!(
+            "../../../examples/guideline36-two-zone-plant-request.json"
+        ))
+        .expect("checked two-zone assumptions")
+    } else {
+        physical_defaults()
+    }
+}
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 struct DefaultLayerContext {
@@ -31,7 +44,10 @@ pub fn default_layer_context(dataset: &str, series_json: Option<String>) -> Stri
         Ok(value) => value,
         Err(d) => return serde_json::json!({"diagnostics":d}).to_string(),
     };
-    let request = crate::simulation_context::for_projection(&projection, physical_defaults());
+    let request = crate::simulation_context::for_projection(
+        &projection,
+        physical_defaults_for(&projection.document),
+    );
     let series: Vec<s223_fdd::PointSeries> = series_json
         .as_deref()
         .and_then(|s| serde_json::from_str(s).ok())

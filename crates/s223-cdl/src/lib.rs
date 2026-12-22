@@ -74,11 +74,21 @@ fn graph_asks(graph: &s223_rdf::Graph, pattern: &str) -> bool {
 /// Generate control artifacts from graph Functions and explicit implementation/binding facts.
 /// The graph projection never reads embedded sourceProject JSON.
 pub fn generate_graph(graph: &s223_rdf::Graph) -> Result<ControlArtifacts, Vec<Diagnostic>> {
+    graph_artifacts(graph, true)
+}
+/// Validate control metadata and bindings without serializing CXF or Modelica.
+pub fn metadata_graph(graph: &s223_rdf::Graph) -> Result<ControlArtifacts, Vec<Diagnostic>> {
+    graph_artifacts(graph, false)
+}
+fn graph_artifacts(
+    graph: &s223_rdf::Graph,
+    exports: bool,
+) -> Result<ControlArtifacts, Vec<Diagnostic>> {
     let projection = pid_model::project_graph(graph, None)?;
     if !projection.control_diagnostics.is_empty() {
         return Err(projection.control_diagnostics);
     }
-    let mut output = generate(&projection.graph, &projection.document)?;
+    let mut output = generate_mode(&projection.graph, &projection.document, exports)?;
     for binding in &mut output.bindings {
         binding.function_id = projection.source_iri(&binding.function_id);
         binding.property_id = projection.source_iri(&binding.property_id);
@@ -95,13 +105,15 @@ pub fn generate_graph(graph: &s223_rdf::Graph) -> Result<ControlArtifacts, Vec<D
         .collect::<Vec<_>>()
         .join("\n");
     output.document.root.meta.description = Some(source.clone());
-    output.cxf_json = cxf::to_json(&output.document)
-        .map_err(|e| vec![diagnostic("CxfSerialization", format!("{e:?}"), vec![])])?;
-    let comments = source
-        .lines()
-        .map(|line| format!("// S223 source: {}\n", line.replace(['\r', '\n'], " ")))
-        .collect::<String>();
-    output.modelica = comments + &output.modelica;
+    if exports {
+        output.cxf_json = cxf::to_json(&output.document)
+            .map_err(|e| vec![diagnostic("CxfSerialization", format!("{e:?}"), vec![])])?;
+        let comments = source
+            .lines()
+            .map(|line| format!("// S223 source: {}\n", line.replace(['\r', '\n'], " ")))
+            .collect::<String>();
+        output.modelica = comments + &output.modelica;
+    }
     Ok(output)
 }
 /// Build a typed CDL composite from S223 Functions and editor property bindings.
@@ -111,6 +123,13 @@ pub fn generate_graph(graph: &s223_rdf::Graph) -> Result<ControlArtifacts, Vec<D
 pub fn generate(
     graph: &s223_rdf::Graph,
     project: &ProjectDocument,
+) -> Result<ControlArtifacts, Vec<Diagnostic>> {
+    generate_mode(graph, project, true)
+}
+fn generate_mode(
+    graph: &s223_rdf::Graph,
+    project: &ProjectDocument,
+    exports: bool,
 ) -> Result<ControlArtifacts, Vec<Diagnostic>> {
     let application = graph
         .application_union()
@@ -136,7 +155,7 @@ pub fn generate(
             .iter()
             .any(|f| f.parameters.as_ref().is_some_and(|p| !p.is_empty()))
     {
-        return generic::generate(graph, project);
+        return generic::generate(graph, project, exports);
     }
     let definition = s223_model::control_catalog()
         .into_iter()
@@ -257,10 +276,11 @@ pub fn generate(
                     let owner_iri =
                         format!("urn:pid:{}:entity:{}", project.project.id, property.owner);
                     let target_class = s223_model::equipment_catalog()
-                        .into_iter()
+                        .iter()
                         .find(|item| &item.id == target_template)
                         .expect("supported actuator template")
-                        .s223_class;
+                        .s223_class
+                        .clone();
                     if !graph_asks(graph,&format!("<{owner_iri}> a <http://data.ashrae.org/standard223#{target_class}>; <http://data.ashrae.org/standard223#hasProperty> <{property_iri}>; <http://data.ashrae.org/standard223#actuatedByProperty> <{property_iri}> .")) {diagnostics.push(diagnostic("ActuationGraphMismatch","Command property must be graph-owned by its declared physical actuator",vec![property.id.clone(),property.owner.clone()]));}
                 }
             }
@@ -341,7 +361,7 @@ pub fn generate(
         library,
         root: Instance::new("control", root_class.id),
     };
-    finish::artifacts(document, bindings_out)
+    finish::artifacts(document, bindings_out, exports)
 }
 
 #[cfg(test)]

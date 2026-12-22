@@ -1,5 +1,7 @@
-use super::*;
+use super::{nn, op, Graph, GraphName, NamedOrBlankNode, Quad, RdfError, Term};
+use oxigraph::io::{RdfFormat, RdfParser};
 use oxigraph::model::BlankNode;
+use std::io::Cursor;
 
 impl Graph {
     /// Move extension predicates and extension-class assertions to one named graph.
@@ -141,8 +143,11 @@ impl Graph {
     }
     /// Compare complete datasets modulo blank-node names, retaining exact RDF terms.
     pub fn isomorphic(&self, other: &Graph) -> bool {
-        let mut a = self.store.data.borrow().clone();
-        let mut b = other.store.data.borrow().clone();
+        let (Ok(a), Ok(b)) = (self.store.data.try_borrow(), other.store.data.try_borrow()) else {
+            return false;
+        };
+        let mut a = a.dataset.clone();
+        let mut b = b.dataset.clone();
         a.canonicalize(Default::default());
         b.canonicalize(Default::default());
         a == b

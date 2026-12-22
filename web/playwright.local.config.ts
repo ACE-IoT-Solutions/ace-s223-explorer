@@ -12,6 +12,9 @@ export default defineConfig({
  testMatch: browserAcceptance,
  fullyParallel: false,
  workers: 1,
+ reporter: process.env.S223_ACCEPTANCE_REPORT
+  ? [['line'],['json',{outputFile:process.env.S223_ACCEPTANCE_REPORT}]]
+  : [['list']],
  use: {baseURL,browserName:'chromium',trace:'retain-on-failure'},
  outputDir: '../target/release-browser',
 });

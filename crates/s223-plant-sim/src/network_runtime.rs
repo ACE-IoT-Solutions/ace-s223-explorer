@@ -28,6 +28,7 @@ pub(super) fn simulate_network(
         mut controller,
         dt,
         count,
+        mut thermal,
     } = prepare::prepare_network(project, graph, request, params)?;
     let mut ducts = air_duct::Model::prepare(project, graph, &network, params)?;
     let mixing = mixing_damper::Model::prepare(project, graph, &network, request, params)?;
@@ -84,15 +85,10 @@ pub(super) fn simulate_network(
         .collect::<BTreeMap<_, _>>()
         .into_values()
         .collect::<Vec<_>>();
-    let boundary_temperature = |role: &str| match role {
-        "outdoor-air" => request.outdoor_air_c,
-        "return-air" => request.return_air_c,
-        "water-supply" => request.chilled_water_c,
-        _ => request.return_air_c,
-    };
     let mut command_map = BTreeMap::new();
     let mut controller_commands = BTreeMap::new();
     let mut previous_step_coil_heat = 0.0;
+    let mut step_assumptions = assumptions.clone();
     for step in 0..=count as usize {
         let mut physical = fan.observations()?;
         if let Some(ducts) = &ducts {
@@ -106,7 +102,7 @@ pub(super) fn simulate_network(
             .collect::<BTreeMap<_, _>>();
         running.extend(fan.running());
         physical.extend(watch::operating(project, &network, request, &running)?);
-        let mut step_assumptions = assumptions.clone();
+        step_assumptions.clone_from(&assumptions);
         let mut property_values = BTreeMap::new();
         let mut typed_values = BTreeMap::new();
         if let Some(session) = controller.as_mut() {
@@ -119,8 +115,8 @@ pub(super) fn simulate_network(
                 &faults,
                 &physical,
             )?;
-            typed_values.extend(inputs.clone());
             let output = session.step(dt, &inputs)?;
+            typed_values.extend(inputs);
             typed_values.extend(output.telemetry);
             command_map = output.actuations;
             controller_commands = session.actuator_commands(&command_map);
@@ -210,78 +206,7 @@ pub(super) fn simulate_network(
         if step == count as usize {
             break;
         }
-        for n in &network.nodes {
-            let mut incoming = 0.0;
-            let mut outgoing = 0.0;
-            for e in network.edges.iter().filter(|e| e.medium == n.medium) {
-                let q = flow.edge_flows_kg_s[&e.id];
-                let (from, to) = if q >= 0.0 {
-                    (&e.from, &e.to)
-                } else {
-                    (&e.to, &e.from)
-                };
-                let q = q.abs();
-                if to.as_str() == n.id {
-                    incoming += q;
-                }
-                if from.as_str() == n.id {
-                    outgoing += q;
-                }
-            }
-            let residual = (incoming + boundary_flow(&flow, n.medium, &n.id) - outgoing) * dt;
-            *node_mass_residuals
-                .entry(qualified(n.medium, &n.id))
-                .or_default() += residual;
-        }
-        let mut loss_rates = BTreeMap::<String, f64>::new();
-        for n in &network.nodes {
-            if prescribed_temperature(n, request).is_some() {
-                continue;
-            }
-            let medium = n.medium;
-            let cp = cp(medium);
-            let key = qualified(medium, &n.id);
-            let cap = rho(medium) * volumes[&key] * cp;
-            let q_out = network
-                .edges
-                .iter()
-                .filter(|e| {
-                    let q = flow.edge_flows_kg_s[&e.id];
-                    e.medium == medium
-                        && if q >= 0.0 {
-                            e.from == n.id
-                        } else {
-                            e.to == n.id
-                        }
-                })
-                .map(|e| flow.edge_flows_kg_s[&e.id].abs())
-                .sum::<f64>();
-            let boundary = boundary_flow(&flow, n.medium, &n.id);
-            let rate = q_out * cp + (-boundary).max(0.0) * cp;
-            loss_rates.insert(key, rate / cap);
-        }
-        for coil in project.equipment.iter().filter(|e| {
-            ["water-coil", "cooling-coil", "heating-coil"].contains(&e.template.as_str())
-        }) {
-            let ma = node_throughput(&network, &flow, FlowMedium::Air, &coil.id);
-            let mw = node_throughput(&network, &flow, FlowMedium::Water, &coil.id);
-            let ua = params
-                .coil_conductance_ratios
-                .get(&coil.id)
-                .copied()
-                .unwrap_or(request.coil_conductance_ratio)
-                * (ma * CP_AIR).min(mw * CP_WATER);
-            for medium in [FlowMedium::Air, FlowMedium::Water] {
-                let key = qualified(medium, &coil.id);
-                if let Some(volume) = volumes.get(&key) {
-                    let cap = rho(medium) * volume * cp(medium);
-                    if cap > 0.0 {
-                        *loss_rates.entry(key).or_default() += ua / cap;
-                    }
-                }
-            }
-        }
-        let max_rate = loss_rates.values().copied().fold(0.0, f64::max);
+        let max_rate = thermal.prepare_step(&network, &flow, dt, &mut node_mass_residuals);
         let substeps = (dt * max_rate / 0.8).ceil().max(1.0) as usize;
         if substeps > 10_000 {
             return Err(vec![error(
@@ -322,131 +247,29 @@ pub(super) fn simulate_network(
                     vec![],
                 )]);
             }
-            let old = temperatures.clone();
-            let mut heat = BTreeMap::<String, f64>::new();
-            thermal_sources::apply(
-                params,
+            thermal.advance(
                 &network,
                 &flow,
                 subdt,
-                &mut heat,
-                &mut boundary_by_node,
+                &mut temperatures,
+                thermal_frame::Ledger {
+                    total_coil_heat: &mut total_coil_heat,
+                    step_coil_heat: &mut this_step_coil_heat,
+                    transport: &mut transport,
+                    advected: &mut advected_by_node,
+                    coupled: &mut coupled_by_node,
+                    boundary: &mut boundary_by_node,
+                    mass_in: &mut boundary_mass_in,
+                    mass_out: &mut boundary_mass_out,
+                },
             );
-            for e in &network.edges {
-                let m = flow.edge_flows_kg_s[&e.id];
-                let (from, to) = if m >= 0.0 {
-                    (&e.from, &e.to)
-                } else {
-                    (&e.to, &e.from)
-                };
-                let a = qualified(e.medium, from);
-                let b = qualified(e.medium, to);
-                let power = m.abs() * cp(e.medium) * old[&a];
-                *transport.mass_out.entry(a.clone()).or_default() += m.abs() * subdt;
-                *transport.mass_in.entry(b.clone()).or_default() += m.abs() * subdt;
-                *transport.enthalpy_out.entry(a.clone()).or_default() += power * subdt;
-                *transport.enthalpy_in.entry(b.clone()).or_default() += power * subdt;
-                *heat.entry(a.clone()).or_default() -= power;
-                *heat.entry(b.clone()).or_default() += power;
-                *advected_by_node.entry(a).or_default() -= power * subdt;
-                *advected_by_node.entry(b).or_default() += power * subdt;
-            }
-            for n in &network.nodes {
-                let q = boundary_flow(&flow, n.medium, &n.id);
-                if q != 0.0 {
-                    let key = qualified(n.medium, &n.id);
-                    let source_temperature = if n.medium == FlowMedium::Water {
-                        request.chilled_water_c
-                    } else {
-                        boundary_temperature(
-                            n.boundary_roles
-                                .iter()
-                                .find(|role| matches!(role.as_str(), "outdoor-air" | "return-air"))
-                                .map(String::as_str)
-                                .unwrap_or(""),
-                        )
-                    };
-                    let energy = if q > 0.0 {
-                        q * cp(n.medium) * source_temperature
-                    } else {
-                        q * cp(n.medium) * old[&key]
-                    };
-                    *heat.entry(key.clone()).or_default() += energy;
-                    *boundary_by_node.entry(key.clone()).or_default() += energy * subdt;
-                    let boundary_id = key.clone();
-                    if q > 0.0 {
-                        *transport
-                            .boundary_enthalpy_in
-                            .entry(boundary_id.clone())
-                            .or_default() += energy * subdt;
-                        *boundary_mass_in.entry(boundary_id).or_default() += q * subdt;
-                    } else {
-                        *transport
-                            .boundary_enthalpy_out
-                            .entry(boundary_id.clone())
-                            .or_default() -= energy * subdt;
-                        *boundary_mass_out.entry(boundary_id).or_default() += -q * subdt;
-                    }
-                }
-            }
-            for coil in project.equipment.iter().filter(|e| {
-                ["water-coil", "cooling-coil", "heating-coil"].contains(&e.template.as_str())
-            }) {
-                let a = qualified(FlowMedium::Air, &coil.id);
-                let w = qualified(FlowMedium::Water, &coil.id);
-                let (Some(ta), Some(tw)) = (old.get(&a), old.get(&w)) else {
-                    continue;
-                };
-                let ma = node_throughput(&network, &flow, FlowMedium::Air, &coil.id);
-                let mw = node_throughput(&network, &flow, FlowMedium::Water, &coil.id);
-                let cmin = (ma * CP_AIR).min(mw * CP_WATER);
-                let ratio = params
-                    .coil_conductance_ratios
-                    .get(&coil.id)
-                    .copied()
-                    .unwrap_or(request.coil_conductance_ratio);
-                if !ratio.is_finite() || ratio < 0.0 {
-                    return Err(vec![error(
-                        "InvalidCoilConductance",
-                        "Coil conductance ratios must be finite and nonnegative",
-                        vec![coil.id.clone()],
-                    )]);
-                }
-                let q = ratio * cmin * (ta - tw);
-                *heat.entry(a).or_default() -= q;
-                *heat.entry(w).or_default() += q;
-                *coupled_by_node
-                    .entry(qualified(FlowMedium::Air, &coil.id))
-                    .or_default() -= q * subdt;
-                *coupled_by_node
-                    .entry(qualified(FlowMedium::Water, &coil.id))
-                    .or_default() += q * subdt;
-                total_coil_heat += q * subdt;
-                this_step_coil_heat += q * subdt;
-            }
-            for pump in network
-                .nodes
-                .iter()
-                .filter(|n| prescribed_temperature(n, request).is_some())
-            {
-                let key = qualified(pump.medium, &pump.id);
-                let held = heat.get(&key).copied().unwrap_or(0.0) * subdt;
-                *boundary_by_node.entry(key.clone()).or_default() -= held;
-            }
-            for n in &network.nodes {
-                let key = qualified(n.medium, &n.id);
-                if let Some(value) = prescribed_temperature(n, request) {
-                    temperatures.insert(key, value);
-                    continue;
-                }
-                let cap = rho(n.medium) * volumes[&key] * cp(n.medium);
-                temperatures.insert(
-                    key.clone(),
-                    old[&key] + heat.get(&key).copied().unwrap_or(0.0) * subdt / cap,
-                );
-            }
             if let Some(envelope) = envelope.as_mut() {
-                envelope.step(next, &heat, &mut temperatures, &mut coupled_by_node)?;
+                envelope.step(
+                    next,
+                    thermal.heat_for_envelope(),
+                    &mut temperatures,
+                    &mut coupled_by_node,
+                )?;
             }
             physical_time = next;
         }
@@ -507,6 +330,7 @@ mod watch;
 mod faults;
 
 mod envelope;
+mod thermal_frame;
 mod thermal_sources;
 
 mod closed_circuit;

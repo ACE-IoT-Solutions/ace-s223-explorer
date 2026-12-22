@@ -73,7 +73,7 @@ jobs:
           python3 scripts/check-thermal-input-assets.py
           python3 -m unittest discover -s scripts/tests -p 'test_validation_status_packaging.py'
           python3 -m unittest discover -s scripts/tests -p 'test_normalize_artifact_proof.py'
-          node scripts/check-current-artifact-replay.mjs
+          node scripts/check-current-runtime-artifacts.mjs
           python3 scripts/check-modelica.py
           python3 scripts/check-modelica.py examples/branched-air-water.json
       - name: Install web dependencies

@@ -55,6 +55,10 @@ impl GraphProjection {
     pub fn restore_text(&self, text: &str) -> String {
         restoration::restore_text(&self.resources, text)
     }
+    /// Restore typed artifact string fields using one prepared substitution map.
+    pub fn restore_strings<'a>(&self, values: impl IntoIterator<Item = &'a mut String>) {
+        restoration::restore_strings(&self.resources, values);
+    }
     /// Original entity key, retaining legacy local IDs for canonical project resources.
     pub fn original_id(&self, key: &str) -> String {
         if let Some(original) = self.resources.get(key) {

@@ -257,3 +257,25 @@ Performance continuation checkpoint: native geometry equivalence and demand-driv
 ## Building-physics checkpoint — December 14, 2026
 
 [Executed room-air validation](../../verification/building-validation-2026-12-14/review.html) checks sensible storage and ventilation against independent Buildings volumes. The [new standalone thermal network](06-building-thermal-networks.md) adds wall mass, surface exchange and scheduled gains, with selected 60-day VDI room-envelope comparisons. The earlier air/water API remains blocked for those envelope assumptions; selected two-way coupling and interzone checks now pass with illustrative parameters; automatic construction-data conversion and whole-building validation remain open. See the [benchmark plan](05-published-benchmark-validation.md).
+
+## Pedagogy checkpoint — December 20, 2026
+
+The [pedagogy review and implementation pass](07-pedagogy-review.md) records the
+shared two-zone learning model, cross-layer change summaries, revised exercises
+and quiz, and navigation/workspace improvements. Its
+[local evidence](../../verification/pedagogy-review-2026-12-20/README.md) separates
+automated functional acceptance from outstanding human learning and practitioner
+reviews. It does not close whole performance or physical-validation packages.
+The single current app preview is `http://127.0.0.1:4191/`; older port references
+above describe historical checkpoints, not additional active app builds.
+
+## Communications and Rust follow-up — December 21, 2026
+
+[Review and implementation scope](08-communications-and-rust-review.md) follows the
+original pedagogy review with native designer-input counts, current-model exercises,
+readable findings, and RDF/graphics/simulation allocation reductions. New evidence is
+kept separately in
+[`verification/communications-rust-review-2026-12-21/`](../../verification/communications-rust-review-2026-12-21/).
+Human learning sessions, complete pedantic lint cleanup and the stateful WASM
+protocol remain distinct outstanding work; historical physical captures retain
+their original dates and binary identities.

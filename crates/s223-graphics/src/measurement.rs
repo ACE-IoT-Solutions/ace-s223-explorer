@@ -428,7 +428,8 @@ pub(super) fn leaders(scene: &Scene) -> (Vec<Leader>, Vec<Diagnostic>) {
 #[path = "measurement_tests.rs"]
 mod tests;
 
-pub(super) fn render(scene: &Scene) -> (String, Vec<Diagnostic>) {
+#[cfg(test)]
+fn render(scene: &Scene) -> (String, Vec<Diagnostic>) {
     let (leaders, diagnostics) = leaders(scene);
     (super::measurement_svg::render(&leaders), diagnostics)
 }

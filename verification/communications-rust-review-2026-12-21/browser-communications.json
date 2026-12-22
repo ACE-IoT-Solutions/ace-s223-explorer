@@ -1,0 +1,254 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.13.1_4/bin/node",
+      "/Users/acedrew/aceiot-projects/ace-s223-explorer/web/node_modules/.bin/playwright",
+      "test",
+      "--config",
+      "playwright.local.config.ts",
+      "communications-review.spec.ts"
+    ],
+    "configFile": "/Users/acedrew/aceiot-projects/ace-s223-explorer/web/playwright.local.config.ts",
+    "rootDir": "/Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/acedrew/aceiot-projects/ace-s223-explorer/target/release-browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "communications-review.spec.ts",
+          "pedagogy-review.spec.ts",
+          "accessibility.spec.ts",
+          "appearance.spec.ts",
+          "editor-idle-generation.spec.ts",
+          "fifth-pass-learning.spec.ts",
+          "learner-review.spec.ts",
+          "learning-visual-system.spec.ts",
+          "learning.spec.ts",
+          "lesson-evidence.spec.ts",
+          "portal-parity.spec.ts",
+          "public-evidence.spec.ts",
+          "validation-status.spec.ts",
+          "thermal-inputs.spec.ts",
+          "workspace-readiness.spec.ts",
+          "workspace-authoring.spec.ts",
+          "shared-cdl.spec.ts",
+          "sixth-workspace.spec.ts",
+          "static-visual-system.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/acedrew/aceiot-projects/ace-s223-explorer/target/release-browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser",
+        "snapshotDir": "/Users/acedrew/aceiot-projects/ace-s223-explorer/web/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "communications-review.spec.ts",
+          "pedagogy-review.spec.ts",
+          "accessibility.spec.ts",
+          "appearance.spec.ts",
+          "editor-idle-generation.spec.ts",
+          "fifth-pass-learning.spec.ts",
+          "learner-review.spec.ts",
+          "learning-visual-system.spec.ts",
+          "learning.spec.ts",
+          "lesson-evidence.spec.ts",
+          "portal-parity.spec.ts",
+          "public-evidence.spec.ts",
+          "validation-status.spec.ts",
+          "thermal-inputs.spec.ts",
+          "workspace-readiness.spec.ts",
+          "workspace-authoring.spec.ts",
+          "shared-cdl.spec.ts",
+          "sixth-workspace.spec.ts",
+          "static-visual-system.spec.ts"
+        ],
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4191/",
+          "browserName": "chromium",
+          "trace": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../target/review08-communications.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "communications-review.spec.ts",
+      "file": "communications-review.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "learning and workspace share native input counts and explain the running-model limits",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12654,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T04:35:07.251Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "18855884168cb677c6c6-85bb6a13375bf053fedd",
+          "file": "communications-review.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "two rapid committed edits produce one current unopened-layer summary",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 24021,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T04:35:20.205Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "18855884168cb677c6c6-80d592d1b1d828667edb",
+          "file": "communications-review.spec.ts",
+          "line": 26,
+          "column": 1
+        },
+        {
+          "title": "real SHACL findings name their source and focus a preserved model resource",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3697,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T04:35:44.233Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "18855884168cb677c6c6-a31dbcbb72c62d9975ba",
+          "file": "communications-review.spec.ts",
+          "line": 47,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-22T04:35:06.744Z",
+    "duration": 43737.454,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

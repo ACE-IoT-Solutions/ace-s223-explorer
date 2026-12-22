@@ -21,12 +21,8 @@ pub(super) enum InputSource {
 pub(super) struct ControlInput {
     /// Source S223 Function id.
     pub function_id: String,
-    /// External root CXF connector name.
-    pub cdl_port: String,
     /// Bound semantic Property id.
     pub property_id: String,
-    /// Function-local connector name.
-    pub port_name: String,
     /// Published CDL connector data type.
     pub data_type: cdl_model::DataType,
     /// Declared vector extents.
@@ -47,6 +43,8 @@ pub(super) struct ControlSession {
     inputs: Vec<(ControlInput, PortHandle)>,
     outputs: Vec<(s223_cdl::PropertyBinding, PortHandle)>,
     static_inputs: BTreeMap<String, ControlValue>,
+    known_inputs: BTreeSet<String>,
+    input_scratch: Vec<Scalar>,
     boundary_units: BTreeMap<String, (String, String)>,
     pub(super) actuators: BTreeMap<String, (String, String)>,
 }
@@ -284,9 +282,7 @@ impl ControlSession {
                 };
                 let descriptor = ControlInput {
                     function_id: binding.function_id.clone(),
-                    cdl_port: binding.cdl_port.clone(),
                     property_id: property.id.clone(),
-                    port_name: binding.port_name.clone(),
                     data_type: data_type.clone(),
                     dimensions: dimensions.clone(),
                     unit: property.unit.clone(),
@@ -338,6 +334,11 @@ impl ControlSession {
         Ok(Self {
             program,
             state,
+            known_inputs: inputs
+                .iter()
+                .map(|(binding, _)| binding.property_id.clone())
+                .collect(),
+            input_scratch: Vec::new(),
             inputs,
             outputs,
             static_inputs,
@@ -350,8 +351,8 @@ impl ControlSession {
         })
     }
     /// External typed input bindings, with observation/static/missing provenance.
-    pub fn inputs(&self) -> Vec<ControlInput> {
-        self.inputs.iter().map(|(b, _)| b.clone()).collect()
+    pub fn inputs(&self) -> impl Iterator<Item = &ControlInput> {
+        self.inputs.iter().map(|(binding, _)| binding)
     }
     /// Authored scalar inputs available as the initial fallback for each Property.
     pub fn static_inputs(&self) -> &BTreeMap<String, ControlValue> {
@@ -381,12 +382,10 @@ impl ControlSession {
                 vec![],
             ));
         }
-        let known: BTreeSet<_> = self
-            .inputs
-            .iter()
-            .map(|(b, _)| b.property_id.as_str())
-            .collect();
-        if let Some(unknown) = values.keys().find(|key| !known.contains(key.as_str())) {
+        if let Some(unknown) = values
+            .keys()
+            .find(|key| !self.known_inputs.contains(key.as_str()))
+        {
             return Err(error(
                 "UnknownControlInput",
                 "Value is not bound to an external controller input Property",
@@ -404,18 +403,19 @@ impl ControlSession {
                         vec![binding.function_id.clone(), binding.property_id.clone()],
                     )
                 })?;
-            let mut flat = Vec::new();
+            let flat = &mut self.input_scratch;
+            flat.clear();
             let value =
                 s223_cdl::boundary_value(&binding.quantity_kind, &binding.unit, value, true)
                     .map_err(|e| {
                         error("ControlBoundaryUnit", e, vec![binding.property_id.clone()])
                     })?;
-            flatten(&value, &binding.dimensions, &mut flat)
+            flatten(&value, &binding.dimensions, flat)
                 .map_err(|e| error("ControlInputShape", e, vec![binding.property_id.clone()]))?;
             let set = if binding.dimensions.is_empty() {
                 self.state.set(handle, flat[0])
             } else {
-                self.state.set_values(handle, &flat)
+                self.state.set_values(handle, flat)
             };
             set.map_err(|e| {
                 error(

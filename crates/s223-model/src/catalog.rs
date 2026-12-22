@@ -2,8 +2,9 @@
 use crate::{EquipmentTemplate, PortTemplate};
 
 /// Generated supported editor catalog from the pinned S223 ontology.
-pub fn equipment_catalog() -> Vec<EquipmentTemplate> {
-    vec![
+pub fn equipment_catalog() -> &'static [EquipmentTemplate] {
+    static CATALOG: std::sync::OnceLock<Vec<EquipmentTemplate>> = std::sync::OnceLock::new();
+    CATALOG.get_or_init(|| vec![
         EquipmentTemplate {
             id: "air-handling-unit".into(),
             s223_class: "AirHandlingUnit".into(),
@@ -2091,594 +2092,585 @@ pub fn equipment_catalog() -> Vec<EquipmentTemplate> {
             ports: vec![
             ],
         },
-    ]
+    ])
 }
 
 /// Ontology subclass depth for deterministic most-specific class selection.
 pub fn class_priority(class: &str) -> Option<usize> {
     match class {
-        "12V-12V-Neg" => Some(9),
-        "12V-12V-Pos" => Some(9),
-        "12V-6V-Neg-6V-Pos" => Some(9),
-        "24V-12V-Neg-12V-Pos" => Some(9),
-        "24V-24V-Neg" => Some(9),
-        "24V-24V-Pos" => Some(9),
-        "380V-190V-Neg-190V-Pos" => Some(9),
-        "380V-380V-Neg" => Some(9),
-        "380V-380V-Pos" => Some(9),
-        "48V-24V-Neg-24V-Pos" => Some(9),
-        "48V-48V-Neg" => Some(9),
-        "48V-48V-Pos" => Some(9),
-        "5V-2.5V-Neg-2.5V-Pos" => Some(9),
-        "5V-5V-Neg" => Some(9),
-        "5V-5V-Pos" => Some(9),
-        "6V-3V-Neg-3V-Pos" => Some(9),
-        "6V-6V-Neg" => Some(9),
-        "6V-6V-Pos" => Some(9),
-        "AC-10000VLL-1Ph-60Hz" => Some(8),
-        "AC-10000VLL-3Ph-60Hz" => Some(8),
-        "AC-10000VLL-5770VLN-1Ph-60Hz" => Some(8),
-        "AC-10000VLL-5770VLN-3Ph-60Hz" => Some(8),
-        "AC-110VLN-1Ph-50Hz" => Some(8),
-        "AC-120VLN-1Ph-60Hz" => Some(8),
-        "AC-127VLN-1Ph-50Hz" => Some(8),
-        "AC-139VLN-1Ph-50Hz" => Some(8),
-        "AC-1730VLN-1Ph-60Hz" => Some(8),
-        "AC-1900VLN-1Ph-60Hz" => Some(8),
-        "AC-190VLL-110VLN-1Ph-50Hz" => Some(8),
-        "AC-190VLL-110VLN-3Ph-50Hz" => Some(8),
-        "AC-190VLL-1Ph-50Hz" => Some(8),
-        "AC-190VLL-3Ph-50Hz" => Some(8),
-        "AC-208VLL-120VLN-1Ph-60Hz" => Some(8),
-        "AC-208VLL-120VLN-3Ph-60Hz" => Some(8),
-        "AC-208VLL-1Ph-60Hz" => Some(8),
-        "AC-208VLL-3Ph-60Hz" => Some(8),
-        "AC-208VLN-1Ph-60Hz" => Some(8),
-        "AC-219VLN-1Ph-60Hz" => Some(8),
-        "AC-220VLL-127VLN-1Ph-50Hz" => Some(8),
-        "AC-220VLL-127VLN-3Ph-50Hz" => Some(8),
-        "AC-220VLL-1Ph-50Hz" => Some(8),
-        "AC-220VLL-3Ph-50Hz" => Some(8),
-        "AC-230VLN-1Ph-50Hz" => Some(8),
-        "AC-2400VLN-1Ph-60Hz" => Some(8),
-        "AC-240VLL-120VLN-1Ph-60Hz" => Some(8),
-        "AC-240VLL-139VLN-1Ph-50Hz" => Some(8),
-        "AC-240VLL-139VLN-3Ph-50Hz" => Some(8),
-        "AC-240VLL-1Ph-50Hz" => Some(8),
-        "AC-240VLL-1Ph-60Hz" => Some(8),
-        "AC-240VLL-208VLN-120VLN-1Ph-60Hz" => Some(8),
-        "AC-240VLL-208VLN-120VLN-3Ph-60Hz" => Some(8),
-        "AC-240VLL-3Ph-50Hz" => Some(8),
-        "AC-240VLL-3Ph-60Hz" => Some(8),
-        "AC-240VLN-1Ph-50Hz" => Some(8),
-        "AC-24VLN-1Ph-50Hz" => Some(8),
-        "AC-24VLN-1Ph-60Hz" => Some(8),
-        "AC-277VLN-1Ph-60Hz" => Some(8),
-        "AC-3000VLL-1730VLN-1Ph-60Hz" => Some(8),
-        "AC-3000VLL-1730VLN-3Ph-60Hz" => Some(8),
-        "AC-3000VLL-1Ph-60Hz" => Some(8),
-        "AC-3000VLL-3Ph-60Hz" => Some(8),
-        "AC-3300VLL-1900VLN-1Ph-60Hz" => Some(8),
-        "AC-3300VLL-1900VLN-3Ph-60Hz" => Some(8),
-        "AC-3300VLL-1Ph-60Hz" => Some(8),
-        "AC-3300VLL-3Ph-60Hz" => Some(8),
-        "AC-3460VLN-1Ph-60Hz" => Some(8),
-        "AC-347VLN-1Ph-60Hz" => Some(8),
-        "AC-380VLL-1Ph-60Hz" => Some(8),
-        "AC-380VLL-219VLN-1Ph-60Hz" => Some(8),
-        "AC-380VLL-219VLN-3Ph-60Hz" => Some(8),
-        "AC-380VLL-3Ph-60Hz" => Some(8),
-        "AC-3810VLN-1Ph-60Hz" => Some(8),
-        "AC-400VLL-1Ph-50Hz" => Some(8),
-        "AC-400VLL-230VLN-1Ph-50Hz" => Some(8),
-        "AC-400VLL-230VLN-3Ph-50Hz" => Some(8),
-        "AC-400VLL-3Ph-50Hz" => Some(8),
-        "AC-415VLL-1Ph-50Hz" => Some(8),
-        "AC-415VLL-240VLN-1Ph-50Hz" => Some(8),
-        "AC-415VLL-240VLN-3Ph-50Hz" => Some(8),
-        "AC-415VLL-3Ph-50Hz" => Some(8),
-        "AC-4160VLL-1Ph-60Hz" => Some(8),
-        "AC-4160VLL-2400VLN-1Ph-60Hz" => Some(8),
-        "AC-4160VLL-2400VLN-3Ph-60Hz" => Some(8),
-        "AC-4160VLL-3Ph-60Hz" => Some(8),
-        "AC-480VLL-1Ph-60Hz" => Some(8),
-        "AC-480VLL-277VLN-1Ph-60Hz" => Some(8),
-        "AC-480VLL-277VLN-3Ph-60Hz" => Some(8),
-        "AC-480VLL-3Ph-60Hz" => Some(8),
-        "AC-5770VLN-1Ph-60Hz" => Some(8),
-        "AC-6000VLL-1Ph-60Hz" => Some(8),
-        "AC-6000VLL-3460VLN-1Ph-60Hz" => Some(8),
-        "AC-6000VLL-3460VLN-3Ph-60Hz" => Some(8),
-        "AC-6000VLL-3Ph-60Hz" => Some(8),
-        "AC-600VLL-1Ph-60Hz" => Some(8),
-        "AC-600VLL-347VLN-1Ph-60Hz" => Some(8),
-        "AC-600VLL-347VLN-3Ph-60Hz" => Some(8),
-        "AC-600VLL-3Ph-60Hz" => Some(8),
-        "AC-6600VLL-1Ph-60Hz" => Some(8),
-        "AC-6600VLL-3810VLN-1Ph-60Hz" => Some(8),
-        "AC-6600VLL-3810VLN-3Ph-60Hz" => Some(8),
-        "AC-6600VLL-3Ph-60Hz" => Some(8),
-        "AbstractClass" => Some(3),
-        "ActuatableProperty" => Some(3),
-        "Actuator" => Some(4),
-        "AirHandlingUnit" => Some(4),
-        "AirHeatExchanger" => Some(4),
-        "AirToAirHeatPump" => Some(5),
-        "Aspect-Alarm" => Some(4),
-        "Aspect-CatalogNumber" => Some(4),
-        "Aspect-Deadband" => Some(4),
-        "Aspect-Delta" => Some(4),
-        "Aspect-Fault" => Some(4),
-        "Aspect-HighLimit" => Some(4),
-        "Aspect-LowLimit" => Some(4),
-        "Aspect-Manufacturer" => Some(4),
-        "Aspect-Maximum" => Some(4),
-        "Aspect-Minimum" => Some(4),
-        "Aspect-Model" => Some(4),
-        "Aspect-Nominal" => Some(4),
-        "Aspect-OperatingMode" => Some(4),
-        "Aspect-OperatingStatus" => Some(4),
-        "Aspect-Rated" => Some(4),
-        "Aspect-SerialNumber" => Some(4),
-        "Aspect-Setpoint" => Some(4),
-        "Aspect-Threshold" => Some(4),
-        "BACnetExternalReference" => Some(3),
-        "Bathtub" => Some(4),
-        "Battery" => Some(4),
-        "BidirectionalConnectionPoint" => Some(3),
-        "Binary-Logical" => Some(4),
-        "Binary-OnOff" => Some(4),
-        "Binary-Position" => Some(4),
-        "Boiler" => Some(4),
-        "ChilledBeam" => Some(4),
-        "Chiller" => Some(4),
-        "Class" => Some(2),
-        "ClothesWasher" => Some(4),
-        "CoaxialCable" => Some(4),
-        "CoffeeMaker" => Some(4),
-        "Coil" => Some(4),
-        "Compressor" => Some(4),
-        "Computer" => Some(4),
-        "ComputerPrinter" => Some(4),
-        "ConcentrationSensor" => Some(5),
         "Concept" => Some(1),
-        "Conductor" => Some(3),
-        "Connectable" => Some(2),
-        "Connection" => Some(2),
-        "ConnectionPoint" => Some(2),
-        "Constituent-Ar" => Some(6),
-        "Constituent-CH4" => Some(6),
-        "Constituent-CO" => Some(6),
-        "Constituent-CO2" => Some(6),
-        "Constituent-EM" => Some(6),
-        "Constituent-Electricity" => Some(6),
-        "Constituent-Glycol" => Some(6),
-        "Constituent-H2O" => Some(6),
-        "Constituent-H2S" => Some(6),
-        "Constituent-N2" => Some(6),
-        "Constituent-NH3" => Some(6),
-        "Constituent-NOX" => Some(6),
-        "Constituent-O2" => Some(6),
-        "Constituent-O3" => Some(6),
-        "Constituent-Oil" => Some(6),
-        "Constituent-Radon" => Some(6),
-        "Constituent-Refrigerant" => Some(6),
-        "Constituent-SO2" => Some(6),
-        "Constituent-VolatileOrganicCompounds" => Some(6),
-        "Controller" => Some(4),
-        "CoolingCoil" => Some(5),
-        "CoolingTower" => Some(4),
-        "CopyMachine" => Some(4),
-        "CorrelatedColorTemperatureSensor" => Some(6),
-        "DC-12V" => Some(8),
-        "DC-24V" => Some(8),
-        "DC-380V" => Some(8),
-        "DC-48V" => Some(8),
-        "DC-5V" => Some(8),
-        "DC-6V" => Some(8),
-        "DC-PoE" => Some(8),
-        "Damper" => Some(4),
-        "DayOfWeek-Weekday" => Some(4),
-        "DayOfWeek-Weekend" => Some(4),
-        "Dishwasher" => Some(4),
-        "Domain-ConveyanceSystems" => Some(4),
-        "Domain-Electrical" => Some(4),
-        "Domain-FireProtection" => Some(4),
-        "Domain-HVAC" => Some(4),
-        "Domain-Lighting" => Some(4),
-        "Domain-Networking" => Some(4),
-        "Domain-Occupancy" => Some(4),
-        "Domain-PhysicalSecurity" => Some(4),
-        "Domain-Plumbing" => Some(4),
-        "Domain-Refrigeration" => Some(4),
-        "DomainSpace" => Some(3),
-        "Door" => Some(4),
-        "Drain" => Some(5),
-        "DualDuctTerminal" => Some(5),
-        "Duct" => Some(3),
-        "DuvSensor" => Some(6),
-        "EM" => Some(3),
-        "EM-Light" => Some(7),
-        "EM-Microwave" => Some(7),
-        "EM-RF" => Some(7),
-        "ElectricClothesDryer" => Some(4),
-        "ElectricCooktop" => Some(4),
-        "ElectricCurrentSensor" => Some(5),
-        "ElectricEnergyConverter" => Some(4),
-        "ElectricEnergyDCDCConverter" => Some(5),
-        "ElectricEnergyInverter" => Some(5),
-        "ElectricEnergyTransformer" => Some(5),
-        "ElectricOven" => Some(4),
-        "ElectricResistanceElement" => Some(4),
-        "ElectricWaterDispenser" => Some(4),
-        "ElectricalPhaseIdentifier-A" => Some(4),
-        "ElectricalPhaseIdentifier-AB" => Some(4),
-        "ElectricalPhaseIdentifier-ABC" => Some(4),
-        "ElectricalPhaseIdentifier-B" => Some(4),
-        "ElectricalPhaseIdentifier-BC" => Some(4),
-        "ElectricalPhaseIdentifier-C" => Some(4),
-        "ElectricalPhaseIdentifier-CA" => Some(4),
-        "Electricity-AC" => Some(7),
-        "Electricity-DC" => Some(7),
-        "Electricity-Earth" => Some(7),
-        "Electricity-Neutral" => Some(7),
-        "Electricity-Signal" => Some(7),
-        "ElectricityBreaker" => Some(4),
-        "ElectricityMeter" => Some(4),
-        "ElectricityOutlet" => Some(4),
-        "ElectronicDisplay" => Some(4),
-        "Elevator" => Some(4),
-        "EnumerableProperty" => Some(3),
-        "EnumeratedActuatableProperty" => Some(4),
-        "EnumeratedObservableProperty" => Some(4),
-        "EnumerationKind" => Some(2),
-        "EnumerationKind-Aspect" => Some(3),
-        "EnumerationKind-Binary" => Some(3),
-        "EnumerationKind-DayOfWeek" => Some(3),
-        "EnumerationKind-Domain" => Some(3),
-        "EnumerationKind-ElectricalPhaseIdentifier" => Some(3),
-        "EnumerationKind-Numerical" => Some(3),
-        "EnumerationKind-Occupancy" => Some(3),
-        "EnumerationKind-Role" => Some(3),
-        "EnumerationKind-Substance" => Some(3),
-        "EnumerationKind-ThermodynamicPhase" => Some(3),
-        "Equipment" => Some(3),
-        "Escalator" => Some(4),
-        "EthernetCable" => Some(4),
-        "EthernetCable-Cat1" => Some(5),
-        "EthernetCable-Cat2" => Some(5),
-        "EthernetCable-Cat3" => Some(5),
-        "EthernetCable-Cat4" => Some(5),
-        "EthernetCable-Cat5" => Some(5),
-        "EthernetCable-Cat5e" => Some(5),
-        "EthernetCable-Cat6" => Some(5),
-        "EthernetCable-Cat6a" => Some(5),
-        "EthernetCable-Cat7" => Some(5),
-        "EthernetCable-Cat7a" => Some(5),
-        "EthernetCable-Cat8" => Some(5),
-        "EthernetPort" => Some(4),
-        "EthernetSwitch" => Some(4),
-        "ExternalReference" => Some(2),
-        "Fan" => Some(4),
-        "FanCoilUnit" => Some(4),
-        "FanPoweredTerminal" => Some(5),
-        "Faucet" => Some(5),
-        "FiberEthernet-1X9" => Some(11),
-        "FiberEthernet-300PIN" => Some(11),
-        "FiberEthernet-CFP" => Some(11),
-        "FiberEthernet-CFP2" => Some(11),
-        "FiberEthernet-CFP4" => Some(11),
-        "FiberEthernet-CPAK" => Some(11),
-        "FiberEthernet-CXP" => Some(11),
-        "FiberEthernet-GBIC" => Some(11),
-        "FiberEthernet-QSFP" => Some(11),
-        "FiberEthernet-QSFP+" => Some(11),
-        "FiberEthernet-QSFP28" => Some(11),
-        "FiberEthernet-SFF" => Some(11),
-        "FiberEthernet-SFP" => Some(11),
-        "FiberEthernet-SFP+" => Some(11),
-        "FiberEthernet-X2" => Some(11),
-        "FiberEthernet-XENPAK" => Some(11),
-        "FiberEthernet-XFP" => Some(11),
-        "FiberEthernetOutlet" => Some(4),
-        "FiberOpticCable" => Some(4),
-        "FiberOpticCable-OM1" => Some(5),
-        "FiberOpticCable-OM2" => Some(5),
-        "FiberOpticCable-OM3" => Some(5),
-        "FiberOpticCable-OM4" => Some(5),
-        "FiberOpticCable-OM5" => Some(5),
-        "FiberOpticCable-OS1" => Some(5),
-        "FiberOpticCable-OS2" => Some(5),
-        "Filter" => Some(4),
-        "FlowSensor" => Some(5),
-        "Fluid-Air" => Some(7),
-        "Fluid-NaturalGas" => Some(7),
-        "Fluid-Oil" => Some(7),
-        "Fluid-Water" => Some(7),
-        "FlushToilet" => Some(4),
-        "Freezer" => Some(4),
-        "Frequency-50Hz" => Some(5),
-        "Frequency-60Hz" => Some(5),
-        "FumeHood" => Some(4),
-        "Function" => Some(2),
-        "Furnace" => Some(4),
-        "Gas-Superheated" => Some(5),
-        "GaugePressureSensor" => Some(6),
-        "Generator" => Some(4),
-        "GlycolSolution-15Percent" => Some(9),
-        "GlycolSolution-30Percent" => Some(9),
-        "GroundToAirHeatPump" => Some(5),
-        "HeatPump" => Some(4),
-        "HeatingCoil" => Some(5),
-        "Humidifier" => Some(4),
-        "Humidistat" => Some(4),
-        "HumiditySensor" => Some(5),
-        "HydronicHeatExchanger" => Some(4),
-        "ISMBand-BluetoothLE" => Some(11),
-        "ISMBand-IEEE802.11" => Some(11),
-        "ISMBand-IEEE802.15.4" => Some(11),
-        "ISMBand-LoRaWAN" => Some(11),
-        "ISMBand-NFC" => Some(11),
-        "ISMBand-RFID" => Some(11),
-        "IceMaker" => Some(4),
-        "IlluminanceSensor" => Some(6),
-        "Infrared-Signal" => Some(9),
-        "InletConnectionPoint" => Some(3),
-        "Junction" => Some(3),
-        "Light-Infrared" => Some(8),
-        "Light-Ultraviolet" => Some(8),
-        "Light-Visible" => Some(8),
-        "LightSensor" => Some(5),
-        "Liquid-Subcooled" => Some(5),
-        "Logical-False" => Some(5),
-        "Logical-True" => Some(5),
-        "Luminaire" => Some(4),
-        "Medium-Constituent" => Some(5),
-        "Medium-MechanicalLinkage" => Some(5),
-        "Medium-Mix" => Some(5),
-        "Medium-ThermalContact" => Some(5),
-        "MicrowaveOven" => Some(5),
-        "Mix-Fluid" => Some(6),
-        "Mix-PowerAndSignal" => Some(6),
-        "Modulated-0-10V" => Some(9),
-        "Modulated-4-20mA" => Some(9),
-        "Modulated-Resistive" => Some(9),
-        "Monitor" => Some(5),
-        "Motion-False" => Some(5),
-        "Motion-True" => Some(5),
-        "Motor" => Some(4),
-        "NOX-NO" => Some(7),
-        "NOX-NO2" => Some(7),
-        "NumberOfElectricalPhases-SinglePhase" => Some(5),
-        "NumberOfElectricalPhases-ThreePhase" => Some(5),
-        "Numerical-Frequency" => Some(4),
-        "Numerical-NumberOfElectricalPhases" => Some(4),
-        "Numerical-Voltage" => Some(4),
-        "ObservableProperty" => Some(3),
-        "Occupancy-Motion" => Some(4),
-        "Occupancy-Occupied" => Some(4),
-        "Occupancy-Presence" => Some(4),
-        "OccupancySensor" => Some(5),
-        "OccupantCountSensor" => Some(6),
-        "OccupantMotionSensor" => Some(6),
-        "OccupantPresenceSensor" => Some(6),
-        "Occupied-False" => Some(5),
-        "Occupied-True" => Some(5),
-        "OnOff-Off" => Some(5),
-        "OnOff-On" => Some(5),
-        "OutdoorPhysicalSpace" => Some(3),
-        "OutletConnectionPoint" => Some(3),
-        "Particulate-PM1.0" => Some(5),
-        "Particulate-PM10.0" => Some(5),
-        "Particulate-PM2.5" => Some(5),
-        "Particulate-Smoke" => Some(5),
-        "ParticulateSensor" => Some(5),
-        "PersonalComputer" => Some(5),
-        "PhotovoltaicModule" => Some(4),
-        "PhysicalSpace" => Some(2),
-        "Pipe" => Some(3),
-        "PoE-802.3af-1" => Some(9),
-        "PoE-802.3at-2" => Some(9),
-        "PoE-802.3bt-3" => Some(9),
-        "PoE-802.3bt-4" => Some(9),
-        "Position-Closed" => Some(5),
-        "Position-Open" => Some(5),
-        "PowerAndSignal-PoE" => Some(7),
-        "PowerOverEthernetPort" => Some(4),
-        "PowerOverEthernetSwitch" => Some(4),
-        "Presence-False" => Some(5),
-        "Presence-True" => Some(5),
-        "PressureSensor" => Some(5),
-        "Property" => Some(2),
-        "Pump" => Some(4),
-        "QuantifiableActuatableProperty" => Some(4),
-        "QuantifiableObservableProperty" => Some(4),
-        "QuantifiableProperty" => Some(3),
-        "RF-Signal" => Some(8),
-        "RFOutlet" => Some(4),
-        "RadiantHeater" => Some(4),
-        "Radiator" => Some(4),
-        "Refrigerant-R-123" => Some(7),
-        "Refrigerant-R-1234yf" => Some(7),
-        "Refrigerant-R-1234ze" => Some(7),
-        "Refrigerant-R-134A" => Some(7),
-        "Refrigerant-R-22" => Some(7),
-        "Refrigerant-R-290" => Some(7),
-        "Refrigerant-R-32" => Some(7),
-        "Refrigerant-R-404A" => Some(7),
-        "Refrigerant-R-407A" => Some(7),
-        "Refrigerant-R-407C" => Some(7),
-        "Refrigerant-R-407F" => Some(7),
-        "Refrigerant-R-410A" => Some(7),
-        "Refrigerant-R-422A" => Some(7),
-        "Refrigerant-R-422C" => Some(7),
-        "Refrigerant-R-422D" => Some(7),
-        "Refrigerant-R-427A" => Some(7),
-        "Refrigerant-R-438A" => Some(7),
-        "Refrigerant-R-444A" => Some(7),
-        "Refrigerant-R-445A" => Some(7),
-        "Refrigerant-R-448A" => Some(7),
-        "Refrigerant-R-449A" => Some(7),
-        "Refrigerant-R-450A" => Some(7),
-        "Refrigerant-R-454A" => Some(7),
-        "Refrigerant-R-454C" => Some(7),
-        "Refrigerant-R-455A" => Some(7),
-        "Refrigerant-R-457A" => Some(7),
-        "Refrigerant-R-459B" => Some(7),
-        "Refrigerant-R-507" => Some(7),
-        "Refrigerant-R-513A" => Some(7),
-        "Refrigerant-R-516A" => Some(7),
-        "Refrigerant-R-600A" => Some(7),
-        "Refrigerant-R-717" => Some(7),
-        "Refrigerant-R-744" => Some(7),
-        "Refrigerator" => Some(4),
-        "Relation" => Some(2),
-        "RelationWithInverse" => Some(3),
-        "Role-Condenser" => Some(4),
-        "Role-Cooling" => Some(4),
-        "Role-Dehumidifying" => Some(4),
-        "Role-Discharge" => Some(4),
-        "Role-Economizer" => Some(4),
-        "Role-Evaporator" => Some(4),
-        "Role-Exhaust" => Some(4),
-        "Role-Expansion" => Some(4),
-        "Role-Generator" => Some(4),
-        "Role-HeatRecovery" => Some(4),
-        "Role-HeatTransfer" => Some(4),
-        "Role-Heating" => Some(4),
-        "Role-Load" => Some(4),
-        "Role-OutdoorAirIntake" => Some(4),
-        "Role-Primary" => Some(4),
-        "Role-Recirculating" => Some(4),
-        "Role-Relief" => Some(4),
-        "Role-Return" => Some(4),
-        "Role-Secondary" => Some(4),
-        "Role-Supply" => Some(4),
-        "Role-Ventilating" => Some(4),
-        "Sensor" => Some(4),
-        "ServerComputer" => Some(5),
-        "Shower" => Some(4),
-        "Signal-EHF" => Some(9),
-        "Signal-EIA485" => Some(8),
-        "Signal-ELF" => Some(9),
-        "Signal-FiberEthernet" => Some(10),
-        "Signal-HF" => Some(9),
-        "Signal-IEC14908" => Some(8),
-        "Signal-LF" => Some(9),
-        "Signal-MF" => Some(9),
-        "Signal-Modulated" => Some(8),
-        "Signal-SHF" => Some(9),
-        "Signal-SLF" => Some(9),
-        "Signal-THF" => Some(9),
-        "Signal-UHF" => Some(9),
-        "Signal-ULF" => Some(9),
-        "Signal-USB" => Some(8),
-        "Signal-VHF" => Some(9),
-        "Signal-VLF" => Some(9),
-        "Signal-Wideband" => Some(9),
-        "Signal-WiredEthernet" => Some(8),
-        "SingleDuctTerminal" => Some(5),
-        "Sink" => Some(4),
-        "SolarThermalCollector" => Some(4),
-        "SteamInjector" => Some(4),
-        "Substance-Medium" => Some(4),
-        "Substance-Particulate" => Some(4),
-        "Substance-Soot" => Some(4),
-        "SymmetricRelation" => Some(3),
-        "System" => Some(2),
-        "Television" => Some(5),
-        "TemperatureSensor" => Some(5),
-        "TerminalUnit" => Some(4),
-        "ThermalEnergyStorageUnit" => Some(4),
-        "ThermodynamicPhase-Gas" => Some(4),
-        "ThermodynamicPhase-Liquid" => Some(4),
-        "ThermodynamicPhase-Solid" => Some(4),
-        "ThermodynamicPhase-Vapor" => Some(4),
-        "Thermostat" => Some(4),
-        "ThreeWayValve" => Some(5),
-        "Turbine" => Some(4),
-        "TwoWayValve" => Some(5),
-        "UHF-ISMBand" => Some(10),
-        "UHF-LicensedBand" => Some(10),
-        "USBCable" => Some(4),
-        "USBOutlet" => Some(4),
-        "Valve" => Some(4),
-        "VariableFrequencyDrive" => Some(4),
-        "Voltage-0V" => Some(5),
-        "Voltage-10000V" => Some(5),
-        "Voltage-110V" => Some(5),
-        "Voltage-120V" => Some(5),
-        "Voltage-127V" => Some(5),
-        "Voltage-12V" => Some(5),
-        "Voltage-139V" => Some(5),
-        "Voltage-1730V" => Some(5),
-        "Voltage-1900V" => Some(5),
-        "Voltage-190V" => Some(5),
-        "Voltage-2.5V" => Some(5),
-        "Voltage-208V" => Some(5),
-        "Voltage-219V" => Some(5),
-        "Voltage-220V" => Some(5),
-        "Voltage-230V" => Some(5),
-        "Voltage-2400V" => Some(5),
-        "Voltage-240V" => Some(5),
-        "Voltage-24V" => Some(5),
-        "Voltage-277V" => Some(5),
-        "Voltage-3000V" => Some(5),
-        "Voltage-3300V" => Some(5),
-        "Voltage-3460V" => Some(5),
-        "Voltage-347V" => Some(5),
-        "Voltage-380V" => Some(5),
-        "Voltage-3810V" => Some(5),
-        "Voltage-3V" => Some(5),
-        "Voltage-400V" => Some(5),
-        "Voltage-415V" => Some(5),
-        "Voltage-4160V" => Some(5),
-        "Voltage-480V" => Some(5),
-        "Voltage-48V" => Some(5),
-        "Voltage-5770V" => Some(5),
-        "Voltage-5V" => Some(5),
-        "Voltage-6000V" => Some(5),
-        "Voltage-600V" => Some(5),
-        "Voltage-6600V" => Some(5),
-        "Voltage-6V" => Some(5),
-        "Voltage-PoE" => Some(5),
-        "VoltageSensor" => Some(5),
-        "Water-ChilledWater" => Some(8),
-        "Water-GlycolSolution" => Some(8),
-        "Water-HotWater" => Some(8),
-        "Water-Steam" => Some(8),
-        "WaterOutlet" => Some(4),
-        "WaterToAirHeatPump" => Some(5),
-        "WaterToWaterHeatPump" => Some(5),
-        "Waveguide" => Some(3),
-        "Weekday-Friday" => Some(5),
-        "Weekday-Monday" => Some(5),
-        "Weekday-Thursday" => Some(5),
-        "Weekday-Tuesday" => Some(5),
-        "Weekday-Wednesday" => Some(5),
-        "Weekend-Saturday" => Some(5),
-        "Weekend-Sunday" => Some(5),
-        "Wideband-CATV" => Some(10),
-        "Wideband-DOCSIS" => Some(10),
-        "Window" => Some(4),
-        "WindowShade" => Some(4),
-        "WiredEthernet-1000BASE-T" => Some(9),
-        "WiredEthernet-1000BASE-T1" => Some(9),
-        "WiredEthernet-100BASE-T1" => Some(9),
-        "WiredEthernet-100BASE-TX" => Some(9),
-        "WiredEthernet-10BASE-T" => Some(9),
-        "WiredEthernet-10BASE-T1L" => Some(9),
-        "WiredEthernet-10BASE-T1S" => Some(9),
-        "WiredEthernet-10GBASE-T" => Some(9),
-        "WiredEthernet-10GBASE-T1" => Some(9),
-        "WiredEthernet-2.5GBASE-T" => Some(9),
-        "WiredEthernet-2.5GBASE-T1" => Some(9),
-        "WiredEthernet-25GBASE-T" => Some(9),
-        "WiredEthernet-40GBASE-T" => Some(9),
-        "WiredEthernet-5GBASE-T" => Some(9),
-        "WiredEthernet-5GBASE-T1" => Some(9),
-        "WiredEthernetOutlet" => Some(4),
-        "Zone" => Some(2),
+        "Class" | "Connectable" | "Connection" | "ConnectionPoint" | "EnumerationKind"
+        | "ExternalReference" | "Function" | "PhysicalSpace" | "Property" | "Relation"
+        | "System" | "Zone" => Some(2),
+        "AbstractClass"
+        | "ActuatableProperty"
+        | "BACnetExternalReference"
+        | "BidirectionalConnectionPoint"
+        | "Conductor"
+        | "DomainSpace"
+        | "Duct"
+        | "EM"
+        | "EnumerableProperty"
+        | "EnumerationKind-Aspect"
+        | "EnumerationKind-Binary"
+        | "EnumerationKind-DayOfWeek"
+        | "EnumerationKind-Domain"
+        | "EnumerationKind-ElectricalPhaseIdentifier"
+        | "EnumerationKind-Numerical"
+        | "EnumerationKind-Occupancy"
+        | "EnumerationKind-Role"
+        | "EnumerationKind-Substance"
+        | "EnumerationKind-ThermodynamicPhase"
+        | "Equipment"
+        | "InletConnectionPoint"
+        | "Junction"
+        | "ObservableProperty"
+        | "OutdoorPhysicalSpace"
+        | "OutletConnectionPoint"
+        | "Pipe"
+        | "QuantifiableProperty"
+        | "RelationWithInverse"
+        | "SymmetricRelation"
+        | "Waveguide" => Some(3),
+        "Actuator"
+        | "AirHandlingUnit"
+        | "AirHeatExchanger"
+        | "Aspect-Alarm"
+        | "Aspect-CatalogNumber"
+        | "Aspect-Deadband"
+        | "Aspect-Delta"
+        | "Aspect-Fault"
+        | "Aspect-HighLimit"
+        | "Aspect-LowLimit"
+        | "Aspect-Manufacturer"
+        | "Aspect-Maximum"
+        | "Aspect-Minimum"
+        | "Aspect-Model"
+        | "Aspect-Nominal"
+        | "Aspect-OperatingMode"
+        | "Aspect-OperatingStatus"
+        | "Aspect-Rated"
+        | "Aspect-SerialNumber"
+        | "Aspect-Setpoint"
+        | "Aspect-Threshold"
+        | "Bathtub"
+        | "Battery"
+        | "Binary-Logical"
+        | "Binary-OnOff"
+        | "Binary-Position"
+        | "Boiler"
+        | "ChilledBeam"
+        | "Chiller"
+        | "ClothesWasher"
+        | "CoaxialCable"
+        | "CoffeeMaker"
+        | "Coil"
+        | "Compressor"
+        | "Computer"
+        | "ComputerPrinter"
+        | "Controller"
+        | "CoolingTower"
+        | "CopyMachine"
+        | "Damper"
+        | "DayOfWeek-Weekday"
+        | "DayOfWeek-Weekend"
+        | "Dishwasher"
+        | "Domain-ConveyanceSystems"
+        | "Domain-Electrical"
+        | "Domain-FireProtection"
+        | "Domain-HVAC"
+        | "Domain-Lighting"
+        | "Domain-Networking"
+        | "Domain-Occupancy"
+        | "Domain-PhysicalSecurity"
+        | "Domain-Plumbing"
+        | "Domain-Refrigeration"
+        | "Door"
+        | "ElectricClothesDryer"
+        | "ElectricCooktop"
+        | "ElectricEnergyConverter"
+        | "ElectricOven"
+        | "ElectricResistanceElement"
+        | "ElectricWaterDispenser"
+        | "ElectricalPhaseIdentifier-A"
+        | "ElectricalPhaseIdentifier-AB"
+        | "ElectricalPhaseIdentifier-ABC"
+        | "ElectricalPhaseIdentifier-B"
+        | "ElectricalPhaseIdentifier-BC"
+        | "ElectricalPhaseIdentifier-C"
+        | "ElectricalPhaseIdentifier-CA"
+        | "ElectricityBreaker"
+        | "ElectricityMeter"
+        | "ElectricityOutlet"
+        | "ElectronicDisplay"
+        | "Elevator"
+        | "EnumeratedActuatableProperty"
+        | "EnumeratedObservableProperty"
+        | "Escalator"
+        | "EthernetCable"
+        | "EthernetPort"
+        | "EthernetSwitch"
+        | "Fan"
+        | "FanCoilUnit"
+        | "FiberEthernetOutlet"
+        | "FiberOpticCable"
+        | "Filter"
+        | "FlushToilet"
+        | "Freezer"
+        | "FumeHood"
+        | "Furnace"
+        | "Generator"
+        | "HeatPump"
+        | "Humidifier"
+        | "Humidistat"
+        | "HydronicHeatExchanger"
+        | "IceMaker"
+        | "Luminaire"
+        | "Motor"
+        | "Numerical-Frequency"
+        | "Numerical-NumberOfElectricalPhases"
+        | "Numerical-Voltage"
+        | "Occupancy-Motion"
+        | "Occupancy-Occupied"
+        | "Occupancy-Presence"
+        | "PhotovoltaicModule"
+        | "PowerOverEthernetPort"
+        | "PowerOverEthernetSwitch"
+        | "Pump"
+        | "QuantifiableActuatableProperty"
+        | "QuantifiableObservableProperty"
+        | "RFOutlet"
+        | "RadiantHeater"
+        | "Radiator"
+        | "Refrigerator"
+        | "Role-Condenser"
+        | "Role-Cooling"
+        | "Role-Dehumidifying"
+        | "Role-Discharge"
+        | "Role-Economizer"
+        | "Role-Evaporator"
+        | "Role-Exhaust"
+        | "Role-Expansion"
+        | "Role-Generator"
+        | "Role-HeatRecovery"
+        | "Role-HeatTransfer"
+        | "Role-Heating"
+        | "Role-Load"
+        | "Role-OutdoorAirIntake"
+        | "Role-Primary"
+        | "Role-Recirculating"
+        | "Role-Relief"
+        | "Role-Return"
+        | "Role-Secondary"
+        | "Role-Supply"
+        | "Role-Ventilating"
+        | "Sensor"
+        | "Shower"
+        | "Sink"
+        | "SolarThermalCollector"
+        | "SteamInjector"
+        | "Substance-Medium"
+        | "Substance-Particulate"
+        | "Substance-Soot"
+        | "TerminalUnit"
+        | "ThermalEnergyStorageUnit"
+        | "ThermodynamicPhase-Gas"
+        | "ThermodynamicPhase-Liquid"
+        | "ThermodynamicPhase-Solid"
+        | "ThermodynamicPhase-Vapor"
+        | "Thermostat"
+        | "Turbine"
+        | "USBCable"
+        | "USBOutlet"
+        | "Valve"
+        | "VariableFrequencyDrive"
+        | "WaterOutlet"
+        | "Window"
+        | "WindowShade"
+        | "WiredEthernetOutlet" => Some(4),
+        "AirToAirHeatPump"
+        | "ConcentrationSensor"
+        | "CoolingCoil"
+        | "Drain"
+        | "DualDuctTerminal"
+        | "ElectricCurrentSensor"
+        | "ElectricEnergyDCDCConverter"
+        | "ElectricEnergyInverter"
+        | "ElectricEnergyTransformer"
+        | "EthernetCable-Cat1"
+        | "EthernetCable-Cat2"
+        | "EthernetCable-Cat3"
+        | "EthernetCable-Cat4"
+        | "EthernetCable-Cat5"
+        | "EthernetCable-Cat5e"
+        | "EthernetCable-Cat6"
+        | "EthernetCable-Cat6a"
+        | "EthernetCable-Cat7"
+        | "EthernetCable-Cat7a"
+        | "EthernetCable-Cat8"
+        | "FanPoweredTerminal"
+        | "Faucet"
+        | "FiberOpticCable-OM1"
+        | "FiberOpticCable-OM2"
+        | "FiberOpticCable-OM3"
+        | "FiberOpticCable-OM4"
+        | "FiberOpticCable-OM5"
+        | "FiberOpticCable-OS1"
+        | "FiberOpticCable-OS2"
+        | "FlowSensor"
+        | "Frequency-50Hz"
+        | "Frequency-60Hz"
+        | "Gas-Superheated"
+        | "GroundToAirHeatPump"
+        | "HeatingCoil"
+        | "HumiditySensor"
+        | "LightSensor"
+        | "Liquid-Subcooled"
+        | "Logical-False"
+        | "Logical-True"
+        | "Medium-Constituent"
+        | "Medium-MechanicalLinkage"
+        | "Medium-Mix"
+        | "Medium-ThermalContact"
+        | "MicrowaveOven"
+        | "Monitor"
+        | "Motion-False"
+        | "Motion-True"
+        | "NumberOfElectricalPhases-SinglePhase"
+        | "NumberOfElectricalPhases-ThreePhase"
+        | "OccupancySensor"
+        | "Occupied-False"
+        | "Occupied-True"
+        | "OnOff-Off"
+        | "OnOff-On"
+        | "Particulate-PM1.0"
+        | "Particulate-PM10.0"
+        | "Particulate-PM2.5"
+        | "Particulate-Smoke"
+        | "ParticulateSensor"
+        | "PersonalComputer"
+        | "Position-Closed"
+        | "Position-Open"
+        | "Presence-False"
+        | "Presence-True"
+        | "PressureSensor"
+        | "ServerComputer"
+        | "SingleDuctTerminal"
+        | "Television"
+        | "TemperatureSensor"
+        | "ThreeWayValve"
+        | "TwoWayValve"
+        | "Voltage-0V"
+        | "Voltage-10000V"
+        | "Voltage-110V"
+        | "Voltage-120V"
+        | "Voltage-127V"
+        | "Voltage-12V"
+        | "Voltage-139V"
+        | "Voltage-1730V"
+        | "Voltage-1900V"
+        | "Voltage-190V"
+        | "Voltage-2.5V"
+        | "Voltage-208V"
+        | "Voltage-219V"
+        | "Voltage-220V"
+        | "Voltage-230V"
+        | "Voltage-2400V"
+        | "Voltage-240V"
+        | "Voltage-24V"
+        | "Voltage-277V"
+        | "Voltage-3000V"
+        | "Voltage-3300V"
+        | "Voltage-3460V"
+        | "Voltage-347V"
+        | "Voltage-380V"
+        | "Voltage-3810V"
+        | "Voltage-3V"
+        | "Voltage-400V"
+        | "Voltage-415V"
+        | "Voltage-4160V"
+        | "Voltage-480V"
+        | "Voltage-48V"
+        | "Voltage-5770V"
+        | "Voltage-5V"
+        | "Voltage-6000V"
+        | "Voltage-600V"
+        | "Voltage-6600V"
+        | "Voltage-6V"
+        | "Voltage-PoE"
+        | "VoltageSensor"
+        | "WaterToAirHeatPump"
+        | "WaterToWaterHeatPump"
+        | "Weekday-Friday"
+        | "Weekday-Monday"
+        | "Weekday-Thursday"
+        | "Weekday-Tuesday"
+        | "Weekday-Wednesday"
+        | "Weekend-Saturday"
+        | "Weekend-Sunday" => Some(5),
+        "Constituent-Ar"
+        | "Constituent-CH4"
+        | "Constituent-CO"
+        | "Constituent-CO2"
+        | "Constituent-EM"
+        | "Constituent-Electricity"
+        | "Constituent-Glycol"
+        | "Constituent-H2O"
+        | "Constituent-H2S"
+        | "Constituent-N2"
+        | "Constituent-NH3"
+        | "Constituent-NOX"
+        | "Constituent-O2"
+        | "Constituent-O3"
+        | "Constituent-Oil"
+        | "Constituent-Radon"
+        | "Constituent-Refrigerant"
+        | "Constituent-SO2"
+        | "Constituent-VolatileOrganicCompounds"
+        | "CorrelatedColorTemperatureSensor"
+        | "DuvSensor"
+        | "GaugePressureSensor"
+        | "IlluminanceSensor"
+        | "Mix-Fluid"
+        | "Mix-PowerAndSignal"
+        | "OccupantCountSensor"
+        | "OccupantMotionSensor"
+        | "OccupantPresenceSensor" => Some(6),
+        "EM-Light"
+        | "EM-Microwave"
+        | "EM-RF"
+        | "Electricity-AC"
+        | "Electricity-DC"
+        | "Electricity-Earth"
+        | "Electricity-Neutral"
+        | "Electricity-Signal"
+        | "Fluid-Air"
+        | "Fluid-NaturalGas"
+        | "Fluid-Oil"
+        | "Fluid-Water"
+        | "NOX-NO"
+        | "NOX-NO2"
+        | "PowerAndSignal-PoE"
+        | "Refrigerant-R-123"
+        | "Refrigerant-R-1234yf"
+        | "Refrigerant-R-1234ze"
+        | "Refrigerant-R-134A"
+        | "Refrigerant-R-22"
+        | "Refrigerant-R-290"
+        | "Refrigerant-R-32"
+        | "Refrigerant-R-404A"
+        | "Refrigerant-R-407A"
+        | "Refrigerant-R-407C"
+        | "Refrigerant-R-407F"
+        | "Refrigerant-R-410A"
+        | "Refrigerant-R-422A"
+        | "Refrigerant-R-422C"
+        | "Refrigerant-R-422D"
+        | "Refrigerant-R-427A"
+        | "Refrigerant-R-438A"
+        | "Refrigerant-R-444A"
+        | "Refrigerant-R-445A"
+        | "Refrigerant-R-448A"
+        | "Refrigerant-R-449A"
+        | "Refrigerant-R-450A"
+        | "Refrigerant-R-454A"
+        | "Refrigerant-R-454C"
+        | "Refrigerant-R-455A"
+        | "Refrigerant-R-457A"
+        | "Refrigerant-R-459B"
+        | "Refrigerant-R-507"
+        | "Refrigerant-R-513A"
+        | "Refrigerant-R-516A"
+        | "Refrigerant-R-600A"
+        | "Refrigerant-R-717"
+        | "Refrigerant-R-744" => Some(7),
+        "AC-10000VLL-1Ph-60Hz"
+        | "AC-10000VLL-3Ph-60Hz"
+        | "AC-10000VLL-5770VLN-1Ph-60Hz"
+        | "AC-10000VLL-5770VLN-3Ph-60Hz"
+        | "AC-110VLN-1Ph-50Hz"
+        | "AC-120VLN-1Ph-60Hz"
+        | "AC-127VLN-1Ph-50Hz"
+        | "AC-139VLN-1Ph-50Hz"
+        | "AC-1730VLN-1Ph-60Hz"
+        | "AC-1900VLN-1Ph-60Hz"
+        | "AC-190VLL-110VLN-1Ph-50Hz"
+        | "AC-190VLL-110VLN-3Ph-50Hz"
+        | "AC-190VLL-1Ph-50Hz"
+        | "AC-190VLL-3Ph-50Hz"
+        | "AC-208VLL-120VLN-1Ph-60Hz"
+        | "AC-208VLL-120VLN-3Ph-60Hz"
+        | "AC-208VLL-1Ph-60Hz"
+        | "AC-208VLL-3Ph-60Hz"
+        | "AC-208VLN-1Ph-60Hz"
+        | "AC-219VLN-1Ph-60Hz"
+        | "AC-220VLL-127VLN-1Ph-50Hz"
+        | "AC-220VLL-127VLN-3Ph-50Hz"
+        | "AC-220VLL-1Ph-50Hz"
+        | "AC-220VLL-3Ph-50Hz"
+        | "AC-230VLN-1Ph-50Hz"
+        | "AC-2400VLN-1Ph-60Hz"
+        | "AC-240VLL-120VLN-1Ph-60Hz"
+        | "AC-240VLL-139VLN-1Ph-50Hz"
+        | "AC-240VLL-139VLN-3Ph-50Hz"
+        | "AC-240VLL-1Ph-50Hz"
+        | "AC-240VLL-1Ph-60Hz"
+        | "AC-240VLL-208VLN-120VLN-1Ph-60Hz"
+        | "AC-240VLL-208VLN-120VLN-3Ph-60Hz"
+        | "AC-240VLL-3Ph-50Hz"
+        | "AC-240VLL-3Ph-60Hz"
+        | "AC-240VLN-1Ph-50Hz"
+        | "AC-24VLN-1Ph-50Hz"
+        | "AC-24VLN-1Ph-60Hz"
+        | "AC-277VLN-1Ph-60Hz"
+        | "AC-3000VLL-1730VLN-1Ph-60Hz"
+        | "AC-3000VLL-1730VLN-3Ph-60Hz"
+        | "AC-3000VLL-1Ph-60Hz"
+        | "AC-3000VLL-3Ph-60Hz"
+        | "AC-3300VLL-1900VLN-1Ph-60Hz"
+        | "AC-3300VLL-1900VLN-3Ph-60Hz"
+        | "AC-3300VLL-1Ph-60Hz"
+        | "AC-3300VLL-3Ph-60Hz"
+        | "AC-3460VLN-1Ph-60Hz"
+        | "AC-347VLN-1Ph-60Hz"
+        | "AC-380VLL-1Ph-60Hz"
+        | "AC-380VLL-219VLN-1Ph-60Hz"
+        | "AC-380VLL-219VLN-3Ph-60Hz"
+        | "AC-380VLL-3Ph-60Hz"
+        | "AC-3810VLN-1Ph-60Hz"
+        | "AC-400VLL-1Ph-50Hz"
+        | "AC-400VLL-230VLN-1Ph-50Hz"
+        | "AC-400VLL-230VLN-3Ph-50Hz"
+        | "AC-400VLL-3Ph-50Hz"
+        | "AC-415VLL-1Ph-50Hz"
+        | "AC-415VLL-240VLN-1Ph-50Hz"
+        | "AC-415VLL-240VLN-3Ph-50Hz"
+        | "AC-415VLL-3Ph-50Hz"
+        | "AC-4160VLL-1Ph-60Hz"
+        | "AC-4160VLL-2400VLN-1Ph-60Hz"
+        | "AC-4160VLL-2400VLN-3Ph-60Hz"
+        | "AC-4160VLL-3Ph-60Hz"
+        | "AC-480VLL-1Ph-60Hz"
+        | "AC-480VLL-277VLN-1Ph-60Hz"
+        | "AC-480VLL-277VLN-3Ph-60Hz"
+        | "AC-480VLL-3Ph-60Hz"
+        | "AC-5770VLN-1Ph-60Hz"
+        | "AC-6000VLL-1Ph-60Hz"
+        | "AC-6000VLL-3460VLN-1Ph-60Hz"
+        | "AC-6000VLL-3460VLN-3Ph-60Hz"
+        | "AC-6000VLL-3Ph-60Hz"
+        | "AC-600VLL-1Ph-60Hz"
+        | "AC-600VLL-347VLN-1Ph-60Hz"
+        | "AC-600VLL-347VLN-3Ph-60Hz"
+        | "AC-600VLL-3Ph-60Hz"
+        | "AC-6600VLL-1Ph-60Hz"
+        | "AC-6600VLL-3810VLN-1Ph-60Hz"
+        | "AC-6600VLL-3810VLN-3Ph-60Hz"
+        | "AC-6600VLL-3Ph-60Hz"
+        | "DC-12V"
+        | "DC-24V"
+        | "DC-380V"
+        | "DC-48V"
+        | "DC-5V"
+        | "DC-6V"
+        | "DC-PoE"
+        | "Light-Infrared"
+        | "Light-Ultraviolet"
+        | "Light-Visible"
+        | "RF-Signal"
+        | "Signal-EIA485"
+        | "Signal-IEC14908"
+        | "Signal-Modulated"
+        | "Signal-USB"
+        | "Signal-WiredEthernet"
+        | "Water-ChilledWater"
+        | "Water-GlycolSolution"
+        | "Water-HotWater"
+        | "Water-Steam" => Some(8),
+        "12V-12V-Neg"
+        | "12V-12V-Pos"
+        | "12V-6V-Neg-6V-Pos"
+        | "24V-12V-Neg-12V-Pos"
+        | "24V-24V-Neg"
+        | "24V-24V-Pos"
+        | "380V-190V-Neg-190V-Pos"
+        | "380V-380V-Neg"
+        | "380V-380V-Pos"
+        | "48V-24V-Neg-24V-Pos"
+        | "48V-48V-Neg"
+        | "48V-48V-Pos"
+        | "5V-2.5V-Neg-2.5V-Pos"
+        | "5V-5V-Neg"
+        | "5V-5V-Pos"
+        | "6V-3V-Neg-3V-Pos"
+        | "6V-6V-Neg"
+        | "6V-6V-Pos"
+        | "GlycolSolution-15Percent"
+        | "GlycolSolution-30Percent"
+        | "Infrared-Signal"
+        | "Modulated-0-10V"
+        | "Modulated-4-20mA"
+        | "Modulated-Resistive"
+        | "PoE-802.3af-1"
+        | "PoE-802.3at-2"
+        | "PoE-802.3bt-3"
+        | "PoE-802.3bt-4"
+        | "Signal-EHF"
+        | "Signal-ELF"
+        | "Signal-HF"
+        | "Signal-LF"
+        | "Signal-MF"
+        | "Signal-SHF"
+        | "Signal-SLF"
+        | "Signal-THF"
+        | "Signal-UHF"
+        | "Signal-ULF"
+        | "Signal-VHF"
+        | "Signal-VLF"
+        | "Signal-Wideband"
+        | "WiredEthernet-1000BASE-T"
+        | "WiredEthernet-1000BASE-T1"
+        | "WiredEthernet-100BASE-T1"
+        | "WiredEthernet-100BASE-TX"
+        | "WiredEthernet-10BASE-T"
+        | "WiredEthernet-10BASE-T1L"
+        | "WiredEthernet-10BASE-T1S"
+        | "WiredEthernet-10GBASE-T"
+        | "WiredEthernet-10GBASE-T1"
+        | "WiredEthernet-2.5GBASE-T"
+        | "WiredEthernet-2.5GBASE-T1"
+        | "WiredEthernet-25GBASE-T"
+        | "WiredEthernet-40GBASE-T"
+        | "WiredEthernet-5GBASE-T"
+        | "WiredEthernet-5GBASE-T1" => Some(9),
+        "Signal-FiberEthernet"
+        | "UHF-ISMBand"
+        | "UHF-LicensedBand"
+        | "Wideband-CATV"
+        | "Wideband-DOCSIS" => Some(10),
+        "FiberEthernet-1X9"
+        | "FiberEthernet-300PIN"
+        | "FiberEthernet-CFP"
+        | "FiberEthernet-CFP2"
+        | "FiberEthernet-CFP4"
+        | "FiberEthernet-CPAK"
+        | "FiberEthernet-CXP"
+        | "FiberEthernet-GBIC"
+        | "FiberEthernet-QSFP"
+        | "FiberEthernet-QSFP+"
+        | "FiberEthernet-QSFP28"
+        | "FiberEthernet-SFF"
+        | "FiberEthernet-SFP"
+        | "FiberEthernet-SFP+"
+        | "FiberEthernet-X2"
+        | "FiberEthernet-XENPAK"
+        | "FiberEthernet-XFP"
+        | "ISMBand-BluetoothLE"
+        | "ISMBand-IEEE802.11"
+        | "ISMBand-IEEE802.15.4"
+        | "ISMBand-LoRaWAN"
+        | "ISMBand-NFC"
+        | "ISMBand-RFID" => Some(11),
         _ => None,
     }
 }

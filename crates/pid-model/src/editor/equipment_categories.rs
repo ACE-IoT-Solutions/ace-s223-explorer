@@ -58,7 +58,7 @@ pub(super) fn categories() -> Vec<EditorEquipmentCategory> {
             }
         }
         if !assigned {
-            groups.last_mut().unwrap().template_ids.push(t.id);
+            groups.last_mut().unwrap().template_ids.push(t.id.clone());
         }
     }
     groups.into_iter().collect()

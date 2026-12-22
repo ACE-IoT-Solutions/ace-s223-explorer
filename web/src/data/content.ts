@@ -23,6 +23,7 @@ export interface LessonSection {
   figure?: { caption: string; alt: string; src: string };
   workedExample?: { prompt: string; reasoning: string[]; answer: string };
   demo?: { kind: "validate-rdf"; title: string; src: string; sourcePath: string };
+  deeper?: string[];
   heading: string;
   body: string[];
   termIds?: string[];
@@ -32,6 +33,7 @@ export interface Lesson {
   id: string;
   title: string;
   summary: string;
+  takeaways?: string[];
   sections: LessonSection[];
   sources: { title: string; url: string; basis?: string }[];
 }
@@ -44,6 +46,7 @@ export interface GlossaryTerm {
 }
 
 export interface Lab {
+  comparison?: boolean;
   resources?: { label: string; href: string; download?: boolean }[];
   id: string;
   title: string;
@@ -94,7 +97,7 @@ export const content: ContentBank = {
 export const { lessons, glossary, labs, questions } = content;
 export const contentStatus = content.status;
 /** Overall bank release; individual question revisions identify changed material. */
-export const questionBankVersion = 10;
+export const questionBankVersion = 11;
 
 /** Learner-facing titles for authored quiz topic identifiers. */
 export const quizTopicTitles: Record<string, string> = {

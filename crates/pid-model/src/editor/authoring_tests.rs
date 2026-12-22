@@ -369,7 +369,7 @@ fn contextual_motion_sensor_rejects_quantitative_temperature_before_creating_equ
     p.id = "unclaimed-temperature".into();
     doc.properties.push(p);
     let template = s223_model::equipment_catalog()
-        .into_iter()
+        .iter()
         .find(|t| t.s223_class == "OccupantMotionSensor")
         .unwrap();
     let recipes = sensor_recipes(&doc);
@@ -383,7 +383,7 @@ fn contextual_motion_sensor_rejects_quantitative_temperature_before_creating_equ
         EditorOperation::Create {
             kind: EditorKind::Sensor,
             options: CreateOptions {
-                template: Some(template.id),
+                template: Some(template.id.clone()),
                 observes: Some("unclaimed-temperature".into()),
                 location: Some("ahu:supply-air-out".into()),
                 ..Default::default()
@@ -435,7 +435,7 @@ fn physical_space_and_direct_domain_creation_supply_explicit_zone_context() {
     assert!(change.document.systems.as_ref().is_none_or(Vec::is_empty));
     // A PhysicalSpace context must not unlock unavailable bare Sensor recipes.
     let sensor = s223_model::equipment_catalog()
-        .into_iter()
+        .iter()
         .find(|t| t.sensor)
         .unwrap();
     assert!(!apply(&change.document, create(&sensor.id)).applied);

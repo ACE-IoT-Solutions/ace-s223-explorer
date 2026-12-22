@@ -2,6 +2,7 @@ use super::*;
 pub(super) fn artifacts(
     mut document: Document,
     bindings_out: Vec<PropertyBinding>,
+    exports: bool,
 ) -> Result<ControlArtifacts, Vec<Diagnostic>> {
     super::si_boundary::normalize(&mut document)?;
     // CXF/RDF connection statements are unordered. Match the published reader's
@@ -29,10 +30,18 @@ pub(super) fn artifacts(
             vec![],
         )]);
     }
-    let cxf_json = cxf::to_json(&document)
-        .map_err(|e| vec![diagnostic("CxfSerialization", format!("{e:?}"), vec![])])?;
-    let modelica = cdl_modelica::to_modelica(&document)
-        .map_err(|e| vec![diagnostic("ModelicaLowering", e.0, vec![])])?;
+    let cxf_json = if exports {
+        cxf::to_json(&document)
+            .map_err(|e| vec![diagnostic("CxfSerialization", format!("{e:?}"), vec![])])?
+    } else {
+        String::new()
+    };
+    let modelica = if exports {
+        cdl_modelica::to_modelica(&document)
+            .map_err(|e| vec![diagnostic("ModelicaLowering", e.0, vec![])])?
+    } else {
+        String::new()
+    };
     // Compile against the published executor registry to ensure every emitted class is executable.
     let registry = cdl_blocks::Registry::new(document.library.clone());
     cdl_exec::Program::compile(&document, &registry)

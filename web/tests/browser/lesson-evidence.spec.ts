@@ -14,6 +14,8 @@ test('every lesson presents its exact escaped source, accessible figure, and wor
     const image = block.getByRole('img', { name: section.figure!.alt, exact: true });
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+    await expect(block.locator('.worked-answer')).not.toBeVisible();
+    await block.getByText('Show answer',{exact:true}).click();
     await expect(block.locator('.worked-example li')).toHaveCount(section.workedExample!.reasoning.length);
     await expect(block.locator('.worked-answer')).toContainText(section.workedExample!.answer.replace(/`|\*\*/g, ''));
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

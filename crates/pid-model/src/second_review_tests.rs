@@ -109,7 +109,7 @@ fn actual_heat_exchanger_pairs_and_equipment_roles_are_emitted_and_projected() {
     let mut doc = reference();
     for id in ["air-heat-exchanger", "radiator"] {
         let template = s223_model::equipment_catalog()
-            .into_iter()
+            .iter()
             .find(|t| t.id == id)
             .unwrap();
         let ports = template
