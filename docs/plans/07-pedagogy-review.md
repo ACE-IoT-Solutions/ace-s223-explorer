@@ -406,3 +406,34 @@ These were reported as done above but weren't verified in this review:
 - the 1024 px two-pane layout
 
 Confirm them in the browser walkthrough (item 3).
+
+### Implementation follow-up — December 21, 2026
+
+- Headers and the generated lesson inventory now use the same native
+  `designerInputs` category. It counts required designer values beyond model facts
+  and supplied defaults, rather than every editable field. The running example
+  reports HMI 0, Brick 0, Analytics 1, Simulation 0, Control 0 and Guideline 36 0.
+  Adding the missing cooling changeover threshold to the model removes the
+  Analytics requirement; an entered layer override supplies it without becoming
+  a model fact.
+- The two-zone simulation now receives its own supplied boundary assumptions
+  (72/72 coverage). Lesson 6 explicitly explains the seven remaining aggregate
+  Brick feed warnings (269/276); these are separate from designer input counts.
+- Actual native SHACL findings carry a deterministic source label and existence
+  flag. Focus navigates to the submitted resource even without generated views.
+- A new browser check commits two edits within 1.5 seconds and checks one current
+  background summary and persistent unopened-layer badges. See the new dated
+  evidence bundle for the final broader matrix results.
+- Work is isolated on `feature/communications-rust-review`, based on the prior
+  release candidate. The original implementation was on a pedagogy feature
+  branch rather than `main`; the earlier review's branch observation was stale.
+- Human sessions remain **pending**. The explicit
+  [novice/practitioner protocol](../../verification/pedagogy-review-2026-12-20/human-acceptance-pending.md)
+  records the tasks and evidence needed. Automated browser acceptance does not
+  establish comprehension or independent practitioner reproduction.
+
+The complete follow-up matrices now pass 59 cases in development and 59 under
+`/ace-s223-explorer/`, with one configured-receiver fixture case skipped in each.
+Native checks pass 606 tests (nine manual checks ignored), frontend checks pass
+73, and the new rapid-edit/source-focus scenarios pass. Actual receipt paths and
+limits are in the new dated bundle. Human sessions remain pending.

@@ -158,17 +158,17 @@
       {
         "title": "S223 ConnectionPoint and direction classes",
         "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl#L9072",
-        "basis": "Term definition in the accepted open223.info Standard 223 model publication at the public commit"
+        "basis": "Term definition in the accepted open223.info Standard 223 model publication"
       },
       {
         "title": "S223 cnx and connectedTo",
         "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl#L7865",
-        "basis": "Term definition in the accepted open223.info Standard 223 model publication at the public commit"
+        "basis": "Term definition in the accepted open223.info Standard 223 model publication"
       },
       {
         "title": "S223 Substance-Medium",
         "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl#L8093",
-        "basis": "Term definition in the accepted open223.info Standard 223 model publication at the public commit"
+        "basis": "Term definition in the accepted open223.info Standard 223 model publication"
       }
     ],
     "sections": [
@@ -301,12 +301,12 @@
       {
         "title": "S223 hasRole and functional roles",
         "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl#L8745",
-        "basis": "Term definition in the accepted open223.info Standard 223 model publication at the public commit"
+        "basis": "Term definition in the accepted open223.info Standard 223 model publication"
       },
       {
         "title": "S223 Zone and service-space grouping",
         "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl#L7987",
-        "basis": "Term definition in the accepted open223.info Standard 223 model publication at the public commit"
+        "basis": "Term definition in the accepted open223.info Standard 223 model publication"
       }
     ],
     "sections": [
@@ -428,17 +428,17 @@
       {
         "title": "S223 QuantifiableProperty",
         "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl#L9246",
-        "basis": "Term definition in the accepted open223.info Standard 223 model publication at the public commit"
+        "basis": "Term definition in the accepted open223.info Standard 223 model publication"
       },
       {
         "title": "S223 EnumerableProperty",
         "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl#L6473",
-        "basis": "Term definition in the accepted open223.info Standard 223 model publication at the public commit"
+        "basis": "Term definition in the accepted open223.info Standard 223 model publication"
       },
       {
         "title": "S223 BACnetExternalReference",
         "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl#L4288",
-        "basis": "Term definition in the accepted open223.info Standard 223 model publication at the public commit"
+        "basis": "Term definition in the accepted open223.info Standard 223 model publication"
       }
     ],
     "sections": [
@@ -631,7 +631,7 @@
         ],
         "demo": {
           "kind": "validate-rdf",
-          "title": "Check the running instrumented AHU graph",
+          "title": "Check the running two-zone graph",
           "src": "models/one-model-running.ttl",
           "sourcePath": "web/public/models/one-model-running.ttl"
         },
@@ -832,7 +832,9 @@
           "Brick organizes building entities and Points for applications. Its v1.4.0 release includes S223 extension and mapping work; the connection guide describes using that alignment for detailed interfaces and conveying paths. Inspect the model’s imports to see which alignment vocabulary it uses. Brick equipment-level relationships and S223 interface detail answer different application questions.",
           "The reference Brick 1.5 file records Space and HVAC_Zone as deprecated since 1.4.0, with REC Space and HVACZone replacements. This portal chooses to project an HVAC S223 Zone as REC HVACZone and its service DomainSpace as REC Zone. These two projections organise the same source relationships: the reference Brick–223 alignment does not declare these Zone and DomainSpace translations. They remain distinct source resources: the service-area endpoint and its logical grouping have different meanings. Physical spatial hierarchy uses REC hasPart/isPartOf, while Zone grouping uses REC includes so the group does not become a second physical parent. Source IRIs let a reader trace those declared mapping choices back to the source graph.",
           "The reference Brick extension contains the alignment predicate s223tobrick:translatesTo. Its declarations include s223:AirHandlingUnit translatesTo brick:AHU, s223:System translatesTo brick:Collection, s223:ObservableProperty translatesTo brick:Sensor and s223:ActuatableProperty translatesTo brick:Command. The predicate records a class translation used by the alignment; it does not assert owl:sameAs between each source and target resource. Inspect that versioned mapping before choosing a more specific Brick Point class from a source Property’s quantity, medium and functional role.",
-          "For a consumer asking which zone a handler supplies, an aggregate feeds relationship can be the useful result. For a technician checking the coil-to-fan path, the internal interfaces and leaf adjacency are necessary. Preserve the source identities so either view can be traced back to its evidence. A compact application view can omit details for readability while retaining those details in its underlying graph or provenance; omission from one drawing is not evidence that the physical component is absent."
+          "For a consumer asking which zone a handler supplies, an aggregate feeds relationship can be the useful result. For a technician checking the coil-to-fan path, the internal interfaces and leaf adjacency are necessary. Preserve the source identities so either view can be traced back to its evidence. A compact application view can omit details for readability while retaining those details in its underlying graph or provenance; omission from one drawing is not evidence that the physical component is absent.",
+          "Running-example check: 269 of 276 model prerequisites are available; 0 additional designer inputs remain. These are different counts: model repairs, optional settings and software defaults are separate.",
+          "Intentional projection exercise: inspect the aggregate-flow warnings for AHU, CHW pump, Heating loop pump, Vav 1, Vav 1 Pump, Vav 2, Vav 2 Pump. Opposite aggregate aliases cannot both become asymmetric Brick feeds. The leaf air and water paths remain available. Compare those paths before changing any physical connection."
         ],
         "termIds": [
           "brick",
@@ -953,12 +955,14 @@
         "id": "lesson-8-rule-patterns",
         "heading": "A rule begins with a matched pattern",
         "body": [
-          "Analytics reads the instrumented AHU’s air path, equipment and ten required signal Properties. The evaluation uses tolerances, operating parameters and time windows. Examples already supply defaults; review their sources and override them only when needed. Supply air temperature remains the same resource used by the HMI, simulation and controller. Inspect a rule’s applicable conditions and matched Property before changing its evaluation context.",
+          "Analytics reads the two-zone system’s air path, equipment and ten required signal Properties. The evaluation uses tolerances, operating parameters and time windows. Examples already supply defaults; review their sources and override them only when needed. Supply air temperature remains the same resource used by the HMI, simulation and controller. Inspect a rule’s applicable conditions and matched Property before changing its evaluation context.",
           "A topology-bound fault rule first identifies the system pattern and required Properties. For an AHU temperature check, match the coil, airflow path and observed supply interface to the intended equipment. The graph retains those exact identities as evidence for the rule.",
           "A SPARQL binding pattern searches building assertions and inferred relationships. Keep its matched source resources with the rule explanation. A missing prerequisite identifies which equipment relationship or observation is needed before evaluation.",
           "AHU Performance Assessment Rules (APAR) are published research rules using temperatures, setpoints, commands and operating proof. This course uses the 28 expressions and numbering in NIST TN1924 Table 2, with operating and temporal guidance from NISTIR7365. For example, rule 27 evaluates `Tma > max(Tra, Toa) + epsilonT`: mixed air exceeds both inlet temperatures by the temperature tolerance. Rule 26 tests the lower bound. The variables refer to matched measurement properties, so the graph and the rule expression can be inspected together. Standard 223 supplies modeling context; it does not prescribe these fault expressions. A supply-temperature property alone cannot replace missing outdoor, return or mixed-air channels needed by another rule.",
           "In Analytics, expand Points read from the model. Trace outdoor, return, mixed and supply temperatures through their Sensor observes and hasObservationLocation relationships. The binding identifies the exact Property used by each rule. Compare these real bindings with the selected triples above.",
-          "One topology can yield several distinct rule instances. Two handlers with equivalent internal patterns should retain different resource bindings and time series. Keep the instance identity and matched property IDs with the evaluation so a fault at one handler cannot silently select another handler’s temperature. A missing graph prerequisite differs from a bound property with a missing sample: the former prevents that pattern from applying, while the latter leaves its requested evaluation without enough data."
+          "One topology can yield several distinct rule instances. Two handlers with equivalent internal patterns should retain different resource bindings and time series. Keep the instance identity and matched property IDs with the evaluation so a fault at one handler cannot silently select another handler’s temperature. A missing graph prerequisite differs from a bound property with a missing sample: the former prevents that pattern from applying, while the latter leaves its requested evaluation without enough data.",
+          "Running-example check: 18 of 19 model prerequisites are available; 1 additional designer inputs remain. These are different counts: model repairs, optional settings and software defaults are separate.",
+          "Input exercise: APAR needs a model design value or explicit analytics context for coolingChangeoverC Supply the documented operating threshold in Layer settings, then compare applicability. Treat a training value as an assumption, not your building’s design value."
         ],
         "termIds": [
           "fdd",
@@ -1083,6 +1087,8 @@
           "The educational reference uses prescribed return-air and chilled-water-reservoir temperatures. Those are boundary inputs, not predictions of room or chiller dynamics. Branch and parallel-path examples need enough flow and hydraulic information to determine their behavior. Consult the model-basis page for equations, numerical assumptions and the supported component set.",
           "A graph can identify a Boiler or Chiller without providing the physical equations needed to simulate that device. Likewise, a Duct connection establishes an air path but does not by itself provide a fan curve, resistance or boundary pressure. State which physical quantities are prescribed and which are solved. This makes it possible to explain why two experiments using the same semantic topology can have different numerical outcomes.",
           "For a Duct branch, trace connectsAt to every actual ConnectionPoint and identify the Junction where paths meet. hasMedium establishes the air circuit; the simulation request must still supply consistent fan throughflows or branch weights. Two fan flow prescriptions plus a conflicting split fraction overconstrain that network. For a Pipe loop, distinguish Fluid-Water from its hot-water or chilled-water service evidence on the System and equipment. Those S223 facts choose the modeled circuit, while the physical request supplies reservoir temperatures and flow ratings.",
+          "Running-example check: 72 of 72 model prerequisites are available; 0 additional designer inputs remain. These are different counts: model repairs, optional settings and software defaults are separate.",
+          "The running example supplies a two-zone Simulation assumptions sidecar, including the fan/duct model and separate room volumes and heat loads. Generic automatic-flow assumptions cannot replace that multi-room context. Inspect the supplied values before the first run; provide sourced assumptions for a different building.",
           "Control preview: a Controller executes Functions whose hasInput and hasOutput links identify the Properties they read and write. Simulation can execute that graph; the final lesson opens the sequence in detail."
         ],
         "termIds": [
@@ -1172,7 +1178,7 @@
       {
         "title": "S223 Function",
         "url": "https://github.com/open223/open223.info/blob/0c5d50bf1b7f463262cbeccf40eaa9f5df3298f8/223p.ttl#L7026",
-        "basis": "Term definition in the accepted open223.info Standard 223 model publication at the public commit"
+        "basis": "Term definition in the accepted open223.info Standard 223 model publication"
       },
       {
         "title": "ace-cdl-explorer: reference Standard 231 vocabulary",

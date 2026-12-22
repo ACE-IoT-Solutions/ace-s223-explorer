@@ -41,11 +41,14 @@ pub struct BrickPreset {
 }
 
 /// Supported class recipes; the CI source witness checks every declared class.
-pub fn catalog() -> Vec<BrickPreset> {
-    serde_json::from_str(include_str!(
-        "../../../ontology/brick/container-presets.json"
-    ))
-    .expect("source-checked Brick authoring catalog")
+pub fn catalog() -> &'static [BrickPreset] {
+    static CATALOG: std::sync::OnceLock<Vec<BrickPreset>> = std::sync::OnceLock::new();
+    CATALOG.get_or_init(|| {
+        serde_json::from_str(include_str!(
+            "../../../ontology/brick/container-presets.json"
+        ))
+        .expect("source-checked Brick authoring catalog")
+    })
 }
 
 fn recipe(class: &str) -> Option<BrickPreset> {
@@ -61,6 +64,7 @@ fn recipe(class: &str) -> Option<BrickPreset> {
     catalog()
         .into_iter()
         .find(|recipe| recipe.class_iri == class)
+        .cloned()
 }
 
 fn error(code: &str, message: impl Into<String>, ids: Vec<String>) -> Vec<Diagnostic> {
@@ -126,8 +130,9 @@ fn instantiate_recipe(
                 .as_deref()
                 .expect("equipment recipe template");
             let template = s223_model::equipment_catalog()
-                .into_iter()
+                .iter()
                 .find(|v| v.id == template_id)
+                .cloned()
                 .ok_or_else(|| {
                     error(
                         "MissingBrickPresetTemplate",
@@ -296,9 +301,9 @@ pub fn set_members(
                 ));
             };
             let class = s223_model::equipment_catalog()
-                .into_iter()
+                .iter()
                 .find(|t| t.id == child.template)
-                .map(|t| t.s223_class);
+                .map(|t| t.s223_class.clone());
             if class.as_deref() == Some("DomainSpace")
                 || child.contained_in.as_deref().is_some_and(|p| p != id)
             {
@@ -347,7 +352,7 @@ pub fn set_members(
             !doc.equipment.iter().any(|e| {
                 &e.id == m
                     && s223_model::equipment_catalog()
-                        .into_iter()
+                        .iter()
                         .any(|t| t.id == e.template && t.s223_class != "DomainSpace")
             }) && !doc.systems.iter().flatten().any(|s| &s.id == m)
         }) {
@@ -382,7 +387,7 @@ pub fn set_members(
         let valid = unique.iter().all(|m| {
             doc.equipment.iter().find(|e| &e.id == m).is_some_and(|e| {
                 s223_model::equipment_catalog()
-                    .into_iter()
+                    .iter()
                     .any(|t| t.id == e.template && t.s223_class == "DomainSpace")
                     && e.domain.as_deref().unwrap_or("Domain-HVAC") == zone.domain
             })
@@ -410,9 +415,9 @@ pub fn validate_presets(doc: &ProjectDocument) -> Vec<Diagnostic> {
     let equipment = doc.equipment.iter().filter_map(|e| {
         e.brick_class_iri.as_ref().map(|c| {
             let ty = s223_model::equipment_catalog()
-                .into_iter()
+                .iter()
                 .find(|t| t.id == e.template)
-                .map(|t| t.s223_class)
+                .map(|t| t.s223_class.clone())
                 .unwrap_or_default();
             (
                 &e.id,

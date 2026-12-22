@@ -15,6 +15,7 @@ pub(super) struct Prepared {
     pub controller: Option<control::ControlSession>,
     pub dt: f64,
     pub count: f64,
+    pub thermal: super::thermal_frame::Frame,
 }
 
 pub(super) fn prepare_network(
@@ -459,6 +460,8 @@ pub(super) fn prepare_network(
     if (count * dt - request.duration_seconds).abs() > 1e-9 || count < 1.0 || count > 20_000.0 {
         return Err(vec![error("UnalignedDuration", "Duration must be a positive multiple of the aligned control step (maximum 20,000 steps)",vec![])]);
     }
+    let thermal =
+        super::thermal_frame::Frame::prepare(project, &network, &volumes, request, params)?;
     Ok(Prepared {
         network,
         assumptions,
@@ -467,5 +470,6 @@ pub(super) fn prepare_network(
         controller,
         dt,
         count,
+        thermal,
     })
 }

@@ -25,7 +25,7 @@ pub fn sensor_recipes(doc: &ProjectDocument) -> Vec<EditorSensorRecipe> {
         .filter(|choice| crate::observation_resource_exists(doc, &choice.value))
         .collect();
     let mut seen = std::collections::BTreeSet::new();
-    let mut templates = s223_model::equipment_catalog();
+    let mut templates = s223_model::equipment_catalog().to_vec();
     templates.sort_by_key(|item| (item.id.len(), item.id.clone()));
     templates
         .iter()

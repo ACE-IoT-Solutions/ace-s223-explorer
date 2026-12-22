@@ -18,10 +18,13 @@ struct ClassMap {
 
 pub(crate) fn generate(graph: &s223_rdf::Graph) -> ProjectionResult<BrickArtifact> {
     let model = Model::read(graph)?;
-    let mappings: Vec<ClassMap> = serde_json::from_str(include_str!(
-        "../../../ontology/brick/projection-classes.json"
-    ))
-    .expect("source-checked Brick projection classes");
+    static MAPPINGS: std::sync::OnceLock<Vec<ClassMap>> = std::sync::OnceLock::new();
+    let mappings = MAPPINGS.get_or_init(|| {
+        serde_json::from_str(include_str!(
+            "../../../ontology/brick/projection-classes.json"
+        ))
+        .expect("source-checked Brick projection classes")
+    });
     let mut entities = BTreeMap::new();
     let mut diagnostics = Vec::new();
     let known: BTreeSet<_> = mappings
@@ -140,7 +143,7 @@ pub(crate) fn generate(graph: &s223_rdf::Graph) -> ProjectionResult<BrickArtifac
             class_iri = format!("{BRICK_NS}VAV");
         }
         if let Some(authored) = model.first_iri(source, &format!("{APP}authoredBrickClass")) {
-            let valid = pid_model::brick_authoring::catalog().into_iter().any(|p| {
+            let valid = pid_model::brick_authoring::catalog().iter().any(|p| {
                 p.class_iri == authored
                     && types
                         .iter()

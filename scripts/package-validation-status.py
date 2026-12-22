@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 DEST=ROOT/'web/public/validation'
 SOURCES={
+ 'communications-rust.json':'verification/communications-rust-review-2026-12-21/review.json',
  'pedagogy.json':'verification/pedagogy-review-2026-12-20/acceptance.json',
  'thermal-coupling.json':'verification/thermal-coupling-2026-12-15/result.json',
  'thermal-coupling-wasm.json':'verification/thermal-coupling-2026-12-15/wasm-parity.json',
@@ -19,7 +20,7 @@ SOURCES={
  'building-admission.json':'verification/building-validation-2026-12-14/vdi/result.json',
  'negative-controls.json':'verification/building-validation-2026-12-14/negative-controls/result.json',
  'closed-loop.json':'verification/building-validation-2026-12-14/closed-loop-result.json',
- 'browser-medians.json':'verification/performance-generation-2026-12-14/browser-medians.json',
+ 'browser-medians.json':'verification/communications-rust-review-2026-12-21/browser-medians.json',
  'published-ci.json':'verification/publish-2026-12-13/ci-workflows.json',
 }
 def load(path):return json.loads((ROOT/path).read_text())
@@ -68,6 +69,22 @@ def package():
  if pedagogy['status'] not in ['pending','pass'] or pedagogy['humanLearningValidated'] or pedagogy['independentPhysicalValidation'] or pedagogy['publishedVerification'] or pedagogy['scope']!='local-functional-learning-workflows':raise ValueError('Pedagogy scope requires review')
  if pedagogy['status']=='pass' and (any(row['status']!='pass' or row['passed']<1 for row in pedagogy['browser'].values()) or pedagogy['browser']['productionBasePath']['basePath']!='/ace-s223-explorer/'):raise ValueError('Pedagogy browser acceptance is incomplete')
  status['pedagogy']={key:pedagogy[key] for key in ['status','capturedOn','runningExample','browser']}
+ followup=data['communications-rust.json'];timings=data['browser-medians.json']
+ if followup['scope']!='local-communications-and-runtime-review' or followup['humanLearningValidated'] or followup['independentPhysicalValidation'] or followup['publishedVerification'] or followup['planComplete']:raise ValueError('Communications/runtime scope requires review')
+ if followup['status'] not in ['pending','pass']:raise ValueError('Unknown communications/runtime status')
+ if followup['status']=='pass' and (any(r['status']!='pass' or r['failed'] or r['passed']<1 for r in followup['browser'].values()) or followup['browser']['productionBasePath']['basePath']!='/ace-s223-explorer/'):raise ValueError('Communications/runtime browser acceptance incomplete')
+ if followup['status']=='pass':
+  for row in followup['browser'].values():
+   report_path=(ROOT/row['report']).resolve()
+   if not report_path.is_relative_to(ROOT/'verification/communications-rust-review-2026-12-21'):raise ValueError('Communications/runtime report outside reviewed evidence')
+   raw=report_path.read_bytes();stats=json.loads(raw)['stats']
+   if hashlib.sha256(raw).hexdigest()!=row['reportSha256'] or stats['unexpected'] or stats['flaky'] or stats['expected']!=row['passed'] or stats['skipped']!=row['skipped']:raise ValueError('Communications/runtime captured browser report differs')
+ if timings['scope']!='local-browser-engine-comparison' or timings['independentPhysicalValidation'] or timings['publishedVerification'] or len(timings['runs']['before'])!=3 or len(timings['runs']['after'])!=3:raise ValueError('Performance evidence scope requires review')
+ for phase in ['before','after']:
+  if timings[phase]['pageErrors'] or len(timings[phase]['runtimeWasmIdentities'])!=1 or any(not math.isfinite(timings[phase][key]) or timings[phase][key]<=0 for key in ['hmiMs','completedSimulationMs','renameHmiMs']):raise ValueError('Incomplete browser timing evidence')
+ if timings['after']['runtimeWasmIdentities']!=[followup['wasmSha256']]:raise ValueError('Timing and communications builds differ')
+ status['communicationsRust']={key:followup[key] for key in ['status','capturedOn','browser','nativeTests','frontendTests','openItems']}
+ status['browserPerformance']={'capturedOn':timings['capturedOn'],'after':{key:timings['after'][key] for key in ['hmiMs','completedSimulationMs','renameHmiMs']}}
  output={key:(ROOT/source).read_bytes() for key,source in SOURCES.items()};output['status.json']=encode(status)
  manifest={'scope':'Selected captured summary receipts, not a new validation run or certification of the currently served module. Original full captures remain in the repository.','files':[{'path':name,'source':SOURCES.get(name,'data/validation-review.json + captured receipts'),'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)} for name,raw in sorted(output.items())]}
  output['manifest.json']=encode(manifest)

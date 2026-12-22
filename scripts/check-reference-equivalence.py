@@ -12,7 +12,8 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / 'verification/followups/current-reference-equivalence'
+OUTPUT = Path(os.environ.get('S223_REFERENCE_EQ_OUTPUT', ROOT / 'verification/followups/current-reference-equivalence')).resolve()
+ARTIFACT_OUTPUT = Path(os.environ.get('S223_VERIFICATION_OUTPUT', ROOT / 'verification')).resolve()
 
 
 def digest(path):
@@ -62,7 +63,7 @@ def main():
         assert not any(item['severity'] == 'error' for item in generated['diagnostics'])
         (target / 'native-artifacts.json').write_text(native.stdout)
         asserted.write_text(semantic['assertedTurtle'])
-        candidate = ROOT / 'verification' / prefix
+        candidate = ARTIFACT_OUTPUT / prefix
         run([sys.executable, ROOT / 'scripts/compare_rdf_graphs.py', asserted,
              Path(str(candidate) + '-asserted.ttl'), '--output', target / 'assertions-comparison.json'])
         oracle = target / 'topbraid'
@@ -78,7 +79,7 @@ def main():
     for model in ['A1', 'A2', 'A11']:
         oracle = ROOT / 'verification' / ('published-vav-topbraid' if model == 'A1'
                                          else f'published-g36-{model}-topbraid')
-        candidate = ROOT / 'verification' / ('a4-published' if model == 'A1'
+        candidate = ARTIFACT_OUTPUT / ('a4-published' if model == 'A1'
                                             else f'a4-published-{model}')
         target = OUTPUT / model
         target.mkdir(exist_ok=True)

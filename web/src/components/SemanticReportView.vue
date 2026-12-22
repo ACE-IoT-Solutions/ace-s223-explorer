@@ -1,11 +1,16 @@
 <script setup lang="ts">
 import { AceBadge, AceButton } from '../vendor/ace';
 import { computed } from 'vue';
+import {selectSource,sourceLabel,modelSourceExists} from '../lib/layers';
+import {focusTarget} from '../lib/project';
 import RdfView from './RdfView.vue';
 import type { CompileResult } from '../types/project';
 const props = defineProps<{ result: CompileResult | null }>();
 const report = computed(() => props.result?.semantic);
-const termLabel = (iri: string) => iri.split(/[#/]/).at(-1) || iri;
+const node=(value:string)=>value.replace(/^<|>$/g,'');
+const termLabel = (iri: string) => node(iri).split(/[#/:]/).at(-1) || iri;
+function focus(value:string){const iri=node(value);selectSource(iri);focusTarget.value=iri}
+function findingMessage(issue:NonNullable<CompileResult['semantic']>['issues'][number]){return props.result?.diagnostics.find(d=>d.targets.includes(node(issue.focus))&&d.code===issue.code)?.message??issue.message}
 const status = computed(() => {
   if (!report.value) return 'Semantic validation unavailable';
   if (!report.value.complete) return 'Validation incomplete';
@@ -23,7 +28,7 @@ function download(name: string, text: string) {
 
 <template>
   <section v-if="result" class="semantic-report panel" aria-label="Semantic validation report">
-    <span class="eyebrow">PINNED ONTOLOGY PROFILE</span>
+    <span class="eyebrow">MODEL FACTS · CHECKED ONTOLOGY PROFILE</span>
     <h2>{{ status }}</h2>
     <template v-if="report">
       <p>{{ report.scope }}</p>
@@ -41,7 +46,7 @@ function download(name: string, text: string) {
       <details class="rdf-source-view"><summary>View authored RDF</summary><RdfView :text="report.assertedTurtle" label="Authored RDF graph" /></details>
       <details class="rdf-source-view"><summary>View inferred RDF</summary><RdfView :text="report.inferredTurtle" label="Inferred RDF graph" /></details>
       <details class="rdf-source-view"><summary>View SHACL report</summary><RdfView :text="report.reportTurtle" label="SHACL validation report" /></details>
-      <details v-if="report.issues.length"><summary>Report details</summary><ul><li v-for="(issue, index) in report.issues" :key="index"><strong>{{ termLabel(issue.severity) }} · {{ termLabel(issue.code) }}</strong><p>{{ issue.message }}</p><code>{{ issue.focus }}</code><p v-if="issue.path">Path: <code>{{ issue.path }}</code></p><p v-if="issue.value">Value: <code>{{ issue.value }}</code></p></li></ul></details>
+      <details v-if="report.issues.length"><summary>Report details</summary><ul><li v-for="(issue, index) in report.issues" :key="index"><strong>{{ termLabel(issue.severity) }} · {{ termLabel(issue.code) }}</strong><p>{{ findingMessage(issue) }}</p><strong>{{issue.focusLabel??(sourceLabel(node(issue.focus))==='Model item'?termLabel(issue.focus):sourceLabel(node(issue.focus)))}}</strong> <AceButton v-if="issue.focusExists||modelSourceExists(node(issue.focus))" variant="secondary" size="sm" :aria-label="`Focus ${issue.focusLabel??sourceLabel(node(issue.focus))}`" @click="focus(issue.focus)">Focus</AceButton><details><summary>Resource identity</summary><code>{{ issue.focus }}</code></details><p v-if="issue.path">Relationship: <strong>{{termLabel(issue.path)}}</strong></p><details v-if="issue.path"><summary>Relationship IRI</summary><code>{{ issue.path }}</code></details><p v-if="issue.value">Value: <code>{{ issue.value }}</code></p></li></ul></details>
     </template>
     <p v-else>Compilation or runtime diagnostics prevented semantic validation.</p>
   </section>

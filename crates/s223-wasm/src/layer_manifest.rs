@@ -6,6 +6,7 @@ use s223_rdf::Graph;
 
 pub(super) fn layer(id: &str, label: &str) -> LayerManifest {
     LayerManifest {
+        designer_inputs: vec![],
         pending: false,
         id: id.into(),
         label: label.into(),
@@ -216,10 +217,27 @@ fn build_inner(
                     {
                         continue;
                     }
-                    match pid_model::model_design_value(graph, Some(&instance.handler_id), &format!("urn:ace:s223-context:{key}")) {
-                        Ok(Some(value)) => read(&mut analytics,&mut index,&value.iri,&format!("shared design value: {key}")),
-                        Ok(None) => missing(&mut analytics,&instance.handler_id,&format!("APAR needs a model design value or explicit analytics context for {key}")),
-                        Err(errors) => diagnostics(&mut analytics,&errors),
+                    match pid_model::model_design_value(
+                        graph,
+                        Some(&instance.handler_id),
+                        &format!("urn:ace:s223-context:{key}"),
+                    ) {
+                        Ok(Some(value)) => read(
+                            &mut analytics,
+                            &mut index,
+                            &value.iri,
+                            &format!("shared design value: {key}"),
+                        ),
+                        Ok(None) => {
+                            analytics.designer_inputs.push(crate::DesignerInput {
+                                key: key.into(),
+                                label: crate::context_labels::label(key),
+                                owner: instance.handler_id.clone(),
+                                source: format!("urn:ace:s223-context:{key}"),
+                            });
+                            missing(&mut analytics,&instance.handler_id,&format!("APAR needs a model design value or explicit analytics context for {key}"));
+                        }
+                        Err(errors) => diagnostics(&mut analytics, &errors),
                     }
                 }
             }

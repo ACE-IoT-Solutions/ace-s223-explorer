@@ -56,7 +56,7 @@ impl control::ControlSession {
             }
             let mut found = false;
             let mut temperature_observations = vec![];
-            for input in self.inputs().into_iter().filter(|i| {
+            for input in self.inputs().filter(|i| {
                 ancestors.contains(&i.function_id)
                     && i.source == control::InputSource::Observed
                     && [

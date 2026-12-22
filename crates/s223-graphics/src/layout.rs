@@ -151,7 +151,7 @@ fn scope(
     for edge in &doc.connections {
         for endpoint in std::iter::once(&edge.to).chain(edge.branches.iter().flatten()) {
             for from in leaves(doc, &edge.from) {
-                for to in leaves(doc, &edge.to) {
+                for to in leaves(doc, endpoint) {
                     let (Some(a), Some(b)) = (
                         child(doc, &from.equipment, parent),
                         child(doc, &to.equipment, parent),

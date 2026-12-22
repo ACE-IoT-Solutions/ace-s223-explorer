@@ -2,7 +2,7 @@
 import { AceBadge, AceButton, AceField, AceNumberInput } from '../../vendor/ace';
 import {simulationStale} from '../../lib/project';
 import { computed, ref, watch, onUnmounted } from 'vue';
-import example from '../../../../examples/simulation-request.json';
+import example from '../../../../examples/guideline36-two-zone-plant-request.json';
 import type { SimulationEnvelope, SimulationRequest } from '../../types/artifacts';
 import SharedModelValues from '../workspace/SharedModelValues.vue';
 import NetworkAssumptionsEditor from './NetworkAssumptionsEditor.vue';

@@ -1,6 +1,7 @@
 /** Current workspace and learning acceptance. Historical screen snapshots remain
  * available in tests/browser and are documented in docs/browser-acceptance.md. */
 export const browserAcceptance = [
+ 'communications-review.spec.ts',
  'pedagogy-review.spec.ts','accessibility.spec.ts','appearance.spec.ts','editor-idle-generation.spec.ts',
  'fifth-pass-learning.spec.ts','learner-review.spec.ts','learning-visual-system.spec.ts',
  'learning.spec.ts','lesson-evidence.spec.ts','portal-parity.spec.ts','public-evidence.spec.ts',

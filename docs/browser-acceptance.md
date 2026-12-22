@@ -13,6 +13,13 @@ playwright.local.config.ts` from `web/`. It attaches to port 4191 without starti
 additional app servers. CI's development/production configurations start their
 own isolated servers; hosted acceptance uses `playwright.live.config.ts`.
 
+`communications-review.spec.ts` checks the native designer-input counts against
+the lesson inventory, the Analytics guide and labels, two committed edits inside
+the summary debounce window, and actual SHACL findings on preserved RDF with a
+source label and Focus action. The readonly report must describe the preserved
+graph rather than an unrelated editable model. Human sessions remain separate;
+their protocol is recorded in the pedagogy evidence directory.
+
 Older specifications remain in `web/tests/browser` as historical screen-level
 fixtures. They describe the retired standalone Editor/Generated screens, earlier
 default models, uncollapsed toolbars and source canvases. They are not silently

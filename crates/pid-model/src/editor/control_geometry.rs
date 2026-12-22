@@ -1,6 +1,6 @@
 //! Native control-canvas geometry derived from the pinned block registry.
 use super::{
-    control_edit, control_owner,
+    control_edit,
     control_types::{
         EditorControlDiagram, EditorControlNode, EditorControlParameter, EditorControlPort,
     },

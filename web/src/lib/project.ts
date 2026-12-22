@@ -93,7 +93,7 @@ function persist() {
 export function updateProject(next: ProjectDocument,presentationOnly=false) {
   if (JSON.stringify(next) === JSON.stringify(project.value)) { if (readOnlyMode.value) exitReadOnlyGraph(); return; }
   const replacing=next.project.id!==project.value.project.id;
-  if(replacing)simulationPreset.value=clone(referenceRequest);
+  if(replacing)simulationPreset.value=clone(next.project.id===defaultProject.project.id?defaultRequest:{...defaultRequest,network:undefined});
   // Only the accepted native response supplies this classification. Imports,
   // authoring and every unclassified update retain conservative invalidation.
   presentationOnly=presentationOnly&&!replacing&&!readOnlyMode.value;

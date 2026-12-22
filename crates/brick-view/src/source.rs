@@ -1,6 +1,6 @@
 //! Small semantic read index; no editor document or embedded JSON is consulted.
 use crate::{diag, ProjectionResult};
-use s223_rdf::{Graph, QueryResults, RdfTerm};
+use s223_rdf::{Graph, RdfTerm};
 use std::collections::BTreeMap;
 
 pub(crate) const S223: &str = "http://data.ashrae.org/standard223#";
@@ -65,35 +65,26 @@ mod tests {
 
 impl Model {
     pub(crate) fn read(graph: &Graph) -> ProjectionResult<Self> {
-        let union = graph
-            .application_union()
-            .map_err(|e| vec![diag("BrickQueryFailed", e.to_string(), vec![])])?;
-        let query = format!("SELECT ?s ?p ?o WHERE {{ ?s ?p ?o . FILTER(isIRI(?s)) FILTER(?p != <{APP}sourceProject>) }}");
-        let QueryResults::Solutions(rows) = union
-            .query(&query)
-            .map_err(|e| vec![diag("BrickQueryFailed", e.to_string(), vec![])])?
-        else {
-            return Err(vec![diag(
-                "BrickQueryFailed",
-                "Expected graph rows".into(),
-                vec![],
-            )]);
-        };
         let mut facts: BTreeMap<String, BTreeMap<String, Vec<RdfTerm>>> = BTreeMap::new();
-        for row in rows {
-            let row = row.map_err(|e| vec![diag("BrickQueryFailed", e.to_string(), vec![])])?;
-            let (Some(RdfTerm::NamedNode(s)), Some(RdfTerm::NamedNode(p)), Some(o)) =
-                (row.get("s"), row.get("p"), row.get("o"))
-            else {
-                continue;
-            };
-            facts
-                .entry(s.as_str().into())
-                .or_default()
-                .entry(p.as_str().into())
-                .or_default()
-                .push(o.clone());
-        }
+        graph
+            .store()
+            .visit_quads(|quad| {
+                if let s223_rdf::NamedOrBlankNodeRef::NamedNode(subject) = quad.subject {
+                    if quad.predicate.as_str() != "urn:ace:s223-portal:sourceProject" {
+                        let values = facts
+                            .entry(subject.as_str().into())
+                            .or_default()
+                            .entry(quad.predicate.as_str().into())
+                            .or_default();
+                        let term = quad.object.into_owned();
+                        // The application union collapses identical triples from different graphs.
+                        if !values.contains(&term) {
+                            values.push(term);
+                        }
+                    }
+                }
+            })
+            .map_err(|e| vec![diag("BrickQueryFailed", e.to_string(), vec![])])?;
         // Build once after collecting facts so inverse subjects retain the
         // lexical, unique ordering of the previous full-subject scan.
         let mut inverse: BTreeMap<String, BTreeMap<String, Vec<String>>> = BTreeMap::new();

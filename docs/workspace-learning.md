@@ -28,7 +28,22 @@ discard stale replies. An edit summary remains visible across tab switches until
 dismissed or replaced by another committed edit. RDF is the model view and is
 excluded from the five-use count.
 
-This reduces transported data, not the cost of computing all projections. It
-does not establish a new interactive-speed pass. The receipt in
+The communications/Rust follow-up reuses immutable RDF snapshots with copy on
+write, caches their exact structural digests, and evaluates control metadata
+without serializing CXF/Modelica or an SVG for the background summary. HMI scene
+generation and control validation still run. Candidate layouts share an
+operation-local query cache that is invalidated by dataset mutation. Detailed
+exports remain demand-driven.
+
+Native manifests also expose `designerInputs`: required values beyond the model
+and supplied defaults. This is separate from model/projection coverage and
+optional settings. Entering a required value in Layer settings satisfies that
+input without making it a model fact; the category is not a count of blank form
+fields or time spent by a designer. The running example supplies its explicit
+two-zone Simulation sidecar, while Analytics still requests a cooling changeover
+temperature and Brick retains named aggregate-flow limitations.
+
+Current timing receipts identify the tested module and hardware; these changes
+alone do not establish a speed pass. The original receipt in
 `verification/pedagogy-review-2026-12-20/` records the captured functional scope;
 human lab acceptance and independent physical validation remain separate.

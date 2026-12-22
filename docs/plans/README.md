@@ -268,3 +268,14 @@ automated functional acceptance from outstanding human learning and practitioner
 reviews. It does not close whole performance or physical-validation packages.
 The single current app preview is `http://127.0.0.1:4191/`; older port references
 above describe historical checkpoints, not additional active app builds.
+
+## Communications and Rust follow-up — December 21, 2026
+
+[Review and implementation scope](08-communications-and-rust-review.md) follows the
+original pedagogy review with native designer-input counts, current-model exercises,
+readable findings, and RDF/graphics/simulation allocation reductions. New evidence is
+kept separately in
+[`verification/communications-rust-review-2026-12-21/`](../../verification/communications-rust-review-2026-12-21/).
+Human learning sessions, complete pedantic lint cleanup and the stateful WASM
+protocol remain distinct outstanding work; historical physical captures retain
+their original dates and binary identities.

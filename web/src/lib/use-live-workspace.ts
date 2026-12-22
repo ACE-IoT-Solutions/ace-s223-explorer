@@ -55,7 +55,7 @@ export function useLiveWorkspace(){
   await initializeProject();if(disposed||token!==epoch)return;
   await generateArtifacts(activeLayer.value);if(disposed||token!==epoch)return;
   if(!dataset.value){message.value='The model needs the listed RDF corrections';return}
-  message.value='Preparing operating inputs';
+  message.value='Preparing layer settings';
   await context();if(disposed||token!==epoch)return;
   // Static views do not request physical values. A previously started run may
   // finish; navigation alone does not cancel an explicit user's run.
@@ -66,7 +66,7 @@ export function useLiveWorkspace(){
   if(tourStage.value!==null&&tourStage.value<4){message.value='Current view generated · review inputs in the tour';return}
   message.value='Preparing physical simulation';
   await (forceRun?runSimulation:ensureSimulation)(simulationPreset.value);if(disposed||token!==epoch)return;
-  if(['control','simulation'].includes(activeLayer.value))message.value='Updating operating inputs';
+  if(['control','simulation'].includes(activeLayer.value))message.value='Updating layer settings';
   await context();if(disposed||token!==epoch)return;
   if(!simulationStale.value&&simulation.value?.series.length&&artifacts.value?.fdd?.aparInstances.length)await runApar(simulation.value.series,aparParameters.value);
   if(!disposed&&token===epoch){settled.value=true;message.value=aparState.value.includes('needs attention')||aparState.value.startsWith('APAR evaluation failed')?aparState.value:simulationState.value==='Simulation complete'?`${layerLabels[activeLayer.value]} updated · simulation complete`:simulationState.value;}
@@ -77,7 +77,7 @@ export function useLiveWorkspace(){
   if(!editorIdle.value||modelEditing.value)return message.value;
   if(artifactsStale.value)return `Updating ${layerLabels[activeLayer.value]} · previous results remain visible`;
   if(artifacts.value?.layers.find(layer=>layer.id===activeLayer.value)?.pending)return `Preparing ${layerLabels[activeLayer.value]} from the current model`;
-  if(contextBusy.value)return 'Preparing operating inputs';
+  if(contextBusy.value)return 'Preparing layer settings';
   if(simulationState.value==='Running simulation')return 'Running physical simulation';
   if(aparState.value==='Evaluating APAR')return 'Evaluating analytics';
   if(settled.value){

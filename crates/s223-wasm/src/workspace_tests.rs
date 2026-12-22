@@ -1,5 +1,57 @@
 //! Lazy native stage evidence must equal the original complete-generation contract.
 use super::*;
+
+#[test]
+fn diagnostics_only_validation_matches_compile_without_export_roundtrips() {
+    for source in [
+        "",
+        "{}",
+        include_str!("../../../examples/single-duct-vav.json"),
+        include_str!("../../../examples/guideline36-two-zone.json"),
+    ] {
+        let validation: serde_json::Value =
+            serde_json::from_str(&validate_project(source)).unwrap();
+        let compiled: serde_json::Value = serde_json::from_str(&compile_project(source)).unwrap();
+        assert_eq!(validation, compiled["diagnostics"]);
+    }
+}
+
+#[test]
+fn additional_input_counts_exclude_supplied_defaults_and_follow_model_values() {
+    let source = include_str!("../../../examples/guideline36-two-zone.json");
+    let before: serde_json::Value = serde_json::from_str(&generate_artifacts(source)).unwrap();
+    let layers = before["layers"].as_array().unwrap();
+    let analytics = layers.iter().find(|l| l["id"] == "analytics").unwrap();
+    assert_eq!(analytics["designerInputs"].as_array().unwrap().len(), 1);
+    assert_eq!(analytics["designerInputs"][0]["key"], "coolingChangeoverC");
+    for id in ["hmi", "brick", "simulation", "control"] {
+        assert!(
+            layers.iter().find(|l| l["id"] == id).unwrap()["designerInputs"]
+                .as_array()
+                .unwrap()
+                .is_empty()
+        );
+    }
+    let simulation = layers.iter().find(|l| l["id"] == "simulation").unwrap();
+    assert_eq!(
+        simulation["coverage"]["supported"],
+        simulation["coverage"]["total"]
+    );
+    let mut document: serde_json::Value = serde_json::from_str(source).unwrap();
+    document["properties"].as_array_mut().unwrap().push(serde_json::json!({"id":"training-changeover","owner":"ahu","name":"Cooling changeover temperature","quantityKind":"http://qudt.org/vocab/quantitykind/Temperature","unit":"http://qudt.org/vocab/unit/DEG_C","behavior":"value","value":"20"}));
+    document["designValues"].as_array_mut().unwrap().push(serde_json::json!({"property":"training-changeover","keys":["urn:ace:s223-context:coolingChangeoverC"]}));
+    let after: serde_json::Value =
+        serde_json::from_str(&generate_artifacts(&document.to_string())).unwrap();
+    assert!(after["layers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|l| l["id"] == "analytics")
+        .unwrap()["designerInputs"]
+        .as_array()
+        .unwrap()
+        .is_empty());
+}
 use serde_json::Value;
 #[test]
 fn lazy_workspace_current_layers_equal_complete_exports_and_native_stages_are_exact() {

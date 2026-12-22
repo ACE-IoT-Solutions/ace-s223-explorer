@@ -69,43 +69,91 @@
       "reads": 139,
       "adds": 0,
       "supported": 139,
-      "required": 139
+      "required": 139,
+      "designerInputs": 0,
+      "missing": []
     },
     "brick": {
       "reads": 276,
       "adds": 0,
       "supported": 269,
-      "required": 276
+      "required": 276,
+      "designerInputs": 0,
+      "missing": [
+        {
+          "label": "AHU",
+          "reason": "Opposite aggregate flow aliases cannot both be asserted as asymmetric Brick feeds; leaf flows remain"
+        },
+        {
+          "label": "CHW pump",
+          "reason": "Opposite aggregate flow aliases cannot both be asserted as asymmetric Brick feeds; leaf flows remain"
+        },
+        {
+          "label": "Heating loop pump",
+          "reason": "Opposite aggregate flow aliases cannot both be asserted as asymmetric Brick feeds; leaf flows remain"
+        },
+        {
+          "label": "Vav 1",
+          "reason": "Opposite aggregate flow aliases cannot both be asserted as asymmetric Brick feeds; leaf flows remain"
+        },
+        {
+          "label": "Vav 1 Pump",
+          "reason": "Opposite aggregate flow aliases cannot both be asserted as asymmetric Brick feeds; leaf flows remain"
+        },
+        {
+          "label": "Vav 2",
+          "reason": "Opposite aggregate flow aliases cannot both be asserted as asymmetric Brick feeds; leaf flows remain"
+        },
+        {
+          "label": "Vav 2 Pump",
+          "reason": "Opposite aggregate flow aliases cannot both be asserted as asymmetric Brick feeds; leaf flows remain"
+        }
+      ]
     },
     "analytics": {
       "reads": 19,
       "adds": 38,
       "supported": 18,
-      "required": 19
+      "required": 19,
+      "designerInputs": 1,
+      "missing": [
+        {
+          "label": "AHU",
+          "reason": "APAR needs a model design value or explicit analytics context for coolingChangeoverC"
+        }
+      ]
     },
     "simulation": {
       "reads": 72,
-      "adds": 15,
-      "supported": 70,
-      "required": 73
+      "adds": 16,
+      "supported": 72,
+      "required": 72,
+      "designerInputs": 0,
+      "missing": []
     },
     "control": {
       "reads": 57,
       "adds": 5,
       "supported": 57,
-      "required": 57
+      "required": 57,
+      "designerInputs": 0,
+      "missing": []
     },
     "guideline36": {
       "reads": 32,
       "adds": 3,
       "supported": 32,
-      "required": 32
+      "required": 32,
+      "designerInputs": 0,
+      "missing": []
     },
     "rdf": {
       "reads": 5246,
       "adds": 0,
       "supported": 5246,
-      "required": 5246
+      "required": 5246,
+      "designerInputs": 0,
+      "missing": []
     }
   },
   "trace": [

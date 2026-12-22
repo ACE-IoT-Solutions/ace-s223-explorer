@@ -117,4 +117,35 @@ class PedagogyScopeTests(unittest.TestCase):
   with patch.object(package,'load',side_effect=changed):
    with self.assertRaisesRegex(ValueError,'Pedagogy scope'):package.package()
 
+class CommunicationsRuntimeScopeTests(unittest.TestCase):
+ def test_runtime_review_cannot_promote_shared_physics_or_hosted_verification(self):
+  load=package.load
+  for key in ['humanLearningValidated','independentPhysicalValidation','publishedVerification','planComplete']:
+   def changed(path):
+    value=load(path)
+    if path=='verification/communications-rust-review-2026-12-21/review.json':value[key]=True
+    return value
+   with patch.object(package,'load',side_effect=changed):
+    with self.assertRaisesRegex(ValueError,'Communications/runtime scope'):package.package()
+ def test_timing_receipt_must_match_the_reviewed_runtime(self):
+  load=package.load
+  def changed(path):
+   value=load(path)
+   if path=='verification/communications-rust-review-2026-12-21/browser-medians.json':value['after']['runtimeWasmIdentities']=['0'*64]
+   return value
+  with patch.object(package,'load',side_effect=changed):
+   with self.assertRaisesRegex(ValueError,'builds differ'):package.package()
+
+class CommunicationsBrowserCaptureTests(unittest.TestCase):
+ def test_changed_raw_browser_report_cannot_retain_passing_receipt(self):
+  original=Path.read_bytes
+  def changed(path):
+   raw=original(path)
+   if path.name=='browser-production.json' and path.parent.name=='communications-rust-review-2026-12-21':
+    value=json.loads(raw);value['stats']['unexpected']=1
+    return json.dumps(value).encode()
+   return raw
+  with patch.object(Path,'read_bytes',changed):
+   with self.assertRaisesRegex(ValueError,'captured browser report differs'):package.package()
+
 if __name__=='__main__':unittest.main()

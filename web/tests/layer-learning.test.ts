@@ -33,11 +33,11 @@ test('every layer lesson teaches model reuse and supplied settings and all excer
 });
 
 test('actual five-use evidence retains one Property identity and exact native source hashes',()=>{
- const source=read('verification/pedagogy-review-2026-12-20/running-model/source.json');
+ const source=read('verification/communications-rust-review-2026-12-21/running-model/source.json');
  assert.equal(createHash('sha256').update(readFileSync(new URL(`../../${source.project}`,import.meta.url))).digest('hex'),source.projectSha256);
  assert.equal(createHash('sha256').update(readFileSync(new URL('../../scripts/layer-learning-evidence.py',import.meta.url))).digest('hex'),source.generatorSha256);
  for(const [path,hash] of Object.entries(source.files))assert.equal(createHash('sha256').update(readFileSync(new URL(`../../${path}`,import.meta.url))).digest('hex'),hash,path);
- const artifact=read('verification/pedagogy-review-2026-12-20/running-model/artifacts.json'),physical=read('verification/pedagogy-review-2026-12-20/running-model/simulation.json'),iri=source.propertyIri;
+ const artifact=read('verification/communications-rust-review-2026-12-21/running-model/artifacts.json'),physical=read('verification/communications-rust-review-2026-12-21/running-model/simulation.json'),iri=source.propertyIri;
  assert.ok(artifact.scene.bindings.some((binding:{propertyId:string})=>binding.propertyId===iri));
  assert.ok(artifact.brick.points.some((point:{sourceId:string})=>point.sourceId===iri));
  assert.ok(artifact.fdd.aparInstances.some((instance:{bindings:{supply:string}})=>instance.bindings.supply===iri));

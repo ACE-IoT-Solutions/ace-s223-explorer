@@ -9,8 +9,9 @@ fn child(
     y: f64,
 ) -> Equipment {
     let t = s223_model::equipment_catalog()
-        .into_iter()
+        .iter()
         .find(|t| t.id == template)
+        .cloned()
         .expect("preset child template");
     Equipment {
         physical_location: None,

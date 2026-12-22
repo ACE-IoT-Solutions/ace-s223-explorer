@@ -1,3 +1,4 @@
+import {verificationFile} from './verification-output.mjs';
 // Exercise the actual branched Rust model and compare every physical trace to native.
 import fs from 'node:fs';
 import { dirname } from 'node:path';
@@ -22,9 +23,9 @@ const compiled = JSON.parse(compile_project(projectText));
 if (!compiled.semantic?.conforms || !compiled.semantic.complete || !compiled.semantic.applicable || compiled.semantic.issues.length) throw new Error(JSON.stringify(compiled.diagnostics));
 const inferred = compiled.semantic.inferredTurtle.trim().split('\n').filter(Boolean).length;
 if (inferred === 0) throw new Error(`Unexpected branched closure: ${inferred}`);
-fs.writeFileSync(new URL('../verification/a9-branched-asserted.ttl', import.meta.url), compiled.semantic.assertedTurtle);
-fs.writeFileSync(new URL('../verification/a9-branched-inferred.ttl', import.meta.url), compiled.semantic.inferredTurtle);
-fs.writeFileSync(new URL('../verification/a9-branched-report.ttl', import.meta.url), compiled.semantic.reportTurtle);
+fs.writeFileSync(verificationFile('a9-branched-asserted.ttl'), compiled.semantic.assertedTurtle);
+fs.writeFileSync(verificationFile('a9-branched-inferred.ttl'), compiled.semantic.inferredTurtle);
+fs.writeFileSync(verificationFile('a9-branched-report.ttl'), compiled.semantic.reportTurtle);
 const envelope = JSON.parse(simulate_project(projectText, requestText));
 if (!envelope.result || envelope.diagnostics.some(item => item.severity === 'error')) throw new Error(JSON.stringify(envelope.diagnostics));
 const result = envelope.result;

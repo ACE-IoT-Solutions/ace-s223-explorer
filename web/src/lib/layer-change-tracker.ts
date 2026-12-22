@@ -13,7 +13,7 @@ export class LayerChangeTracker {
   for(const manifest of layers){
    if(manifest.pending||!consumerIds.includes(manifest.id as ConsumerId))continue;
    const id=manifest.id as ConsumerId,old=this.previous.get(id),fingerprint=fingerprints[id];
-   const signature=JSON.stringify({consumed:manifest.consumed,coverage:manifest.coverage,context:manifest.addedContext,diagnostics:manifest.diagnostics});
+   const signature=JSON.stringify({consumed:manifest.consumed,coverage:manifest.coverage,context:manifest.addedContext,designerInputs:manifest.designerInputs,diagnostics:manifest.diagnostics});
    if(old&&(old.signature!==signature||(old.fingerprint&&fingerprint&&old.fingerprint!==fingerprint))){
     const names=new Map(old.manifest.consumed.map(item=>[item.iri,item.label]));
     const renamed=manifest.consumed.find(item=>names.has(item.iri)&&names.get(item.iri)!==item.label);

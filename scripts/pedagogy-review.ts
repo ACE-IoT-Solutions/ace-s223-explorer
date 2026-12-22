@@ -1,4 +1,5 @@
 import type {Lab,Lesson} from '../web/src/data/content';
+import runningEvidence from '../web/src/data/layer-learning-evidence.json';
 import {layerHref} from '../web/src/data/layer-learning';
 const iri='urn:pid:guideline36-two-zone:entity:supply-temp';
 const readers:Record<string,string>={
@@ -35,6 +36,7 @@ const takeaways:Record<string,string[]>={
 };
 function learnerCopy(text:string){return text
  .replace('The small authored example has a prescribed return-air boundary; the two-zone example additionally has separate room observations on its DomainSpaces.','The running two-zone system also has separate room observations on its DomainSpaces.')
+ .replace(/instrumented AHU’s air path/g,'two-zone system’s air path')
  .replace(/urn:pid:apar-instrumented-ahu:/g,'urn:pid:guideline36-two-zone:')
  .replace(/small authored AHU|running instrumented AHU|instrumented AHU throughout this course/gi,'running two-zone system')
  .replace(/the recognised two-zone example has different counts\.?/g,'')
@@ -58,12 +60,20 @@ export function pedagogyLessons(lessons:Lesson[]):Lesson[]{return lessons.map(le
    body=['A Controller executes Functions. A Function’s hasInput and hasOutput relationships connect Properties into an algorithm. These information paths are separate from the air and water ConnectionPoints.', 'In the running two-zone system, inspect the AHU’s generated control and follow its supply-temperature input and cooling-valve-command output. Open the imported sequence’s nested Functions to see the PI and its surrounding enable and reset logic. Detach a sequence before editing its implementation, then use Undo to restore generated control.'];
    return {...section,body,deeper,figure:{src:'models/running-control-bindings.svg',alt:'The running AHU Controller executes control Functions that read the shared supply-temperature Property.',caption:'Follow the Controller, its Functions and the same measured Property in the two-zone model.'},workedExample:{prompt:'A supply-temperature label is changed. Which identity should the controller continue reading?',reasoning:['The sensor still observes the original Property.','The Function input still references that Property’s IRI.'],answer:iri}};
   }
+  if(section===lesson.sections[0]&&['lesson-6','lesson-10','lesson-8'].includes(lesson.id)){
+   const layerId=lesson.id==='lesson-6'?'brick':lesson.id==='lesson-10'?'simulation':'analytics';
+   const counts=runningEvidence.layerCounts[layerId] as {supported:number;required:number;designerInputs?:number;missing?:{label:string;reason:string}[]};
+   body.push(`Running-example check: ${counts.supported} of ${counts.required} model prerequisites are available; ${counts.designerInputs??0} additional designer inputs remain. These are different counts: model repairs, optional settings and software defaults are separate.`);
+   if(layerId==='brick')body.push(`Intentional projection exercise: inspect the aggregate-flow warnings for ${(counts.missing??[]).map(item=>item.label).join(', ')}. Opposite aggregate aliases cannot both become asymmetric Brick feeds. The leaf air and water paths remain available. Compare those paths before changing any physical connection.`);
+   if(layerId==='simulation')body.push('The running example supplies a two-zone Simulation assumptions sidecar, including the fan/duct model and separate room volumes and heat loads. Generic automatic-flow assumptions cannot replace that multi-room context. Inspect the supplied values before the first run; provide sourced assumptions for a different building.');
+   if(layerId==='analytics'&&counts.missing?.length)body.push(`Input exercise: ${(counts.missing??[]).map(item=>item.reason).join(' ')} Supply the documented operating threshold in Layer settings, then compare applicability. Treat a training value as an assumption, not your building’s design value.`);
+  }
   if(section.id==='lesson-1-rdf-identity')body.push('ANSI/ASHRAE Standard 223-2026 is published. The lessons use the public Standard 223 vocabulary; consult the named source edition when checking a model.');
   if(readers[lesson.id])body.push(conceptReaders[section.id]??readers[lesson.id]!);
   if(lesson.id==='lesson-10'&&section===lesson.sections[0])body.push('Control preview: a Controller executes Functions whose hasInput and hasOutput links identify the Properties they read and write. Simulation can execute that graph; the final lesson opens the sequence in detail.');
-  return {...section,body,termIds:[...(section.termIds??[]),...(section.id==='lesson-1-standard-status'?['layer','binding','hmi']:[])],deeper:deeper.map(learnerCopy)};
+  return {...section,heading:learnerCopy(section.heading),demo:section.demo?{...section.demo,title:learnerCopy(section.demo.title)}:undefined,body,termIds:[...(section.termIds??[]),...(section.id==='lesson-1-standard-status'?['layer','binding','hmi']:[])],deeper:deeper.map(learnerCopy)};
  });
- return {...lesson,sections,takeaways:takeaways[lesson.id]!,sources:lesson.sources.map(source=>({...source,title:learnerCopy(source.title),basis:source.basis?.split(/;| at commit |; pinned/)[0]?.replace(/\bpinned\b/gi,'public')}))};
+ return {...lesson,sections,takeaways:takeaways[lesson.id]!,sources:lesson.sources.map(source=>({...source,title:learnerCopy(source.title),basis:source.basis?.split(/;| at (?:the )?(?:(?:pinned|public|reference) )*commit\b|; pinned/)[0]?.replace(/\bpinned\b/gi,'public')}))};
 });}
 const coreSteps:Record<string,string[]>={
  'lab-reference-graph':['Open the running two-zone model. Find the AHU, its contained fan and coil, the two VAV terminals and their served spaces.','Predict: moving a symbol changes the drawing, while its modeled air and water endpoints stay fixed.','Record one connection in Project JSON, move its equipment, then compare the endpoints and the generated engineering view.','Select Supply air temperature. Follow the same Property in HMI, Brick, Analytics, Simulation and Control.'],

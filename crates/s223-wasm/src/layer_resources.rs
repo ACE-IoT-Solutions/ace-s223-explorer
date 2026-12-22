@@ -263,35 +263,6 @@ mod tests {
     }
 }
 
-// Provenance comes from the same native admission and pair builder used by simulation.
-pub(super) fn simulation_reads(
-    inputs: &s223_plant_sim::SimulationInputs,
-    projection: &pid_model::GraphProjection,
-    layer: &mut LayerManifest,
-    index: &mut ReadIndex,
-    consumers: &mut Vec<(String, crate::LayerUse)>,
-) {
-    let mut consume = |property: &str, role: &str, target: &str| {
-        let iri = projection.source_iri(property);
-        read(layer, index, &iri, role);
-        consumers.push((
-            iri,
-            crate::LayerUse {
-                layer: layer.id.clone(),
-                role: role.into(),
-                target: projection.source_iri(target),
-            },
-        ));
-    };
-    for (property, owner) in &inputs.model_properties {
-        consume(property, "prescribed physical boundary temperature", owner);
-    }
-    for (measured, setpoint) in &inputs.paired_properties {
-        consume(measured, "measured trend Property", measured);
-        consume(setpoint, "linked setpoint trend Property", measured);
-    }
-}
-
 // Generated intent remains part of coverage when its unavailable program has
 // correctly been removed. Other owners' valid Functions must remain usable.
 pub(super) fn suspended_controls(

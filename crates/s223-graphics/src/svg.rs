@@ -9,6 +9,7 @@ pub fn escape_svg(text: &str) -> String {
         .replace('\'', "&#39;")
 }
 
+#[cfg(test)]
 pub(super) fn line_class(medium: Option<&str>) -> &'static str {
     pid_model::editor::line_conventions::line_class(medium)
 }

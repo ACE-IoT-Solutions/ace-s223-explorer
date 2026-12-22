@@ -1,3 +1,4 @@
+import {verificationFile} from './verification-output.mjs';
 // Exercise generated Rust WASM, including diagnostics and native parity.
 import fs from 'node:fs';
 import { webcrypto, createHash } from 'node:crypto';
@@ -26,7 +27,7 @@ const compileMs=performance.now()-compileStarted;
 if (typeof compiled.turtle !== 'string') throw new Error(JSON.stringify(compiled));
 const referenceReport=compiled.semantic;
 for (const [field, name] of [['assertedTurtle', 'asserted'], ['inferredTurtle', 'inferred'], ['reportTurtle', 'report']]) {
-  fs.writeFileSync(new URL(`../verification/release-reference-${name}.ttl`, import.meta.url), referenceReport[field]);
+  fs.writeFileSync(verificationFile(`release-reference-${name}.ttl`), referenceReport[field]);
 }
 const inferredLines=referenceReport?.inferredTurtle.trim().split('\n').filter(Boolean) ?? [];
 if (!referenceReport?.complete || !referenceReport.applicable || !referenceReport.conforms || referenceReport.issues.length || inferredLines.length===0) throw new Error(`Reference semantic contract mismatch: ${JSON.stringify({conformance:compiled.semanticConformance,complete:referenceReport?.complete,applicable:referenceReport?.applicable,conforms:referenceReport?.conforms,issues:referenceReport?.issues?.length,inferred:inferredLines.length})}`);

@@ -1,6 +1,6 @@
 import {computed,ref,watch,toRaw} from 'vue';
 import {LayerChangeTracker} from './layer-change-tracker';
-import {artifacts,project,executionRevision,simulation,simulationStale} from './project';
+import {artifacts,project,executionRevision,simulation,simulationStale,compileResult,graphValidation,readOnlyMode} from './project';
 import type {EditorEntity} from '../../../contracts/editor-generated';
 import type {LayerManifest as NativeLayerManifest,LineageEntry as NativeLineageEntry} from '../../../contracts/artifacts-generated';
 export const layerOrder=['hmi','brick','analytics','simulation','control','rdf'] as const;
@@ -28,8 +28,10 @@ export const selectedLineage=computed(()=>{
 });
 const authoredNames=ref<Record<string,{iri:string;label:string}>>({});
 export function registerModelNames(entities:EditorEntity[]){authoredNames.value=Object.fromEntries(entities.flatMap(entity=>{const name={iri:entity.sourceId,label:entity.label};return[[entity.target.owner?`${entity.target.owner}:${entity.target.id}`:entity.target.id,name],[entity.sourceId,name]]}))}
+export function modelSourceExists(iri:string){return !!authoredNames.value[iri]||sourceLineage.value.some(item=>item.iri===iri)}
 export function sourceIdentity(id:string){return authoredNames.value[id]?.iri??id}
-export function sourceLabel(iri:string){return sourceLineage.value.find(item=>item.iri===iri)?.label??layerManifests.value.flatMap(layer=>layer.consumed).find(item=>item.iri===iri)?.label??authoredNames.value[iri]?.label??'Model item'}
+const semanticNames=computed(()=>Object.fromEntries(((readOnlyMode.value?graphValidation.value:compileResult.value)?.semantic?.issues??[]).filter(issue=>issue.focusExists&&issue.focusLabel).map(issue=>[issue.focus.replace(/^<|>$/g,''),issue.focusLabel!])));
+export function sourceLabel(iri:string){return semanticNames.value[iri]??sourceLineage.value.find(item=>item.iri===iri)?.label??layerManifests.value.flatMap(layer=>layer.consumed).find(item=>item.iri===iri)?.label??authoredNames.value[iri]?.label??'Model item'}
 export const layerChanges=ref<Partial<Record<LayerId,string>>>({});
 const changeTracker=new LayerChangeTracker();
 export const affectedLayerCount=computed(()=>Object.values(layerChanges.value).filter(Boolean).length);

@@ -40,7 +40,8 @@ fn load() -> Result<EditorCatalog, String> {
         equipment_categories: super::equipment_categories::categories(),
         translation_kinds: Some(super::movement::supported_kinds().to_vec()),
         equipment: s223_model::equipment_catalog()
-            .into_iter()
+            .iter()
+            .cloned()
             .map(|mut t| {
                 if crate::equipment_composites::supported(&t.id) {
                     t.authoring_available = true;
@@ -62,7 +63,7 @@ fn load() -> Result<EditorCatalog, String> {
             .collect(),
         controls: s223_model::control_catalog(),
         control_categories: super::control_categories::categories(&s223_model::control_catalog()),
-        brick_presets: crate::brick_authoring::catalog(),
+        brick_presets: crate::brick_authoring::catalog().to_vec(),
         media: s223_model::accepted_media()
             .into_iter()
             .map(|key| {

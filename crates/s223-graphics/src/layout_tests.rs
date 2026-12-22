@@ -192,8 +192,8 @@ fn every_supported_catalog_class_uses_the_same_isolated_layout_path() {
     // Projection/layout coverage, not a claim that these intentionally partial
     // isolated resources satisfy every class's SHACL authoring prerequisites.
     let classes: BTreeSet<_> = s223_model::equipment_catalog()
-        .into_iter()
-        .map(|t| t.s223_class)
+        .iter()
+        .map(|t| t.s223_class.clone())
         .collect();
     assert!(classes.len() > 50);
     for class in classes {

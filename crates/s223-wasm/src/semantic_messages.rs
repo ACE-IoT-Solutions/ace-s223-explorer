@@ -1,9 +1,6 @@
 //! Readable SHACL findings while retaining machine constraint metadata.
 /// Human-readable repair context; machine constraint metadata remains separately available.
 pub(super) fn semantic_message(issue: &s223_shacl::SemanticIssue) -> String {
-    if !issue.message.trim().is_empty() {
-        return issue.message.clone();
-    }
     let field = issue
         .path
         .as_deref()
@@ -14,6 +11,19 @@ pub(super) fn semantic_message(issue: &s223_shacl::SemanticIssue) -> String {
                 .unwrap_or(path)
         })
         .unwrap_or("the model relationships");
+    let hint = match field {
+        "hasMedium" => Some("Declare the actual conveyed medium on this ConnectionPoint; use the same compatible medium along its connected path."),
+        "hasObservationLocation" => Some("Choose the ConnectionPoint, Connection or DomainSpace where this Sensor measures its observed Property."),
+        "hasProperty" => Some("Associate the existing Property with its actual equipment or measurement location; keep the Property identity when repairing the link."),
+        "type" if issue.message.contains("ConnectionPoint") => Some("Choose InletConnectionPoint, OutletConnectionPoint or BidirectionalConnectionPoint to match physical flow direction; check the connected endpoint's direction."),
+        _ => None,
+    };
+    if let Some(hint) = hint {
+        return format!("{} {hint}", issue.message.trim()).trim().to_owned();
+    }
+    if !issue.message.trim().is_empty() {
+        return issue.message.clone();
+    }
     let requirement = match issue.component.rsplit(['#', '/']).next().unwrap_or("") {
         "MinCountConstraintComponent" => "Add the required value",
         "MaxCountConstraintComponent" => "Remove conflicting extra values",

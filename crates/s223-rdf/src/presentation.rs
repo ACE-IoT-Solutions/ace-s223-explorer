@@ -28,15 +28,12 @@ impl Graph {
         }
         let mut output = Vec::new();
         let mut writer = serializer.for_writer(&mut output);
-        let mut quads = self
-            .store
-            .iter()
-            .collect::<Result<Vec<_>, _>>()
-            .map_err(op)?;
-        quads.sort_by_key(|q| q.to_string());
+        let data = self.store.data.try_borrow().map_err(op)?;
+        let mut quads: Vec<_> = data.iter().collect();
+        quads.sort_by(quad_order);
         for quad in quads {
             if format.supports_datasets() || quad.graph_name.is_default_graph() {
-                writer.serialize_quad(&quad).map_err(op)?;
+                writer.serialize_quad(quad).map_err(op)?;
             }
         }
         writer.finish().map_err(op)?;

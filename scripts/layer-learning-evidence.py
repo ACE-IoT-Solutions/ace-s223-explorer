@@ -12,7 +12,7 @@ rdflib.NORMALIZE_LITERALS=False  # Preserve source lexical forms, not only numer
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/'examples/guideline36-two-zone.json'
 OUT=ROOT/'web/src/data/layer-learning-evidence.json'
-CAPTURE=ROOT/'verification/pedagogy-review-2026-12-20/running-model'
+CAPTURE=ROOT/'verification/communications-rust-review-2026-12-21/running-model'
 PUBLIC=ROOT/'web/public/models'
 S=Namespace('http://data.ashrae.org/standard223#')
 Q=Namespace('http://qudt.org/schema/qudt/')
@@ -53,11 +53,11 @@ def main():
         for pattern in patterns:triples.update(graph.triples((*pattern,*([None]*(3-len(pattern))))))
 
         if not triples and lesson=='lesson-9':
-            triples.update(list(graph.triples((None,S.executes,None)))[:3])
-            triples.update(list(graph.triples((None,S.hasInput,E['supply-temp'])))[:3])
+            triples.update(sorted(graph.triples((None,S.executes,None)),key=lambda row:tuple(str(term) for term in row))[:3])
+            triples.update(sorted(graph.triples((None,S.hasInput,E['supply-temp'])),key=lambda row:tuple(str(term) for term in row))[:3])
         if lesson=='lesson-9':
             triples=set(sorted(triples,key=lambda row:tuple(str(term) for term in row))[:3])
-            triples.update(list(graph.triples((None,S.hasInput,E['supply-temp'])))[:2])
+            triples.update(sorted(graph.triples((None,S.hasInput,E['supply-temp'])),key=lambda row:tuple(str(term) for term in row))[:2])
         assert triples,lesson
         body='\n'.join(' '.join(term.n3(graph.namespace_manager) for term in triple)+' .' for triple in sorted(triples,key=lambda row:tuple(str(term) for term in row)))
         prefixes='\n'.join(f'@prefix {prefix}: <{uri}> .' for prefix,uri in graph.namespaces() if prefix in ['inst','port','s223','qudt','qk','unit','rdfs','rdf','xsd'])
@@ -75,7 +75,7 @@ def main():
     assert any(b['propertyId']==supply for b in artifacts['cdl']['bindings'])
     assert any(i['bindings'].get('supply')==supply for i in artifacts['fdd']['aparInstances'])
     assert any(p['sourceId']==supply for p in artifacts['brick']['points'])
-    item={'model':'guideline36-two-zone','propertyIri':supply,'label':'Supply air temperature','snippets':snippets,'layerCounts':{layer['id']:{'reads':len(layer['consumed']),'adds':len(layer['addedContext']),'supported':layer['coverage']['supported'],'required':layer['coverage']['total']} for layer in artifacts['layers']},
+    item={'model':'guideline36-two-zone','propertyIri':supply,'label':'Supply air temperature','snippets':snippets,'layerCounts':{layer['id']:{'reads':len(layer['consumed']),'adds':len(layer['addedContext']),'supported':layer['coverage']['supported'],'required':layer['coverage']['total'],'designerInputs':len(layer['designerInputs']),'missing':[{'label':str(graph.value(URIRef(item['iri']),RDFS.label) or item['iri']),'reason':item['reason']} for item in layer['coverage']['missing']]} for layer in artifacts['layers']},
       'trace':[{'layer':'control','use':'Measured temperature entering the heating and cooling controller','source':supply},
        {'layer':'simulation','use':'Temperature sample at the AHU supply-air interface','source':supply},
        {'layer':'hmi','use':'Supply air temperature reading at its sensor','source':supply},

@@ -215,12 +215,6 @@ pub(super) fn select_node_map(
     Ok(out)
 }
 
-pub(super) fn boundary_flow(flow: &FlowSolution, medium: FlowMedium, id: &str) -> f64 {
-    flow.boundary_flows_kg_s
-        .get(&qualified(medium, id))
-        .copied()
-        .unwrap_or(0.0)
-}
 pub(super) fn rho(m: FlowMedium) -> f64 {
     if m == FlowMedium::Air {
         RHO_AIR
