@@ -62,10 +62,10 @@ fn class_name(iri: &str) -> Result<String, Error> {
         ));
     }
     const S231: &str = "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.";
-    let tail = iri
-        .strip_prefix(S231)
-        .map(|path| format!("Buildings.Controls.OBC.CDL.{path}"))
-        .unwrap_or_else(|| iri.rsplit(['#', '/', ':']).next().unwrap_or(iri).to_owned());
+    let tail = iri.strip_prefix(S231).map_or_else(
+        || iri.rsplit(['#', '/', ':']).next().unwrap_or(iri).to_owned(),
+        |path| format!("Buildings.Controls.OBC.CDL.{path}"),
+    );
     for part in tail.split('.') {
         identifier(part)?;
     }

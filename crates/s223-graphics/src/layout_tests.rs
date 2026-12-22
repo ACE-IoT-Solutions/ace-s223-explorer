@@ -210,7 +210,7 @@ fn multiple_same_medium_ports_have_distinct_geometry_and_original_ids() {
     let graph = Graph::new().unwrap();
     graph
         .load_turtle(&format!(
-            r#"@prefix s:<{}>.
+            r"@prefix s:<{}>.
         <urn:a> a s:Pump; s:hasConnectionPoint <urn:a:out>.
         <urn:b> a s:Pump; s:hasConnectionPoint <urn:b:out>.
         <urn:m> a s:Junction; s:hasConnectionPoint <urn:m:in1>,<urn:m:in2>.
@@ -220,7 +220,7 @@ fn multiple_same_medium_ports_have_distinct_geometry_and_original_ids() {
         <urn:m:in2> a s:InletConnectionPoint; s:hasMedium s:Fluid-Water.
         <urn:e1> a s:Connection; s:hasMedium s:Fluid-Water; s:connectsAt <urn:a:out>,<urn:m:in1>.
         <urn:e2> a s:Connection; s:hasMedium s:Fluid-Water; s:connectsAt <urn:b:out>,<urn:m:in2>.
-    "#,
+    ",
             s223_rdf::S223_NS
         ))
         .unwrap();

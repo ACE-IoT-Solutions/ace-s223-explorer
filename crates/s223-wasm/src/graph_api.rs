@@ -13,39 +13,63 @@ fn diagnostic(code: &str, message: impl Into<String>) -> Diagnostic {
 }
 thread_local! {
     static PREPARED_INPUTS: std::cell::RefCell<std::collections::VecDeque<(String, Graph, s223_shacl::SemanticReport)>> = const { std::cell::RefCell::new(std::collections::VecDeque::new()) };
-    static PARSES: std::cell::RefCell<u64> = const {std::cell::RefCell::new(0)};
+    static PARSES: std::cell::Cell<u64> = const {std::cell::Cell::new(0)};
 }
 /// Exact unchanged input strings preserve their legitimate parsed blank-node
 /// scope. Every cached graph is cloned before returning; layer-context callers
 /// cannot mutate the retained snapshot or reuse an unrelated document's scope.
 pub(crate) fn prepare(input: &str) -> Result<(Graph, s223_shacl::SemanticReport), Diagnostic> {
-    if let Some(found) = PREPARED_INPUTS.with(|cache| {
-        cache
-            .borrow()
+    if let Some(snapshot) = crate::retained_dataset::prepared(input)? {
+        return Ok(snapshot);
+    }
+    let found = PREPARED_INPUTS.with(|cache| -> Result<_, Diagnostic> {
+        let cache = cache.try_borrow().map_err(|_| {
+            diagnostic(
+                "PreparationCacheBusy",
+                "Dataset preparation cache is already in use",
+            )
+        })?;
+        Ok(cache
             .iter()
             .find(|(text, _, _)| text == input)
-            .map(|(_, graph, report)| (graph.clone(), report.clone()))
-    }) {
+            .map(|(_, graph, report)| (graph.clone(), report.clone())))
+    })?;
+    if let Some(found) = found {
         return Ok(found);
     }
     let graph = Graph::new().map_err(|e| diagnostic("RdfError", e.to_string()))?;
     graph
         .load_trig(input)
         .map_err(|e| diagnostic("InvalidRdf", e.to_string()))?;
-    PARSES.with(|count| *count.borrow_mut() += 1);
+    PARSES.with(|count| count.set(count.get().saturating_add(1)));
     let (graph, report) = crate::prepared_model::prepare(&graph)?;
-    PREPARED_INPUTS.with(|cache| {
-        let mut cache = cache.borrow_mut();
+    PREPARED_INPUTS.with(|cache| -> Result<(), Diagnostic> {
+        let mut cache = cache.try_borrow_mut().map_err(|_| {
+            diagnostic(
+                "PreparationCacheBusy",
+                "Dataset preparation cache is already in use",
+            )
+        })?;
         cache.push_back((input.into(), graph.clone(), report.clone()));
         while cache.len() > 3 {
             cache.pop_front();
         }
-    });
+        Ok(())
+    })?;
     Ok((graph, report))
+}
+pub(crate) fn forget_prepared(input: &str) -> Result<(), String> {
+    PREPARED_INPUTS.with(|cache| {
+        cache
+            .try_borrow_mut()
+            .map_err(|_| "Dataset preparation cache is busy".to_string())?
+            .retain(|(source, _, _)| source != input);
+        Ok(())
+    })
 }
 #[cfg(test)]
 pub(crate) fn parses() -> u64 {
-    PARSES.with(|count| *count.borrow())
+    PARSES.with(std::cell::Cell::get)
 }
 pub(crate) fn empty(diagnostics: Vec<Diagnostic>) -> GeneratedArtifacts {
     GeneratedArtifacts {
@@ -141,21 +165,21 @@ pub fn generate_from_graph(input: &str, layout_hints_json: &str) -> String {
     };
     serde_json::to_string(&output).expect("graph artifacts serialize")
 }
+fn primary_diagnostic(errors: Vec<Diagnostic>, operation: &str) -> Diagnostic {
+    errors.into_iter().next().unwrap_or_else(|| {
+        diagnostic(
+            "MissingFailureDiagnostic",
+            format!("{operation} failed without a diagnostic"),
+        )
+    })
+}
+fn simulation_failure(error: &Diagnostic) -> String {
+    serde_json::json!({"manifest":null,"injectedFaults":[],"series":[],"result":null,"diagnostics":[error],"semantic":null,"semanticConformance":"incomplete"}).to_string()
+}
 /// Simulate topology and controls from an inferred S223 dataset, without editor source JSON.
 #[wasm_bindgen]
 pub fn simulate_from_graph(input: &str, request_json: &str) -> String {
-    let failure = |d| {
-        serde_json::to_string(&SimulationEnvelope {
-            manifest: None,
-            injected_faults: vec![],
-            series: vec![],
-            result: None,
-            diagnostics: vec![d],
-            semantic: None,
-            semantic_conformance: "incomplete".into(),
-        })
-        .unwrap()
-    };
+    let failure = |error| simulation_failure(&error);
     let (graph, semantic) = match prepare(input) {
         Ok(v) => v,
         Err(d) => return failure(d),
@@ -178,7 +202,7 @@ pub fn simulate_from_graph(input: &str, request_json: &str) -> String {
     }
     let projection = match pid_model::project_graph(&graph, None) {
         Ok(p) => p,
-        Err(d) => return failure(d.into_iter().next().unwrap()),
+        Err(d) => return failure(primary_diagnostic(d, "Graph projection")),
     };
     let request: s223_plant_sim::SimulationRequest = match serde_json::from_str(request_json) {
         Ok(v) => v,
@@ -192,7 +216,7 @@ pub fn simulate_from_graph(input: &str, request_json: &str) -> String {
     let injected_faults = crate::layer_context::faults(&graph, &request);
     let request = match request.for_projection(&projection) {
         Ok(request) => request,
-        Err(mut errors) => return failure(errors.remove(0)),
+        Err(errors) => return failure(primary_diagnostic(errors, "Simulation assumptions")),
     };
     let mut observer = crate::simulation_progress::observer(&projection, request.duration_seconds);
     let mut output = match s223_plant_sim::simulate_validated_with_progress(
@@ -246,18 +270,22 @@ pub(crate) fn simulation_json(
     projection: &pid_model::GraphProjection,
     output: &SimulationEnvelope,
 ) -> String {
-    if projection
+    let result = if projection
         .resources
         .iter()
         .all(|(internal, source)| internal == source)
     {
-        return serde_json::to_string(output).unwrap();
-    }
-    // Preserve external source IRIs in property-bound series and all RDF-valued artifacts.
-    let mut value = serde_json::to_value(&output).unwrap();
-    projection.restore_json(&mut value);
-    let output: SimulationEnvelope = serde_json::from_value(value).unwrap();
-    serde_json::to_string(&output).unwrap()
+        serde_json::to_string(output)
+    } else {
+        serde_json::to_value(output).and_then(|mut value| {
+            projection.restore_json(&mut value);
+            serde_json::from_value::<SimulationEnvelope>(value)
+                .and_then(|restored| serde_json::to_string(&restored))
+        })
+    };
+    result.unwrap_or_else(|error| {
+        simulation_failure(&diagnostic("SimulationSerialization", error.to_string()))
+    })
 }
 
 /// Export graph-derived Brick RDF after complete, applicable evaluation without violations.

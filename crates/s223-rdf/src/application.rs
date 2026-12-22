@@ -6,6 +6,9 @@ use std::io::Cursor;
 impl Graph {
     /// Move extension predicates and extension-class assertions to one named graph.
     /// Default-graph model statements remain available to standards-only consumers.
+    ///
+    /// # Errors
+    /// Returns an operation error for an invalid graph name or a conflicting dataset borrow.
     pub fn isolate_namespace(&self, namespace: &str, graph_name: &str) -> Result<(), RdfError> {
         let name = GraphName::NamedNode(nn(graph_name)?);
         let quads = self.store.iter().collect::<Result<Vec<_>, _>>()?;
@@ -28,15 +31,18 @@ impl Graph {
         Ok(())
     }
     /// Move all statements about exact application resources into a named metadata graph.
+    ///
+    /// # Errors
+    /// Returns an operation error for an invalid graph name or a conflicting dataset borrow.
     pub fn isolate_subjects(&self, subjects: &[String], graph_name: &str) -> Result<(), RdfError> {
         let name = GraphName::NamedNode(nn(graph_name)?);
         let subjects = subjects
             .iter()
-            .map(|s| format!("<{s}>"))
+            .map(String::as_str)
             .collect::<std::collections::BTreeSet<_>>();
         for quad in self.store.iter().collect::<Result<Vec<_>, _>>()? {
-            let subject = quad.subject.to_string();
-            if quad.graph_name.is_default_graph() && subjects.contains(&subject) {
+            let selected = matches!(&quad.subject, NamedOrBlankNode::NamedNode(node) if subjects.contains(node.as_str()));
+            if quad.graph_name.is_default_graph() && selected {
                 self.store.remove(&quad)?;
                 self.store.insert(&Quad::new(
                     quad.subject,
@@ -49,8 +55,11 @@ impl Graph {
         Ok(())
     }
     /// Copy named metadata graphs without copying default model statements.
+    ///
+    /// # Errors
+    /// Returns an operation error if a conflicting dataset borrow prevents access.
     pub fn copy_named_from(&self, source: &Graph) -> Result<(), RdfError> {
-        for quad in source.store.iter() {
+        for quad in &source.store {
             let quad = quad?;
             if !quad.graph_name.is_default_graph() {
                 self.store.insert(&quad)?;
@@ -60,9 +69,12 @@ impl Graph {
     }
     /// Read-only union snapshot for application adapters that explicitly need metadata.
     /// Never use this snapshot as the standards validation input.
+    ///
+    /// # Errors
+    /// Returns an operation error if a conflicting dataset borrow prevents access.
     pub fn application_union(&self) -> Result<Graph, RdfError> {
         let output = Graph::new()?;
-        for quad in self.store.iter() {
+        for quad in &self.store {
             let quad = quad?;
             output.insert(Quad::new(
                 quad.subject,
@@ -78,6 +90,9 @@ impl Graph {
 impl Graph {
     /// Rename RDF resources bijectively for an internal adapter while preserving literals.
     /// This is an identifier transformation, not graph reconstruction from application JSON.
+    ///
+    /// # Errors
+    /// Returns an operation error if a replacement IRI/blank-node identifier is invalid, or snapshot access fails.
     pub fn renamed(
         &self,
         names: &std::collections::BTreeMap<String, String>,
@@ -96,7 +111,7 @@ impl Graph {
             })
         };
         let result = Graph::new()?;
-        for quad in self.store.iter() {
+        for quad in &self.store {
             let quad = quad?;
             let object = match &quad.object {
                 Term::NamedNode(n) => names
@@ -109,7 +124,7 @@ impl Graph {
                     .map(|name| renamed_term(name))
                     .transpose()?
                     .unwrap_or_else(|| quad.object.clone()),
-                _ => quad.object.clone(),
+                Term::Literal(_) => quad.object.clone(),
             };
             result.insert(Quad::new(
                 node(&quad.subject)?,
@@ -132,8 +147,11 @@ fn renamed_term(name: &str) -> Result<Term, RdfError> {
 
 impl Graph {
     /// Load one internally serialized dataset snapshot, preserving its scoped blank labels.
-    /// Use ordinary load_trig for independent documents; this method is for a
+    /// Use ordinary `load_trig` for independent documents; this method is for a
     /// snapshot and its own subsequent edit baseline, never unrelated RDF sources.
+    ///
+    /// # Errors
+    /// Returns an operation error for malformed `TriG` or a conflicting dataset borrow.
     pub fn load_trig_snapshot(&self, trig: &str) -> Result<(), RdfError> {
         for quad in RdfParser::from_format(RdfFormat::TriG).for_reader(Cursor::new(trig.as_bytes()))
         {
@@ -148,8 +166,8 @@ impl Graph {
         };
         let mut a = a.dataset.clone();
         let mut b = b.dataset.clone();
-        a.canonicalize(Default::default());
-        b.canonicalize(Default::default());
+        a.canonicalize(oxigraph::model::graph::CanonicalizationAlgorithm::default());
+        b.canonicalize(oxigraph::model::graph::CanonicalizationAlgorithm::default());
         a == b
     }
 }

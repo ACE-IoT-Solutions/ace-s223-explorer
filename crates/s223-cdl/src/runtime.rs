@@ -1,4 +1,7 @@
-use super::*;
+use super::{
+    diagnostic, prepare_controls, ControlRunRequest, ControlRunResult, ControlRunSample,
+    Diagnostic, PreparedControls,
+};
 use cdl_exec::{PortHandle, Scalar};
 use s223_model::ControlValue;
 use std::collections::{BTreeMap, BTreeSet};
@@ -135,8 +138,10 @@ pub fn run_controls_graph(
             .properties
             .iter()
             .find(|p| pid_model::resource_iri(&projection.document, &p.id) == signal)
-            .map(|p| projection.original_id(&p.id))
-            .unwrap_or_else(|| projection.restore_text(&signal));
+            .map_or_else(
+                || projection.restore_text(&signal),
+                |p| projection.original_id(&p.id),
+            );
         let path = format!(
             "{}.{}.{}",
             "control",

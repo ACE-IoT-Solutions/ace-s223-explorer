@@ -1,4 +1,5 @@
 use super::*;
+use crate::Sample;
 pub(super) fn parameters() -> AparParameters {
     AparParameters {
         occupancy_delay_seconds: 0,

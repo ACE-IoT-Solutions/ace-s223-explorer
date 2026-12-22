@@ -1,4 +1,5 @@
 use super::*;
+use crate::PointBinding;
 
 fn fixture(location: &str, line_id: &str) -> Scene {
     let equipment = "https://vendor.example/equipment/ahu?site=A&wing=B";
@@ -132,7 +133,7 @@ fn sensor_owned_metadata_does_not_become_a_physical_observation() {
     metadata.property_id = "https://vendor.example/property/sensor-output".into();
     metadata.location_id = None;
     scene.bindings.push(metadata);
-    let (leaders, diagnostics) = super::measurement::leaders(&scene);
+    let (leaders, diagnostics) = crate::measurement::leaders(&scene);
     assert!(diagnostics.is_empty(), "{diagnostics:?}");
     assert_eq!(leaders.len(), 1);
     assert_eq!(leaders[0].location, "https://vendor.example/cp/supply-air");
@@ -144,7 +145,7 @@ fn actual_observation_missing_its_location_remains_a_diagnostic() {
         "https://vendor.example/connection/supply",
     );
     scene.bindings[1].location_id = None;
-    let (leaders, diagnostics) = super::measurement::leaders(&scene);
+    let (leaders, diagnostics) = crate::measurement::leaders(&scene);
     assert!(leaders.is_empty());
     assert!(diagnostics
         .iter()

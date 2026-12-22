@@ -117,7 +117,7 @@ fn shared_circuit_between_two_assemblies_keeps_every_boundary_and_route() {
     let mut ttl = format!("@prefix s:<{}>. ", s223_rdf::S223_NS);
     for unit in 0..2 {
         ttl += &format!(
-            r#"
+            r"
             <urn:ahu{unit}> a s:AirHandlingUnit; s:contains <urn:coil{unit}>,<urn:fan{unit}>; s:hasConnectionPoint <urn:wi{unit}>,<urn:wo{unit}>.
             <urn:coil{unit}> a s:CoolingCoil; s:hasConnectionPoint <urn:ci{unit}>,<urn:co{unit}>,<urn:ai{unit}>,<urn:ao{unit}>.
             <urn:fan{unit}> a s:Fan; s:hasConnectionPoint <urn:fi{unit}>,<urn:fo{unit}>.
@@ -130,12 +130,12 @@ fn shared_circuit_between_two_assemblies_keeps_every_boundary_and_route() {
             <urn:fi{unit}> a s:InletConnectionPoint; s:hasMedium s:Fluid-Air.
             <urn:fo{unit}> a s:OutletConnectionPoint; s:hasMedium s:Fluid-Air.
             <urn:air{unit}> a s:Connection; s:hasMedium s:Fluid-Air; s:connectsAt <urn:ao{unit}>,<urn:fi{unit}>.
-        "#
+        "
         );
     }
-    ttl += r#"<urn:pump> a s:Pump; s:hasConnectionPoint <urn:pi>,<urn:po>.
+    ttl += r"<urn:pump> a s:Pump; s:hasConnectionPoint <urn:pi>,<urn:po>.
         <urn:split> a s:Junction; s:hasConnectionPoint <urn:si>,<urn:s0>,<urn:s1>.
-        <urn:merge> a s:Junction; s:hasConnectionPoint <urn:m0>,<urn:m1>,<urn:mo>."#;
+        <urn:merge> a s:Junction; s:hasConnectionPoint <urn:m0>,<urn:m1>,<urn:mo>.";
     for id in ["pi", "si", "m0", "m1"] {
         ttl += &format!("<urn:{id}> a s:InletConnectionPoint; s:hasMedium s:Water-ChilledWater. ");
     }
@@ -191,12 +191,12 @@ fn a_real_connection_between_two_ports_of_one_equipment_remains_visible() {
     let graph = Graph::new().unwrap();
     graph
         .load_turtle(&format!(
-            r#"@prefix s:<{}>.
+            r"@prefix s:<{}>.
         <urn:p> a s:Pump; s:hasConnectionPoint <urn:in>,<urn:out>.
         <urn:in> a s:InletConnectionPoint; s:hasMedium s:Fluid-Water.
         <urn:out> a s:OutletConnectionPoint; s:hasMedium s:Fluid-Water.
         <urn:loop> a s:Connection; s:hasMedium s:Fluid-Water; s:connectsAt <urn:out>,<urn:in>.
-    "#,
+    ",
             s223_rdf::S223_NS
         ))
         .unwrap();

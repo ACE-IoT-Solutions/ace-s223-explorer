@@ -1,7 +1,8 @@
 //! Standard Brick composition for explicit view packages; S223 containment is unchanged.
 use crate::{
+    diag,
     source::{Model, APP, RDF_TYPE, S223},
-    *,
+    Diagnostic, Entity, EntityKind, Relationship, BRICK_NS, REC_NS,
 };
 use std::collections::{BTreeMap, BTreeSet};
 fn relation(source: &str, predicate: &str, target: &str, evidence: Vec<String>) -> Relationship {

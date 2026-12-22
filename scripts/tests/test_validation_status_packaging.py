@@ -148,4 +148,41 @@ class CommunicationsBrowserCaptureTests(unittest.TestCase):
   with patch.object(Path,'read_bytes',changed):
    with self.assertRaisesRegex(ValueError,'captured browser report differs'):package.package()
 
+class RetainedDatasetScopeTests(unittest.TestCase):
+ def test_functional_followup_cannot_claim_human_physics_hosted_or_complete_plan(self):
+  load=package.load
+  for key in ['humanLearningValidated','independentPhysicalValidation','publishedVerification','planComplete']:
+   def changed(path):
+    value=load(path)
+    if path=='verification/rust-quality-followup-2026-12-22/review.json':value[key]=True
+    return value
+   with patch.object(package,'load',side_effect=changed):
+    with self.assertRaisesRegex(ValueError,'Rust quality follow-up scope'):package.package()
+ def test_a_different_runtime_cannot_certify_the_retained_dataset_build(self):
+  load=package.load
+  def changed(path):
+   value=load(path)
+   if path=='verification/rust-quality-followup-2026-12-22/review.json':value['status']='pass'
+   if path=='verification/rust-quality-followup-2026-12-22/retained-runtime/result.json':value['wasmSha256']='0'*64
+   return value
+  with patch.object(package,'load',side_effect=changed):
+   with self.assertRaisesRegex(ValueError,'runtime evidence incomplete'):package.package()
+ def test_performance_must_identify_the_reviewed_runtime(self):
+  load=package.load
+  def changed(path):
+   value=load(path)
+   if path=='verification/rust-quality-followup-2026-12-22/browser-performance.json':value['after']['runtimeWasmIdentities']=['0'*64]
+   return value
+  with patch.object(package,'load',side_effect=changed):
+   with self.assertRaisesRegex(ValueError,'Dataset performance build differs'):package.package()
+ def test_an_empty_lifecycle_result_is_not_operation_validation(self):
+  load=package.load
+  def changed(path):
+   value=load(path)
+   if path=='verification/rust-quality-followup-2026-12-22/review.json':value['status']='pass'
+   if path=='verification/rust-quality-followup-2026-12-22/retained-runtime/result.json':value['lifecycle']={}
+   return value
+  with patch.object(package,'load',side_effect=changed):
+   with self.assertRaisesRegex(ValueError,'runtime evidence incomplete'):package.package()
+
 if __name__=='__main__':unittest.main()

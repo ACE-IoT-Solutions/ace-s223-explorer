@@ -1,6 +1,7 @@
 //! Explicit source threshold channels change only the APAR rules that consume them.
 use super::tests::{instance, parameters, series, values};
 use super::*;
+use crate::Sample;
 fn fixture() -> (AparInstance, Vec<PointSeries>, AparParameters) {
     let mut instance = instance();
     instance.parameter_bindings = BTreeMap::from([

@@ -1,6 +1,10 @@
 //! Native property-bound operator display.
-use super::*;
+use super::{
+    operator_spatial, operator_svg, operator_values, OperatorOptions, OperatorOutput,
+    OperatorSeries, Scene,
+};
 /// Render property values on the native Scene while preserving exact property identity.
+#[must_use]
 pub fn render_operator(
     scene: &Scene,
     series: &[OperatorSeries],
@@ -9,6 +13,7 @@ pub fn render_operator(
     render_operator_with_faults(scene, series, options, &[])
 }
 /// Render known physical fault provenance independently of analytics detection.
+#[must_use]
 pub fn render_operator_with_faults(
     scene: &Scene,
     series: &[OperatorSeries],
@@ -32,9 +37,9 @@ pub fn render_operator_with_faults(
         spatial_svg,
         spatial_width,
         spatial_height,
-        svg,
         width,
         height,
+        svg,
         readings,
         diagnostics,
     }

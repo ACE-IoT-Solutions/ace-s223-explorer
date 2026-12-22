@@ -68,6 +68,7 @@ jobs:
           node scripts/check-fourth-closed-loop-wasm.mjs
           cargo build --release --locked -p s223-cli
           node scripts/check-economizer-wasm.mjs
+          node scripts/check-retained-datasets.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -112,6 +113,7 @@ jobs:
             verification/followups/apar-physical-wasm
             target/economizer-simulation
             target/current-runtime-artifacts
+            target/retained-datasets
             web/test-results
   independent-constraints:
     runs-on: ubuntu-latest

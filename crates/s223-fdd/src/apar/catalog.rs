@@ -1,4 +1,4 @@
-use super::*;
+use super::{expressions, Deserialize, Serialize, Signal, TS};
 /// Auditable APAR rule definition, separate from a graph match or evaluation.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]
@@ -15,6 +15,7 @@ pub struct AparDefinition {
     pub source: String,
 }
 /// All28 recognized rules; source pins are in ontology/fdd/sources.json.
+#[must_use]
 pub fn apar_catalog() -> Vec<AparDefinition> {
     let formulas = [
         "Tsa < Tma + deltaTsf - epsilonT",

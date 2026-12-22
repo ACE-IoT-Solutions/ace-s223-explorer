@@ -20,7 +20,7 @@ fn numeric_value_equality_does_not_collapse_distinct_rdf_terms() {
         (RdfFormat::TriG, graph.to_trig().unwrap()),
         (
             RdfFormat::JsonLd {
-                profile: Default::default(),
+                profile: oxigraph::io::JsonLdProfileSet::default(),
             },
             graph.to_jsonld().unwrap(),
         ),

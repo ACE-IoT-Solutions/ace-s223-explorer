@@ -168,9 +168,7 @@ pub(super) fn scopes(graph: &Graph, document: &ProjectDocument) -> ProjectDocume
             .filter(|(parent, item)| parent.as_str() != child && item.systems.contains(child))
             .map(|(parent, _)| parent.clone())
             .collect();
-        let candidates = if !explicit.is_empty() {
-            explicit
-        } else {
+        let candidates = if explicit.is_empty() {
             membership
                 .iter()
                 .filter(|(parent, item)| {
@@ -180,6 +178,8 @@ pub(super) fn scopes(graph: &Graph, document: &ProjectDocument) -> ProjectDocume
                 })
                 .map(|(parent, _)| parent.clone())
                 .collect()
+        } else {
+            explicit
         };
         let candidates: Vec<_> = candidates.into_iter().collect();
         let mut sorted = candidates;

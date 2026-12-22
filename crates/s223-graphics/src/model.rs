@@ -1,5 +1,5 @@
 //! Renderer-neutral, RDF-derived generated diagram records.
-use super::*;
+use super::{Deserialize, Diagnostic, Serialize, SystemFrame, TS};
 
 /// Scene coordinate used by symbols and route vertices.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
@@ -52,11 +52,11 @@ pub struct Line {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional = nullable)]
     pub medium_iri: Option<String>,
-    /// Exact source ConnectionPoint resource from the RDF connection.
+    /// Exact source `ConnectionPoint` resource from the RDF connection.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional = nullable)]
     pub from_connection_point_id: Option<String>,
-    /// Exact target ConnectionPoint resource from the RDF connection.
+    /// Exact target `ConnectionPoint` resource from the RDF connection.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional = nullable)]
     pub to_connection_point_id: Option<String>,

@@ -1,5 +1,5 @@
 //! Native telemetry and operator display contracts.
-use super::*;
+use super::{Deserialize, Diagnostic, Serialize, TS};
 /// Timestamped scalar used by the renderer, independent of the FDD crate.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]

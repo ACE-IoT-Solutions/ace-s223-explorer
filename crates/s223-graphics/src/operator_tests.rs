@@ -1,6 +1,10 @@
 use super::*;
 mod tests {
     use super::*;
+    use crate::{
+        svg, to_svg, AlarmAnnotation, FrameKind, Line, OperatorSample, Point, PointBinding, Symbol,
+        SystemFrame,
+    };
     fn fixture(bindings: Vec<PointBinding>) -> Scene {
         Scene {
             groups: vec![],
@@ -40,7 +44,7 @@ mod tests {
         OperatorSeries {
             property_id: id.into(),
             unit_iri: unit.into(),
-            samples: vec![OperatorSample { value, timestamp }],
+            samples: vec![OperatorSample { timestamp, value }],
         }
     }
     #[test]
@@ -138,7 +142,7 @@ mod tests {
     }
     #[test]
     fn only_fault_state_colors_matching_handler_and_values_stack() {
-        let mut scene = fixture(vec![
+        let scene = fixture(vec![
             binding("urn:a", "One", "http://qudt.org/vocab/unit/UNITLESS"),
             binding("urn:b", "Two", "http://qudt.org/vocab/unit/UNITLESS"),
         ]);

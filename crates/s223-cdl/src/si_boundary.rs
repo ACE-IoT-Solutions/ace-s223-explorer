@@ -1,5 +1,8 @@
 //! Shared CXF/execution/Modelica affine adapters at public SI temperature ports.
-use super::*;
+use super::{
+    diagnostic, Assignment, ClassId, Connection, Diagnostic, Document, Endpoint, Instance, Meta,
+    Value, TS,
+};
 use s223_model::ControlValue;
 const K: &str = "http://qudt.org/vocab/unit/K";
 fn conversion(kind: &str, unit: &str) -> Result<Option<s223_model::qudt::UnitConversion>, String> {
@@ -17,7 +20,7 @@ fn conversion(kind: &str, unit: &str) -> Result<Option<s223_model::qudt::UnitCon
     }
     let mut c = s223_model::qudt::conversion(&unit, K)?;
     if delta {
-        c.offset = 0.
+        c.offset = 0.;
     }
     Ok(Some(c))
 }

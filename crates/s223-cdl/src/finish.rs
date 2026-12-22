@@ -1,4 +1,4 @@
-use super::*;
+use super::{diagnostic, ControlArtifacts, Diagnostic, Document, Endpoint, PropertyBinding, TS};
 pub(super) fn artifacts(
     mut document: Document,
     bindings_out: Vec<PropertyBinding>,
@@ -8,10 +8,10 @@ pub(super) fn artifacts(
     // CXF/RDF connection statements are unordered. Match the published reader's
     // endpoint ordering so round trips retain identical typed graphs; parameter/array element order is never changed.
     let endpoint = |e: &Endpoint| {
-        e.instance
-            .as_ref()
-            .map(|i| format!("instance.{i}.{}", e.connector))
-            .unwrap_or_else(|| e.connector.clone())
+        e.instance.as_ref().map_or_else(
+            || e.connector.clone(),
+            |i| format!("instance.{i}.{}", e.connector),
+        )
     };
     for class in document.library.classes.values_mut() {
         if let Some(body) = &mut class.body {

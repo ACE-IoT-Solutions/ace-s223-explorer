@@ -136,13 +136,14 @@ fn export(output: &Path) -> Result<(), String> {
             .iter()
             .find(|r| r.template == template.id)
             .filter(|r| !r.modes.is_empty())
-            .map(|r| r.modes.iter().map(|m| Some(m.value.clone())).collect())
-            .unwrap_or_else(|| vec![None]);
+            .map_or_else(
+                || vec![None],
+                |r| r.modes.iter().map(|m| Some(m.value.clone())).collect(),
+            );
         for mode in modes {
             let slug = mode
                 .as_ref()
-                .map(|m| format!("{}-{m}", template.id))
-                .unwrap_or_else(|| template.id.clone());
+                .map_or_else(|| template.id.clone(), |m| format!("{}-{m}", template.id));
             let operation = create(&template.id, &format!("equipment-{slug}"), mode);
             let fresh = invoke(seed()?, EditorOperation::New)?.document;
             let result = apply(fresh, operation.clone());
@@ -193,10 +194,10 @@ fn export(output: &Path) -> Result<(), String> {
             recipe.modes.iter().map(|m| Some(m.value.clone())).collect()
         };
         for mode in modes {
-            let slug = mode
-                .as_ref()
-                .map(|m| format!("preset-{}-{m}", preset.id))
-                .unwrap_or_else(|| format!("preset-{}", preset.id));
+            let slug = mode.as_ref().map_or_else(
+                || format!("preset-{}", preset.id),
+                |m| format!("preset-{}-{m}", preset.id),
+            );
             let operation = EditorOperation::Preset {
                 class: preset.class_iri.clone(),
                 point: None,
@@ -221,10 +222,10 @@ fn export(output: &Path) -> Result<(), String> {
 }
 fn main() {
     let mut args = std::env::args_os().skip(1);
-    let output = args
-        .next()
-        .map(PathBuf::from)
-        .unwrap_or_else(|| PathBuf::from("verification/a20-catalog-native-recipes"));
+    let output = args.next().map_or_else(
+        || PathBuf::from("verification/a20-catalog-native-recipes"),
+        PathBuf::from,
+    );
     if args.next().is_some() {
         eprintln!("usage: export-authoring-recipes [output-directory]");
         std::process::exit(2);

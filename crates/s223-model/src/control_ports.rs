@@ -64,7 +64,9 @@ pub fn resolved_control_port(
         }
         vec![]
     };
-    if !indices.is_empty() {
+    if indices.is_empty() {
+        spec.dimensions = shape.iter().map(usize::to_string).collect();
+    } else {
         if indices.len() != shape.len()
             || indices.iter().zip(&shape).any(|(index, size)| index > size)
         {
@@ -73,8 +75,6 @@ pub fn resolved_control_port(
             ));
         }
         spec.dimensions.clear();
-    } else {
-        spec.dimensions = shape.iter().map(usize::to_string).collect();
     }
     spec.name = if indices.is_empty() {
         base.into()

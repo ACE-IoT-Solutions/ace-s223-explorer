@@ -1,4 +1,4 @@
-use super::*;
+use super::{DataType, Error};
 pub(super) fn attributes(
     units: &cdl_model::Units,
     label: &str,

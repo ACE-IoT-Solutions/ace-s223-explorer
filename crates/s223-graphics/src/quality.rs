@@ -1,5 +1,5 @@
 //! Whole-drawing geometry costs. Real CP aliases define shared trunks; proximity never does.
-use super::*;
+use super::{Diagnostic, Point, Scene, Severity};
 use std::collections::BTreeSet;
 
 pub(super) fn alias(scene: &Scene, cp: &str) -> String {

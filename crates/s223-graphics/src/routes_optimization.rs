@@ -1,5 +1,5 @@
 use super::routes::{contains, frame_rect, obstacles, point, terminal};
-use super::*;
+use super::{Point, Scene};
 use pid_model::editor::routing::{self, RouteRequest, Track};
 
 pub(super) fn apply(scene: &mut Scene) {

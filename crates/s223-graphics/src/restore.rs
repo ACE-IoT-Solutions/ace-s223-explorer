@@ -1,5 +1,5 @@
 //! Typed source-identity restoration; geometry never passes through JSON values.
-use super::*;
+use super::Scene;
 pub(super) fn apply(scene: &mut Scene, projection: &pid_model::GraphProjection) {
     let mut values = Vec::new();
     for symbol in &mut scene.symbols {
@@ -52,6 +52,7 @@ pub(super) fn apply(scene: &mut Scene, projection: &pid_model::GraphProjection) 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::layout_pipeline;
     #[test]
     fn typed_restoration_matches_full_json_restoration_for_real_nested_scenes() {
         for source in [

@@ -1,5 +1,8 @@
 //! Equipment-oriented operator display, independent of the engineering P&ID.
-use super::*;
+use super::{
+    escape_svg, operator_equipment, operator_values, Diagnostic, FrameKind, OperatorOptions,
+    OperatorReading, Scene,
+};
 use pid_model::editor::routing::{self, Rect, RouteRequest, Terminal, Track};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -54,7 +57,7 @@ fn text(out: &mut String, x: f64, y: f64, value: &str, class: &str) {
     out.push_str(&format!(
         "<text x=\"{x}\" y=\"{y}\" class=\"{class}\">{}</text>",
         escape_svg(value)
-    ))
+    ));
 }
 fn owner<'a>(cards: &'a [Card], source: &str) -> Option<&'a Card> {
     cards.iter().find(|c| c.members.contains(source))

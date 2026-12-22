@@ -1,5 +1,5 @@
 //! Generated-diagram routing, independent of editor state and card dimensions.
-use super::*;
+use super::{origin, Point, Scene, Symbol, SystemFrame};
 use pid_model::editor::routing::{self, Rect, RouteRequest, Terminal, Track};
 use std::collections::BTreeSet;
 pub(super) fn point(p: &Point) -> pid_model::Point {

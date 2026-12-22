@@ -1,5 +1,8 @@
 //! Compare independently generated, fully routed candidate drawings.
-use super::*;
+use super::{
+    d, generate_scene, layout, measurement, origin, ports, quality, routes, Diagnostic, Graph,
+    ProjectDocument, Scene,
+};
 use std::collections::BTreeSet;
 
 pub(super) fn origin_with_leaders(scene: &Scene, leaders: &[measurement::Leader]) -> (f64, f64) {
@@ -18,7 +21,9 @@ pub(super) fn generate(
     let application = graph
         .application_union()
         .map_err(|e| vec![d("GraphicsLayoutInput", e.to_string(), vec![])])?;
-    application.memoize_queries();
+    application
+        .memoize_queries()
+        .map_err(|e| vec![d("GraphicsQueryCache", e.to_string(), vec![])])?;
     let graph = &application;
     let mut best: Option<(quality::Metrics, Scene)> = None;
     let mut seen = BTreeSet::new();

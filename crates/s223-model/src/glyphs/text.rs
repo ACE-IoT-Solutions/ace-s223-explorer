@@ -1,5 +1,6 @@
 //! Conservative SVG text fitting for the portal body and heading fonts.
 /// Escape arbitrary text before inserting it into SVG markup.
+#[must_use]
 pub fn escape(value: &str) -> String {
     value
         .replace('&', "&amp;")
@@ -10,6 +11,7 @@ pub fn escape(value: &str) -> String {
 }
 /// Conservative estimated width in pixels for Montserrat/Source Sans fallbacks.
 /// Wide Unicode characters receive a full em; this is deliberately not char-count fitting.
+#[must_use]
 pub fn text_width(value: &str, pixels: f64) -> f64 {
     value.chars().map(|c| match c {
         'W'|'M'|'@'|'%' => 1.05,
@@ -22,6 +24,7 @@ pub fn text_width(value: &str, pixels: f64) -> f64 {
     } * pixels).sum()
 }
 /// Fit plain text into a fixed pixel width; escaping remains a separate operation.
+#[must_use]
 pub fn fit_text(value: &str, pixels: f64, width: f64) -> String {
     if text_width(value, pixels) <= width {
         return value.to_owned();

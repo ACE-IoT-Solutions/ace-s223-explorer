@@ -99,13 +99,19 @@ fn pressure_controller_reverses_action_with_a_real_slew_limit() {
     assert!(value(&r, 4799, "fan-speed-command") > 0.85);
     assert!(value(&r, 9599, "fan-speed-command") < 0.21);
     for pair in r.samples.windows(2) {
-        let a = match pair[0].values[&r.projection.source_iri("fan-speed-command")] {
-            ControlValue::Real(v) => v,
-            _ => panic!(),
+        let a = if let ControlValue::Real(v) =
+            pair[0].values[&r.projection.source_iri("fan-speed-command")]
+        {
+            v
+        } else {
+            panic!()
         };
-        let b = match pair[1].values[&r.projection.source_iri("fan-speed-command")] {
-            ControlValue::Real(v) => v,
-            _ => panic!(),
+        let b = if let ControlValue::Real(v) =
+            pair[1].values[&r.projection.source_iri("fan-speed-command")]
+        {
+            v
+        } else {
+            panic!()
         };
         assert!((b - a).abs() <= 0.0500001);
     }

@@ -1,5 +1,5 @@
 //! Model-valued Constant outputs: one authored value, reusable by every consumer.
-use super::*;
+use super::{diagnostic, Diagnostic, ProjectDocument};
 pub(super) fn assignments(
     project: &ProjectDocument,
     function: &pid_model::FunctionBlock,

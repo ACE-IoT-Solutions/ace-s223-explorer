@@ -318,7 +318,7 @@ fn generate_mode(
         children.push(Instance::new(&instance_name, app_id.clone()));
         for (port, input) in [("u_s", true), ("u_m", true), ("y", false)] {
             let endpoint = Endpoint::child(&instance_name, port);
-            let boundary = Endpoint::boundary(format!("{}_{}", instance_name, port));
+            let boundary = Endpoint::boundary(format!("{instance_name}_{port}"));
             wires.push(Connection {
                 a: if input {
                     boundary.clone()

@@ -1,4 +1,7 @@
-use super::*;
+use super::{
+    equipment_catalog, Connection, ConnectionPoint, Equipment, FunctionBlock, Medium, Property,
+    Sensor, System, S223_NS, TS,
+};
 use s223_rdf::{Graph, QueryResults, RdfError, RdfTerm};
 
 /// Typed snapshot of supported semantic resources read from an RDF graph.
@@ -6,7 +9,7 @@ use s223_rdf::{Graph, QueryResults, RdfError, RdfTerm};
 pub struct ModelView {
     /// Supported equipment and their graph-defined ports/media.
     pub equipment: Vec<Equipment>,
-    /// Junction and DomainSpace nodes, which are Connectables but are not Equipment.
+    /// Junction and `DomainSpace` nodes, which are Connectables but are not Equipment.
     pub other_connectables: Vec<ConnectableView>,
     /// Physical connections and endpoint resource IRIs.
     pub connections: Vec<Connection>,
@@ -24,7 +27,7 @@ pub struct ModelView {
 pub struct ConnectableView {
     /// Resource IRI.
     pub id: String,
-    /// Official class IRI, such as Junction or DomainSpace.
+    /// Official class IRI, such as Junction or `DomainSpace`.
     pub class_iri: String,
     /// Human-readable label.
     pub name: Option<String>,

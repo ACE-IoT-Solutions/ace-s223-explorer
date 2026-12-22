@@ -1,4 +1,4 @@
-use super::*;
+use super::{diagnostic, BlockClass, Connector, Diagnostic, TS};
 pub(super) fn connector(
     function: &pid_model::FunctionBlock,
     class: &BlockClass,

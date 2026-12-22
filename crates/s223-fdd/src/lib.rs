@@ -98,6 +98,7 @@ pub struct Evaluation {
     pub diagnostics: Vec<Diagnostic>,
 }
 /// Evaluate rules over matched series; timestamps outside the trailing window are ignored.
+#[must_use]
 pub fn evaluate(rules: &[Rule], series: &[PointSeries]) -> Evaluation {
     let mut results = Vec::new();
     let mut diagnostics = Vec::new();
@@ -112,7 +113,9 @@ pub fn evaluate(rules: &[Rule], series: &[PointSeries]) -> Evaluation {
             continue;
         };
         let converted;
-        let input = if input.unit_iri != rule.unit_iri {
+        let input = if input.unit_iri == rule.unit_iri {
+            input
+        } else {
             let conversion = s223_model::qudt::conversion(&input.unit_iri, &rule.unit_iri);
             match conversion {
                 Ok(conversion) => {
@@ -166,8 +169,6 @@ pub fn evaluate(rules: &[Rule], series: &[PointSeries]) -> Evaluation {
                     continue;
                 }
             }
-        } else {
-            input
         };
         if rule.window_seconds <= 0 || rule.minimum_samples == 0 || !rule.threshold.is_finite() {
             diagnostics.push(diag(
@@ -392,7 +393,7 @@ pub fn generate(
 }
 fn bind_supply_point(graph: &s223_rdf::Graph) -> Result<RuleSet, Vec<Diagnostic>> {
     let query = format!(
-        r#"PREFIX s223:<{ns}> PREFIX qudt:<http://qudt.org/schema/qudt/>
+        r"PREFIX s223:<{ns}> PREFIX qudt:<http://qudt.org/schema/qudt/>
 SELECT DISTINCT ?property ?unit WHERE {{
  ?sensor s223:observes ?property; s223:hasObservationLocation ?location .
  ?property qudt:hasQuantityKind <http://qudt.org/vocab/quantitykind/Temperature>;
@@ -406,7 +407,7 @@ SELECT DISTINCT ?property ?unit WHERE {{
  ?location (s223:mapsTo|^s223:mapsTo)* ?classified . ?classified s223:hasRole s223:Role-Supply .
  {{ ?handler a s223:AirHandlingUnit; s223:contains+ ?coil, ?fan }} UNION
  {{ ?handler a s223:System; s223:hasMember+ ?coil, ?fan . FILTER NOT EXISTS {{ ?handler <{app}projectRoot> true }} }}
-}} ORDER BY ?property"#,
+}} ORDER BY ?property",
         ns = s223_rdf::S223_NS,
         app = pid_model::APP_NS
     );

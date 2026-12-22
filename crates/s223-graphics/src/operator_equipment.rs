@@ -1,5 +1,5 @@
 //! Equipment-local operator rows and evidence-based fan state.
-use super::*;
+use super::{escape_svg, OperatorReading, Scene};
 use std::collections::{BTreeMap, BTreeSet};
 pub(super) fn rows<'a>(
     scene: &Scene,

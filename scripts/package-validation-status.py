@@ -5,6 +5,9 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 DEST=ROOT/'web/public/validation'
 SOURCES={
+ 'dataset-performance.json':'verification/rust-quality-followup-2026-12-22/browser-performance.json',
+ 'rust-quality.json':'verification/rust-quality-followup-2026-12-22/review.json',
+ 'retained-runtime.json':'verification/rust-quality-followup-2026-12-22/retained-runtime/result.json',
  'communications-rust.json':'verification/communications-rust-review-2026-12-21/review.json',
  'pedagogy.json':'verification/pedagogy-review-2026-12-20/acceptance.json',
  'thermal-coupling.json':'verification/thermal-coupling-2026-12-15/result.json',
@@ -85,6 +88,27 @@ def package():
  if timings['after']['runtimeWasmIdentities']!=[followup['wasmSha256']]:raise ValueError('Timing and communications builds differ')
  status['communicationsRust']={key:followup[key] for key in ['status','capturedOn','browser','nativeTests','frontendTests','openItems']}
  status['browserPerformance']={'capturedOn':timings['capturedOn'],'after':{key:timings['after'][key] for key in ['hmiMs','completedSimulationMs','renameHmiMs']}}
+ quality=data['rust-quality.json'];retained=data['retained-runtime.json']
+ if quality['scope']!='worker-dataset-lifecycle-and-rdf-boundaries' or quality['humanLearningValidated'] or quality['independentPhysicalValidation'] or quality['publishedVerification'] or quality['planComplete']:raise ValueError('Rust quality follow-up scope requires review')
+ if quality['status'] not in ['pending','pass'] or quality['workerProtocolRevision']!=9 or not quality['rdfPedanticClean'] or quality['remainingHandwrittenWarnings']<1:raise ValueError('Rust quality acceptance scope changed')
+ if quality['status']=='pass':
+  if retained['status']!='pass' or retained['wasmSha256']!=quality['wasmSha256'] or retained['independentPhysicalValidation'] or retained['publishedVerification'] or set(retained['lifecycle'])!={'boundedCapacity','explicitRelease','staleHandleRejected','foreignSessionRejected','malformedCallRejected','invalidRdfDiagnosticContractPreserved'} or not all(retained['lifecycle'].values()):raise ValueError('Retained dataset runtime evidence incomplete')
+  if {row.get('operation') for row in retained['checks']}!={'generate_workspace_layer','workspace_manifests','inspect_guideline36','simulate_from_graph','native-physical-and-series'} or any(not row.get('completeStatelessResultEqual',row.get('completePhysicalAndSeriesEqual',False)) for row in retained['checks']):raise ValueError('Retained dataset operation coverage incomplete')
+  for row in quality['browser'].values():
+   report_path=(ROOT/row['report']).resolve()
+   if not report_path.is_relative_to(ROOT/'verification/rust-quality-followup-2026-12-22'):raise ValueError('Retained dataset browser report outside reviewed evidence')
+   raw=report_path.read_bytes();stats=json.loads(raw)['stats']
+   if row['status']!='pass' or row['failed'] or row['passed']<1 or hashlib.sha256(raw).hexdigest()!=row['reportSha256'] or stats['unexpected'] or stats['flaky'] or stats['expected']!=row['passed'] or stats['skipped']!=row['skipped']:raise ValueError('Retained dataset captured browser report differs')
+  if quality['browser']['productionBasePath']['basePath']!='/ace-s223-explorer/':raise ValueError('Retained dataset production path unchecked')
+ dataset_perf=data['dataset-performance.json']
+ if dataset_perf['scope']!='local-whole-production-build-comparison' or dataset_perf['independentPhysicalValidation'] or dataset_perf['publishedVerification']:raise ValueError('Dataset performance scope requires review')
+ for phase in ['before','after']:
+  if len(dataset_perf['runs'][phase])!=3 or dataset_perf[phase]['pageErrors'] or len(dataset_perf[phase]['runtimeWasmIdentities'])!=1:raise ValueError('Dataset performance capture incomplete')
+  for key in ['hmiMs','completedSimulationMs','renameHmiMs']:
+   if not math.isfinite(dataset_perf[phase][key]) or dataset_perf[phase][key]<=0:raise ValueError('Dataset performance timing invalid')
+ if dataset_perf['after']['runtimeWasmIdentities']!=[quality['wasmSha256']]:raise ValueError('Dataset performance build differs from reviewed runtime')
+ status['rustQuality']={key:quality[key] for key in ['status','capturedOn','workerProtocolRevision','nativeTests','frontendTests','rdfPedanticClean','remainingHandwrittenWarnings','browser','openItems']}
+ status['rustQuality']['performance']={key:dataset_perf[key] for key in ['capturedOn','before','after','interpretation']}
  output={key:(ROOT/source).read_bytes() for key,source in SOURCES.items()};output['status.json']=encode(status)
  manifest={'scope':'Selected captured summary receipts, not a new validation run or certification of the currently served module. Original full captures remain in the repository.','files':[{'path':name,'source':SOURCES.get(name,'data/validation-review.json + captured receipts'),'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)} for name,raw in sorted(output.items())]}
  output['manifest.json']=encode(manifest)

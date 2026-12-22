@@ -1,4 +1,4 @@
-use super::*;
+use super::{Deserialize, Diagnostic, Serialize, State, TS};
 /// Canonical APAR input channel; command signals are normalized fractions.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]

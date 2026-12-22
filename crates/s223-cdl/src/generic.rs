@@ -1,4 +1,8 @@
-use super::*;
+use super::{
+    diagnostic, graph_asks, Assignment, BlockClass, BlockKind, Connection, ControlArtifacts,
+    DataType, Diagnostic, Direction, Document, Endpoint, Instance, Meta, ProjectDocument,
+    PropertyBinding, TS,
+};
 use std::collections::{BTreeMap, BTreeSet};
 pub(super) fn generate(
     graph: &s223_rdf::Graph,
@@ -102,7 +106,7 @@ pub(super) fn generate(
                 DataType::Boolean => p
                     .enumeration_kind
                     .as_deref()
-                    .is_some_and(|k| s223_model::is_boolean_enumeration_kind(k)),
+                    .is_some_and(s223_model::is_boolean_enumeration_kind),
                 DataType::Real | DataType::Integer => p.enumeration_kind.is_none(),
                 _ => false,
             };
@@ -124,17 +128,16 @@ pub(super) fn generate(
                     vec![f.id.clone(), p.id.clone()],
                 )]);
             }
-            if output {
-                if produced
+            if output
+                && produced
                     .insert(p.id.clone(), (f.id.clone(), port.name.clone()))
                     .is_some()
-                {
-                    return Err(vec![diagnostic(
-                        "MultipleControlProducers",
-                        "A Property must have one producing Function output",
-                        vec![p.id.clone()],
-                    )]);
-                }
+            {
+                return Err(vec![diagnostic(
+                    "MultipleControlProducers",
+                    "A Property must have one producing Function output",
+                    vec![p.id.clone()],
+                )]);
             }
         }
         children.push(child);

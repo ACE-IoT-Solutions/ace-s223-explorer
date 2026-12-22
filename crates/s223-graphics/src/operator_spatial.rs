@@ -1,5 +1,5 @@
 //! Native live callouts: bounded labels, separate values, and reserved text space.
-use super::*;
+use super::{escape_svg, OperatorReading, Point, Scene};
 use pid_model::editor::routing::Rect;
 use std::collections::BTreeMap;
 fn overlap(a: &Rect, b: &Rect) -> bool {
@@ -48,7 +48,7 @@ fn visible(scene: &Scene, readings: &[OperatorReading]) -> BTreeMap<String, Vec<
     }
     let mut rows = BTreeMap::<String, Vec<OperatorReading>>::new();
     for r in unique.into_values() {
-        rows.entry(r.symbol_id.clone()).or_default().push(r)
+        rows.entry(r.symbol_id.clone()).or_default().push(r);
     }
     rows
 }
@@ -56,7 +56,7 @@ fn place(anchor: &Rect, width: f64, height: f64, obstacles: &[Rect]) -> Rect {
     let cx = anchor.x + anchor.width / 2.;
     let cy = anchor.y + anchor.height / 2.;
     for ring in 0..48 {
-        let gap = 20. + ring as f64 * 20.;
+        let gap = 20. + f64::from(ring) * 20.;
         let candidates = [
             block(
                 anchor.x + anchor.width + gap,
@@ -122,20 +122,20 @@ fn template(scene: &Scene) -> (String, Vec<Rect>) {
             block(frame.x + frame.width, frame.y, 1., frame.height),
             block(frame.x, frame.y + frame.height, frame.width, 1.),
         ] {
-            obstacles.push(edge)
+            obstacles.push(edge);
         }
         for anchor in &frame.boundary_anchors {
             for path in &anchor.member_paths {
-                reserve(path, &mut obstacles)
+                reserve(path, &mut obstacles);
             }
         }
     }
     for line in &scene.lines {
-        reserve(&line.path, &mut obstacles)
+        reserve(&line.path, &mut obstacles);
     }
     let (leaders, _) = super::measurement::leaders(scene);
     for leader in &leaders {
-        reserve(&leader.points, &mut obstacles)
+        reserve(&leader.points, &mut obstacles);
     }
     TEMPLATE.with(|cache| *cache.borrow_mut() = Some((key, svg.clone(), obstacles.clone())));
     (svg, obstacles)
@@ -225,7 +225,7 @@ pub(super) fn render(scene: &Scene, readings: &[OperatorReading]) -> (String, f6
                     yy,
                     &r.quality.replace('-', " "),
                     "spatial-callout-quality",
-                )
+                );
             }
             annotations.push_str("</g>");
             y += h;
@@ -247,7 +247,7 @@ fn text(out: &mut String, x: f64, y: f64, value: &str, class: &str) {
     out.push_str(&format!(
         "<text x=\"{x}\" y=\"{y}\" class=\"{class}\">{}</text>",
         escape_svg(value)
-    ))
+    ));
 }
 fn row_height(scene: &Scene, r: &OperatorReading, width: f64) -> f64 {
     16. + super::operator_text::wrap(&r.label, width - 24., 12.).len() as f64 * 16.
@@ -261,7 +261,7 @@ fn reserve(points: &[Point], obstacles: &mut Vec<Rect>) {
             p[0].y.min(p[1].y) - 3.,
             (p[0].x - p[1].x).abs() + 6.,
             (p[0].y - p[1].y).abs() + 6.,
-        ))
+        ));
     }
 }
 

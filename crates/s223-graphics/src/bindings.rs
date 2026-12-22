@@ -1,5 +1,7 @@
 //! RDF property and actual Sensor-observation bindings; geometry-independent.
-use super::*;
+use super::{
+    d, iri, Diagnostic, Graph, PointBinding, ProjectDocument, QueryResults, Symbol, SystemFrame, TS,
+};
 pub(super) fn generate(
     graph: &Graph,
     project: &ProjectDocument,
@@ -133,13 +135,14 @@ pub(super) fn generate(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::generate_graph;
     #[test]
     fn generated_implementation_property_stays_in_rdf_without_becoming_an_operator_reading() {
         let graph = Graph::new().unwrap();
-        graph.load_trig(r#"@prefix s:<http://data.ashrae.org/standard223#>. @prefix q:<http://qudt.org/schema/qudt/>.
+        graph.load_trig(r"@prefix s:<http://data.ashrae.org/standard223#>. @prefix q:<http://qudt.org/schema/qudt/>.
    <urn:fan> a s:Fan; s:hasProperty <urn:bridge>.
    <urn:bridge> a s:QuantifiableProperty; q:hasQuantityKind <http://qudt.org/vocab/quantitykind/Temperature>; q:hasUnit <http://qudt.org/vocab/unit/K>; s:hasValue 286.15 .
-  "#).unwrap();
+  ").unwrap();
         // Use the actual application namespace rather than a source-identity/name convention.
         graph
             .load_trig(&format!(

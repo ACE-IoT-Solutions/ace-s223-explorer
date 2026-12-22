@@ -1,3 +1,4 @@
+import {RetainedDatasets,usesRetainedDataset} from './retained-datasets';
 import {afterEditorIdle,whenEditorIdle} from './editor-activity';
 import type { CompileResult, Diagnostic, EngineCapabilities, MigrationResult, EquipmentTemplate, ControlImplementation, ImportResult } from '../types/project';
 import type { GeneratedArtifacts, SimulationEnvelope, SimulationRequest, Evaluation, PointSeries, Rule } from '../types/artifacts';
@@ -13,10 +14,12 @@ function createChannel(timeoutMs: number) {
   let worker: Worker | null = null;
   let sequence = 0;
   const pending = new Map<number, Pending>();
+  const datasets=new RetainedDatasets(rawInvoke);
   function stop(message: string) {
     worker?.terminate(); worker = null;
     for (const request of pending.values()) { clearTimeout(request.timer); request.reject(new Error(message)); }
     pending.clear();
+    datasets.reset();
   }
   function engine() {
     if (worker) return worker;
@@ -33,17 +36,20 @@ function createChannel(timeoutMs: number) {
     worker.onerror = (event) => stop(event.message || 'Model compiler failed to load');
     return worker;
   }
-  function invoke<T>(operation: Operation, args: string[] = [],progress?:(value:unknown)=>void): Promise<T> {
+  function rawInvoke<T>(operation: Operation, args: string[] = [],progress?:(value:unknown)=>void,retainedDataset=false): Promise<T> {
     return new Promise((resolve, reject) => {
       const active = engine(); const id = ++sequence;
       const timer = setTimeout(() => stop('Model operation timed out'), timeoutMs);
       pending.set(id, { resolve: value => resolve(value as T), reject, timer, progress });
-      active.postMessage({ id, operation, args, identity: expectedEngineIdentity });
+      active.postMessage({ id, operation, args, identity: expectedEngineIdentity, ...(retainedDataset?{retainedDataset:true}:{}) });
     });
+  }
+  function invoke<T>(operation:Operation,args:string[]=[],progress?:(value:unknown)=>void):Promise<T>{
+    return usesRetainedDataset(operation)?datasets.invoke<T>(operation,args,progress):rawInvoke<T>(operation,args,progress);
   }
   // A completed solver keeps its immutable module/model caches. Active work
   // still needs termination because a synchronous WASM call cannot be aborted.
-  function cancel(message: string) { if (pending.size) stop(message); }
+  function cancel(message: string) { if (pending.size||datasets.busy) stop(message); }
   return { invoke, stop, cancel };
 }
 

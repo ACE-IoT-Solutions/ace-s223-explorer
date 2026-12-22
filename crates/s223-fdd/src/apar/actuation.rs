@@ -1,4 +1,4 @@
-use super::*;
+use super::{BTreeSet, Diagnostic};
 use s223_rdf::Graph;
 /// Bind actual water-valve commands through directed S223 air/water topology,
 /// independent of any app-local implementation class or sourceProject document.
@@ -30,7 +30,7 @@ pub(super) fn coil_commands(
         commands.extend(super::binding::candidates(
         graph,
         &format!(
-            r#"{{SELECT DISTINCT ?p WHERE {{
+            r"{{SELECT DISTINCT ?p WHERE {{
       BIND(<{coil}> AS ?coil)
       <{handler}> (s223:contains|s223:hasMember)+ ?valve.
       ?coil a s223:{class}; s223:hasConnectionPoint ?coilIn.
@@ -45,7 +45,7 @@ pub(super) fn coil_commands(
       {{ ?valve s223:actuatedByProperty ?p }} UNION
       {{ ?actuator a s223:Actuator; s223:actuates ?valve; s223:hasProperty ?p }}
       ?p a s223:QuantifiableActuatableProperty; qudt:hasQuantityKind <http://qudt.org/vocab/quantitykind/DimensionlessRatio>.
-    }} }}"#
+    }} }}"
         ),
     )?);
     }
@@ -58,7 +58,7 @@ pub(super) fn damper_commands(
     super::binding::candidates(
         graph,
         &format!(
-            r#"{{SELECT DISTINCT ?p WHERE {{
+            r"{{SELECT DISTINCT ?p WHERE {{
       <{handler}> (s223:contains|s223:hasMember)+ ?damper.
       ?damper a s223:Damper; s223:hasConnectionPoint ?port.
       ?port (s223:mapsTo|^s223:mapsTo)* ?classified.
@@ -66,7 +66,7 @@ pub(super) fn damper_commands(
       {{ ?damper s223:actuatedByProperty ?p }} UNION
       {{ ?actuator a s223:Actuator; s223:actuates ?damper; s223:hasProperty ?p }}
       ?p a s223:QuantifiableActuatableProperty; qudt:hasQuantityKind <http://qudt.org/vocab/quantitykind/DimensionlessRatio>.
-    }} }}"#
+    }} }}"
         ),
     )
 }

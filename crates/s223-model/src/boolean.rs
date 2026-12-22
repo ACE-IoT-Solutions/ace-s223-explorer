@@ -11,6 +11,7 @@ fn local(value: &str) -> Option<&str> {
 }
 /// Whether a Property kind can represent a supported Boolean control connector.
 /// Unrelated two-member enumerations are never guessed to mean true and false.
+#[must_use]
 pub fn is_boolean_enumeration_kind(kind: &str) -> bool {
     local(kind).is_some_and(|kind| {
         crate::class_is_a(kind, "EnumerationKind-Binary")
@@ -24,6 +25,7 @@ pub fn is_boolean_enumeration_kind(kind: &str) -> bool {
     })
 }
 /// Interpret a declared enumeration value only with its actual pinned kind membership.
+#[must_use]
 pub fn boolean_enumeration_value(kind: &str, value: &str) -> Option<bool> {
     let (kind, value) = (local(kind)?, local(value)?);
     if !is_boolean_enumeration_kind(kind) || !crate::class_is_a(value, kind) {

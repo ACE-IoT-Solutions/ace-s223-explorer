@@ -79,6 +79,7 @@ pub fn quantity_kind_definition(iri: &str) -> Option<&'static QuantityKind> {
 }
 /// Quantity semantics are commensurate only for identical resources or equal known vectors.
 /// This does not authorize implicit conversion at a CDL connector.
+#[must_use]
 pub fn quantity_kinds_compatible(left: &str, right: &str) -> bool {
     if left == right {
         return true;
@@ -108,6 +109,7 @@ pub fn unit_definition(iri: &str) -> Option<&'static UnitDefinition> {
 }
 
 /// Human-readable unit symbol or pinned label, never a raw IRI tail.
+#[must_use]
 pub fn unit_label(iri: &str) -> Option<&'static str> {
     unit_definition(iri).map(|unit| {
         // QUDT's unitless symbol is 一. In this English UI its pinned label
@@ -180,6 +182,7 @@ pub fn conversion(from_iri: &str, to_iri: &str) -> Result<UnitConversion, String
 }
 
 /// Whether the pinned quantity explicitly represents an interval rather than absolute temperature.
+#[must_use]
 pub fn is_temperature_difference(kind: &str) -> bool {
     crate::control_qudt_iri(kind) == "http://qudt.org/vocab/quantitykind/TemperatureDifference"
 }

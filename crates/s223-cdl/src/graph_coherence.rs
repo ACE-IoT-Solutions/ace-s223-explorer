@@ -1,5 +1,5 @@
 //! Reject contradictory graph facts rather than choosing one value arbitrarily.
-use super::*;
+use super::{diagnostic, graph_asks, Diagnostic, ProjectDocument};
 
 pub(super) fn function(
     graph: &s223_rdf::Graph,
@@ -77,7 +77,7 @@ pub(super) fn binding(
                 graph,
                 &format!("<{pi}> <{predicate}> ?value FILTER(?value != <{expected}>)"),
             );
-        if exists != !expected.is_empty() || exists && !agrees {
+        if exists == expected.is_empty() || exists && !agrees {
             return Err(vec![diagnostic(
                 "UnsupportedFunctionUnits",
                 "Property unit and quantity facts must be unique and match the executable interface",

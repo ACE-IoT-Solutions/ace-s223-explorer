@@ -69,11 +69,11 @@ lineClass: string,
  */
 mediumIri?: string | null,
 /**
- * Exact source ConnectionPoint resource from the RDF connection.
+ * Exact source `ConnectionPoint` resource from the RDF connection.
  */
 fromConnectionPointId?: string | null,
 /**
- * Exact target ConnectionPoint resource from the RDF connection.
+ * Exact target `ConnectionPoint` resource from the RDF connection.
  */
 toConnectionPointId?: string | null,
 /**

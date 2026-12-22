@@ -23,14 +23,16 @@ fn constraints() -> &'static BTreeMap<String, Constraint> {
 }
 /// Whether the pinned Sensor class declares a specific observed quantity or enumeration.
 /// An unrestricted quantifiable Sensor does not identify a quantity-specific repair.
+#[must_use]
 pub fn sensor_has_typed_property_constraint(class: &str) -> bool {
     let class = class.strip_prefix(s223_rdf::S223_NS).unwrap_or(class);
     constraints().get(class).is_some_and(|constraint| {
         !constraint.quantity_kinds.is_empty() || !constraint.enumeration_kinds.is_empty()
     })
 }
-/// Whether the actual Property value class, quantity and EnumerationKind satisfy
+/// Whether the actual Property value class, quantity and `EnumerationKind` satisfy
 /// the pinned Sensor's observes constraints. This does not invent a measurement.
+#[must_use]
 pub fn sensor_property_compatible(
     class: &str,
     quantity_kind: &str,

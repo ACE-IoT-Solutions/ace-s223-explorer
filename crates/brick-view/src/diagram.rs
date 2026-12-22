@@ -1,6 +1,12 @@
-//! Native collapsed/expanded Brick presentation derived only from a BrickArtifact.
-use crate::diagram_layout::*;
-use crate::*;
+//! Native collapsed/expanded Brick presentation derived only from a `BrickArtifact`.
+use crate::diagram_layout::{
+    class_label, cyclic_containers, descendants, diagnostic, entity_map, is_composition, node_dims,
+    placement_ranks,
+};
+use crate::{
+    BrickArtifact, BrickDiagram, BrickDiagramFeed, BrickDiagramNode, BrickPointRow, DiagramPoint,
+    EntityKind, Flow, SelectionProvenance,
+};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// Build a native diagram from a graph-derived Brick artifact and exact expanded IRIs.
@@ -313,7 +319,7 @@ pub fn diagram(artifact: &BrickArtifact, expanded_ids: &[String]) -> BrickDiagra
     }
     let mut positions = BTreeMap::<String, (f64, f64, f64, f64)>::new();
     let mut column_x = 72.0;
-    for (_rank, ids) in &columns {
+    for ids in columns.values() {
         let mut y = 64.0;
         let mut max_width = 190.0f64;
         for id in ids {

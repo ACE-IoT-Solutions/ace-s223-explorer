@@ -11,11 +11,13 @@ pub const MEDIA: &[(&str, &str)] = &[
 ];
 
 /// Accepted medium keys; catalog availability does not promise solver support.
+#[must_use]
 pub fn accepted_media() -> Vec<&'static str> {
     MEDIA.iter().map(|(key, _)| *key).collect()
 }
 
 /// Pinned EnumerationKind-Role descendants, independent of medium and direction.
+#[must_use]
 pub fn accepted_semantic_roles() -> Vec<&'static str> {
     crate::class_descendants("EnumerationKind-Role")
         .iter()
@@ -25,6 +27,7 @@ pub fn accepted_semantic_roles() -> Vec<&'static str> {
 }
 /// Pure media are compatible when equal or related by pinned subclass ancestry.
 /// Mixture equivalence/composition is deliberately not guessed by this helper.
+#[must_use]
 pub fn media_compatible(left: &str, right: &str) -> bool {
     match (medium_class(left), medium_class(right)) {
         (Some(a), Some(b)) => a == b || crate::class_is_a(a, b) || crate::class_is_a(b, a),
