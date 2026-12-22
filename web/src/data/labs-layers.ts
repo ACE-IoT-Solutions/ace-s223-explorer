@@ -1,8 +1,8 @@
 import type {Lab} from './content';
-const layerHref=(layer:string)=>`#workspace/example/apar-instrumented-ahu?layer=${layer}`;
+const layerHref=(layer:string)=>`#workspace/example/guideline36-two-zone?layer=${layer}`;
 export const layerLabs:Lab[]=[
  {id:'lab-move-supply-observation',title:'Move one observation and inspect its five uses',summary:'Change the supply-temperature observation location and compare layer coverage.',objective:'Explain why the exact observed interface matters to several consumers of one Property.',lessonIds:['lesson-5','lesson-7','lesson-8'],resources:[{label:'Open the running model and HMI',href:layerHref('hmi')}],steps:[
-  'Open the running instrumented AHU. Select its Supply air temperature sensor and record the AHU supply-outlet observation location.',
+  'Open the running two-zone system. Select its Supply air temperature sensor and record the AHU supply-outlet observation location.',
   'Use the sensor observation inspector to choose another air interface, such as the return-air inlet, while retaining the selected Property. Inspect any diagnostic that names the inconsistent observation.',
   'Visit HMI, Analytics and Control in the layer switcher. Expand each coverage list and use “Where is this used” for the temperature Property. Compare the exact model requirements and bindings affected by the changed interface.',
   'Restore the supply-outlet observation with Undo. Explain which relationship restored the supply-specific interpretation and compare the coverage again.'
@@ -14,13 +14,13 @@ export const layerLabs:Lab[]=[
   'Undo the relationship edit and observe the restored bindings. Explain how the explicit hasSetpoint relationship adds meaning beyond matching unit and quantity kind.'
  ]},
  {id:'lab-change-control-context',title:'Change a PI parameter while keeping the equipment model',summary:'Adjust a controller value and compare the resulting response with the same physical topology.',objective:'Separate algorithm context from equipment, connection and observation facts.',lessonIds:['lesson-9','lesson-10'],resources:[{label:'Open the running control layer',href:layerHref('control')}],steps:[
-  'Open the running AHU Control layer. Select its authored cooling PI and record its proportional gain, integration time and supply-temperature bindings.',
+  'Open the running AHU Control layer. Select its generated supply-temperature PI; detach the sequence before editing and record its proportional gain, integration time and supply-temperature bindings.',
   'Change one PI parameter through the parameter form. Keep the measured and setpoint Properties and the physical connections unchanged.',
   'Compare the Simulation trend before and after the edit. Follow the same temperature Property in HMI, Analytics and Brick.',
   'Restore the parameter and describe the changed algorithm context alongside the unchanged equipment and observation facts.'
  ]},
  {id:'lab-change-simulation-context',title:'Change only a physical assumption',summary:'Use the same model with a different outdoor temperature.',objective:'Explain how an experiment changes without replacing the building identities.',lessonIds:['lesson-10','lesson-7','lesson-8'],resources:[{label:'Open simulation assumptions',href:layerHref('simulation')}],steps:[
-  'Open the instrumented AHU Simulation layer. Expand Air boundary and path assumptions and record Outdoor air (°C). Expand All property traces and conservation balances and record the desired supply-temperature setpoint trace; its source is the model’s supply-temperature setpoint Property.',
+  'Open the two-zone Simulation layer. Expand Air boundary and path assumptions and record Outdoor air (°C). Expand All property traces and conservation balances and record the desired supply-temperature setpoint trace; its source is the model’s supply-temperature setpoint Property.',
   'Change only the outdoor-air temperature. Let the simulation update and compare measured temperature, desired temperature and valve command.',
   'Visit HMI and Analytics. Select Supply air temperature and follow its unchanged source identity through the generated values and rule bindings.',
   'Restore the original assumption. Summarise the changed physical input and the model facts reused by all the layers.'

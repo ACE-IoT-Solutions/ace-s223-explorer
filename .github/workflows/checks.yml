@@ -5,6 +5,9 @@ on:
   pull_request:
 permissions:
   contents: read
+concurrency:
+  group: checks-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
 jobs:
   native:
     runs-on: ubuntu-latest
@@ -13,10 +16,20 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: 1.85.0
-          components: rustfmt
+          components: rustfmt, clippy
       - uses: Swatinem/rust-cache@v2
       - name: Native tests at the declared minimum Rust version
         run: cargo test --workspace --release --locked
+      - name: Capture pedantic warning backlog (not zero-warning acceptance)
+        run: |
+          mkdir -p target/rust-quality
+          cargo clippy --workspace --all-targets --locked --message-format=json -- -W clippy::pedantic > target/rust-quality/clippy.jsonl
+          python3 scripts/audit-rust-quality.py target/rust-quality/clippy.jsonl target/rust-quality/audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rust-quality-audit
+          path: target/rust-quality
       - name: Check generated browser types
         run: |
           cargo run --release --locked -p pid-model --bin export-types -- --check
@@ -74,7 +87,7 @@ jobs:
           python3 scripts/check-project-schema.py
           python3 scripts/check-reference-equivalence.py
           python3 -m unittest discover -s scripts/tests -p 'test_normalize_artifact_proof.py'
-          node scripts/check-current-artifact-replay.mjs
+          node scripts/check-current-runtime-artifacts.mjs
       - name: Install frontend dependencies
         run: npm ci --prefix web
       - name: Verify shared UI components, contracts and frontend unit checks
@@ -98,7 +111,7 @@ jobs:
             verification/published-models-wasm.json
             verification/followups/apar-physical-wasm
             target/economizer-simulation
-            verification/followups/current-artifact-replay
+            target/current-runtime-artifacts
             web/test-results
   independent-constraints:
     runs-on: ubuntu-latest
@@ -121,7 +134,10 @@ jobs:
       - name: Verify oracle cache concurrency and provenance guards
         run: python3 -m unittest discover -s scripts/tests -v
       - name: Verify deterministic public evidence and provenance
-        run: python3 scripts/package-public-evidence.py --check
+        run: |
+          python3 scripts/package-public-evidence.py --check
+          python3 scripts/package-validation-status.py --check
+          python3 scripts/check-thermal-input-assets.py
       - name: Check pinned Brick mappings and sensor constraints
         run: |
           python3 scripts/check-brick-sources.py --check
@@ -135,3 +151,7 @@ jobs:
           path: target/independent-constraints
   generated-conformance:
     uses: ./.github/workflows/conformance.yml
+  published-obc-benchmarks:
+    uses: ./.github/workflows/obc-benchmarks.yml
+  building-room-physics:
+    uses: ./.github/workflows/building-physics.yml

@@ -1,0 +1,38 @@
+{
+  "durationSeconds": 7200,
+  "timestepSeconds": 15,
+  "outdoorAirC": 16,
+  "initialSupplyAirC": 16,
+  "chilledWaterC": 6,
+  "airMassFlowKgS": 1,
+  "airVolumeM3": 120,
+  "waterMassFlowKgS": 0.8,
+  "outdoorAirFraction": 0.2,
+  "returnAirC": 28,
+  "waterVolumeM3": 0.15,
+  "initialWaterC": 6,
+  "coilConductanceRatio": 0,
+  "occupied": true,
+  "network": {
+    "boundaryTemperaturesC": {
+      "inlet": 16,
+      "outlet": 28
+    },
+    "boundaryFlowsKgS": {
+      "inlet": 0.1,
+      "outlet": -0.1
+    },
+    "dynamicZoneIds": [
+      "room-a",
+      "room-b"
+    ],
+    "nodeVolumesM3": {
+      "room-a": 300,
+      "room-b": 200
+    },
+    "zoneHeatLoadsW": {
+      "room-a": 0,
+      "room-b": 0
+    }
+  }
+}

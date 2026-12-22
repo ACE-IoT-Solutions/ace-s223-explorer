@@ -43,7 +43,7 @@ export const followupLabs: Lab[] = [
    {label:'Open missing-evidence JSON',href:'models/apar-lab-missing.json'}
   ],
   steps:[
-   'Use **Load instrumented AHU** above, or select that authored example in Editor. Wait for the project name `Instrumented heating/cooling AHU with graph-bound APAR`. Open **Generated** and wait for **Generated views ready**.',
+   'Use **Load instrumented AHU** above, or select that authored example in Editor. Wait for the project name `Instrumented heating/cooling AHU with graph-bound APAR`. Open **Generated** and wait for the requested layer to finish generating.',
    'In **APAR rule library and evaluation**, open **Model bindings and prerequisites**. Trace outdoor, return and mixed temperatures to their real source properties and sensor locations. Open **Browse the 28 published rules** and locate Rule 27: mixed air above max(return, outdoor) plus temperature tolerance.',
    'Open the tutorial parameters JSON in another tab and copy it into **APAR evaluation parameters → APAR parameters JSON**. This explicitly uses 60-second samples, zero startup/mode delays, a 120-second violation window and no smoothing. These accelerated teaching overrides do not replace the cited research defaults or commissioned settings.',
    'Copy the healthy series JSON into **APAR point series JSON** and click **Evaluate APAR**. Read Rule 27: Applicable, healthy, with the expression false. The declared outdoor/return/mixed temperatures are 30/24/25°C and the tolerance is 2°C.',

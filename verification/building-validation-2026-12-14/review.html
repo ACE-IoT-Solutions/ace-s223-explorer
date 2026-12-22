@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Building simulation validation · ACE S223 Explorer</title>
+<script src="../../web/public/appearance.js"></script>
+<link rel="stylesheet" href="../../web/public/ace/system.css">
+<link rel="stylesheet" href="../../web/public/ace-document.css">
+<style>.benchmark-plot{display:block;width:100%;height:auto}.report-table{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:var(--space-3,.75rem);border-bottom:1px solid var(--ace-border)}caption{text-align:left;padding-block:var(--space-3,.75rem)}code{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<a class="document-skip" href="#main">Skip to content</a>
+<header class="document-header"><a class="document-brand" href="http://127.0.0.1:4191/">S223 EXPLORER <span>BY ACE IoT</span></a><nav aria-label="Review"><a href="review.md">Full report</a><a href="provenance.json">Provenance</a><a href="manifest.json">Artifact hashes</a></nav></header>
+<main id="main" class="document-content card" tabindex="-1">
+<h1>Building simulation validation</h1>
+<p class="basis">Executed December 14, 2026. Current sensible room-air physics passes. Full building/envelope validation remains blocked.</p>
+<p>Six room scenarios were compared with independently executed Buildings mixing-volume components. All 24 combinations of room case and integration interval agree between native Rust and actual WASM. The published VDI building cases pass independently, but our native solver does not yet represent their wall and radiation physics.</p>
+<div class="report-table"><table><caption>Maximum temperature error against the independent reference, across both rooms</caption><thead><tr><th scope="col">Room case</th><th scope="col">60 s</th><th scope="col">30 s</th><th scope="col">15 s</th><th scope="col">1 s</th></tr></thead><tbody>
+<tr><th scope="row">Sealed equilibrium</th><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">Sealed gains / cooling</th><td>&lt;1e-9 K</td><td>&lt;1e-9 K</td><td>&lt;1e-9 K</td><td>&lt;1e-9 K</td></tr>
+<tr><th scope="row">Ventilation cooling</th><td>0.11272 K</td><td>0.05576 K</td><td>0.02774 K</td><td>0.001840 K</td></tr>
+<tr><th scope="row">Gains with ventilation</th><td>0.01513 K</td><td>0.00752 K</td><td>0.003752 K</td><td>0.000250 K</td></tr>
+<tr><th scope="row">Higher flow, unequal rooms</th><td>0.22110 K</td><td>0.10817 K</td><td>0.05351 K</td><td>0.003533 K</td></tr>
+</tbody></table></div>
+<p>The maximum native energy residual is approximately 6.1e-6 J. Negative controls detect omitted room heat and incorrect thermal storage, despite conservation remaining satisfied. The one-second interval is an explicit refinement experiment; ordinary default runs still use their requested interval.</p>
+<figure><img class="benchmark-plot" src="building-validation.svg" alt="Native and independent room cooling curves overlap, temperature error decreases with timestep refinement, and published VDI room temperatures retain wall heat over days 1, 10 and 60. VDI curves are external reference only because the native envelope model is unsupported."><figcaption>Measured room-air agreement and the independent wall-mass benchmark responses. <a href="building-validation.svg">Open SVG</a> · <a href="building-validation.png">Open PNG</a></figcaption></figure>
+<h2>Published building cases: native admission blocked</h2>
+<p>Original Buildings VDI 6007 cases 1 and 2 complete their 60-day simulations and pass their original validation assertions, with maximum recorded filtered differences of 0.05531 K and 0.05161 K. Their native benchmark status is <strong>blocked</strong>, not passed.</p>
+<p>The published models require separate interior/exterior wall heat capacities, surface exchange, radiative versus convective gains, periodic schedules and a zero-air-capacity approximation. Our present room-air storage model cannot substitute for these states. No extra air volume or rewritten benchmark is used to manufacture agreement.</p>
+<h2>Executed checks</h2>
+<ul><li>584 Rust tests and 69 frontend tests; frontend typecheck/build passed.</li><li>34 Python tests, six exact project/RDF comparisons and 24 complete native/WASM room comparisons.</li><li>All 16 existing real-controller closed-loop WASM regressions retained.</li><li>Independent stable OpenModelica 1.27.1 execution, pinned source/image hashes, strict process completion and conservation checks.</li></ul>
+<p>CI is configured; the new job has not yet executed remotely. This work has not been published to the portal.</p>
+<h2>Evidence and next work</h2>
+<ul><li><a href="review.md">Full methods, tolerances, limits and reproduction command</a></li><li><a href="rooms/result.json">Room results</a> · <a href="wasm-parity.json">WASM parity</a> · <a href="negative-controls/result.json">Negative controls</a></li><li><a href="vdi/result.json">Published VDI reference and native admission</a> · <a href="closed-loop-result.json">Existing closed-loop regression</a></li><li><a href="../../docs/plans/05-published-benchmark-validation.md">Wall, radiation, scheduling and whole-building acceptance plan</a></li></ul>
+<p>No BOPTEST score, BESTEST/ASHRAE 140 pass, annual-energy accuracy or field calibration is claimed.</p>
+</main></body></html>

@@ -11,6 +11,7 @@ pub(super) struct TransportTotals {
 }
 
 pub(super) struct RunLedger {
+    pub envelope: Option<crate::CoupledThermalResult>,
     pub transport: TransportTotals,
     pub network: Network,
     pub assumptions: FlowAssumptions,
@@ -36,6 +37,7 @@ pub(super) fn summarize(
     ledger: RunLedger,
 ) -> Result<SimulationResult, Vec<Diagnostic>> {
     let RunLedger {
+        mut envelope,
         transport,
         network,
         assumptions,
@@ -82,9 +84,21 @@ pub(super) fn summarize(
         })
         .sum::<f64>();
     let total_reservoir = -water_boundary_energy;
-    let air_residual = final_air - initial_air - air_boundary_energy + total_coil_heat;
+    let envelope_to_air = envelope
+        .as_ref()
+        .map_or(0.0, |e| e.heat_to_air_j.values().sum());
+    let air_residual =
+        final_air - initial_air - air_boundary_energy + total_coil_heat - envelope_to_air;
     let water_residual = final_water - initial_water - water_boundary_energy - total_coil_heat;
-    let residual = air_residual + water_residual;
+    let mut residual = air_residual + water_residual;
+    if let Some(e) = &mut envelope {
+        e.combined_storage_change_j =
+            final_air - initial_air + final_water - initial_water + e.additional_storage_change_j;
+        e.combined_external_heat_j =
+            air_boundary_energy + water_boundary_energy + e.external_thermal_heat_j;
+        e.combined_energy_residual_j = e.combined_storage_change_j - e.combined_external_heat_j;
+        residual = e.combined_energy_residual_j;
+    }
     let node_balances = network
         .nodes
         .iter()
@@ -378,6 +392,7 @@ pub(super) fn summarize(
         .to_string()
     });
     let result = SimulationResult {
+        thermal_envelope: envelope,
         diagnostics: vec![],
         air_summary_label,
         water_summary_label,

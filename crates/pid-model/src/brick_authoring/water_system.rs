@@ -23,8 +23,9 @@ pub(super) fn complete(doc: &ProjectDocument, id: &str) -> Option<ProjectDocumen
     {
         let instance = crate::equipment_composites::allocate(&next, &format!("{id}-{suffix}"));
         let t = s223_model::equipment_catalog()
-            .into_iter()
-            .find(|t| t.id == *template)?;
+            .iter()
+            .find(|t| t.id == *template)
+            .cloned()?;
         next.equipment.push(Equipment {
             physical_location: None,
             id: instance.clone(),

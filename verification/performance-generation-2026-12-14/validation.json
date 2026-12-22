@@ -1,0 +1,71 @@
+{
+  "baseHead": "f2acd826d8af47e194582722e8645c7917b9ea66",
+  "publishedSource": "757255a5d669ef724318638c5c057bd00b65b064",
+  "followupPublished": false,
+  "preview": "http://127.0.0.1:4191/",
+  "wasmSha256": "db777a4a6436f8e1b08b94951a1b0226a0709659262dd6431619cd8da73778d9",
+  "nativeCliSha256": "6029b114ba9752a2fd1112a10ec0a201d2d005dd13448459eb5ff2ab65fc2629",
+  "sourceSha256": {
+    "crates/s223-wasm/src/generation_profile_tests.rs": "11efa8ea30e5cb0fc44551d6781c2f91909f98d5eaa77c332908e68295ae03a3",
+    "crates/s223-wasm/src/graph_api.rs": "c18dfdf8c64bab44a575979547c32d4fdad40321ceb53b39cad1c4789fa38122",
+    "crates/s223-wasm/src/graph_api_tests.rs": "4ff71d0e064a52e1449fa74ed0fd525697a570a1615737b2a4ba0408acc5628f",
+    "crates/s223-wasm/src/layer_context.rs": "8c115d1366716f3812765c6d4c37c20c8db7fc4edf72ef3853aa6ed069703aad",
+    "crates/s223-wasm/src/layer_manifest.rs": "d2c166783064a79515c6078f0ea744bd53eb81586f94e21a8a6cf6b4b94d4565",
+    "crates/s223-wasm/src/layer_observation.rs": "5d7bf68b442dbef860c7313d80b0a96129e23cb2d41bbae8ba3ae0cfefc72765",
+    "crates/s223-wasm/src/layer_requirements.rs": "8cbfa7dc6b21703075b7750717bc979213714f6434532faa9c9ca15e91f30d18",
+    "crates/s223-wasm/src/layer_resources.rs": "fff3fee21c7d84e8c442bb5e28257bebed9fe978a038f4bb5e92fe87d5f1af20",
+    "crates/s223-wasm/src/layer_simulation.rs": "87ddabbbc4f0dc8e96a36d7f4790773ffa8b5a45fa823b40b3ca6fac68f152b8",
+    "docs/browser-acceptance.md": "5fa79c17fe1305969b460941385b2edaacbab03f9a05bd3a3187f2d598d2a4cf",
+    "docs/plans/01-rust-crates.md": "e9b19bf07227cb8677fe4b7cefcfef48b0f3e3e59298007471f7592d32a94190",
+    "docs/plans/02-web-app.md": "35519e6b5d3d9968ec9c55ad64e869e0d8c569a56de87cbdda8ab23218cccf3e",
+    "web/browser-acceptance.ts": "f2ed3fcffcbb634d5e7ed2d42a981539d3cc49de25151911294f9368ce18cea6",
+    "web/src/components/WorkspacePage.vue": "6a0ea202f18e9e2c9176a30a5569d01be90b2d75712242ce699b72ca186f36d5",
+    "web/src/components/generated/GraphicsView.vue": "7479677cf700bbf7ce83c1262d22393775d8092c8efab19966ca85cfa531adc1",
+    "web/src/components/workspace/GuidelineControlView.vue": "bd483d683d0cf5c9a560b03ae35cae0d6df47f9aff46053c519d64e8a268ffac",
+    "web/src/data/labs-followups.ts": "f0e566c4b6bb3b4717852f1a228ae88d61c8f3938990cb6a1424d4c2e885e403",
+    "web/src/lib/project.ts": "466eb1f3016bd784c36af0a5f0c3d9990c87e6d596d1fc4bcc7ff848ceacd7ee",
+    "web/src/lib/use-live-workspace.ts": "d740de8c79308dadafe745843dab1184c9a5ce339d210c1c55bbd4f15894cdf6",
+    "web/tests/layer-demand.test.ts": "9abf4d4ead9af9e427afd6a03fa8f1a884a83ea47d86e4fa88620ab2c54a7ce2",
+    "web/tests/browser/workspace-readiness.spec.ts": "64fa3f0c26c4886f50b2ebc8aead6745aafe4f71698bb34cc9d5883dc4b1ea82"
+  },
+  "checks": {
+    "rust": {
+      "passed": 582,
+      "gate": "scripts/check-rust.sh",
+      "exitCode": 0
+    },
+    "frontend": {
+      "passed": 69,
+      "exitCode": 0
+    },
+    "frontendBuild": {
+      "typecheckAndBuild": true,
+      "exitCode": 0
+    },
+    "browser": {
+      "passed": 44,
+      "skipped": 1,
+      "skipReason": "Isolated remote-receiver development fixture absent on canonical preview",
+      "exitCode": 0
+    },
+    "fullArtifactReplay": {
+      "cases": 15,
+      "allEqual": true,
+      "exitCode": 0
+    },
+    "closedLoopWasmReplay": {
+      "cases": 16,
+      "allEqual": true,
+      "exitCode": 0
+    },
+    "fullGraphSimulation": {
+      "samples": 961,
+      "completeNormalizedEnvelopeEqual": true,
+      "exitCode": 0
+    },
+    "referenceWasmParity": {
+      "exitCode": 0
+    }
+  },
+  "interactiveSpeedGoalClosed": false
+}

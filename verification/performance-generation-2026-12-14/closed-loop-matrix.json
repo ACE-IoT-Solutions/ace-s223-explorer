@@ -1,0 +1,230 @@
+[
+  {
+    "id": "healthy",
+    "requestSha256": "b91f01832a463437a6b9dff6df5a48a5d83fa6bce89094aade963897fb3e53aa",
+    "nativeTraceSha256": "5db2f1b3726c7ea36787d98356f2377adffe8485aec87ab5ef6d550a52644fa6",
+    "wasmResultSha256": "c8d32efc90c8ceba39e04d3ff30fe744e3b5a47e093f93034d0e3c8b62bad203",
+    "wasmSeriesSha256": "17fa198f3efdd61558ef89769a5999ee0e2fafce4c1f58acbbe564b4a8a7e571",
+    "samples": 1921,
+    "fullSimulationResultParity": true,
+    "allObservationSeriesParity": true,
+    "allAparOutcomesParity": true,
+    "actualFaultRules": [],
+    "scope": "Declared warm-weather mechanical cooling: no APAR fault."
+  },
+  {
+    "id": "cooling-stuck-open",
+    "requestSha256": "f7320b664a29ed722cad82fe7dff7415295a1e29f45a4f48e5dd9b468920590c",
+    "nativeTraceSha256": "a4bfd2f215aa335ef26700400fff1130ed8ef38c60a832283362a1945c906c0d",
+    "wasmResultSha256": "25d964bef5abb7a34130befbbf49ebbc5edce17fea4f56d6bd3bf2ef56a4fe33",
+    "wasmSeriesSha256": "48d5ce04577d47f13f1575e8de708b40d28f3cef8f28f144e671511a5ec6eb97",
+    "samples": 1921,
+    "fullSimulationResultParity": true,
+    "allObservationSeriesParity": true,
+    "allAparOutcomesParity": true,
+    "actualFaultRules": [],
+    "scope": "Known limit: full-open supply remains inside the control deadband; no heating/cooling command produces a diagnostic APAR mode. No detection claim."
+  },
+  {
+    "id": "cooling-stuck-half",
+    "requestSha256": "ee19787539c95808a804105d9df9cf1d5adac92c9c6dd72e8c6bac8ce0eee292",
+    "nativeTraceSha256": "b09ed91aab6df8dc90316ba01e9e974edc188e0c0964baf57c63a9d32c1503be",
+    "wasmResultSha256": "f66f65be41ac85c44cedaac01b444c52a29429efa519678db965e29df24d2dc6",
+    "wasmSeriesSha256": "d774646d4c582b7a3da68cfa33aa966f0b049e1ece2192b9c041081493463fa6",
+    "samples": 1921,
+    "fullSimulationResultParity": true,
+    "allObservationSeriesParity": true,
+    "allAparOutcomesParity": true,
+    "actualFaultRules": [
+      19,
+      20,
+      25
+    ],
+    "scope": "Real valve0.5 limits coil duty; continuous saturation, temperature error and supply deviation produce exactly19/20/25."
+  },
+  {
+    "id": "cooling-stuck-closed",
+    "requestSha256": "5139ddd04e192a2b425d04e0aac935ff3baf7263196a0bbc6112bfd9a8ee21c5",
+    "nativeTraceSha256": "875885c17bfb505d507e87f5e842f544cfde2f4777136b2ea78c13ae9905ff8d",
+    "wasmResultSha256": "31e1b7d1173a3ee146969e3cf3f9cc8948f2553d6d6112d22719f2a940252250",
+    "wasmSeriesSha256": "3657d4b5654e5d47604dba78554983dbde7fe39da513b4140e9069d21a56751a",
+    "samples": 1921,
+    "fullSimulationResultParity": true,
+    "allObservationSeriesParity": true,
+    "allAparOutcomesParity": true,
+    "actualFaultRules": [
+      17,
+      19,
+      20,
+      25
+    ],
+    "scope": "No actual cooling flow: excessive supply relative to return, saturation and supply deviation."
+  },
+  {
+    "id": "heating-stuck-open",
+    "requestSha256": "ceee9b92554824aae05432169650247d383874cbf1b6c49c037cd520cd0d6e7c",
+    "nativeTraceSha256": "fd2728fe3273a57469c2cee6d6fe088f5dceb89d09880ec816dde2699169e2b1",
+    "wasmResultSha256": "8ba249977fa27563beb1fd2363102cf9bd105e12e9b9bb553d856abcc8ebc04e",
+    "wasmSeriesSha256": "311d6c134414c5d941421df64c50a91933a97a61997d04f4423b3f3629a2179c",
+    "samples": 1921,
+    "fullSimulationResultParity": true,
+    "allObservationSeriesParity": true,
+    "allAparOutcomesParity": true,
+    "actualFaultRules": [
+      20
+    ],
+    "scope": "Extra physical heating requires continuous full cooling; Rule20 is the applicable witness."
+  },
+  {
+    "id": "outdoor-stuck-open",
+    "requestSha256": "52289cb9bda8935f6c15118b146a8102325bccce35cc31011df94c30ad6a0a3f",
+    "nativeTraceSha256": "a37a32cf0bd3dc417d576b1b980fa67d242f59aaa15a9111b20c925eb83740a5",
+    "wasmResultSha256": "f0918b9ab7c13368462a40dc5bcad66fe2fed43a5eacaa6b867b9f705961bb1a",
+    "wasmSeriesSha256": "15d503c14905dcf8c3d04ac56f3ea4d734b161308f24ea84dbb5c588ae3ef88e",
+    "samples": 1921,
+    "fullSimulationResultParity": true,
+    "allObservationSeriesParity": true,
+    "allAparOutcomesParity": true,
+    "actualFaultRules": [
+      18,
+      20
+    ],
+    "scope": "Excess outdoor fraction and continuous cooling saturation."
+  },
+  {
+    "id": "outdoor-stuck-closed",
+    "requestSha256": "fa55e35e95f6d69547ebbb2c682fa0d543c27b9c990bf1833eb19755087c7f4d",
+    "nativeTraceSha256": "4beb3231aa8faa21b7e9d031c2e21dcd10ed7cd5f9fd83469b6a5a90c7f30c94",
+    "wasmResultSha256": "708289910a4486d1e79318499a1704d2c5d87246782f59fa68ec6696227c0298",
+    "wasmSeriesSha256": "c528d5c53c46f71833cb32962efb42633ae31e14a92dea77207fdcf410704bc8",
+    "samples": 1921,
+    "fullSimulationResultParity": true,
+    "allObservationSeriesParity": true,
+    "allAparOutcomesParity": true,
+    "actualFaultRules": [],
+    "scope": "Known limit: lost20% outdoor ventilation lies within published0.3 fraction tolerance; no detection claim."
+  },
+  {
+    "id": "mixed-sensor-low",
+    "requestSha256": "d88faad53cfd19552cbf2173542be2e7f012f127c7d8270ae2421150a847ea2f",
+    "nativeTraceSha256": "424935ca9e6c901948e7669cb9f9824652414df12c31fb7d24b4226c41c66e04",
+    "wasmResultSha256": "1e67ec8336fae4de3be2baef4ad9024b907db0d3ff02f55172eeaa8456c6b97c",
+    "wasmSeriesSha256": "042f442717c9361afdb2b81defd04049e19743fc8a8cfab53f2c8eb9485d47d0",
+    "samples": 1921,
+    "fullSimulationResultParity": true,
+    "allObservationSeriesParity": true,
+    "allAparOutcomesParity": true,
+    "actualFaultRules": [
+      18,
+      26
+    ],
+    "scope": "Impossible mixed temperature and inferred ventilation mismatch."
+  },
+  {
+    "id": "mixed-sensor-high",
+    "requestSha256": "41766b83b19bd556dbda2bdf2963fa622d0867e7792a79b47f9816e19119c714",
+    "nativeTraceSha256": "23338f8eab7483aafed19ab1bcb9a5a0d5b504aff36a32fd19730de92dead831",
+    "wasmResultSha256": "cce00f110af8ed5661e5134ed49e65fff3d5c9455c76e721beccee5c1c1964fb",
+    "wasmSeriesSha256": "5d3eedd0aba41db31b60628047e0adc63a80952b67bad5a10f002db829d7bc89",
+    "samples": 1921,
+    "fullSimulationResultParity": true,
+    "allObservationSeriesParity": true,
+    "allAparOutcomesParity": true,
+    "actualFaultRules": [
+      18,
+      27
+    ],
+    "scope": "Impossible mixed temperature and inferred ventilation mismatch."
+  },
+  {
+    "id": "supply-sensor-low",
+    "requestSha256": "c11b2432416528ad5a850f1cc9fa4c6cef1fd1c9bd382bfe403af8df09b222dc",
+    "nativeTraceSha256": "769b3fa5cff5cb2cff23c725112cb95b9ddbdd79ebbaef0d9b5c36f5352ace5a",
+    "wasmResultSha256": "413ecdc491bae426e3c9062568e85c7777d8b2defa8a1ffc39dd1ec322d0b9b7",
+    "wasmSeriesSha256": "3e29cd6c8ae7a00ce3088d1bea88ef4fd363611d08cc90285f0f26408b15a8be",
+    "samples": 1921,
+    "fullSimulationResultParity": true,
+    "allObservationSeriesParity": true,
+    "allAparOutcomesParity": true,
+    "actualFaultRules": [],
+    "scope": "Known limit: -3K feedback bias raises true supply temperature while reported supply regulates. Without independent supply redundancy these APAR signals do not detect this bias."
+  },
+  {
+    "id": "unoccupied",
+    "requestSha256": "b5ccaa538a59b7d305be1dfca319fbad67ac90b6356c9d45fa93c224cca23d63",
+    "nativeTraceSha256": "cf1f1be1cf71ca8fccd9c16e4deb197a260f1c05bcfce84085c980dacc64a6eb",
+    "wasmResultSha256": "02e6e8a3c3318822c79b48006f68385ce32cb057b307f1bd5a40a9ba7aadf7a4",
+    "wasmSeriesSha256": "2f429c1e61c7665e72d74de7517cae825f5da4e0e406887434e53ae1af01d468",
+    "samples": 1921,
+    "fullSimulationResultParity": true,
+    "allObservationSeriesParity": true,
+    "allAparOutcomesParity": true,
+    "actualFaultRules": [],
+    "scope": "Explicit unoccupied boundary stops fan and makes all APAR rules not applicable; no healthy verdict."
+  },
+  {
+    "id": "fan-failed",
+    "requestSha256": "85ed018945750f696fa6370cc996ef2a50795b57e0e040f984ac4e80cabdffbc",
+    "nativeTraceSha256": "5e8a23435867c7210cc068683bf688964b51655d9a37cded9f1eb66000869c96",
+    "wasmResultSha256": "ce3662db8361a6a75b95961a38cf6bc865d126261766549b9862716ba10f7e6a",
+    "wasmSeriesSha256": "d93dcb660cf1632704d924c7ace0b8a8539f83c659626dcd3c6b90fc87457eb2",
+    "samples": 1921,
+    "fullSimulationResultParity": true,
+    "allObservationSeriesParity": true,
+    "allAparOutcomesParity": true,
+    "actualFaultRules": [],
+    "scope": "Actual fan-speed multiplier0 makes solved airflow and fan proof false; APAR becomes not applicable rather than declaring health."
+  },
+  {
+    "id": "healthy-cold",
+    "requestSha256": "a39bf6216a68951bea60e36c8c16d440380fd14e6acd44f26373b8b6c93d1fb3",
+    "nativeTraceSha256": "b0f88780376f1410be47eb88a7d58c2f8346e4e10a11586d7a02daa3d8189f46",
+    "wasmResultSha256": "0c8b3b998cd21814b0524af364d63c9fd0a16e297a7f19c83a34d76235e735a3",
+    "wasmSeriesSha256": "4338185fd4c7654cc06efa01d4b44853f8c16d3fa70bc5d7e356cbdffaa96489",
+    "samples": 1921,
+    "fullSimulationResultParity": true,
+    "allObservationSeriesParity": true,
+    "allAparOutcomesParity": true,
+    "actualFaultRules": [],
+    "scope": "Independent declared winter operating case: real heating mode1, no APAR fault."
+  },
+  {
+    "id": "healthy-economizer",
+    "requestSha256": "944f29e189a7cb44db9ed107dce3e742ed08053ac4090b19cfc700c41a1432ca",
+    "nativeTraceSha256": "1d5e7ca8a80e762923da199e4a14251949be3dcb289b2df3ea290f43f1c3d642",
+    "wasmResultSha256": "92fd127f4b0159c5c44ef8f4b203b133b0868f16997a4080d45d9df632d48c7d",
+    "wasmSeriesSha256": "cd0ac06e5ff464148c409502a4bb52bb0601c51c28bc3e79dd1c9f2d4ef0d430",
+    "samples": 1921,
+    "fullSimulationResultParity": true,
+    "allObservationSeriesParity": true,
+    "allAparOutcomesParity": true,
+    "actualFaultRules": [],
+    "scope": "Independent declared mild-weather operating case: modulating economizer mode2, no APAR fault."
+  },
+  {
+    "id": "healthy-integrated-cooling",
+    "requestSha256": "a925368f702fee83a0d232cbdc8bfa388c20f4c104ec7e686dbb8e32b300f8f8",
+    "nativeTraceSha256": "55d6b9e1f2e60921f9e625621c9149bd18b7aa66c8ce19b21306ce027db45e7c",
+    "wasmResultSha256": "b72253ef2ef828b8c05c73ae3339a0aa0101b0b35a20fe5a3499813afe5a7f2c",
+    "wasmSeriesSha256": "09e6e17c025af78cada0d591fade26d32f8998c6a5830404883204dfc3c420c9",
+    "samples": 1921,
+    "fullSimulationResultParity": true,
+    "allObservationSeriesParity": true,
+    "allAparOutcomesParity": true,
+    "actualFaultRules": [],
+    "scope": "Independent declared17C outdoor case: full economizer and mechanical cooling mode3, no Rule15 or other fault."
+  },
+  {
+    "id": "distinct-laboratory-ahu",
+    "requestSha256": "26d4de47580e98db0a0699b5094b0bcb37e0f4cba15e40cd3a45cc968a9d527d",
+    "nativeTraceSha256": "5d494c8aec74cf77ffa29b0bb8e4e0adb738043d4278cab99a86d29347d46a75",
+    "wasmResultSha256": "834ab307d248b25879802158c5723b16c8e88574548af9cd2bdf400b823bf90c",
+    "wasmSeriesSha256": "d1d3625bc98a4757d33df1bf85ef2f264dc46e1d354472fbe79f5d8e4083613c",
+    "samples": 1921,
+    "fullSimulationResultParity": true,
+    "allObservationSeriesParity": true,
+    "allAparOutcomesParity": true,
+    "actualFaultRules": [],
+    "scope": "Distinct1.2kg/s/180m3 AHU-2 with14C target, separate physical design and original IRI; fully instrumented10 applicable mode4 rules."
+  }
+]

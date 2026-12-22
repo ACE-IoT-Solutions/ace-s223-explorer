@@ -1,0 +1,128 @@
+{
+  "parameterSource": "https://github.com/lbl-srg/modelica-buildings/blob/d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7/Buildings/ThermalZones/ReducedOrder/Validation/VDI6007/TestCase1.mo",
+  "durationSeconds": 5184000,
+  "timestepSeconds": 150,
+  "outputIntervalSeconds": 3600,
+  "nodes": [
+    {
+      "id": "air",
+      "spaceId": "urn:pid:room-validation:entity:room-a",
+      "capacityJPerK": 0,
+      "initialTemperatureC": 22,
+      "heatInputW": {
+        "points": [
+          {
+            "timeSeconds": 0,
+            "value": 0
+          },
+          {
+            "timeSeconds": 21600,
+            "value": 1000
+          },
+          {
+            "timeSeconds": 64800,
+            "value": 0
+          }
+        ],
+        "interpolation": "step",
+        "periodSeconds": 86400
+      }
+    },
+    {
+      "id": "exterior-surface",
+      "spaceId": "urn:pid:room-validation:entity:room-a",
+      "capacityJPerK": 0,
+      "initialTemperatureC": 22
+    },
+    {
+      "id": "interior-surface",
+      "spaceId": "urn:pid:room-validation:entity:room-a",
+      "capacityJPerK": 0,
+      "initialTemperatureC": 22
+    },
+    {
+      "id": "exterior-mass",
+      "spaceId": "urn:pid:room-validation:entity:room-a",
+      "capacityJPerK": 1600848.94,
+      "initialTemperatureC": 22
+    },
+    {
+      "id": "interior-mass",
+      "spaceId": "urn:pid:room-validation:entity:room-a",
+      "capacityJPerK": 14836354.6282,
+      "initialTemperatureC": 22
+    },
+    {
+      "id": "outside-surface",
+      "spaceId": "urn:pid:room-validation:entity:room-a",
+      "capacityJPerK": 0,
+      "initialTemperatureC": 22
+    },
+    {
+      "id": "outdoor",
+      "spaceId": "urn:pid:room-validation:entity:room-a",
+      "capacityJPerK": 0,
+      "initialTemperatureC": 22,
+      "prescribedTemperatureC": {
+        "points": [
+          {
+            "timeSeconds": 0,
+            "value": 22
+          }
+        ],
+        "interpolation": "step"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "air-exterior-surface",
+      "from": "air",
+      "to": "exterior-surface",
+      "conductanceWPerK": 28.35,
+      "kind": "convection"
+    },
+    {
+      "id": "air-interior-surface",
+      "from": "air",
+      "to": "interior-surface",
+      "conductanceWPerK": 169.12,
+      "kind": "convection"
+    },
+    {
+      "id": "exterior-surface-interior-surface",
+      "from": "exterior-surface",
+      "to": "interior-surface",
+      "conductanceWPerK": 52.5,
+      "kind": "linearizedRadiation"
+    },
+    {
+      "id": "exterior-surface-exterior-mass",
+      "from": "exterior-surface",
+      "to": "exterior-mass",
+      "conductanceWPerK": 228.94229223038315,
+      "kind": "conduction"
+    },
+    {
+      "id": "interior-surface-interior-mass",
+      "from": "interior-surface",
+      "to": "interior-mass",
+      "conductanceWPerK": 1678.7159088738683,
+      "kind": "conduction"
+    },
+    {
+      "id": "exterior-mass-outside-surface",
+      "from": "exterior-mass",
+      "to": "outside-surface",
+      "conductanceWPerK": 25.667881109178662,
+      "kind": "conduction"
+    },
+    {
+      "id": "outside-surface-outdoor",
+      "from": "outside-surface",
+      "to": "outdoor",
+      "conductanceWPerK": 262.5,
+      "kind": "convection"
+    }
+  ]
+}

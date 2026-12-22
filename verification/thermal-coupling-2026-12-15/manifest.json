@@ -1,0 +1,500 @@
+{
+  "scope": "Reviewed local thermal input workflow and selected coupled sensible cases; not whole-building validation",
+  "files": [
+    {
+      "path": "closed-loop-provenance.json",
+      "bytes": 3430,
+      "sha256": "a14e88f53851fa998297d0455f4eb1714b9149840d9a9faff2cebd1c834a4d2e"
+    },
+    {
+      "path": "closed-loop-result.json",
+      "bytes": 4344,
+      "sha256": "bdeeb35649a1a6d5bad9eede34dd292496f7f6624cceead1d02337dfe692a4d9"
+    },
+    {
+      "path": "interzone-exchange/CoupledReference.mo",
+      "bytes": 1386,
+      "sha256": "ac334ac6c2519b6bb375db0a9149ba95b40485dd3c46cc668dfb99ae4de11bf4"
+    },
+    {
+      "path": "interzone-exchange/Harness.mo",
+      "bytes": 98,
+      "sha256": "9f58dcc7bfef9bd0fa8d1eb38a199cf8b4398827085ca93b2be6d10bc247f163"
+    },
+    {
+      "path": "interzone-exchange/RoomReference.mo",
+      "bytes": 2465,
+      "sha256": "0fe24b984f0aca70e47c4d910a58cdfc5faf38d52c74cc64b395e687562846e6"
+    },
+    {
+      "path": "interzone-exchange/compiler.log",
+      "bytes": 1251,
+      "sha256": "2b0908585807838ea27a1aed6e2a81ebe2049705100a1b12882e4a6b4787e2da"
+    },
+    {
+      "path": "interzone-exchange/dt1-native.json.gz",
+      "bytes": 17564,
+      "sha256": "ab32dc1d88386bb85ac643cc12864dcd6e7da4b792e39bd37920a7a0995c0bda"
+    },
+    {
+      "path": "interzone-exchange/dt1-request.json",
+      "bytes": 2777,
+      "sha256": "6840a09e3a04396240308f8f2a2fc9e07d02bd3bba60c2c0d65de2db829a1a03"
+    },
+    {
+      "path": "interzone-exchange/dt15-native.json.gz",
+      "bytes": 17515,
+      "sha256": "2523c9e1cc50f981f161f66c0338014594443c3497cb0baadc74df5261bfb06f"
+    },
+    {
+      "path": "interzone-exchange/dt15-request.json",
+      "bytes": 2779,
+      "sha256": "9d8e9071091f729f399df6dacc1e9b3d252fd69a1d2fd53a88ea5e0214160aff"
+    },
+    {
+      "path": "interzone-exchange/dt30-native.json.gz",
+      "bytes": 17493,
+      "sha256": "2c30e8e49e783de707df8ff528ce3687d30b8628751b0fa8e155da6bcc2bfa23"
+    },
+    {
+      "path": "interzone-exchange/dt30-request.json",
+      "bytes": 2779,
+      "sha256": "030891437023e586f0369bf7a4e16d7b2abeb6dad549be0adb0340bfac9004af"
+    },
+    {
+      "path": "interzone-exchange/dt60-native.json.gz",
+      "bytes": 14490,
+      "sha256": "74826f11b2003bd6194b43afb324d1132ef73a3cc3ba7220dc25a9429dfe0c34"
+    },
+    {
+      "path": "interzone-exchange/dt60-request.json",
+      "bytes": 2779,
+      "sha256": "012900bb238baed4cfa6cdc123787a973895c3b28b3c1780461c4af5164f0b62"
+    },
+    {
+      "path": "interzone-exchange/execute.mos",
+      "bytes": 1633,
+      "sha256": "d6e6c4f0d7e389de9b66c98ea8b3927262ebeb37811badf92c046a5d7da426e4"
+    },
+    {
+      "path": "interzone-exchange/process.json",
+      "bytes": 22,
+      "sha256": "1e3f6691f455051e8adb15d961e4bf3c7a17e83dd88b2afdd13315cc288250bb"
+    },
+    {
+      "path": "interzone-exchange/reference.csv.gz",
+      "bytes": 4606,
+      "sha256": "6e6e9c206ec1d2c60fc65b688510d74477556397fa59873e874c895350394c91"
+    },
+    {
+      "path": "logs/s223-coupled-api-external.log",
+      "bytes": 24598,
+      "sha256": "f93af8ec65801d4c96e9befb058937fd8eca025d4909f822008f79c59c86270a"
+    },
+    {
+      "path": "logs/s223-coupled-controller-check.log",
+      "bytes": 20407,
+      "sha256": "a501f263076902b67cb0e0548dae722e2d79f6f80c2fe12d084bee2192fa2b2f"
+    },
+    {
+      "path": "logs/s223-coupled-external-final.log",
+      "bytes": 18328,
+      "sha256": "6f4b6c1270f7ef3d6f4968b0aa1facefaacf39954b8f7e0ac18f7a68233aa31d"
+    },
+    {
+      "path": "logs/s223-coupled-final-packaging.log",
+      "bytes": 109,
+      "sha256": "9d5cbf50af2b5d43b53292e22efa8ffa4ca03168aabba92fa0d3e90b2ff6a317"
+    },
+    {
+      "path": "logs/s223-coupled-final-parity.log",
+      "bytes": 609,
+      "sha256": "ffb85a1047a9fccd4f80e49369290c7e23d3e7f4ddb2bf3ee366ccb3d91aca73"
+    },
+    {
+      "path": "logs/s223-coupled-final-provenance.log",
+      "bytes": 1891,
+      "sha256": "74c769f13fa20b83f0cd725f1290152dc604d5016ad8185a0f73a1e3cd82461f"
+    },
+    {
+      "path": "logs/s223-coupled-final-rust-all.log",
+      "bytes": 216706,
+      "sha256": "8829ad95b8139b84b766727836b07e2fa1661ddcfb7e53f47351d8e0d451585e"
+    },
+    {
+      "path": "logs/s223-coupled-final-web-tests.log",
+      "bytes": 7356,
+      "sha256": "bb26527025dc6e4e5f8b5b24eadb9ccf1ae2bb7cb03a6224b76fab501742dee0"
+    },
+    {
+      "path": "logs/s223-coupled-production-browser-final.log",
+      "bytes": 250,
+      "sha256": "94689fa8960d1514e6e62a23d0b13f503f8857e56dbbb3b1dc23e56e4746762e"
+    },
+    {
+      "path": "logs/s223-coupled-release-browser.log",
+      "bytes": 1491,
+      "sha256": "164031dc21e46c6fb147043e67be363799249e8b0e8a3032fba05b18ad389d19"
+    },
+    {
+      "path": "logs/s223-coupled-release-final-browser.log",
+      "bytes": 1489,
+      "sha256": "69601bccc7fc093a4a7cb16e50232adc60a03c192d79a38dd7c3b43d71fe8791"
+    },
+    {
+      "path": "logs/s223-coupled-release-oracle.log",
+      "bytes": 1891,
+      "sha256": "74c769f13fa20b83f0cd725f1290152dc604d5016ad8185a0f73a1e3cd82461f"
+    },
+    {
+      "path": "logs/s223-coupled-release-package.log",
+      "bytes": 109,
+      "sha256": "b3422b145032ac3a56ce40c0e8bbe6f04030fe26a1ce1f5388afec7a5b7cbee0"
+    },
+    {
+      "path": "logs/s223-coupled-release-parity.log",
+      "bytes": 609,
+      "sha256": "ffb85a1047a9fccd4f80e49369290c7e23d3e7f4ddb2bf3ee366ccb3d91aca73"
+    },
+    {
+      "path": "logs/s223-coupled-release-production-browser.log",
+      "bytes": 250,
+      "sha256": "94689fa8960d1514e6e62a23d0b13f503f8857e56dbbb3b1dc23e56e4746762e"
+    },
+    {
+      "path": "logs/s223-coupled-release-production.log",
+      "bytes": 3655,
+      "sha256": "4db27872b9668d42474eb44f840f532b763ef06bb88a064c1758608d961a66db"
+    },
+    {
+      "path": "logs/s223-coupled-release-rust.log",
+      "bytes": 217116,
+      "sha256": "d4368e4a4a11d03c54443588caa483e5d9e0c993e65cabba24211e78214993b9"
+    },
+    {
+      "path": "mass-and-ventilation/CoupledReference.mo",
+      "bytes": 1386,
+      "sha256": "ac334ac6c2519b6bb375db0a9149ba95b40485dd3c46cc668dfb99ae4de11bf4"
+    },
+    {
+      "path": "mass-and-ventilation/Harness.mo",
+      "bytes": 97,
+      "sha256": "5aed40d709e6d7420b6aedf12fff47b2cc445543ce5771ad7cca77777f4eedcb"
+    },
+    {
+      "path": "mass-and-ventilation/RoomReference.mo",
+      "bytes": 2465,
+      "sha256": "0fe24b984f0aca70e47c4d910a58cdfc5faf38d52c74cc64b395e687562846e6"
+    },
+    {
+      "path": "mass-and-ventilation/compiler.log",
+      "bytes": 1250,
+      "sha256": "cec20a01db2e899f9bdccfb3107028d2be03505661a472120057229447f7fc49"
+    },
+    {
+      "path": "mass-and-ventilation/dt1-native.json.gz",
+      "bytes": 14649,
+      "sha256": "d16df5512ab84cfd8fc217c7d40e7efdf8cdf0f6d799104530429f44908e8bc6"
+    },
+    {
+      "path": "mass-and-ventilation/dt1-request.json",
+      "bytes": 2314,
+      "sha256": "5d5be2c00dddfe076f25607ac0440ba07b7426ec40860e43e3d84b35509fd755"
+    },
+    {
+      "path": "mass-and-ventilation/dt15-native.json.gz",
+      "bytes": 14639,
+      "sha256": "b5c8ba370b1bee16fcc705b80b03b265ea7535b7f133c4661786c644adb98747"
+    },
+    {
+      "path": "mass-and-ventilation/dt15-request.json",
+      "bytes": 2316,
+      "sha256": "0c3ead41a2e0e97c67d1247ac44d0101d9fc566c3036189d8b126668534cbd55"
+    },
+    {
+      "path": "mass-and-ventilation/dt30-native.json.gz",
+      "bytes": 14588,
+      "sha256": "75f23c9180efecd85f3a7295fef523acf9f8fdce792f72ce72e31cfef7c136a7"
+    },
+    {
+      "path": "mass-and-ventilation/dt30-request.json",
+      "bytes": 2316,
+      "sha256": "9325b58737627ab9586aa07d7e1b9b55fca78e00f39b7e03dc3760b9898783fb"
+    },
+    {
+      "path": "mass-and-ventilation/dt60-native.json.gz",
+      "bytes": 12711,
+      "sha256": "f09de8ca0339114fba6d38fe205980960260a1ac13a9a884ab1c2a7faa8729d0"
+    },
+    {
+      "path": "mass-and-ventilation/dt60-request.json",
+      "bytes": 2316,
+      "sha256": "c751fdb00eeeefc279fac9ffbdc2a22d2c6f0f09548a4e0055b8bf2af6d1a354"
+    },
+    {
+      "path": "mass-and-ventilation/execute.mos",
+      "bytes": 1639,
+      "sha256": "a6f8a878f388b477aba55f280af9426de1b29b7918c3d8f7edc2453487986ef1"
+    },
+    {
+      "path": "mass-and-ventilation/process.json",
+      "bytes": 22,
+      "sha256": "1e3f6691f455051e8adb15d961e4bf3c7a17e83dd88b2afdd13315cc288250bb"
+    },
+    {
+      "path": "mass-and-ventilation/reference.csv.gz",
+      "bytes": 4610,
+      "sha256": "d33baf14875ed02680400926556bd49d5b94b7cef863ba487224e13d9dc0fdb7"
+    },
+    {
+      "path": "model.json",
+      "bytes": 3142,
+      "sha256": "953c0012021f38f1e5b5772288d3718e084cff80bba427d5054840084e63a511"
+    },
+    {
+      "path": "model.trig",
+      "bytes": 4831,
+      "sha256": "a545e8b8c4a7c08fc97de575b3bcf25edd5a50390e84d29c4ffcb1c88702f784"
+    },
+    {
+      "path": "off-grid-gain/CoupledReference.mo",
+      "bytes": 1386,
+      "sha256": "ac334ac6c2519b6bb375db0a9149ba95b40485dd3c46cc668dfb99ae4de11bf4"
+    },
+    {
+      "path": "off-grid-gain/Harness.mo",
+      "bytes": 100,
+      "sha256": "e18d67b1d2e232c10b9b43c56df667913893559201d5010d25034a21a1e0853a"
+    },
+    {
+      "path": "off-grid-gain/RoomReference.mo",
+      "bytes": 2465,
+      "sha256": "0fe24b984f0aca70e47c4d910a58cdfc5faf38d52c74cc64b395e687562846e6"
+    },
+    {
+      "path": "off-grid-gain/compiler.log",
+      "bytes": 1235,
+      "sha256": "c95fcbb33cd1a5b644b8f5954a86c853ad23c116ccc813bb45fa63197df47c04"
+    },
+    {
+      "path": "off-grid-gain/dt1-native.json.gz",
+      "bytes": 14700,
+      "sha256": "02ea683a1750d150c4d2717aaa05ca676bd5770da264d906364f84ab0f472fa7"
+    },
+    {
+      "path": "off-grid-gain/dt1-request.json",
+      "bytes": 2419,
+      "sha256": "f729010df5c2e8fd148451bdc990961217b7fb103f704d736a379f3314dfca69"
+    },
+    {
+      "path": "off-grid-gain/dt15-native.json.gz",
+      "bytes": 14621,
+      "sha256": "73d165f8cf7f4164bc29968e2bde4f559c139108d09ef24d8140cdef3ac943f3"
+    },
+    {
+      "path": "off-grid-gain/dt15-request.json",
+      "bytes": 2421,
+      "sha256": "a0b4228a05b72e6fbcb17ec59bf52e75e3c26f15a2cf5bfacc6020dbb2374c38"
+    },
+    {
+      "path": "off-grid-gain/dt30-native.json.gz",
+      "bytes": 14632,
+      "sha256": "5b0a9c49290f438039d65096162b55d3edad175561a0de8bd1c2fd2d45e296e6"
+    },
+    {
+      "path": "off-grid-gain/dt30-request.json",
+      "bytes": 2421,
+      "sha256": "b7e5aeca9262e68cff44614e6567946e78a11b812188576f7371641d7acea1a7"
+    },
+    {
+      "path": "off-grid-gain/dt60-native.json.gz",
+      "bytes": 12710,
+      "sha256": "8a6822d07a8ac2578feaac79c3e83c45207b1d6fb030bb42448e591ef67532cc"
+    },
+    {
+      "path": "off-grid-gain/dt60-request.json",
+      "bytes": 2421,
+      "sha256": "9fb31f34c2012efd11d5628504aa4699fd463c48c429a16d4444f30e614acac3"
+    },
+    {
+      "path": "off-grid-gain/execute.mos",
+      "bytes": 1618,
+      "sha256": "28269bbd607c5b8ad2449ee6e17d85df6332c3182dbd84346bbcb3292fa955e8"
+    },
+    {
+      "path": "off-grid-gain/process.json",
+      "bytes": 22,
+      "sha256": "1e3f6691f455051e8adb15d961e4bf3c7a17e83dd88b2afdd13315cc288250bb"
+    },
+    {
+      "path": "off-grid-gain/reference.csv.gz",
+      "bytes": 4692,
+      "sha256": "065346a8bbc3e78f2526233466ffdf8fe053f35327faca2a9cca14788a67794b"
+    },
+    {
+      "path": "provenance.json",
+      "bytes": 13581,
+      "sha256": "1c5406cf76df1bb3cb02e4bd634149e808db32e2120de2441a3960abe3c89b5f"
+    },
+    {
+      "path": "result.json",
+      "bytes": 4054,
+      "sha256": "3c1dba2354ca72df001ed731b1d2ab1fe877a088d487a71ea40830f39047723e"
+    },
+    {
+      "path": "review.html",
+      "bytes": 4526,
+      "sha256": "15f0f359e50452f47cc1fce47eac177a3799ab54669934f125712ed09993db5c"
+    },
+    {
+      "path": "review.md",
+      "bytes": 5781,
+      "sha256": "e9881827805bbf3618075b11e52aba4f6474baca0398027314660cc99c9d1daf"
+    },
+    {
+      "path": "room-wasm.json",
+      "bytes": 4145,
+      "sha256": "6d03585a02cd39df1f93b8aaa54f4284469592832d97be7e6bd1f3fd82c2403e"
+    },
+    {
+      "path": "source/contracts/simulation-generated.ts",
+      "bytes": 17881,
+      "sha256": "fc244be09bf39eaca6b9893c108309069fcf9fa38e5ccbff5d17e5b367c1f981"
+    },
+    {
+      "path": "source/contracts/thermal-generated.ts",
+      "bytes": 5238,
+      "sha256": "bf3f478a3eb481716316a9439167dd2b825ea49345982d4093d6e5135af9a493"
+    },
+    {
+      "path": "source/crates/s223-plant-sim/src/identity.rs",
+      "bytes": 8847,
+      "sha256": "3a151749c1523c8196d2b348a3c23d789fe54777cfea46a98b7fffa0579f0351"
+    },
+    {
+      "path": "source/crates/s223-plant-sim/src/network_runtime/envelope.rs",
+      "bytes": 5626,
+      "sha256": "539f1ebf29f797e7ddbcfac9e93cc074a99ae83ccbf48788b1815dec55a48bec"
+    },
+    {
+      "path": "source/crates/s223-plant-sim/src/network_runtime/result.rs",
+      "bytes": 17356,
+      "sha256": "302cc1c984fb68b100c4d46cff07e0cec1a604aafe87fce42aed87132e272973"
+    },
+    {
+      "path": "source/crates/s223-plant-sim/src/network_runtime.rs",
+      "bytes": 20589,
+      "sha256": "c54f434f9531b72cc305598f315e48b76448a4a8274b05d65519aa6c5272d39b"
+    },
+    {
+      "path": "source/crates/s223-plant-sim/src/thermal/mod.rs",
+      "bytes": 7608,
+      "sha256": "55291b199db6671b354a3c5b681b85bb4aab9e3916dbfbb18886f9230621accc"
+    },
+    {
+      "path": "source/crates/s223-plant-sim/src/thermal/runtime.rs",
+      "bytes": 10177,
+      "sha256": "f797963954ea39b36700060964e4c7b5fc24613ed74b3fb45e5aee1ae6f9d77d"
+    },
+    {
+      "path": "source/crates/s223-plant-sim/src/thermal/types.rs",
+      "bytes": 8236,
+      "sha256": "cc5ab4d2b05b9dcbe7561188cc9a5c28b2b992b37d367d77adede2e059289e12"
+    },
+    {
+      "path": "source/crates/s223-plant-sim/src/types.rs",
+      "bytes": 18843,
+      "sha256": "7a2a4c42cc151ef7a9a46eeda7de53d0bf0cc665e41861213e13440591aa23c4"
+    },
+    {
+      "path": "source/crates/s223-plant-sim/tests/thermal_coupling.rs",
+      "bytes": 10210,
+      "sha256": "06aba6e336a7625e92d7577d01c2542fd141cdf0c39186e6bce2d5aeff55a44d"
+    },
+    {
+      "path": "source/crates/s223-wasm/src/thermal_api.rs",
+      "bytes": 6122,
+      "sha256": "9fc105af3bd4b8a28d4f9fe6aec086b0a9b60db45a4531c9dffeb5b94582cb49"
+    },
+    {
+      "path": "source/scripts/check-thermal-coupling-wasm.mjs",
+      "bytes": 2742,
+      "sha256": "b8e34e08a833a71bf5fed338ec45971eaa89b4a2a731c92e668babb4f5c57832"
+    },
+    {
+      "path": "source/scripts/check-thermal-coupling.py",
+      "bytes": 6972,
+      "sha256": "103b099154def2effbef4a63f89798d837a07cb22149150dfa2b48b60d3096a4"
+    },
+    {
+      "path": "source/scripts/check-thermal-input-assets.py",
+      "bytes": 1143,
+      "sha256": "c94e77d589080c6160ba7c14d2bcd3511ff151ce9531881319822797ef38770e"
+    },
+    {
+      "path": "source/web/public/thermal-inputs/README.md",
+      "bytes": 8741,
+      "sha256": "19eff90d01adece0a6342428772b70c7c8f1eafbe17e8aedf6999ab62fd086aa"
+    },
+    {
+      "path": "source/web/src/components/ValidationPage.vue",
+      "bytes": 17036,
+      "sha256": "b998c59f5027061cc7427f231692137e1f3776dee770fdf06010054b06bdaace"
+    },
+    {
+      "path": "source/web/src/components/generated/NetworkResults.vue",
+      "bytes": 5517,
+      "sha256": "3148824d102dde4935b340791bd8a559934ed7ead3d8963d052c8cf60992ec4e"
+    },
+    {
+      "path": "source/web/src/components/generated/SimulationView.vue",
+      "bytes": 12006,
+      "sha256": "c08e5c5be39d4440b4d21a3fb5c596b51cc4785373e2c37dd276c8ee0ae963f3"
+    },
+    {
+      "path": "source/web/src/components/generated/ThermalInputsGuide.vue",
+      "bytes": 11878,
+      "sha256": "58efa6f446f4df3a4495e11fd53c0696c6c1a65d46447444e79a27c71fc7a414"
+    },
+    {
+      "path": "source/web/src/lib/project-examples.ts",
+      "bytes": 5850,
+      "sha256": "7c0e47f6cfb71e427c78a119e91b3f3ff3ab61e15c8b25262be8daa583ecb2ca"
+    },
+    {
+      "path": "source/web/src/lib/project.ts",
+      "bytes": 21838,
+      "sha256": "4f64fbedf5aa017bbca69e9b212d6aadd0d7075ae5c158be1d12ac709fdb872a"
+    },
+    {
+      "path": "source/web/tests/browser/thermal-inputs.spec.ts",
+      "bytes": 4799,
+      "sha256": "08e2ee6261848dc837a449d00716b01a760b1ed548ff04242857d7e11a50bfa3"
+    },
+    {
+      "path": "standalone-vdi-result.json",
+      "bytes": 5423,
+      "sha256": "32703a7bd9e63e340466a7dc4b4f847dc6c88b4b53db7aba9e93cc467e179a88"
+    },
+    {
+      "path": "standalone-vdi-wasm.json",
+      "bytes": 1721,
+      "sha256": "6859718f1598678da561fbf840dce31d46ff38791b0a821384dd34982e7c50b2"
+    },
+    {
+      "path": "thermal-context.json",
+      "bytes": 1448,
+      "sha256": "cbbd5888c0cb68025d5440ec9a29c26c1ade2e3c296efb9f7ee5309314cfa97d"
+    },
+    {
+      "path": "thermal-coupled-request.json",
+      "bytes": 2282,
+      "sha256": "94ed234fe169f807596ff106884c335e4c1797e28f8fff6600b948c44045f5fa"
+    },
+    {
+      "path": "wasm-parity.json",
+      "bytes": 2085,
+      "sha256": "e5ffdd0d9d2076456b7708ffa048ae01c44aed1456748b3ad41dd6981df011b3"
+    }
+  ]
+}

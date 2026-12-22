@@ -14,7 +14,7 @@ pub struct SimulationRequest {
     pub outdoor_air_c: f64,
     /// Fraction of supply mass flow supplied by outdoor air, in [0, 1].
     pub outdoor_air_fraction: f64,
-    /// Prescribed return-air temperature, degrees Celsius; the zone itself is not dynamic.
+    /// Prescribed return-air boundary temperature, or initial temperature of explicitly dynamic zones, degrees Celsius.
     pub return_air_c: f64,
     /// Initial supply air temperature, degrees Celsius.
     pub initial_supply_air_c: f64,
@@ -83,6 +83,16 @@ pub struct MixingDamperModel {
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, TS)]
 #[serde(deny_unknown_fields, rename_all = "camelCase")]
 pub struct NetworkParameters {
+    /// Optional explicitly sourced envelope coupled conservatively to dynamic room air.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub thermal_envelope: Option<crate::ThermalCoupling>,
+    /// Optional whole-second internal physics cadence for open-loop models.
+    /// Must divide the output interval; cannot be combined with controller execution.
+    /// Output sampling and the maximum 20,000 internal steps remain unchanged.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub physics_timestep_seconds: Option<f64>,
     /// Optional explicit whole-second control/physics cadence within the requested output interval.
     /// Useful for fast source controllers; output samples retain request.timestepSeconds.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -251,6 +261,10 @@ pub struct Sample {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct SimulationResult {
+    /// Additional envelope states and joint conservation accounting, only when explicitly configured.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub thermal_envelope: Option<crate::CoupledThermalResult>,
     /// Nonfatal declared-model assumptions, retained in the simulation envelope.
     #[serde(default)]
     pub diagnostics: Vec<pid_model::Diagnostic>,
@@ -272,7 +286,7 @@ pub struct SimulationResult {
     pub reservoir_energy_removed_j: f64,
     /// Water storage change minus coil heat plus reservoir rejection, joules.
     pub water_energy_balance_residual_j: f64,
-    /// Combined air and water conservation residual, joules.
+    /// Combined fluid and, when configured, additional envelope conservation residual, joules.
     pub combined_energy_balance_residual_j: f64,
     /// Actual outdoor/return mass-weighted inlet temperature, degrees Celsius.
     pub mixed_air_c: f64,

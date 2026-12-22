@@ -1,0 +1,175 @@
+{
+  "status": "pass",
+  "scope": "Constant-density sensible room-air storage and serial ventilation. No envelope or radiant storage is represented.",
+  "wholeBuildingValidated": false,
+  "buildingsCommit": "d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7",
+  "cliSha256": "eeef44baa2285d56a1fc8d0d3c0a726ec5b53aad1248218a13fd223dcbaaea59",
+  "checkerSha256": "698961d77dcbd4dcfe9d3d68dd71f6001ab39a543866fc1337cde7dd72f60f06",
+  "fixtureSha256": "0fe24b984f0aca70e47c4d910a58cdfc5faf38d52c74cc64b395e687562846e6",
+  "projectSha256": "953c0012021f38f1e5b5772288d3718e084cff80bba427d5054840084e63a511",
+  "casesSha256": "d8e297630dbf6e7db8648bfbacd7605a5187a57178935dd0c5fc43cc66d712b6",
+  "cases": {
+    "sealed-equilibrium": {
+      "pass": true,
+      "input": {
+        "id": "sealed-equilibrium",
+        "massFlow": 0,
+        "loadA": 0,
+        "loadB": 0,
+        "initialC": 24,
+        "supplyC": 24,
+        "volumeA": 100,
+        "volumeB": 200
+      },
+      "reference": {
+        "maximumEnergyResidualJ": 0.0,
+        "csvSha256": "1f5c9d935d6fc540800a64c9cb8fb17ab41a538d612501663b5d12d84574da06",
+        "harnessSha256": "400985b0a0beccc230fd1d65ae3a5ac767e95a34ec186fd1c9608cc3d2aa3182",
+        "scriptSha256": "e2b8012e152c5645d79732b5e7b607ed34ebb66887295c2570484ca9b50c0f83"
+      },
+      "projectRdfExactParity": true,
+      "firstOrderRefinement": true,
+      "errorsK": {
+        "dt60": 0.0,
+        "dt30": 0.0,
+        "dt15": 0.0,
+        "dt1": 0.0
+      }
+    },
+    "sealed-gains": {
+      "pass": true,
+      "input": {
+        "id": "sealed-gains",
+        "massFlow": 0,
+        "loadA": 500,
+        "loadB": 250,
+        "initialC": 20,
+        "supplyC": 20,
+        "volumeA": 100,
+        "volumeB": 200
+      },
+      "reference": {
+        "maximumEnergyResidualJ": 1.024454832077026e-08,
+        "csvSha256": "605de95584fe3b36c66c7137ed3b3ccd4e21aeec53c1331bdaa1e5c16ee0ad08",
+        "harnessSha256": "5c2177c6101d36ede09ca1cf9b847e402ec289bd1de128a48e560a5048da03f6",
+        "scriptSha256": "e919a1f372bd113ee06c4e16e2f3b2196197f86ccce580c1f54c0716fc267f13"
+      },
+      "projectRdfExactParity": true,
+      "firstOrderRefinement": true,
+      "errorsK": {
+        "dt60": 2.2737367544323206e-13,
+        "dt30": 4.121147867408581e-13,
+        "dt15": 7.744915819785092e-13,
+        "dt1": 9.50706180447014e-12
+      }
+    },
+    "sealed-cooling": {
+      "pass": true,
+      "input": {
+        "id": "sealed-cooling",
+        "massFlow": 0,
+        "loadA": -200,
+        "loadB": -350,
+        "initialC": 24,
+        "supplyC": 24,
+        "volumeA": 100,
+        "volumeB": 200
+      },
+      "reference": {
+        "maximumEnergyResidualJ": 1.024454832077026e-08,
+        "csvSha256": "baa3674831a33c64dae9fdd90a1f346e02cd2b20f5490961e7e341293c100953",
+        "harnessSha256": "4cfaa0e7586891fb76f7321b7d80ccc465623d4b2c2d94bc69841ab72aa559fc",
+        "scriptSha256": "aa37df960aee6328781732f5af9ac613d1c9c963f025e1e0277ce9d50bd10215"
+      },
+      "projectRdfExactParity": true,
+      "firstOrderRefinement": true,
+      "errorsK": {
+        "dt60": 2.078337502098293e-13,
+        "dt30": 2.3447910280083306e-13,
+        "dt15": 6.572520305780927e-13,
+        "dt1": 7.295497539416829e-12
+      }
+    },
+    "ventilation-cooling": {
+      "pass": true,
+      "input": {
+        "id": "ventilation-cooling",
+        "massFlow": 0.1,
+        "loadA": 0,
+        "loadB": 0,
+        "initialC": 28,
+        "supplyC": 16,
+        "volumeA": 100,
+        "volumeB": 200
+      },
+      "reference": {
+        "maximumEnergyResidualJ": 1.629814505577087e-08,
+        "csvSha256": "0b73b9c2842d9249c929a51921d24353a8bf8d0fd23bac91cf65967e684302d5",
+        "harnessSha256": "c029a15983d12f55c37fe24ef363ae598747952500308b1487871dd617a5036e",
+        "scriptSha256": "e9d6185d87ec1bc6b10010b0867e55e62ef772d7d7acf2454e011cce2d648d40"
+      },
+      "projectRdfExactParity": true,
+      "firstOrderRefinement": true,
+      "errorsK": {
+        "dt60": 0.11272222654663011,
+        "dt30": 0.05576401679457277,
+        "dt15": 0.02773556688374157,
+        "dt1": 0.001840037543463069
+      }
+    },
+    "ventilated-gains": {
+      "pass": true,
+      "input": {
+        "id": "ventilated-gains",
+        "massFlow": 0.1,
+        "loadA": 500,
+        "loadB": 250,
+        "initialC": 24,
+        "supplyC": 20,
+        "volumeA": 100,
+        "volumeB": 200
+      },
+      "reference": {
+        "maximumEnergyResidualJ": 1.263106241822243e-08,
+        "csvSha256": "65b3b619ab46bde58385b77d54debb663df848f65a116e6932c698ae1186ca45",
+        "harnessSha256": "ca21c560b3fac3c92883188a8fe9834c8f080b54fea0028367be1974efc588b8",
+        "scriptSha256": "5fea9fbf96bdd607f61a3eb8af16a8788ff83d14ebf8951229e056f99fdc33e7"
+      },
+      "projectRdfExactParity": true,
+      "firstOrderRefinement": true,
+      "errorsK": {
+        "dt60": 0.015129884535113547,
+        "dt30": 0.007524461170444141,
+        "dt15": 0.003752179967264624,
+        "dt1": 0.0002495242232534167
+      }
+    },
+    "higher-flow-unequal-rooms": {
+      "pass": true,
+      "input": {
+        "id": "higher-flow-unequal-rooms",
+        "massFlow": 0.2,
+        "loadA": 500,
+        "loadB": 250,
+        "initialC": 26,
+        "supplyC": 12,
+        "volumeA": 100,
+        "volumeB": 200
+      },
+      "reference": {
+        "maximumEnergyResidualJ": 1.629814505577087e-08,
+        "csvSha256": "dd67dea47aa64e00febe7c67e85678a0125ac70c5da2fa8d485125e2bec2d101",
+        "harnessSha256": "ed1b5651e38378d7985ba3018865f8a514a9600b40137b1876fe294d8e9ec4b8",
+        "scriptSha256": "2da5c52078002b187e9cd1aa11f1918281cc84b58738d6571e55d2cb5cefb7a6"
+      },
+      "projectRdfExactParity": true,
+      "firstOrderRefinement": true,
+      "errorsK": {
+        "dt60": 0.2210978114278923,
+        "dt30": 0.10816553005397722,
+        "dt15": 0.053509805918139364,
+        "dt1": 0.003532537742348296
+      }
+    }
+  }
+}

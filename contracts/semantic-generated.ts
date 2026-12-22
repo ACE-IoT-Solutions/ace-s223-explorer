@@ -2,6 +2,14 @@
 
 export type SemanticIssue = {
 /**
+ * Label from the submitted or inferred model, independent of generated views.
+ */
+focusLabel: string | null,
+/**
+ * The focus is a subject in the model, rather than only in the ontology.
+ */
+focusExists: boolean,
+/**
  * SHACL constraint component IRI.
  */
 code: string,

@@ -1,0 +1,41 @@
+name: Published OpenBuildingControl benchmarks
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  published-trajectories:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Choose a fresh benchmark evidence directory
+        id: benchmark-output
+        run: echo "directory=$RUNNER_TEMP/s223-obc-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - name: Verify benchmark output isolation and evidence preservation
+        run: python3 -m unittest discover -s scripts/tests -p 'test_ci_benchmark_outputs.py'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.85.0
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned OpenModelica compiler
+        uses: OpenModelica/setup-openmodelica@a7cd5d2f28118944f412b5cb99e936b9210ad21b
+        with:
+          version: '1.27.1'
+          packages: omc
+      - name: Fetch checksum-pinned Buildings and Modelica libraries
+        run: python3 scripts/fetch-conformance-tools.py
+      - name: Compare current CDL runtime with published vectors and fresh Modelica
+        run: sh scripts/run-obc-benchmarks.sh "${{ steps.benchmark-output.outputs.directory }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: published-obc-benchmarks
+          path: |
+            ${{ steps.benchmark-output.outputs.directory }}/published
+            ${{ steps.benchmark-output.outputs.directory }}/modelica
+            ${{ steps.benchmark-output.outputs.directory }}/imports/*compiler.log

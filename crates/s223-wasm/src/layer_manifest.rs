@@ -1,5 +1,4 @@
 //! Evidence taken from actual native projection results, joined by source RDF identity.
-pub(crate) use crate::layer_resources::label;
 use crate::layer_resources::{read, ReadIndex};
 use crate::{GeneratedArtifacts, LayerContext, LayerCoverage, LayerManifest, MissingLayerResource};
 use pid_model::{Diagnostic, Severity};
@@ -7,6 +6,7 @@ use s223_rdf::Graph;
 
 pub(super) fn layer(id: &str, label: &str) -> LayerManifest {
     LayerManifest {
+        designer_inputs: vec![],
         pending: false,
         id: id.into(),
         label: label.into(),
@@ -217,10 +217,27 @@ fn build_inner(
                     {
                         continue;
                     }
-                    match pid_model::model_design_value(graph, Some(&instance.handler_id), &format!("urn:ace:s223-context:{key}")) {
-                        Ok(Some(value)) => read(&mut analytics,&mut index,&value.iri,&format!("shared design value: {key}")),
-                        Ok(None) => missing(&mut analytics,&instance.handler_id,&format!("APAR needs a model design value or explicit analytics context for {key}")),
-                        Err(errors) => diagnostics(&mut analytics,&errors),
+                    match pid_model::model_design_value(
+                        graph,
+                        Some(&instance.handler_id),
+                        &format!("urn:ace:s223-context:{key}"),
+                    ) {
+                        Ok(Some(value)) => read(
+                            &mut analytics,
+                            &mut index,
+                            &value.iri,
+                            &format!("shared design value: {key}"),
+                        ),
+                        Ok(None) => {
+                            analytics.designer_inputs.push(crate::DesignerInput {
+                                key: key.into(),
+                                label: crate::context_labels::label(key),
+                                owner: instance.handler_id.clone(),
+                                source: format!("urn:ace:s223-context:{key}"),
+                            });
+                            missing(&mut analytics,&instance.handler_id,&format!("APAR needs a model design value or explicit analytics context for {key}"));
+                        }
+                        Err(errors) => diagnostics(&mut analytics, &errors),
                     }
                 }
             }
@@ -300,6 +317,7 @@ pub(crate) fn finish_evaluated(
     output: &GeneratedArtifacts,
     layers: &mut [LayerManifest],
 ) {
+    let index = ReadIndex::new(graph);
     for diagnostic in &output.diagnostics {
         let id = match diagnostic.layer.as_deref() {
             Some("control" | "analytics" | "simulation" | "hmi" | "brick" | "guideline36") => {
@@ -314,10 +332,9 @@ pub(crate) fn finish_evaluated(
             }
         }
     }
-    let projection = pid_model::project_graph(graph, None).ok();
     for layer in layers.iter_mut().filter(|l| !l.pending) {
         layer.consumed.sort_by(|a, b| a.iri.cmp(&b.iri));
-        crate::layer_requirements::finish(graph, layer);
+        crate::layer_requirements::finish_indexed(&index, layer);
         // Requirements normalize global targets to actual model resources.
         // Compare after that normalization when refreshing a completed manifest.
         let mut unique = Vec::new();
@@ -329,11 +346,16 @@ pub(crate) fn finish_evaluated(
                 true
             }
         });
-        if let Some(projection) = projection.as_ref() {
-            crate::layer_observation::apply(projection, layer);
-        }
         if layer.id == "control" && output.cdl.is_none() {
             layer.coverage.supported = 0;
+        }
+    }
+    if layers
+        .iter()
+        .any(|layer| !layer.pending && !layer.coverage.missing.is_empty())
+    {
+        if let Ok(projection) = pid_model::project_graph(graph, None) {
+            crate::layer_observation::apply_layers(&projection, layers);
         }
     }
 }

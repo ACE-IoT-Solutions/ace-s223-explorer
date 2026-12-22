@@ -1,0 +1,64 @@
+{
+  "status": "pass",
+  "scope": "standalone-linear-sensible-room-envelope",
+  "wholeBuildingValidated": false,
+  "hvacCoupled": false,
+  "checks": [
+    {
+      "case": "TestCase1",
+      "timestepSeconds": 30,
+      "samples": 1441,
+      "completeThermalResultEqual": true
+    },
+    {
+      "case": "TestCase1",
+      "timestepSeconds": 60,
+      "samples": 1441,
+      "completeThermalResultEqual": true
+    },
+    {
+      "case": "TestCase1",
+      "timestepSeconds": 150,
+      "samples": 1441,
+      "completeThermalResultEqual": true
+    },
+    {
+      "case": "TestCase1",
+      "timestepSeconds": 300,
+      "samples": 1441,
+      "completeThermalResultEqual": true
+    },
+    {
+      "case": "TestCase2",
+      "timestepSeconds": 30,
+      "samples": 1441,
+      "completeThermalResultEqual": true
+    },
+    {
+      "case": "TestCase2",
+      "timestepSeconds": 60,
+      "samples": 1441,
+      "completeThermalResultEqual": true
+    },
+    {
+      "case": "TestCase2",
+      "timestepSeconds": 150,
+      "samples": 1441,
+      "completeThermalResultEqual": true
+    },
+    {
+      "case": "TestCase2",
+      "timestepSeconds": 300,
+      "samples": 1441,
+      "completeThermalResultEqual": true
+    }
+  ],
+  "maximumTemperatureDifferenceK": 0,
+  "maximumResidualDifferenceJ": 0,
+  "residualDifferenceLimitJ": 0.02,
+  "individualResidualLimitJ": 0.05,
+  "wasmSha256": "63320eab162042d84ef360e32b9ad07bfde7be743d93bfe58d9fe2972a89de74",
+  "nativeReceiptSha256": "1f89ab34a5ea080c061dd1acf69a33667bf60160d28a8b6acd7a6101736e6517",
+  "nativeCliSha256": "a192608999675cc82a07fb0736ec1de42fcdf78919a46260424e3ebd79cffeb3",
+  "checkerSha256": "82076e67390ac80e96aef556af2508d0ab0bd4eabc2f1273168aa2dcdae1a7a2"
+}

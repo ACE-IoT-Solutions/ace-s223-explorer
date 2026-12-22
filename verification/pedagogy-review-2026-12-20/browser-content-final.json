@@ -1,0 +1,38 @@
+{
+  "scope": "Local automated functional checks; no human, hosted or independent physical acceptance",
+  "rawReportSha256": "f39d2b6b4a8ce99eb0b2857a2057f8961ddf339e3675cbf376c18b47097eb46a",
+  "stats": {
+    "startTime": "2026-12-21T03:28:18.578Z",
+    "duration": 4023.611,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "cases": [
+    {
+      "file": "learning.spec.ts",
+      "title": "all authored lessons render, deep links select the lesson, and completion persists",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1915
+        }
+      ]
+    },
+    {
+      "file": "lesson-evidence.spec.ts",
+      "title": "every lesson presents its exact escaped source, accessible figure, and worked reasoning",
+      "status": "expected",
+      "expectedStatus": "passed",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1740
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "scope": "Asynchronous native inspector readiness in two existing browser checks; no application behavior, receiver scope or physical validation change.",
+  "capturedAt": "2026-12-22T05:46:05.969188+00:00",
+  "candidateBase": "366be128ddb1a24556423f9fb8c2eb23591a4ab2",
+  "local": {
+    "passed": 2,
+    "failed": 0,
+    "reportSha256": "54d5bbf3561ad8704738dd1e99b1d25a79c3bdea7f9730031f34d9b306247185",
+    "startedAt": "2026-12-22T05:43:59.263Z"
+  },
+  "ciFailure": {
+    "runId": 50978996898,
+    "jobId": 157382400015,
+    "passed": 57,
+    "failed": 2,
+    "skipped": 1,
+    "cause": "Native source inspector exact-identity assertions used the implicit 5000 ms deadline; sibling native-operation checks use 120000 ms. Exact source identities, Function/Property provenance, delete and Undo checks are retained.",
+    "excerptSha256": "f51040dad5f57aefbe2dfb279619e6289dafbf46804898845e71ceb232d38b8f"
+  },
+  "newCiStatus": "pending",
+  "independentPhysicalValidation": false,
+  "humanLearningValidated": false,
+  "sourceSha256": {
+    "web/tests/browser/shared-cdl.spec.ts": "69f24ede080328849020d6678dec616e3a9821b90725c625ae2ce49cedbc069f",
+    "web/tests/browser/sixth-workspace.spec.ts": "cd0e7f92d7a09349663e3137d16d5258cc89f82eff37f086018593faf02dcdd7"
+  }
+}

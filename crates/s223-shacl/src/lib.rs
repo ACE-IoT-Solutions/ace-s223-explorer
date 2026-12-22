@@ -32,6 +32,12 @@ impl std::error::Error for EngineError {}
 #[serde(rename_all = "camelCase")]
 #[ts(rename_all = "camelCase")]
 pub struct SemanticIssue {
+    /// Label from the submitted or inferred model, independent of generated views.
+    #[serde(default)]
+    pub focus_label: Option<String>,
+    /// The focus is a subject in the model, rather than only in the ontology.
+    #[serde(default)]
+    pub focus_exists: bool,
     /// SHACL constraint component IRI.
     pub code: String,
     /// Focus node RDF term rendered in N-Triples form.
@@ -133,11 +139,19 @@ impl Engine {
         }
         vocabulary::check(&quads, &self.known_classes)?;
         let asserted_turtle = graph.to_turtle().map_err(err)?;
-        let asserted = shifty_parse::load_turtle(asserted_turtle.as_bytes(), None).map_err(err)?;
+        let mut asserted = oxrdf::Graph::new();
+        graph
+            .store()
+            .visit_quads(|quad| {
+                if quad.graph_name.is_default_graph() {
+                    asserted.insert(oxrdf::TripleRef::from(quad));
+                }
+            })
+            .map_err(err)?;
         let session = self
             .compiled
             .session(
-                SessionData::Separate(asserted.graph),
+                SessionData::Separate(asserted),
                 SessionOptions {
                     graph_mode: ValidationGraphMode::Union,
                     inference: true,
@@ -166,13 +180,43 @@ impl Engine {
             .map(|triple| format!("{triple} .\n"))
             .collect();
         let model_turtle = format!("{asserted_turtle}{inferred_turtle}");
-        let model = Graph::new().map_err(err)?;
-        model.load_turtle(&model_turtle).map_err(err)?;
+
         let report_turtle = report_turtle(&report, &self.compiled);
+        let mut focus_subjects = HashSet::new();
+        let mut focus_labels = std::collections::HashMap::new();
+        let mut index_focus = |triple: oxrdf::TripleRef<'_>| {
+            let subject = triple.subject.into_owned();
+            focus_subjects.insert(subject.clone());
+            if triple.predicate.as_str() == "http://www.w3.org/2000/01/rdf-schema#label" {
+                if let oxrdf::TermRef::Literal(value) = triple.object {
+                    focus_labels
+                        .entry(subject)
+                        .and_modify(|current: &mut String| {
+                            if value.value() < current.as_str() {
+                                *current = value.value().to_owned();
+                            }
+                        })
+                        .or_insert_with(|| value.value().to_owned());
+                }
+            }
+        };
+        for quad in quads.iter().filter(|q| q.graph_name.is_default_graph()) {
+            index_focus(oxrdf::TripleRef::from(quad.as_ref()));
+        }
+        for triple in session.inferred() {
+            index_focus(triple.as_ref());
+        }
+        let subject = |term: &oxrdf::Term| match term {
+            oxrdf::Term::NamedNode(n) => Some(oxrdf::NamedOrBlankNode::NamedNode(n.clone())),
+            oxrdf::Term::BlankNode(n) => Some(oxrdf::NamedOrBlankNode::BlankNode(n.clone())),
+            _ => None,
+        };
         let issues = report
             .results
             .iter()
             .map(|result| SemanticIssue {
+                focus_label: subject(&result.focus).and_then(|s| focus_labels.get(&s).cloned()),
+                focus_exists: subject(&result.focus).is_some_and(|s| focus_subjects.contains(&s)),
                 code: result.component.as_str().to_owned(),
                 focus: result.focus.to_string(),
                 path: result.path.as_ref().map(ToString::to_string),
@@ -186,16 +230,23 @@ impl Engine {
                     .unwrap_or_default(),
             })
             .collect();
-        let model_quads = model
-            .store()
-            .iter()
-            .collect::<Result<Vec<_>, _>>()
-            .map_err(err)?;
-        let applicable = model_quads.iter().any(|q| {
-            q.predicate.as_str() == "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
-                && matches!(&q.object, oxigraph::model::Term::NamedNode(node)
+        let relevant = |triple: oxrdf::TripleRef<'_>| {
+            triple.predicate.as_str() == "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+                && matches!(triple.object, oxrdf::TermRef::NamedNode(node)
                     if node.as_str().starts_with(S223) && self.target_classes.contains(node.as_str()))
-        });
+        };
+        let mut applicable = session
+            .inferred()
+            .iter()
+            .any(|triple| relevant(triple.as_ref()));
+        graph
+            .store()
+            .visit_quads(|quad| {
+                if quad.graph_name.is_default_graph() && relevant(oxrdf::TripleRef::from(quad)) {
+                    applicable = true;
+                }
+            })
+            .map_err(err)?;
         Ok(SemanticReport {
             conforms: report.conforms,
             complete: true,

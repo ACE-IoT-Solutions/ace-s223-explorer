@@ -25,7 +25,7 @@ test('every layer lesson teaches model reuse and supplied settings and all excer
  for(const lesson of lessons)for(const section of lesson.sections){
   if(section.turtleExample){
    assert.equal(section.turtleExample.sourcePath,'web/public/models/one-model-running.ttl');
-   assert.match(section.turtleExample.code,/urn:pid:apar-instrumented-ahu:/);
+   assert.match(section.turtleExample.code,/urn:pid:guideline36-two-zone:/);
    assert.doesNotMatch(section.turtleExample.code,/urn:pid:reference-vav:/);
   }
  }
@@ -33,11 +33,11 @@ test('every layer lesson teaches model reuse and supplied settings and all excer
 });
 
 test('actual five-use evidence retains one Property identity and exact native source hashes',()=>{
- const source=read('verification/sixth-pass/learning/source.json');
+ const source=read('verification/communications-rust-review-2026-12-21/running-model/source.json');
  assert.equal(createHash('sha256').update(readFileSync(new URL(`../../${source.project}`,import.meta.url))).digest('hex'),source.projectSha256);
  assert.equal(createHash('sha256').update(readFileSync(new URL('../../scripts/layer-learning-evidence.py',import.meta.url))).digest('hex'),source.generatorSha256);
  for(const [path,hash] of Object.entries(source.files))assert.equal(createHash('sha256').update(readFileSync(new URL(`../../${path}`,import.meta.url))).digest('hex'),hash,path);
- const artifact=read('verification/sixth-pass/learning/artifacts.json'),physical=read('verification/sixth-pass/learning/simulation.json'),iri=source.propertyIri;
+ const artifact=read('verification/communications-rust-review-2026-12-21/running-model/artifacts.json'),physical=read('verification/communications-rust-review-2026-12-21/running-model/simulation.json'),iri=source.propertyIri;
  assert.ok(artifact.scene.bindings.some((binding:{propertyId:string})=>binding.propertyId===iri));
  assert.ok(artifact.brick.points.some((point:{sourceId:string})=>point.sourceId===iri));
  assert.ok(artifact.fdd.aparInstances.some((instance:{bindings:{supply:string}})=>instance.bindings.supply===iri));
@@ -46,10 +46,10 @@ test('actual five-use evidence retains one Property identity and exact native so
 });
 
 test('published-status and cross-layer practice have taught sections and working layer lab links',()=>{
- const status=questions.find(question=>question.id==='standard-status-edition')!;
+ const status=read('web/src/data/questions-reference.json').questions.find((question:{id:string})=>question.id==='standard-status-edition')!;
  assert.match(status.prompt,/223-2026/);assert.doesNotMatch(status.explanation,/proposed/);
- assert.ok(status.sourceIds?.includes('ashrae-223-publication'));assert.equal(questionBankVersion,10);
- assert.ok(questions.filter(question=>question.topic==='layers').length>=6);
+ assert.ok(status.sourceIds?.includes('ashrae-223-publication'));assert.equal(questionBankVersion,11);
+ assert.ok(questions.filter(question=>question.topic==='layers').length>=16);
  for(const id of ['lab-move-supply-observation','lab-remove-setpoint-link','lab-change-control-context','lab-change-simulation-context','lab-generated-control-coverage']){
   const lab=labs.find(item=>item.id===id)!;assert.ok(lab);
   assert.match(lab.resources![0]!.href,/#workspace\/example\/[^?]+\?layer=(hmi|analytics|control|simulation)/);

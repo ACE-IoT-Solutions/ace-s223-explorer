@@ -1,0 +1,127 @@
+{
+  "benchmarkCi": "Remote execution is not recorded for the new OBC and building benchmark jobs in these receipts.",
+  "browserPerformance": {
+    "after": {
+      "completedSimulationMs": 19051.099999904633,
+      "hmiMs": 6667.199999809265,
+      "renameHmiMs": 9088.100000143051
+    },
+    "capturedOn": "2026-12-22"
+  },
+  "building": {
+    "externalReferenceCases": 2,
+    "nativeBlocked": 2,
+    "nativePassed": 0
+  },
+  "communicationsReview": "December 21 review follow-up has separate December 22 UTC runtime/browser receipts. Existing independent physical captures and their dates are unchanged; human sessions, complete pedantic cleanup and protocol-v2 work remain open.",
+  "communicationsRust": {
+    "browser": {
+      "development": {
+        "durationMs": 432311.65699999995,
+        "failed": 0,
+        "passed": 59,
+        "report": "verification/communications-rust-review-2026-12-21/browser-development.json",
+        "reportSha256": "62177cb5cbab6bbe42fa848951eb28bdcce46e591f2d27374fc9b66d60c58157",
+        "skipped": 1,
+        "skippedReason": "The configured-receiver acknowledgement test requires a separate endpoint fixture; the single local preview has no receiver endpoint. This run does not establish configured receiver or live workbook delivery.",
+        "startedAt": "2026-12-22T04:54:33.045Z",
+        "status": "pass"
+      },
+      "productionBasePath": {
+        "basePath": "/ace-s223-explorer/",
+        "durationMs": 424269.038,
+        "failed": 0,
+        "passed": 59,
+        "report": "verification/communications-rust-review-2026-12-21/browser-production.json",
+        "reportSha256": "961b4ca2e52c005e8f17d8210f59e46e176d1619a2093fac2e5610df04fff78a",
+        "skipped": 1,
+        "skippedReason": "The configured-receiver acknowledgement test requires a separate endpoint fixture; the single local preview has no receiver endpoint. This run does not establish configured receiver or live workbook delivery.",
+        "startedAt": "2026-12-22T05:02:18.467Z",
+        "status": "pass"
+      }
+    },
+    "capturedOn": "2026-12-22",
+    "frontendTests": 73,
+    "nativeTests": 606,
+    "openItems": [
+      "Human novice comprehension and practitioner lab sessions",
+      "Zero authored pedantic warnings and comprehensive boundary panic removal",
+      "Stateful WASM dataset registry (protocol v2 stretch)",
+      "Few-seconds interactive speed target",
+      "Hosted release and fresh independent physical execution"
+    ],
+    "status": "pass"
+  },
+  "controls": {
+    "buildingsVersion": "15.0.0",
+    "families": 4,
+    "publishedValues": 5868,
+    "signals": 63
+  },
+  "coupledThermal": {
+    "capturedOn": "2026-12-15",
+    "cases": 3,
+    "maximumError15sK": 0.004546574388598401,
+    "maximumError1sK": 0.00030044353764679954,
+    "runtimeComparisons": 12
+  },
+  "faults": {
+    "scenarios": 16
+  },
+  "localEvidenceCapturedOn": "2026-12-15",
+  "models": {
+    "examples": 15,
+    "wasmSha256": "db777a4a6436f8e1b08b94951a1b0226a0709659262dd6431619cd8da73778d9"
+  },
+  "pedagogy": {
+    "browser": {
+      "development": {
+        "failed": 0,
+        "passed": 56,
+        "report": "verification/pedagogy-review-2026-12-20/browser-development-verified.json",
+        "reportSha256": "5fedc85f97c61f26264592852b9ca32248dd79c1742891479c3daaf1db03fed8",
+        "skipped": 1,
+        "startedAt": "2026-12-21T03:21:25.884Z",
+        "status": "pass"
+      },
+      "productionBasePath": {
+        "basePath": "/ace-s223-explorer/",
+        "failed": 0,
+        "passed": 20,
+        "report": "verification/pedagogy-review-2026-12-20/browser-production-verified.json",
+        "reportSha256": "a8bef87602f9a4e1c0ab626290c74cde2f69d99cef127d89d82f3ddf06a93d69",
+        "skipped": 0,
+        "startedAt": "2026-12-21T03:28:43.209Z",
+        "status": "pass"
+      }
+    },
+    "capturedOn": "2026-12-20",
+    "runningExample": "guideline36-two-zone",
+    "status": "pass"
+  },
+  "pedagogyReview": "December 20 learning-path changes have a separate local functional receipt; human learning outcomes and physical benchmark captures remain separate.",
+  "referencePhysics": {
+    "caseCount": 8,
+    "reference15sMaximumAllNodeErrorC": 0.4322175882010626,
+    "regulatedContinuousVsSampledMaximumErrorC": 2.826643986733284,
+    "targetC": 13,
+    "unreachableTargetC": 6
+  },
+  "reviewedOn": "2026-12-15",
+  "rooms": {
+    "cases": 6,
+    "maximumError15sK": 0.053509805918139364,
+    "maximumError1sK": 0.003532537742348296,
+    "runtimeComparisons": 24,
+    "wasmSha256": "beb890c40e94d7d14bf1bf07f7b79b4f12c37abd6b521abb37bede97baa54e4a"
+  },
+  "thermalEnvelope": {
+    "capturedOn": "2026-12-15",
+    "cases": 2,
+    "hvacCoupled": false,
+    "maximumHourlyMeanError30sK": 0.0009179501766070075,
+    "maximumHourlyMeanError60sK": 0.0018359007478814249,
+    "runtimeComparisons": 8
+  },
+  "wholeBuildingValidated": false
+}

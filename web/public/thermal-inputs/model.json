@@ -1,0 +1,181 @@
+{
+  "schema": "pid-project-v1",
+  "project": {
+    "id": "room-validation",
+    "name": "Room thermal validation"
+  },
+  "equipment": [
+    {
+      "id": "inlet",
+      "template": "zone-air-space",
+      "name": "inlet",
+      "layout": {
+        "x": 0,
+        "y": 0
+      },
+      "ports": [
+        {
+          "id": "out",
+          "medium": "air",
+          "role": "outlet"
+        }
+      ]
+    },
+    {
+      "id": "room-a",
+      "template": "zone-air-space",
+      "name": "room-a",
+      "layout": {
+        "x": 200,
+        "y": 0
+      },
+      "ports": [
+        {
+          "id": "in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "id": "out",
+          "medium": "air",
+          "role": "outlet"
+        }
+      ]
+    },
+    {
+      "id": "room-b",
+      "template": "zone-air-space",
+      "name": "room-b",
+      "layout": {
+        "x": 400,
+        "y": 0
+      },
+      "ports": [
+        {
+          "id": "in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "id": "out",
+          "medium": "air",
+          "role": "outlet"
+        }
+      ]
+    },
+    {
+      "id": "outlet",
+      "template": "zone-air-space",
+      "name": "outlet",
+      "layout": {
+        "x": 600,
+        "y": 0
+      },
+      "ports": [
+        {
+          "id": "in",
+          "medium": "air",
+          "role": "inlet"
+        }
+      ]
+    },
+    {
+      "id": "fan",
+      "template": "fan",
+      "name": "Supply air transport",
+      "layout": {
+        "x": 100,
+        "y": 0
+      },
+      "ports": [
+        {
+          "id": "in",
+          "medium": "air",
+          "role": "inlet"
+        },
+        {
+          "id": "out",
+          "medium": "air",
+          "role": "outlet"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": {
+        "equipment": "fan",
+        "port": "out"
+      },
+      "to": {
+        "equipment": "room-a",
+        "port": "in"
+      },
+      "route": []
+    },
+    {
+      "id": "c2",
+      "from": {
+        "equipment": "room-a",
+        "port": "out"
+      },
+      "to": {
+        "equipment": "room-b",
+        "port": "in"
+      },
+      "route": []
+    },
+    {
+      "id": "c3",
+      "from": {
+        "equipment": "room-b",
+        "port": "out"
+      },
+      "to": {
+        "equipment": "outlet",
+        "port": "in"
+      },
+      "route": []
+    },
+    {
+      "id": "inlet-fan",
+      "from": {
+        "equipment": "inlet",
+        "port": "out"
+      },
+      "to": {
+        "equipment": "fan",
+        "port": "in"
+      },
+      "route": []
+    }
+  ],
+  "zones": [
+    {
+      "id": "physical-inlet",
+      "name": "inlet",
+      "airSpace": "inlet"
+    },
+    {
+      "id": "physical-room-a",
+      "name": "room-a",
+      "airSpace": "room-a"
+    },
+    {
+      "id": "physical-room-b",
+      "name": "room-b",
+      "airSpace": "room-b"
+    },
+    {
+      "id": "physical-outlet",
+      "name": "outlet",
+      "airSpace": "outlet"
+    }
+  ],
+  "properties": [],
+  "sensors": [],
+  "functionBlocks": [],
+  "brickContainers": [],
+  "semanticZones": []
+}

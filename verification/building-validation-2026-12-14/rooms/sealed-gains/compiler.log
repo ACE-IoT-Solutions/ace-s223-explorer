@@ -1,0 +1,24 @@
+true
+true
+true
+
+true
+true
+true
+""
+record SimulationResult
+    resultFile = "/Users/acedrew/aceiot-projects/ace-s223-explorer/target/building-validation-2026-12-14/driver/rooms/sealed-gains/reference_res.csv",
+    simulationOptions = "startTime = 0.0, stopTime = 7200.0, numberOfIntervals = 480, tolerance = 1e-10, method = 'dassl', fileNamePrefix = 'reference', options = '', outputFormat = 'csv', variableFilter = 'time|roomA.T|roomB.T|energyResidualJ|externalEnergyJ|storageChangeJ', cflags = '', simflags = ''",
+    messages = "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
+LOG_SUCCESS       | info    | The simulation finished successfully.
+",
+    timeFrontend = 0.029089041000000003,
+    timeBackend = 0.013838084,
+    timeSimCode = 0.0035509580000000003,
+    timeTemplates = 0.026148834000000003,
+    timeCompile = 0.5051465829999999,
+    timeSimulation = 0.014483000000000001,
+    timeTotal = 0.59246575
+end SimulationResult;
+"Warning: The model contains alias variables with redundant start and/or conflicting nominal values. It is recommended to resolve the conflicts, because otherwise the system could be hard to solve. To print the conflicting alias sets and the chosen candidates please use -d=aliasConflicts.
+"

@@ -4,6 +4,13 @@ pub(crate) fn generate(
     graph: &s223_rdf::Graph,
     diagnostics: &mut Vec<Diagnostic>,
 ) -> Option<CdlArtifact> {
+    generate_mode(graph, diagnostics, true).0
+}
+pub(crate) fn generate_mode(
+    graph: &s223_rdf::Graph,
+    diagnostics: &mut Vec<Diagnostic>,
+    exports: bool,
+) -> (Option<CdlArtifact>, Option<String>) {
     // generate_graph performs projection and checks its diagnostics once.
     // Repeating that projection here made every workspace refresh pay twice.
     let has_functions = matches!(
@@ -15,17 +22,27 @@ pub(crate) fn generate(
     );
     if !has_functions {
         diagnostics.push(Diagnostic{layer: None,code:"NoControlFunctions".into(),severity:Severity::Info,message:"No authored control Function is present; physical/semantic artifacts remain available".into(),targets:vec![]});
-        return None;
+        return (None, None);
     }
-    match s223_cdl::generate_graph(graph) {
-        Ok(control) => Some(CdlArtifact {
-            cxf_json: control.cxf_json,
-            modelica: control.modelica,
-            bindings: control.bindings,
-        }),
+    match if exports {
+        s223_cdl::generate_graph(graph)
+    } else {
+        s223_cdl::metadata_graph(graph)
+    } {
+        Ok(control) => {
+            let stamp = crate::stream_fingerprint::fingerprint(&control.document);
+            (
+                Some(CdlArtifact {
+                    cxf_json: control.cxf_json,
+                    modelica: control.modelica,
+                    bindings: control.bindings,
+                }),
+                Some(stamp),
+            )
+        }
         Err(mut errors) => {
             diagnostics.append(&mut errors);
-            None
+            (None, None)
         }
     }
 }

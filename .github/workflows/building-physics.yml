@@ -1,0 +1,62 @@
+name: Room physics and published thermal envelopes
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  room-physics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Choose a fresh benchmark evidence directory
+        id: benchmark-output
+        run: echo "directory=$RUNNER_TEMP/s223-building-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - name: Verify benchmark output isolation and evidence preservation
+        run: python3 -m unittest discover -s scripts/tests -p 'test_ci_benchmark_outputs.py'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.85.0
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned external compiler
+        uses: OpenModelica/setup-openmodelica@a7cd5d2f28118944f412b5cb99e936b9210ad21b
+        with:
+          version: '1.27.1'
+          packages: omc
+      - name: Install oracle dependencies and WASM compiler adapter
+        run: |
+          python3 -m pip install -r scripts/requirements-oracles.txt
+          rustup toolchain install stable --profile minimal
+          rustup run stable cargo install wasm-pack --version 0.15.1 --locked
+      - name: Fetch pinned Modelica sources
+        run: python3 scripts/fetch-conformance-tools.py
+      - name: Validate sensible rooms and VDI envelopes with separate HVAC admission audit
+        run: RUSTUP_TOOLCHAIN=1.85.0 sh scripts/run-building-validation.sh "${{ steps.benchmark-output.outputs.directory }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: building-room-physics-and-vdi-admission
+          path: |
+            ${{ steps.benchmark-output.outputs.directory }}/rooms/result.json
+            ${{ steps.benchmark-output.outputs.directory }}/rooms/model-without-source-project.trig
+            ${{ steps.benchmark-output.outputs.directory }}/rooms/*/result.json
+            ${{ steps.benchmark-output.outputs.directory }}/rooms/*/*-request.json
+            ${{ steps.benchmark-output.outputs.directory }}/rooms/*/*-native.json.gz
+            ${{ steps.benchmark-output.outputs.directory }}/rooms/*/reference_res.csv
+            ${{ steps.benchmark-output.outputs.directory }}/rooms/*/Harness.mo
+            ${{ steps.benchmark-output.outputs.directory }}/rooms/*/execute.mos
+            ${{ steps.benchmark-output.outputs.directory }}/rooms/*/compiler.log
+            ${{ steps.benchmark-output.outputs.directory }}/rooms/*/process.json
+            ${{ steps.benchmark-output.outputs.directory }}/vdi
+            ${{ steps.benchmark-output.outputs.directory }}/negative-controls
+            ${{ steps.benchmark-output.outputs.directory }}/wasm-parity.json
+            ${{ steps.benchmark-output.outputs.directory }}/thermal
+            ${{ steps.benchmark-output.outputs.directory }}/coupled

@@ -3,6 +3,7 @@ use std::collections::{BTreeMap, BTreeSet};
 pub(super) fn generate(
     graph: &s223_rdf::Graph,
     project: &ProjectDocument,
+    exports: bool,
 ) -> Result<ControlArtifacts, Vec<Diagnostic>> {
     let library = if project
         .function_blocks
@@ -296,5 +297,6 @@ pub(super) fn generate(
             root: Instance::new("control", root.id),
         },
         bindings,
+        exports,
     )
 }

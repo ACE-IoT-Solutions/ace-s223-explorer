@@ -38,6 +38,24 @@ source: string,
  */
 value: unknown, };
 
+export type DesignerInput = {
+/**
+ * Stable setting or assumption key.
+ */
+key: string,
+/**
+ * Human-readable input name.
+ */
+label: string,
+/**
+ * Resource that needs this value.
+ */
+owner: string,
+/**
+ * Native requirement or form source, not a guessed UI count.
+ */
+source: string, };
+
 export type MissingLayerResource = {
 /**
  * Exact typed atomic repair when an existing unobserved Property identifies its location.
@@ -71,6 +89,10 @@ total: number,
 missing: Array<MissingLayerResource>, };
 
 export type LayerManifest = {
+/**
+ * Designer values still needed; supplied defaults are not manual work.
+ */
+designerInputs: Array<DesignerInput>,
 /**
  * This consumer has not been evaluated for the current dataset yet.
  */

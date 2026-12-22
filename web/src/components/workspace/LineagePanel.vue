@@ -4,9 +4,9 @@ import {focusTarget,artifacts,simulation} from '../../lib/project';
 import {readLineage} from '../../lib/wasm';
 import type {LineageEntry} from '../../../../contracts/artifacts-generated';
 import {AceButton} from '../../vendor/ace';
-import {layerOrder,layerLabels,layerManifests,selectLayer,selectedLineage,selectedSource,sourceLabel,selectSource} from '../../lib/layers';
+import {layerOrder,layerLabels,manifestSummary,layerManifests,selectLayer,selectedLineage,selectedSource,sourceLabel,selectSource} from '../../lib/layers';
 const resolved=ref<LineageEntry|null>(null),status=ref('');let revision=0,disposed=false;
-watch([selectedSource,artifacts,simulation],async()=>{const iri=selectedSource.value,current=artifacts.value,physical=simulation.value,token=++revision;resolved.value=null;if(!iri||!current)return;status.value='Reading actual model uses';try{const entry=await readLineage(current,iri,physical);if(!disposed&&token===revision){resolved.value=entry;status.value=''}}catch{if(token===revision)status.value='Showing generated model uses; sampled-series lineage is unavailable'}},{immediate:true});
+watch([selectedSource,artifacts,simulation,manifestSummary],async()=>{const iri=selectedSource.value,current=artifacts.value,physical=simulation.value,token=++revision;resolved.value=null;if(!iri||!current)return;status.value='Reading actual model uses';try{const entry=await readLineage(manifestSummary.value?{...current,layers:manifestSummary.value.layers,lineage:manifestSummary.value.lineage}:current,iri,physical);if(!disposed&&token===revision){resolved.value=entry;status.value=''}}catch{if(token===revision)status.value='Showing generated model uses; sampled-series lineage is unavailable'}},{immediate:true});
 onUnmounted(()=>{disposed=true;revision++});
 const uses=computed(()=>[...new Map([...(selectedLineage.value?.uses??[]),...(resolved.value?.uses??[])].map(use=>[JSON.stringify(use),{...use,layer:use.layer==='guideline36'?'control':use.layer}])).values()]);
 function inspect(iri:string){selectSource(iri);focusTarget.value=iri}

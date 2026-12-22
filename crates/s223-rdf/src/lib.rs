@@ -4,7 +4,9 @@
 use oxigraph::io::{RdfFormat, RdfParser, RdfSerializer};
 /// Owned RDF value returned by typed graph queries.
 pub use oxigraph::model::Term as RdfTerm;
-use oxigraph::model::{Dataset, GraphName, Literal, NamedNode, NamedOrBlankNode, Quad, Term};
+use oxigraph::model::{Dataset, GraphName, Literal, NamedNode, Quad, Term};
+/// Borrowed exact quad supplied to dataset visitors.
+pub use oxigraph::model::{NamedOrBlankNode, NamedOrBlankNodeRef, QuadRef};
 /// SPARQL query result variants exposed by the RDF boundary.
 pub use oxigraph::sparql::QueryResults;
 use oxigraph::sparql::{QuerySolutionIter, QueryTripleIter, SparqlEvaluator};
@@ -35,16 +37,78 @@ impl std::error::Error for RdfError {}
 /// Exact RDF dataset storage. Numeric lexical forms remain distinct RDF terms.
 #[derive(Clone, Default)]
 pub struct DatasetStore {
-    data: RefCell<Dataset>,
+    data: RefCell<std::sync::Arc<DatasetSnapshot>>,
+    revision: std::cell::Cell<u64>,
+}
+#[derive(Clone, Default)]
+struct DatasetSnapshot {
+    dataset: Dataset,
+    fingerprint: std::sync::OnceLock<[u8; 32]>,
+}
+impl std::ops::Deref for DatasetSnapshot {
+    type Target = Dataset;
+    fn deref(&self) -> &Dataset {
+        &self.dataset
+    }
 }
 impl DatasetStore {
+    /// Order-independent cache digest of exact typed quads, including lexical
+    /// literals, graph names and scoped blank nodes. Not an interchange identity.
+    pub fn fingerprint(&self) -> Result<[u8; 32], RdfError> {
+        use sha2::{Digest, Sha256};
+        use std::hash::{Hash, Hasher};
+        struct Sink(Sha256);
+        impl Hasher for Sink {
+            fn finish(&self) -> u64 {
+                0
+            }
+            fn write(&mut self, bytes: &[u8]) {
+                self.0.update(bytes);
+            }
+        }
+        let data = self.data.try_borrow().map_err(op)?;
+        Ok(*data.fingerprint.get_or_init(|| {
+            let mut terms = Vec::new();
+            for quad in data.iter() {
+                let mut sink = Sink(Sha256::new());
+                quad.hash(&mut sink);
+                terms.push(<[u8; 32]>::from(sink.0.finalize()));
+            }
+            terms.sort_unstable();
+            let mut hash = Sha256::new();
+            for term in terms {
+                hash.update(term);
+            }
+            hash.finalize().into()
+        }))
+    }
     /// Inserts an exact quad, returning whether the dataset changed.
     pub fn insert(&self, quad: &Quad) -> Result<bool, RdfError> {
-        Ok(self.data.borrow_mut().insert(quad))
+        let mut data = self.data.try_borrow_mut().map_err(op)?;
+        if data.contains(quad) {
+            return Ok(false);
+        }
+        let snapshot = std::sync::Arc::make_mut(&mut data);
+        let changed = snapshot.dataset.insert(quad);
+        if changed {
+            snapshot.fingerprint.take();
+            self.revision.set(self.revision.get().wrapping_add(1));
+        }
+        Ok(changed)
     }
     /// Removes an exact quad, returning whether the dataset changed.
     pub fn remove(&self, quad: &Quad) -> Result<bool, RdfError> {
-        Ok(self.data.borrow_mut().remove(quad))
+        let mut data = self.data.try_borrow_mut().map_err(op)?;
+        if !data.contains(quad) {
+            return Ok(false);
+        }
+        let snapshot = std::sync::Arc::make_mut(&mut data);
+        let changed = snapshot.dataset.remove(quad);
+        if changed {
+            snapshot.fingerprint.take();
+            self.revision.set(self.revision.get().wrapping_add(1));
+        }
+        Ok(changed)
     }
     /// Iterates an owned snapshot without holding a dataset borrow.
     pub fn iter(&self) -> std::vec::IntoIter<Result<Quad, RdfError>> {
@@ -55,24 +119,41 @@ impl DatasetStore {
             .collect::<Vec<_>>()
             .into_iter()
     }
+    /// Visit borrowed quads without cloning the dataset. Mutation during a visit
+    /// returns a borrow diagnostic from `insert`/`remove` rather than panicking.
+    pub fn visit_quads(&self, mut visit: impl FnMut(QuadRef<'_>)) -> Result<(), RdfError> {
+        let data = self.data.try_borrow().map_err(op)?;
+        for quad in data.iter() {
+            visit(quad);
+        }
+        Ok(())
+    }
 }
 
 /// In-memory RDF dataset with Turtle, JSON-LD, and SPARQL support.
 #[derive(Clone)]
 pub struct Graph {
     store: DatasetStore,
+    queries: RefCell<Option<query_cache::Cache>>,
 }
+mod query_cache;
 
 impl Graph {
     /// Creates an empty in-memory graph.
     pub fn new() -> Result<Self, RdfError> {
         Ok(Self {
             store: DatasetStore::default(),
+            queries: RefCell::new(None),
         })
     }
     /// Returns the exact RDF dataset facade.
     pub fn store(&self) -> &DatasetStore {
         &self.store
+    }
+    /// Memoize successful queries for a bounded, read-mostly operation such as
+    /// candidate layout evaluation. Exact dataset mutations invalidate entries.
+    pub fn memoize_queries(&self) {
+        *self.queries.borrow_mut() = Some(query_cache::Cache::default());
     }
     /// Returns the exact RDF dataset facade mutably.
     pub fn store_mut(&mut self) -> &mut DatasetStore {
@@ -142,10 +223,18 @@ impl Graph {
         let parser = RdfParser::from_format(format).rename_blank_nodes();
         let quads: Result<Vec<_>, _> = parser.for_reader(Cursor::new(input.as_bytes())).collect();
         let quads = quads.map_err(op)?;
-        let mut data = self.store.data.borrow_mut();
-        for quad in quads {
-            data.insert(&quad);
+        if quads.is_empty() {
+            return Ok(());
         }
+        let mut data = self.store.data.try_borrow_mut().map_err(op)?;
+        let data = std::sync::Arc::make_mut(&mut data);
+        data.fingerprint.take();
+        for quad in quads {
+            data.dataset.insert(&quad);
+        }
+        self.store
+            .revision
+            .set(self.store.revision.get().wrapping_add(1));
         Ok(())
     }
     /// Serializes the default graph as Turtle.
@@ -166,15 +255,12 @@ impl Graph {
         let mut out = Vec::new();
         let serializer = RdfSerializer::from_format(format);
         let mut writer = serializer.for_writer(&mut out);
-        let mut quads = self
-            .store
-            .iter()
-            .collect::<Result<Vec<_>, _>>()
-            .map_err(op)?;
-        quads.sort_by_key(|quad| quad.to_string());
+        let data = self.store.data.try_borrow().map_err(op)?;
+        let mut quads: Vec<_> = data.iter().collect();
+        quads.sort_by(quad_order);
         for q in quads {
             if format.supports_datasets() || q.graph_name.is_default_graph() {
-                writer.serialize_quad(&q).map_err(op)?;
+                writer.serialize_quad(q).map_err(op)?;
             }
         }
         writer.finish().map_err(op)?;
@@ -182,13 +268,22 @@ impl Graph {
     }
     /// Evaluates SPARQL over exact RDF terms, returning an owned result snapshot.
     pub fn query(&self, query: &str) -> Result<QueryResults<'static>, RdfError> {
-        let data = self.store.data.borrow();
+        if let Some(found) = self
+            .queries
+            .try_borrow_mut()
+            .map_err(op)?
+            .as_mut()
+            .and_then(|cache| cache.get(self.store.revision.get(), query))
+        {
+            return Ok(found);
+        }
+        let data = self.store.data.try_borrow().map_err(op)?;
         let prepared = SparqlEvaluator::new().parse_query(query).map_err(op)?;
         let result = prepared
-            .on_queryable_dataset(&*data)
+            .on_queryable_dataset(&data.dataset)
             .execute()
             .map_err(op)?;
-        Ok(match result {
+        let output = match result {
             QueryResults::Boolean(value) => QueryResults::Boolean(value),
             QueryResults::Solutions(rows) => {
                 let variables = std::sync::Arc::from(rows.variables());
@@ -197,8 +292,37 @@ impl Graph {
             QueryResults::Graph(rows) => {
                 QueryResults::Graph(QueryTripleIter::new(rows.collect::<Vec<_>>().into_iter()))
             }
-        })
+        };
+        query_cache::retain(&self.queries, self.store.revision.get(), query, output)
     }
+}
+
+fn term_key(term: oxigraph::model::TermRef<'_>) -> (u8, &str, &str, Option<&str>) {
+    use oxigraph::model::TermRef;
+    match term {
+        TermRef::NamedNode(node) => (0, node.as_str(), "", None),
+        TermRef::BlankNode(node) => (1, node.as_str(), "", None),
+        TermRef::Literal(value) => (
+            2,
+            value.value(),
+            value.datatype().as_str(),
+            value.language(),
+        ),
+    }
+}
+fn quad_order(a: &QuadRef<'_>, b: &QuadRef<'_>) -> std::cmp::Ordering {
+    fn graph<'a>(q: QuadRef<'a>) -> (u8, &'a str) {
+        match q.graph_name {
+            oxigraph::model::GraphNameRef::DefaultGraph => (0, ""),
+            oxigraph::model::GraphNameRef::NamedNode(n) => (1, n.as_str()),
+            oxigraph::model::GraphNameRef::BlankNode(n) => (2, n.as_str()),
+        }
+    }
+    term_key(a.subject.into())
+        .cmp(&term_key(b.subject.into()))
+        .then(a.predicate.as_str().cmp(b.predicate.as_str()))
+        .then(term_key(a.object).cmp(&term_key(b.object)))
+        .then(graph(*a).cmp(&graph(*b)))
 }
 
 fn nn(value: &str) -> Result<NamedNode, RdfError> {
@@ -211,6 +335,71 @@ fn op(e: impl std::fmt::Display) -> RdfError {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn structural_keys_preserve_lexical_terms_graph_names_and_borrow_safety() {
+        let graph = Graph::new().unwrap();
+        graph.load_trig_snapshot("<urn:s> <urn:p> \"01\"^^<http://www.w3.org/2001/XMLSchema#integer> . <urn:g> { <urn:s> <urn:p> \"1\"^^<http://www.w3.org/2001/XMLSchema#integer> . }").unwrap();
+        let reordered = Graph::new().unwrap();
+        reordered.load_trig_snapshot("<urn:g> { <urn:s> <urn:p> \"1\"^^<http://www.w3.org/2001/XMLSchema#integer> . } <urn:s> <urn:p> \"01\"^^<http://www.w3.org/2001/XMLSchema#integer> .").unwrap();
+        assert_eq!(
+            graph.store().fingerprint().unwrap(),
+            reordered.store().fingerprint().unwrap()
+        );
+        let old = graph.store().fingerprint().unwrap();
+        let independent = graph.clone();
+        graph
+            .store()
+            .visit_quads(|_| assert!(graph.add_literal("urn:blocked", "urn:p", "value").is_err()))
+            .unwrap();
+        assert_eq!(graph.store().fingerprint().unwrap(), old);
+        graph
+            .add_typed_literal(
+                "urn:s",
+                "urn:p",
+                "1",
+                "http://www.w3.org/2001/XMLSchema#integer",
+            )
+            .unwrap();
+        assert_ne!(graph.store().fingerprint().unwrap(), old);
+        assert_eq!(independent.store().fingerprint().unwrap(), old);
+        assert_ne!(graph.to_trig().unwrap(), independent.to_trig().unwrap());
+        assert!(graph.to_trig().unwrap().contains("01"));
+    }
+
+    #[test]
+    fn operation_query_memoization_observes_insert_remove_and_loaded_mutations() {
+        let graph = Graph::new().unwrap();
+        graph.memoize_queries();
+        let query =
+            "SELECT ?s ?missing WHERE { ?s <urn:p> ?v OPTIONAL { ?s <urn:absent> ?missing } }";
+        let count = || match graph.query(query).unwrap() {
+            QueryResults::Solutions(rows) => rows
+                .map(|r| {
+                    let r = r.unwrap();
+                    assert!(r.get("missing").is_none());
+                })
+                .count(),
+            _ => panic!("Expected solutions"),
+        };
+        assert_eq!(count(), 0);
+        assert_eq!(count(), 0);
+        graph.add_literal("urn:a", "urn:p", "a").unwrap();
+        assert_eq!(count(), 1);
+        assert_eq!(count(), 1);
+        graph
+            .load_trig("<urn:g> { <urn:b> <urn:p> \"b\" . }")
+            .unwrap();
+        assert_eq!(count(), 1); // SELECT's default graph is not the application union.
+        let quad = graph
+            .store()
+            .iter()
+            .map(Result::unwrap)
+            .find(|q| q.graph_name.is_default_graph())
+            .unwrap();
+        graph.store().remove(&quad).unwrap();
+        assert_eq!(count(), 0);
+    }
 
     #[test]
     fn turtle_jsonld_and_sparql_smoke() {

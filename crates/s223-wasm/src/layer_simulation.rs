@@ -9,7 +9,7 @@ pub(super) fn apply(
     index: &mut ReadIndex,
     consumers: &mut Vec<(String, LayerUse)>,
 ) {
-    let request = crate::layer_context::physical_defaults();
+    let request = crate::layer_context::physical_defaults_for(&projection.document);
     let request = crate::simulation_context::for_projection(&projection, request);
     apply_request(projection, layer, index, consumers, &request);
 }
@@ -21,7 +21,7 @@ pub(super) fn actual(
     let mut layer = crate::layer_manifest::layer("simulation", "Simulation");
     let mut index = ReadIndex::new(graph);
     apply_request(projection, &mut layer, &mut index, &mut vec![], request);
-    crate::layer_requirements::finish(graph, &mut layer);
+    crate::layer_requirements::finish_indexed(&index, &mut layer);
     crate::layer_observation::apply(projection, &mut layer);
     layer
 }
@@ -38,6 +38,18 @@ fn apply_request(
         .unwrap_or_else(|_| request.clone());
     let admission =
         s223_plant_sim::simulation_admission(&projection.document, &projection.graph, &local);
+    if local.network.is_none()
+        && admission.diagnostics.iter().any(|d| {
+            d.message.contains("boundary flows") || d.message.contains("Network assumptions")
+        })
+    {
+        layer.designer_inputs.push(crate::DesignerInput {
+            key: "network.boundaryFlowsKgS".into(),
+            label: "Signed boundary flows for the connected spaces".into(),
+            owner: projection.source_iri(&crate::layer_requirements::root(&projection.graph)),
+            source: "Simulation assumptions · Network boundary flows".into(),
+        });
+    }
     for id in &admission.component_ids {
         let iri = projection.source_iri(id);
         require(layer, &iri, index.name(&iri), "solved physical component");

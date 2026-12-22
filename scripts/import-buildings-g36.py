@@ -38,6 +38,26 @@ def literal(value, kind='Real'):
     if isinstance(value, list): return {'type':'array','value':[literal(x,kind) for x in value]}
     return {'type':'integer' if kind=='Integer' else 'real','value':int(value) if kind=='Integer' else value}
 
+def concatenate(dimension, *arrays):
+    """Modelica cat uses a one-based axis and equal sizes on every other axis."""
+    def shape(value):
+        if not isinstance(value, list):return ()
+        children=[shape(child) for child in value]
+        if children and any(child!=children[0] for child in children):
+            raise ValueError('Ragged Modelica cat array')
+        return (len(value),)+(children[0] if children else ())
+    if type(dimension) is not int or not arrays:
+        raise ValueError('Modelica cat requires an integer dimension and arrays')
+    shapes=[shape(array) for array in arrays]
+    if not 1<=dimension<=len(shapes[0]) or any(len(s)!=len(shapes[0]) for s in shapes):
+        raise ValueError('Modelica cat dimension out of range')
+    if any(any(a!=b for axis,(a,b) in enumerate(zip(shapes[0],s),1) if axis!=dimension) for s in shapes):
+        raise ValueError('Modelica cat sizes differ outside concatenated dimension')
+    def join(values,axis):
+        if axis==1:return [item for value in values for item in value]
+        return [join(list(items),axis-1) for items in zip(*values)]
+    return join(arrays,dimension)
+
 def import_instance(model, core, stem, original_root=None):
     parameters = {}; env = {}; busy = set(); classes={}; formulas={}; sources={}; enumerations={}
     def index(m,path):
@@ -87,6 +107,7 @@ def import_instance(model, core, stem, original_root=None):
         if kind=='if':return evaluate(n['true'] if evaluate(n['condition'],path) else n['false'],path)
         if kind=='call':
             args=[evaluate(a,path) for a in n['arguments']]
+            if n['name']=='cat':return concatenate(*args)
             return {'min':min,'max':max,'abs':abs,'integer':int,'ceil':__import__('math').ceil,'floor':__import__('math').floor}[n['name']](*args)
         raise ValueError('Unsupported source expression '+str(n))
     def endpoint(n,scope):

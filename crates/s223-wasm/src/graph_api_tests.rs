@@ -4,6 +4,60 @@ fn reference_graph() -> s223_rdf::Graph {
     pid_model::compile(&doc).unwrap()
 }
 #[test]
+fn simulation_packaging_matches_legacy_for_identity_and_imported_resource_maps() {
+    let mut projection = pid_model::project_graph(&reference_graph(), None).unwrap();
+    for (internal, source) in &mut projection.resources {
+        *source = internal.clone();
+    }
+    let iri = projection.resources.keys().next().unwrap().clone();
+    let output = SimulationEnvelope {
+        manifest: None,
+        series: vec![s223_fdd::PointSeries {
+            property_id: iri.clone(),
+            unit_iri: "urn:unit".into(),
+            samples: vec![s223_fdd::Sample {
+                timestamp: 0,
+                value: -0.0,
+            }],
+        }],
+        result: None,
+        diagnostics: vec![pid_model::Diagnostic {
+            layer: None,
+            code: "SourceTest".into(),
+            severity: pid_model::Severity::Warning,
+            message: format!("Source <{iri}>"),
+            targets: vec![iri.clone()],
+        }],
+        semantic: None,
+        semantic_conformance: "not-evaluated".into(),
+        injected_faults: vec![crate::InjectedFault {
+            iri: iri.clone(),
+            kind: "test".into(),
+            description: format!("At {iri}"),
+        }],
+    };
+    for imported in [false, true] {
+        if imported {
+            projection
+                .resources
+                .insert(iri.clone(), "https://example.org/imported/reading".into());
+        }
+        let mut legacy = serde_json::to_value(&output).unwrap();
+        projection.restore_json(&mut legacy);
+        let legacy: SimulationEnvelope = serde_json::from_value(legacy).unwrap();
+        let actual: serde_json::Value =
+            serde_json::from_str(&graph_api::simulation_json(&projection, &output)).unwrap();
+        assert_eq!(actual, serde_json::to_value(legacy).unwrap());
+        assert_eq!(
+            actual["series"][0]["samples"][0]["value"]
+                .as_f64()
+                .unwrap()
+                .to_bits(),
+            (-0.0_f64).to_bits()
+        );
+    }
+}
+#[test]
 fn removing_embedded_project_does_not_change_any_generated_domain_artifact() {
     let graph = reference_graph();
     let before: serde_json::Value =

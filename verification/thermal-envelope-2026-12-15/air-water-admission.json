@@ -1,0 +1,61 @@
+{
+  "status": "blocked",
+  "wholeBuildingValidated": false,
+  "buildingsCommit": "d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7",
+  "checkerSha256": "7d2e84036a8e816a97428dcf3a807a6f5c0d3dea7be54e65f3121ef022f44f19",
+  "nativeCliSha256": "d1dfade4ddf20af310a7540063f6ec40f90f52b4d19cca516eb1c2be114d99a3",
+  "results": {
+    "TestCase1": {
+      "referenceStatus": "pass",
+      "nativeStatus": "blocked",
+      "nativeBuildingBenchmarkPass": false,
+      "class": "Buildings.ThermalZones.ReducedOrder.Validation.VDI6007.TestCase1",
+      "sourceUrl": "https://github.com/lbl-srg/modelica-buildings/blob/d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7/Buildings/ThermalZones/ReducedOrder/Validation/VDI6007/TestCase1.mo",
+      "sourceSha256": "a44a8b21dc5474396fc424d37f610917be334415f1f51e528fdc96bfac256882",
+      "csvSha256": "8a3b96b6a04aa739128363c83184e6a1fb5d3df13468240ca8cecc93c707d1b3",
+      "durationSeconds": 5184000,
+      "actualExternalExecution": true,
+      "sourceTerminalAssertionsPassed": true,
+      "allRecordedCriterionSamplesSatisfied": true,
+      "maximumFilteredDifferenceK": 0.05531293530318266,
+      "publishedCriterion": "Original VerifyDifferenceThreePeriods: threshold 0.15 K, 60-second filtering and 1% hysteresis; day 1, day 10 and day 60. Original terminal assertion, not a replacement tolerance.",
+      "nativeDiagnostics": [
+        "InvalidNetworkParameters"
+      ],
+      "requiredButNotRepresented": [
+        "zero-air-capacity algebraic room node",
+        "separate exterior/interior wall thermal capacities",
+        "wall heat-conduction and surface convective/radiative paths",
+        "periodic internal-gain schedule",
+        "hourly mean and three-period source criterion"
+      ],
+      "notClaimed": "No substituted positive air volume, fitted effective air mass or convective replacement of radiative gains is used to manufacture a native result."
+    },
+    "TestCase2": {
+      "referenceStatus": "pass",
+      "nativeStatus": "blocked",
+      "nativeBuildingBenchmarkPass": false,
+      "class": "Buildings.ThermalZones.ReducedOrder.Validation.VDI6007.TestCase2",
+      "sourceUrl": "https://github.com/lbl-srg/modelica-buildings/blob/d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7/Buildings/ThermalZones/ReducedOrder/Validation/VDI6007/TestCase2.mo",
+      "sourceSha256": "4b191d69bf7319adcca86252d7cdfdacbe4fdb1e55121790bdd2178a8d49fd20",
+      "csvSha256": "bde5b44c72c49c157d6710a1d6a2ef563133bdf2653a54c27ef5a4a81a8b8360",
+      "durationSeconds": 5184000,
+      "actualExternalExecution": true,
+      "sourceTerminalAssertionsPassed": true,
+      "allRecordedCriterionSamplesSatisfied": true,
+      "maximumFilteredDifferenceK": 0.05161219662939984,
+      "publishedCriterion": "Original VerifyDifferenceThreePeriods: threshold 0.15 K, 60-second filtering and 1% hysteresis; day 1, day 10 and day 60. Original terminal assertion, not a replacement tolerance.",
+      "nativeDiagnostics": [
+        "InvalidNetworkParameters"
+      ],
+      "requiredButNotRepresented": [
+        "zero-air-capacity algebraic room node",
+        "separate exterior/interior wall thermal capacities",
+        "wall heat-conduction and surface convective/radiative paths",
+        "periodic internal-gain schedule",
+        "hourly mean and three-period source criterion"
+      ],
+      "notClaimed": "No substituted positive air volume, fitted effective air mass or convective replacement of radiative gains is used to manufacture a native result."
+    }
+  }
+}

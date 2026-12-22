@@ -29,6 +29,7 @@ mod operator_values;
 mod ports;
 mod ports_compound;
 mod quality;
+mod restore;
 mod route_requests;
 mod routes;
 mod routes_optimization;
@@ -46,11 +47,8 @@ pub fn generate_graph(
     let projection = pid_model::project_graph(graph, None)?;
     let mut scene = layout_pipeline::generate(&projection.graph, &projection.document)?;
     scene.diagnostics.extend(projection.diagnostics.clone());
-    let mut value = serde_json::to_value(scene)
-        .map_err(|e| vec![d("GraphicsSerialization", e.to_string(), vec![])])?;
-    projection.restore_json(&mut value);
-    serde_json::from_value(value)
-        .map_err(|e| vec![d("GraphicsSerialization", e.to_string(), vec![])])
+    restore::apply(&mut scene, &projection);
+    Ok(scene)
 }
 /// Compatibility entry point; all scene semantics and placement still derive from RDF.
 pub fn generate(graph: &Graph, _project: &ProjectDocument) -> Result<Scene, Vec<Diagnostic>> {
@@ -61,10 +59,6 @@ fn generate_scene(
     project: &ProjectDocument,
     independent: bool,
 ) -> Result<Scene, Vec<Diagnostic>> {
-    let application = graph
-        .application_union()
-        .map_err(|e| vec![d("ApplicationMetadata", e.to_string(), vec![])])?;
-    let graph = &application;
     let mut symbols = Vec::new();
     let instrument_labels = pid_model::instrument_labels(project);
     let catalog = s223_model::equipment_catalog();
@@ -175,8 +169,15 @@ fn generate_scene(
         } else {
             (second, first)
         };
-        let physical_a = iri(&row.get("mappedA").unwrap().to_string());
-        let physical_b = iri(&row.get("mappedB").unwrap().to_string());
+        let (Some(mapped_a), Some(mapped_b)) = (row.get("mappedA"), row.get("mappedB")) else {
+            return Err(vec![d(
+                "GraphicsEndpoint",
+                "Connection query returned an unbound physical endpoint".into(),
+                vec![id],
+            )]);
+        };
+        let physical_a = iri(&mapped_a.to_string());
+        let physical_b = iri(&mapped_b.to_string());
         let physical = if forward {
             (physical_a, physical_b)
         } else {

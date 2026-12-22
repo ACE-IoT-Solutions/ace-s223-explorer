@@ -3,26 +3,19 @@ use super::*;
 use std::cell::RefCell;
 use std::collections::VecDeque;
 thread_local! {
-    static ENTRIES:RefCell<VecDeque<(Vec<String>,GraphProjection)>>=const{RefCell::new(VecDeque::new())};
+    static ENTRIES:RefCell<VecDeque<([u8; 32],GraphProjection)>>=const{RefCell::new(VecDeque::new())};
     #[cfg(test)] static READS:RefCell<usize>=const{RefCell::new(0)};
 }
 pub(super) fn project(graph: &Graph) -> Result<GraphProjection, Vec<Diagnostic>> {
-    // Exact dataset terms, including named graphs, literal lexical forms and
-    // blank-node identities. No hash collisions or approximate fingerprints.
-    let mut key = graph
-        .store()
-        .iter()
-        .map(|q| q.map(|q| q.to_string()))
-        .collect::<Result<Vec<_>, _>>()
-        .map_err(|e| {
-            vec![diag(
-                "GraphProjection",
-                Severity::Error,
-                e.to_string(),
-                vec![],
-            )]
-        })?;
-    key.sort_unstable();
+    // Typed structural digest retains lexical forms, graph names and blank-node scopes.
+    let key = graph.store().fingerprint().map_err(|e| {
+        vec![diag(
+            "GraphProjection",
+            Severity::Error,
+            e.to_string(),
+            vec![],
+        )]
+    })?;
     if let Some(value) = ENTRIES.with(|cache| {
         cache
             .borrow()

@@ -1,0 +1,87 @@
+{
+  "status": "pass",
+  "scope": "local-functional-learning-workflows",
+  "capturedOn": "2026-12-20",
+  "humanLearningValidated": false,
+  "independentPhysicalValidation": false,
+  "publishedVerification": false,
+  "runningExample": "guideline36-two-zone",
+  "sharedPropertyIri": "urn:pid:guideline36-two-zone:entity:supply-temp",
+  "browser": {
+    "development": {
+      "status": "pass",
+      "passed": 56,
+      "skipped": 1,
+      "failed": 0,
+      "report": "verification/pedagogy-review-2026-12-20/browser-development-verified.json",
+      "reportSha256": "5fedc85f97c61f26264592852b9ca32248dd79c1742891479c3daaf1db03fed8",
+      "startedAt": "2026-12-21T03:21:25.884Z"
+    },
+    "productionBasePath": {
+      "status": "pass",
+      "passed": 20,
+      "basePath": "/ace-s223-explorer/",
+      "skipped": 0,
+      "failed": 0,
+      "report": "verification/pedagogy-review-2026-12-20/browser-production-verified.json",
+      "reportSha256": "a8bef87602f9a4e1c0ab626290c74cde2f69d99cef127d89d82f3ddf06a93d69",
+      "startedAt": "2026-12-21T03:28:43.209Z"
+    }
+  },
+  "limits": [
+    "Automated functional checks do not demonstrate learning outcomes or independent human lab acceptance.",
+    "Compact background summaries still execute native projections after editing is idle; no new interactive-speed pass is claimed.",
+    "Optional comparison labs deliberately use named alternative examples.",
+    "The full development run was followed by two final lesson-copy checks; production acceptance uses the final generated lesson content.",
+    "The isolated quiz-receiver browser fixture is intentionally skipped in this configuration; no live participant results were submitted.",
+    "Earlier failed or interrupted iteration reports are not represented as passes; selected verified reports identify this capture."
+  ],
+  "captureTimezone": "America/New_York",
+  "sourceSnapshot": "verification/pedagogy-review-2026-12-20/source-files.json",
+  "sourceSnapshotSha256": "a7a871d3f5374cf622fe2c81f63ebc138b14aab958c14892c22b87b05112e6a7",
+  "tools": {
+    "node": "26.13.1",
+    "npm": "11.20.0",
+    "rustc": "1.85.0 (4d91de4e4 2025-02-17)",
+    "python": "3.12.14",
+    "rdflib": "7.6.0",
+    "playwright": "1.65.2",
+    "vite": "7.3.8",
+    "chromiumHeadlessShell": {
+      "revision": "1255",
+      "version": "159.0.8154.6"
+    },
+    "nativeCliSha256": "6e5d18c13d2d75d9863496ee4660276a4290ee27b5b6e8623f74bb3e7b343610",
+    "wasmSha256": "ba5579f64cee4638e9fc4388ed955be0b5f21fec1128b4d39e770b23e12cbf40"
+  },
+  "checks": {
+    "rustWorkspace": {
+      "passed": 600,
+      "failed": 0,
+      "manualIgnored": 9,
+      "log": "logs/rust.log"
+    },
+    "nativeWorkspaceSummary": {
+      "passed": 4,
+      "failed": 0,
+      "log": "logs/native-workspace.log"
+    },
+    "frontend": {
+      "passed": 73,
+      "failed": 0,
+      "log": "logs/frontend.log"
+    },
+    "finalLessonCopy": {
+      "passed": 2,
+      "report": "browser-content-final.json"
+    },
+    "productionBuild": "pass",
+    "quizAssemblyAndQuality": "pass",
+    "validationPackagingGuards": {
+      "passed": 13,
+      "failed": 0
+    },
+    "piContrast": "context-experiment/source.json",
+    "runningModel": "running-model/source.json"
+  }
+}

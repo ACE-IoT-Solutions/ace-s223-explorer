@@ -1,0 +1,16 @@
+
+Running 9 tests using 1 worker
+
+(node:50486) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 web/tests/browser/thermal-inputs.spec.ts:14:1 › viewer can identify sources, units, supported format and illustrative download (4.5s)
+  ✓  2 web/tests/browser/thermal-inputs.spec.ts:28:1 › thermal file is previewed before applying and does not rewrite S223 (2.3s)
+  ✓  3 web/tests/browser/thermal-inputs.spec.ts:39:1 › malformed or unrelated JSON leaves thermal context unapplied (1.1s)
+  ✓  4 web/tests/browser/thermal-inputs.spec.ts:46:1 › worked thermal example loads matching settings and produces sourced coupled results (2.4s)
+  ✓  5 web/tests/browser/validation-status.spec.ts:5:1 › final portal page distinguishes native checks, external references and unvalidated scope (861ms)
+  ✓  6 web/tests/browser/validation-status.spec.ts:30:1 › validation page follows ACE themes and fits narrow screens (1.0s)
+  ✓  7 web/tests/browser/validation-status.spec.ts:41:1 › missing validation evidence does not render successful check cards (377ms)
+  ✓  8 web/tests/browser/workspace-readiness.spec.ts:17:1 › workspace reports the running physical stage until its actual result arrives (25.1s)
+  ✓  9 web/tests/browser/workspace-readiness.spec.ts:43:1 › control recognition remains pending and inspects each exact dataset once (22.4s)
+
+  9 passed (1.0m)

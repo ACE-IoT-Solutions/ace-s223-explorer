@@ -44,29 +44,6 @@ pub(super) fn validate(
     }
     Ok(())
 }
-pub(super) fn apply(
-    params: &NetworkParameters,
-    network: &Network,
-    flow: &FlowSolution,
-    seconds: f64,
-    rates: &mut BTreeMap<String, f64>,
-    external_energy: &mut BTreeMap<String, f64>,
-) {
-    for (id, watts) in &params.zone_heat_loads_w {
-        let key = qualified(FlowMedium::Air, id);
-        *rates.entry(key.clone()).or_default() += watts;
-        *external_energy.entry(key).or_default() += watts * seconds;
-    }
-    for (id, watts) in params.fan_sensible_heat_w.iter().flatten() {
-        if node_throughput(network, flow, FlowMedium::Air, id) <= 1e-9 {
-            continue;
-        }
-        let key = qualified(FlowMedium::Air, id);
-        *rates.entry(key.clone()).or_default() += watts;
-        *external_energy.entry(key).or_default() += watts * seconds;
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use crate::{simulate, SimulationRequest};

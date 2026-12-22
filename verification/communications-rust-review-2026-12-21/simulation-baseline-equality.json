@@ -1,0 +1,31 @@
+{
+  "scope": "Current native running-model physical/observation/control payload equals the prior captured native payload. Only changed manifest and semantic metadata are excluded and explicitly listed. Shared implementation regression evidence, not independent physics validation.",
+  "completePhysicalAndObservationPayloadEqual": true,
+  "comparedTopLevelFields": [
+    "diagnostics",
+    "injectedFaults",
+    "result",
+    "semanticConformance",
+    "series"
+  ],
+  "excludedTopLevelFields": [
+    "manifest",
+    "semantic"
+  ],
+  "before": {
+    "path": "verification/pedagogy-review-2026-12-20/running-model/simulation.json",
+    "sha256": "c58989711d37a9d18294818e57ed526e7051356114d500c42d59d816368f6bf3",
+    "nativeCliSha256": "6e5d18c13d2d75d9863496ee4660276a4290ee27b5b6e8623f74bb3e7b343610",
+    "projectSha256": "35fdc885e60bc60429b13ab112c2d2a1b15de2cf6d2817edaf3da7710ada3507",
+    "requestSourceSha256": "162c96c47739947a27e84975ac54cbd38f0ecfc310da9e92b816e6904995c1cb",
+    "requestSha256": "5a4667ac643193e713f7d0295c7c1fea9c45ec8da11d5465bc78273f0be2ee10"
+  },
+  "after": {
+    "path": "verification/communications-rust-review-2026-12-21/running-model/simulation.json",
+    "sha256": "a34d22b619a635f8cb052f9a3f4ff553550674637976cd420b6b990293335845",
+    "nativeCliSha256": "86b0bcdc6e4a98235370e1950ef047f4be8ea58f0d8906a749cdc1c8c8d30fea",
+    "projectSha256": "35fdc885e60bc60429b13ab112c2d2a1b15de2cf6d2817edaf3da7710ada3507",
+    "requestSourceSha256": "162c96c47739947a27e84975ac54cbd38f0ecfc310da9e92b816e6904995c1cb",
+    "requestSha256": "5a4667ac643193e713f7d0295c7c1fea9c45ec8da11d5465bc78273f0be2ee10"
+  }
+}

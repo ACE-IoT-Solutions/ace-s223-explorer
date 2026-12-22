@@ -5,7 +5,11 @@ fn run() -> Result<bool, String> {
     let arguments: Vec<_> = env::args().skip(1).collect();
     let valid = match arguments.first().map(String::as_str) {
         Some(
-            "simulate-project" | "simulate-graph" | "simulate-controls" | "simulate-controls-graph",
+            "simulate-project"
+            | "simulate-graph"
+            | "simulate-controls"
+            | "simulate-controls-graph"
+            | "simulate-thermal-graph",
         ) => arguments.len() == 3,
         Some("generate-brick") => (2..=3).contains(&arguments.len()),
         _ => arguments.len() == 2,
@@ -100,9 +104,13 @@ fn run() -> Result<bool, String> {
                     .as_array()
                     .is_some_and(|items| items.iter().any(|item| item["severity"] == "error")))
         }
-        "simulate-graph" => {
+        "simulate-thermal-graph" | "simulate-graph" => {
             let request = fs::read_to_string(&arguments[2]).map_err(|e| e.to_string())?;
-            let output = s223_wasm::simulate_from_graph(&input, &request);
+            let output = if arguments[0] == "simulate-thermal-graph" {
+                s223_wasm::simulate_thermal_from_graph(&input, &request)
+            } else {
+                s223_wasm::simulate_from_graph(&input, &request)
+            };
             let value: serde_json::Value =
                 serde_json::from_str(&output).map_err(|e| e.to_string())?;
             println!("{output}");

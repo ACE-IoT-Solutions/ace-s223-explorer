@@ -1,4 +1,4 @@
-//! Conservative graph-derived air/water network simulation with explicit educational flow assumptions.
+//! Conservative air/water simulation and explicit sensible thermal networks.
 #![deny(missing_docs)]
 
 use pid_model::{Diagnostic, ProjectDocument};
@@ -8,6 +8,9 @@ mod diagnostic;
 pub use admission::{physical_constants, simulation_admission, SimulationAdmission};
 mod topology;
 use diagnostic::error;
+
+mod thermal;
+pub use thermal::*;
 
 mod air_duct_types;
 pub use air_duct_types::{AirDuctBranch, AirDuctModel};

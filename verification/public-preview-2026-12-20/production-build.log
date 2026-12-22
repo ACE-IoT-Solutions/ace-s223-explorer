@@ -1,0 +1,40 @@
+
+> ace-s223-explorer-web@0.1.0 build
+> node ../scripts/check-ace-vendor.mjs && node ../scripts/check-web-domain-boundary.mjs && vue-tsc --noEmit && vite build
+
+ACE visual-system snapshot verified: 130 exact source files.
+Web domain boundary check passed.
+vite v7.3.8 building client environment for production...
+<script src="./appearance.js"> in "/index.html" can't be bundled without type="module" attribute
+transforming...
+✓ 448 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                        0.86 kB │ gzip:     0.45 kB
+dist/assets/bacnet-router-rb1iXJYJ.svg                 4.27 kB │ gzip:     1.85 kB
+dist/assets/brick-cooling-tower-Xpx9-GS4.svg           4.29 kB │ gzip:     1.69 kB
+dist/assets/bacnet-router-Ce3TWGxR.svg                 4.35 kB │ gzip:     1.92 kB
+dist/assets/brick-cooling-tower-CLnOobtE.svg           4.36 kB │ gzip:     1.74 kB
+dist/assets/brick-humidity-sensor-LoUauouH.svg         4.63 kB │ gzip:     2.10 kB
+dist/assets/brick-humidity-sensor-DFPcxo82.svg         4.71 kB │ gzip:     2.18 kB
+dist/assets/brick-chiller-C2briwE-.svg                 4.77 kB │ gzip:     1.04 kB
+dist/assets/brick-chiller-Cq3gzjYW.svg                 4.85 kB │ gzip:     1.08 kB
+dist/assets/ace-action-execution-D63M5fSs.svg          4.98 kB │ gzip:     1.40 kB
+dist/assets/s223-connection-point-Ds7aekPE.svg         5.02 kB │ gzip:     1.13 kB
+dist/assets/ace-action-execution-D6JDp7hp.svg          5.05 kB │ gzip:     1.46 kB
+dist/assets/s223-connection-point-BNSAbbEx.svg         5.10 kB │ gzip:     1.20 kB
+dist/assets/ace-observable-property-H-eTHFdp.svg       6.31 kB │ gzip:     1.89 kB
+dist/assets/ace-observable-property-jPWpHpBy.svg       6.38 kB │ gzip:     1.96 kB
+dist/assets/ace-mark-CYu_1LE6.svg                     11.24 kB │ gzip:     5.66 kB
+dist/assets/engine.worker-DnFzCHXx.js                 20.33 kB
+dist/assets/cdl-diagram.worker-DFOJynDd.js            43.64 kB
+dist/assets/cdl_inspect_bg-CGtSBSWs.wasm           1,867.28 kB │ gzip:   384.06 kB
+dist/assets/s223_wasm_bg-Ba4xeZKN.wasm            37,354.10 kB │ gzip: 6,633.37 kB
+dist/assets/index-jtApzAzv.css                        99.76 kB │ gzip:    18.77 kB
+dist/assets/index-zlrw2gh0.js                      1,569.83 kB │ gzip:   284.58 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.08s

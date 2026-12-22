@@ -1,0 +1,18 @@
+true
+false
+true
+record SimulationResult
+    resultFile = "",
+    simulationOptions = "startTime = 0.0, stopTime = 7200.0, numberOfIntervals = 240, tolerance = 1e-9, method = 'dassl', fileNamePrefix = 'reference', options = '', outputFormat = 'csv', variableFilter = '.*', cflags = '', simflags = ''",
+    messages = "Failed to build model: Buildings.Controls.OBC.ASHRAE.G36.Generic.Validation.TrimAndRespond",
+    timeFrontend = 0.0,
+    timeBackend = 0.0,
+    timeSimCode = 0.0,
+    timeTemplates = 0.0,
+    timeCompile = 0.0,
+    timeSimulation = 0.0,
+    timeTotal = 0.0
+end SimulationResult;
+"[/home/runner/work/ace-s223-explorer/ace-s223-explorer/target/followup-tools/modelica-buildings-d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7/Buildings/package.mo:3:3-3:33:writable] Error: Base class Modelica.Icons.Package not found in scope Buildings.
+Error: Class Buildings.Controls.OBC.ASHRAE.G36.Generic.Validation.TrimAndRespond not found in scope <top>.
+"

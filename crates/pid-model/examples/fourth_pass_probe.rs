@@ -124,7 +124,7 @@ fn main() {
         property.of_substance = Some(substance.into());
         concentration.properties.push(property);
         let template = s223_model::equipment_catalog()
-            .into_iter()
+            .iter()
             .find(|t| t.s223_class == class)
             .unwrap();
         let sensor_id = format!("{id}-sensor");
@@ -136,7 +136,7 @@ fn main() {
             .clone();
         sensor.id = sensor_id.clone();
         sensor.name = format!("{name} sensor");
-        sensor.template = template.id;
+        sensor.template = template.id.clone();
         sensor.contained_in = None;
         sensor.physical_location = Some("zone-1".into());
         sensor.layout = Point {

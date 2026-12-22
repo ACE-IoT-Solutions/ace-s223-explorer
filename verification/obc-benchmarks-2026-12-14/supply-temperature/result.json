@@ -1,0 +1,5624 @@
+{
+  "status": "pass",
+  "class": "Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.Validation.SupplyTemperature",
+  "publishedReferenceUrl": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7/Buildings/Resources/ReferenceResults/Dymola/Buildings_Controls_OBC_ASHRAE_G36_AHUs_MultiZone_VAV_SetPoints_Validation_SupplyTemperature.txt",
+  "publishedReferenceSha256": "477a0128cc3b4b74abbce0f1387781c52722e576daba85bbadafb08ecc6b7e1c",
+  "sourceClassSha256": "bb18300222fbfa9a44a9817ccba9bbd8d8c20a1d1c0ef03236ac8241deaeefce",
+  "documentSha256": "63296cd11e982aa6f0f0a0710039beeeceb1821dbf8e54246ea9fcb1116344b6",
+  "importSha256": "bd8b675036bc8077d4d4c2b31be366256b8239e2d126b0e2ea3cf6ebd33dbbc8",
+  "requestSha256": "163b0e8e4b16fb4f5138dbe95b571abb771e6561450779d217b4c044057e732d",
+  "nativeSha256": "6858b03a08b76b732d9b8d11b68e491a6e82926facd735cb1429f2be1c37df07",
+  "nativeStepSeconds": 1,
+  "publishedVariables": 6,
+  "publishedValueTolerance": 0.001,
+  "publishedPolicy": "Absolute 0.001 in source units on every published floating-point reference vector; at most one native step of time alignment. No relative-value tolerance. Not a certification or a claim to execute BuildingsPy/funnel.",
+  "freshModelicaComparison": {
+    "status": "pass",
+    "actualExternalExecution": true,
+    "class": "Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.Validation.SupplyTemperature",
+    "stopTime": 86400,
+    "samples": 3654,
+    "csvSha256": "0eff5b602ea284ec02473ac97a541c999a267b2ff799d8beaae921845535850d",
+    "scriptSha256": "1dbf9289362a59fbdd68c64a5767220478cd718b038a5b611ab3ba028e698b46",
+    "sourceSha256": "bb18300222fbfa9a44a9817ccba9bbd8d8c20a1d1c0ef03236ac8241deaeefce",
+    "scope": "Unmodified Buildings15 validation model executed independently; native value equivalence is checked separately."
+  },
+  "freshModelicaExactDiscretePass": true,
+  "publishedSamples": 606,
+  "nativeRecordedSamples": 8881,
+  "scope": "Every variable in the pinned published Dymola reference, including inputs, internal signals and outputs; complete unmodified validation graph via current CXF codec and CDL execution engine. No variable or event-grid sample excluded.",
+  "checks": [
+    {
+      "variable": "conTSupSet.uZonTemResReq",
+      "kind": "int",
+      "samples": 101,
+      "valueTolerance": 0.001,
+      "timeToleranceSeconds": 1,
+      "maxAbsoluteError": 0.0,
+      "maxErrorWithinOneStep": 0.0,
+      "maxReferenceDistanceFromInteger": 0.0,
+      "failedSamples": 0,
+      "pass": true,
+      "worst": {
+        "time": 0.0,
+        "reference": 0.0,
+        "nativeAtNearestTime": 0,
+        "nearestTime": 0,
+        "absoluteError": 0.0,
+        "errorWithinOneStep": 0.0,
+        "matchedTime": 0
+      },
+      "comparisons": [
+        {
+          "time": 0.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": 0,
+          "nearestTime": 0,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 0
+        },
+        {
+          "time": 864.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": 0,
+          "nearestTime": 864,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 863
+        },
+        {
+          "time": 1728.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 1728,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 1727
+        },
+        {
+          "time": 2592.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 2592,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 2591
+        },
+        {
+          "time": 3456.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 3456,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 3455
+        },
+        {
+          "time": 4320.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 4320,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 4319
+        },
+        {
+          "time": 5184.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 5184,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 5183
+        },
+        {
+          "time": 6048.0,
+          "reference": 3.0,
+          "nativeAtNearestTime": 3,
+          "nearestTime": 6048,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 6047
+        },
+        {
+          "time": 6912.0,
+          "reference": 3.0,
+          "nativeAtNearestTime": 3,
+          "nearestTime": 6912,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 6911
+        },
+        {
+          "time": 7776.0,
+          "reference": 3.0,
+          "nativeAtNearestTime": 3,
+          "nearestTime": 7776,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 7775
+        },
+        {
+          "time": 8640.0,
+          "reference": 4.0,
+          "nativeAtNearestTime": 4,
+          "nearestTime": 8640,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 8639
+        },
+        {
+          "time": 9504.0,
+          "reference": 4.0,
+          "nativeAtNearestTime": 4,
+          "nearestTime": 9504,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 9503
+        },
+        {
+          "time": 10368.0,
+          "reference": 4.0,
+          "nativeAtNearestTime": 4,
+          "nearestTime": 10368,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 10367
+        },
+        {
+          "time": 11232.0,
+          "reference": 4.0,
+          "nativeAtNearestTime": 4,
+          "nearestTime": 11232,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 11231
+        },
+        {
+          "time": 12096.0,
+          "reference": 5.0,
+          "nativeAtNearestTime": 5,
+          "nearestTime": 12096,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 12095
+        },
+        {
+          "time": 12960.0,
+          "reference": 5.0,
+          "nativeAtNearestTime": 5,
+          "nearestTime": 12960,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 12959
+        },
+        {
+          "time": 13824.0,
+          "reference": 5.0,
+          "nativeAtNearestTime": 5,
+          "nearestTime": 13824,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 13823
+        },
+        {
+          "time": 14688.0,
+          "reference": 5.0,
+          "nativeAtNearestTime": 5,
+          "nearestTime": 14688,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 14687
+        },
+        {
+          "time": 15552.0,
+          "reference": 5.0,
+          "nativeAtNearestTime": 5,
+          "nearestTime": 15552,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 15551
+        },
+        {
+          "time": 16416.0,
+          "reference": 6.0,
+          "nativeAtNearestTime": 6,
+          "nearestTime": 16416,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 16415
+        },
+        {
+          "time": 17280.0,
+          "reference": 6.0,
+          "nativeAtNearestTime": 6,
+          "nearestTime": 17280,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 17279
+        },
+        {
+          "time": 18144.0,
+          "reference": 6.0,
+          "nativeAtNearestTime": 6,
+          "nearestTime": 18144,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 18143
+        },
+        {
+          "time": 19008.0,
+          "reference": 6.0,
+          "nativeAtNearestTime": 6,
+          "nearestTime": 19008,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 19007
+        },
+        {
+          "time": 19872.0,
+          "reference": 6.0,
+          "nativeAtNearestTime": 6,
+          "nearestTime": 19872,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 19871
+        },
+        {
+          "time": 20736.0,
+          "reference": 6.0,
+          "nativeAtNearestTime": 6,
+          "nearestTime": 20736,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 20735
+        },
+        {
+          "time": 21600.0,
+          "reference": 6.0,
+          "nativeAtNearestTime": 6,
+          "nearestTime": 21600,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 21599
+        },
+        {
+          "time": 22464.0,
+          "reference": 6.0,
+          "nativeAtNearestTime": 6,
+          "nearestTime": 22464,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 22463
+        },
+        {
+          "time": 23328.0,
+          "reference": 6.0,
+          "nativeAtNearestTime": 6,
+          "nearestTime": 23328,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 23327
+        },
+        {
+          "time": 24192.0,
+          "reference": 6.0,
+          "nativeAtNearestTime": 6,
+          "nearestTime": 24192,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 24191
+        },
+        {
+          "time": 25056.0,
+          "reference": 6.0,
+          "nativeAtNearestTime": 6,
+          "nearestTime": 25056,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 25055
+        },
+        {
+          "time": 25920.0,
+          "reference": 6.0,
+          "nativeAtNearestTime": 6,
+          "nearestTime": 25920,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 25919
+        },
+        {
+          "time": 26784.0,
+          "reference": 6.0,
+          "nativeAtNearestTime": 6,
+          "nearestTime": 26784,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 26783
+        },
+        {
+          "time": 27648.0,
+          "reference": 5.0,
+          "nativeAtNearestTime": 5,
+          "nearestTime": 27648,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 27647
+        },
+        {
+          "time": 28512.0,
+          "reference": 5.0,
+          "nativeAtNearestTime": 5,
+          "nearestTime": 28512,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 28511
+        },
+        {
+          "time": 29376.0,
+          "reference": 5.0,
+          "nativeAtNearestTime": 5,
+          "nearestTime": 29376,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 29375
+        },
+        {
+          "time": 30240.0,
+          "reference": 5.0,
+          "nativeAtNearestTime": 5,
+          "nearestTime": 30240,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 30239
+        },
+        {
+          "time": 31104.0,
+          "reference": 5.0,
+          "nativeAtNearestTime": 5,
+          "nearestTime": 31104,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 31103
+        },
+        {
+          "time": 31968.0,
+          "reference": 4.0,
+          "nativeAtNearestTime": 4,
+          "nearestTime": 31968,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 31967
+        },
+        {
+          "time": 32832.0,
+          "reference": 4.0,
+          "nativeAtNearestTime": 4,
+          "nearestTime": 32832,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 32831
+        },
+        {
+          "time": 33696.0,
+          "reference": 4.0,
+          "nativeAtNearestTime": 4,
+          "nearestTime": 33696,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 33695
+        },
+        {
+          "time": 34560.0,
+          "reference": 4.0,
+          "nativeAtNearestTime": 4,
+          "nearestTime": 34560,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 34559
+        },
+        {
+          "time": 35424.0,
+          "reference": 3.0,
+          "nativeAtNearestTime": 3,
+          "nearestTime": 35424,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 35423
+        },
+        {
+          "time": 36288.0,
+          "reference": 3.0,
+          "nativeAtNearestTime": 3,
+          "nearestTime": 36288,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 36287
+        },
+        {
+          "time": 37152.0,
+          "reference": 3.0,
+          "nativeAtNearestTime": 3,
+          "nearestTime": 37152,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 37151
+        },
+        {
+          "time": 38016.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 38016,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 38015
+        },
+        {
+          "time": 38880.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 38880,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 38879
+        },
+        {
+          "time": 39744.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 39744,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 39743
+        },
+        {
+          "time": 40608.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 40608,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 40607
+        },
+        {
+          "time": 41472.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 41472,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 41471
+        },
+        {
+          "time": 42336.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": 0,
+          "nearestTime": 42336,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 42335
+        },
+        {
+          "time": 43200.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": 0,
+          "nearestTime": 43200,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 43199
+        },
+        {
+          "time": 44064.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": 0,
+          "nearestTime": 44064,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 44063
+        },
+        {
+          "time": 44928.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 44928,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 44927
+        },
+        {
+          "time": 45792.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 45792,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 45791
+        },
+        {
+          "time": 46656.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 46656,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 46655
+        },
+        {
+          "time": 47520.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 47520,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 47519
+        },
+        {
+          "time": 48384.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 48384,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 48383
+        },
+        {
+          "time": 49248.0,
+          "reference": 3.0,
+          "nativeAtNearestTime": 3,
+          "nearestTime": 49248,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 49247
+        },
+        {
+          "time": 50112.0,
+          "reference": 3.0,
+          "nativeAtNearestTime": 3,
+          "nearestTime": 50112,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 50111
+        },
+        {
+          "time": 50976.0,
+          "reference": 3.0,
+          "nativeAtNearestTime": 3,
+          "nearestTime": 50976,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 50975
+        },
+        {
+          "time": 51840.0,
+          "reference": 4.0,
+          "nativeAtNearestTime": 4,
+          "nearestTime": 51840,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 51839
+        },
+        {
+          "time": 52704.0,
+          "reference": 4.0,
+          "nativeAtNearestTime": 4,
+          "nearestTime": 52704,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 52703
+        },
+        {
+          "time": 53568.0,
+          "reference": 4.0,
+          "nativeAtNearestTime": 4,
+          "nearestTime": 53568,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 53567
+        },
+        {
+          "time": 54432.0,
+          "reference": 4.0,
+          "nativeAtNearestTime": 4,
+          "nearestTime": 54432,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 54431
+        },
+        {
+          "time": 55296.0,
+          "reference": 5.0,
+          "nativeAtNearestTime": 5,
+          "nearestTime": 55296,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 55295
+        },
+        {
+          "time": 56160.0,
+          "reference": 5.0,
+          "nativeAtNearestTime": 5,
+          "nearestTime": 56160,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 56159
+        },
+        {
+          "time": 57024.0,
+          "reference": 5.0,
+          "nativeAtNearestTime": 5,
+          "nearestTime": 57024,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 57023
+        },
+        {
+          "time": 57888.0,
+          "reference": 5.0,
+          "nativeAtNearestTime": 5,
+          "nearestTime": 57888,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 57887
+        },
+        {
+          "time": 58752.0,
+          "reference": 5.0,
+          "nativeAtNearestTime": 5,
+          "nearestTime": 58752,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 58751
+        },
+        {
+          "time": 59616.0,
+          "reference": 6.0,
+          "nativeAtNearestTime": 6,
+          "nearestTime": 59616,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 59615
+        },
+        {
+          "time": 60480.0,
+          "reference": 6.0,
+          "nativeAtNearestTime": 6,
+          "nearestTime": 60480,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 60479
+        },
+        {
+          "time": 61344.0,
+          "reference": 6.0,
+          "nativeAtNearestTime": 6,
+          "nearestTime": 61344,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 61343
+        },
+        {
+          "time": 62208.0,
+          "reference": 6.0,
+          "nativeAtNearestTime": 6,
+          "nearestTime": 62208,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 62207
+        },
+        {
+          "time": 63072.0,
+          "reference": 6.0,
+          "nativeAtNearestTime": 6,
+          "nearestTime": 63072,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 63071
+        },
+        {
+          "time": 63936.0,
+          "reference": 6.0,
+          "nativeAtNearestTime": 6,
+          "nearestTime": 63936,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 63935
+        },
+        {
+          "time": 64800.0,
+          "reference": 6.0,
+          "nativeAtNearestTime": 6,
+          "nearestTime": 64800,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 64799
+        },
+        {
+          "time": 65664.0,
+          "reference": 6.0,
+          "nativeAtNearestTime": 6,
+          "nearestTime": 65664,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 65663
+        },
+        {
+          "time": 66528.0,
+          "reference": 6.0,
+          "nativeAtNearestTime": 6,
+          "nearestTime": 66528,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 66527
+        },
+        {
+          "time": 67392.0,
+          "reference": 6.0,
+          "nativeAtNearestTime": 6,
+          "nearestTime": 67392,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 67391
+        },
+        {
+          "time": 68256.0,
+          "reference": 6.0,
+          "nativeAtNearestTime": 6,
+          "nearestTime": 68256,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 68255
+        },
+        {
+          "time": 69120.0,
+          "reference": 6.0,
+          "nativeAtNearestTime": 6,
+          "nearestTime": 69120,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 69119
+        },
+        {
+          "time": 69984.0,
+          "reference": 6.0,
+          "nativeAtNearestTime": 6,
+          "nearestTime": 69984,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 69983
+        },
+        {
+          "time": 70848.0,
+          "reference": 5.0,
+          "nativeAtNearestTime": 5,
+          "nearestTime": 70848,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 70847
+        },
+        {
+          "time": 71712.0,
+          "reference": 5.0,
+          "nativeAtNearestTime": 5,
+          "nearestTime": 71712,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 71711
+        },
+        {
+          "time": 72576.0,
+          "reference": 5.0,
+          "nativeAtNearestTime": 5,
+          "nearestTime": 72576,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 72575
+        },
+        {
+          "time": 73440.0,
+          "reference": 5.0,
+          "nativeAtNearestTime": 5,
+          "nearestTime": 73440,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 73439
+        },
+        {
+          "time": 74304.0,
+          "reference": 5.0,
+          "nativeAtNearestTime": 5,
+          "nearestTime": 74304,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 74303
+        },
+        {
+          "time": 75168.0,
+          "reference": 4.0,
+          "nativeAtNearestTime": 4,
+          "nearestTime": 75168,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 75167
+        },
+        {
+          "time": 76032.0,
+          "reference": 4.0,
+          "nativeAtNearestTime": 4,
+          "nearestTime": 76032,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 76031
+        },
+        {
+          "time": 76896.0,
+          "reference": 4.0,
+          "nativeAtNearestTime": 4,
+          "nearestTime": 76896,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 76895
+        },
+        {
+          "time": 77760.0,
+          "reference": 4.0,
+          "nativeAtNearestTime": 4,
+          "nearestTime": 77760,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 77759
+        },
+        {
+          "time": 78624.0,
+          "reference": 3.0,
+          "nativeAtNearestTime": 3,
+          "nearestTime": 78624,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 78623
+        },
+        {
+          "time": 79488.0,
+          "reference": 3.0,
+          "nativeAtNearestTime": 3,
+          "nearestTime": 79488,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 79487
+        },
+        {
+          "time": 80352.0,
+          "reference": 3.0,
+          "nativeAtNearestTime": 3,
+          "nearestTime": 80352,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 80351
+        },
+        {
+          "time": 81216.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 81216,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 81215
+        },
+        {
+          "time": 82080.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 82080,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 82079
+        },
+        {
+          "time": 82944.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 82944,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 82943
+        },
+        {
+          "time": 83808.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 83808,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 83807
+        },
+        {
+          "time": 84672.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 84672,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 84671
+        },
+        {
+          "time": 85536.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": 0,
+          "nearestTime": 85536,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 85535
+        },
+        {
+          "time": 86400.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": 0,
+          "nearestTime": 86400,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 86399
+        }
+      ]
+    },
+    {
+      "variable": "conTSupSet.u1SupFan",
+      "kind": "bool",
+      "samples": 101,
+      "valueTolerance": 0.001,
+      "timeToleranceSeconds": 1,
+      "maxAbsoluteError": 1.0,
+      "maxErrorWithinOneStep": 0.0,
+      "maxReferenceDistanceFromInteger": 0.0,
+      "failedSamples": 0,
+      "pass": true,
+      "worst": {
+        "time": 0.0,
+        "reference": 1.0,
+        "nativeAtNearestTime": true,
+        "nearestTime": 0,
+        "absoluteError": 0.0,
+        "errorWithinOneStep": 0.0,
+        "matchedTime": 0
+      },
+      "comparisons": [
+        {
+          "time": 0.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 0,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 0
+        },
+        {
+          "time": 864.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 864,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 863
+        },
+        {
+          "time": 1728.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 1728,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 1727
+        },
+        {
+          "time": 2592.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 2592,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 2591
+        },
+        {
+          "time": 3456.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 3456,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 3455
+        },
+        {
+          "time": 4320.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 4320,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 4319
+        },
+        {
+          "time": 5184.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 5184,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 5183
+        },
+        {
+          "time": 6048.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 6048,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 6047
+        },
+        {
+          "time": 6912.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 6912,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 6911
+        },
+        {
+          "time": 7776.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 7776,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 7775
+        },
+        {
+          "time": 8640.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 8640,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 8639
+        },
+        {
+          "time": 9504.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 9504,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 9503
+        },
+        {
+          "time": 10368.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 10368,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 10367
+        },
+        {
+          "time": 11232.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 11232,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 11231
+        },
+        {
+          "time": 12096.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 12096,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 12095
+        },
+        {
+          "time": 12960.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 12960,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 12959
+        },
+        {
+          "time": 13824.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 13824,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 13823
+        },
+        {
+          "time": 14688.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 14688,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 14687
+        },
+        {
+          "time": 15552.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 15552,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 15551
+        },
+        {
+          "time": 16416.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 16416,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 16415
+        },
+        {
+          "time": 17280.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 17280,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 17279
+        },
+        {
+          "time": 18144.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 18144,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 18143
+        },
+        {
+          "time": 19008.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 19008,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 19007
+        },
+        {
+          "time": 19872.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 19872,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 19871
+        },
+        {
+          "time": 20736.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 20736,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 20735
+        },
+        {
+          "time": 21600.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 21600,
+          "absoluteError": 1.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 21599
+        },
+        {
+          "time": 22464.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 22464,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 22463
+        },
+        {
+          "time": 23328.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 23328,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 23327
+        },
+        {
+          "time": 24192.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 24192,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 24191
+        },
+        {
+          "time": 25056.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 25056,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 25055
+        },
+        {
+          "time": 25920.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 25920,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 25919
+        },
+        {
+          "time": 26784.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 26784,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 26783
+        },
+        {
+          "time": 27648.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 27648,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 27647
+        },
+        {
+          "time": 28512.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 28512,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 28511
+        },
+        {
+          "time": 29376.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 29376,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 29375
+        },
+        {
+          "time": 30240.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 30240,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 30239
+        },
+        {
+          "time": 31104.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 31104,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 31103
+        },
+        {
+          "time": 31968.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 31968,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 31967
+        },
+        {
+          "time": 32832.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 32832,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 32831
+        },
+        {
+          "time": 33696.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 33696,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 33695
+        },
+        {
+          "time": 34560.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 34560,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 34559
+        },
+        {
+          "time": 35424.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 35424,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 35423
+        },
+        {
+          "time": 36288.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 36288,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 36287
+        },
+        {
+          "time": 37152.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 37152,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 37151
+        },
+        {
+          "time": 38016.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 38016,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 38015
+        },
+        {
+          "time": 38880.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 38880,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 38879
+        },
+        {
+          "time": 39744.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 39744,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 39743
+        },
+        {
+          "time": 40608.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 40608,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 40607
+        },
+        {
+          "time": 41472.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 41472,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 41471
+        },
+        {
+          "time": 42336.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 42336,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 42335
+        },
+        {
+          "time": 43200.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 43200,
+          "absoluteError": 1.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 43199
+        },
+        {
+          "time": 44064.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 44064,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 44063
+        },
+        {
+          "time": 44928.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 44928,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 44927
+        },
+        {
+          "time": 45792.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 45792,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 45791
+        },
+        {
+          "time": 46656.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 46656,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 46655
+        },
+        {
+          "time": 47520.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 47520,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 47519
+        },
+        {
+          "time": 48384.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 48384,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 48383
+        },
+        {
+          "time": 49248.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 49248,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 49247
+        },
+        {
+          "time": 50112.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 50112,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 50111
+        },
+        {
+          "time": 50976.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 50976,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 50975
+        },
+        {
+          "time": 51840.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 51840,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 51839
+        },
+        {
+          "time": 52704.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 52704,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 52703
+        },
+        {
+          "time": 53568.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 53568,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 53567
+        },
+        {
+          "time": 54432.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 54432,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 54431
+        },
+        {
+          "time": 55296.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 55296,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 55295
+        },
+        {
+          "time": 56160.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 56160,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 56159
+        },
+        {
+          "time": 57024.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 57024,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 57023
+        },
+        {
+          "time": 57888.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 57888,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 57887
+        },
+        {
+          "time": 58752.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 58752,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 58751
+        },
+        {
+          "time": 59616.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 59616,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 59615
+        },
+        {
+          "time": 60480.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 60480,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 60479
+        },
+        {
+          "time": 61344.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 61344,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 61343
+        },
+        {
+          "time": 62208.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 62208,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 62207
+        },
+        {
+          "time": 63072.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 63072,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 63071
+        },
+        {
+          "time": 63936.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 63936,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 63935
+        },
+        {
+          "time": 64800.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 64800,
+          "absoluteError": 1.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 64799
+        },
+        {
+          "time": 65664.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 65664,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 65663
+        },
+        {
+          "time": 66528.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 66528,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 66527
+        },
+        {
+          "time": 67392.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 67392,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 67391
+        },
+        {
+          "time": 68256.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 68256,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 68255
+        },
+        {
+          "time": 69120.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 69120,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 69119
+        },
+        {
+          "time": 69984.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 69984,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 69983
+        },
+        {
+          "time": 70848.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 70848,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 70847
+        },
+        {
+          "time": 71712.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 71712,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 71711
+        },
+        {
+          "time": 72576.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 72576,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 72575
+        },
+        {
+          "time": 73440.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 73440,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 73439
+        },
+        {
+          "time": 74304.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 74304,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 74303
+        },
+        {
+          "time": 75168.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 75168,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 75167
+        },
+        {
+          "time": 76032.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 76032,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 76031
+        },
+        {
+          "time": 76896.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 76896,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 76895
+        },
+        {
+          "time": 77760.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 77760,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 77759
+        },
+        {
+          "time": 78624.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 78624,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 78623
+        },
+        {
+          "time": 79488.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 79488,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 79487
+        },
+        {
+          "time": 80352.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 80352,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 80351
+        },
+        {
+          "time": 81216.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 81216,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 81215
+        },
+        {
+          "time": 82080.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 82080,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 82079
+        },
+        {
+          "time": 82944.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 82944,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 82943
+        },
+        {
+          "time": 83808.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 83808,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 83807
+        },
+        {
+          "time": 84672.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 84672,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 84671
+        },
+        {
+          "time": 85536.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": false,
+          "nearestTime": 85536,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 85535
+        },
+        {
+          "time": 86400.0,
+          "reference": 0.0,
+          "nativeAtNearestTime": true,
+          "nearestTime": 86400,
+          "absoluteError": 1.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 86399
+        }
+      ]
+    },
+    {
+      "variable": "conTSupSet.uOpeMod",
+      "kind": "int",
+      "samples": 101,
+      "valueTolerance": 0.001,
+      "timeToleranceSeconds": 1,
+      "maxAbsoluteError": 0.0,
+      "maxErrorWithinOneStep": 0.0,
+      "maxReferenceDistanceFromInteger": 0.0,
+      "failedSamples": 0,
+      "pass": true,
+      "worst": {
+        "time": 0.0,
+        "reference": 1.0,
+        "nativeAtNearestTime": 1,
+        "nearestTime": 0,
+        "absoluteError": 0.0,
+        "errorWithinOneStep": 0.0,
+        "matchedTime": 0
+      },
+      "comparisons": [
+        {
+          "time": 0.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 0,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 0
+        },
+        {
+          "time": 864.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 864,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 863
+        },
+        {
+          "time": 1728.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 1728,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 1727
+        },
+        {
+          "time": 2592.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 2592,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 2591
+        },
+        {
+          "time": 3456.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 3456,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 3455
+        },
+        {
+          "time": 4320.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 4320,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 4319
+        },
+        {
+          "time": 5184.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 5184,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 5183
+        },
+        {
+          "time": 6048.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 6048,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 6047
+        },
+        {
+          "time": 6912.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 6912,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 6911
+        },
+        {
+          "time": 7776.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 7776,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 7775
+        },
+        {
+          "time": 8640.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 8640,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 8639
+        },
+        {
+          "time": 9504.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 9504,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 9503
+        },
+        {
+          "time": 10368.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 10368,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 10367
+        },
+        {
+          "time": 11232.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 11232,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 11231
+        },
+        {
+          "time": 12096.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 12096,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 12095
+        },
+        {
+          "time": 12960.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 12960,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 12959
+        },
+        {
+          "time": 13824.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 13824,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 13823
+        },
+        {
+          "time": 14688.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 14688,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 14687
+        },
+        {
+          "time": 15552.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 15552,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 15551
+        },
+        {
+          "time": 16416.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 16416,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 16415
+        },
+        {
+          "time": 17280.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 17280,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 17279
+        },
+        {
+          "time": 18144.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 18144,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 18143
+        },
+        {
+          "time": 19008.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 19008,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 19007
+        },
+        {
+          "time": 19872.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 19872,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 19871
+        },
+        {
+          "time": 20736.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 20736,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 20735
+        },
+        {
+          "time": 21600.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 21600,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 21599
+        },
+        {
+          "time": 22464.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 22464,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 22463
+        },
+        {
+          "time": 23328.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 23328,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 23327
+        },
+        {
+          "time": 24192.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 24192,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 24191
+        },
+        {
+          "time": 25056.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 25056,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 25055
+        },
+        {
+          "time": 25920.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 25920,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 25919
+        },
+        {
+          "time": 26784.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 26784,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 26783
+        },
+        {
+          "time": 27648.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 27648,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 27647
+        },
+        {
+          "time": 28512.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 28512,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 28511
+        },
+        {
+          "time": 29376.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 29376,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 29375
+        },
+        {
+          "time": 30240.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 30240,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 30239
+        },
+        {
+          "time": 31104.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 31104,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 31103
+        },
+        {
+          "time": 31968.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 31968,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 31967
+        },
+        {
+          "time": 32832.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 32832,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 32831
+        },
+        {
+          "time": 33696.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 33696,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 33695
+        },
+        {
+          "time": 34560.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 34560,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 34559
+        },
+        {
+          "time": 35424.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 35424,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 35423
+        },
+        {
+          "time": 36288.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 36288,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 36287
+        },
+        {
+          "time": 37152.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 37152,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 37151
+        },
+        {
+          "time": 38016.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 38016,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 38015
+        },
+        {
+          "time": 38880.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 38880,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 38879
+        },
+        {
+          "time": 39744.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 39744,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 39743
+        },
+        {
+          "time": 40608.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 40608,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 40607
+        },
+        {
+          "time": 41472.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 41472,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 41471
+        },
+        {
+          "time": 42336.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 42336,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 42335
+        },
+        {
+          "time": 43200.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 43200,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 43199
+        },
+        {
+          "time": 44064.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 44064,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 44063
+        },
+        {
+          "time": 44928.0,
+          "reference": 1.0,
+          "nativeAtNearestTime": 1,
+          "nearestTime": 44928,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 44927
+        },
+        {
+          "time": 45792.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 45792,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 45791
+        },
+        {
+          "time": 46656.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 46656,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 46655
+        },
+        {
+          "time": 47520.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 47520,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 47519
+        },
+        {
+          "time": 48384.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 48384,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 48383
+        },
+        {
+          "time": 49248.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 49248,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 49247
+        },
+        {
+          "time": 50112.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 50112,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 50111
+        },
+        {
+          "time": 50976.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 50976,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 50975
+        },
+        {
+          "time": 51840.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 51840,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 51839
+        },
+        {
+          "time": 52704.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 52704,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 52703
+        },
+        {
+          "time": 53568.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 53568,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 53567
+        },
+        {
+          "time": 54432.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 54432,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 54431
+        },
+        {
+          "time": 55296.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 55296,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 55295
+        },
+        {
+          "time": 56160.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 56160,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 56159
+        },
+        {
+          "time": 57024.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 57024,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 57023
+        },
+        {
+          "time": 57888.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 57888,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 57887
+        },
+        {
+          "time": 58752.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 58752,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 58751
+        },
+        {
+          "time": 59616.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 59616,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 59615
+        },
+        {
+          "time": 60480.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 60480,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 60479
+        },
+        {
+          "time": 61344.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 61344,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 61343
+        },
+        {
+          "time": 62208.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 62208,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 62207
+        },
+        {
+          "time": 63072.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 63072,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 63071
+        },
+        {
+          "time": 63936.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 63936,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 63935
+        },
+        {
+          "time": 64800.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 64800,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 64799
+        },
+        {
+          "time": 65664.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 65664,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 65663
+        },
+        {
+          "time": 66528.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 66528,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 66527
+        },
+        {
+          "time": 67392.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 67392,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 67391
+        },
+        {
+          "time": 68256.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 68256,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 68255
+        },
+        {
+          "time": 69120.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 69120,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 69119
+        },
+        {
+          "time": 69984.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 69984,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 69983
+        },
+        {
+          "time": 70848.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 70848,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 70847
+        },
+        {
+          "time": 71712.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 71712,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 71711
+        },
+        {
+          "time": 72576.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 72576,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 72575
+        },
+        {
+          "time": 73440.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 73440,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 73439
+        },
+        {
+          "time": 74304.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 74304,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 74303
+        },
+        {
+          "time": 75168.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 75168,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 75167
+        },
+        {
+          "time": 76032.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 76032,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 76031
+        },
+        {
+          "time": 76896.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 76896,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 76895
+        },
+        {
+          "time": 77760.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 77760,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 77759
+        },
+        {
+          "time": 78624.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 78624,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 78623
+        },
+        {
+          "time": 79488.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 79488,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 79487
+        },
+        {
+          "time": 80352.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 80352,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 80351
+        },
+        {
+          "time": 81216.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 81216,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 81215
+        },
+        {
+          "time": 82080.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 82080,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 82079
+        },
+        {
+          "time": 82944.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 82944,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 82943
+        },
+        {
+          "time": 83808.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 83808,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 83807
+        },
+        {
+          "time": 84672.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 84672,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 84671
+        },
+        {
+          "time": 85536.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 85536,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 85535
+        },
+        {
+          "time": 86400.0,
+          "reference": 2.0,
+          "nativeAtNearestTime": 2,
+          "nearestTime": 86400,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 86399
+        }
+      ]
+    },
+    {
+      "variable": "conTSupSet.maxSupTemRes.y",
+      "kind": "float",
+      "samples": 101,
+      "valueTolerance": 0.001,
+      "timeToleranceSeconds": 1,
+      "maxAbsoluteError": 6.000006103515602,
+      "maxErrorWithinOneStep": 1.2207031716116035e-05,
+      "maxReferenceDistanceFromInteger": null,
+      "failedSamples": 0,
+      "pass": true,
+      "worst": {
+        "time": 8640.0,
+        "reference": 288.9500122070312,
+        "nativeAtNearestTime": 288.64999999999947,
+        "nearestTime": 8640,
+        "absoluteError": 0.3000122070317275,
+        "errorWithinOneStep": 1.2207031716116035e-05,
+        "matchedTime": 8639
+      },
+      "comparisons": [
+        {
+          "time": 0.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 0,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 0
+        },
+        {
+          "time": 864.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 864,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 863
+        },
+        {
+          "time": 1728.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 1728,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 1727
+        },
+        {
+          "time": 2592.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 2592,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 2591
+        },
+        {
+          "time": 3456.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 3456,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 3455
+        },
+        {
+          "time": 4320.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 4320,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 4319
+        },
+        {
+          "time": 5184.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 5184,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 5183
+        },
+        {
+          "time": 6048.0,
+          "reference": 291.0499877929688,
+          "nativeAtNearestTime": 291.04999999999995,
+          "nearestTime": 6048,
+          "absoluteError": 1.2207031147681846e-05,
+          "errorWithinOneStep": 1.2207031147681846e-05,
+          "matchedTime": 6047
+        },
+        {
+          "time": 6912.0,
+          "reference": 290.3500061035156,
+          "nativeAtNearestTime": 290.3499999999998,
+          "nearestTime": 6912,
+          "absoluteError": 6.103515829636308e-06,
+          "errorWithinOneStep": 6.103515829636308e-06,
+          "matchedTime": 6911
+        },
+        {
+          "time": 7776.0,
+          "reference": 289.6499938964844,
+          "nativeAtNearestTime": 289.64999999999964,
+          "nearestTime": 7776,
+          "absoluteError": 6.103515261202119e-06,
+          "errorWithinOneStep": 6.103515261202119e-06,
+          "matchedTime": 7775
+        },
+        {
+          "time": 8640.0,
+          "reference": 288.9500122070312,
+          "nativeAtNearestTime": 288.64999999999947,
+          "nearestTime": 8640,
+          "absoluteError": 0.3000122070317275,
+          "errorWithinOneStep": 1.2207031716116035e-05,
+          "matchedTime": 8639
+        },
+        {
+          "time": 9504.0,
+          "reference": 286.5499877929688,
+          "nativeAtNearestTime": 286.5499999999994,
+          "nearestTime": 9504,
+          "absoluteError": 1.2207030579247657e-05,
+          "errorWithinOneStep": 1.2207030579247657e-05,
+          "matchedTime": 9503
+        },
+        {
+          "time": 10368.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 10368,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 10367
+        },
+        {
+          "time": 11232.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 11232,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 11231
+        },
+        {
+          "time": 12096.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 12096,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 12095
+        },
+        {
+          "time": 12960.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 12960,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 12959
+        },
+        {
+          "time": 13824.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 13824,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 13823
+        },
+        {
+          "time": 14688.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 14688,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 14687
+        },
+        {
+          "time": 15552.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 15552,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 15551
+        },
+        {
+          "time": 16416.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 16416,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 16415
+        },
+        {
+          "time": 17280.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 17280,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 17279
+        },
+        {
+          "time": 18144.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 18144,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 18143
+        },
+        {
+          "time": 19008.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 19008,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 19007
+        },
+        {
+          "time": 19872.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 19872,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 19871
+        },
+        {
+          "time": 20736.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 20736,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 20735
+        },
+        {
+          "time": 21600.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 21600,
+          "absoluteError": 6.000006103515602,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 21599
+        },
+        {
+          "time": 22464.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 22464,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 22463
+        },
+        {
+          "time": 23328.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 23328,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 23327
+        },
+        {
+          "time": 24192.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 24192,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 24191
+        },
+        {
+          "time": 25056.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 25056,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 25055
+        },
+        {
+          "time": 25920.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 25920,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 25919
+        },
+        {
+          "time": 26784.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 26784,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 26783
+        },
+        {
+          "time": 27648.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 27648,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 27647
+        },
+        {
+          "time": 28512.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 28512,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 28511
+        },
+        {
+          "time": 29376.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 29376,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 29375
+        },
+        {
+          "time": 30240.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 30240,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 30239
+        },
+        {
+          "time": 31104.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 31104,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 31103
+        },
+        {
+          "time": 31968.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 31968,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 31967
+        },
+        {
+          "time": 32832.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 32832,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 32831
+        },
+        {
+          "time": 33696.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 33696,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 33695
+        },
+        {
+          "time": 34560.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 34560,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 34559
+        },
+        {
+          "time": 35424.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 35424,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 35423
+        },
+        {
+          "time": 36288.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 36288,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 36287
+        },
+        {
+          "time": 37152.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 37152,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 37151
+        },
+        {
+          "time": 38016.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 38016,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 38015
+        },
+        {
+          "time": 38880.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 38880,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 38879
+        },
+        {
+          "time": 39744.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 39744,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 39743
+        },
+        {
+          "time": 40608.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 40608,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 40607
+        },
+        {
+          "time": 41472.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 41472,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 41471
+        },
+        {
+          "time": 42336.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 42336,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 42335
+        },
+        {
+          "time": 43200.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 43200,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 43199
+        },
+        {
+          "time": 44064.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 44064,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 44063
+        },
+        {
+          "time": 44928.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 44928,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 44927
+        },
+        {
+          "time": 45792.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 45792,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 45791
+        },
+        {
+          "time": 46656.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 46656,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 46655
+        },
+        {
+          "time": 47520.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 47520,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 47519
+        },
+        {
+          "time": 48384.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 48384,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 48383
+        },
+        {
+          "time": 49248.0,
+          "reference": 291.0499877929688,
+          "nativeAtNearestTime": 291.04999999999995,
+          "nearestTime": 49248,
+          "absoluteError": 1.2207031147681846e-05,
+          "errorWithinOneStep": 1.2207031147681846e-05,
+          "matchedTime": 49247
+        },
+        {
+          "time": 50112.0,
+          "reference": 290.3500061035156,
+          "nativeAtNearestTime": 290.3499999999998,
+          "nearestTime": 50112,
+          "absoluteError": 6.103515829636308e-06,
+          "errorWithinOneStep": 6.103515829636308e-06,
+          "matchedTime": 50111
+        },
+        {
+          "time": 50976.0,
+          "reference": 289.6499938964844,
+          "nativeAtNearestTime": 289.64999999999964,
+          "nearestTime": 50976,
+          "absoluteError": 6.103515261202119e-06,
+          "errorWithinOneStep": 6.103515261202119e-06,
+          "matchedTime": 50975
+        },
+        {
+          "time": 51840.0,
+          "reference": 288.9500122070312,
+          "nativeAtNearestTime": 288.64999999999947,
+          "nearestTime": 51840,
+          "absoluteError": 0.3000122070317275,
+          "errorWithinOneStep": 1.2207031716116035e-05,
+          "matchedTime": 51839
+        },
+        {
+          "time": 52704.0,
+          "reference": 286.5499877929688,
+          "nativeAtNearestTime": 286.5499999999994,
+          "nearestTime": 52704,
+          "absoluteError": 1.2207030579247657e-05,
+          "errorWithinOneStep": 1.2207030579247657e-05,
+          "matchedTime": 52703
+        },
+        {
+          "time": 53568.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 53568,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 53567
+        },
+        {
+          "time": 54432.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 54432,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 54431
+        },
+        {
+          "time": 55296.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 55296,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 55295
+        },
+        {
+          "time": 56160.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 56160,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 56159
+        },
+        {
+          "time": 57024.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 57024,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 57023
+        },
+        {
+          "time": 57888.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 57888,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 57887
+        },
+        {
+          "time": 58752.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 58752,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 58751
+        },
+        {
+          "time": 59616.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 59616,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 59615
+        },
+        {
+          "time": 60480.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 60480,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 60479
+        },
+        {
+          "time": 61344.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 61344,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 61343
+        },
+        {
+          "time": 62208.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 62208,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 62207
+        },
+        {
+          "time": 63072.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 63072,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 63071
+        },
+        {
+          "time": 63936.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 63936,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 63935
+        },
+        {
+          "time": 64800.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 64800,
+          "absoluteError": 6.000006103515602,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 64799
+        },
+        {
+          "time": 65664.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 65664,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 65663
+        },
+        {
+          "time": 66528.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 66528,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 66527
+        },
+        {
+          "time": 67392.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 67392,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 67391
+        },
+        {
+          "time": 68256.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 68256,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 68255
+        },
+        {
+          "time": 69120.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 69120,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 69119
+        },
+        {
+          "time": 69984.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 69984,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 69983
+        },
+        {
+          "time": 70848.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 70848,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 70847
+        },
+        {
+          "time": 71712.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 71712,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 71711
+        },
+        {
+          "time": 72576.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 72576,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 72575
+        },
+        {
+          "time": 73440.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 73440,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 73439
+        },
+        {
+          "time": 74304.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 74304,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 74303
+        },
+        {
+          "time": 75168.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 75168,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 75167
+        },
+        {
+          "time": 76032.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 76032,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 76031
+        },
+        {
+          "time": 76896.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 76896,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 76895
+        },
+        {
+          "time": 77760.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 77760,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 77759
+        },
+        {
+          "time": 78624.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 78624,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 78623
+        },
+        {
+          "time": 79488.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 79488,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 79487
+        },
+        {
+          "time": 80352.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 80352,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 80351
+        },
+        {
+          "time": 81216.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 81216,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 81215
+        },
+        {
+          "time": 82080.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 82080,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 82079
+        },
+        {
+          "time": 82944.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 82944,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 82943
+        },
+        {
+          "time": 83808.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 83808,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 83807
+        },
+        {
+          "time": 84672.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 84672,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 84671
+        },
+        {
+          "time": 85536.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 85536,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 85535
+        },
+        {
+          "time": 86400.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 86400,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 86399
+        }
+      ]
+    },
+    {
+      "variable": "conTSupSet.TOut",
+      "kind": "float",
+      "samples": 101,
+      "valueTolerance": 0.001,
+      "timeToleranceSeconds": 1,
+      "maxAbsoluteError": 1.5233938256642432e-05,
+      "maxErrorWithinOneStep": 1.4871650705572392e-05,
+      "maxReferenceDistanceFromInteger": null,
+      "failedSamples": 0,
+      "pass": true,
+      "worst": {
+        "time": 57024.0,
+        "reference": 286.9283752441406,
+        "nativeAtNearestTime": 286.9283603724899,
+        "nearestTime": 57024,
+        "absoluteError": 1.4871650705572392e-05,
+        "errorWithinOneStep": 1.4871650705572392e-05,
+        "matchedTime": 57024
+      },
+      "comparisons": [
+        {
+          "time": 0.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 0,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 0
+        },
+        {
+          "time": 864.0,
+          "reference": 291.4639587402344,
+          "nativeAtNearestTime": 291.46395259764654,
+          "nearestTime": 864,
+          "absoluteError": 6.142587835711311e-06,
+          "errorWithinOneStep": 6.142587835711311e-06,
+          "matchedTime": 864
+        },
+        {
+          "time": 1728.0,
+          "reference": 291.7766723632812,
+          "nativeAtNearestTime": 291.7766661678215,
+          "nearestTime": 1728,
+          "absoluteError": 6.195459718583152e-06,
+          "errorWithinOneStep": 6.195459718583152e-06,
+          "matchedTime": 1728
+        },
+        {
+          "time": 2592.0,
+          "reference": 292.0869140625,
+          "nativeAtNearestTime": 292.0869065729286,
+          "nearestTime": 2592,
+          "absoluteError": 7.489571373753279e-06,
+          "errorWithinOneStep": 7.489571373753279e-06,
+          "matchedTime": 2592
+        },
+        {
+          "time": 3456.0,
+          "reference": 292.3934631347656,
+          "nativeAtNearestTime": 292.39344943582427,
+          "nearestTime": 3456,
+          "absoluteError": 1.3698941359052696e-05,
+          "errorWithinOneStep": 1.3698941359052696e-05,
+          "matchedTime": 3456
+        },
+        {
+          "time": 4320.0,
+          "reference": 292.6950988769531,
+          "nativeAtNearestTime": 292.69508497187473,
+          "nearestTime": 4320,
+          "absoluteError": 1.390507839005295e-05,
+          "errorWithinOneStep": 1.390507839005295e-05,
+          "matchedTime": 4320
+        },
+        {
+          "time": 5184.0,
+          "reference": 292.9906311035156,
+          "nativeAtNearestTime": 292.99062276342335,
+          "nearestTime": 5184,
+          "absoluteError": 8.340092279013334e-06,
+          "errorWithinOneStep": 8.340092279013334e-06,
+          "matchedTime": 5184
+        },
+        {
+          "time": 6048.0,
+          "reference": 293.2789001464844,
+          "nativeAtNearestTime": 293.27889645782534,
+          "nearestTime": 6048,
+          "absoluteError": 3.6886590351059567e-06,
+          "errorWithinOneStep": 3.6886590351059567e-06,
+          "matchedTime": 6048
+        },
+        {
+          "time": 6912.0,
+          "reference": 293.5587768554688,
+          "nativeAtNearestTime": 293.5587683705086,
+          "nearestTime": 6912,
+          "absoluteError": 8.484960233090533e-06,
+          "errorWithinOneStep": 8.484960233090533e-06,
+          "matchedTime": 6912
+        },
+        {
+          "time": 7776.0,
+          "reference": 293.8291320800781,
+          "nativeAtNearestTime": 293.82913397489494,
+          "nearestTime": 7776,
+          "absoluteError": 1.8948168190036085e-06,
+          "errorWithinOneStep": 1.8948168190036085e-06,
+          "matchedTime": 7776
+        },
+        {
+          "time": 8640.0,
+          "reference": 294.0889282226562,
+          "nativeAtNearestTime": 294.08892626146235,
+          "nearestTime": 8640,
+          "absoluteError": 1.9611938455454947e-06,
+          "errorWithinOneStep": 1.9611938455454947e-06,
+          "matchedTime": 8640
+        },
+        {
+          "time": 9504.0,
+          "reference": 294.3371276855469,
+          "nativeAtNearestTime": 294.3371199487434,
+          "nearestTime": 9504,
+          "absoluteError": 7.73680346810579e-06,
+          "errorWithinOneStep": 7.73680346810579e-06,
+          "matchedTime": 9504
+        },
+        {
+          "time": 10368.0,
+          "reference": 294.5727233886719,
+          "nativeAtNearestTime": 294.5727355296434,
+          "nearestTime": 10368,
+          "absoluteError": 1.2140971534790879e-05,
+          "errorWithinOneStep": 1.2140971534790879e-05,
+          "matchedTime": 10368
+        },
+        {
+          "time": 11232.0,
+          "reference": 294.7948303222656,
+          "nativeAtNearestTime": 294.794843137107,
+          "nearestTime": 11232,
+          "absoluteError": 1.2814841397812415e-05,
+          "errorWithinOneStep": 1.2814841397812415e-05,
+          "matchedTime": 11232
+        },
+        {
+          "time": 12096.0,
+          "reference": 295.0025634765625,
+          "nativeAtNearestTime": 295.00256621387894,
+          "nearestTime": 12096,
+          "absoluteError": 2.737316435741377e-06,
+          "errorWithinOneStep": 2.737316435741377e-06,
+          "matchedTime": 12096
+        },
+        {
+          "time": 12960.0,
+          "reference": 295.1950988769531,
+          "nativeAtNearestTime": 295.19508497187473,
+          "nearestTime": 12960,
+          "absoluteError": 1.390507839005295e-05,
+          "errorWithinOneStep": 1.390507839005295e-05,
+          "matchedTime": 12960
+        },
+        {
+          "time": 13824.0,
+          "reference": 295.3716430664062,
+          "nativeAtNearestTime": 295.37163962751004,
+          "nearestTime": 13824,
+          "absoluteError": 3.438896158058924e-06,
+          "errorWithinOneStep": 3.438896158058924e-06,
+          "matchedTime": 13824
+        },
+        {
+          "time": 14688.0,
+          "reference": 295.5315246582031,
+          "nativeAtNearestTime": 295.5315334002193,
+          "nearestTime": 14688,
+          "absoluteError": 8.742016177620826e-06,
+          "errorWithinOneStep": 8.742016177620826e-06,
+          "matchedTime": 14688
+        },
+        {
+          "time": 15552.0,
+          "reference": 295.6741333007812,
+          "nativeAtNearestTime": 295.6741352623301,
+          "nearestTime": 15552,
+          "absoluteError": 1.9615488895396993e-06,
+          "errorWithinOneStep": 1.9615488895396993e-06,
+          "matchedTime": 15552
+        },
+        {
+          "time": 16416.0,
+          "reference": 295.7988891601562,
+          "nativeAtNearestTime": 295.7988824294412,
+          "nearestTime": 16416,
+          "absoluteError": 6.730714972036367e-06,
+          "errorWithinOneStep": 6.730714972036367e-06,
+          "matchedTime": 16416
+        },
+        {
+          "time": 17280.0,
+          "reference": 295.9052734375,
+          "nativeAtNearestTime": 295.9052825814757,
+          "nearestTime": 17280,
+          "absoluteError": 9.143975717051944e-06,
+          "errorWithinOneStep": 9.143975717051944e-06,
+          "matchedTime": 17280
+        },
+        {
+          "time": 18144.0,
+          "reference": 295.992919921875,
+          "nativeAtNearestTime": 295.9929158056431,
+          "nearestTime": 18144,
+          "absoluteError": 4.116231878015242e-06,
+          "errorWithinOneStep": 4.116231878015242e-06,
+          "matchedTime": 18144
+        },
+        {
+          "time": 19008.0,
+          "reference": 296.0614318847656,
+          "nativeAtNearestTime": 296.0614362536434,
+          "nearestTime": 19008,
+          "absoluteError": 4.368877796423476e-06,
+          "errorWithinOneStep": 4.368877796423476e-06,
+          "matchedTime": 19008
+        },
+        {
+          "time": 19872.0,
+          "reference": 296.1105651855469,
+          "nativeAtNearestTime": 296.1105735065724,
+          "nearestTime": 19872,
+          "absoluteError": 8.321025518398528e-06,
+          "errorWithinOneStep": 8.321025518398528e-06,
+          "matchedTime": 19872
+        },
+        {
+          "time": 20736.0,
+          "reference": 296.14013671875,
+          "nativeAtNearestTime": 296.14013364214134,
+          "nearestTime": 20736,
+          "absoluteError": 3.076608663832303e-06,
+          "errorWithinOneStep": 3.076608663832303e-06,
+          "matchedTime": 20736
+        },
+        {
+          "time": 21600.0,
+          "reference": 296.1499938964844,
+          "nativeAtNearestTime": 296.15,
+          "nearestTime": 21600,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.090294334626378e-06,
+          "matchedTime": 21599
+        },
+        {
+          "time": 22464.0,
+          "reference": 296.14013671875,
+          "nativeAtNearestTime": 296.14013364214134,
+          "nearestTime": 22464,
+          "absoluteError": 3.076608663832303e-06,
+          "errorWithinOneStep": 3.076608663832303e-06,
+          "matchedTime": 22464
+        },
+        {
+          "time": 23328.0,
+          "reference": 296.1105651855469,
+          "nativeAtNearestTime": 296.1105735065724,
+          "nearestTime": 23328,
+          "absoluteError": 8.321025518398528e-06,
+          "errorWithinOneStep": 8.321025518398528e-06,
+          "matchedTime": 23328
+        },
+        {
+          "time": 24192.0,
+          "reference": 296.0614318847656,
+          "nativeAtNearestTime": 296.0614362536434,
+          "nearestTime": 24192,
+          "absoluteError": 4.368877796423476e-06,
+          "errorWithinOneStep": 4.368877796423476e-06,
+          "matchedTime": 24192
+        },
+        {
+          "time": 25056.0,
+          "reference": 295.992919921875,
+          "nativeAtNearestTime": 295.9929158056431,
+          "nearestTime": 25056,
+          "absoluteError": 4.116231878015242e-06,
+          "errorWithinOneStep": 4.116231878015242e-06,
+          "matchedTime": 25056
+        },
+        {
+          "time": 25920.0,
+          "reference": 295.9052734375,
+          "nativeAtNearestTime": 295.9052825814758,
+          "nearestTime": 25920,
+          "absoluteError": 9.143975773895363e-06,
+          "errorWithinOneStep": 9.143975773895363e-06,
+          "matchedTime": 25920
+        },
+        {
+          "time": 26784.0,
+          "reference": 295.7988891601562,
+          "nativeAtNearestTime": 295.7988824294412,
+          "nearestTime": 26784,
+          "absoluteError": 6.730714972036367e-06,
+          "errorWithinOneStep": 6.730714972036367e-06,
+          "matchedTime": 26784
+        },
+        {
+          "time": 27648.0,
+          "reference": 295.6741333007812,
+          "nativeAtNearestTime": 295.6741352623301,
+          "nearestTime": 27648,
+          "absoluteError": 1.9615488895396993e-06,
+          "errorWithinOneStep": 1.9615488895396993e-06,
+          "matchedTime": 27648
+        },
+        {
+          "time": 28512.0,
+          "reference": 295.5315246582031,
+          "nativeAtNearestTime": 295.5315334002193,
+          "nearestTime": 28512,
+          "absoluteError": 8.742016177620826e-06,
+          "errorWithinOneStep": 8.742016177620826e-06,
+          "matchedTime": 28512
+        },
+        {
+          "time": 29376.0,
+          "reference": 295.3716430664062,
+          "nativeAtNearestTime": 295.37163962751004,
+          "nearestTime": 29376,
+          "absoluteError": 3.438896158058924e-06,
+          "errorWithinOneStep": 3.438896158058924e-06,
+          "matchedTime": 29376
+        },
+        {
+          "time": 30240.0,
+          "reference": 295.1950988769531,
+          "nativeAtNearestTime": 295.19508497187473,
+          "nearestTime": 30240,
+          "absoluteError": 1.390507839005295e-05,
+          "errorWithinOneStep": 1.390507839005295e-05,
+          "matchedTime": 30240
+        },
+        {
+          "time": 31104.0,
+          "reference": 295.0025634765625,
+          "nativeAtNearestTime": 295.00256621387894,
+          "nearestTime": 31104,
+          "absoluteError": 2.737316435741377e-06,
+          "errorWithinOneStep": 2.737316435741377e-06,
+          "matchedTime": 31104
+        },
+        {
+          "time": 31968.0,
+          "reference": 294.7948303222656,
+          "nativeAtNearestTime": 294.794843137107,
+          "nearestTime": 31968,
+          "absoluteError": 1.2814841397812415e-05,
+          "errorWithinOneStep": 1.2814841397812415e-05,
+          "matchedTime": 31968
+        },
+        {
+          "time": 32832.0,
+          "reference": 294.5727233886719,
+          "nativeAtNearestTime": 294.5727355296434,
+          "nearestTime": 32832,
+          "absoluteError": 1.2140971534790879e-05,
+          "errorWithinOneStep": 1.2140971534790879e-05,
+          "matchedTime": 32832
+        },
+        {
+          "time": 33696.0,
+          "reference": 294.3371276855469,
+          "nativeAtNearestTime": 294.3371199487434,
+          "nearestTime": 33696,
+          "absoluteError": 7.73680346810579e-06,
+          "errorWithinOneStep": 7.73680346810579e-06,
+          "matchedTime": 33696
+        },
+        {
+          "time": 34560.0,
+          "reference": 294.0889282226562,
+          "nativeAtNearestTime": 294.08892626146235,
+          "nearestTime": 34560,
+          "absoluteError": 1.9611938455454947e-06,
+          "errorWithinOneStep": 1.9611938455454947e-06,
+          "matchedTime": 34560
+        },
+        {
+          "time": 35424.0,
+          "reference": 293.8291320800781,
+          "nativeAtNearestTime": 293.82913397489494,
+          "nearestTime": 35424,
+          "absoluteError": 1.8948168190036085e-06,
+          "errorWithinOneStep": 1.8948168190036085e-06,
+          "matchedTime": 35424
+        },
+        {
+          "time": 36288.0,
+          "reference": 293.5587768554688,
+          "nativeAtNearestTime": 293.5587683705086,
+          "nearestTime": 36288,
+          "absoluteError": 8.484960233090533e-06,
+          "errorWithinOneStep": 8.484960233090533e-06,
+          "matchedTime": 36288
+        },
+        {
+          "time": 37152.0,
+          "reference": 293.2789001464844,
+          "nativeAtNearestTime": 293.27889645782534,
+          "nearestTime": 37152,
+          "absoluteError": 3.6886590351059567e-06,
+          "errorWithinOneStep": 3.6886590351059567e-06,
+          "matchedTime": 37152
+        },
+        {
+          "time": 38016.0,
+          "reference": 292.9906311035156,
+          "nativeAtNearestTime": 292.99062276342335,
+          "nearestTime": 38016,
+          "absoluteError": 8.340092279013334e-06,
+          "errorWithinOneStep": 8.340092279013334e-06,
+          "matchedTime": 38016
+        },
+        {
+          "time": 38880.0,
+          "reference": 292.6950988769531,
+          "nativeAtNearestTime": 292.69508497187473,
+          "nearestTime": 38880,
+          "absoluteError": 1.390507839005295e-05,
+          "errorWithinOneStep": 1.390507839005295e-05,
+          "matchedTime": 38880
+        },
+        {
+          "time": 39744.0,
+          "reference": 292.3934631347656,
+          "nativeAtNearestTime": 292.39344943582427,
+          "nearestTime": 39744,
+          "absoluteError": 1.3698941359052696e-05,
+          "errorWithinOneStep": 1.3698941359052696e-05,
+          "matchedTime": 39744
+        },
+        {
+          "time": 40608.0,
+          "reference": 292.0869140625,
+          "nativeAtNearestTime": 292.0869065729286,
+          "nearestTime": 40608,
+          "absoluteError": 7.489571373753279e-06,
+          "errorWithinOneStep": 7.489571373753279e-06,
+          "matchedTime": 40608
+        },
+        {
+          "time": 41472.0,
+          "reference": 291.7766723632812,
+          "nativeAtNearestTime": 291.7766661678215,
+          "nearestTime": 41472,
+          "absoluteError": 6.195459718583152e-06,
+          "errorWithinOneStep": 6.195459718583152e-06,
+          "matchedTime": 41472
+        },
+        {
+          "time": 42336.0,
+          "reference": 291.4639587402344,
+          "nativeAtNearestTime": 291.46395259764654,
+          "nearestTime": 42336,
+          "absoluteError": 6.142587835711311e-06,
+          "errorWithinOneStep": 6.142587835711311e-06,
+          "matchedTime": 42336
+        },
+        {
+          "time": 43200.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 43200,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 43200
+        },
+        {
+          "time": 44064.0,
+          "reference": 290.8360595703125,
+          "nativeAtNearestTime": 290.8360474023534,
+          "nearestTime": 44064,
+          "absoluteError": 1.2167959084763424e-05,
+          "errorWithinOneStep": 1.2167959084763424e-05,
+          "matchedTime": 44064
+        },
+        {
+          "time": 44928.0,
+          "reference": 290.5233459472656,
+          "nativeAtNearestTime": 290.5233338321785,
+          "nearestTime": 44928,
+          "absoluteError": 1.2115087145048165e-05,
+          "errorWithinOneStep": 1.2115087145048165e-05,
+          "matchedTime": 44928
+        },
+        {
+          "time": 45792.0,
+          "reference": 290.2131042480469,
+          "nativeAtNearestTime": 290.2130934270714,
+          "nearestTime": 45792,
+          "absoluteError": 1.0820975489878037e-05,
+          "errorWithinOneStep": 1.0820975489878037e-05,
+          "matchedTime": 45792
+        },
+        {
+          "time": 46656.0,
+          "reference": 289.9065551757812,
+          "nativeAtNearestTime": 289.9065505641757,
+          "nearestTime": 46656,
+          "absoluteError": 4.61160550457862e-06,
+          "errorWithinOneStep": 4.61160550457862e-06,
+          "matchedTime": 46656
+        },
+        {
+          "time": 47520.0,
+          "reference": 289.6049194335938,
+          "nativeAtNearestTime": 289.6049150281252,
+          "nearestTime": 47520,
+          "absoluteError": 4.405468587265204e-06,
+          "errorWithinOneStep": 4.405468587265204e-06,
+          "matchedTime": 47520
+        },
+        {
+          "time": 48384.0,
+          "reference": 289.3093872070312,
+          "nativeAtNearestTime": 289.3093772365766,
+          "nearestTime": 48384,
+          "absoluteError": 9.970454584617983e-06,
+          "errorWithinOneStep": 9.970454584617983e-06,
+          "matchedTime": 48384
+        },
+        {
+          "time": 49248.0,
+          "reference": 289.0211181640625,
+          "nativeAtNearestTime": 289.0211035421746,
+          "nearestTime": 49248,
+          "absoluteError": 1.4621887885368778e-05,
+          "errorWithinOneStep": 1.4621887885368778e-05,
+          "matchedTime": 49248
+        },
+        {
+          "time": 50112.0,
+          "reference": 288.7412414550781,
+          "nativeAtNearestTime": 288.7412316294914,
+          "nearestTime": 50112,
+          "absoluteError": 9.825586744227621e-06,
+          "errorWithinOneStep": 9.825586744227621e-06,
+          "matchedTime": 50112
+        },
+        {
+          "time": 50976.0,
+          "reference": 288.4708557128906,
+          "nativeAtNearestTime": 288.470866025105,
+          "nearestTime": 50976,
+          "absoluteError": 1.0312214385521656e-05,
+          "errorWithinOneStep": 1.0312214385521656e-05,
+          "matchedTime": 50976
+        },
+        {
+          "time": 51840.0,
+          "reference": 288.2110595703125,
+          "nativeAtNearestTime": 288.2110737385376,
+          "nearestTime": 51840,
+          "absoluteError": 1.4168225106914178e-05,
+          "errorWithinOneStep": 1.4168225106914178e-05,
+          "matchedTime": 51840
+        },
+        {
+          "time": 52704.0,
+          "reference": 287.962890625,
+          "nativeAtNearestTime": 287.96288005125655,
+          "nearestTime": 52704,
+          "absoluteError": 1.0573743452368944e-05,
+          "errorWithinOneStep": 1.0573743452368944e-05,
+          "matchedTime": 52704
+        },
+        {
+          "time": 53568.0,
+          "reference": 287.7272644042969,
+          "nativeAtNearestTime": 287.72726447035654,
+          "nearestTime": 53568,
+          "absoluteError": 6.605966973438626e-08,
+          "errorWithinOneStep": 6.605966973438626e-08,
+          "matchedTime": 53568
+        },
+        {
+          "time": 54432.0,
+          "reference": 287.5051574707031,
+          "nativeAtNearestTime": 287.50515686289293,
+          "nearestTime": 54432,
+          "absoluteError": 6.078101932871505e-07,
+          "errorWithinOneStep": 6.078101932871505e-07,
+          "matchedTime": 54432
+        },
+        {
+          "time": 55296.0,
+          "reference": 287.2974243164062,
+          "nativeAtNearestTime": 287.297433786121,
+          "nearestTime": 55296,
+          "absoluteError": 9.469714825627307e-06,
+          "errorWithinOneStep": 9.469714825627307e-06,
+          "matchedTime": 55296
+        },
+        {
+          "time": 56160.0,
+          "reference": 287.1049194335938,
+          "nativeAtNearestTime": 287.1049150281252,
+          "nearestTime": 56160,
+          "absoluteError": 4.405468587265204e-06,
+          "errorWithinOneStep": 4.405468587265204e-06,
+          "matchedTime": 56160
+        },
+        {
+          "time": 57024.0,
+          "reference": 286.9283752441406,
+          "nativeAtNearestTime": 286.9283603724899,
+          "nearestTime": 57024,
+          "absoluteError": 1.4871650705572392e-05,
+          "errorWithinOneStep": 1.4871650705572392e-05,
+          "matchedTime": 57024
+        },
+        {
+          "time": 57888.0,
+          "reference": 286.7684631347656,
+          "nativeAtNearestTime": 286.76846659978065,
+          "nearestTime": 57888,
+          "absoluteError": 3.465015026904439e-06,
+          "errorWithinOneStep": 3.465015026904439e-06,
+          "matchedTime": 57888
+        },
+        {
+          "time": 58752.0,
+          "reference": 286.6258544921875,
+          "nativeAtNearestTime": 286.6258647376699,
+          "nearestTime": 58752,
+          "absoluteError": 1.0245482371828984e-05,
+          "errorWithinOneStep": 1.0245482371828984e-05,
+          "matchedTime": 58752
+        },
+        {
+          "time": 59616.0,
+          "reference": 286.5011291503906,
+          "nativeAtNearestTime": 286.50111757055873,
+          "nearestTime": 59616,
+          "absoluteError": 1.157983189159495e-05,
+          "errorWithinOneStep": 1.157983189159495e-05,
+          "matchedTime": 59616
+        },
+        {
+          "time": 60480.0,
+          "reference": 286.3947143554688,
+          "nativeAtNearestTime": 286.39471741852424,
+          "nearestTime": 60480,
+          "absoluteError": 3.063055430629902e-06,
+          "errorWithinOneStep": 3.063055430629902e-06,
+          "matchedTime": 60480
+        },
+        {
+          "time": 61344.0,
+          "reference": 286.3070983886719,
+          "nativeAtNearestTime": 286.30708419435683,
+          "nearestTime": 61344,
+          "absoluteError": 1.4194315042459493e-05,
+          "errorWithinOneStep": 1.4194315042459493e-05,
+          "matchedTime": 61344
+        },
+        {
+          "time": 62208.0,
+          "reference": 286.2385559082031,
+          "nativeAtNearestTime": 286.23856374635653,
+          "nearestTime": 62208,
+          "absoluteError": 7.838153408101789e-06,
+          "errorWithinOneStep": 7.838153408101789e-06,
+          "matchedTime": 62208
+        },
+        {
+          "time": 63072.0,
+          "reference": 286.1894226074219,
+          "nativeAtNearestTime": 286.18942649342756,
+          "nearestTime": 63072,
+          "absoluteError": 3.886005686126737e-06,
+          "errorWithinOneStep": 3.886005686126737e-06,
+          "matchedTime": 63072
+        },
+        {
+          "time": 63936.0,
+          "reference": 286.1598815917969,
+          "nativeAtNearestTime": 286.1598663578586,
+          "nearestTime": 63936,
+          "absoluteError": 1.5233938256642432e-05,
+          "errorWithinOneStep": 7.6105340554022405e-06,
+          "matchedTime": 63935
+        },
+        {
+          "time": 64800.0,
+          "reference": 286.1499938964844,
+          "nativeAtNearestTime": 286.15,
+          "nearestTime": 64800,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 64800
+        },
+        {
+          "time": 65664.0,
+          "reference": 286.1598815917969,
+          "nativeAtNearestTime": 286.1598663578586,
+          "nearestTime": 65664,
+          "absoluteError": 1.5233938256642432e-05,
+          "errorWithinOneStep": 7.6105340554022405e-06,
+          "matchedTime": 65665
+        },
+        {
+          "time": 66528.0,
+          "reference": 286.1894226074219,
+          "nativeAtNearestTime": 286.18942649342756,
+          "nearestTime": 66528,
+          "absoluteError": 3.886005686126737e-06,
+          "errorWithinOneStep": 3.886005686126737e-06,
+          "matchedTime": 66528
+        },
+        {
+          "time": 67392.0,
+          "reference": 286.2385559082031,
+          "nativeAtNearestTime": 286.23856374635653,
+          "nearestTime": 67392,
+          "absoluteError": 7.838153408101789e-06,
+          "errorWithinOneStep": 7.838153408101789e-06,
+          "matchedTime": 67392
+        },
+        {
+          "time": 68256.0,
+          "reference": 286.3070983886719,
+          "nativeAtNearestTime": 286.30708419435683,
+          "nearestTime": 68256,
+          "absoluteError": 1.4194315042459493e-05,
+          "errorWithinOneStep": 1.4194315042459493e-05,
+          "matchedTime": 68256
+        },
+        {
+          "time": 69120.0,
+          "reference": 286.3947143554688,
+          "nativeAtNearestTime": 286.3947174185242,
+          "nearestTime": 69120,
+          "absoluteError": 3.063055373786483e-06,
+          "errorWithinOneStep": 3.063055373786483e-06,
+          "matchedTime": 69120
+        },
+        {
+          "time": 69984.0,
+          "reference": 286.5011291503906,
+          "nativeAtNearestTime": 286.50111757055873,
+          "nearestTime": 69984,
+          "absoluteError": 1.157983189159495e-05,
+          "errorWithinOneStep": 1.157983189159495e-05,
+          "matchedTime": 69984
+        },
+        {
+          "time": 70848.0,
+          "reference": 286.6258544921875,
+          "nativeAtNearestTime": 286.6258647376699,
+          "nearestTime": 70848,
+          "absoluteError": 1.0245482371828984e-05,
+          "errorWithinOneStep": 1.0245482371828984e-05,
+          "matchedTime": 70848
+        },
+        {
+          "time": 71712.0,
+          "reference": 286.7684631347656,
+          "nativeAtNearestTime": 286.76846659978065,
+          "nearestTime": 71712,
+          "absoluteError": 3.465015026904439e-06,
+          "errorWithinOneStep": 3.465015026904439e-06,
+          "matchedTime": 71712
+        },
+        {
+          "time": 72576.0,
+          "reference": 286.9283752441406,
+          "nativeAtNearestTime": 286.9283603724899,
+          "nearestTime": 72576,
+          "absoluteError": 1.4871650705572392e-05,
+          "errorWithinOneStep": 1.4871650705572392e-05,
+          "matchedTime": 72576
+        },
+        {
+          "time": 73440.0,
+          "reference": 287.1049194335938,
+          "nativeAtNearestTime": 287.1049150281252,
+          "nearestTime": 73440,
+          "absoluteError": 4.405468587265204e-06,
+          "errorWithinOneStep": 4.405468587265204e-06,
+          "matchedTime": 73440
+        },
+        {
+          "time": 74304.0,
+          "reference": 287.2974243164062,
+          "nativeAtNearestTime": 287.297433786121,
+          "nearestTime": 74304,
+          "absoluteError": 9.469714825627307e-06,
+          "errorWithinOneStep": 9.469714825627307e-06,
+          "matchedTime": 74304
+        },
+        {
+          "time": 75168.0,
+          "reference": 287.5051574707031,
+          "nativeAtNearestTime": 287.50515686289293,
+          "nearestTime": 75168,
+          "absoluteError": 6.078101932871505e-07,
+          "errorWithinOneStep": 6.078101932871505e-07,
+          "matchedTime": 75168
+        },
+        {
+          "time": 76032.0,
+          "reference": 287.7272644042969,
+          "nativeAtNearestTime": 287.72726447035654,
+          "nearestTime": 76032,
+          "absoluteError": 6.605966973438626e-08,
+          "errorWithinOneStep": 6.605966973438626e-08,
+          "matchedTime": 76032
+        },
+        {
+          "time": 76896.0,
+          "reference": 287.962890625,
+          "nativeAtNearestTime": 287.96288005125655,
+          "nearestTime": 76896,
+          "absoluteError": 1.0573743452368944e-05,
+          "errorWithinOneStep": 1.0573743452368944e-05,
+          "matchedTime": 76896
+        },
+        {
+          "time": 77760.0,
+          "reference": 288.2110595703125,
+          "nativeAtNearestTime": 288.2110737385376,
+          "nearestTime": 77760,
+          "absoluteError": 1.4168225106914178e-05,
+          "errorWithinOneStep": 1.4168225106914178e-05,
+          "matchedTime": 77760
+        },
+        {
+          "time": 78624.0,
+          "reference": 288.4708557128906,
+          "nativeAtNearestTime": 288.470866025105,
+          "nearestTime": 78624,
+          "absoluteError": 1.0312214385521656e-05,
+          "errorWithinOneStep": 1.0312214385521656e-05,
+          "matchedTime": 78624
+        },
+        {
+          "time": 79488.0,
+          "reference": 288.7412414550781,
+          "nativeAtNearestTime": 288.7412316294914,
+          "nearestTime": 79488,
+          "absoluteError": 9.825586744227621e-06,
+          "errorWithinOneStep": 9.825586744227621e-06,
+          "matchedTime": 79488
+        },
+        {
+          "time": 80352.0,
+          "reference": 289.0211181640625,
+          "nativeAtNearestTime": 289.0211035421746,
+          "nearestTime": 80352,
+          "absoluteError": 1.4621887885368778e-05,
+          "errorWithinOneStep": 1.4621887885368778e-05,
+          "matchedTime": 80352
+        },
+        {
+          "time": 81216.0,
+          "reference": 289.3093872070312,
+          "nativeAtNearestTime": 289.30937723657655,
+          "nearestTime": 81216,
+          "absoluteError": 9.970454641461401e-06,
+          "errorWithinOneStep": 9.970454641461401e-06,
+          "matchedTime": 81216
+        },
+        {
+          "time": 82080.0,
+          "reference": 289.6049194335938,
+          "nativeAtNearestTime": 289.6049150281252,
+          "nearestTime": 82080,
+          "absoluteError": 4.405468587265204e-06,
+          "errorWithinOneStep": 4.405468587265204e-06,
+          "matchedTime": 82080
+        },
+        {
+          "time": 82944.0,
+          "reference": 289.9065551757812,
+          "nativeAtNearestTime": 289.9065505641757,
+          "nearestTime": 82944,
+          "absoluteError": 4.61160550457862e-06,
+          "errorWithinOneStep": 4.61160550457862e-06,
+          "matchedTime": 82944
+        },
+        {
+          "time": 83808.0,
+          "reference": 290.2131042480469,
+          "nativeAtNearestTime": 290.2130934270713,
+          "nearestTime": 83808,
+          "absoluteError": 1.0820975546721456e-05,
+          "errorWithinOneStep": 1.0820975546721456e-05,
+          "matchedTime": 83808
+        },
+        {
+          "time": 84672.0,
+          "reference": 290.5233459472656,
+          "nativeAtNearestTime": 290.5233338321784,
+          "nearestTime": 84672,
+          "absoluteError": 1.2115087201891583e-05,
+          "errorWithinOneStep": 1.2115087201891583e-05,
+          "matchedTime": 84672
+        },
+        {
+          "time": 85536.0,
+          "reference": 290.8360595703125,
+          "nativeAtNearestTime": 290.8360474023534,
+          "nearestTime": 85536,
+          "absoluteError": 1.2167959084763424e-05,
+          "errorWithinOneStep": 1.2167959084763424e-05,
+          "matchedTime": 85536
+        },
+        {
+          "time": 86400.0,
+          "reference": 291.1499938964844,
+          "nativeAtNearestTime": 291.15,
+          "nearestTime": 86400,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 86400
+        }
+      ]
+    },
+    {
+      "variable": "conTSupSet.TAirSupSet",
+      "kind": "float",
+      "samples": 101,
+      "valueTolerance": 0.001,
+      "timeToleranceSeconds": 1,
+      "maxAbsoluteError": 14.000006103515602,
+      "maxErrorWithinOneStep": 0.00022848121108154373,
+      "maxReferenceDistanceFromInteger": null,
+      "failedSamples": 0,
+      "pass": true,
+      "worst": {
+        "time": 8640.0,
+        "reference": 285.1964111328125,
+        "nativeAtNearestTime": 285.1927516169763,
+        "nearestTime": 8640,
+        "absoluteError": 0.0036595158362047187,
+        "errorWithinOneStep": 0.00022848121108154373,
+        "matchedTime": 8639
+      },
+      "comparisons": [
+        {
+          "time": 0.0,
+          "reference": 288.75,
+          "nativeAtNearestTime": 288.75,
+          "nearestTime": 0,
+          "absoluteError": 0.0,
+          "errorWithinOneStep": 0.0,
+          "matchedTime": 0
+        },
+        {
+          "time": 864.0,
+          "reference": 288.3732604980469,
+          "nativeAtNearestTime": 288.3732568828241,
+          "nearestTime": 864,
+          "absoluteError": 3.6152227949060034e-06,
+          "errorWithinOneStep": 3.6152227949060034e-06,
+          "matchedTime": 864
+        },
+        {
+          "time": 1728.0,
+          "reference": 287.9979858398438,
+          "nativeAtNearestTime": 287.99800059861417,
+          "nearestTime": 1728,
+          "absoluteError": 1.4758770362277573e-05,
+          "errorWithinOneStep": 1.4758770362277573e-05,
+          "matchedTime": 1728
+        },
+        {
+          "time": 2592.0,
+          "reference": 287.6257019042969,
+          "nativeAtNearestTime": 287.6257121124856,
+          "nearestTime": 2592,
+          "absoluteError": 1.0208188712113042e-05,
+          "errorWithinOneStep": 1.0208188712113042e-05,
+          "matchedTime": 2592
+        },
+        {
+          "time": 3456.0,
+          "reference": 287.2578735351562,
+          "nativeAtNearestTime": 287.25786067701085,
+          "nearestTime": 3456,
+          "absoluteError": 1.2858145339578186e-05,
+          "errorWithinOneStep": 1.2858145339578186e-05,
+          "matchedTime": 3456
+        },
+        {
+          "time": 4320.0,
+          "reference": 286.8959045410156,
+          "nativeAtNearestTime": 286.89589803375026,
+          "nearestTime": 4320,
+          "absoluteError": 6.507265368327353e-06,
+          "errorWithinOneStep": 6.507265368327353e-06,
+          "matchedTime": 4320
+        },
+        {
+          "time": 5184.0,
+          "reference": 286.541259765625,
+          "nativeAtNearestTime": 286.5412526838919,
+          "nearestTime": 5184,
+          "absoluteError": 7.081733087943576e-06,
+          "errorWithinOneStep": 7.081733087943576e-06,
+          "matchedTime": 5184
+        },
+        {
+          "time": 6048.0,
+          "reference": 286.1778869628906,
+          "nativeAtNearestTime": 286.177902179766,
+          "nearestTime": 6048,
+          "absoluteError": 1.5216875397072727e-05,
+          "errorWithinOneStep": 1.5216875397072727e-05,
+          "matchedTime": 6048
+        },
+        {
+          "time": 6912.0,
+          "reference": 285.764892578125,
+          "nativeAtNearestTime": 285.764880894671,
+          "nearestTime": 6912,
+          "absoluteError": 1.1683453976729652e-05,
+          "errorWithinOneStep": 1.1683453976729652e-05,
+          "matchedTime": 6912
+        },
+        {
+          "time": 7776.0,
+          "reference": 285.4387817382812,
+          "nativeAtNearestTime": 285.4387794225945,
+          "nearestTime": 7776,
+          "absoluteError": 2.315686685960827e-06,
+          "errorWithinOneStep": 2.315686685960827e-06,
+          "matchedTime": 7776
+        },
+        {
+          "time": 8640.0,
+          "reference": 285.1964111328125,
+          "nativeAtNearestTime": 285.1927516169763,
+          "nearestTime": 8640,
+          "absoluteError": 0.0036595158362047187,
+          "errorWithinOneStep": 0.00022848121108154373,
+          "matchedTime": 8639
+        },
+        {
+          "time": 9504.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 9504,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 9503
+        },
+        {
+          "time": 10368.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 10368,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 10367
+        },
+        {
+          "time": 11232.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 11232,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 11231
+        },
+        {
+          "time": 12096.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 12096,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 12095
+        },
+        {
+          "time": 12960.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 12960,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 12959
+        },
+        {
+          "time": 13824.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 13824,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 13823
+        },
+        {
+          "time": 14688.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 14688,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 14687
+        },
+        {
+          "time": 15552.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 15552,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 15551
+        },
+        {
+          "time": 16416.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 16416,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 16415
+        },
+        {
+          "time": 17280.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 17280,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 17279
+        },
+        {
+          "time": 18144.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 18144,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 18143
+        },
+        {
+          "time": 19008.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 19008,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 19007
+        },
+        {
+          "time": 19872.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 19872,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 19871
+        },
+        {
+          "time": 20736.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 20736,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 20735
+        },
+        {
+          "time": 21600.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 21600,
+          "absoluteError": 14.000006103515602,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 21599
+        },
+        {
+          "time": 22464.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 22464,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 22463
+        },
+        {
+          "time": 23328.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 23328,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 23327
+        },
+        {
+          "time": 24192.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 24192,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 24191
+        },
+        {
+          "time": 25056.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 25056,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 25055
+        },
+        {
+          "time": 25920.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 25920,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 25919
+        },
+        {
+          "time": 26784.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 26784,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 26783
+        },
+        {
+          "time": 27648.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 27648,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 27647
+        },
+        {
+          "time": 28512.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 28512,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 28511
+        },
+        {
+          "time": 29376.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 29376,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 29375
+        },
+        {
+          "time": 30240.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 30240,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 30239
+        },
+        {
+          "time": 31104.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 31104,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 31103
+        },
+        {
+          "time": 31968.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 31968,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 31967
+        },
+        {
+          "time": 32832.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 32832,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 32831
+        },
+        {
+          "time": 33696.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 33696,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 33695
+        },
+        {
+          "time": 34560.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 34560,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 34559
+        },
+        {
+          "time": 35424.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 35424,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 35423
+        },
+        {
+          "time": 36288.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 36288,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 36287
+        },
+        {
+          "time": 37152.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 37152,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 37151
+        },
+        {
+          "time": 38016.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 38016,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 38015
+        },
+        {
+          "time": 38880.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 38880,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 38879
+        },
+        {
+          "time": 39744.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 39744,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 39743
+        },
+        {
+          "time": 40608.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 40608,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 40607
+        },
+        {
+          "time": 41472.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 41472,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 41471
+        },
+        {
+          "time": 42336.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 42336,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 42335
+        },
+        {
+          "time": 43200.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 288.75,
+          "nearestTime": 43200,
+          "absoluteError": 10.399993896484375,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 43199
+        },
+        {
+          "time": 44064.0,
+          "reference": 289.1267395019531,
+          "nativeAtNearestTime": 289.12674311717586,
+          "nearestTime": 44064,
+          "absoluteError": 3.6152227380625845e-06,
+          "errorWithinOneStep": 3.6152227380625845e-06,
+          "matchedTime": 44064
+        },
+        {
+          "time": 44928.0,
+          "reference": 289.5020141601562,
+          "nativeAtNearestTime": 289.5019994013858,
+          "nearestTime": 44928,
+          "absoluteError": 1.4758770419120992e-05,
+          "errorWithinOneStep": 1.4758770419120992e-05,
+          "matchedTime": 44928
+        },
+        {
+          "time": 45792.0,
+          "reference": 289.8742980957031,
+          "nativeAtNearestTime": 289.8742878875143,
+          "nearestTime": 45792,
+          "absoluteError": 1.020818882579988e-05,
+          "errorWithinOneStep": 1.020818882579988e-05,
+          "matchedTime": 45792
+        },
+        {
+          "time": 46656.0,
+          "reference": 290.2421264648438,
+          "nativeAtNearestTime": 290.24213932298915,
+          "nearestTime": 46656,
+          "absoluteError": 1.2858145339578186e-05,
+          "errorWithinOneStep": 1.2858145339578186e-05,
+          "matchedTime": 46656
+        },
+        {
+          "time": 47520.0,
+          "reference": 290.6040954589844,
+          "nativeAtNearestTime": 290.6041019662497,
+          "nearestTime": 47520,
+          "absoluteError": 6.507265311483934e-06,
+          "errorWithinOneStep": 6.507265311483934e-06,
+          "matchedTime": 47520
+        },
+        {
+          "time": 48384.0,
+          "reference": 290.958740234375,
+          "nativeAtNearestTime": 290.95874731610803,
+          "nearestTime": 48384,
+          "absoluteError": 7.081733031100157e-06,
+          "errorWithinOneStep": 7.081733031100157e-06,
+          "matchedTime": 48384
+        },
+        {
+          "time": 49248.0,
+          "reference": 291.0499877929688,
+          "nativeAtNearestTime": 291.04999999999995,
+          "nearestTime": 49248,
+          "absoluteError": 1.2207031147681846e-05,
+          "errorWithinOneStep": 1.2207031147681846e-05,
+          "matchedTime": 49247
+        },
+        {
+          "time": 50112.0,
+          "reference": 290.3500061035156,
+          "nativeAtNearestTime": 290.3499999999998,
+          "nearestTime": 50112,
+          "absoluteError": 6.103515829636308e-06,
+          "errorWithinOneStep": 6.103515829636308e-06,
+          "matchedTime": 50111
+        },
+        {
+          "time": 50976.0,
+          "reference": 289.6499938964844,
+          "nativeAtNearestTime": 289.64999999999964,
+          "nearestTime": 50976,
+          "absoluteError": 6.103515261202119e-06,
+          "errorWithinOneStep": 6.103515261202119e-06,
+          "matchedTime": 50975
+        },
+        {
+          "time": 51840.0,
+          "reference": 288.9500122070312,
+          "nativeAtNearestTime": 288.64999999999947,
+          "nearestTime": 51840,
+          "absoluteError": 0.3000122070317275,
+          "errorWithinOneStep": 1.2207031716116035e-05,
+          "matchedTime": 51839
+        },
+        {
+          "time": 52704.0,
+          "reference": 286.5499877929688,
+          "nativeAtNearestTime": 286.5499999999994,
+          "nearestTime": 52704,
+          "absoluteError": 1.2207030579247657e-05,
+          "errorWithinOneStep": 1.2207030579247657e-05,
+          "matchedTime": 52703
+        },
+        {
+          "time": 53568.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 53568,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 53567
+        },
+        {
+          "time": 54432.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 54432,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 54431
+        },
+        {
+          "time": 55296.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 55296,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 55295
+        },
+        {
+          "time": 56160.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 56160,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 56159
+        },
+        {
+          "time": 57024.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 57024,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 57023
+        },
+        {
+          "time": 57888.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 57888,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 57887
+        },
+        {
+          "time": 58752.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 58752,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 58751
+        },
+        {
+          "time": 59616.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 59616,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 59615
+        },
+        {
+          "time": 60480.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 60480,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 60479
+        },
+        {
+          "time": 61344.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 61344,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 61343
+        },
+        {
+          "time": 62208.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 62208,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 62207
+        },
+        {
+          "time": 63072.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 63072,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 63071
+        },
+        {
+          "time": 63936.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 285.15,
+          "nearestTime": 63936,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 63935
+        },
+        {
+          "time": 64800.0,
+          "reference": 285.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 64800,
+          "absoluteError": 14.000006103515602,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 64799
+        },
+        {
+          "time": 65664.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 65664,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 65663
+        },
+        {
+          "time": 66528.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 66528,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 66527
+        },
+        {
+          "time": 67392.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 67392,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 67391
+        },
+        {
+          "time": 68256.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 68256,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 68255
+        },
+        {
+          "time": 69120.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 69120,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 69119
+        },
+        {
+          "time": 69984.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 69984,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 69983
+        },
+        {
+          "time": 70848.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 70848,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 70847
+        },
+        {
+          "time": 71712.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 71712,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 71711
+        },
+        {
+          "time": 72576.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 72576,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 72575
+        },
+        {
+          "time": 73440.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 73440,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 73439
+        },
+        {
+          "time": 74304.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 74304,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 74303
+        },
+        {
+          "time": 75168.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 75168,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 75167
+        },
+        {
+          "time": 76032.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 76032,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 76031
+        },
+        {
+          "time": 76896.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 76896,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 76895
+        },
+        {
+          "time": 77760.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 77760,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 77759
+        },
+        {
+          "time": 78624.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 78624,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 78623
+        },
+        {
+          "time": 79488.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 79488,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 79487
+        },
+        {
+          "time": 80352.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 80352,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 80351
+        },
+        {
+          "time": 81216.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 81216,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 81215
+        },
+        {
+          "time": 82080.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 82080,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 82079
+        },
+        {
+          "time": 82944.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 82944,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 82943
+        },
+        {
+          "time": 83808.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 83808,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 83807
+        },
+        {
+          "time": 84672.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 84672,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 84671
+        },
+        {
+          "time": 85536.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 299.15,
+          "nearestTime": 85536,
+          "absoluteError": 6.1035156022626325e-06,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 85535
+        },
+        {
+          "time": 86400.0,
+          "reference": 299.1499938964844,
+          "nativeAtNearestTime": 288.75,
+          "nearestTime": 86400,
+          "absoluteError": 10.399993896484375,
+          "errorWithinOneStep": 6.1035156022626325e-06,
+          "matchedTime": 86399
+        }
+      ]
+    }
+  ]
+}

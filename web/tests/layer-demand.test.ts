@@ -25,7 +25,7 @@ test('requested-layer calls coalesce and a full dependency check completes befor
  try{
   const p=await import('../src/lib/project');await p.initializeProject();
   const generation=()=>requests.filter(j=>j.operation.startsWith('generate_workspace'));
-  await Promise.all([p.generateArtifacts('hmi'),p.generateArtifacts('hmi')]);assert.equal(generation().length,1);
+  await Promise.all([p.generateArtifacts('hmi'),p.generateArtifacts('hmi')]);assert.equal(generation().length,1);assert.match(p.artifactState.value,/other layers prepare when opened/);assert.doesNotMatch(p.artifactState.value,/ready/i);
   await p.generateArtifacts('hmi');assert.equal(generation().length,1);
   held=true;const brick=p.generateArtifacts('brick');
   await new Promise(r=>setImmediate(r));const full=p.generateArtifacts();
@@ -34,7 +34,7 @@ test('requested-layer calls coalesce and a full dependency check completes befor
   subset.worker.reply(subset);await new Promise(r=>setImmediate(r));assert.equal(subsetDone,false,'obsolete subset must await the newer aggregate');
   for(let i=0;i<100&&generation().length<3;i++)await new Promise(r=>setTimeout(r,10));
   const aggregate=generation().at(-1)!;assert.equal(aggregate.operation,'generate_workspace_layers');aggregate.worker.reply(aggregate);await Promise.all([brick,full]);
-  assert.ok(p.artifacts.value!.layers.every(l=>!l.pending));
+  assert.ok(p.artifacts.value!.layers.every(l=>!l.pending));assert.equal(p.artifactState.value,'All model views generated');
   await p.generateArtifacts('control');assert.equal(generation().length,3,'complete aggregate satisfies later subsets');
  }finally{globalThis.Worker=original}
 });

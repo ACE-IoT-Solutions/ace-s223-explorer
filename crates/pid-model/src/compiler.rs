@@ -28,7 +28,7 @@ pub fn compile(doc: &ProjectDocument) -> Result<s223_rdf::Graph, Vec<Diagnostic>
     for e in &doc.equipment {
         let subject = format!("{base}{}", e.id);
         let template = s223_model::equipment_catalog()
-            .into_iter()
+            .iter()
             .find(|t| t.id == e.template)
             .expect("validate checks template");
         add(&subject, rdf, &format!("{ns}{}", template.s223_class))?;

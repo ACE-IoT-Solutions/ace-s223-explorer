@@ -33,7 +33,8 @@ export const simulation = ref<SimulationEnvelope | null>(null);
 export const simulationProgress=ref<import('../../../contracts/simulation-generated').Sample|null>(null);
 export const simulationPreset = ref<SimulationRequest>(clone(defaultRequest));
 /** UI request selection is persisted; the native simulator validates its contents. */
-export function setSimulationPreset(request: SimulationRequest) {
+export function setSimulationPreset(request: SimulationRequest, supersedeRunning=false) {
+  if(supersedeRunning){stopSimulation();simulationStale.value=!!simulation.value;}
   simulationPreset.value = clone(request);
   try { localStorage.setItem(SIMULATION_PRESET_KEY, JSON.stringify({projectId:project.value.project.id,request})); } catch { /* Storage is optional. */ }
 }
@@ -56,6 +57,7 @@ export const graphValidation = ref<CompileResult | null>(null);
 export const graphValidationState = ref('Not validated');
 export const importDiagnostics = ref<Diagnostic[]>([]);
 export const modelRevision = ref(0);
+export const projectNeedsPreserving=ref(false);
 /** Advances only when Rust has not established geometry-only equivalence. */
 export const executionRevision = ref(0);
 type HistoryEntry={document:ProjectDocument;presentationOnly:boolean};
@@ -91,12 +93,13 @@ function persist() {
 export function updateProject(next: ProjectDocument,presentationOnly=false) {
   if (JSON.stringify(next) === JSON.stringify(project.value)) { if (readOnlyMode.value) exitReadOnlyGraph(); return; }
   const replacing=next.project.id!==project.value.project.id;
-  if(replacing)simulationPreset.value=clone(referenceRequest);
+  if(replacing)simulationPreset.value=clone(next.project.id===defaultProject.project.id?defaultRequest:{...defaultRequest,network:undefined});
   // Only the accepted native response supplies this classification. Imports,
   // authoring and every unclassified update retain conservative invalidation.
   presentationOnly=presentationOnly&&!replacing&&!readOnlyMode.value;
   past.value = [...past.value.slice(-49), {document:clone(project.value),presentationOnly}];
   future.value = [];
+  projectNeedsPreserving.value=true;
   project.value = clone(next);
   compileResult.value = null;
   exitReadOnlyGraph();
@@ -165,7 +168,7 @@ export async function importProject(text: string,intent=beginProjectReplacement(
     if(!isProjectReplacementCurrent(intent))return false;
     if (!migrated.document) { diagnostics.value = migrated.diagnostics; return false; }
     updateProject(migrated.document);
-    past.value=[];future.value=[];
+    past.value=[];future.value=[];projectNeedsPreserving.value=false;
     return true;
   } catch (error) {
     if(!isProjectReplacementCurrent(intent))return false;
@@ -254,7 +257,7 @@ async function generateArtifactSnapshot(layer:string) {
     artifacts.value = result;
     lastArtifactRevision=revision;
     artifactsStale.value=false;
-    artifactState.value = result.diagnostics.some(diagnostic => diagnostic.severity === 'error') ? 'Generated views contain errors' : 'Generated views ready';
+    artifactState.value = result.diagnostics.some(diagnostic => diagnostic.severity === 'error') ? 'Generated views contain errors' : result.layers.some(layer=>layer.pending) ? 'Current view generated · other layers prepare when opened' : 'All model views generated';
   } catch (error) {
     if (token !== artifactGeneration) return;
     artifactsStale.value=!!artifacts.value;
@@ -339,8 +342,8 @@ export async function runApar(series:PointSeries[],parameters:unknown={}) {
  aparState.value='Evaluating APAR';
  try{const dataset=readOnlyDataset.value??readOnlyGraph.value??compileResult.value?.dataset;const result=dataset?await evaluateAparFromGraph(dataset,clone(instances),clone(series),parameters):await evaluateApar(clone(instances),clone(series),parameters);if(token!==fddGeneration||revision!==executionRevision.value)return;aparEvaluation.value=result;aparState.value=result.diagnostics.some(item=>item.severity==='error')?'APAR evaluation needs attention':'APAR evaluation complete'}catch(error){if(token===fddGeneration)aparState.value=`APAR evaluation failed: ${String(error)}`}
 }
-export async function loadReference(intent=beginProjectReplacement()) { if(await importProject(JSON.stringify(reference),intent)) setSimulationPreset(referenceRequest); }
-export async function loadBranched(intent=beginProjectReplacement()) { if(await importProject(JSON.stringify(branched),intent)) setSimulationPreset(branchedRequest); }
+export async function loadReference(intent=beginProjectReplacement()) { if(await importProject(JSON.stringify(reference),intent)) setSimulationPreset(referenceRequest,true); }
+export async function loadBranched(intent=beginProjectReplacement()) { if(await importProject(JSON.stringify(branched),intent)) setSimulationPreset(branchedRequest,true); }
 export async function resetProject() {
   const intent=beginProjectReplacement(),result=await operateEditorDocument(project.value,{op:'new'});
   if(!isProjectReplacementCurrent(intent))return;
@@ -361,6 +364,7 @@ async function bootstrapProject() {
     controlCatalog.value = controls;
     let saved: string | null = null;
     try { saved = localStorage.getItem(STORAGE_KEY); readOnlyGraph.value = localStorage.getItem(READONLY_STORAGE_KEY); readOnlyDataset.value = localStorage.getItem(DATASET_STORAGE_KEY) ?? readOnlyGraph.value; } catch { /* Storage is optional. */ }
+    projectNeedsPreserving.value=!!saved;
     const migrated=await migrateProject(saved ?? JSON.stringify(project.value));
     if(migrated.document){
       if(revision===modelRevision.value){project.value=migrated.document;generation+=1;compileResult.value=null;invalidateArtifacts();if(saved){persist();saveStatus.value='Restored from this browser'}}

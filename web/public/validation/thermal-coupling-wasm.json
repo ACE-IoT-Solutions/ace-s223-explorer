@@ -1,0 +1,76 @@
+{
+  "status": "pass",
+  "scope": "coupled-sensible-room-air-and-explicit-thermal-mass",
+  "hvacCoupled": true,
+  "wholeBuildingValidated": false,
+  "checks": [
+    {
+      "case": "mass-and-ventilation",
+      "timestepSeconds": 1,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "mass-and-ventilation",
+      "timestepSeconds": 15,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "mass-and-ventilation",
+      "timestepSeconds": 30,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "mass-and-ventilation",
+      "timestepSeconds": 60,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "off-grid-gain",
+      "timestepSeconds": 1,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "off-grid-gain",
+      "timestepSeconds": 15,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "off-grid-gain",
+      "timestepSeconds": 30,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "off-grid-gain",
+      "timestepSeconds": 60,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "interzone-exchange",
+      "timestepSeconds": 1,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "interzone-exchange",
+      "timestepSeconds": 15,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "interzone-exchange",
+      "timestepSeconds": 30,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "interzone-exchange",
+      "timestepSeconds": 60,
+      "completePhysicalResultEqual": true
+    }
+  ],
+  "maximumStateDifferenceK": 0,
+  "maximumResidualDifferenceJ": 0,
+  "residualDifferenceLimitJ": 0.0001,
+  "individualResidualLimitJ": 0.001,
+  "wasmSha256": "e086b0c39b21efbe0d0ef1658041d3e72a809366dda09784e936c4ea492d4c1d",
+  "nativeReceiptSha256": "3c1dba2354ca72df001ed731b1d2ab1fe877a088d487a71ea40830f39047723e",
+  "nativeCliSha256": "c5265a4b3c0db4c5f069b40628cb00e4458243c687812003b8b1961b2f0d1008",
+  "checkerSha256": "b8e34e08a833a71bf5fed338ec45971eaa89b4a2a731c92e668babb4f5c57832"
+}

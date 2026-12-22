@@ -1,0 +1,162 @@
+{
+  "status": "pass",
+  "wholeBuildingValidated": false,
+  "scope": "Constant-density sensible room-air storage and serial ventilation. No envelope or radiant storage is represented.",
+  "wasmSha256": "e086b0c39b21efbe0d0ef1658041d3e72a809366dda09784e936c4ea492d4c1d",
+  "nativeCliSha256": "d1dfade4ddf20af310a7540063f6ec40f90f52b4d19cca516eb1c2be114d99a3",
+  "graphSha256": "a545e8b8c4a7c08fc97de575b3bcf25edd5a50390e84d29c4ffcb1c88702f784",
+  "nativeReceiptSha256": "470f5761438128045d7f6f176c2a9c53547f2bbd8fcfe2b591722cc77f674fc6",
+  "physicsComparatorSha256": "aa30918312b2202af67bf806be888961ab0f5b973944c60437309cc184101361",
+  "residualComparison": {
+    "residualComparisons": 696,
+    "maximumResidualDifferenceJ": 0,
+    "maximumResidualConditioningAllowanceJ": 1.893081946987388e-7,
+    "maximumOtherToleranceRatio": 0
+  },
+  "checks": [
+    {
+      "case": "sealed-equilibrium",
+      "cadence": "dt60",
+      "samples": 121,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "sealed-equilibrium",
+      "cadence": "dt30",
+      "samples": 241,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "sealed-equilibrium",
+      "cadence": "dt15",
+      "samples": 481,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "sealed-equilibrium",
+      "cadence": "dt1",
+      "samples": 481,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "sealed-gains",
+      "cadence": "dt60",
+      "samples": 121,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "sealed-gains",
+      "cadence": "dt30",
+      "samples": 241,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "sealed-gains",
+      "cadence": "dt15",
+      "samples": 481,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "sealed-gains",
+      "cadence": "dt1",
+      "samples": 481,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "sealed-cooling",
+      "cadence": "dt60",
+      "samples": 121,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "sealed-cooling",
+      "cadence": "dt30",
+      "samples": 241,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "sealed-cooling",
+      "cadence": "dt15",
+      "samples": 481,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "sealed-cooling",
+      "cadence": "dt1",
+      "samples": 481,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "ventilation-cooling",
+      "cadence": "dt60",
+      "samples": 121,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "ventilation-cooling",
+      "cadence": "dt30",
+      "samples": 241,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "ventilation-cooling",
+      "cadence": "dt15",
+      "samples": 481,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "ventilation-cooling",
+      "cadence": "dt1",
+      "samples": 481,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "ventilated-gains",
+      "cadence": "dt60",
+      "samples": 121,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "ventilated-gains",
+      "cadence": "dt30",
+      "samples": 241,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "ventilated-gains",
+      "cadence": "dt15",
+      "samples": 481,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "ventilated-gains",
+      "cadence": "dt1",
+      "samples": 481,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "higher-flow-unequal-rooms",
+      "cadence": "dt60",
+      "samples": 121,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "higher-flow-unequal-rooms",
+      "cadence": "dt30",
+      "samples": 241,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "higher-flow-unequal-rooms",
+      "cadence": "dt15",
+      "samples": 481,
+      "completePhysicalResultEqual": true
+    },
+    {
+      "case": "higher-flow-unequal-rooms",
+      "cadence": "dt1",
+      "samples": 481,
+      "completePhysicalResultEqual": true
+    }
+  ]
+}

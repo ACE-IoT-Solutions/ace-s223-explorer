@@ -1,0 +1,66 @@
+{
+  "durationSeconds": 300,
+  "timestepSeconds": 15,
+  "outdoorAirC": 30,
+  "initialSupplyAirC": 18,
+  "chilledWaterC": 6,
+  "airMassFlowKgS": 1,
+  "airVolumeM3": 30,
+  "waterMassFlowKgS": 0.8,
+  "outdoorAirFraction": 0.2,
+  "returnAirC": 24,
+  "waterVolumeM3": 0.15,
+  "initialWaterC": 6,
+  "coilConductanceRatio": 6,
+  "network": {
+    "airDuctModel": {
+      "fanId": "fan",
+      "shutoffPressurePa": 900,
+      "fanCurveCoefficient": 100,
+      "leakageFraction": 0.01,
+      "branches": [
+        {
+          "damperId": "vav-1-damper",
+          "zoneId": "zone-1",
+          "resistancePaPerKgS2": 400
+        },
+        {
+          "damperId": "vav-2-damper",
+          "zoneId": "zone-2",
+          "resistancePaPerKgS2": 400
+        }
+      ],
+      "fanSpeedTimeConstantSeconds": 5
+    },
+    "dynamicZoneIds": [
+      "zone-1",
+      "zone-2"
+    ],
+    "zoneHeatLoadsW": {
+      "zone-1": 2000,
+      "zone-2": 1200
+    },
+    "nodeVolumesM3": {
+      "zone-1": 300,
+      "zone-2": 240
+    },
+    "boundaryTemperaturesC": {
+      "chw-pump": 6
+    },
+    "pumpRatedFlowsKgS": {
+      "chw-pump": 0.8,
+      "vav-1-pump": 0.1,
+      "vav-2-pump": 0.1
+    },
+    "fanRatedPressuresPa": {},
+    "boundaryFlowsKgS": {},
+    "splitWeights": {},
+    "coilConductanceRatios": {},
+    "edgeResistances": {},
+    "pumpHeads": {},
+    "nodeThroughflowsKgS": {},
+    "defaultFlowKgS": null,
+    "controlTimestepSeconds": 1
+  },
+  "occupied": true
+}

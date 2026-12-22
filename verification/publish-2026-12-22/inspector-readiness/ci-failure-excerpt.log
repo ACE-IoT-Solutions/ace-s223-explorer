@@ -1,0 +1,100 @@
+2026-12-22T05:37:14.2567160Z   1) tests/browser/shared-cdl.spec.ts:25:1 › generated source uses shared composite navigation and retains model Property and Function provenance 
+2026-12-22T05:37:14.2568296Z 
+2026-12-22T05:37:14.2568547Z     Error: expect(locator).toHaveText(expected) failed
+2026-12-22T05:37:14.2568827Z 
+2026-12-22T05:37:14.2568997Z     Locator: locator('.native-source')
+2026-12-22T05:37:14.2569496Z     Expected: "urn:pid:guideline36-two-zone:entity:mixed-temperature"
+2026-12-22T05:37:14.2569954Z     Timeout: 5000ms
+2026-12-22T05:37:14.2570257Z     Error: element(s) not found
+2026-12-22T05:37:14.2570454Z 
+2026-12-22T05:37:14.2570562Z     Call log:
+2026-12-22T05:37:14.2570980Z       - Expect "toHaveText" locator('.native-source') with timeout 5000ms
+2026-12-22T05:37:14.2571483Z       - waiting for locator('.native-source')
+2026-12-22T05:37:14.2571721Z 
+2026-12-22T05:37:14.2571728Z 
+2026-12-22T05:37:14.2572222Z       39 |  const port=viewer.locator('.cdl-node .cdl-ports button').first();await port.click();
+2026-12-22T05:37:14.2573214Z       40 |  await expect(viewer.locator('.cdl-instance-details')).toBeVisible();
+2026-12-22T05:37:14.2575891Z     > 41 |  const bindings=source.locator('.source-model-bindings');await bindings.locator('summary').click();const point=bindings.locator('button[data-property-id]').first();const iri=await point.getAttribute('data-property-id');await point.click();await expect(page.locator('.native-source')).toHaveText(iri!);
+2026-12-22T05:37:14.2578895Z          |                                                                                                                                                                                                                                                                                             ^
+2026-12-22T05:37:14.2579800Z       42 |  await viewer.screenshot({path:info.outputPath('generated-source.png')});
+2026-12-22T05:37:14.2580472Z       43 |  expect(await source.textContent()).toContain('generated instance');
+2026-12-22T05:37:14.2581054Z       44 |  expect(errors).toEqual([]);expect(documentLoads).toBe(1);
+2026-12-22T05:37:14.2581815Z         at /home/runner/work/ace-s223-explorer/ace-s223-explorer/web/tests/browser/shared-cdl.spec.ts:41:285
+2026-12-22T05:37:14.2582737Z 
+2026-12-22T05:37:14.2583426Z     Error Context: test-results/shared-cdl-generated-sourc-c5868-rty-and-Function-provenance/error-context.md
+2026-12-22T05:37:14.2583903Z 
+2026-12-22T05:37:14.2584629Z     attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+2026-12-22T05:37:14.2585370Z     test-results/shared-cdl-generated-sourc-c5868-rty-and-Function-provenance/trace.zip
+2026-12-22T05:37:14.2585863Z     Usage:
+2026-12-22T05:37:14.2585987Z 
+2026-12-22T05:37:14.2586447Z         npx playwright show-trace test-results/shared-cdl-generated-sourc-c5868-rty-and-Function-provenance/trace.zip
+2026-12-22T05:37:14.2586940Z 
+2026-12-22T05:37:14.2587309Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-22T05:37:14.2587618Z 
+2026-12-22T05:37:14.2588803Z   2) tests/browser/sixth-workspace.spec.ts:109:1 › a readable equipment rename and reheat deletion update generated control and Undo restores it 
+2026-12-22T05:37:14.2589802Z 
+2026-12-22T05:37:14.2590126Z     Error: expect(locator).toHaveText(expected) failed
+2026-12-22T05:37:14.2590541Z 
+2026-12-22T05:37:14.2590865Z     Locator: locator('.native-source')
+2026-12-22T05:37:14.2591739Z     Expected: "urn:pid:guideline36-two-zone:entity:zone-1-temperature-sensor"
+2026-12-22T05:37:14.2592586Z     Timeout: 5000ms
+2026-12-22T05:37:14.2593079Z     Error: element(s) not found
+2026-12-22T05:37:14.2593381Z 
+2026-12-22T05:37:14.2593532Z     Call log:
+2026-12-22T05:37:14.2594189Z       - Expect "toHaveText" locator('.native-source') with timeout 5000ms
+2026-12-22T05:37:14.2594957Z       - waiting for locator('.native-source')
+2026-12-22T05:37:14.2595236Z 
+2026-12-22T05:37:14.2595243Z 
+2026-12-22T05:37:14.2595786Z       109 | test('a readable equipment rename and reheat deletion update generated control and Undo restores it',async({page},info)=>{
+2026-12-22T05:37:14.2599183Z       110 |  await page.goto('./#workspace/example/guideline36-two-zone?layer=control');const card=page.getByRole('article',{name:'Equipment-generated control'}),owners=card.getByRole('combobox',{name:'System or equipment'});await expect(owners).toBeVisible({timeout:120000});await expect(page.locator('.layer-summary').first()).toBeVisible({timeout:120000});await expect(page.locator('.native-editor-status')).toHaveText('Editor ready',{timeout:120000});const owner=await owners.locator('option').filter({hasText:/Vav 1/i}).first().getAttribute('value');await owners.selectOption(owner!);await expect(card.locator('h3').first()).toContainText('vav reheat');
+2026-12-22T05:37:14.2607321Z     > 111 |  const zoneSensor=page.locator('.native-node[data-target="zone-1-temperature-sensor"]');await zoneSensor.focus();await zoneSensor.press('Enter');await expect(page.locator('.native-source')).toHaveText('urn:pid:guideline36-two-zone:entity:zone-1-temperature-sensor');await zoneSensor.press('Delete');const sensorDialog=page.getByRole('dialog',{name:'Delete model element'});await expect(sensorDialog).toContainText('Zone 1 Temperature Sensor');await expect(sensorDialog).toContainText('Control');await sensorDialog.getByRole('button',{name:'Delete with dependent records',exact:true}).click();await expect(card.getByRole('button',{name:'Add required observation',exact:true}).first()).toBeVisible({timeout:120000});const missingRoom=card.locator('.required-points li').filter({has:page.getByRole('button',{name:'Zone 1 Temperature',exact:true})});await expect(missingRoom).toContainText('Needs zone air temperature sensor in the served DomainSpace');await expect(missingRoom.getByRole('button',{name:'Add required observation',exact:true})).toBeVisible();await page.locator('.project-tools>summary').click();await page.getByRole('button',{name:'Undo',exact:true}).click();await expect(card.getByText('Generated · read-only',{exact:true})).toBeVisible({timeout:120000});await page.locator('.project-tools>summary').click();
+2026-12-22T05:37:14.2612996Z           |                                                                                                                                                                                               ^
+2026-12-22T05:37:14.2615111Z       112 |  const terminal=page.locator('.native-frame[data-target="vav-1"]>.native-frame-hit');await terminal.focus();await terminal.press('Enter');const name=page.getByRole('complementary',{name:'Selection inspector'}).getByRole('textbox',{name:'Name',exact:true});await name.fill('East office VAV');await name.press('Tab');await expect(owners.locator('option:checked')).toContainText('East office VAV',{timeout:120000});
+2026-12-22T05:37:14.2621468Z       113 |  const coil=page.locator('.native-node[data-target="vav-1-reheat"]');await coil.focus();await coil.press('Enter');await coil.press('Delete');const dialog=page.getByRole('dialog',{name:'Delete model element'});await expect(dialog).toContainText('Vav 1 Reheat');await dialog.getByRole('button',{name:'Delete with dependent records',exact:true}).click();await expect(card.locator('h3').first()).toContainText('vav cooling only',{timeout:120000});await expect(card).toContainText('authored control remains available for cooling-only terminals');await expect(card.getByText('Model prerequisites remain',{exact:true})).toBeVisible();await expect(card).not.toContainText('0 / 0 required points bound');await expect(card).not.toContainText('uZonTemResReq');for(const other of ['vav-2','ahu']){await owners.selectOption(`urn:pid:guideline36-two-zone:entity:${other}`);await expect(card.getByText('Generated · read-only',{exact:true})).toBeVisible();await expect(card.getByRole('region',{name:'Paused automatic control generation'})).toHaveCount(0)}await owners.selectOption(owner!);
+2026-12-22T05:37:14.2638074Z       114 |  await page.locator('.project-tools>summary').click();await page.getByRole('button',{name:'Undo',exact:true}).click();await expect(card.locator('h3').first()).toContainText('vav reheat',{timeout:120000});await expect(owners.locator('option:checked')).toContainText('East office VAV');await page.screenshot({path:info.outputPath('rename-reheat-delete-undo.png')});
+2026-12-22T05:37:14.2639810Z         at /home/runner/work/ace-s223-explorer/ace-s223-explorer/web/tests/browser/sixth-workspace.spec.ts:111:191
+2026-12-22T05:37:14.2640266Z 
+2026-12-22T05:37:14.2640732Z     Error Context: test-results/sixth-workspace-a-readable-cc745-ontrol-and-Undo-restores-it/error-context.md
+2026-12-22T05:37:14.2641209Z 
+2026-12-22T05:37:14.2641690Z     attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+2026-12-22T05:37:14.2642397Z     test-results/sixth-workspace-a-readable-cc745-ontrol-and-Undo-restores-it/trace.zip
+2026-12-22T05:37:14.2642885Z     Usage:
+2026-12-22T05:37:14.2643003Z 
+2026-12-22T05:37:14.2643453Z         npx playwright show-trace test-results/sixth-workspace-a-readable-cc745-ontrol-and-Undo-restores-it/trace.zip
+2026-12-22T05:37:14.2643945Z 
+2026-12-22T05:37:14.2644317Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-22T05:37:14.2644831Z 
+2026-12-22T05:37:14.2645061Z   Slow test file: tests/browser/sixth-workspace.spec.ts (5.6m)
+2026-12-22T05:37:14.2645705Z   Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+2026-12-22T05:37:14.2646192Z   2 failed
+2026-12-22T05:37:14.2646956Z     tests/browser/shared-cdl.spec.ts:25:1 › generated source uses shared composite navigation and retains model Property and Function provenance 
+2026-12-22T05:37:14.2648361Z     tests/browser/sixth-workspace.spec.ts:109:1 › a readable equipment rename and reheat deletion update generated control and Undo restores it 
+2026-12-22T05:37:14.2648997Z   1 skipped
+2026-12-22T05:37:14.2649221Z   57 passed (9.6m)
+2026-12-22T05:37:14.3093357Z ##[error]Process completed with exit code 1.
+2026-12-22T05:37:14.3150630Z ##[group]Run actions/upload-artifact@v4
+2026-12-22T05:37:14.3150947Z with:
+2026-12-22T05:37:14.3151184Z   name: wasm-native-external-equivalence
+2026-12-22T05:37:14.3152427Z   path: verification/followups/current-reference-equivalence
+verification/release-reference-*.ttl
+verification/a9-branched-*.ttl
+verification/published-models-wasm.json
+verification/followups/apar-physical-wasm
+target/economizer-simulation
+target/current-runtime-artifacts
+web/test-results
+
+2026-12-22T05:37:14.3153654Z   if-no-files-found: warn
+2026-12-22T05:37:14.3153914Z   compression-level: 6
+2026-12-22T05:37:14.3154152Z   overwrite: false
+2026-12-22T05:37:14.3154388Z   include-hidden-files: false
+2026-12-22T05:37:14.3154649Z env:
+2026-12-22T05:37:14.3154858Z   CARGO_HOME: /home/runner/.cargo
+2026-12-22T05:37:14.3155130Z   CARGO_INCREMENTAL: 0
+2026-12-22T05:37:14.3155367Z   CARGO_TERM_COLOR: always
+2026-12-22T05:37:14.3155610Z   CACHE_ON_FAILURE: false
+2026-12-22T05:37:14.3155955Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T05:37:14.3156405Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-22T05:37:14.3156858Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T05:37:14.3157259Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T05:37:14.3157658Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64

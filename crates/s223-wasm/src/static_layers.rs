@@ -7,7 +7,7 @@ const LIMIT: usize = 4;
 const APP: &str = pid_model::APP_NS;
 const S231: &str = "http://data.ashrae.org/S231#";
 const TYPE: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
-type Cached<T> = VecDeque<(String, Result<T, Vec<Diagnostic>>)>;
+type Cached<T> = VecDeque<([u8; 32], Result<T, Vec<Diagnostic>>)>;
 thread_local! {
     static BRICK: RefCell<Cached<brick_view::BrickArtifact>> = const {RefCell::new(VecDeque::new())};
     static SCENE: RefCell<Cached<s223_graphics::Scene>> = const {RefCell::new(VecDeque::new())};
@@ -43,19 +43,12 @@ fn context_error(error: Diagnostic) -> StaticLayers {
 /// Full sorted RDF 1.1 quad terms are the key, not a digest or normalized literal
 /// value. Scoped blank-node identifiers stay in the key: this conservatively
 /// misses across renamed scopes rather than returning stale source provenance.
-fn exact_key(graph: &Graph) -> Result<String, Diagnostic> {
-    let mut terms = graph
-        .store()
-        .iter()
-        .map(|quad| quad.map(|quad| quad.to_string()))
-        .collect::<Result<Vec<_>, _>>()
-        .map_err(failure)?;
-    terms.sort();
-    Ok(terms.join("\n"))
+fn exact_key(graph: &Graph) -> Result<[u8; 32], Diagnostic> {
+    graph.store().fingerprint().map_err(failure)
 }
 fn cached<T: Clone + 'static>(
     cache: &'static std::thread::LocalKey<RefCell<Cached<T>>>,
-    key: String,
+    key: [u8; 32],
     index: usize,
     generate: impl FnOnce() -> Result<T, Vec<Diagnostic>>,
 ) -> Result<T, Vec<Diagnostic>> {
@@ -116,7 +109,7 @@ fn parameter_subjects(graph: &Graph) -> Result<BTreeSet<String>, Diagnostic> {
         }
     }
 }
-fn keys(graph: &Graph) -> Result<[String; 3], Diagnostic> {
+fn keys(graph: &Graph) -> Result<[[u8; 32]; 3], Diagnostic> {
     let pure = crate::prepared_model::pure(graph)?;
     let brick = pure.clone();
     let scene = pure.clone();
@@ -221,6 +214,16 @@ pub(crate) fn generate_selected(
     want_scene: bool,
     want_fdd: bool,
 ) -> StaticLayers {
+    selected_mode(graph, hints, want_brick, want_scene, want_fdd, true)
+}
+pub(crate) fn selected_mode(
+    graph: &Graph,
+    hints: Option<&ProjectDocument>,
+    want_brick: bool,
+    want_scene: bool,
+    want_fdd: bool,
+    render: bool,
+) -> StaticLayers {
     let [brick_key, scene_key, fdd_key] = match keys(graph) {
         Ok(keys) => keys,
         Err(error) => return context_error(error),
@@ -244,7 +247,11 @@ pub(crate) fn generate_selected(
     } else {
         None
     };
-    let svg = scene.as_ref().map(s223_graphics::to_svg);
+    let svg = if render {
+        scene.as_ref().map(s223_graphics::to_svg)
+    } else {
+        None
+    };
     let fdd = if want_fdd {
         take(
             cached(&FDD, fdd_key, 2, || s223_fdd::generate_graph(graph)),

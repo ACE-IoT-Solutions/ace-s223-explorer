@@ -1,0 +1,27 @@
+import {chromium} from '../../web/node_modules/playwright/index.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
+const name=process.argv[2];if(!name)throw Error('Explicit output name required');
+const browser=await chromium.launch();const page=await browser.newPage({viewport:{width:1440,height:900}});
+const errors=[];page.on('pageerror',error=>errors.push(error.message));
+await page.addInitScript(()=>{
+ window.__perf={jobs:[],statuses:[],milestones:{},identities:[]};const Base=window.Worker;
+ window.Worker=class extends Base{constructor(...args){super(...args);this.jobs=new Map();this.addEventListener('message',event=>{const job=this.jobs.get(event.data.id);if(job&&!('progress'in event.data)){job.end=performance.now();job.duration=job.end-job.start;job.error=event.data.error??null;if(event.data.identity)window.__perf.identities.push(event.data.identity.wasmSha256)}})}postMessage(value,...args){if(value.operation){const job={operation:value.operation,layer:value.operation==='generate_workspace_layer'?value.args[1]:null,start:performance.now()};this.jobs.set(value.id,job);window.__perf.jobs.push(job)}super.postMessage(value,...args)}};
+ new MutationObserver(()=>{const p=window.__perf;for(const[key,selector]of Object.entries({hmi:'.graphics-panel .generated-svg svg',reading:'.spatial-reading[data-quality="good"]'}))if(!p.milestones[key]&&document.querySelector(selector))p.milestones[key]=performance.now();const status=document.querySelector('.workspace-status')?.textContent;if(status&&status!==p.statuses.at(-1)?.text)p.statuses.push({at:performance.now(),text:status})}).observe(document,{subtree:true,childList:true,characterData:true});
+});
+const loadBefore=os.loadavg();
+await page.goto('http://127.0.0.1:4191/#workspace/example/guideline36-two-zone?layer=hmi');
+await page.waitForFunction(()=>window.__perf.jobs.some(j=>j.operation==='simulate_from_graph'&&j.end)&&window.__perf.jobs.every(j=>j.end),{},{timeout:240000});
+console.log(name+' initial completed');
+const initial=await page.evaluate(()=>structuredClone(window.__perf));
+const frame=page.locator('.native-frame[data-target="vav-1"]>.native-frame-hit');await frame.focus();await frame.press('Enter');
+const input=page.getByRole('complementary',{name:'Selection inspector'}).getByRole('textbox',{name:'Name',exact:true});
+const edit=await page.evaluate(()=>({start:performance.now(),index:window.__perf.jobs.length}));
+console.log(name+' editing');await input.fill('PerfVAV');await input.press('Tab');
+await page.waitForFunction(()=>document.querySelector('#layer-panel-hmi')?.textContent?.includes('PerfVAV'),{},{timeout:240000});
+console.log(name+' renamed HMI visible');
+const renameHmiMs=await page.evaluate(start=>performance.now()-start,edit.start);
+await page.waitForFunction(i=>window.__perf.jobs.slice(i).some(j=>j.operation==='simulate_from_graph'&&j.end)&&window.__perf.jobs.every(j=>j.end),edit.index,{timeout:240000});
+const result=await page.evaluate(()=>window.__perf);const completed=initial.jobs.filter(j=>j.operation==='simulate_from_graph').at(-1)?.end;
+fs.writeFileSync(new URL(name+'.json',import.meta.url),JSON.stringify({initial,renameHmiMs,renameCompletedSimulationMs:result.jobs.slice(edit.index).filter(j=>j.operation==='simulate_from_graph').at(-1).end-edit.start,completedSimulationMs:completed,afterRename:result,errors,host:{loadBefore,loadAfter:os.loadavg(),cpus:os.cpus().length}},null,2)+'\n');
+await browser.close();console.log(JSON.stringify({name,hmiMs:initial.milestones.hmi,firstReadingMs:initial.milestones.reading,completedSimulationMs:completed,renameHmiMs,errors}));

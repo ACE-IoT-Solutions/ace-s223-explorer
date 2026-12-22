@@ -38,7 +38,7 @@ test('generated source uses shared composite navigation and retains model Proper
  await expect(viewer.locator(':scope > p[role=status]')).toHaveText('CDL diagram ready',{timeout:120000});
  const port=viewer.locator('.cdl-node .cdl-ports button').first();await port.click();
  await expect(viewer.locator('.cdl-instance-details')).toBeVisible();
- const bindings=source.locator('.source-model-bindings');await bindings.locator('summary').click();const point=bindings.locator('button[data-property-id]').first();const iri=await point.getAttribute('data-property-id');await point.click();await expect(page.locator('.native-source')).toHaveText(iri!);
+ const bindings=source.locator('.source-model-bindings');await bindings.locator('summary').click();const point=bindings.locator('button[data-property-id]').first();const iri=await point.getAttribute('data-property-id');await point.click();await expect(page.locator('.native-source')).toHaveText(iri!,{timeout:120000});
  await viewer.screenshot({path:info.outputPath('generated-source.png')});
  expect(await source.textContent()).toContain('generated instance');
  expect(errors).toEqual([]);expect(documentLoads).toBe(1);

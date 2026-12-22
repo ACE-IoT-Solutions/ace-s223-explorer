@@ -1,3 +1,4 @@
+import {verificationFile} from './verification-output.mjs';
 // Actual production WASM against independently validated, immutable published models.
 import fs from 'node:fs';
 import { createHash, webcrypto } from 'node:crypto';
@@ -5,7 +6,7 @@ import { performance } from 'node:perf_hooks';
 import init, { validate_turtle } from '../web/pkg/s223_wasm.js';
 if (!globalThis.crypto) globalThis.crypto = webcrypto;
 const read = path => fs.readFileSync(new URL(path, import.meta.url), 'utf8');
-const write = (path, text) => fs.writeFileSync(new URL(path, import.meta.url), text);
+const write = (path, text) => fs.writeFileSync(verificationFile(path), text);
 const bytes = fs.readFileSync(new URL('../web/pkg/s223_wasm_bg.wasm', import.meta.url));
 await init({ module_or_path: bytes });
 const results = [];

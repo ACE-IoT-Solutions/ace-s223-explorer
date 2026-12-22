@@ -1,0 +1,55 @@
+name: Room physics and published building admission
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  room-physics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.85.0
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned external compiler
+        uses: OpenModelica/setup-openmodelica@a7cd5d2f28118944f412b5cb99e936b9210ad21b
+        with:
+          version: '1.27.1'
+          packages: omc
+      - name: Install oracle dependencies and WASM compiler adapter
+        run: |
+          python3 -m pip install -r scripts/requirements-oracles.txt
+          rustup toolchain install stable --profile minimal
+          rustup run stable cargo install wasm-pack --version 0.15.1 --locked
+      - name: Fetch pinned Modelica sources
+        run: python3 scripts/fetch-conformance-tools.py
+      - name: Validate current sensible rooms and report unsupported VDI building cases
+        run: RUSTUP_TOOLCHAIN=1.85.0 sh scripts/run-building-validation.sh target/building-validation
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: building-room-physics-and-vdi-admission
+          path: |
+            target/building-validation/rooms/result.json
+            target/building-validation/rooms/model-without-source-project.trig
+            target/building-validation/rooms/*/result.json
+            target/building-validation/rooms/*/*-request.json
+            target/building-validation/rooms/*/*-native.json.gz
+            target/building-validation/rooms/*/reference_res.csv
+            target/building-validation/rooms/*/Harness.mo
+            target/building-validation/rooms/*/execute.mos
+            target/building-validation/rooms/*/compiler.log
+            target/building-validation/rooms/*/process.json
+            target/building-validation/vdi
+            target/building-validation/negative-controls
+            target/building-validation/wasm-parity.json

@@ -70,9 +70,9 @@ pub(crate) fn resolve_observation_node(
         std::sync::OnceLock::new();
     let classes = SENSOR_CLASSES.get_or_init(|| {
         s223_model::equipment_catalog()
-            .into_iter()
+            .iter()
             .filter(|t| t.sensor)
-            .map(|t| (t.id, t.s223_class))
+            .map(|t| (t.id.clone(), t.s223_class.clone()))
             .collect()
     });
     let sensor_class = project

@@ -185,6 +185,24 @@ pub(super) fn apply(
         let iri = projection.source_iri(&binding.property);
         require(control, &iri, index.name(&iri), "sequence designer value");
         read(control, index, &iri, "sequence designer value");
+        if doc
+            .properties
+            .iter()
+            .find(|p| p.id == binding.property)
+            .is_some_and(|p| p.value.as_ref().is_none_or(|v| v.trim().is_empty()))
+        {
+            control.designer_inputs.push(crate::DesignerInput {
+                key: binding
+                    .keys
+                    .iter()
+                    .find(|key| key.starts_with("http://data.ashrae.org/S231#"))
+                    .cloned()
+                    .unwrap_or_default(),
+                label: index.name(&iri),
+                owner: iri.clone(),
+                source: "Control designer value associated with this model Property".into(),
+            });
+        }
     }
     diagnostics(control, &projection.control_diagnostics);
 }

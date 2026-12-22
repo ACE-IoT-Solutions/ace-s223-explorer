@@ -3,6 +3,7 @@ use crate::{LayerManifest, LayerResource};
 use s223_rdf::{Graph, RdfTerm};
 use std::collections::{BTreeMap, BTreeSet};
 const LABEL: &str = "http://www.w3.org/2000/01/rdf-schema#label";
+#[cfg(test)]
 pub(crate) fn label(graph: &Graph, iri: &str) -> String {
     graph
         .store()
@@ -32,6 +33,8 @@ pub(crate) fn label(graph: &Graph, iri: &str) -> String {
 
 pub(super) struct ReadIndex {
     labels: BTreeMap<String, String>,
+    pub(super) subjects: BTreeSet<String>,
+    pub(super) root: String,
     seen: BTreeMap<String, BTreeSet<String>>,
     observed: BTreeSet<String>,
 }
@@ -73,20 +76,35 @@ impl ReadIndex {
     }
     pub(super) fn new(graph: &Graph) -> Self {
         let mut labels = BTreeMap::new();
-        for quad in graph
-            .store()
-            .iter()
-            .filter_map(Result::ok)
-            .filter(|quad| quad.predicate.as_str() == LABEL)
-        {
-            if let RdfTerm::Literal(value) = quad.object {
-                labels
-                    .entry(quad.subject.to_string().trim_matches(['<', '>']).to_owned())
-                    .or_insert_with(|| value.value().to_owned());
+        let mut subjects = BTreeSet::new();
+        let mut default_subjects = BTreeSet::new();
+        let mut root = None;
+        for quad in graph.store().iter().filter_map(Result::ok) {
+            let subject = quad.subject.to_string().trim_matches(['<', '>']).to_owned();
+            subjects.insert(subject.clone());
+            if quad.graph_name.is_default_graph() {
+                default_subjects.insert(subject.clone());
+                if root.is_none()
+                    && quad.predicate.as_str() == format!("{}projectRoot", pid_model::APP_NS)
+                    && matches!(&quad.object, RdfTerm::Literal(value) if value.value() == "true")
+                {
+                    root = Some(subject.clone());
+                }
+            }
+            if quad.predicate.as_str() == LABEL {
+                if let RdfTerm::Literal(value) = quad.object {
+                    labels
+                        .entry(subject)
+                        .or_insert_with(|| value.value().to_owned());
+                }
             }
         }
         Self {
             labels,
+            subjects,
+            root: root
+                .or_else(|| default_subjects.into_iter().next())
+                .unwrap_or_default(),
             seen: BTreeMap::new(),
             observed: observed_properties(graph),
         }
@@ -155,6 +173,39 @@ fn observed_properties(graph: &Graph) -> BTreeSet<String> {
 mod tests {
     use super::*;
     #[test]
+    fn snapshot_names_and_resource_targets_match_the_original_scans() {
+        let graph = Graph::new().unwrap();
+        graph.load_trig(r#"
+            @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+            <urn:root> <urn:ace:s223-portal:projectRoot> true .
+            <urn:a> rdfs:label "First"@en, "Deuxieme"@fr .
+            _:point rdfs:label "Blank point" .
+            <urn:metadata> { <urn:a> rdfs:label "Named graph" . <urn:only-named> rdfs:label "Metadata" . }
+        "#).unwrap();
+        let index = ReadIndex::new(&graph);
+        for iri in index
+            .subjects
+            .iter()
+            .chain(std::iter::once(&"urn:absent-name".to_owned()))
+        {
+            assert_eq!(index.name(iri), label(&graph, iri));
+        }
+        assert_eq!(index.root, crate::layer_requirements::root(&graph));
+        graph
+            .load_turtle("<urn:new> <http://www.w3.org/2000/01/rdf-schema#label> \"New label\" .")
+            .unwrap();
+        assert!(!index.subjects.contains("urn:new"));
+        assert_eq!(ReadIndex::new(&graph).name("urn:new"), "New label");
+        let named_only = Graph::new().unwrap();
+        named_only
+            .load_trig("<urn:g> { <urn:only> <urn:p> 1 . }")
+            .unwrap();
+        assert_eq!(
+            ReadIndex::new(&named_only).root,
+            crate::layer_requirements::root(&named_only)
+        );
+    }
+    #[test]
     fn function_display_uses_catalog_title_without_overriding_authored_rdf_labels() {
         let graph = Graph::new().unwrap();
         graph
@@ -209,35 +260,6 @@ mod tests {
         for iri in ["urn:unobserved", "urn:other"] {
             assert!(!index.is_observed(iri));
         }
-    }
-}
-
-// Provenance comes from the same native admission and pair builder used by simulation.
-pub(super) fn simulation_reads(
-    inputs: &s223_plant_sim::SimulationInputs,
-    projection: &pid_model::GraphProjection,
-    layer: &mut LayerManifest,
-    index: &mut ReadIndex,
-    consumers: &mut Vec<(String, crate::LayerUse)>,
-) {
-    let mut consume = |property: &str, role: &str, target: &str| {
-        let iri = projection.source_iri(property);
-        read(layer, index, &iri, role);
-        consumers.push((
-            iri,
-            crate::LayerUse {
-                layer: layer.id.clone(),
-                role: role.into(),
-                target: projection.source_iri(target),
-            },
-        ));
-    };
-    for (property, owner) in &inputs.model_properties {
-        consume(property, "prescribed physical boundary temperature", owner);
-    }
-    for (measured, setpoint) in &inputs.paired_properties {
-        consume(measured, "measured trend Property", measured);
-        consume(setpoint, "linked setpoint trend Property", measured);
     }
 }
 

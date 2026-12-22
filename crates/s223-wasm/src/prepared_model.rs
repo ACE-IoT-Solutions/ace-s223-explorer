@@ -2,9 +2,9 @@
 use pid_model::{Diagnostic, Severity};
 use s223_rdf::Graph;
 use std::cell::RefCell;
-use std::collections::{BTreeSet, VecDeque};
+use std::collections::{HashSet, VecDeque};
 thread_local! {
-    static CACHE: RefCell<VecDeque<(String, s223_shacl::SemanticReport)>> = const { RefCell::new(VecDeque::new()) };
+    static CACHE: RefCell<VecDeque<([u8; 32], s223_shacl::SemanticReport)>> = const { RefCell::new(VecDeque::new()) };
     static EVALUATIONS: RefCell<u64> = const { RefCell::new(0) };
 }
 fn error(message: impl ToString) -> Diagnostic {
@@ -14,6 +14,13 @@ fn error(message: impl ToString) -> Diagnostic {
         severity: Severity::Error,
         message: message.to_string(),
         targets: vec![],
+    }
+}
+fn subject(term: &s223_rdf::RdfTerm) -> Option<s223_rdf::NamedOrBlankNode> {
+    match term {
+        s223_rdf::RdfTerm::NamedNode(node) => Some(node.clone().into()),
+        s223_rdf::RdfTerm::BlankNode(node) => Some(node.clone().into()),
+        _ => None,
     }
 }
 /// Extract pure S223 and its QUDT/RDF support, retaining all ontology-readable model assertions.
@@ -31,18 +38,18 @@ pub(crate) fn pure(graph: &Graph) -> Result<Graph, Diagnostic> {
         iri.starts_with("https://brickschema.org/schema/Brick#")
             || iri.starts_with("https://w3id.org/rec#")
     };
-    let mut context_subjects = BTreeSet::new();
-    let mut model_subjects = BTreeSet::new();
+    let mut context_subjects = HashSet::new();
+    let mut model_subjects = HashSet::new();
     for quad in &quads {
         if quad.predicate.as_str() == rdf_type {
             if let s223_rdf::RdfTerm::NamedNode(class) = &quad.object {
                 if class.as_str().starts_with(s223_rdf::S223_NS) {
-                    model_subjects.insert(quad.subject.to_string());
+                    model_subjects.insert(quad.subject.clone());
                 } else if class.as_str().starts_with(s231)
                     || class.as_str().starts_with(pid_model::APP_NS)
                     || presentation(class.as_str())
                 {
-                    context_subjects.insert(quad.subject.to_string());
+                    context_subjects.insert(quad.subject.clone());
                 }
             }
         }
@@ -53,7 +60,9 @@ pub(crate) fn pure(graph: &Graph) -> Result<Graph, Diagnostic> {
                 &quad.object,
                 s223_rdf::RdfTerm::NamedNode(_) | s223_rdf::RdfTerm::BlankNode(_)
             ) {
-                context_subjects.insert(quad.object.to_string());
+                if let Some(subject) = subject(&quad.object) {
+                    context_subjects.insert(subject);
+                }
             }
         }
     }
@@ -62,7 +71,7 @@ pub(crate) fn pure(graph: &Graph) -> Result<Graph, Diagnostic> {
     loop {
         let previous = context_subjects.len();
         for quad in &quads {
-            if context_subjects.contains(&quad.subject.to_string())
+            if context_subjects.contains(&quad.subject)
                 && matches!(
                     quad.predicate.as_str(),
                     "http://www.w3.org/1999/02/22-rdf-syntax-ns#first"
@@ -73,7 +82,9 @@ pub(crate) fn pure(graph: &Graph) -> Result<Graph, Diagnostic> {
                     s223_rdf::RdfTerm::NamedNode(_) | s223_rdf::RdfTerm::BlankNode(_)
                 )
             {
-                context_subjects.insert(quad.object.to_string());
+                if let Some(subject) = subject(&quad.object) {
+                    context_subjects.insert(subject);
+                }
             }
         }
         if previous == context_subjects.len() {
@@ -84,9 +95,7 @@ pub(crate) fn pure(graph: &Graph) -> Result<Graph, Diagnostic> {
         context_subjects.remove(&subject);
     }
     for quad in quads {
-        if !quad.graph_name.is_default_graph()
-            || context_subjects.contains(&quad.subject.to_string())
-        {
+        if !quad.graph_name.is_default_graph() || context_subjects.contains(&quad.subject) {
             continue;
         }
         let predicate = quad.predicate.as_str();
@@ -102,15 +111,8 @@ pub(crate) fn pure(graph: &Graph) -> Result<Graph, Diagnostic> {
     }
     Ok(output)
 }
-fn exact_key(graph: &Graph) -> Result<String, Diagnostic> {
-    let mut terms = graph
-        .store()
-        .iter()
-        .map(|q| q.map(|q| q.to_string()))
-        .collect::<Result<Vec<_>, _>>()
-        .map_err(error)?;
-    terms.sort();
-    Ok(terms.join("\n"))
+fn exact_key(graph: &Graph) -> Result<[u8; 32], Diagnostic> {
+    graph.store().fingerprint().map_err(error)
 }
 pub(crate) fn prepare(graph: &Graph) -> Result<(Graph, s223_shacl::SemanticReport), Diagnostic> {
     let pure = pure(graph)?;

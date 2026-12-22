@@ -42,7 +42,6 @@ pub(super) fn binding(
     property: &pid_model::Property,
     output: bool,
 ) -> Result<(), Vec<Diagnostic>> {
-    let fi = pid_model::resource_iri(project, &function.id);
     let pi = pid_model::resource_iri(project, &property.id);
     let app = pid_model::APP_NS;
     let key = if binding.port.contains('[') {

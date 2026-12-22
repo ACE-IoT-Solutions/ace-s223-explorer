@@ -26,7 +26,7 @@ pub(crate) fn validate(doc: &ProjectDocument) -> Vec<Diagnostic> {
             .find(|node| node.id == sensor.equipment)
             .and_then(|node| {
                 s223_model::equipment_catalog()
-                    .into_iter()
+                    .iter()
                     .find(|t| t.id == node.template)
             });
         if template.as_ref().is_none_or(|t| !t.sensor) {
